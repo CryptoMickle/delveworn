@@ -1,3 +1,4 @@
+import { favorsStart } from "./campaign";
 import { FAMILY_COPY } from "./catalogue";
 import type { Entity, Family, Relationship, Room, Run } from "./types";
 
@@ -45,6 +46,7 @@ const aliases = new Map<string, string>([
   [FAMILY_COPY.archive.captive, `${NELL.name} · ${NELL.title}`],
 ]);
 const companionCopy = new Map<string, string>([
+  ["I was part of what waits beneath us. Teach me another way.", "I know these tunnels. You decide how we get through them together."],
   ["I know the weight of your hand. Not why it trembles. What should I remember first?", "I'm Rook. I know these tunnels better than I know you. How should we get through them together?"],
   ["The journey taught the relic that your survival is its responsibility, too.", "The journey taught Rook that your survival is her responsibility, too."],
   ["The relic flew to the captive and caught the blow in its light.", "Rook flew to the captive and caught the blow in her light."],
@@ -82,7 +84,7 @@ export function favorAvailability(run: Run, relationship: Relationship) {
   const reason = run.status !== "playing" ? "Return to the chamber before calling in a favour."
     : run.activePlan ? "Finish or stop your plan before calling in a favour."
     : relationship.debt < 1 ? "No favours owed. Help them again to earn another."
-    : run.room.index < 4 ? "Supply routes open in chamber 5. Your favour will wait."
+    : run.room.index < favorsStart(run) ? `Supply routes open in chamber ${favorsStart(run) + 1}. Your favour will wait.`
     : run.facts.some(f => f.room === run.room.index && f.actor === relationship.id && f.kind === "choice") ? "Already helped in this chamber. Another favour must wait until the next."
     : null;
   return { reason, supplies: !reason && run.player.potions < 4, silence: !reason && !!run.room.entities.find(e => e.id === "relay")?.active };

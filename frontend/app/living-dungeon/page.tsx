@@ -19,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function LivingDungeonPage() {
-  return <MindBeneathClient />;
+  return <MindBeneathClient key="main-journey" />;
 }

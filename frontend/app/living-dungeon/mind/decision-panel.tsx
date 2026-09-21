@@ -8,6 +8,7 @@ import styles from "./decisions.module.css";
 export function DecisionStart({ run, onPlan, onInspect }: { run: Run; onPlan: (operations: Operation[]) => void; onInspect: (id: string) => void }) {
   const captive = entity(run.room, "captive"), guardian = entity(run.room, "guardian");
   const rescuing = !run.room.solved && captive?.active && !captive.freed && ["rescue", "escort"].includes(run.room.goal);
+  if (!rescuing && run.campaign && ["evidence", "story"].includes(run.room.goal)) return null;
   if (!rescuing) return <p>Select a person, object or destination in the room to decide your next action.</p>;
   return <section className={styles.start} aria-label="Choose your first action">
     <span className={styles.eyebrow}>YOUR APPROACH</span><h3>How do we get {captiveLabel(run)} out?</h3>

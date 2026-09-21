@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { exclusiveSave } from "../../descent/save-lock";
+import { FIRST_CHAPTER, FIRST_EXPEDITION, EXPEDITION_SAVE_KEY, chapterLength, reportsStart } from "./campaign";
+import { ExpeditionChoices, ExpeditionEnding } from "./expedition-panel";
 import { ACTS, COMPONENTS, PRINCIPLES, THEORY_COPY } from "./catalogue";
 import { createRun, operationError, transition } from "./engine";
 import { traceSources } from "./knowledge";
@@ -28,7 +30,8 @@ const STAGES = ["A wary new companion", "Learning to trust you", "A trusted part
 const SCOPE_COPY: Record<Scope, string> = { always: "Every time", "innocent-at-risk": "When an innocent is in danger", "no-one-else-hurt": "When no one else is harmed", "suspicious-offer": "When an offer seems too easy" };
 const meaningful = (run: Run) => run.facts.filter(f => !f.operation || !["MOVE", "WAIT", "OBSERVE"].includes(f.operation.verb));
 
-export default function MindBeneathClient() {
+export default function MindBeneathClient({ separateExpedition = false }: { separateExpedition?: boolean }) {
+  const saveKey = separateExpedition ? EXPEDITION_SAVE_KEY : SAVE_KEY;
   const [run, setRun] = useState<Run | null>(null), runRef = useRef<Run | null>(null);
   const [selected, setSelected] = useState<string | null>(null), [lens, setLens] = useState(false);
   const [tab, setTab] = useState<"room" | "relic" | "memory">("room");
@@ -56,17 +59,17 @@ export default function MindBeneathClient() {
     Promise.resolve().then(() => {
       let restored: Run | null = null, message = "Saved on this device";
       try {
-        const raw = localStorage.getItem(SAVE_KEY);
+        const raw = localStorage.getItem(saveKey);
         if (raw) { restored = decodeSave(raw); if (!restored) { persistent.current = false; message = "Your old memory is preserved. This journey will last for this session."; } }
         else if (legacyNotice(localStorage)) message = "Your earlier expedition is preserved. This is a new chapter.";
       } catch { persistent.current = false; message = "Saving is unavailable. This journey will last for this session."; }
       if (!mounted.current) return;
-      const next = restored ?? createRun(crypto.getRandomValues(new Uint32Array(1))[0], crypto.randomUUID());
+      const next = restored ?? createRun(crypto.getRandomValues(new Uint32Array(1))[0], crypto.randomUUID(), FIRST_EXPEDITION);
       runRef.current = next; savedRevision.current = restored?.revision ?? null; setRun(next); setSaveStatus(message);
       audio.current = createMindAudio();
     });
     return () => { mounted.current = false; requestRef.current?.controller.abort(); void audio.current?.close(); };
-  }, []);
+  }, [saveKey]);
 
   const focusBoard = useCallback(() => {
     requestAnimationFrame(() => boardAnchor.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }));
@@ -98,10 +101,10 @@ export default function MindBeneathClient() {
     try {
       if (persistent.current) {
         const result = await exclusiveSave(() => {
-          const result = persist(localStorage, next, savedRevision.current);
+          const result = persist(localStorage, next, savedRevision.current, saveKey);
           if (result === "limit") { persistent.current = false; return "unavailable"; }
           return result;
-        }, undefined, SAVE_KEY);
+        }, undefined, saveKey);
         if (result === "busy" || result === "conflict") { setAuto(false); setSaveStatus(result === "conflict" ? "Another tab has changed the journey. Reload to continue." : "Another tab is saving. Try that action again."); return; }
         if (result === "saved") { savedRevision.current = next.revision; setSaveStatus("Saved on this device"); }
         else { persistent.current = false; setSaveStatus("Saving is unavailable. The journey continues for this session."); }
@@ -120,7 +123,7 @@ export default function MindBeneathClient() {
       if (command.type === "teach" || command.type === "correct") { setPendingTeaching(null); }
       if (["teach", "descend"].includes(command.type)) focusBoard();
     } finally { busy.current = false; }
-  }, [focusBoard, cancelAi]);
+  }, [focusBoard, cancelAi, saveKey]);
 
   useEffect(() => {
     if (!auto || !run?.activePlan || run.activePlan.interrupted || run.status !== "playing") return;
@@ -184,7 +187,7 @@ export default function MindBeneathClient() {
   };
 
   useEffect(() => {
-    if (!run || run.room.index < 11 || !run.room.solved || preparedRoom.current === run.room.index || !!aiRequestBlock(run, 0)) return;
+    if (!run || run.room.index < chapterLength(run) - 1 || !run.room.solved || preparedRoom.current === run.room.index || !!aiRequestBlock(run, 0)) return;
     const current = run, controller = new AbortController(), binding = bind(current, crypto.randomUUID(), crypto.randomUUID());
     let accepted = false;
     let timeout: ReturnType<typeof setTimeout> | undefined;
@@ -223,13 +226,15 @@ export default function MindBeneathClient() {
   const kevin = run.relationships.find(r => r.id === KEVIN_RELATIONSHIP);
   const canRemember = canSave && !!run.lastSequence?.steps.some(s => s.verb === "RELEASE");
   const canReuse = !!reusablePlan;
+  const chapterSize = chapterLength(run);
+  const acts = run.campaign ? FIRST_CHAPTER.map(room => room.label) : ACTS;
   const showLearnedPlan = (next: Plan) => { if (run.activePlan) { setAuto(false); setNotice("Your current plan is paused. Choose “Stop and improvise” before making another plan."); return; } cancelAi(); setAuto(false); setPlan(next); setConnections(next.intentions ?? next.steps); setTab("room"); focusBoard(); };
   const nextAction = !run.relic.principles.length ? "Teach Rook who you are." : run.activePlan?.interrupted ? "The plan has broken. Find a new opening." : run.room.solved ? "Decide which story you let travel onward." : run.room.objective;
 
-  return <main className={`${styles.root} ${!run.relic.principles.length ? styles.onboarding : ""}`} lang="en" data-testid="mind-game" data-revision={run.revision} data-room={run.room.index} data-status={run.status} data-hp={run.player.hp}>
+  return <main className={`${styles.root} ${!run.relic.principles.length ? styles.onboarding : ""}`} lang="en" data-testid="mind-game" data-revision={run.revision} data-room={run.room.index} data-status={run.status} data-hp={run.player.hp} data-campaign={run.campaign ?? "original-chapter"}>
     <header className={styles.header}>
       <Link href="/" className={styles.brand} aria-label="DELVEWORN"><Image src="/assets/delveworn-logo-v1.png" alt="DELVEWORN" width={180} height={60} sizes="(max-width: 480px) 135px, 180px" /></Link>
-      <div className={styles.headerCenter}><span>THE LIVING DUNGEON</span><i />{run.room.index < 12 ? "CHAPTER I" : `DEPTH ${Math.floor(run.room.index / 6)}`}</div>
+      <div className={styles.headerCenter}><span>THE LIVING DUNGEON</span><i />{run.room.index < chapterSize ? run.campaign ? `ROOM ${run.room.index + 1} OF ${chapterSize}` : "CHAPTER I" : `DEPTH ${Math.floor(run.room.index / 6)}`}</div>
       <div className={styles.headerActions}><button aria-expanded={helpOpen} aria-controls="mind-how-to" onClick={() => { setAuto(false); setHelpOpen(true); requestAnimationFrame(() => { const help = document.getElementById("mind-how-to"); help?.scrollIntoView({ block: "start" }); help?.querySelector("summary")?.focus(); }); }}>How to play</button><button onClick={() => { void audio.current?.toggle().then(setSound); }} aria-label={sound ? "Mute sound" : "Enable sound"}>{sound ? "♪ Sound on" : "♪ Sound off"}</button><Link href="/">All modes ↗</Link></div>
     </header>
     <section className={styles.masthead}>
@@ -237,11 +242,13 @@ export default function MindBeneathClient() {
       <div className={styles.resources} aria-label="Your resources"><Resource label="HEALTH" value={`${run.player.hp}/${run.player.maxHp}`} ratio={run.player.hp / run.player.maxHp} /><Resource label="ROOK’S ENERGY" value={`${run.relic.energy}`} ratio={run.relic.energy / 20} /><Resource label="POTIONS" value={`${run.player.potions}`} /><Resource label="ROOK’S TRUST" value={`${run.relic.trust}`} /></div>
     </section>
     <div className={styles.tutorialInvite}><div><b>First expedition?</b></div><Link href="/living-dungeon/tutorial">Play the tutorial →</Link></div>
-    <nav className={styles.acts} aria-label="The expedition's six acts">{ACTS.map((act, i) => <div key={act} className={Math.min(run.room.act, 5) === i ? styles.currentAct : run.room.act > i ? styles.pastAct : ""}><span>{String(i + 1).padStart(2, "0")}</span><b>{act}</b></div>)}</nav>
+    <nav className={styles.acts} aria-label={run.campaign ? "Your six-room expedition" : "The expedition's six acts"}>{acts.map((act, i) => <div key={act} className={Math.min(run.room.act, 5) === i ? styles.currentAct : run.room.act > i ? styles.pastAct : ""}><span>{String(i + 1).padStart(2, "0")}</span><b>{act}</b></div>)}</nav>
+    {!run.campaign && <div className={styles.tutorialInvite}><div><b>A shorter expedition is ready</b><small>Six rooms to Echo. Your current journey stays here.</small></div><Link href="/living-dungeon/expedition">Play the six-room expedition →</Link></div>}
+    {separateExpedition && <p className={styles.muted}><Link href="/living-dungeon">← Your original journey</Link> · This expedition has its own save.</p>}
     <PlayHelp open={helpOpen} onToggle={open => { setHelpOpen(open); if (open) setAuto(false); }} />
     <div className={styles.layout}>
       <section className={styles.worldColumn} aria-label="The room">
-        <div className={styles.roomHeading}><div><p className={styles.eyebrow}>{run.room.index < 12 ? `ACT ${run.room.act + 1} · ${ACTS[run.room.act]}` : "BENEATH THE FIRST CONCLUSION"}</p><h2>{run.room.title}</h2></div><button className={`${styles.lensButton} ${lens ? styles.lensActive : ""}`} aria-pressed={lens} onClick={() => setLens(v => !v)}><span>◈</span>  Possibility Lens <kbd>L</kbd></button></div>
+        <div className={styles.roomHeading}><div><p className={styles.eyebrow}>{run.room.index < chapterSize ? run.campaign ? `ROOM ${run.room.index + 1} OF ${chapterSize} · ${acts[run.room.act]}` : `ACT ${run.room.act + 1} · ${acts[run.room.act]}` : "BENEATH THE FIRST CONCLUSION"}</p><h2>{run.room.title}</h2></div><button className={`${styles.lensButton} ${lens ? styles.lensActive : ""}`} aria-pressed={lens} onClick={() => setLens(v => !v)}><span>◈</span>  Possibility Lens <kbd>L</kbd></button></div>
         <p className={styles.objective}>{nextAction}</p><p className={styles.roomLore}>{worldText(run.room.subtitle)}</p>
         <div ref={boardAnchor} className={styles.boardAnchor}>
 
@@ -289,7 +296,7 @@ export default function MindBeneathClient() {
           {tab === "room" && <section className={styles.panel}>
             {run.activePlan ? <div className={styles.activePlan}><p className={styles.eyebrow}>{run.activePlan.interrupted ? "INTERRUPTED" : "PLAN IN MOTION"}</p><h3>{run.activePlan.plan.name}</h3><p>{run.activePlan.interrupted ? worldText(run.activePlan.interrupted) : `Step ${run.activePlan.cursor + 1} of ${run.activePlan.plan.steps.length}`}</p><div className={styles.buttonRow}><button className={styles.primary} disabled={!!run.activePlan.interrupted} onClick={() => { setAuto(false); void dispatch({ type: "step" }); }}>Next step →</button><button onClick={() => setAuto(v => !v)} disabled={!!run.activePlan.interrupted}>{auto ? "Pause here" : "Continue here"}</button></div><button className={styles.textButton} onClick={() => { setAuto(false); void dispatch({ type: "cancel" }); }}>Stop and improvise</button></div>
               : plan && preview ? <div className={styles.planCard}><p className={styles.eyebrow}>A POSSIBLE FUTURE</p><h3>{plan.name}</h3>{aiPlanLine && <div className={styles.consequence}><span className={styles.eyebrow}>ROOK’S AI PROPOSAL</span><p>{worldText(aiPlanLine)}</p></div>}<p>{plan.steps.filter(s => s.verb !== "OBSERVE").length} turns, including walking.</p><ResourcePreview run={run} preview={preview} compact /><ol className={styles.planSteps}>{(plan.intentions ?? plan.steps).map((step, i) => !plan.intentions && step.verb === "MOVE" ? null : <li key={i}><span>{describeOperation(run, step)}</span><button aria-label={`Remove step ${i + 1}`} onClick={() => { const desired = (plan.intentions ?? plan.steps).filter((_, j) => i !== j); choosePlan(desired, plan.boundary, plan.name); }}>×</button></li>)}</ol><details className={styles.why}><summary>Show movement · {plan.steps.filter(s => s.verb === "MOVE").length}  tiles</summary><ol>{plan.steps.map((step, i) => <li key={i}>{describeOperation(run, step)}</li>)}</ol></details><p className={preview.legal ? styles.consequence : styles.warning}>{worldText(preview.legal ? preview.outcome : preview.reason ?? "")}</p><p className={styles.audience}><span>SOMEONE MAY OBSERVE</span>{preview.observations.length ? preview.observations.join(", ") : "No one sees the decisive actions."}</p>{preview.complications.length > 0 && <details className={styles.why}><summary>Possible consequence</summary>{preview.complications.map(c => <p key={c}>{worldText(c)}</p>)}</details>}<div className={styles.buttonRow}><button className={styles.primary} disabled={!preview.legal} onClick={() => { void dispatch({ type: "commit", plan }); setAuto(true); focusBoard(); }}>Execute the plan →</button><button onClick={() => { setPlan(null); setConnections([]); }}>Change</button></div></div>
-              : <><DecisionStart run={run} onPlan={operations => choosePlan(operations)} onInspect={id => { setSelected(id); direct({ verb: "OBSERVE", target: id }); requestAnimationFrame(() => document.getElementById("mind-object-inspector")?.scrollIntoView({ block: "center" })); }} />
+              : <><ExpeditionChoices run={run} onPlan={operations => choosePlan(operations)} /><DecisionStart run={run} onPlan={operations => choosePlan(operations)} onInspect={id => { setSelected(id); direct({ verb: "OBSERVE", target: id }); requestAnimationFrame(() => document.getElementById("mind-object-inspector")?.scrollIntoView({ block: "center" })); }} />
                 <details className={styles.why}><summary>Need an example? Compare complete plans</summary>
                   <RescueComparisons run={run} onPlan={showLearnedPlan} />
                   <div className={styles.suggestions}><p className={styles.eyebrow}>MORE PREPARED IDEAS</p>{choices.map((choice, i) => <button key={choice.label} onClick={() => choosePlan(choice.operations, choice.boundary, choice.label)}><span>0{i + 1}</span><div><b>{choice.label}</b><small>{choice.detail}</small></div><span>↗</span></button>)}</div>
@@ -304,7 +311,7 @@ export default function MindBeneathClient() {
             {aiRequestBlock(run, callCount) && <p role="status">{aiRequestBlock(run, callCount)}</p>}<button className={styles.textButton} onClick={() => setRawLessons(v => !v)}>Teach another principle ＋</button>{rawLessons && <div className={styles.moreLessons}>{(Object.keys(PRINCIPLES) as PrincipleId[]).filter(id => !run.relic.principles.some(p => p.id === id)).map(id => <button key={id} onClick={() => setPendingTeaching({ principle: id, scope: PRINCIPLES[id].scope })}>{PRINCIPLES[id].title}</button>)}<label htmlFor="teach-text">Or explain the principle briefly</label><textarea id="teach-text" value={text} maxLength={AI_TEXT_LIMIT} onChange={e => { cancelAi(); setText(e.target.value); }} /><small>Sent to OpenAI when you choose “Interpret the lesson”.</small><button disabled={!text.trim() || aiBusy || !!aiRequestBlock(run, callCount)} onClick={() => void askRelic("teach")}>Interpret the lesson</button>{aiLine && <p>{worldText(aiLine)}</p>}</div>}{pendingTeaching && <TeachingConfirmation teaching={pendingTeaching} onConfirm={() => void dispatch({ type: run.relic.principles.some(p => p.id === pendingTeaching.principle) ? "correct" : "teach", ...pendingTeaching })} onScope={scope => setPendingTeaching({ ...pendingTeaching, scope })} />}
             <h3 className={styles.sectionTitle}>Personal maneuvers</h3>{canSave && <div className={styles.saveManeuver}><p>This opening worked. What should Rook carry forward?</p><label htmlFor="maneuver-name">Name your maneuver</label><input id="maneuver-name" maxLength={42} value={maneuverName} onChange={e => setManeuverName(e.target.value)} /><button className={styles.primary} onClick={() => void dispatch({ type: "save-maneuver", name: maneuverName, boundary: suggestedBoundary(run) })}>Remember the maneuver</button></div>}
             {!run.relic.maneuvers.length && !canSave && <p className={styles.muted}>An opening you create and make work can become something you carry forward.</p>}{run.relic.maneuvers.map(m => <div className={styles.maneuver} key={m.id}><span className={styles.eyebrow}>{m.uses}  USES · {m.contexts.length}  ROOM TYPES</span><h4>{m.name}</h4><p>{m.steps.map(s => VERB_COPY[s.verb]).join(" → ")}</p><small>{m.boundary === "no-harm" ? m.intent === "rescue" ? "The captive goes free. The guard stays alive." : "The guard must not be harmed." : m.boundary === "free-target" ? "The captive must go free." : "No firm boundary yet."}</small><button onClick={() => { showLearnedPlan(generalizeManeuver(run, m)); }}>Use in this room ↗</button>{!m.steps.some(s => ["ATTACK", "STORM"].includes(s.verb)) && <button className={styles.textButton} onClick={() => void dispatch({ type: "correct-maneuver", id: m.id, boundary: "no-harm" })}>{m.intent === "rescue" ? "Correct: Freedom, without harming the guard" : "Correct: No harm to the guard"}</button>}{m.corrections.length > 0 && <p className={styles.consequence}>Rook learned this boundary.</p>}<Why run={run} sources={[...m.examples.slice(0, 2), ...m.corrections.slice(-1)]} /></div>)}</section>}
-          {tab === "memory" && <section className={styles.panel} id="mind-traces"><p className={styles.eyebrow}>THE STORY HAS MANY OWNERS</p><h3>Traces that matter</h3><ReportTrail run={run} />{run.room.index >= 6 && run.hypotheses.map(h => <div className={styles.theory} key={h.claim}><span>THE DUNGEON SUSPECTS</span><p>{THEORY_COPY[h.claim]}</p><small>{h.confidence > .65 ? "Certain" : "Tentative"} · {h.rooms.length}  chambers · {h.noise > 2 ? "Conflicting traces" : "Consistent traces"}</small><Why run={run} sources={h.sources} /></div>)}
+          {tab === "memory" && <section className={styles.panel} id="mind-traces"><p className={styles.eyebrow}>THE STORY HAS MANY OWNERS</p><h3>Traces that matter</h3><ReportTrail run={run} />{run.room.index >= (run.campaign ? 3 : 6) && run.hypotheses.map(h => <div className={styles.theory} key={h.claim}><span>THE DUNGEON SUSPECTS</span><p>{THEORY_COPY[h.claim]}</p><small>{h.confidence > .65 ? "Certain" : "Tentative"} · {h.rooms.length}  chambers · {h.noise > 2 ? "Conflicting traces" : "Consistent traces"}</small><Why run={run} sources={h.sources} /></div>)}
             {run.room.components.map(c => <div className={styles.theory} key={c.id}><h4>{COMPONENTS[c.id].name}</h4><p>{COMPONENTS[c.id].effect}</p><Why run={run} sources={c.sources} /></div>)}
             {lastEvents.map(f => <div className={styles.event} key={f.id}><span>{f.private ? "PRIVATE" : "WHAT HAPPENED"}  · CHAMBER {f.room + 1}</span><p>{worldText(f.text)}</p>{f.sources.length > 0 && <Why run={run} sources={f.sources} />}</div>)}
             {run.relationships.length > 0 && <><h3 className={styles.sectionTitle}>Those who remember you</h3>{run.relationships.map(r => r.id === KEVIN_RELATIONSHIP ? <KevinHelp key={r.id} run={run} relationship={r} onFavor={help => void dispatch({ type: "favor", relationshipId: r.id, help })} /> : <div key={r.id} className={styles.relationship}>◇ {displayName(r.name)}<small>{r.rescued}  times freed · owes you {r.debt}  favours</small><FavorActions run={run} relationship={r} onFavor={help => void dispatch({ type: "favor", relationshipId: r.id, help })} /></div>)}</>}
@@ -313,9 +320,10 @@ export default function MindBeneathClient() {
         </>}
         {canSave && tab !== "relic" && <button className={styles.saveNudge} onClick={() => setTab("relic")}>◇ This opening can become yours. <span>Remember a personal maneuver →</span></button>}
         {run.relic.misunderstanding && tab !== "relic" && <button className={styles.correctNudge} onClick={() => setTab("relic")}>Rook learned too much from one moment.<span>Talk it through →</span></button>}
-        {run.room.solved && run.status === "playing" && <div className={styles.exitCard}><div><span className={styles.eyebrow}>{run.room.escaped ? "YOU RETREATED" : run.room.family === "echo" ? "THE ECHO BROKE" : "A WAY FORWARD"}</span><h3>{run.room.escaped ? "The unfinished story follows you." : run.room.family === "echo" ? "It was certain. You were not finished." : "Who gets to tell the story?"}</h3><p>{entity(run.room, "relay")?.active && run.room.index >= 4 ? "Surviving witnesses can report when you leave the room." : "The report route is quiet. What you learned goes with you."}</p></div><button className={styles.primary} onClick={() => atExit ? void dispatch({ type: "descend" }) : choosePlan([{ verb: "MOVE", at: { x: 8, y: 7 } }])}>{atExit ? "Go deeper ↓" : "Go to the stairs →"}</button></div>}
+        <ExpeditionEnding run={run} />
+        {run.room.solved && run.status === "playing" && <div className={styles.exitCard}><div><span className={styles.eyebrow}>{run.room.escaped ? "YOU RETREATED" : run.room.family === "echo" ? "THE ECHO BROKE" : "A WAY FORWARD"}</span><h3>{run.room.escaped ? "The unfinished story follows you." : run.room.family === "echo" ? "It was certain. You were not finished." : "Who gets to tell the story?"}</h3><p>{entity(run.room, "relay")?.active && run.room.index >= reportsStart(run) ? "Surviving witnesses can report when you leave the room." : "The report route is quiet. What you learned goes with you."}</p></div><button className={styles.primary} onClick={() => atExit ? void dispatch({ type: "descend" }) : choosePlan([{ verb: "MOVE", at: { x: 8, y: 7 } }])}>{atExit ? "Go deeper ↓" : "Go to the stairs →"}</button></div>}
         {run.status === "fallen" && <div className={styles.exitCard}><div><h3>A scar. Your story remains.</h3><p>Rook and the witnesses keep what they know. Return to this chamber with 24 health.</p></div><button className={styles.primary} onClick={() => void dispatch({ type: "recover" })}>Return</button></div>}
-        <div className={styles.identityStrip}><div><span className={styles.eyebrow}>ROOK LEARNED <i className={styles.tealDot} /></span><p>{run.relic.principles[0] ? PRINCIPLES[run.relic.principles[0].id].title : "Your reasons are still your own."}</p><small>Private between you</small></div><div><span className={styles.eyebrow}>THE DUNGEON SUSPECTS <i className={styles.goldDot} /></span><p>{latestTheory && (run.room.index >= 6 || run.room.inspected.includes("relay")) ? THEORY_COPY[latestTheory.claim] : run.reports.some(r => r.delivered !== null) ? "A story has reached the depths. The signs will follow." : "No story has reached it yet."}</p><small>{latestTheory && run.room.index >= 6 ? latestTheory.confidence >= .65 ? "It seems certain" : "It is testing a theory" : "Only what reaches it"}</small></div></div>
+        <div className={styles.identityStrip}><div><span className={styles.eyebrow}>ROOK LEARNED <i className={styles.tealDot} /></span><p>{run.relic.principles[0] ? PRINCIPLES[run.relic.principles[0].id].title : "Your reasons are still your own."}</p><small>Private between you</small></div><div><span className={styles.eyebrow}>THE DUNGEON SUSPECTS <i className={styles.goldDot} /></span><p>{latestTheory && (run.room.index >= (run.campaign ? 3 : 6) || run.room.inspected.includes("relay")) ? THEORY_COPY[latestTheory.claim] : run.reports.some(r => r.delivered !== null) ? "A story has reached the depths. The signs will follow." : "No story has reached it yet."}</p><small>{latestTheory && run.room.index >= (run.campaign ? 3 : 6) ? latestTheory.confidence >= .65 ? "It seems certain" : "It is testing a theory" : "Only what reaches it"}</small></div></div>
         <div className={styles.controlMode} aria-label="Action controls"><b>{instant ? "Act now · quick actions and movement keys take a turn immediately" : "Plan first · check and approve before anything happens"}</b><p>Map actions and floor movement always preview a plan. Examining is free and pauses your plan.</p><button aria-pressed={instant} onClick={() => { setAuto(false); setInstant(v => !v); }}>{instant ? "Switch to planning" : "Enable immediate actions"}</button></div>
         <div className={styles.actionDock} aria-label="Direct actions">
           {([ ["ATTACK", "Attack", "╱"], ["STORM", "Storm", "ϟ"], ["POTION", "Potion", "♧"], ["PROTECT", "Protect", "◇"], ["HIDE", "Hide", "◐"], ["OBSERVE", "Examine", "◎"] ] as [Verb, string, string][]).map(([verb, label, icon]) => <button key={verb} disabled={!run.relic.principles.length && verb !== "OBSERVE" || run.status !== "playing" || verb === "POTION" && (run.player.potions === 0 || run.player.hp === run.player.maxHp) || verb === "STORM" && run.relic.energy < 4 || ["ATTACK", "STORM"].includes(verb) && !guardian?.active || verb === "PROTECT" && (run.relic.energy < 2 || !entity(run.room, "captive")?.active)} onClick={() => direct({ verb, ...(["ATTACK", "STORM"].includes(verb) ? { target: "guardian" } : verb === "PROTECT" ? { target: "captive" } : verb === "OBSERVE" ? { target: selected ?? "captive" } : {}) })}><span className={styles.actionIcon}><span className={styles.srOnly}>{icon}</span><ActionArtwork verb={verb} /></span>{verb === "OBSERVE" || instant ? label : `Plan ${label.toLowerCase()}`}<small>{verb === "STORM" ? "4 energy" : verb === "PROTECT" ? "2 energy" : verb === "POTION" ? "+16 health" : verb === "OBSERVE" ? "Free action" : "1 turn"}</small></button>)}

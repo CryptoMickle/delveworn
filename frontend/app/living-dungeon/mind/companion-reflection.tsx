@@ -18,11 +18,11 @@ export function CompanionReflection({ run, busy, blocked, feedback, proposal, on
   const previousRoom = memory.lastRescue.chamber < run.room.index + 1;
   return <section className={styles.reflection} aria-label="What Rook makes of your choices">
     <span className={styles.eyebrow}>YOU AND ROOK</span><h3>{previousRoom ? "A lesson for this room" : "What did that mean to you?"}</h3>
-    <p>{previousRoom ? "Rook can use your past actions and the rules you confirmed to suggest a new rescue." : "Rook saw what you did. She still needs to understand why. Let her suggest a lesson, then correct it in your own way."}</p>
+    <p>{previousRoom ? "Rook can use your past actions and the rules you confirmed to suggest an approach to this room’s goal." : "Rook saw what you did. She still needs to understand why. Let her suggest a lesson, then correct it in your own way."}</p>
     {memory.confirmedRules.length > 0 && <details><summary>Rules you have confirmed</summary><ul>{memory.confirmedRules.map(rule => <li key={rule.id}><b>{rule.title}</b><br />{SCOPES[rule.scope]}{rule.evidence.length > 1 && " · Updated together"}</li>)}</ul></details>}
     {proposal ? <ReflectionReview key={proposal.requestId} proposal={proposal} onConfirm={onConfirm} onDismiss={onDismiss} /> : <>
       <button disabled={busy || !!blocked} onClick={() => onAsk("reflect", REFLECT_PROMPT)}>{busy ? "Rook is thinking…" : "Ask Rook what she learned"}</button>
-      {previousRoom && !run.room.solved && ["rescue", "escort"].includes(run.room.goal) && <button disabled={busy || !!blocked} onClick={() => onAsk("plan", REMEMBERED_PLAN_PROMPT)}>Ask Rook to use our lessons here →</button>}
+      {previousRoom && !run.room.solved && <button disabled={busy || !!blocked} onClick={() => onAsk("plan", REMEMBERED_PLAN_PROMPT)}>Ask Rook to use our lessons here →</button>}
     </>}
     {feedback && !proposal && <p role="status">{feedback}</p>}
     {blocked && <p role="status">{blocked}</p>}

@@ -1,7 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
+import { createRun } from "../../app/living-dungeon/mind/engine";
+import { envelope, SAVE_KEY } from "../../app/living-dungeon/mind/storage";
 import type { MindRequest } from "../../app/living-dungeon/mind/ai-contract";
 
+// This suite exercises the preserved twelve-room chapter. New-player short
+// expeditions have a separate suite and must not rewrite historical expectations.
 async function begin(page: Page) {
+  await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: JSON.stringify(envelope(createRun(20260921, "original-chapter-browser"))) });
   await page.goto("/living-dungeon");
   await expect(page.getByTestId("mind-game")).toBeVisible();
   await expect(page.getByTestId("board-inspection")).toHaveCount(0);

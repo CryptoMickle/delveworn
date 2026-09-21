@@ -1,13 +1,14 @@
+import { chapterEvent, favorsStart, reportsStart } from "./campaign";
 import { COMPONENTS, PRINCIPLES } from "./catalogue";
 import { deliverReports, prepareReport, record } from "./knowledge";
 import { currentBinding, isOperation } from "./protocol";
-import type { Command, Fact, Maneuver, Operation, PrincipleId, Run, Scope, Signature } from "./types";
+import type { CampaignId, Command, Fact, Maneuver, Operation, PrincipleId, Run, Scope, Signature } from "./types";
 import { buildRoom, byRole, canSee, distance, entity, equalPoint, lineOfSight, passable, pathTo, playerEntity } from "./world";
 
 const clone = <T,>(value: T): T => structuredClone(value);
-export function createRun(seed: number, runId: string): Run {
-  const room = buildRoom(seed, 0, [], []);
-  const run: Run = { version: 6, rules: "mind-beneath-5", balanceFromRoom: 0, runId, seed: seed >>> 0, rng: seed >>> 0 || 1, revision: 0, tick: 0, room, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [], maneuvers: [], line: "I know the weight of your hand. Not why it trembles. What should I remember first?", misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [room.family], journal: [], activePlan: null, lastSequence: null, recentSteps: [], recentFacts: [], status: "playing", echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: "Teach the relic one principle. The words stay between you." };
+export function createRun(seed: number, runId: string, campaign?: CampaignId): Run {
+  const room = buildRoom(seed, 0, [], [], undefined, campaign);
+  const run: Run = { ...(campaign ? { campaign } : {}), version: 6, rules: "mind-beneath-5", balanceFromRoom: 0, runId, seed: seed >>> 0, rng: seed >>> 0 || 1, revision: 0, tick: 0, room, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [], maneuvers: [], line: "I know the weight of your hand. Not why it trembles. What should I remember first?", misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [room.family], journal: [], activePlan: null, lastSequence: null, recentSteps: [], recentFacts: [], status: "playing", echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: "Teach the relic one principle. The words stay between you." };
   roomFact(run);
   return run;
 }
@@ -338,17 +339,18 @@ function descend(run: Run): boolean {
   if (!run.room.solved || distance(playerEntity(run.room), entity(run.room, "exit")!) > 1) return false;
   // Surviving witnesses still have agency while the player leaves; only an open physical route transmits.
   const relay = entity(run.room, "relay");
-  if (relay?.active && run.room.index >= 4) for (const w of run.room.entities.filter(e => e.active && e.hp > 0 && ["guardian", "observer"].includes(e.role))) {
+  if (relay?.active && run.room.index >= reportsStart(run)) for (const w of run.room.entities.filter(e => e.active && e.hp > 0 && ["guardian", "observer"].includes(e.role))) {
     if (pathTo(run.room, w, relay, true).length || distance(w, relay) <= 1) { prepareReport(run, w.id); deliverReports(run, w.id); }
   }
   const index = run.room.index + 1;
-  run.room = buildRoom(run.seed, index, run.hypotheses, run.history, run.director);
+  run.room = buildRoom(run.seed, index, run.hypotheses, run.history, run.director, run.campaign);
   run.director = null; run.history.push(run.room.family); run.player.hiddenUntil = -1;
   run.player.hp = Math.min(run.player.maxHp, run.player.hp + 6);
   run.relic.energy = Math.min(20, run.relic.energy + 8);
   if (index % 3 === 0) run.player.potions = Math.min(4, run.player.potions + 1);
   run.activePlan = null; run.lastSequence = null; run.recentSteps = []; run.recentFacts = [];
-  if (index === 2) {
+  const event = chapterEvent(run.campaign, index);
+  if (event === "misunderstanding") {
     run.relic.stage = 1;
     const lesson = run.relic.principles.find(p => ["no-harm", "protect", "promise"].includes(p.id));
     const lastRescue = run.facts.findLast(f => f.room === index - 1 && f.operation?.verb === "RELEASE");
@@ -360,9 +362,9 @@ function descend(run: Run): boolean {
       const guardian = entity(run.room, "guardian")!; guardian.protected = 4;
       record(run, { actor: "relic", kind: "choice", at: guardian, cost: 0, value: 4, private: false, sources: [lastRescue.id, ...lesson.examples.slice(-1)], text: "The relic shielded the guard and left the captive waiting." });
     } else run.relic.line = lastRescue ? "You opened the chain. I will remember the rescue, and the choices it took." : "We left someone behind. I will not mistake reaching the stairs for rescuing them.";
-  } else if (index === 4) { run.relic.stage = 2; run.relic.line = "It only writes down what it sees. We need not show it everything."; }
-  else if (index === 6) run.relic.line = run.room.adaptation ? "Someone built an expectation into the stone. Look at what they left open." : "It knows too little yet. We can choose what it sees.";
-  else if (index === 8 || index === 9) {
+  } else if (event === "reports") { run.relic.stage = run.campaign ? 1 : 2; run.relic.line = "It only writes down what it sees. We need not show it everything."; }
+  else if (event === "adaptation") run.relic.line = run.room.adaptation ? "Someone built an expectation into the stone. Look at what they left open." : "It knows too little yet. We can choose what it sees.";
+  else if (event === "choice") {
     const priority = chooseRelicPriority(run);
     const principle = priority && ["protect", "no-harm", "promise", "last-potion"].includes(priority.id) ? priority : undefined;
     if (!run.relic.principles.some(p => p.id === "survive")) {
@@ -462,10 +464,11 @@ export function transition(original: Run, command: Command, expectedRevision = o
       run.director = command.family; break;
     case "favor": {
       const relationship = run.relationships.find(r => r.id === command.relationshipId);
-      if (!relationship || relationship.debt < 1 || !["supplies", "silence"].includes(command.help) || run.room.index < 4
+      if (!relationship || relationship.debt < 1 || !["supplies", "silence"].includes(command.help) || run.room.index < favorsStart(run)
         || run.facts.some(f => f.room === run.room.index && f.actor === relationship.id && f.kind === "choice")) return original;
       if (command.help === "supplies" && run.player.potions >= 4 || command.help === "silence" && !entity(run.room, "relay")?.active) return original;
       relationship.debt--;
+      if (run.campaign && run.room.goal === "story" && command.help === "silence") run.room.solved = true;
       if (command.help === "supplies") run.player.potions++;
       else { entity(run.room, "relay")!.active = false; for (const report of run.reports.filter(r => r.room === run.room.index && r.delivered === null)) report.intercepted = true; }
       record(run, { actor: relationship.id, kind: "choice", at: entity(run.room, command.help === "silence" ? "relay" : "player")!, cost: 1, value: 1, private: false, sources: relationship.witnessed.slice(-1), text: `${relationship.name} repaid a favour: ${command.help === "silence" ? "the report conduit was closed from the other side" : "a potion waited in the alcove"}.` });

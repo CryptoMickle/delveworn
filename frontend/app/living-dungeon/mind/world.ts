@@ -1,5 +1,6 @@
+import { chapterRoom, FIRST_EXPEDITION } from "./campaign";
 import { CHAPTER, COMPONENTS, FAMILIES, FAMILY_COPY } from "./catalogue";
-import type { BossComponent, ComponentId, Entity, Family, Hypothesis, Point, Role, Room } from "./types";
+import type { BossComponent, CampaignId, ComponentId, Entity, Family, Hypothesis, Point, Role, Room } from "./types";
 
 export const equalPoint = (a: Point, b: Point) => a.x === b.x && a.y === b.y;
 export const distance = (a: Point, b: Point) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
@@ -51,8 +52,10 @@ export function composeBoss(hypotheses: Hypothesis[], budget = 6): BossComponent
   }
   return result;
 }
-export function chooseFamily(seed: number, index: number, history: Family[], suggested?: Family | null): Family {
-  if (index < CHAPTER.length) return CHAPTER[index].family;
+export function chooseFamily(seed: number, index: number, history: Family[], suggested?: Family | null, campaign?: CampaignId): Family {
+  const directed = chapterRoom(campaign, index);
+  if (directed) return directed.family;
+  if (!campaign && index < CHAPTER.length) return CHAPTER[index].family;
   if ((index + 1) % 6 === 0) return "echo";
   const eligible = FAMILIES.filter(f => f !== "echo" && !history.slice(-3).includes(f));
   if (suggested && eligible.includes(suggested)) return suggested;
@@ -61,13 +64,14 @@ export function chooseFamily(seed: number, index: number, history: Family[], sug
 function makeEntity(id: string, role: Role, name: string, x: number, y: number, hp = 1): Entity {
   return { id, role, name, x, y, hp, maxHp: hp, active: true, freed: false, sight: role === "observer" ? 7 : 5, distracted: 0, protected: 0, hidden: false, suspicious: false, credibility: role === "observer" ? 0.95 : 0.8, intent: "watch" };
 }
-export function buildRoom(seed: number, index: number, hypotheses: Hypothesis[], history: Family[], suggested?: Family | null): Room {
-  const family = chooseFamily(seed, index, history, suggested), copy = FAMILY_COPY[family], boss = family === "echo";
-  const chapter = CHAPTER[index], act = index < 12 ? Math.floor(index / 2) : 6;
-  const goal: Room["goal"] = boss ? "echo" : index < 12 ? "rescue" : family === "archive" || family === "garden" ? "evidence" : family === "bridge" || family === "reservoir" ? "escort" : family === "tribunal" ? "story" : "rescue";
+export function buildRoom(seed: number, index: number, hypotheses: Hypothesis[], history: Family[], suggested?: Family | null, campaign?: CampaignId): Room {
+  const family = chooseFamily(seed, index, history, suggested, campaign), copy = FAMILY_COPY[family], boss = family === "echo";
+  const directed = chapterRoom(campaign, index), short = campaign === FIRST_EXPEDITION;
+  const chapter = directed ?? (!short ? CHAPTER[index] : undefined), act = short ? index < 6 ? index : 6 : index < 12 ? Math.floor(index / 2) : 6;
+  const goal: Room["goal"] = boss ? "echo" : directed ? directed.goal : !short && index < 12 ? "rescue" : family === "archive" || family === "garden" ? "evidence" : family === "bridge" || family === "reservoir" ? "escort" : family === "tribunal" ? "story" : "rescue";
   const components = boss ? composeBoss(hypotheses) : [];
-  const theory = [...hypotheses].filter(h => h.confidence >= 0.48 && h.rooms.length >= 2).sort((a, b) => b.confidence - a.confidence)[0];
-  const adaptive = index >= 6 && theory;
+  const theory = [...hypotheses].filter(h => h.confidence >= 0.48 && h.rooms.length >= 2 && (!short || ["force", "mercy", "storm"].includes(h.claim))).sort((a, b) => b.confidence - a.confidence)[0];
+  const adaptive = (directed ? directed.adaptive : index >= 6) && theory;
   const geometry: Record<Family, Point[]> = {
     bell: [{ x: 5, y: 3 }, { x: 5, y: 4 }, { x: 5, y: 5 }],
     kiln: [{ x: 4, y: 4 }, { x: 5, y: 4 }, { x: 6, y: 4 }],
@@ -91,8 +95,9 @@ export function buildRoom(seed: number, index: number, hypotheses: Hypothesis[],
     makeEntity("cover", "cover", "The Blind Alcove", 2, 3),
     makeEntity("evidence", "evidence", "An Unused Witness Seal", 3, 6),
   ];
-  if (index >= 4) entities.push(makeEntity("observer", "observer", index > 11 ? "The Wandering Scribe" : "The One-Handed Scribe", 8, 5));
+  if (directed ? directed.reports : index >= (short ? 1 : 4)) entities.push(makeEntity("observer", "observer", index > 11 ? "The Wandering Scribe" : "The One-Handed Scribe", 8, 5));
   if (index >= 12 && Math.floor(index / 6) % 2 === 0) entities.push(makeEntity("observer-2", "observer", "Another Witness", 6, 1));
+  if (short && index === 2) Object.assign(entities.find(e => e.id === "evidence")!, { x: 7, y: 2 });
   if (boss) entities.push(makeEntity("resonator", "distraction", "The Shadow Resonator", 2, 2));
   // Variations stay inside the directed scene and keep certified routes reachable.
   if (index > 0 && !boss && (seed + index) % 3 === 0) {
@@ -102,7 +107,7 @@ export function buildRoom(seed: number, index: number, hypotheses: Hypothesis[],
   }
   if (adaptive && theory.claim === "mercy") { entities.find(e => e.id === "captive")!.y = 1; entities.find(e => e.id === "guardian")!.y = 2; }
   const hazards: Point[] = [];
-  if (adaptive && theory.claim === "storm") hazards.push({ x: 7, y: 3 }, { x: 8, y: 4 });
+  if (adaptive && theory.claim === "storm") hazards.push({ x: short && walls.some(w => w.x === 7 && w.y === 3) ? 6 : 7, y: 3 }, { x: 8, y: 4 });
   if (components.some(c => c.id === "echo-snare")) hazards.push({ x: 3, y: 4 });
-  return { id: `chamber-${index}`, index, act, family, goal, title: chapter?.title ?? copy.place, subtitle: chapter?.subtitle ?? "An old lesson. A room asking a different question.", objective: boss ? "Break the Echo. Use what you chose not to show." : goal === "evidence" ? "Recover the missing memory from the witness seal. Decide whether the captive goes free, too." : goal === "escort" ? "Free the captive and escort them to the stairs." : goal === "story" ? "Choose which story reaches the depths: break the conduit or let the witness report." : "Free the captive. Decide who gets to tell the story.", width: 11, height: 9, walls, shadows: [{ x: 2, y: 2 }, { x: 2, y: 3 }, { x: 4, y: 4 }, { x: 4, y: 5 }, { x: 6, y: 4 }].filter(s => !walls.some(w => equalPoint(s, w))), hazards, entities, turn: 0, solved: false, escaped: false, light: true, alert: 0, reportDelay: index < 4 ? 999 : Math.max(2, 6 - Math.floor(index / 12)), components, adaptation: adaptive ? theory.claim : null, adaptationSources: adaptive ? [...theory.sources] : [], inspected: [], captiveDeadline: index === 8 || index === 9 ? 10 : index > 11 ? 28 : 0, disruptionUntil: 0 };
+  return { id: `chamber-${index}`, index, act, family, goal, title: chapter?.title ?? copy.place, subtitle: chapter?.subtitle ?? "An old lesson. A room asking a different question.", objective: directed?.objective ?? (boss ? "Break the Echo. Use what you chose not to show." : goal === "evidence" ? "Recover the missing memory from the witness seal. Decide whether the captive goes free, too." : goal === "escort" ? "Free the captive and escort them to the stairs." : goal === "story" ? "Choose which story reaches the depths: break the conduit or let the witness report." : "Free the captive. Decide who gets to tell the story."), width: 11, height: 9, walls, shadows: [{ x: 2, y: 2 }, { x: 2, y: 3 }, { x: 4, y: 4 }, { x: 4, y: 5 }, { x: 6, y: 4 }].filter(s => !walls.some(w => equalPoint(s, w))), hazards, entities, turn: 0, solved: false, escaped: false, light: true, alert: 0, reportDelay: directed ? directed.reports ? 6 : 999 : index < (short ? 1 : 4) ? 999 : Math.max(2, 6 - Math.floor(index / 12)), components, adaptation: adaptive ? theory.claim : null, adaptationSources: adaptive ? [...theory.sources] : [], inspected: [], captiveDeadline: directed ? directed.deadline : !short && (index === 8 || index === 9) ? 10 : index >= (short ? 6 : 12) ? 28 : 0, disruptionUntil: 0 };
 }

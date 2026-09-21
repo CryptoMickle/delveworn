@@ -129,7 +129,7 @@ export function verbsForRole(role: Role): Verb[] {
 /** Three contextual starting points; the composer can make arbitrary certified sequences. */
 function authoredSuggestions(run: Run): { label: string; detail: string; operations: Operation[]; boundary: Maneuver["boundary"] }[] {
   const boss = run.room.family === "echo";
-  if (!run.room.solved && run.room.index >= 12 && run.room.goal === "evidence") return [
+  if (!run.room.solved && (run.campaign || run.room.index >= 12) && run.room.goal === "evidence") return [
     { label: "Recover the missing memory", detail: "Reach the witness seal and reveal what the dungeon hid.", operations: [{ verb: "REVEAL_EVIDENCE", target: "evidence" }], boundary: "none" },
     { label: "Free someone first", detail: "The memory is the goal. The captive can still become your responsibility.", operations: [...(run.room.light ? [{ verb: "EXTINGUISH_LIGHT" as const, target: "light" }] : []), { verb: "RELEASE", target: "captive" }], boundary: "free-target" },
     { label: "Close the report route", detail: "Recover the knowledge without returning it to the depths.", operations: [{ verb: "INTERRUPT_REPORT", target: "relay" }], boundary: "none" },

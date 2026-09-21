@@ -1,3 +1,4 @@
+import { reportsStart } from "./campaign";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Plan, Preview, Run } from "./types";
@@ -28,7 +29,7 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
     }
     if (run.room.solved) {
       step = 5; title = run.room.escaped ? "You left the room behind" : first ? "First room complete" : "Room complete";
-      body = run.room.index < 4 ? "Reach the stairs and choose “Go deeper”. What you taught Rook carries into the next room." : "You can move on now. An open report route lets surviving witnesses tell what they saw. Close it to protect your secret.";
+      body = run.room.index < reportsStart(run) ? "Reach the stairs and choose “Go deeper”. What you taught Rook carries into the next room." : "You can move on now. An open report route lets surviving witnesses tell what they saw. Close it to protect your secret.";
       action = "exit"; label = atExit ? "Continue to the next room" : "Show the way to the stairs";
       if (first && !run.room.escaped && canRemember && !run.relic.maneuvers.length) {
         step = 4; title = "The rescue can become your own ability";
@@ -66,7 +67,7 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
   return <section className={styles.playGuide} aria-label="Next step" data-testid="play-guide">
     <p className={styles.eyebrow}>{first ? `YOUR FIRST RESCUE · ${step} OF 5` : "NEXT STEP"}</p>
     <h3>{title}</h3><p>{worldText(body)}</p>
-    {run.room.index >= 4 && run.room.index < 6 && !plan && !run.activePlan && !run.room.solved && <p className={styles.guideWitness}>A witness can report what it sees. Turn on the Possibility Lens to see its sightlines and report route. {run.room.light ? "Extinguish the light to shorten its sightlines, or let it see what you want the dungeon to believe." : "The light is already out. Stay out of sight, or deliberately let it see what you want the dungeon to believe."}</p>}
+    {run.room.index >= reportsStart(run) && run.room.index < reportsStart(run) + 2 && !plan && !run.activePlan && !run.room.solved && <p className={styles.guideWitness}>A witness can report what it sees. Turn on the Possibility Lens to see its sightlines and report route. {run.room.light ? "Extinguish the light to shorten its sightlines, or let it see what you want the dungeon to believe." : "The light is already out. Stay out of sight, or deliberately let it see what you want the dungeon to believe."}</p>}
     {action && <button className={styles.primary} onClick={() => onAction(action!)}>{label} →</button>}
 
     {children}
