@@ -42,7 +42,7 @@ export function RoomScene({ run, lens, selected, plan, preview, onSelect, onTile
     });
   }
   const shortName = (e: Entity) => e.role === "player" ? "YOU" : e.role === "guardian" ? "GARY" : e.role === "captive" ? "MILO" : e.role === "distraction" ? "BELL" : e.role === "light" ? room.light ? "LIGHT" : "LIGHT OUT" : e.role === "cover" ? "COVER" : e.role === "exit" ? "EXIT" : e.role === "relay" ? "CONDUIT" : "SEAL";
-  const items = [...room.walls.map(at => ({ kind: "wall" as const, at, key: `wall-${at.x}-${at.y}` })), ...entities.map(e => ({ kind: "entity" as const, at: e, key: e.id }))].sort((a, b) => a.at.y - b.at.y || (a.kind === "wall" ? -1 : 1));
+  const items = [...room.walls.map(at => ({ kind: "wall" as const, at, key: `wall-${at.x}-${at.y}` })), ...entities.map(e => ({ kind: "entity" as const, at: e, key: e.id }))].sort((a, b) => a.at.y - b.at.y || Number(a.kind === "entity") - Number(b.kind === "entity") || a.at.x - b.at.x || a.key.localeCompare(b.key));
   return <div className={styles.room} data-testid="painted-room">
     <div className={styles.cameraTools}><span>{close ? "Drag to look around" : "Select someone or something in the room"}</span><button onClick={zoom} aria-pressed={close}>{close ? "Whole room" : "Closer view"}</button></div>
     <div ref={viewport} className={styles.viewport}>
