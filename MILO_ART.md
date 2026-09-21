@@ -10,6 +10,8 @@ The Echo boss now uses Delveworn's **existing The Chairman Below** artwork throu
 
 ## Milo artwork
 
+Published application commit `9cbb015` at https://delveworn.app in Vercel deployment `dpl_AHBfPAvycwtxDdJjxRRf9QrqgpXA` (https://delveworn-cqvn9xn7c-crypto-mickle.vercel.app). Local and production builds and TypeScript checks passed. Both public routes returned HTTP 200. Public HTML and the 15 loaded scripts contain the new Milo introduction, rescue message and Echo boss explanation. Both Milo PNGs and the existing Chairman Below WebP returned HTTP 200 and match their local files byte-for-byte.
+
 Verification: all 395 unit/integration tests passed, including historical-save compatibility, preservation of player-authored names, the new AI entity name and Echo identity. Eight browser cases passed on desktop Chromium and small-iPhone WebKit: the complete tutorial, controlled AI approval/cancellation, expedition rescue/reload, and artwork with movement hit targets. The browser checks verify Milo's loaded portrait, sprite, persistent name and bound-to-free status, and the Echo's existing Chairman Below image. Desktop and mobile screenshots of the introduction and boss scene were visually inspected. Focused lint passed. These checks made no new live AI-provider request.
 
 Mode: built-in image generation. Original transparent full-body sprite and a portrait edit preserving its identity. Both PNGs are 1254 × 1254.
