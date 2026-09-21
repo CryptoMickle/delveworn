@@ -15,6 +15,10 @@ This is a character-art and presentation release. Existing deterministic learnin
 
 All 394 unit/integration tests passed, including save/replay compatibility, preservation of quoted maneuver names and the provider persona contract. Eight browser cases passed on desktop Chromium and small-iPhone WebKit: complete tutorial, controlled AI response/cancellation, expedition rescue/reload, and painted art with correct movement targets. Rook's portrait loaded and was visible on both layouts; desktop and mobile screenshots were visually inspected. Focused lint and the production build passed. Browser AI responses were controlled; these checks made no new live provider request.
 
+## Publication
+
+Application commit `d6ddf72` was published to https://delveworn.app in Vercel deployment `dpl_A2uXXqnTHkQxXSoozurCmfaVJmha` (https://delveworn-b0ipms2de-crypto-mickle.vercel.app). The production build and TypeScript checks passed. Public verification returned HTTP 200 for both game routes and both PNGs; the tutorial HTML includes Rook's name, fairy identity, portrait and sprite. Both published PNGs match the local originals byte-for-byte.
+
 ## Full-body generation prompt
 
 Use case: stylized-concept.
