@@ -50,3 +50,9 @@ User-authorized real requests went through the production game's API with a sepa
 - The production tutorial returned HTTP 200 with the tutorial content present.
 
 These are API and deterministic replay checks of two live responses, not a new full browser walkthrough or evidence of general AI reliability. The four earlier browser cases cover the tutorial flow with controlled AI responses. No player save was changed by verification.
+
+## Rescue wording follow-up — 21 September 2026
+
+The prepared protect-and-release plan is now labelled “Protect and free the captive”; its earlier “Protect before you attack” label contradicted the rescue goal and did not describe its actual operations. The request instructions explain how room objects can create an opening and that attack practice comes in later lessons. This changes copy only.
+
+Application commit `8e1d1e6` is published in deployment `dpl_569ip829aNYAst5FkDSA1UL9W27W` (`https://delveworn-r2rqbh2t9-crypto-mickle.vercel.app`). All three existing tutorial engine tests, focused lint, the production build and TypeScript checks passed. The public tutorial returned HTTP 200; its loaded scripts contain both revised texts and no longer contain the misleading attack label. No new provider request was needed for this wording change.
