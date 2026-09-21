@@ -5,7 +5,7 @@ import type { Entity, Plan, Point, Preview, Run } from "./types";
 import { EntityArtwork } from "./art";
 import { entityName, guardianCast, isKevin, isMilo, isMiloEcho, isNell } from "./identities";
 import { canSee, distance, passable, pathTo, playerEntity } from "./world";
-import { roomCellSize, roomFootpoint, wallEdges } from "./room-projection";
+import { roomCellSize, roomEntityFootpoint, roomFootpoint, wallEdges } from "./room-projection";
 import styles from "./room-scene.module.css";
 
 type Props = { run: Run; lens: boolean; selected: string | null; plan: Plan | null; preview: Preview | null; onSelect: (id: string) => void; onTile: (at: Point) => void; onKey: (event: React.KeyboardEvent) => void; onConnect: (from: string, to: string) => void };
@@ -25,7 +25,7 @@ export function RoomScene({ run, lens, selected, plan, preview, onSelect, onTile
   }) : [];
   const painting = room.family === "archive" ? "archive-room-v1" : ["garden", "reservoir"].includes(room.family) ? "overgrown-room-v1" : ["tribunal", "echo"].includes(room.family) ? "echo-room-v1" : "milo-room-v1";
   const witnesses = entities.filter(e => ["guardian", "captive", "observer", "echo"].includes(e.role));
-  const point = (at: Point) => roomFootpoint(room, at);
+  const point = (at: Point) => "id" in at ? roomEntityFootpoint(room, at as Entity) : roomFootpoint(room, at);
   const points = (route: Point[]) => route.map(at => { const p = point(at); return `${p.x},${p.y}`; }).join(" ");
   const steps = preview?.steps ?? [];
   const moves = run.facts.filter(f => f.room === room.index && f.actor === "player" && f.operation?.verb === "MOVE").slice(-2);

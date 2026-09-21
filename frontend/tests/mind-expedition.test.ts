@@ -110,7 +110,7 @@ test("a complete legacy expedition preserves its historical Echo and resumes wit
     }
     historical = v3Transition(historical, command, entry.revision);
   }
-  assert.deepEqual(migrated, { ...historical, version: 5, rules: "mind-beneath-4", upgradedAt: historical.revision, refinedAt: historical.revision });
+  assert.deepEqual(migrated, { ...historical, version: 6, rules: "mind-beneath-5", balancedAt: historical.revision, balanceFromRoom: historical.room.index + 1, upgradedAt: historical.revision, refinedAt: historical.revision });
   const continued = transition(migrated, { type: "act", operation: { verb: "WAIT" } });
   assert.notEqual(continued, migrated);
   assert.deepEqual(decodeSave(JSON.stringify(envelope(continued))), continued);

@@ -266,3 +266,10 @@ Fase 1 er implementert og publisert som en sammenlignbar prototype. Fase 2 er im
 Fem eksterne spillertester er fortsatt ikke gjennomført. Brukerens godkjenning av retningen er grunnlaget for utrullingen; den er ikke dokumentasjon på at nye spillere forstår spillet bedre.
 
 Neste arbeid er fase 3: gi spilleren meningsfulle alternativer og la Rook følge opp spillerens valg. Deretter kommer den korte seksroms-ekspedisjonen. Ingen av disse fasene regnes som fullført av den visuelle oppgraderingen.
+
+
+## Oppfølging 22. september — fase 3
+
+Egne åpninger, beregnede avveininger, Rooks konkrete redningsminner og en lesbar rapportkjede er implementert. Se [arbeidsdokumentet for spillvalgene](LIVING_DUNGEON_SPILLVALG_2026-09-22.md) for regler, kontroller og publiseringsstatus. Gamle ekspedisjoner beholder vaktreglene i sitt nåværende rom; nye regler begynner ved neste rom.
+
+Eksterne spillertester og den kortere seksroms-ekspedisjonen gjenstår. Den tekniske leveransen alene oppfyller ikke kvalitetsmålet om at nye spillere kan forklare sine egne valg.

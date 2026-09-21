@@ -1,0 +1,20 @@
+.start h3 { margin: 8px 0 12px; font: 1.7rem/1.2 var(--font-cormorant), Georgia, serif; color: #eee5c9; }
+.start p, .comparisons p, .memory p, .trail p { color: #c7cdbb; line-height: 1.6; margin: 12px 0; }
+.eyebrow { font-size: 10px; letter-spacing: .13em; color: #c5bd8c; }
+.rule { padding: 12px; border-left: 2px solid #b8a66b; background: #ddd1a308; font-size: 13px; }
+.openings, .comparisons { display: grid; gap: 10px; }
+.openings button, .comparisons button, .memory button { text-align: left; display: grid; gap: 6px; width: 100%; padding: 14px; border: 1px solid #c4d0a32c; background: #18251e; color: #e7e9d4; cursor: pointer; border-radius: 3px; }
+.openings button:hover, .comparisons button:hover, .memory button:hover { background: #28382b; border-color: #b8cc9c; }
+.openings button:disabled { opacity: .5; cursor: not-allowed; }
+.openings span, .comparisons span, .comparisons small, .memory small { color: #bcc7b0; font-size: 13px; line-height: 1.5; }
+.comparisons em { color: #d2e8bb; font-style: normal; font-size: 13px; margin-top: 5px; }
+.link { background: none; color: #d3ddb9; border: 0; padding: 14px 0 0; text-decoration: underline; cursor: pointer; }
+.memory { border-top: 1px solid #c4d0a32c; margin-top: 18px; padding-top: 16px; }
+.memory label { display: grid; gap: 8px; font-size: 13px; color: #c7cdbb; margin: 16px 0; }
+.memory select { width: 100%; max-width: 100%; min-width: 0; background: #102018; border: 1px solid #c4d0a344; color: #e5ebd8; padding: 12px 8px; font-size: 13px; }
+.memory small { display: block; margin-top: 14px; }
+.trail article { border: 1px solid #c4d0a32c; padding: 16px; margin: 16px 0; }
+.trail ol { list-style: none; margin: 14px 0 0; padding: 0 0 0 16px; border-left: 2px solid #81967b; display: grid; gap: 18px; }
+.trail li { display: grid; gap: 5px; font-size: 14px; line-height: 1.5; }
+.trail li span { color: #bdc8b2; }
+.start button:focus-visible, .comparisons button:focus-visible, .memory button:focus-visible, .memory select:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }

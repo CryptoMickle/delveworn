@@ -16,11 +16,15 @@ async function commit(page: Page) {
   await expect(page.getByText("PLAN IN MOTION", { exact: true })).toBeVisible();
   await expect(page.getByText("PLAN IN MOTION", { exact: true })).not.toBeVisible({ timeout: 25000 });
 }
+async function preparedRescue(page: Page) {
+  await page.getByText("Need an example? Compare complete plans", { exact: true }).click();
+  await page.getByRole("button", { name: /01 Create a hidden opening/ }).click();
+}
 async function rescue(page: Page, learned: boolean) {
   if (learned) {
     await page.getByRole("tab", { name: "Rook", exact: true }).click();
     await page.getByRole("button", { name: "Use in this room ↗", exact: true }).click();
-  } else await page.getByRole("button", { name: /01 Create a hidden opening/ }).click();
+  } else await preparedRescue(page);
   await commit(page);
 }
 async function descend(page: Page, room: number) {
@@ -163,7 +167,9 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
   const guide = page.getByRole("region", { name: "Next step", exact: true });
   for (let turn = 0; turn < 16; turn++) {
     if (await guide.getByRole("heading", { name: "Room complete", exact: true }).isVisible()) break;
-    await guide.getByRole("button", { name: /^(Show a suggested plan|Show the way to the stairs|Preview a turn at the stairs) →$/ }).click();
+    const guided = guide.getByRole("button", { name: /^(Show the way to the stairs|Preview a turn at the stairs) →$/ });
+    if (await guided.isVisible()) await guided.click();
+    else { await page.getByText("Need an example? Compare complete plans", { exact: true }).click(); await page.getByRole("button", { name: /^01 / }).click(); }
     await commit(page);
   }
   await expect(guide.getByRole("heading", { name: "Room complete", exact: true })).toBeVisible();
@@ -174,7 +180,7 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
 
 test("removed and executed intentions never return when adding another action", async ({ page }) => {
   await begin(page);
-  await page.getByRole("button", { name: /01 Create a hidden opening/ }).click();
+  await preparedRescue(page);
   await page.getByRole("button", { name: "Remove step 2", exact: true }).click();
   await expect(page.getByRole("button", { name: /^Remove step/ })).toHaveCount(3);
   await page.getByLabel("Add an action from another object").selectOption("distraction");
@@ -232,7 +238,7 @@ test("painted art loads and floor hit targets still match movement", async ({ pa
   await expect(game).toHaveAttribute("data-revision", String(revision + 2));
   await page.locator('[data-entity="player"]').click();
   await expect(page.getByRole("heading", { name: "You", exact: true })).toBeVisible();
-  await page.getByRole("region", { name: "Next step", exact: true }).getByRole("button", { name: "Show a rescue plan →", exact: true }).click();
+  await preparedRescue(page);
   await expect(page.getByRole("button", { name: "Execute the plan →", exact: true })).toBeEnabled();
   await page.getByTestId("mind-board").screenshot({ path: testInfo.outputPath("painted-plan.png") });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -278,9 +284,10 @@ test("next-step guide carries a new player through rescue, memory, exit and corr
   test.setTimeout(90000);
   await begin(page);
   const guide = page.getByRole("region", { name: "Next step", exact: true });
-  await expect(guide.getByRole("heading", { name: "Preview a rescue", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How do we get Milo Wrongturn out?", exact: true })).toBeVisible();
   await expect(page.getByLabel("What are you trying to do?")).toBeVisible();
-  await guide.getByRole("button", { name: "Show a rescue plan →", exact: true }).click();
+  await page.getByRole("button", { name: /^Start with the light/ }).click();
+  await page.getByRole("button", { name: "Add freeing Milo Wrongturn →", exact: true }).click();
   await expect(guide.getByText("This is only a preview", { exact: true })).toBeVisible();
   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "0");
   await expect(page.getByLabel("Map key")).toHaveCount(0);
@@ -289,18 +296,18 @@ test("next-step guide carries a new player through rescue, memory, exit and corr
   await commit(page);
   await expect(guide).toContainText("The rescue can become your own ability");
   await page.reload();
-  await guide.getByRole("button", { name: "Remember “Quiet Mercy” →", exact: true }).click();
+  await page.getByRole("button", { name: "Remember this rescue →", exact: true }).click();
   await expect(guide).toContainText("First room complete");
   await guide.getByRole("button", { name: "Show the way to the stairs →", exact: true }).click();
   await commit(page);
   await guide.getByRole("button", { name: "Continue to the next room →", exact: true }).click();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-room", "1");
-  await guide.getByRole("button", { name: "Try your maneuver here →", exact: true }).click();
+  await page.getByRole("button", { name: "Adapt this rescue →", exact: true }).click();
   await commit(page);
   await descend(page, 1);
   await expect(guide).toContainText("Rook misunderstood");
   await guide.getByRole("button", { name: "Correct the lesson →", exact: true }).click();
-  await expect(guide).toContainText("Find a way through the room");
+  await expect(page.getByRole("region", { name: "Choose your first action" })).toBeVisible();
   await page.getByRole("button", { name: "How to play", exact: true }).click();
   await expect(page.getByRole("heading", { name: "One room. One plan. Who saw it?", exact: true })).toBeVisible();
   const revision = await page.getByTestId("mind-game").getAttribute("data-revision");
@@ -324,7 +331,7 @@ test("an existing Norwegian memory resumes its approved plan in English", async 
   await page.getByRole("button", { name: "Continue here", exact: true }).click();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", "4");
   await expect(page.getByText("Saved on this device", { exact: true })).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("delveworn:mind-beneath:v2")!).version)).toBe(5);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("delveworn:mind-beneath:v2")!).version)).toBe(6);
 });
 
 
@@ -341,7 +348,7 @@ test("choosing a local preview cancels an older AI future at the same world revi
   await page.getByLabel("What are you trying to do?").fill("Think of an opening.");
   await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
   await expect.poll(() => received).toBe(true);
-  await page.getByRole("button", { name: /01 Create a hidden opening/ }).click();
+  await preparedRescue(page);
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", "1");
   release!();
   await expect(page.getByRole("heading", { name: "Create a hidden opening", exact: true })).toBeVisible();

@@ -21,7 +21,7 @@ function oldPlan(): LegacyRun {
 }
 /** Compare everything causal, excluding authored prose and intentionally rebound journals. */
 export function mechanics(run: Run | LegacyRun): unknown {
-  const prose = new Set(["version", "rules", "upgradedAt", "refinedAt", "name", "title", "subtitle", "objective", "interpretation", "line", "text", "notice", "risks", "binding", "journal"]);
+  const prose = new Set(["version", "rules", "upgradedAt", "refinedAt", "balancedAt", "balanceFromRoom", "name", "title", "subtitle", "objective", "interpretation", "line", "text", "notice", "risks", "binding", "journal"]);
   return JSON.parse(JSON.stringify(run, (key, value) => prose.has(key) ? undefined : value));
 }
 
@@ -29,7 +29,7 @@ test("Norwegian v2 memory migrates mid-plan, keeps causal state and finishes in 
   let old = legacyTransition(oldPlan(), { type: "step" });
   const raw = JSON.stringify(oldSave(old));
   let migrated = decodeSave(raw)!;
-  assert.ok(migrated); assert.equal(migrated.version, 5);
+  assert.ok(migrated); assert.equal(migrated.version, 6);
   assert.equal(migrated.room.title, "A Voice in the Stone");
   assert.match(migrated.relic.line, /When someone is in danger/);
   assert.equal(migrated.activePlan?.plan.name, "A Possible Future");
@@ -86,14 +86,14 @@ test("a migrated save replaces the old format only on a successful persisted act
   assert.equal(values.get(SAVE_KEY), raw);
   const next = transition(migrated, { type: "step" });
   assert.equal(persist(storage, next, migrated.revision), "saved");
-  assert.equal(JSON.parse(values.get(SAVE_KEY)!).version, 5);
+  assert.equal(JSON.parse(values.get(SAVE_KEY)!).version, 6);
   assert.deepEqual(decodeSave(values.get(SAVE_KEY)!), next);
   assert.equal(persist(storage, migrated, migrated.revision), "conflict");
 });
 
 test("fresh English saves and legacy memories use distinct rule versions", () => {
   const fresh = createRun(1, "english");
-  assert.equal(envelope(fresh).rules, "mind-beneath-4");
+  assert.equal(envelope(fresh).rules, "mind-beneath-5");
   assert.deepEqual(decodeSave(JSON.stringify(envelope(fresh))), fresh);
   assert.equal(fresh.room.entities.find(e => e.id === "player")?.name, "You");
 });

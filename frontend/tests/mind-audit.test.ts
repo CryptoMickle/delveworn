@@ -96,7 +96,7 @@ test("version 3 history is preserved exactly across a version 4 upgrade and new 
   old = transitionV3(old, { type: "step" });
   const data = { version: 3, rules: "mind-beneath-2", seed: old.seed, runId: old.runId, revision: old.revision, journal: old.journal };
   const migrated = decodeSave(JSON.stringify({ ...data, checksum: hash(data) }))!;
-  assert.deepEqual(migrated, { ...old, version: 5, rules: "mind-beneath-4", upgradedAt: old.revision, refinedAt: old.revision });
+  assert.deepEqual(migrated, { ...old, version: 6, rules: "mind-beneath-5", balancedAt: old.revision, balanceFromRoom: old.room.index + 1, upgradedAt: old.revision, refinedAt: old.revision });
   const next = transition(migrated, { type: "step" }); assert.equal(next.activePlan, null);
   assert.deepEqual(decodeSave(JSON.stringify(envelope(next))), next);
   const save = envelope(next); save.upgradedAt = -1; const { checksum: _, ...invalid } = save; void _;

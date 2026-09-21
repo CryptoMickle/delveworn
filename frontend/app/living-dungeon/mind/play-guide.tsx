@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Plan, Preview, Run } from "./types";
+import { rescueName } from "./decisions";
 import { worldText } from "./identities";
 import { entity } from "./world";
 import styles from "./mind.module.css";
@@ -16,10 +17,10 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
   const first = run.room.index === 0, captive = entity(run.room, "captive");
   let step = 1, title = "Teach Rook a rule", body = "You are the adventurer in the burgundy cloak, beside Rook, the winged fairy. Free Milo Wrongturn, the cartographer, and reach the stairs. Start with a rule for Rook to follow.", action: Action | null = null, label = "";
   if (run.relic.principles.length) {
-    step = 2; title = first ? "Preview a rescue" : "Find a way through the room";
-    body = first ? `${run.room.light ? "The lantern is lit. You can put it out to shorten sightlines." : "The lantern is out. Darkness has shortened sightlines."} ${entity(run.room, "guardian")?.active ? "Choose a quiet rescue with a distraction, or protect Milo and open his chain." : "The guard is defeated. Reach Milo and open his chain."} Preview the consequences before choosing.` : run.room.objective;
-    action = "preview"; label = canReuse ? "Try your maneuver here" : first ? "Show a rescue plan" : "Show a suggested plan";
-    if (canReuse && !first) body = "A new room, the same intention. Rook can use your maneuver with different tools. Preview the new plan before you commit.";
+    step = 2; title = first ? "How do we get Milo out?" : "Find a way through the room";
+    body = "Select a person or object to choose your first action. You can combine actions, or ask Rook to interpret your own idea. Complete examples are available under ‘Need an example?’";
+    action = null;
+    if (canReuse && !first) body = "Rook remembers a rescue you made work. You can adapt that memory, or start a different approach with the objects here.";
     if (run.relic.misunderstanding) {
       title = "Rook misunderstood";
       body = "Rook protected the guard and left the captive waiting. Tell her the captive must actually go free. Your correction changes what she does next.";
@@ -31,8 +32,8 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
       action = "exit"; label = atExit ? "Continue to the next room" : "Show the way to the stairs";
       if (first && !run.room.escaped && canRemember && !run.relic.maneuvers.length) {
         step = 4; title = "The rescue can become your own ability";
-        body = "Milo is free. Remember these actions as “Quiet Mercy” so Rook can use the idea with different objects later. This costs no turn.";
-        action = "remember"; label = "Remember “Quiet Mercy”";
+        body = `Milo is free. Remember the actions you chose as “${rescueName(run)}” so Rook can adapt them later. This costs no turn.`;
+        action = null;
       }
     }
     if (run.room.goal === "escort" && captive?.freed && !run.room.solved) {
@@ -61,13 +62,13 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
     body = run.activePlan.interrupted ? `${run.activePlan.interrupted} What already happened stays. Make a new plan from where you are.` : auto ? "Watch your character on the floor. You can pause beside the board. Each step also gives enemies a turn." : "Choose “Continue here” to carry out the rest. Take as long as you like to read and think before continuing.";
     action = run.activePlan.interrupted ? "retry" : null; label = "Make a new plan";
   }
-  if (run.status === "fallen") return null;
+  if (run.status === "fallen" || run.relic.principles.length && !plan && !run.activePlan && !run.room.solved && !run.relic.misunderstanding && !action) return null;
   return <section className={styles.playGuide} aria-label="Next step" data-testid="play-guide">
     <p className={styles.eyebrow}>{first ? `YOUR FIRST RESCUE · ${step} OF 5` : "NEXT STEP"}</p>
     <h3>{title}</h3><p>{worldText(body)}</p>
     {run.room.index >= 4 && run.room.index < 6 && !plan && !run.activePlan && !run.room.solved && <p className={styles.guideWitness}>A witness can report what it sees. Turn on the Possibility Lens to see its sightlines and report route. {run.room.light ? "Extinguish the light to shorten its sightlines, or let it see what you want the dungeon to believe." : "The light is already out. Stay out of sight, or deliberately let it see what you want the dungeon to believe."}</p>}
     {action && <button className={styles.primary} onClick={() => onAction(action!)}>{label} →</button>}
-    {first && run.relic.principles.length > 0 && !run.room.solved && !plan && !run.activePlan && !run.relic.misunderstanding && <div className={styles.strategyChoices}><button onClick={() => onAction("shield")}>Protect Milo and free him<small>Spend energy on a shield. Compare who can see the rescue.</small></button><p>Or select objects in the room to build your own route, or tell Rook what matters to you.</p></div>}
+
     {children}
     {!run.activePlan && <small>You have time to think. The world advances one turn when you take an action. Examining is free.</small>}
   </section>;

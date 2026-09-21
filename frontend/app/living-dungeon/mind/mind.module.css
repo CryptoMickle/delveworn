@@ -367,7 +367,7 @@
 .tutorialInvite { padding-block: 8px; margin-bottom: 12px; }
 .acts { margin-bottom: 16px; }
 .layout { grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr); max-width: 1420px; gap: 24px; }
-.worldColumn { position: sticky; top: 12px; }
+.worldColumn { position: sticky; top: min(12px, calc(100dvh - var(--room-column-height, 850px) - 12px)); }
 .sideColumn > .boardInspector { background: #102018; border: 1px solid var(--line); margin-bottom: 14px; padding: 16px; }
 .sideColumn .playGuide { margin-top: 0; }
 .sideColumn .playGuide:has(+ .relicCard) { padding: 16px; }
@@ -391,3 +391,7 @@
   .roomHeading h2 { font-size: 24px; }
   .roomHeading { align-items: center; }
 }
+
+.reportSignal { width: 100%; display: grid; gap: 6px; margin-top: 12px; padding: 14px 16px; text-align: left; color: #e4d8bf; background: #251e2b; border: 1px solid #b59cbc55; border-radius: 3px; cursor: pointer; font-size: 13px; line-height: 1.5; }
+.reportSignal span { color: #c9bdcc; font-size: 12px; }
+.reportSignal:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }

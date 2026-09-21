@@ -7,7 +7,7 @@ import { buildRoom, byRole, canSee, distance, entity, equalPoint, lineOfSight, p
 const clone = <T,>(value: T): T => structuredClone(value);
 export function createRun(seed: number, runId: string): Run {
   const room = buildRoom(seed, 0, [], []);
-  const run: Run = { version: 5, rules: "mind-beneath-4", runId, seed: seed >>> 0, rng: seed >>> 0 || 1, revision: 0, tick: 0, room, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [], maneuvers: [], line: "I know the weight of your hand. Not why it trembles. What should I remember first?", misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [room.family], journal: [], activePlan: null, lastSequence: null, recentSteps: [], recentFacts: [], status: "playing", echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: "Teach the relic one principle. The words stay between you." };
+  const run: Run = { version: 6, rules: "mind-beneath-5", balanceFromRoom: 0, runId, seed: seed >>> 0, rng: seed >>> 0 || 1, revision: 0, tick: 0, room, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [], maneuvers: [], line: "I know the weight of your hand. Not why it trembles. What should I remember first?", misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [room.family], journal: [], activePlan: null, lastSequence: null, recentSteps: [], recentFacts: [], status: "playing", echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: "Teach the relic one principle. The words stay between you." };
   roomFact(run);
   return run;
 }
@@ -236,6 +236,10 @@ function environmentTurn(run: Run) {
   const p = playerEntity(run.room), guardian = entity(run.room, "guardian"), captive = entity(run.room, "captive"), relay = entity(run.room, "relay");
   for (const e of run.room.entities) if (e.protected > 0 && !e.freed) e.protected--;
   if (guardian?.active && guardian.hp > 0) {
+    // Existing saves keep the guard behaviour of their current room. New rooms
+    // respond to a visible intruder without requiring the player to attack first.
+    if (run.room.index >= run.balanceFromRoom && !run.room.solved && !guardian.distracted
+      && canSee(run.room, guardian, p, run.player.hiddenUntil >= run.tick)) run.room.alert = Math.max(2, run.room.alert);
     if (guardian.distracted > 0) {
       guardian.distracted--;
       if (guardian.goal) { const next = pathTo(run.room, guardian, guardian.goal, true)[0]; if (next) Object.assign(guardian, next); }

@@ -63,7 +63,7 @@ test("old version 4 actions replay unchanged while future inspection adopts the 
   old = transitionV4(old, { type: "commit", plan: { id: "old", name: "Already approved", binding: bindV4(old), boundary: "none", steps: [{ verb: "MOVE", at: { x: 2, y: 5 } }, { verb: "MOVE", at: { x: 2, y: 4 } }] } });
   old = transitionV4(old, { type: "step" });
   let migrated = decodeSave(JSON.stringify(envelopeV4(old)))!;
-  assert.deepEqual(migrated, { ...old, version: 5, rules: "mind-beneath-4", refinedAt: old.revision });
+  assert.deepEqual(migrated, { ...old, version: 6, rules: "mind-beneath-5", balancedAt: old.revision, balanceFromRoom: old.room.index + 1, refinedAt: old.revision });
   migrated = command(migrated, { type: "act", operation: { verb: "OBSERVE", target: "guardian" } });
   assert.deepEqual(migrated.activePlan, old.activePlan);
   migrated = command(migrated, { type: "step" });

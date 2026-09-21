@@ -44,7 +44,7 @@ test("the introduction follows the selected character or object", async ({ page 
   await expect(card).toBeInViewport();
   await expect(card).toHaveAttribute("data-inspected-id", "guardian");
   await expect(card.getByRole("heading", { name: "Gary · Goblin", exact: true })).toBeVisible();
-  await expect(card).toContainText("The guard can see nearby actions");
+  await expect(card).toContainText("The guard chases you when it can see you");
   await expect(card.locator("image")).toHaveAttribute("href", "/monsters/goblin-1-gary.webp");
   await expect(card.getByRole("img", { name: "Gary · Goblin", exact: true })).toBeVisible();
   await expect(card.getByText("Milo Wrongturn", { exact: true })).toHaveCount(0);
