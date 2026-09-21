@@ -1,0 +1,107 @@
+
+Running 12 tests using 1 worker
+
+(node:72183) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [android-chromium] › tests/e2e/living-dungeon-controls.spec.ts:3:5 › planning is the default; inspection preserves a preview and immediate actions require an explicit choice (3.1s)
+  ✓   2 [android-chromium] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (12.7s)
+  ✓   3 [android-chromium] › tests/e2e/mind-decisions.spec.ts:33:5 › direct rescue forecasts and spends health; complete examples stay optional (10.5s)
+  ✘   4 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (11.1s)
+(node:72298) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (35.8s)
+  ✓   6 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:210:5 › AI proposal requires approval; changing scenes discards a late reply (1.2s)
+(node:72377) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/living-dungeon-controls.spec.ts:3:5 › planning is the default; inspection preserves a preview and immediate actions require an explicit choice (2.8s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (9.5s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/mind-decisions.spec.ts:33:5 › direct rescue forecasts and spends health; complete examples stay optional (8.0s)
+  ✘  10 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (11.4s)
+(node:72468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (32.8s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:210:5 › AI proposal requires approval; changing scenes discards a late reply (1.9s)
+
+
+  1) [android-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('board-inspection')
+    Expected substring: "The guard can see nearby actions"
+    Received string:    "YOU SELECTEDGary · Goblin12/12 health. The guard chases you when it can see you and strikes for 3 health when beside you. Darkness shortens its sight; a distraction draws it away."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('board-inspection') with timeout 10000ms
+      - waiting for getByTestId('board-inspection')
+        24 × locator resolved to <section tabindex="-1" aria-live="polite" data-inspected-id="guardian" id="mind-selected-inspection" data-testid="board-inspection" aria-label="Selected character or object" class="mind-module__BM_rbW__selectedInspection">…</section>
+           - unexpected value "YOU SELECTEDGary · Goblin12/12 health. The guard chases you when it can see you and strikes for 3 health when beside you. Darkness shortens its sight; a distraction draws it away."
+
+
+      45 |   await expect(card).toHaveAttribute("data-inspected-id", "guardian");
+      46 |   await expect(card.getByRole("heading", { name: "Gary · Goblin", exact: true })).toBeVisible();
+    > 47 |   await expect(card).toContainText("The guard can see nearby actions");
+         |                      ^
+      48 |   await expect(card.locator("image")).toHaveAttribute("href", "/monsters/goblin-1-gary.webp");
+      49 |   await expect(card.getByRole("img", { name: "Gary · Goblin", exact: true })).toBeVisible();
+      50 |   await expect(card.getByText("Milo Wrongturn", { exact: true })).toHaveCount(0);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-tutorial.spec.ts:47:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-decisions-mobile/mind-tutorial-the-introduc-49810-elected-character-or-object-android-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-decisions-mobile/mind-tutorial-the-introduc-49810-elected-character-or-object-android-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-decisions-mobile/mind-tutorial-the-introduc-49810-elected-character-or-object-android-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-decisions-mobile/mind-tutorial-the-introduc-49810-elected-character-or-object-android-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('board-inspection')
+    Expected substring: "The guard can see nearby actions"
+    Received string:    "YOU SELECTEDGary · Goblin12/12 health. The guard chases you when it can see you and strikes for 3 health when beside you. Darkness shortens its sight; a distraction draws it away."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('board-inspection') with timeout 10000ms
+      - waiting for getByTestId('board-inspection')
+        24 × locator resolved to <section tabindex="-1" aria-live="polite" data-inspected-id="guardian" id="mind-selected-inspection" data-testid="board-inspection" aria-label="Selected character or object" class="mind-module__BM_rbW__selectedInspection">…</section>
+           - unexpected value "YOU SELECTEDGary · Goblin12/12 health. The guard chases you when it can see you and strikes for 3 health when beside you. Darkness shortens its sight; a distraction draws it away."
+
+
+      45 |   await expect(card).toHaveAttribute("data-inspected-id", "guardian");
+      46 |   await expect(card.getByRole("heading", { name: "Gary · Goblin", exact: true })).toBeVisible();
+    > 47 |   await expect(card).toContainText("The guard can see nearby actions");
+         |                      ^
+      48 |   await expect(card.locator("image")).toHaveAttribute("href", "/monsters/goblin-1-gary.webp");
+      49 |   await expect(card.getByRole("img", { name: "Gary · Goblin", exact: true })).toBeVisible();
+      50 |   await expect(card.getByText("Milo Wrongturn", { exact: true })).toHaveCount(0);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-tutorial.spec.ts:47:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-decisions-mobile/mind-tutorial-the-introduc-49810-elected-character-or-object-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-decisions-mobile/mind-tutorial-the-introduc-49810-elected-character-or-object-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-decisions-mobile/mind-tutorial-the-introduc-49810-elected-character-or-object-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-decisions-mobile/mind-tutorial-the-introduc-49810-elected-character-or-object-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [android-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object 
+    [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object 
+  10 passed (2.4m)

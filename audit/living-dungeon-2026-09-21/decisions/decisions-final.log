@@ -1,0 +1,17 @@
+
+Running 6 tests using 1 worker
+
+(node:73249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (10.0s)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-decisions.spec.ts:34:5 › direct rescue forecasts and spends health; complete examples stay optional (9.5s)
+(node:73291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [android-chromium] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (12.6s)
+  ✓  4 [android-chromium] › tests/e2e/mind-decisions.spec.ts:34:5 › direct rescue forecasts and spends health; complete examples stay optional (10.5s)
+(node:73336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (10.1s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/mind-decisions.spec.ts:34:5 › direct rescue forecasts and spends health; complete examples stay optional (8.5s)
+
+  6 passed (1.1m)

@@ -1,0 +1,68 @@
+
+Running 23 tests using 1 worker
+
+(node:72025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/living-dungeon-controls.spec.ts:3:5 › planning is the default; inspection preserves a preview and immediate actions require an explicit choice (2.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:38:5 › first lesson, visible future, physical rescue, custom maneuver and reload (23.9s)
+  ✓   3 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:60:5 › keyboard, mouse or touch target, mobile layout and reduced motion (1.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:80:5 › AI timeout/failure leaves immediate movement and authored plans available (9.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:90:5 › stale AI reply cannot replace a plan after the player moves (1.3s)
+  ✘   6 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:112:5 › full expedition: public Storm, private maneuver, corrected learning, Echo and continuation (2.0m)
+(node:72526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:181:5 › removed and executed intentions never return when adding another action (11.8s)
+  ✓   8 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:201:5 › editing pending AI words cancels the old reply and clarification preserves the draft (1.2s)
+  ✓   9 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:223:5 › painted art loads and floor hit targets still match movement (3.1s)
+  ✓  10 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:247:58 › Kevin's supplies favour changes the room and persists (1.7s)
+  ✓  11 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:247:58 › Kevin's silence favour changes the room and persists (1.6s)
+  ✓  12 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:274:5 › home and other mode links remain available (991ms)
+  ✓  13 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:283:5 › next-step guide carries a new player through rescue, memory, exit and correction (26.4s)
+  ✓  14 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:319:5 › an existing Norwegian memory resumes its approved plan in English (1.7s)
+  ✓  15 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:338:5 › choosing a local preview cancels an older AI future at the same world revision (9.6s)
+  ✓  16 [desktop-chromium] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (10.5s)
+  ✓  17 [desktop-chromium] › tests/e2e/mind-decisions.spec.ts:33:5 › direct rescue forecasts and spends health; complete examples stay optional (8.7s)
+  ✓  18 [desktop-chromium] › tests/e2e/mind-room-preview.spec.ts:14:5 › both room views execute the same rescue and preserve the saved expedition (19.0s)
+  ✓  19 [desktop-chromium] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (1.8s)
+  ✓  20 [desktop-chromium] › tests/e2e/mind-room-preview.spec.ts:77:5 › the AI path remains optional and an unavailable answer leaves the room playable (1.1s)
+  ✓  21 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (1.9s)
+  ✓  22 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (32.5s)
+  ✓  23 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:210:5 › AI proposal requires approval; changing scenes discards a late reply (1.3s)
+
+
+  1) [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:112:5 › full expedition: public Storm, private maneuver, corrected learning, Echo and continuation 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      127 |         await page.getByRole("button", { name: "ϟ Plan storm 4 energy", exact: true }).click();
+      128 |         const approve = page.getByRole("button", { name: "Execute the plan →", exact: true });
+    > 129 |         await expect.poll(async () => Number(await page.getByTestId("mind-game").getAttribute("data-revision")) > before || await approve.isVisible()).toBe(true);
+          |                                                                                                                                                        ^
+      130 |         if (await approve.isVisible()) await commit(page);
+      131 |       }
+      132 |     }
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:129:152
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/living-dungeon-full-expedi-dfc2b-rning-Echo-and-continuation-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/living-dungeon-full-expedi-dfc2b-rning-Echo-and-continuation-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/living-dungeon-full-expedi-dfc2b-rning-Echo-and-continuation-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/living-dungeon-full-expedi-dfc2b-rning-Echo-and-continuation-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:112:5 › full expedition: public Storm, private maneuver, corrected learning, Echo and continuation 
+  22 passed (5.0m)

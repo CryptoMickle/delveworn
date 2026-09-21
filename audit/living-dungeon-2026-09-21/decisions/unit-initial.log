@@ -1,0 +1,975 @@
+
+> frontend@0.1.0 test
+> node --import tsx --test tests/*.test.ts tests/*.test.tsx app/practice/*.test.ts app/challenge/*.test.ts
+
+✔ ISO challenge IDs use a Monday-to-Monday UTC window and stable seed (7.681375ms)
+✔ the same challenge and action trace reproduces the exact final state (7.473833ms)
+✔ a proof is replay verified, links to its challenge and rejects changed bytes (7.892334ms)
+✔ the published V1 week 38 replay fixture keeps its exact result and proof (2.729458ms)
+✔ illegal and post-completion actions are rejected instead of becoming a score (0.763292ms)
+✔ stored runs contain only the action trace and are rebuilt before use (0.379125ms)
+✔ V1 and V2 analytics markers count starts, returns and completions independently (0.179375ms)
+✔ challenge routes keep unversioned links on V1 and select V2 explicitly (0.964ms)
+✔ unsupported or repeated routing and proof values fail closed (0.086833ms)
+✔ the old First Descent only opens through its exact compatibility query (0.077208ms)
+✔ saved combat restores without any rewrite and an empty browser stays empty (5.576042ms)
+✔ old saves resume combat and keep already credited loot without rewriting (0.249542ms)
+✔ new rooms start with an approach and the grid phase follows loot, reward and recovery (0.28625ms)
+✔ a safe potion preserves held loot, its save and either loot resolution path (1.286041ms)
+✔ safe potion eligibility covers recovery but keeps the resolved boss reward choice blocking (2.508125ms)
+✔ walking past ordinary loot discards it and enters exactly once (1.015208ms)
+✔ a failed pass-by entry leaves held loot and game state untouched (0.906125ms)
+✔ walking past boss loot reveals the relic choice without entering (0.276417ms)
+✔ Practice game and held loot share one validated atomic save (0.463833ms)
+✔ a stale normal save cannot overwrite Practice progress changed by another tab (0.564375ms)
+✔ blocked localStorage getter, reads and writes fail safely (0.493125ms)
+✔ corrupt, oversized and newer-version saves remain untouched (0.310917ms)
+✔ storage rejects impossible health, inventory, phase and fractional values (1.226875ms)
+✔ storage checks relic ownership, copies, maximum HP and boss reward consistency (0.330459ms)
+✔ Practice continues beyond room 40; combat, camp, loot and ended snapshots restore (0.45125ms)
+✔ real engine transitions produce valid saves, including boss rewards after room 40 (37.257083ms)
+✔ the grid adapter preserves real endless engine progression through every artwork tier (107.010875ms)
+✔ potion feedback separates retaliation and actual net healing at the HP cap (0.336041ms)
+✔ Storm zero damage and lethal damage report their different consequences (0.326042ms)
+✔ room display stays on the cleared room through loot, shopping and a boss reward (0.064958ms)
+✔ Kevin receipt and loot show useful equipment consequences (0.205958ms)
+✔ shared results identify local, self-reported progress without proof or wallet claims (0.143542ms)
+✔ analytics URLs omit proof, referral, preview, and fragment details (3.155375ms)
+✔ analytics URLs omit practice continuation IDs (0.09825ms)
+✔ analytics event sanitizing preserves the event kind (0.674459ms)
+✔ frozen V1 mechanics and RNG retain their multi-seed release vectors (15.330083ms)
+✔ potion outcomes add healing before the max HP cap and use modified incoming damage (2.278708ms)
+✔ lethal reply risk requires both lethal incoming damage and a possible surviving enemy (0.369708ms)
+✔ the descent panel includes relic-modified incoming damage in the potion outcome (7.41925ms)
+✔ the shared action dock shows resulting HP and suppresses false lethal warnings on a guaranteed kill (0.571166ms)
+✔ the shared action dock can show a rules-engine supplied full potion retaliation (1.381625ms)
+✔ Somnia is the public default while RISE remains an explicit legacy selection (3.409458ms)
+✔ Somnia standard play describes MetaMask approval without sponsored or popup-free promises (1.463667ms)
+✔ Somnia session copy retains sponsored metadata and the active session's bundler details (0.2495ms)
+✔ the separate RISE build keeps its existing title and wallet-signed description (0.18475ms)
+✔ First Descent releases confirmed desktop combat immediately (1.147916ms)
+✔ touch combat keeps its tap guard and non-combat timing stays unchanged (0.24025ms)
+✔ enemy status keeps exact current and maximum HP visible through defeat (23.902875ms)
+✔ combat panel retains shared Practice vitals, engine ranges, and action order (30.65275ms)
+✔ potion control exposes stock, encounter limits, and every disabled reason (16.273458ms)
+✔ a resolved zero-damage exchange remains distinct from no exchange (4.250167ms)
+✔ a post-kill error report identifies the saved phase without changing or exposing the run (11.563625ms)
+✔ error reports handle blocked storage and remove preview-access tokens (0.3565ms)
+✔ weekly error reports summarize the V2 save without proofs, logs or private query values (4.942125ms)
+✔ an available save lock runs the guarded write (2.529208ms)
+✔ a held save lock returns immediately without writing (0.135084ms)
+✔ a busy save can be retried after the lock becomes available (0.120333ms)
+✔ an available lock preserves a compare-before-write conflict (0.093ms)
+✔ browsers without Web Locks still use compare-before-write storage (1.325208ms)
+✔ lock API failures make saving unavailable without rejecting (0.409667ms)
+✔ weekly saves acquire their own week-specific lock (0.167541ms)
+✔ weekly v2 uses the V1 ISO calendar window with its own stable seed (4.513334ms)
+✔ accepted descent actions are compactly traced and rejected actions preserve identity (1.386708ms)
+✔ a weekly run ends only after death or the boss loot and relic decisions resolve (3.814833ms)
+✔ the exact score formula charges combat turns rather than interaction actions (2.32575ms)
+✔ proofs rebuild the v2 run, reject schema and action tampering, and make v2 share URLs (21.835167ms)
+✔ weekly storage persists only replay inputs and rejects stale, malformed, or illegal saves (0.905375ms)
+✔ classic Practice/Weekly transitions and RNG retain pre-descent golden vectors (23.325041ms)
+✔ a descent starts exactly like the curated Practice engine with no relic or build (1.760292ms)
+✔ leaving floor loot forfeits its resources once and persists without changing combat randomness (2.660333ms)
+✔ walking to the door leaves loot and enters atomically without credit or duplicate entry (0.664ms)
+✔ safe potions preserve pending loot and its collect-or-leave balance without turns or randomness (0.860667ms)
+✔ Kevin trades against held inventory while floor loot remains pending (0.478333ms)
+✔ safe potion guards reject stale, full-health, empty-stock and unsafe-phase actions (0.141833ms)
+✔ enemy descriptions never alter Practice damage or replies (0.359583ms)
+✔ attack, storm, potion, encounters and RNG match the Practice engine through complete traces (23.750208ms)
+✔ every engine loot result waits for collection, survives reload, and applies exactly once (9.966583ms)
+✔ boss loot is collected before the original keep or equip relic choice (3.637583ms)
+✔ movement, invalid, and stale commands never spend a turn or random draw (0.334625ms)
+✔ death restores as death and cannot accept further commands (0.244875ms)
+✔ v2 storage preserves v1 previews and rejects stale or malformed saves (1.337792ms)
+✔ horizontal arrows move by geometry rather than DOM order (0.642125ms)
+✔ vertical arrows visit the full-width potion row and return to the previous attack column (0.291417ms)
+✔ an aligned shop control wins over a closer diagonal control (0.32775ms)
+✔ a nearest enabled row can be selected after callers filter a disabled control (0.373375ms)
+✔ directional boundaries preserve focus without wrapping to an unrelated action (0.325709ms)
+✔ moving horizontally clears the previous vertical lane (0.101833ms)
+✔ floor loot assets have actual transparent pixels, not a painted backdrop (97.764458ms)
+✔ pending walking is an explicit combat-only permission and never bypasses death or reward locks (1.87175ms)
+✔ a walk crosses a combat wait and its resolution without resetting its position (3.046083ms)
+✔ direction follows subpixel steps and reversals without turning at rest (0.553875ms)
+✔ held movement crosses the cleared doorway at normal and high frame rates (17.02725ms)
+✔ the room clock races animation frames against an 80ms fallback and ignores stale losers (3.072458ms)
+✔ the default animation clock keeps browser method receivers for starting and cancelling walks (0.289667ms)
+✔ static RAF timestamps still move continuously from input time and arrive once (0.688833ms)
+✔ fallback timers move gradually and finish when RAF stalls or is unavailable (0.704375ms)
+✔ interrupting and retargeting cancels both schedulers and stale callbacks cannot engage or collect (0.534291ms)
+✔ entering loot pickup distance automatically stops a walk and collects once (4.188833ms)
+✔ invalid movement points fail before consulting the scheduler (0.362709ms)
+✔ avatar turns with horizontal travel and preserves facing on vertical travel (0.078166ms)
+✔ held WASD moves from the first frame without waiting for key repeat and stops on release (1.150083ms)
+✔ held direction changes have no restart delay and diagonal movement keeps the same speed (0.127208ms)
+✔ opposite keys pause and resume the remaining direction immediately (0.092791ms)
+✔ held walking clamps delayed frames, survives missing RAF and stops once at an interaction (0.240584ms)
+✔ focus loss cancellation clears held keys and a fresh room can walk immediately (0.090708ms)
+✔ cosmetic loot positions vary by seed and room, stay reproducible and reachable across phone sizes (118.154958ms)
+✔ portrait camera enlarges characters while keeping walking, loot and the door reachable (2.489625ms)
+✔ mobile figures are more legible without clipping bosses or flattening tier growth (1.57575ms)
+✔ the same north-door tap approaches its living guard and enters only after clearing (0.267042ms)
+✔ floor taps find every centered monster and leave ordinary floor walkable (0.745792ms)
+✔ native pointer coordinates survive floor targeting and portrait bounds (0.279541ms)
+✔ walking cannot reach the guarded doorway but the cleared exit is reachable (0.112958ms)
+✔ a cleared door tap bypasses visible loot while the loot graphic remains collectible (0.105417ms)
+✔ Kevin taps approach the painted shop before or after floor loot pickup (0.530917ms)
+✔ Kevin's shop waits for both walks, cancels stale intent and opens once (0.736709ms)
+✔ the original Kevin figure enters eligible rooms as soon as loot drops (126.832958ms)
+✔ floor reward labels distinguish actual loot and boss pickup from an equipped relic (0.12325ms)
+✔ loot rooms expose both physical exits and no action buttons (22.842125ms)
+✔ a surviving monster visibly retaliates after attacks, storms and potions (8.470083ms)
+✔ transient hidden or invalid room measurements cannot replace the active camera (0.212ms)
+✔ an active relic exposes its name and equipped state without changing the loadout (8.514625ms)
+✔ a collected but unequipped relic is never presented as active (0.35575ms)
+✔ inspecting an equipped relic during combat keeps all equipment changes locked (1.185209ms)
+✔ ordinary room activation and explicit resume create only short cues with no scheduler (8.4585ms)
+✔ boss music matches the frozen Market Dungeon 16-bar note, tempo and synthesis trace (25.176917ms)
+✔ loading, scene actions, outcomes and boss snapshots never create audio before a player gesture (2.98275ms)
+✔ a confirmed scene action plays the original effect at the animation time after a click (1.54525ms)
+✔ late scene actions remain silent when hidden, muted or paused after losing focus (2.729042ms)
+✔ ordinary actions and confirmed rewards are short cues with no background scheduler (0.990916ms)
+✔ boss music starts once and cancels its scheduler and future notes on knockout (0.841709ms)
+✔ a stale scheduler callback cannot add voices or replace a new boss fight's timer (0.474ms)
+✔ a delayed scheduler skips missed beats instead of playing a burst of old music (3.139958ms)
+✔ victory stops boss notes before playing the confirmed result cue (0.419834ms)
+✔ death stops boss notes before playing the confirmed result cue (0.167916ms)
+✔ leaving focus cancels all sound and returning focus never resumes without another action (6.008375ms)
+✔ an external audio interruption stays paused until explicit resume (0.547167ms)
+✔ mute persists and changing preference from another tab never starts playback (0.432084ms)
+✔ a stored mute prevents context creation until the player enables sound (0.146875ms)
+✔ blocked storage and unavailable or throwing audio remain harmless to game actions (0.316166ms)
+✔ failed resume and a disappearing source device cannot reject or crash an action (0.563834ms)
+✔ a delayed resume cannot restart music after focus loss or destruction (0.577416ms)
+✔ a new explicit action can resume even when the previous resume promise was interrupted (0.554625ms)
+✔ gold rewards map to three stable stack silhouettes (0.517042ms)
+✔ each tier renders horizontal coin bands and the Delveworn face on every stack top (28.232ms)
+✔ empty rewards do not render a floor sprite (0.21575ms)
+✔ the inventory exposes safe healing and delegates one use to its existing authority (4.998042ms)
+✔ empty, full-health and pending inventory controls cannot invoke a potion action (1.039167ms)
+✔ competition ranks use 1,2,2,4 and the window contains top ten plus own neighbors (47.23825ms)
+✔ equal and lower submissions retain the first row while a higher best replaces it (0.270709ms)
+✔ nickname validation hides moderated names without storing the submitted text (0.969917ms)
+✔ guest identity is server-signed, HttpOnly, and a forged identity receives a new secret (34.954959ms)
+✔ route logic verifies v2 proofs, enforces current-week writes, and keeps archives readable (47.182167ms)
+✔ the same proof posted by two guests receives distinct opaque public row IDs (18.672042ms)
+✔ submission budgets reset rather than limiting lifetime attempts (0.177459ms)
+✔ production is honestly disabled without storage and a signing secret (0.374ms)
+✔ Redis REST keeps its token in the authorization header and rate limits atomically (0.35425ms)
+✔ Redis namespace configuration fails closed for invalid names without affecting the local store (0.3085ms)
+✔ the nonproduction file store persists replayed rows and atomically retains equal scores (21.323083ms)
+✔ the request contract normalizes prose and rejects unsupported or excessive input (1.485916ms)
+✔ the OpenAI request is stateless, tool-free, and constrained to eligible enum values (20.153708ms)
+✔ disabled or unconfigured AI returns the deterministic menu fallback without calling a provider (0.196833ms)
+✔ provider authorization fails closed before any paid model call (9.627125ms)
+✔ AI rate limits are isolated per address, globally capped, and unavailable without production storage (3.0835ms)
+✔ timeouts, provider limits, and malformed model output each produce a stable fallback (12.974958ms)
+✔ the route enforces same-origin JSON and never echoes raw player prose (8.55475ms)
+✔ Living Dungeon analytics emits the documented event name and closed property schema (4.131125ms)
+✔ Intent-to-World analytics accepts only canonical mechanical IDs (0.128375ms)
+✔ Living Dungeon analytics strips unknown, identifying and free-text properties at runtime (0.186791ms)
+✔ Living Dungeon analytics failures never throw or block gameplay (2.6125ms)
+✔ world-shape and plan contracts normalize prose and reject unbounded structures (1.4145ms)
+✔ reply bindings identify the exact normalized prose and authored context (0.234125ms)
+✔ both output schemas are strict and bounded entirely by authored identifiers (0.5565ms)
+✔ world shaping uses a stateless, tool-free Responses API request and accepts Norwegian equivalently (23.912917ms)
+✔ plan interpretation returns semantic IDs only and generates no mechanics (0.569334ms)
+✔ provider failures return complete authored fallbacks without calling the provider when disabled (0.369166ms)
+✔ provider authorization fails closed before any paid model call (7.179166ms)
+✔ shape and plan routes enforce same-origin bounded JSON and never echo player prose (15.471167ms)
+✔ Witness Gate is one bounded scene with three premises and four authored methods per premise (1.125417ms)
+✔ untrusted semantic output accepts only the exact bounded ID shape (0.520541ms)
+✔ state validation and digest are strict, stable under set ordering, and sensitive to mechanics (15.66925ms)
+✔ all twelve authored manoeuvres compile to canonical revision-bound plans and exact bilingual previews (6.65025ms)
+✔ the compiler enforces player boundaries before producing a plan (0.839333ms)
+✔ Risk pays persistent HP while leaving ordinary combat Storm available (0.9425ms)
+✔ the compiler rejects mismatched premises, invented combinations, invisible objects and unaffordable costs (0.604416ms)
+✔ dry-run exposes exact cost, aptitude-adjusted risk, observer and belief without mutating state (0.668292ms)
+✔ canonical validation rejects stale state and every form of mechanical plan tampering (3.536291ms)
+✔ resolution is deterministic, pays engine-authored costs, records only observed method and advances state once (2.261209ms)
+✔ both success and setback descriptions are deterministic and update different authoritative facts (1.662959ms)
+✔ semantic context exposes only currently affordable authored combinations (2.019125ms)
+✔ active promise summary is compact and action warnings appear before the breach (0.530875ms)
+✔ boss explanations name the witness, observation and resulting preparation (0.170375ms)
+✔ the first-room intent is a canonical save fact while normal combat remains available (2.654125ms)
+✔ a canonical improvisation pays exact costs and can nonlethally bypass the warmup (27.92625ms)
+✔ an improvisation setback starts combat and its witnessed method can shape the later boss belief (40.749625ms)
+✔ improvisation plans are revision-bound and save validation rejects altered outcomes (2.723709ms)
+✔ Pact V0 catalogue builds every legal combination deterministically and rejects cost-free sacrifices (2.015125ms)
+✔ offers are revision-bound and accepted pacts have deterministic, finite boon state (1.221459ms)
+✔ negotiation permits one revision and rejects repeated attempts without changing state (0.21275ms)
+✔ the one AI clarification is canonical, survives reload, and cannot be repeated (0.34275ms)
+✔ requesting an interpreted revision clears the stale revision-bound offer (0.437042ms)
+✔ the engine persists the actual critical result even when lethal damage is capped (0.273792ms)
+✔ automatic healing keeps the promise while a voluntary breach is confirmed and applied exactly once (0.569958ms)
+✔ a camp Bandage is both a purchase and voluntary healing for the relevant promise (1.076625ms)
+✔ a surviving witness creates a bounded belief, a visible boss clue, and a replayable completion (1.144459ms)
+✔ defeating the witness leaves facts intact but gives the boss no invented knowledge (0.378292ms)
+✔ the witness carries one bounded observation rather than omniscient combat history (0.232125ms)
+✔ combat preview includes the next boss boon and healing-pressure retaliation (2.192167ms)
+✔ a late breach still creates the disclosed boss debt after every opening boon use is spent (0.831666ms)
+✔ fact ledgers are append-only and conflicting reuse of an event ID is rejected (0.361875ms)
+✔ Living Dungeon storage restores canonical state, rejects stale writers, and preserves corrupt data (1.505584ms)
+✔ the shared Web Lock keeps a busy tab from entering the Living Dungeon compare-and-write section (0.352292ms)
+✔ merchant-stop loot keeps the whole painted reward clear on desktop and portrait floors (225.798125ms)
+✔ rooms without Kevin retain their exact seeded loot positions (3.933ms)
+✔ known collisions are displaced and the deterministic narrow-floor fallback stays safe (1.175417ms)
+✔ Kevin faces the wagon, turns it, pushes it to the wall, then faces into the room (5.614041ms)
+✔ scaled journeys preserve the same parking geometry and stage progress after a resize (5.071584ms)
+✔ the journey announces arrival only after the push and cancellation stops all work (0.408166ms)
+✔ a resumed journey starts at the matching resized stage instead of replaying entry (0.1325ms)
+✔ Kevin's shop keeps the complete mirrored painting while restoring readable sign art (12.878084ms)
+✔ the unturned shop painting remains available without sign reconstruction (0.709458ms)
+✔ server allows a bounded planning deadline and clients wait longer (0.608666ms)
+✔ provider receives strict bounded operations, existing server model and store:false (56.410833ms)
+✔ semantic cache rebinds a response to a new request without reusing its generation (30.037292ms)
+✔ timeout, unavailable rate store, malformed output and excessive output fall back without changing the run (181.716333ms)
+✔ server replay validates bindings, origin, type, arbitrary resource writes and malformed saves (11.493167ms)
+✔ a valid reply becomes unusable after movement or superseding generation (5.418417ms)
+✔ AI clarification explains the conflicting goal without claiming a service outage (7.279167ms)
+✔ a rejected plan returns the engine's reason and never caches it as executable (20.1845ms)
+✔ rate limiting and timeout explain retry while provider errors remain generic (0.317833ms)
+✔ the director's entire provider input is independent of private teaching and actor state (3.972583ms)
+✔ AI session and save limits explain the restriction; long valid journals are not cut off at 2000 (2.053917ms)
+✔ facts snapshot coordinates and sources instead of retaining live world objects (1.972708ms)
+✔ props cannot witness forgery; seeing forgery is evidence of cunning, never Storm (1.383792ms)
+✔ hidden player does not hide a relic action at another visible location (0.20775ms)
+✔ an interrupted report can be retold from surviving memory (0.361417ms)
+✔ interrupting reports requires an unobstructed line of sight (1.125791ms)
+✔ a captive dying does not complete rescue or evidence objectives (2.165916ms)
+✔ retreating from an Echo does not claim victory (7.451958ms)
+✔ revealing the same recovered memory cannot replenish energy repeatedly (0.92775ms)
+✔ recovery preserves dead people, broken objects, chosen room and fulfilled favors (1.422375ms)
+✔ hazards produce durable damage facts and the relic cannot revive a fallen player (0.661458ms)
+✔ combat sequences have a savable boundary; walking alone is not a maneuver (0.528375ms)
+✔ generalization preserves required objects and does not turn concealment into rescue (3.168875ms)
+✖ version 3 history is preserved exactly across a version 4 upgrade and new actions (47.051625ms)
+✔ Rook's presentation preserves saved identities and player-authored maneuver names (3.057709ms)
+✔ Milo's public identity maps old saves, witnesses and his echo without rewriting historical world names (1606.924625ms)
+✔ Kevin's rescue funds real help with causal evidence, once per chamber, and survives reload (272.991708ms)
+✔ complete first expedition, all three mechanical chills, continued floors and exact save replay (2068.749541ms)
+✔ quiet expedition and costly public identity create mechanically different echoes (1598.224292ms)
+✔ scenario grammar continues through several Echoes without repeating recent families (3129.296ms)
+✖ a complete legacy expedition preserves its historical Echo and resumes with current rules (1971.814458ms)
+✔ one engine drives plans and direct actions, with exact causal preview (26.054833ms)
+✔ personal maneuver is derived from successful actions and rebinds to different objects (25.890708ms)
+✔ a correction changes the interpretation and removes the mistaken shield (0.2555ms)
+✔ destroyed objects interrupt a sealed plan without rewriting its next step (0.405209ms)
+✔ old revisions and context bindings cannot commit new plans (0.417875ms)
+✔ replay and resume reproduce facts, RNG, beliefs and pending execution exactly (18.468709ms)
+✔ cross-tab saves reject overwriting a newer revision and preserve invalid data (0.661ms)
+✔ an enemy physically destroys a planned object and interrupts the next sealed step (1.308583ms)
+✔ correcting applicability changes the relic's actual priority; override spends trust and energy (3.659542ms)
+✔ a relationship repays a traceable favor as a physical change, once per chamber (13.414042ms)
+✖ Norwegian v2 memory migrates mid-plan, keeps causal state and finishes in English (23.5345ms)
+✖ migration preserves player names, examples, corrections, relationships and next-room play (28.755625ms)
+✔ legacy migration rejects stale or forged plans even with a recomputed checksum (40.299833ms)
+✖ a migrated save replaces the old format only on a successful persisted action (12.615041ms)
+✖ fresh English saves and legacy memories use distinct rule versions (1.093958ms)
+✔ walking to the stairs preserves the rescue Rook can remember, including after reload (48.838333ms)
+✔ free inspection preserves an approved plan and its cursor, before and after reload (6.615875ms)
+✖ old version 4 actions replay unchanged while future inspection adopts the repaired rules (28.958416ms)
+✔ Rook does not invent a merciful rescue after the player killed both guards (37.452292ms)
+✔ room trace turn numbers agree with the room display after descending (2.667667ms)
+✔ retreating does not teach a rescue, and correcting another principle leaves the actual mistake visible (92.254375ms)
+✔ plans exceeding either action or walking limits are rejected before any execution (19.225084ms)
+✔ a walking forecast names Rook's autonomous energy use instead of charging walking (95.57125ms)
+✔ inspection and consequences describe the actual selected actor and current state (19.195291ms)
+✔ named captives retain live health, protection and deadline information (2.039459ms)
+✔ painted floor hits round-trip every playable cell including the room edges (4.099542ms)
+✔ Milo's partition is one continuous barrier with no internal end faces (0.198042ms)
+✔ all room variants keep people and interactive objects on reachable floor (154.98325ms)
+✔ private teaching is a fact but cannot enter observations, reports or antagonist projection (2.906125ms)
+✔ walls, darkness, distraction and hidden actions have explicit visibility boundaries (0.366916ms)
+✔ facts, observations and local beliefs do not become dungeon knowledge before report delivery (1.437041ms)
+✔ intercepted reports never reach the mind (0.557833ms)
+✔ costly consistent public identity creates counters; mixed noise and cheap traces do not (2.705458ms)
+✔ two observed playstyles physically change later arenas (0.91075ms)
+✔ tutorial rescue approach 1 reaches a replayable correction and both information outcomes (345.031208ms)
+✔ tutorial rescue approach 2 reaches a replayable correction and both information outcomes (338.220625ms)
+✔ the Echo example's defense comes from corroborated reports and changes actual damage (2005.189958ms)
+✔ a fresh combat briefly shows the detailed original monster illustration (9.024584ms)
+✔ expanded artwork and the floor parchment share the same field-note title and description (1.02775ms)
+✔ floor notes and expanded artwork expose separate responsive surfaces (0.991458ms)
+✔ reloads after a combat action stay collapsed but keep an optional health-linked view (0.536834ms)
+✔ combat actions and even a killing hit do not shorten the timed illustration (0.591083ms)
+✔ close and automatic timeout share the nonblocking dismiss behavior (2.004ms)
+✔ the automatic timer dismisses after two seconds and cleans up when closed or unmounted (0.361625ms)
+✔ the automatic timer waits until the original art loads or errors (0.276542ms)
+✔ the reveal renders nothing outside a live fight (0.379875ms)
+✔ monster speech is deterministic, direct persona dialogue selected from combat context (3.2ms)
+✔ every named monster has multiple concise original lines without duplicate punchlines (0.697958ms)
+✔ all reaction decks exhaust before repeating, even when turn and cue counters advance together (5.471334ms)
+✔ persona greetings rotate across rooms and new component sessions in the same visit (0.692541ms)
+✔ cue cleanup and repeated confirmed-state renders keep the same utterance and timer identity (0.444916ms)
+✔ SSR and unused initial sessions never consume browser dialogue history (5.469ms)
+✔ each fight has at most one opening and one reaction without spending suppressed deck lines (0.243167ms)
+✔ a queued reaction expires after its own full reading time and death cancels it (0.096709ms)
+✔ killing blows and postcombat stay silent (0.466ms)
+✔ the shared room overlay keeps monster field notes and replaces dungeon remarks (6.865417ms)
+✔ canonical events keep one deepest run per gameplay account and share tie ranks (4.408ms)
+✔ a later room spawn proves the previous clear and the player window adds nearby rows (2.09125ms)
+✔ the source reads only finalized indexed logs and decodes spawn and victory events (28.081209ms)
+✔ combat animation and audio wait for VRF, including interrupted-confirmation recovery (2.271709ms)
+✔ confirmed scene sounds distinguish critical, boss kill, revive, death and safe healing (0.345417ms)
+✔ confirmed kills expose optional floor loot without changing credited resources (0.732125ms)
+✔ safe potion use is limited to confirmed cleared-room phases and preserves pending loot (0.328292ms)
+✔ a door pass enters after ordinary floor loot only when the transition confirms (0.347708ms)
+✔ a boss-loot door pass reveals the confirmed relic decision without entering (0.243583ms)
+✔ confirmed start and room entry require a local approach and reset stale loot (0.323917ms)
+✔ a canonical mid-fight reload resumes combat and pending state blocks local actions (0.270417ms)
+✔ presentation scope follows wallet ticket generation, mode, and acting player (0.370084ms)
+✔ V4 reload restores pending floor loot entirely from the canonical snapshot (0.434209ms)
+✔ V4 collect changes the floor only after a confirmed snapshot settles it (0.297166ms)
+✔ V4 safe potion confirmation preserves canonical pending loot (0.214125ms)
+✔ V4 door bypass is atomic for ordinary rooms and confirmed discard gates boss relics (0.209291ms)
+✔ delayed inclusion remains locked until canonical state changes (1.776959ms)
+✔ delayed loot settlement survives a waiter error before inclusion (0.371292ms)
+✔ only explicit wallet rejection skips ambiguous-submission recovery (0.579416ms)
+✔ V4 parser preserves the nested V3 snapshot and normalizes pending loot (1.351042ms)
+✔ only deterministic selector absence may fall back from an unproven V4 probe (0.347875ms)
+✔ a fresh transport or decode failure cannot downgrade V4 to a legacy snapshot (0.117292ms)
+✔ a V4 proof from either reader prevents the other from downgrading (0.109041ms)
+✔ V4 capability evidence is isolated by chain and contract address (0.108916ms)
+✔ missing-selector evidence requires the expected execution error and absent dispatcher selector (0.766583ms)
+✔ Somnia's generic empty revert permits legacy fallback only with absent-selector proof (1.2965ms)
+✔ genuine revert reasons, custom errors, nonempty data and transport errors cannot imply a missing selector (2.641625ms)
+✔ the V4 ABI keeps the exact nested V3 and pending-loot tuple order (0.15525ms)
+✔ the frontend ABI includes the finalized core custom errors (0.144541ms)
+✔ old RISE grants cannot use new loot selectors while new grants can (0.227625ms)
+✔ a pending potion reserves inventory space until it is collected or left (0.087167ms)
+✔ a receipt timeout after inclusion recovers the settled canonical loot (0.421125ms)
+✔ a rejected loot send keeps canonical pending loot visible (0.3565ms)
+✔ a late old same-kind event cannot resolve an unchanged new action (0.508375ms)
+✔ VRF completion requires an observed request or changed confirmed state (0.083375ms)
+✔ landed room entry stays submitted when receipt transport fails (0.079584ms)
+✔ a connected standard player can choose popup-free play with explicit progress-preservation copy (7.390916ms)
+✔ disabled Somnia sessions and active session modes expose only their applicable wallet actions (0.844708ms)
+✔ pending gameplay or session work disables wallet controls and suppresses callbacks (0.695417ms)
+✔ only a settled room-10 descent produces an immutable handoff (2.196584ms)
+✔ a Weekly handoff carries only the validated analytics identity (0.160542ms)
+✔ an empty Practice save imports Room 11 once and keeps the earned state (0.901334ms)
+✔ an equipped Weekly relic stays equipped in Room 11 and after Practice restore (0.339416ms)
+✔ a repeated handoff resumes advanced Practice instead of regenerating Room 11 (0.373625ms)
+✔ an existing Practice run requires explicit replacement and stale confirmation cannot overwrite it (0.413625ms)
+✔ a busy cross-tab lock does not run the import operation (0.175ms)
+✔ ordinary Practice saves use the same non-waiting lock as imports (0.096666ms)
+✔ the continuation control renders only for a completed eligible descent (6.576167ms)
+✔ Practice collect/leave flows restore valid saves after every transition across 100 seeded runs (554.742042ms)
+ℹ {"runs":100,"actions":6046,"collected":881,"skipped":293,"deaths":100,"deepest":27,"validSaveRestores":10999}
+✔ Practice personal best records only completed runs and never lowers the record (2.474958ms)
+✔ Practice personal best rejects corrupt data without replacing it (0.303625ms)
+✔ room actors paint north-to-south with stable ties and identities (1.010083ms)
+✔ all 16 original monster paintings have a matching available room (1.586958ms)
+✔ room backgrounds follow the same tier boundaries as the monster illustration (0.362333ms)
+✔ the real scene renders every themed room on the same fixed floor geometry (41.647833ms)
+✔ attacks and victory keep the matching tier room through loot and recovery (9.509667ms)
+✔ run card distinguishes room reached from defeated enemies and preserves caller totals (63.777167ms)
+✔ Practice export always contains its trust boundary and supports endless rooms (0.205375ms)
+✔ Onchain export uses supplied network without inventing proof or network identity (0.121125ms)
+✔ invalid counts are shown as unavailable rather than invented results (0.117834ms)
+✔ result copying preserves the caller's exact mode and evidence limitations (2.070833ms)
+✔ clipboard getter failure and rejected write both select fallback without throwing (0.371667ms)
+✔ Shannon requires explicit activation and a public Thirdweb client ID for sponsored session keys (719.702542ms)
+✔ activating Shannon does not change the separate RISE provider or its wallet policy (13.731709ms)
+✔ the boss room remains cleared through its reward instead of selecting the next tier (26.542ms)
+✔ health, supplies and equipment stay present after combat potion tracking ends (5.905334ms)
+✔ the dock shows current health beside potion consequences and disables every action while pending (5.249458ms)
+✔ safe recovery potions remain in arrow and Enter navigation without a letter shortcut (1.572833ms)
+✔ battle keeps confirmed enemy status, artwork, log and supplied actions in one shared encounter (9.223958ms)
+✔ disabled potion controls explain full health, missing stock and encounter limits (4.052917ms)
+✔ entry keeps the trust boundary visible while technical proof details are optional (3.333ms)
+✔ RISE defaults to the new domain while Somnia keeps its separate canonical origin (1.304709ms)
+✔ an explicit public site URL is normalized and invalid non-web origins fail (0.754959ms)
+✔ shared Practice results point at the configured canonical deployment (0.590334ms)
+✔ session creation approves only the dungeon for eight hours, then verifies before using the temporary signer (106.807292ms)
+✔ changed owners, rejected approvals and unsafe granted permissions never produce a usable session (73.982458ms)
+✔ restoration revalidates onchain permissions without requesting the owner's wallet (27.668917ms)
+✔ restoration rejects expired, revoked, administrative or broadened permissions before connecting (131.392709ms)
+✔ session sends use the temporary signer, fixed dungeon and zero value, then wait for inclusion (25.222916ms)
+✔ preparation, bundler and reverted-operation failures propagate and restore fetch instrumentation (27.215667ms)
+✔ revocation reconnects the matching owner and removes only the recorded signer from its smart account (31.969125ms)
+✔ Somnia records survive reload while owner, contract and deployment scopes stay isolated (128.503625ms)
+✔ corrupt, expired, wrong-owner and wrong-contract records are discarded with their session mode (10.681458ms)
+✔ clearing a session removes its key and mode without deleting another owner's record (17.100292ms)
+✔ higher dungeon tiers use the established Practice personas in tier order (2.2385ms)
+✔ higher-tier entries point at the original WebP assets with their real dimensions (18.189334ms)
+✔ manual crops and outlines stay inside each source without falling back to a background box (2.905291ms)
+✔ Gary's Supervisor has transparent space around the complete room sprite (49.416708ms)
+✔ the repaired Supervisor uses its own frame without the old crown mask (10.010334ms)
+✔ every ten-room tier increases monster size without outgrowing the doorway (2.315125ms)
+✔ zombie growth is clearly visible and tier one stays smaller than the player (0.295292ms)
+✔ wrapped user rejection gets a retryable message without fake confirmation (1.115167ms)
+✔ insufficient funds and network mismatch have actionable copy (0.23925ms)
+✔ cyclic or untrusted error causes are bounded and never render raw markup (0.120917ms)
+✔ a delayed standard-player read cannot replace a newly selected popup-free player (0.683875ms)
+✔ returning to standard play invalidates an unfinished session restore even for the same owner (0.152959ms)
+✔ an older rejected restore cannot clear a newer session for the same owner and mode (0.324542ms)
+✔ account changes, disconnect and reconnect invalidate old tickets without accepting forged copies (0.369458ms)
+✔ friend target survives reload as a reverified proof, scoped by week and version (12.356333ms)
+✔ personal best keeps better results and retains the first equal score (10.251292ms)
+✔ blocked progress storage never prevents verified result, target, or sharing (17.691ms)
+✔ referral attribution survives only for the verified shared run (4.829375ms)
+ℹ tests 409
+ℹ suites 0
+ℹ pass 402
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10714.399625
+
+✖ failing tests:
+
+test at tests/mind-audit.test.ts:2:8895
+✖ version 3 history is preserved exactly across a version 4 upgrade and new actions (47.051625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      activePlan: {
+        cursor: 1,
+        facts: [
+          'v3-save:f2'
+  ...
+      },
+  +   balanceFromRoom: 1,
+  +   balancedAt: 3,
+      beliefs: [],
+      chills: {
+        divergence: null,
+        mistaken: null,
+        understood: null
+  ...
+      },
+  +   rules: 'mind-beneath-5',
+  -   rules: 'mind-beneath-4',
+      runId: 'v3-save',
+      scars: [],
+      seed: 12,
+      status: 'playing',
+      tick: 1,
+      upgradedAt: 3,
+  +   version: 6
+  -   version: 5
+    }
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-audit.test.ts:99:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { version: 6, rules: 'mind-beneath-5', runId: 'v3-save', seed: 12, rng: 12, revision: 3, tick: 1, room: { id: 'chamber-0', index: 0, act: 0, family: 'bell', goal: 'rescue', title: 'A Voice in the Stone', subtitle: '“I was part of what waits beneath us. Teach me another way.”', objective: 'Free the captive. Decide who gets to tell the story.', width: 11, height: 9, walls: [Array], shadows: [Array], hazards: [], entities: [Array], turn: 1, solved: false, escaped: false, light: true, alert: 0, reportDelay: 999, components: [], adaptation: null, adaptationSources: [], inspected: [], captiveDeadline: 0, disruptionUntil: 0 }, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [Array], maneuvers: [], line: 'When someone is in danger, I go to them. Even if you have to wait.', misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [ [Object], [Object], [Object] ], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [ 'bell' ], journal: [ [Object], [Object], [Object] ], activePlan: { plan: [Object], cursor: 1, startedAt: 0, facts: [Array], interrupted: null }, lastSequence: null, recentSteps: [ [Object] ], recentFacts: [ 'v3-save:f2' ], status: 'playing', echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: 'Moved one tile.', upgradedAt: 3, refinedAt: 3, balancedAt: 3, balanceFromRoom: 1 },
+    expected: { version: 5, rules: 'mind-beneath-4', runId: 'v3-save', seed: 12, rng: 12, revision: 3, tick: 1, room: { id: 'chamber-0', index: 0, act: 0, family: 'bell', goal: 'rescue', title: 'A Voice in the Stone', subtitle: '“I was part of what waits beneath us. Teach me another way.”', objective: 'Free the captive. Decide who gets to tell the story.', width: 11, height: 9, walls: [Array], shadows: [Array], hazards: [], entities: [Array], turn: 1, solved: false, escaped: false, light: true, alert: 0, reportDelay: 999, components: [], adaptation: null, adaptationSources: [], inspected: [], captiveDeadline: 0, disruptionUntil: 0 }, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [Array], maneuvers: [], line: 'When someone is in danger, I go to them. Even if you have to wait.', misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [ [Object], [Object], [Object] ], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [ 'bell' ], journal: [ [Object], [Object], [Object] ], activePlan: { plan: [Object], cursor: 1, startedAt: 0, facts: [Array], interrupted: null }, lastSequence: null, recentSteps: [ [Object] ], recentFacts: [ 'v3-save:f2' ], status: 'playing', echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: 'Moved one tile.', upgradedAt: 3, refinedAt: 3 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mind-expedition.test.ts:2:6421
+✖ a complete legacy expedition preserves its historical Echo and resumes with current rules (1971.814458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      activePlan: null,
+  +   balanceFromRoom: 15,
+  +   balancedAt: 363,
+      beliefs: [
+        {
+          claim: 'cunning',
+          confidence: 0.5599999999999999,
+          evidence: [
+  ...
+      },
+  +   rules: 'mind-beneath-5',
+  -   rules: 'mind-beneath-4',
+      runId: 'expedition-public-storm',
+      scars: [],
+      seed: 812,
+      status: 'playing',
+      tick: 305,
+      upgradedAt: 363,
+  +   version: 6
+  -   version: 5
+    }
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-expedition.test.ts:113:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {
+      version: 6,
+      rules: 'mind-beneath-5',
+      runId: 'expedition-public-storm',
+      seed: 812,
+      rng: 812,
+      revision: 363,
+      tick: 305,
+      room: { id: 'chamber-14', index: 14, act: 6, family: 'archive', goal: 'evidence', title: 'The Archive of Errors', subtitle: 'An old lesson. A room asking a different question.', objective: 'Recover the missing memory from the witness seal. Decide whether the captive goes free, too.', width: 11, height: 9, walls: [Array], shadows: [Array], hazards: [], entities: [Array], turn: 0, solved: false, escaped: false, light: true, alert: 0, reportDelay: 5, components: [], adaptation: 'mercy', adaptationSources: [Array], inspected: [], captiveDeadline: 28, disruptionUntil: 0 },
+      player: { hp: 40, maxHp: 40, potions: 4, hiddenUntil: -1 },
+      relic: { stage: 3, energy: 20, trust: 5, principles: [Array], maneuvers: [Array], line: 'It had an explanation for you. We had a way forward.', misunderstanding: false, pendingChoice: null, lastChoice: 'expedition-public-storm:f217' },
+      facts: [
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        ... 261 more items
+      ],
+      observations: [
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object]
+      ],
+      beliefs: [
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object]
+      ],
+      reports: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object]
+      ],
+      hypotheses: [ [Object], [Object], [Object] ],
+      relationships: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object]
+      ],
+      scars: [],
+      history: [
+        'bell',      'kiln',
+        'archive',   'bridge',
+        'tribunal',  'reservoir',
+        'garden',    'kiln',
+        'bridge',    'archive',
+        'tribunal',  'echo',
+        'reservoir', 'bell',
+        'archive'
+      ],
+      journal: [
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        ... 263 more items
+      ],
+      activePlan: null,
+      lastSequence: null,
+      recentSteps: [],
+      recentFacts: [],
+      status: 'playing',
+      echoes: 1,
+      chills: { understood: 'expedition-public-storm:f270', mistaken: 'expedition-public-storm:f296', divergence: 'expedition-public-storm:f271' },
+      director: null,
+      notice: 'Recover the missing memory from the witness seal. Decide whether the captive goes free, too.',
+      upgradedAt: 363,
+      refinedAt: 363,
+      balancedAt: 363,
+      balanceFromRoom: 15
+    },
+    expected: {
+      version: 5,
+      rules: 'mind-beneath-4',
+      runId: 'expedition-public-storm',
+      seed: 812,
+      rng: 812,
+      revision: 363,
+      tick: 305,
+      room: { id: 'chamber-14', index: 14, act: 6, family: 'archive', goal: 'evidence', title: 'The Archive of Errors', subtitle: 'An old lesson. A room asking a different question.', objective: 'Recover the missing memory from the witness seal. Decide whether the captive goes free, too.', width: 11, height: 9, walls: [Array], shadows: [Array], hazards: [], entities: [Array], turn: 0, solved: false, escaped: false, light: true, alert: 0, reportDelay: 5, components: [], adaptation: 'mercy', adaptationSources: [Array], inspected: [], captiveDeadline: 28, disruptionUntil: 0 },
+      player: { hp: 40, maxHp: 40, potions: 4, hiddenUntil: -1 },
+      relic: { stage: 3, energy: 20, trust: 5, principles: [Array], maneuvers: [Array], line: 'It had an explanation for you. We had a way forward.', misunderstanding: false, pendingChoice: null, lastChoice: 'expedition-public-storm:f217' },
+      facts: [
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        ... 261 more items
+      ],
+      observations: [
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object]
+      ],
+      beliefs: [
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object]
+      ],
+      reports: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object]
+      ],
+      hypotheses: [ [Object], [Object], [Object] ],
+      relationships: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object]
+      ],
+      scars: [],
+      history: [
+        'bell',      'kiln',
+        'archive',   'bridge',
+        'tribunal',  'reservoir',
+        'garden',    'kiln',
+        'bridge',    'archive',
+        'tribunal',  'echo',
+        'reservoir', 'bell',
+        'archive'
+      ],
+      journal: [
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object], [Object], [Object],
+        [Object], [Object], [Object], [Object],
+        ... 263 more items
+      ],
+      activePlan: null,
+      lastSequence: null,
+      recentSteps: [],
+      recentFacts: [],
+      status: 'playing',
+      echoes: 1,
+      chills: { understood: 'expedition-public-storm:f270', mistaken: 'expedition-public-storm:f296', divergence: 'expedition-public-storm:f271' },
+      director: null,
+      notice: 'Recover the missing memory from the witness seal. Decide whether the captive goes free, too.',
+      upgradedAt: 363,
+      refinedAt: 363
+    },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mind-migration.test.ts:2:2704
+✖ Norwegian v2 memory migrates mid-plan, keeps causal state and finishes in English (23.5345ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 5
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-migration.test.ts:32:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mind-migration.test.ts:2:4042
+✖ migration preserves player names, examples, corrections, relationships and next-room play (28.755625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      activePlan: null,
+  +   balanceFromRoom: 1,
+  +   balancedAt: 17,
+      beliefs: [
+        {
+          claim: 'cunning',
+          confidence: 0.5599999999999999,
+          evidence: [
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-migration.test.ts:55:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {
+      runId: 'legacy-language',
+      seed: 48,
+      rng: 48,
+      revision: 17,
+      tick: 13,
+      room: { id: 'chamber-0', index: 0, act: 0, family: 'bell', goal: 'rescue', width: 11, height: 9, walls: [Array], shadows: [Array], hazards: [], entities: [Array], turn: 13, solved: true, escaped: false, light: false, alert: 0, reportDelay: 999, components: [], adaptation: null, adaptationSources: [], inspected: [], captiveDeadline: 0, disruptionUntil: 0 },
+      player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: 13 },
+      relic: { stage: 1, energy: 14, trust: 5, principles: [Array], maneuvers: [Array], misunderstanding: false, pendingChoice: null, lastChoice: null },
+      facts: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object]
+      ],
+      observations: [ [Object], [Object] ],
+      beliefs: [ [Object], [Object] ],
+      reports: [],
+      hypotheses: [],
+      relationships: [ [Object] ],
+      scars: [],
+      history: [ 'bell' ],
+      activePlan: null,
+      lastSequence: null,
+      recentSteps: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object]
+      ],
+      recentFacts: [ 'legacy-language:f2', 'legacy-language:f3', 'legacy-language:f4', 'legacy-language:f5', 'legacy-language:f6', 'legacy-language:f7', 'legacy-language:f8', 'legacy-language:f9', 'legacy-language:f10', 'legacy-language:f11', 'legacy-language:f12', 'legacy-language:f13', 'legacy-language:f14' ],
+      status: 'playing',
+      echoes: 0,
+      chills: { understood: null, mistaken: null, divergence: null },
+      director: null,
+      balancedAt: 17,
+      balanceFromRoom: 1
+    },
+    expected: {
+      runId: 'legacy-language',
+      seed: 48,
+      rng: 48,
+      revision: 17,
+      tick: 13,
+      room: { id: 'chamber-0', index: 0, act: 0, family: 'bell', goal: 'rescue', width: 11, height: 9, walls: [Array], shadows: [Array], hazards: [], entities: [Array], turn: 13, solved: true, escaped: false, light: false, alert: 0, reportDelay: 999, components: [], adaptation: null, adaptationSources: [], inspected: [], captiveDeadline: 0, disruptionUntil: 0 },
+      player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: 13 },
+      relic: { stage: 1, energy: 14, trust: 5, principles: [Array], maneuvers: [Array], misunderstanding: false, pendingChoice: null, lastChoice: null },
+      facts: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object]
+      ],
+      observations: [ [Object], [Object] ],
+      beliefs: [ [Object], [Object] ],
+      reports: [],
+      hypotheses: [],
+      relationships: [ [Object] ],
+      scars: [],
+      history: [ 'bell' ],
+      activePlan: null,
+      lastSequence: null,
+      recentSteps: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object]
+      ],
+      recentFacts: [ 'legacy-language:f2', 'legacy-language:f3', 'legacy-language:f4', 'legacy-language:f5', 'legacy-language:f6', 'legacy-language:f7', 'legacy-language:f8', 'legacy-language:f9', 'legacy-language:f10', 'legacy-language:f11', 'legacy-language:f12', 'legacy-language:f13', 'legacy-language:f14' ],
+      status: 'playing',
+      echoes: 0,
+      chills: { understood: null, mistaken: null, divergence: null },
+      director: null
+    },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mind-migration.test.ts:2:6133
+✖ a migrated save replaces the old format only on a successful persisted action (12.615041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 5
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-migration.test.ts:89:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mind-migration.test.ts:2:7048
+✖ fresh English saves and legacy memories use distinct rule versions (1.093958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'mind-beneath-5'
+  - 'mind-beneath-4'
+                  ^
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-migration.test.ts:96:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'mind-beneath-5',
+    expected: 'mind-beneath-4',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mind-review-regressions.test.ts:2:4058
+✖ old version 4 actions replay unchanged while future inspection adopts the repaired rules (28.958416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      activePlan: {
+        cursor: 1,
+        facts: [
+          'review-v4:f2'
+  ...
+      },
+  +   balanceFromRoom: 1,
+  +   balancedAt: 3,
+      beliefs: [],
+      chills: {
+        divergence: null,
+        mistaken: null,
+        understood: null
+  ...
+      },
+  +   rules: 'mind-beneath-5',
+  -   rules: 'mind-beneath-4',
+      runId: 'review-v4',
+      scars: [],
+      seed: 812,
+      status: 'playing',
+      tick: 1,
+  +   version: 6
+  -   version: 5
+    }
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-review-regressions.test.ts:66:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { version: 6, rules: 'mind-beneath-5', runId: 'review-v4', seed: 812, rng: 812, revision: 3, tick: 1, room: { id: 'chamber-0', index: 0, act: 0, family: 'bell', goal: 'rescue', title: 'A Voice in the Stone', subtitle: '“I was part of what waits beneath us. Teach me another way.”', objective: 'Free the captive. Decide who gets to tell the story.', width: 11, height: 9, walls: [Array], shadows: [Array], hazards: [], entities: [Array], turn: 1, solved: false, escaped: false, light: true, alert: 0, reportDelay: 999, components: [], adaptation: null, adaptationSources: [], inspected: [], captiveDeadline: 0, disruptionUntil: 0 }, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [Array], maneuvers: [], line: 'When someone is in danger, I go to them. Even if you have to wait.', misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [ [Object], [Object], [Object] ], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [ 'bell' ], journal: [ [Object], [Object], [Object] ], activePlan: { plan: [Object], cursor: 1, startedAt: 0, facts: [Array], interrupted: null }, lastSequence: null, recentSteps: [ [Object] ], recentFacts: [ 'review-v4:f2' ], status: 'playing', echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: 'Moved one tile.', refinedAt: 3, balancedAt: 3, balanceFromRoom: 1 },
+    expected: { version: 5, rules: 'mind-beneath-4', runId: 'review-v4', seed: 812, rng: 812, revision: 3, tick: 1, room: { id: 'chamber-0', index: 0, act: 0, family: 'bell', goal: 'rescue', title: 'A Voice in the Stone', subtitle: '“I was part of what waits beneath us. Teach me another way.”', objective: 'Free the captive. Decide who gets to tell the story.', width: 11, height: 9, walls: [Array], shadows: [Array], hazards: [], entities: [Array], turn: 1, solved: false, escaped: false, light: true, alert: 0, reportDelay: 999, components: [], adaptation: null, adaptationSources: [], inspected: [], captiveDeadline: 0, disruptionUntil: 0 }, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [Array], maneuvers: [], line: 'When someone is in danger, I go to them. Even if you have to wait.', misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [ [Object], [Object], [Object] ], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [ 'bell' ], journal: [ [Object], [Object], [Object] ], activePlan: { plan: [Object], cursor: 1, startedAt: 0, facts: [Array], interrupted: null }, lastSequence: null, recentSteps: [ [Object] ], recentFacts: [ 'review-v4:f2' ], status: 'playing', echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: 'Moved one tile.', refinedAt: 3 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

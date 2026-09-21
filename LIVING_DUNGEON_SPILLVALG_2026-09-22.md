@@ -60,7 +60,9 @@ Et gammelt spill beholder vaktreglene i rommet spilleren allerede er i. En godkj
 - 417 enhets- og integrasjonskontroller bestått: komplette ekspedisjoner, planer, AI-kontrakt, rapportkilder, migrering og nye valg.
 - Typekontroll og lint: bestått.
 - 35 kombinasjoner av nettleser og scenario kontrollert med vellykket sluttresultat: 23 på PC, 6 på Android og 6 på liten iPhone. Hele ekspedisjonen gjennom Echo og videre er spilt på PC.
-- Produksjonspublisering: klar for publisering; kontrollbevis oppdateres etterpå.
+- Publisert på [delveworn.app/living-dungeon](https://delveworn.app/living-dungeon), kode `e52d43c`, deployment `dpl_CAMaogH95ZDYd7ddMNRe9bxMBnhv`. Status Ready og domenealias kontrollert.
+
+Ekte AI-test i publisert tutorial: en 17-turers plan frigjorde Milo med 37 helse og 14 energi, nøyaktig som varslet. Dette var en gyldig, men ikke optimal plan; Rook valgte en ekstra tur via dekningen.
 
 Bevis og kjørelogger: `audit/living-dungeon-2026-09-21/decisions/`.
 

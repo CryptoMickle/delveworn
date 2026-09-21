@@ -1,0 +1,115 @@
+- main:
+  - link "← The Living Dungeon":
+    - /url: /living-dungeon
+  - generic: PLAYABLE TUTORIAL
+  - link "Skip tutorial":
+    - /url: /living-dungeon
+  - paragraph: LEARN BY TRYING
+  - heading "Your companion. Your decisions." [level=1]
+  - paragraph: Meet Rook, your fairy companion. Practise making plans together, then return to your expedition.
+  - img "Rook, your fairy companion"
+  - paragraph:
+    - text: You choose the goal.
+    - text: Rook proposes a way.
+    - text: The room follows its rules.
+  - list "Tutorial lessons":
+    - generic: ✓
+    - text: Read the room
+    - generic: "2"
+    - text: Ask, check, act
+    - generic: "3"
+    - text: Teach and correct
+    - generic: "4"
+    - text: Who saw you?
+    - generic: "5"
+    - text: Change your strategy
+  - paragraph: LESSON 2 OF 5
+  - heading "Tell Rook what you want." [level=2]
+  - paragraph: AI turns your words into a proposed sequence of actions. You check the plan and decide whether it happens.
+  - region "Practice room":
+    - generic: "GOAL: FREE MILO"
+    - generic: "You: 40/40 health · Rook: 16 energy"
+    - generic "Room display":
+      - button "Show sightlines"
+    - generic: ▱ CHAMBER 1
+    - generic: LIGHT · TURN 0
+    - button "Closer view"
+    - group "Dungeon floor. Select a figure to inspect, or the floor to plan a move.":
+      - button "The Report Conduit"
+      - button "The Watch Lantern"
+      - button "Milo Wrongturn · Cartographer"
+      - button "The Blind Alcove"
+      - button "The Tithe Bell"
+      - button "Gary · Goblin"
+      - button "You"
+      - img "Rook, your fairy companion"
+      - button "An Unused Witness Seal"
+      - button "The Stairs Below"
+      - generic: YOU
+      - generic: GARY
+      - generic: MILO
+      - generic: CAPTIVE · BOUND
+      - generic: EXIT
+      - generic: "1"
+      - generic: "2"
+      - generic: "3"
+      - generic: "4"
+    - paragraph: "Dashed line: your plan. Nothing happens until you approve."
+    - generic: Select something in the room
+    - generic: Select a figure to inspect
+    - status:
+      - generic: PRACTICE UPDATE
+      - text: Read the proposed actions. You can change your wording before approving anything.
+  - text: Inspect a character or object
+  - combobox "Inspect a character or object":
+    - option "Choose something in this room" [disabled] [selected]
+    - option "You"
+    - option "Gary · Goblin"
+    - option "Milo Wrongturn · Cartographer"
+    - option "The Tithe Bell"
+    - option "The Watch Lantern"
+    - option "The Report Conduit"
+    - option "The Stairs Below"
+    - option "The Blind Alcove"
+    - option "An Unused Witness Seal"
+  - generic: Not hidden · Select the floor to preview movement. Tab to a figure, then Enter to inspect.
+  - region "Your next decision":
+    - paragraph: YOUR LESSON · 2 OF 5
+    - paragraph: AI SUGGESTION · NOT EXECUTED
+    - heading "A Possible Future" [level=3]
+    - paragraph: The captive goes free. The story is still yours to shape.
+    - paragraph: 17 steps, including walking to the objects. Nothing happens until you approve.
+    - list:
+      - listitem: Extinguish the light · The Watch Lantern
+      - listitem: Make noise · The Tithe Bell
+      - listitem: Hide · The Blind Alcove
+      - listitem: Release · Milo Wrongturn · Cartographer
+    - region "What this plan means for you":
+      - text: Your plan changes the room
+      - paragraph: "Milo Wrongturn · Cartographer: goes free"
+      - paragraph: NOW → AFTER THIS PLAN
+      - generic: Your health
+      - generic "40 of 40 now; 37 of 40 in this forecast":
+        - text: 40 →
+        - strong: "37"
+        - generic: / 40
+      - paragraph: You finish with 3 less health.
+      - generic: Rook’s energy
+      - generic "16 now; 14 in this forecast":
+        - text: 16 →
+        - strong: "14"
+      - paragraph: 2 energy spent overall. 14 left for other abilities.
+      - list "Energy changes by action":
+        - generic: Make noise · The Tithe Bell
+        - generic: −2 energy
+      - generic "What happens in response?"
+      - paragraph: No report reaches the dungeon during this preview. Witnesses may still report later.
+      - generic "About health, energy and recovery"
+    - paragraph: The guard may get in the way or destroy a distraction.
+    - paragraph: "May be seen by: Milo Wrongturn · Cartographer."
+    - button "Approve and act"
+    - button "Change my plan"
+  - button "Restart this scene"
+  - generic: Practice only · Your expedition is safe
+  - generic: Separate practice scenes · No wallet needed · Leaving or reloading restarts the tutorial · Your expedition save is never changed
+- alert
