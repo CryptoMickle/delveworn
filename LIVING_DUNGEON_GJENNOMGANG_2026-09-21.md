@@ -2,7 +2,7 @@
 
 **Dato:** 21. september 2026  
 **Grunnlag:** `d80933b` på `codex/mind-beneath`  
-**Status:** LD-01–18 er rettet og kontrollert. Publisering pågår. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.  
+**Status:** LD-01–18 er rettet og kontrollert i versjon `e767e81`. Klar for publisering; avventer eksplisitt godkjenning etter automatisk avslag. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.  
 **Mål:** Spilleren skal forstå sine egne valg, stole på informasjonen og oppleve at Rook og fangehullet reagerer på det som faktisk skjer.
 
 ## Endringsoversikt og sluttkontroll
@@ -34,7 +34,7 @@ De 18 feilene er rettet i arbeidsgrenen. Kontrollen under er bestått før publi
 
 **Designstatus:** UX-01 tilbyr skjult redning og beskyttelse som to tidlige valg, åpner egen tekst i første rom og lar tutorialspilleren bygge en plan via objektene. UX-02 viser målutfall, helse, energi med årsak, reaksjoner og leverte rapporter; observasjoner vises separat. UX-03 gir vaktene navn/art på brettet, skiller Echo-bossen fra Milo-kopien og resonatoren fra bjellen. Flere øvrige fanger deler fortsatt grafikk; egne portretter er et senere innholdsarbeid. UX-04 samler objektvalg, tilstand og handlinger rett under brettet, og fjerner gjentatt inspeksjonstekst under kortet.
 
-**Sluttkontroll:** 406/406 enhets- og motortester bestått. 65/65 nettlesertester bestått på PC, Android og to iPhone-oppsett (9,2 minutter), pluss 3/3 nye kontroller av Plan first/Act now, gratis inspeksjon og forhåndsvisning på PC, Android og liten iPhone. Totalt **68/68 nettlesertester**. Typekontroll, kontroll av endrede filer og produksjonsbygg bestått. AI-testene bruker simulerte leverandørsvar; faktisk AI i produksjon kontrolleres etter publisering.
+**Sluttkontroll:** 406/406 enhets- og motortester bestått. 65/65 nettlesertester bestått på PC, Android og to iPhone-oppsett (9,2 minutter), pluss 3/3 nye kontroller av Plan first/Act now, gratis inspeksjon og forhåndsvisning på PC, Android og liten iPhone. Totalt **68/68 nettlesertester**. Typekontroll, kontroll av endrede filer og produksjonsbygg bestått. AI-testene bruker simulerte leverandørsvar. Produksjonspublisering ble stoppet av automatisk godkjenningskontroll før kjøring; den ba om eksplisitt produksjonsautorisasjon på grunn av mulig tjenesteforstyrrelse. delveworn.app er derfor ikke oppdatert av denne rettingen ennå. Faktisk AI i produksjon kontrolleres etter godkjent publisering.
 
 Logger: [Enhetstester](audit/living-dungeon-2026-09-21/after/unit-tests.log), [nettlesertester](audit/living-dungeon-2026-09-21/after/browser-tests.log), [styringskontroll](audit/living-dungeon-2026-09-21/after/controls-tests.log), [produksjonsbygg](audit/living-dungeon-2026-09-21/after/build.log).
 
