@@ -1,5 +1,7 @@
 # Playable Living Dungeon tutorial
 
+Current companion presentation: **Rook, a female fairy**, with original portrait and board art. See [Rook art and generation prompts](ROOK_ART.md). Historical release descriptions below refer to the earlier relic presentation.
+
 Tutorial release, 21 September 2026. Route: `/living-dungeon/tutorial`.
 The Living Dungeon entry and its How to play panel link to it.
 

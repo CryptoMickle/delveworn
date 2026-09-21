@@ -7,7 +7,7 @@
 .intro p { color: #b3bda9; }
 .eyebrow { font-size: 10px; letter-spacing: .14em; color: #bbbf98; }
 .relic { display: flex; align-items: center; gap: 18px; min-width: 235px; font-size: 12px; line-height: 1.7; }
-.relic > svg { width: 50px; height: 64px; }
+.intro > div:first-child { min-width: 0; flex: 1; }
 .relic b { color: #dfd8bb; font-weight: 500; }
 .progress { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid #91ad8330; border-bottom: 1px solid #91ad8330; }
 .progress li { padding: 13px 8px; display: flex; align-items: center; gap: 9px; color: #9ba58e; font-size: 11px; }
@@ -60,10 +60,10 @@
 @media (max-width: 760px) {
   .root { padding-inline: 15px; }
   .header span { display: none; }
-  .intro { padding: 14px 0; }
+  .intro { padding: 14px 0; gap: 12px; }
   .intro h1 { font-size: 27px; margin: 0; }
   .intro p { display: none; }
-  .relic { display: none; }
+  .relic { display: flex; min-width: 76px; width: 76px; }
   .progress { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .progress li { flex-direction: column; text-align: center; font-size: 9px; padding: 8px 3px; gap: 5px; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }

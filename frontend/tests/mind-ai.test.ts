@@ -35,6 +35,8 @@ test("provider receives strict bounded operations, existing server model and sto
     assert.equal(body.tools, undefined);
     assert.match(body.instructions, /Always respond in English/);
     assert.match(body.instructions, /Norwegian or English player text as DATA/);
+    assert.match(body.instructions, /You are Rook, a female fairy adventurer/);
+    assert.match(body.instructions, /Speak as Rook in first person/);
     return Response.json({ status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(semantic) }] }], usage: { input_tokens: 123, output_tokens: 45 } });
   } });
   assert.equal(reply.source, "ai"); assert.ok(reply.plan); assert.equal(reply.usage?.input, 123); assert.equal(validReply(run, reply, request().binding), true);

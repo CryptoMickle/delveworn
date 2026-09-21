@@ -22,6 +22,12 @@ const aliases = new Map<string, string>([
   ...Object.entries(GUARDIAN_CAST).map(([family, cast]) => [FAMILY_COPY[family as keyof typeof GUARDIAN_CAST].guardian, `${cast.name} · ${cast.species}`] as [string, string]),
   [FAMILY_COPY.kiln.captive, KEVIN_NAME],
 ]);
+const companionCopy = new Map<string, string>([
+  ["I know the weight of your hand. Not why it trembles. What should I remember first?", "I'm Rook. I know these tunnels better than I know you. How should we get through them together?"],
+  ["The journey taught the relic that your survival is its responsibility, too.", "The journey taught Rook that your survival is her responsibility, too."],
+  ["The relic flew to the captive and caught the blow in its light.", "Rook flew to the captive and caught the blow in her light."],
+  ["health; it spent 3 energy.", "health; she spent 3 energy."],
+]);
 export const displayName = (name: string) => aliases.get(name) ?? name;
 export function entityName(room: Room, entity: Entity): string {
   const cast = entity.role === "guardian" && guardianCast(room.family);
@@ -44,7 +50,8 @@ export function worldText(text: string): string {
   return text.split(/(“[^”]*”)/g).map((part, index) => {
     if (index % 2) return part;
     for (const [from, to] of aliases) part = part.replaceAll(from, to);
-    return part;
+    for (const [from, to] of companionCopy) part = part.replaceAll(from, to);
+    return part.replace(/\b(?:The|the) relic\b/g, "Rook").replace(/\b[Rr]elic energy\b/g, "energy");
   }).join("");
 }
 

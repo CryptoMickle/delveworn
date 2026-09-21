@@ -19,10 +19,10 @@ export function ResourcePreview({ run, preview }: { run: Run; preview: Preview }
       <p className={styles.meaning}>Health is how much damage you can survive. At 0, you fall.</p>
     </div>
     <div className={styles.card} data-testid="plan-energy">
-      <div className={styles.heading}><b>Relic energy</b><span aria-label={`${run.relic.energy} now; ${energy} in this forecast`}>{run.relic.energy} → <strong>{energy}</strong></span></div>
+      <div className={styles.heading}><b>Rook’s energy</b><span aria-label={`${run.relic.energy} now; ${energy} in this forecast`}>{run.relic.energy} → <strong>{energy}</strong></span></div>
       <p className={styles.effect}>{preview.energyCost > 0 ? `${preview.energyCost} energy spent overall. ${energy} left for other abilities.` : preview.energyCost < 0 ? `${-preview.energyCost} more energy overall. ${energy} available afterward.` : `You finish with ${energy} energy, the same amount as now.`}</p>
       {energyChanges.length > 0 && <ul className={styles.changes} aria-label="Energy changes by action">{energyChanges.map(step => <li key={step.index}><span>{step.description}</span><b>{step.change < 0 ? "−" : "+"}{Math.abs(step.change)} energy</b></li>)}</ul>}
-      <p className={styles.meaning}>Energy powers distractions, protection and Storm. Walking and sword attacks use no energy.</p>
+      <p className={styles.meaning}>Rook uses energy for distractions, protection and Storm. Walking and sword attacks use no energy.</p>
     </div>
     {preview.potionCost > 0 && <p className={styles.effect}>Uses {preview.potionCost} {preview.potionCost === 1 ? "potion" : "potions"}. You will have {run.player.potions - preview.potionCost} left.</p>}
     <details className={styles.recovery}><summary>How do I recover health and energy?</summary><p>In your expedition, entering the next room restores up to 6 health and 8 energy, capped at {run.player.maxHp} health and 20 energy. A potion restores up to 16 health.</p></details>

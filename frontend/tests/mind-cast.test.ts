@@ -1,10 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { transition } from "../app/living-dungeon/mind/engine";
+import { createRun, transition } from "../app/living-dungeon/mind/engine";
 import { displayName, entityName, favorAvailability, worldText } from "../app/living-dungeon/mind/identities";
 import { decodeSave, envelope } from "../app/living-dungeon/mind/storage";
 import { entity } from "../app/living-dungeon/mind/world";
 import { kevinJourney } from "./fixtures/mind-kevin";
+
+test("Rook's presentation preserves saved identities and player-authored maneuver names", () => {
+  const run = createRun(413, "rook-identity"), saved = JSON.stringify(envelope(run));
+  assert.match(worldText(run.relic.line), /^I'm Rook\./);
+  assert.equal(worldText(run.notice), "Teach Rook one principle. The words stay between you.");
+  assert.equal(worldText("The relic flew to the captive and caught the blow in its light. You lost 4 health; it spent 3 energy."), "Rook flew to the captive and caught the blow in her light. You lost 4 health; she spent 3 energy.");
+  assert.equal(worldText("The journey taught the relic that your survival is its responsibility, too."), "The journey taught Rook that your survival is her responsibility, too.");
+  assert.equal(worldText('The relic used “The relic and its light”.'), 'Rook used “The relic and its light”.');
+  assert.equal(worldText("Storm needs 4 relic energy."), "Storm needs 4 energy.");
+  assert.equal(JSON.stringify(envelope(run)), saved);
+  assert.deepEqual(decodeSave(saved), run);
+});
 
 test("Kevin's rescue funds real help with causal evidence, once per chamber, and survives reload", () => {
   const run = kevinJourney(), kevin = run.relationships.find(r => r.id === "kiln")!;

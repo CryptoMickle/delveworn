@@ -13,24 +13,24 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
   onAction: (action: Action) => void; children?: ReactNode;
 }) {
   const first = run.room.index === 0, captive = entity(run.room, "captive");
-  let step = 1, title = "Teach the relic a rule", body = "You are the adventurer in the burgundy cloak, beside the glowing rune. Free the cartographer and reach the stairs. Start with a rule for the relic to follow.", action: Action | null = null, label = "";
+  let step = 1, title = "Teach Rook a rule", body = "You are the adventurer in the burgundy cloak, beside Rook, the winged fairy. Free the cartographer and reach the stairs. Start with a rule for Rook to follow.", action: Action | null = null, label = "";
   if (run.relic.principles.length) {
     step = 2; title = first ? "Preview a rescue" : "Find a way through the room";
     body = first ? "The lantern makes you easy to see. Put it out, ring the bell to draw the guard away, and open the captive's chain. You will see the whole plan before anything happens." : run.room.objective;
     action = "preview"; label = canReuse ? "Try your maneuver here" : first ? "Show a rescue plan" : "Show a suggested plan";
-    if (canReuse && !first) body = "A new room, the same intention. The relic can use your maneuver with different tools. Preview the new plan before you commit.";
+    if (canReuse && !first) body = "A new room, the same intention. Rook can use your maneuver with different tools. Preview the new plan before you commit.";
     if (run.relic.misunderstanding) {
-      title = "The relic misunderstood";
-      body = "It protected the guard and left the captive waiting. Tell it the captive must actually go free. Your correction changes what it does next.";
+      title = "Rook misunderstood";
+      body = "Rook protected the guard and left the captive waiting. Tell her the captive must actually go free. Your correction changes what she does next.";
       action = "correct"; label = "Correct the lesson";
     }
     if (run.room.solved) {
       step = 5; title = run.room.escaped ? "You left the room behind" : first ? "First room complete" : "Room complete";
-      body = run.room.index < 4 ? "Reach the stairs and choose “Go deeper”. What you taught the relic carries into the next room." : "You can move on now. An open report route lets surviving witnesses tell what they saw. Close it to protect your secret.";
+      body = run.room.index < 4 ? "Reach the stairs and choose “Go deeper”. What you taught Rook carries into the next room." : "You can move on now. An open report route lets surviving witnesses tell what they saw. Close it to protect your secret.";
       action = "exit"; label = atExit ? "Continue to the next room" : "Show the way to the stairs";
       if (first && !run.room.escaped && canRemember && !run.relic.maneuvers.length) {
         step = 4; title = "The rescue can become your own ability";
-        body = "The cartographer is free. Remember these actions as “Quiet Mercy” so the relic can use the idea with different objects later. This costs no turn.";
+        body = "The cartographer is free. Remember these actions as “Quiet Mercy” so Rook can use the idea with different objects later. This costs no turn.";
         action = "remember"; label = "Remember “Quiet Mercy”";
       }
     }
@@ -81,14 +81,14 @@ export function PlayHelp({ open, onToggle }: { open: boolean; onToggle: (open: b
         <li><b>Read the goal above the board.</b>  Your first task is to free the cartographer. You do not need to kill the guard.</li>
         <li><b>Choose a suggested plan.</b>  The dashed line is a possible future. No turns pass until you choose “Execute the plan”.</li>
         <li><b>Watch the actions unfold.</b>  Enemies act, too. Pause beside the board whenever you want to think.</li>
-        <li><b>Remember what worked.</b>  A personal maneuver is a sequence of actions the relic can adapt to new rooms.</li>
+        <li><b>Remember what worked.</b>  A personal maneuver is a sequence of actions Rook can adapt to new rooms.</li>
         <li><b>Reach the stairs and go deeper.</b>  Later, you will also choose which witnesses get to tell your story.</li>
       </ol>
       <div className={styles.helpIdentities}>
-        <p><b>The relic learned</b>The rules and reasons you teach it in private. The dungeon cannot hear this conversation.</p>
+        <p><b>Rook learned</b>The rules and reasons you teach her in private. The dungeon cannot hear this conversation.</p>
         <p><b>The dungeon suspects</b>The story that actually arrives from witnesses. It may be incomplete or wrong.</p>
       </div>
-      <p><b>An example:</b>  Use Storm several times in front of witnesses. The dungeon may build wards against lightning. Meanwhile, teach the relic a hidden rescue maneuver. Later, that secret plan can exploit what the wards overlook.</p>
+      <p><b>An example:</b>  Use Storm several times in front of witnesses. The dungeon may build wards against lightning. Meanwhile, teach Rook a hidden rescue maneuver. Later, that secret plan can exploit what the wards overlook.</p>
       <p><b>Controls:</b>  Select a character or object to see your options. Tap the floor, or use WASD/arrow keys, to move. A distant tile becomes a plan first. Enter examines the selected object when the board has focus.</p>
       <p>You can play using suggestions all the way through. “Describe your own plan” is optional.</p>
     </div>

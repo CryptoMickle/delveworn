@@ -11,6 +11,12 @@ import styles from "./mind.module.css";
 
 export const MIND_ATLAS = "/living-dungeon/mind-atlas-v1.webp";
 export const RELIC_ART = "/assets/relics/echo-lens.webp";
+export const ROOK_SPRITE = "/characters/rook-fairy-v1.png";
+export const ROOK_PORTRAIT = "/characters/rook-fairy-portrait-v1.png";
+
+export function RookSprite({ x = -26, y = -36, size = 52 }: { x?: number; y?: number; size?: number }) {
+  return <image href={ROOK_SPRITE} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMid meet" data-companion="rook" role="img" aria-label="Rook, your fairy companion" />;
+}
 
 /** Shared Delveworn paintings. Presentation never selects or changes a scenario. */
 const ROOM_ART: Record<Family, string> = {
@@ -76,7 +82,7 @@ export function EntityArtwork({ entity: e, room, orientation = "north" }: { enti
     {e.role === "player" && <ellipse cy="19" rx="24" ry="11" fill="#8ce0c32a" stroke="#9ce9cb" strokeWidth="1.6" />}
     {boss && <ellipse cy="19" rx="34" ry="15" fill="#bb546733" stroke="#e29a9f" />}
     <svg x={size.x} y={size.y} width={size.w} height={size.h} className={`${styles.spriteFrame} ${boss ? styles.echoSprite : ""}`} data-sprite-role={e.role}>{artwork}</svg>
-    {e.role === "player" && <g transform="translate(-25 -33)"><circle r="10" fill="#66ffbb19" /><path d="M0-8 5 0 0 8 -5 0Z" fill="#9eebc6" stroke="#edffdb" /><path d="M0-5V4" stroke="#335852" /></g>}
+    {e.role === "player" && <RookSprite x={-52} y={-61} size={46} />}
     {e.role === "captive" && !e.freed && <path d="M-16 13Q0 29 16 13M-17 11V18M17 11V18" stroke="#d8bc86" strokeWidth="2" fill="none" />}
     {e.protected > 0 && <ellipse cy="6" rx="26" ry="30" fill="#b4ffdb0a" stroke="#a7f4d2" strokeWidth="1.7" strokeDasharray="5 4" />}
     {e.distracted > 0 && <text y="-53" textAnchor="middle" fill="#ffe0a0" stroke="#241b15" strokeWidth="3" paintOrder="stroke" fontSize="20">?</text>}
@@ -88,8 +94,8 @@ export function EntityPortrait({ entity, room }: { entity: Entity; room: Room })
   return <svg viewBox="-43 -67 86 109" className={styles.entityPortrait} aria-hidden="true"><EntityArtwork entity={entity} room={room} orientation="south" /></svg>;
 }
 
-export function RelicPortrait() {
-  return <div className={styles.relicPortrait}><Image src={RELIC_ART} width={116} height={100} alt="" sizes="88px" /><span aria-hidden="true">◇</span></div>;
+export function RookPortrait() {
+  return <div className={styles.rookPortrait}><Image src={ROOK_PORTRAIT} width={1254} height={1254} alt="Rook, your fairy companion" sizes="(max-width: 760px) 76px, 104px" /></div>;
 }
 
 const ACTION_ART: Partial<Record<Verb, string>> = { ATTACK: "/assets/loot/weapon-v1.webp", STORM: "/assets/relics/stormheart.webp", POTION: "/assets/loot/potion-v1.webp", PROTECT: "/assets/relics/iron-shell.webp", HIDE: "/assets/relics/black-mirror.webp", OBSERVE: RELIC_ART };

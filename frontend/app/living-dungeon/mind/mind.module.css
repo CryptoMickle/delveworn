@@ -319,9 +319,8 @@
 .kevinHelp .contextActions > button { min-height: 44px; }
 .inspection { background: linear-gradient(120deg, #40372655, #1a271d); border-color: #a88b5745; }
 .relicCard { border-color: #c2a77655; background: radial-gradient(ellipse at 10% 10%, #64938230, transparent 70%), linear-gradient(130deg, #242e29, #121d1d); box-shadow: inset 0 2px #c4a96840, 0 10px 25px #0002; }
-.relicPortrait { width: 86px; height: 77px; position: relative; flex-shrink: 0; border: 1px solid #ac9c6a50; border-radius: 50%; background: #0d1919; overflow: hidden; }
-.relicPortrait img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .94; mask-image: radial-gradient(ellipse, #000 46%, transparent 74%); }
-.relicPortrait > span { position: absolute; bottom: -3px; left: 34px; color: #bfffe4; font-size: 21px; text-shadow: 0 0 8px #8bffd5; }
+.rookPortrait { width: 104px; height: 104px; flex-shrink: 0; border: 1px solid #ac9c6a50; border-radius: 18px; background: radial-gradient(ellipse, #46654b66, #0d1919); overflow: hidden; }
+.rookPortrait img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .root .actionDock > button { background: linear-gradient(#343529, #19221e); border-color: #b0966548; box-shadow: inset 0 1px #e4d5a111; }
 .actionDock > button > .actionIcon { display: flex; align-items: center; justify-content: center; height: 39px; width: 47px; }
 .actionArtwork { width: 44px; height: 38px; object-fit: contain; mask-image: radial-gradient(ellipse, #000 40%, transparent 76%); }
@@ -334,6 +333,6 @@
   .brand img { width: 135px; }.boardFrame { padding: 4px; }
   .actionDock > button > .actionIcon { height: 29px; width: 34px; }.actionArtwork { width: 34px; height: 29px; }
   .entityPortrait { width: 58px; height: 73px; }.inspectionHeading { gap: 12px; }
-  .relicPortrait { width: 75px; height: 68px; }.relicPortrait > span { left: 29px; }
+  .rookPortrait { width: 76px; height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { .actionEffect { display: none; }.roomShade { transition: none; } }

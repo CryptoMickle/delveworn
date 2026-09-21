@@ -11,10 +11,10 @@ export const AI_CLIENT_TIMEOUT_MS = AI_SERVER_TIMEOUT_MS + 3_000;
 /** Explain game-rule rejection separately from provider availability; never render raw provider errors. */
 export function aiFeedback(reply: Pick<MindReply, "source" | "reason" | "line">): string {
   if (reply.source !== "fallback") return reply.line;
-  if (reply.reason === "clarification") return `The relic needs a clarification: ${reply.line}`;
+  if (reply.reason === "clarification") return `Rook needs a clarification: ${reply.line}`;
   if (reply.reason === "unusable") return `That plan cannot be carried out: ${reply.line}`;
-  if (reply.reason === "limited") return "The relic needs a short pause. Wait a minute before asking again, or try a prepared plan.";
-  if (reply.reason === "timeout") return "The relic took too long to answer. Try again with a shorter request, or use a prepared plan.";
+  if (reply.reason === "limited") return "Rook needs a short pause. Wait a minute before asking again, or try a prepared plan.";
+  if (reply.reason === "timeout") return "Rook took too long to answer. Try again with a shorter request, or use a prepared plan.";
   return "AI interpretation is unavailable right now. You can try again or use a prepared plan; prepared plans are examples, not AI replies.";
 }
 export function validReply(run: Run, reply: MindReply, expected: Binding): boolean {

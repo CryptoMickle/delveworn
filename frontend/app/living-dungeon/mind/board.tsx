@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import type { Plan, Point, Preview, Run } from "./types";
 import { canSee, pathTo, playerEntity } from "./world";
-import { EntityArtwork, roomArtwork } from "./art";
+import { EntityArtwork, RookSprite, roomArtwork } from "./art";
 import { entityName, guardianCast, isKevin } from "./identities";
 import styles from "./mind.module.css";
 
@@ -76,7 +76,7 @@ export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile
       {lastAction && actionTarget && <g key={lastAction.id} className={styles.actionEffect} transform={`translate(${actionTarget.x * 60 + 30} ${actionTarget.y * 60 + 20})`} pointerEvents="none" data-effect={lastAction.operation!.verb}>
         {lastAction.operation!.verb === "STORM" ? <><path d="M-9-58 10-24-4-15 12 20" fill="none" stroke="#b7e5ff" strokeWidth="6" /><path d="M-9-58 10-24-4-15 12 20" fill="none" stroke="#fff5dc" strokeWidth="2" /><ellipse cy="18" rx="32" ry="16" fill="#b6e6ff3b" stroke="#d2f3ff" /></> : lastAction.operation!.verb === "ATTACK" ? <path d="M-32 15Q-15-31 31-24Q5-21-16 22" fill="#ffe0bda0" stroke="#fff1cf" strokeWidth="2" /> : <><ellipse cy="10" rx="31" ry="23" fill="none" stroke="#b5f6d8" strokeWidth="3" /><path d="M0-32V-20M-25-21-18-13M25-21 18-13" stroke="#dfebaf" strokeWidth="2" /></>}
       </g>}
-      {run.facts.filter(f => f.room === room.index && f.actor === "relic" && ["choice", "learning"].includes(f.kind) && run.tick - f.tick <= 3 && !f.private).slice(-1).map(f => <g key={f.id} transform={`translate(${f.at.x * 60 + 30} ${f.at.y * 60 + 30})`} pointerEvents="none"><circle r="35" fill="#9cf4c723" stroke="#c9f6d8" strokeWidth="2" /><path d="M0-33 12-16 0 1 -12-16Z" fill="#7ddbaa" stroke="#e1ffe9" strokeWidth="2" /><path d="M0-28V-5M-6-18 0-12 6-18" stroke="#123e31" strokeWidth="2" fill="none" /></g>)}
+      {run.facts.filter(f => f.room === room.index && f.actor === "relic" && ["choice", "learning"].includes(f.kind) && run.tick - f.tick <= 3 && !f.private).slice(-1).map(f => <g key={f.id} transform={`translate(${f.at.x * 60 + 30} ${f.at.y * 60 + 30})`} pointerEvents="none"><circle r="35" fill="#9cf4c723" stroke="#c9f6d8" strokeWidth="2" /><RookSprite x={-26} y={-43} size={52} /></g>)}
       </g>
       {/* Seal the painting's south stair: the actual exit is the marked world entity. */}
       <path d="M0 488H660V540H0Z" fill="url(#masonry)" pointerEvents="none" /><path d="M0 488H660M0 511H660M60 488V511M180 488V511M300 488V511M420 488V511M540 488V511M120 511V540M240 511V540M360 511V540M480 511V540M600 511V540" stroke="#090f14" strokeWidth="4" pointerEvents="none" /><path d="M0 486H660" stroke="#baa47a" strokeOpacity=".45" strokeWidth="2" pointerEvents="none" />

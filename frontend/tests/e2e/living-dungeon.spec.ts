@@ -16,7 +16,7 @@ async function commit(page: Page) {
 }
 async function rescue(page: Page, learned: boolean) {
   if (learned) {
-    await page.getByRole("tab", { name: "The relic", exact: true }).click();
+    await page.getByRole("tab", { name: "Rook", exact: true }).click();
     await page.getByRole("button", { name: "Use in this room ↗", exact: true }).click();
   } else await page.getByRole("button", { name: /01 Create a hidden opening/ }).click();
   await commit(page);
@@ -32,20 +32,20 @@ test("first lesson, visible future, physical rescue, custom maneuver and reload"
   await begin(page);
   await rescue(page, false);
   await expect(page.getByRole("heading", { name: "Who gets to tell the story?", exact: true })).toBeVisible();
-  await page.getByRole("tab", { name: "The relic", exact: true }).click();
+  await page.getByRole("tab", { name: "Rook", exact: true }).click();
   await page.getByLabel("Name your maneuver").fill("A Door Without Blood");
   await page.getByRole("button", { name: "Remember the maneuver", exact: true }).click();
   await expect(page.getByRole("heading", { name: "A Door Without Blood", exact: true })).toBeVisible();
   const revision = await page.getByTestId("mind-game").getAttribute("data-revision");
   await page.reload();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", revision!);
-  await page.getByRole("tab", { name: "The relic", exact: true }).click();
+  await page.getByRole("tab", { name: "Rook", exact: true }).click();
   await expect(page.getByRole("heading", { name: "A Door Without Blood", exact: true })).toBeVisible();
   await descend(page, 0);
   await expect(page.getByRole("heading", { name: "Quartermaster Kevin", exact: true })).toBeVisible();
   await expect(page.locator('[data-sprite-role="captive"] image').first()).toHaveAttribute("href", "/characters/merchant-quartermaster-kevin.webp");
   await rescue(page, true);
-  await page.getByRole("tab", { name: "The relic", exact: true }).click();
+  await page.getByRole("tab", { name: "Rook", exact: true }).click();
   await expect(page.getByText("2 USES · 2 ROOM TYPES", { exact: true })).toBeVisible();
 });
 
@@ -106,7 +106,7 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
     await expect(page.locator('[data-room-art]')).toHaveAttribute("href", /\/(dungeon)\/.+\.webp$/);
     if (room === 4 || room === 11) await page.getByTestId("mind-board").screenshot({ path: testInfo.outputPath(`painted-room-${room}.png`) });
     if (room === 2) {
-      await page.getByRole("tab", { name: "The relic", exact: true }).click();
+      await page.getByRole("tab", { name: "Rook", exact: true }).click();
       await page.getByRole("button", { name: "No. The captive must actually go free.", exact: true }).click();
       await page.getByRole("tab", { name: "Possibilities", exact: true }).click();
     }
@@ -120,7 +120,7 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
       }
     }
     if (room === 11) {
-      // Two physical turns allow the relic to make its independent, learned opening.
+      // Two physical turns allow Rook to make its independent, learned opening.
       await page.getByRole("group", { name: /^Dungeon floor/ }).press("w");
       await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "1");
       await page.getByRole("group", { name: /^Dungeon floor/ }).press("s");
@@ -128,12 +128,12 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
     }
     await rescue(page, room > 0);
     if (room === 0) {
-      await page.getByRole("tab", { name: "The relic", exact: true }).click();
+      await page.getByRole("tab", { name: "Rook", exact: true }).click();
       await page.getByRole("button", { name: "Remember the maneuver", exact: true }).click();
       const beforeCorrection = Number(await page.getByTestId("mind-game").getAttribute("data-revision"));
       await page.getByRole("button", { name: "Correct: Freedom, without harming the guard", exact: true }).click();
       await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(beforeCorrection + 1));
-      await expect(page.getByText("The relic learned this boundary.", { exact: true })).toBeVisible();
+      await expect(page.getByText("Rook learned this boundary.", { exact: true })).toBeVisible();
     }
     if (room === 11) {
       for (let i = 0; i < 10 && !await page.getByRole("heading", { name: "It was certain. You were not finished.", exact: true }).isVisible(); i++) {
@@ -145,7 +145,7 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
       await expect(page.getByRole("heading", { name: "It was certain. You were not finished.", exact: true })).toBeVisible();
       await page.getByRole("tab", { name: "Traces", exact: true }).click();
       await expect(page.getByRole("heading", { name: "Why the Echo broke", exact: true })).toBeVisible();
-      await expect(page.getByText(/The relic used the principle behind/).first()).toBeVisible();
+      await expect(page.getByText(/Rook used the principle behind/).first()).toBeVisible();
       await expect(page.getByText(/The Echo guards your public strategy/).first()).toBeVisible();
     }
     await descend(page, room);
@@ -211,7 +211,7 @@ for (const help of ["supplies", "silence"] as const) test(`Kevin's ${help} favou
 test("home and other mode links remain available", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "The Living Dungeon · Experimental", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Teach the relic. Deceive the dungeon.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Teach Rook. Deceive the dungeon.", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "ENTER THE LIVING DUNGEON", exact: true }).click();
   await expect(page.getByRole("heading", { name: "The Mind Beneath.", exact: true })).toBeVisible();
 });
@@ -239,7 +239,7 @@ test("next-step guide carries a new player through rescue, memory, exit and corr
   await guide.getByRole("button", { name: "Try your maneuver here →", exact: true }).click();
   await commit(page);
   await descend(page, 1);
-  await expect(guide).toContainText("The relic misunderstood");
+  await expect(guide).toContainText("Rook misunderstood");
   await guide.getByRole("button", { name: "Correct the lesson →", exact: true }).click();
   await expect(guide).toContainText("Find a way through the room");
   await page.getByRole("button", { name: "How to play", exact: true }).click();

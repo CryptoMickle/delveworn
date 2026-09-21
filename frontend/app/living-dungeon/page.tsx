@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MindBeneathClient from "./mind/client";
 
 const description =
-  "Teach the relic who you are. Convince the dungeon you are someone else. A persistent, tactical expedition beneath Delveworn.";
+  "Teach Rook who you are. Convince the dungeon you are someone else. A persistent, tactical expedition beneath Delveworn.";
 
 export const metadata: Metadata = {
   title: "The Mind Beneath · The Living Dungeon · Delveworn",
