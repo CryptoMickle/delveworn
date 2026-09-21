@@ -1,0 +1,87 @@
+- main:
+  - link "← The Living Dungeon":
+    - /url: /living-dungeon
+  - generic: PLAYABLE TUTORIAL
+  - link "Skip tutorial":
+    - /url: /living-dungeon
+  - paragraph: LEARN BY TRYING
+  - heading "Your companion. Your decisions." [level=1]
+  - paragraph: Meet Rook, your fairy companion. Practise making plans together, then return to your expedition.
+  - img "Rook, your fairy companion"
+  - paragraph:
+    - text: You choose the goal.
+    - text: Rook proposes a way.
+    - text: The room follows its rules.
+  - list "Tutorial lessons":
+    - generic: ✓
+    - text: Read the room
+    - generic: ✓
+    - text: Ask, check, act
+    - generic: "3"
+    - text: Teach and correct
+    - generic: "4"
+    - text: Who saw you?
+    - generic: "5"
+    - text: Change your strategy
+  - paragraph: LESSON 3 OF 5
+  - heading "Learning includes mistakes." [active] [level=2]
+  - paragraph: "A new practice room: Nell Quill, the archive keeper, is held by Gribnob the Unqualified. Milo is already safe. Help Rook understand who needs rescuing here."
+  - region "Practice room":
+    - generic: "GOAL: TEACH ROOK TO FREE NELL"
+    - generic: "You: 40/40 health · Rook: 20 energy"
+    - generic: ▱ CHAMBER 3
+    - generic: LIGHT · TURN 0
+    - group "Dungeon floor. Use WASD or arrow keys to move. Enter examines the selected object.":
+      - button "The Report Conduit"
+      - generic: CONDUIT
+      - button "Nell Quill · Archive keeper"
+      - generic: NELL
+      - generic: CAPTIVE · BOUND
+      - button "The Reading Lamp"
+      - generic: LIGHT
+      - button "The Blind Alcove"
+      - generic: COVER
+      - button "Gribnob the Unqualified · Goblin"
+      - generic: GRIBNOB
+      - generic: GOBLIN
+      - button "The Memory Organ"
+      - generic: SOUND
+      - button "You"
+      - img "Rook, your fairy companion"
+      - generic: YOU
+      - button "An Unused Witness Seal"
+      - generic: SEAL
+      - button "The Stairs Below"
+      - generic: EXIT
+      - img "Rook, your fairy companion"
+    - generic "Map key":
+      - generic: "Amber: witnesses can see you here"
+    - text: Inspect a character or object
+    - combobox "Inspect a character or object":
+      - option "Choose something in this room" [disabled]
+      - option "You"
+      - option "Gribnob the Unqualified · Goblin"
+      - option "Nell Quill · Archive keeper" [selected]
+      - option "The Memory Organ"
+      - option "The Reading Lamp"
+      - option "The Report Conduit"
+      - option "The Stairs Below"
+      - option "The Blind Alcove"
+      - option "An Unused Witness Seal"
+    - region "Selected character or object":
+      - paragraph: YOU SELECTED
+      - heading "Nell Quill · Archive keeper" [level=3]
+      - paragraph: Nell keeps the archive in order. Gribnob locked her up after she corrected his incident report. “I corrected his spelling. He called it treason.” 8/8 health. Still bound.
+    - generic: Not hidden · Select the floor to preview movement. Tab to a figure, then Enter to inspect.
+    - generic: Nell Quill · Archive keeper
+    - generic: ◉ Sightlines are visible
+  - region "Your next decision":
+    - paragraph: YOUR LESSON · 3 OF 5
+    - paragraph: WHAT ROOK THINKS
+    - heading "“Nobody died. That means I helped.”" [level=3]
+    - paragraph: Gribnob has a protective shield, but Nell Quill is still chained. Rook took “leave both alive” too literally. Look for the green ring around Gribnob.
+    - 'button "Correct: Nell must go free"'
+  - button "Restart this scene"
+  - generic: Practice only · Your expedition is safe
+  - generic: Separate practice scenes · No wallet needed · Leaving or reloading restarts the tutorial · Your expedition save is never changed
+- alert

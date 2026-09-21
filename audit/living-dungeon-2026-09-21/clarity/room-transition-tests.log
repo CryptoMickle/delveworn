@@ -1,0 +1,14 @@
+
+Running 3 tests using 2 workers
+
+(node:48749) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48750) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (22.2s)
+(node:48836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (24.7s)
+  ✓  3 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (22.4s)
+
+  3 passed (46.2s)

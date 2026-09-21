@@ -21,7 +21,7 @@ export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile
   const light = room.entities.find(e => e.role === "light");
   const boss = room.entities.find(e => e.role === "echo");
   const toScreen = (p: Point) => `${p.x * 60 + 30},${p.y * 60 + 30}`;
-  return <div className={`${styles.boardFrame} ${room.family === "echo" ? styles.echoFrame : ""}`} data-testid="mind-board" data-room={room.index} data-turn={room.turn} data-art-version="painted-1" data-family={room.family}>
+  return <div key={`${room.id}:${room.family}`} className={`${styles.boardFrame} ${room.family === "echo" ? styles.echoFrame : ""}`} data-testid="mind-board" data-room={room.index} data-turn={room.turn} data-art-version="painted-1" data-family={room.family}>
     <div className={styles.boardTop}><span>▱ CHAMBER {room.index + 1}</span><span>{room.light ? "LIGHT" : "DARK"}  · TURN {room.turn}</span></div>
     <svg className={`${styles.board} ${lens ? styles.lensBoard : ""}`} viewBox="0 0 660 500" role="group" aria-label="Dungeon floor. Use WASD or arrow keys to move. Enter examines the selected object." tabIndex={0} onKeyDown={onKey} onPointerUp={event => {
       const target = (event.target as Element).closest('[data-entity]')?.getAttribute('data-entity');

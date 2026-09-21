@@ -1,0 +1,13 @@
+Vercel CLI 59.23.2 (Node.js 24.19.0)
+Deploying delveworn-app
+{
+  "status": "error",
+  "reason": "deploy_failed",
+  "message": "Not authorized",
+  "next": [
+    {
+      "command": "vercel deploy",
+      "when": "retry deploy"
+    }
+  ]
+}

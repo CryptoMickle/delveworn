@@ -8,7 +8,7 @@
 
 ## Oppfølging etter nye mobilbilder — navn, sammenheng og kort
 
-Brukerens to nye bilder viste at den første gjennomgangen ikke fanget opp all forvirring. Spesielt var riktig innhold i inspeksjonen ikke nok når leksjonsmålet fortsatt lå i samme kort. Disse punktene er rettet i den nye oppfølgingen; produksjonskontrollen føres inn etter publisering.
+Brukerens to nye bilder viste at den første gjennomgangen ikke fanget opp all forvirring. Spesielt var riktig innhold i inspeksjonen ikke nok når leksjonsmålet fortsatt lå i samme kort. Disse punktene er rettet i oppfølgingen. Første oppfølgingsversjon er publisert; en siste retting av bildebytte ved romskifte kontrolleres før den også publiseres.
 
 | Sak | Problem og retting | Kontroll |
 |---|---|---|
@@ -23,6 +23,7 @@ Brukerens to nye bilder viste at den første gjennomgangen ikke fanget opp all f
 | LD-27 | Echo-sammenligningen gjenga faste skadetall. Viser nå resultatene fra spillerens faktiske forsøk, beholdt gjennom sammenligningsomstarter. | Begge angrep og låst fullføring før begge er prøvd |
 | LD-28 | «Connect another object» skjulte den eksisterende planen. Velgeren beholder nå planen, viser valgt objekts handlinger, og utvidelsen beholder planens målregel. | Utvidelse av eksisterende plan etter sletting; ingen gamle handlinger kommer tilbake |
 | LD-29 | Hjelpetekst ga uklare løfter: cover skjuler ikke automatisk; alle knapper handler ikke umiddelbart; tidlige rapporter venter. Disse forskjellene forklares der de brukes. Tastaturhjelp skjules på smale/berøringsskjermer. | Kontroll mot spillreglene, visningskontroll og kontrolltest |
+| LD-30 | Ved romskifte kunne nettleseren kort beholde forrige roms dekodede figur/bakgrunn mens nye bildefiler lastet. Kartets visning opprettes nå på nytt for hvert rom. | Oppdaget i produksjonskontrollen; ny full tutorialkontroll etter retting |
 
 **Lagringer:** Kun visning, presentasjonsidentitet og planredigering er endret. Historiske navn og spillmotorens regler er beholdt. Nell erstatter arkivfangens visningsnavn; hun erstatter ikke Milo eller vitnet som sender rapporter.
 
