@@ -13,7 +13,7 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
   onAction: (action: Action) => void; children?: ReactNode;
 }) {
   const first = run.room.index === 0, captive = entity(run.room, "captive");
-  let step = 1, title = "Teach Rook a rule", body = "You are the adventurer in the burgundy cloak, beside Rook, the winged fairy. Free the cartographer and reach the stairs. Start with a rule for Rook to follow.", action: Action | null = null, label = "";
+  let step = 1, title = "Teach Rook a rule", body = "You are the adventurer in the burgundy cloak, beside Rook, the winged fairy. Free Milo Wrongturn, the cartographer, and reach the stairs. Start with a rule for Rook to follow.", action: Action | null = null, label = "";
   if (run.relic.principles.length) {
     step = 2; title = first ? "Preview a rescue" : "Find a way through the room";
     body = first ? "The lantern makes you easy to see. Put it out, ring the bell to draw the guard away, and open the captive's chain. You will see the whole plan before anything happens." : run.room.objective;
@@ -30,7 +30,7 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
       action = "exit"; label = atExit ? "Continue to the next room" : "Show the way to the stairs";
       if (first && !run.room.escaped && canRemember && !run.relic.maneuvers.length) {
         step = 4; title = "The rescue can become your own ability";
-        body = "The cartographer is free. Remember these actions as “Quiet Mercy” so Rook can use the idea with different objects later. This costs no turn.";
+        body = "Milo is free. Remember these actions as “Quiet Mercy” so Rook can use the idea with different objects later. This costs no turn.";
         action = "remember"; label = "Remember “Quiet Mercy”";
       }
     }
@@ -78,7 +78,7 @@ export function PlayHelp({ open, onToggle }: { open: boolean; onToggle: (open: b
       <p><Link href="/living-dungeon/tutorial">Play the tutorial →</Link> Practise AI requests, corrections and witnesses in separate scenes. Your expedition is preserved.</p>
       <h3>One room. One plan. Who saw it?</h3>
       <ol>
-        <li><b>Read the goal above the board.</b>  Your first task is to free the cartographer. You do not need to kill the guard.</li>
+        <li><b>Read the goal above the board.</b>  Your first task is to free Milo Wrongturn, the cartographer. You do not need to kill the guard.</li>
         <li><b>Choose a suggested plan.</b>  The dashed line is a possible future. No turns pass until you choose “Execute the plan”.</li>
         <li><b>Watch the actions unfold.</b>  Enemies act, too. Pause beside the board whenever you want to think.</li>
         <li><b>Remember what worked.</b>  A personal maneuver is a sequence of actions Rook can adapt to new rooms.</li>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AvatarSprite } from "../../dungeon/avatar-art";
 import { EnemySprite } from "../../dungeon/scene";
 import { MerchantSprite } from "../../dungeon/merchant-art";
-import { guardianCast, isKevin } from "./identities";
+import { guardianCast, isKevin, isMilo, isMiloEcho, MILO } from "./identities";
 import type { Entity, Family, Room, Verb } from "./types";
 import styles from "./mind.module.css";
 
@@ -13,6 +13,8 @@ export const MIND_ATLAS = "/living-dungeon/mind-atlas-v1.webp";
 export const RELIC_ART = "/assets/relics/echo-lens.webp";
 export const ROOK_SPRITE = "/characters/rook-fairy-v1.png";
 export const ROOK_PORTRAIT = "/characters/rook-fairy-portrait-v1.png";
+export const MILO_SPRITE = "/characters/milo-wrongturn-v1.png";
+export const MILO_PORTRAIT = "/characters/milo-wrongturn-portrait-v1.png";
 
 export function RookSprite({ x = -26, y = -36, size = 52 }: { x?: number; y?: number; size?: number }) {
   return <image href={ROOK_SPRITE} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMid meet" data-companion="rook" role="img" aria-label="Rook, your fairy companion" />;
@@ -71,9 +73,11 @@ export function EntityArtwork({ entity: e, room, orientation = "north" }: { enti
   const boss = e.role === "echo", actor = ["player", "guardian", "captive", "observer", "echo"].includes(e.role);
   const size = boss ? { x: -43, y: -68, w: 86, h: 94 } : actor ? { x: -32, y: -49, w: 64, h: 73 } : { x: -29, y: -39, w: 58, h: 65 };
   let artwork;
-  if (e.role === "player" || boss) artwork = <AvatarSprite orientation={boss ? "south" : orientation} />;
+  if (e.role === "player") artwork = <AvatarSprite orientation={orientation} />;
+  else if (boss) artwork = <EnemySprite type={3} room={31} />;
   else if (e.role === "guardian") { const cast = guardianCast(room.family)!; artwork = <EnemySprite type={cast.type} room={cast.room} />; }
   else if (isKevin(room, e)) artwork = <MerchantSprite />;
+  else if (isMilo(room, e) || isMiloEcho(room, e)) artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true" opacity={isMiloEcho(room, e) ? .72 : 1}><image href={MILO_SPRITE} width="1254" height="1254" data-character="milo" /></svg>;
   else if (e.role === "distraction" && !["bell", "tribunal", "echo"].includes(room.family)) artwork = <Mechanism family={room.family} />;
   else if (e.role === "evidence") artwork = <svg viewBox="-30 -34 60 65" aria-hidden="true"><path d="M-21-26 16-30 24 18 -16 26Z" fill="#d0b788" stroke="#695337" strokeWidth="2" /><path d="M-13-18 10-21M-11-12 12-15M-10-6 5-8" stroke="#725c41" strokeWidth="2" /><circle cx="5" cy="10" r="9" fill="#863b45" stroke="#d39a77" /><path d="M5 4 9 10 5 16 1 10Z" fill="none" stroke="#e7b889" /></svg>;
   else artwork = <AtlasSprite part={e.role === "captive" ? "cartographer" : e.role === "observer" ? "scribe" : e.role === "distraction" ? "bell" : e.role === "light" ? "brazier" : e.role as "relay" | "cover" | "exit"} />;
@@ -91,11 +95,16 @@ export function EntityArtwork({ entity: e, room, orientation = "north" }: { enti
 }
 
 export function EntityPortrait({ entity, room }: { entity: Entity; room: Room }) {
+  if (isMilo(room, entity)) return <MiloPortrait />;
   return <svg viewBox="-43 -67 86 109" className={styles.entityPortrait} aria-hidden="true"><EntityArtwork entity={entity} room={room} orientation="south" /></svg>;
 }
 
 export function RookPortrait() {
   return <div className={styles.rookPortrait}><Image src={ROOK_PORTRAIT} width={1254} height={1254} alt="Rook, your fairy companion" sizes="(max-width: 760px) 76px, 104px" /></div>;
+}
+
+export function MiloPortrait() {
+  return <div className={styles.rookPortrait}><Image src={MILO_PORTRAIT} width={1254} height={1254} alt={`${MILO.name}, the cartographer`} sizes="(max-width: 760px) 76px, 104px" /></div>;
 }
 
 const ACTION_ART: Partial<Record<Verb, string>> = { ATTACK: "/assets/loot/weapon-v1.webp", STORM: "/assets/relics/stormheart.webp", POTION: "/assets/loot/potion-v1.webp", PROTECT: "/assets/relics/iron-shell.webp", HIDE: "/assets/relics/black-mirror.webp", OBSERVE: RELIC_ART };

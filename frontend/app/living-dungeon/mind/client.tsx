@@ -16,7 +16,7 @@ import { MindBoard } from "./board";
 import { ResourcePreview } from "./resource-preview";
 import { ActionArtwork, EntityPortrait, RookPortrait } from "./art";
 import { MerchantSprite } from "../../dungeon/merchant-art";
-import { displayName, entityName, favorAvailability, isKevin, KEVIN_NAME, KEVIN_RELATIONSHIP, worldText } from "./identities";
+import { displayName, entityName, favorAvailability, isKevin, isMilo, miloDescription, KEVIN_NAME, KEVIN_RELATIONSHIP, worldText } from "./identities";
 import { PlayGuide, PlayHelp } from "./play-guide";
 import { createMindAudio } from "./audio";
 import type { Command, Maneuver, Operation, Plan, PrincipleId, Relationship, Run, Scope, Verb } from "./types";
@@ -320,9 +320,11 @@ function Why({ run, sources }: { run: Run; sources: string[] }) { return <detail
 function TeachingConfirmation({ teaching, onConfirm, onScope }: { teaching: { principle: PrincipleId; scope: Scope }; onConfirm: () => void; onScope: (scope: Scope) => void }) { return <div className={styles.confirmTeaching}><span className={styles.eyebrow}>THIS IS HOW I UNDERSTAND IT</span><p>“{PRINCIPLES[teaching.principle].interpretation}”</p><label>Applies when<select value={teaching.scope} onChange={e => onScope(e.target.value as Scope)}>{Object.entries(SCOPE_COPY).map(([key, value]) => <option key={key} value={key}>{value}</option>)}</select></label><button className={styles.primary} onClick={onConfirm}>Yes. Remember it that way →</button></div>; }
 function objectCopy(run: Run, id: string): string {
   const e = entity(run.room, id)!;
+  if (isMilo(run.room, e)) return miloDescription(!!e.freed);
+  if (e.role === "echo") return `The Echo is a boss shaped by reports of your tactics. ${e.hp}/${e.maxHp} health. Inspect its defenses and look for a different approach.`;
   if (isKevin(run.room, e)) return e.freed ? "Free. Kevin remembers the rescue. From chamber 5, call in a favour for a potion or a quiet supply route." : "Quartermaster Kevin was caught moving supplies through the kiln. Free him to earn a favour: a potion or help closing a report route, from chamber 5.";
   if (e.role === "captive") return e.freed ? "Free. Heading for the stairs. They remember who opened the way." : run.room.captiveDeadline ? `In danger after turn ${run.room.captiveDeadline}. Protection and potions buy time.` : "Bound. Someone needs to get close and open the chain.";
-  if (e.role === "guardian" || e.role === "echo") return `${e.hp}/${e.maxHp} health. ${e.distracted ? `Distracted for ${e.distracted} turns.` : "Sees what happens within its sightlines."} ${e.protected ? "Rook's misguided protection reduces damage." : ""}`;
+  if (e.role === "guardian") return `${e.hp}/${e.maxHp} health. ${e.distracted ? `Distracted for ${e.distracted} turns.` : "Sees what happens within its sightlines."} ${e.protected ? "Rook's misguided protection reduces damage." : ""}`;
   if (e.role === "observer") return e.intent === "report" ? "Carrying a story towards the conduit. You can interrupt it, but cannot erase its memories." : "A credible witness. It sees your actions, not your reasons.";
   if (e.role === "relay") return "A physical route to The Mind Beneath. Break it, or let a useful misconception through.";
   if (e.role === "distraction") return "Can draw the guard away for six turns. New witnesses may still be watching.";

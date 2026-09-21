@@ -4,7 +4,7 @@ import { useRef } from "react";
 import type { Plan, Point, Preview, Run } from "./types";
 import { canSee, pathTo, playerEntity } from "./world";
 import { EntityArtwork, RookSprite, roomArtwork } from "./art";
-import { entityName, guardianCast, isKevin } from "./identities";
+import { entityName, guardianCast, isKevin, isMilo } from "./identities";
 import styles from "./mind.module.css";
 
 export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile, onKey, onConnect }: { run: Run; lens: boolean; selected: string | null; plan: Plan | null; preview: Preview | null; onSelect: (id: string) => void; onTile: (at: Point) => void; onKey: (event: React.KeyboardEvent) => void; onConnect: (from: string, to: string) => void }) {
@@ -70,7 +70,8 @@ export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile
         {selected === e.id && <ellipse cy="19" rx="28" ry="14" fill="#e4c78625" stroke="#f2d399" strokeWidth="2" pointerEvents="none" />}
         {e.role === "player" && run.player.hiddenUntil >= run.tick && <circle r="28" fill="#66accb22" stroke="#8acbd1" strokeDasharray="3 5" pointerEvents="none" />}
         <EntityArtwork entity={e} room={room} orientation={orientation} />
-        {(lens || e.role === "player") && <text y="45" textAnchor="middle" fill={e.role === "player" ? "#d1ffe8" : e.role === "observer" ? "#f4c8f0" : "#f2e6c8"} stroke="#0c151c" strokeWidth="3" paintOrder="stroke" fontSize="14" fontWeight="600" letterSpacing=".2" pointerEvents="none">{e.role === "player" ? "YOU" : e.role === "captive" ? isKevin(room, e) ? "KEVIN" : e.freed ? "FREE" : "BOUND" : e.role === "observer" ? "WITNESS" : e.role === "relay" ? "RELAY" : e.role === "exit" ? "EXIT" : e.role === "cover" ? "COVER" : e.role === "guardian" ? guardianCast(room.family)?.species.toUpperCase() : e.role === "echo" ? "ECHO" : e.role === "light" ? "LIGHT" : e.role === "distraction" ? "SOUND" : "SEAL"}</text>}
+        {(lens || e.role === "player") && <text y="45" textAnchor="middle" fill={e.role === "player" ? "#d1ffe8" : e.role === "observer" ? "#f4c8f0" : "#f2e6c8"} stroke="#0c151c" strokeWidth="3" paintOrder="stroke" fontSize="14" fontWeight="600" letterSpacing=".2" pointerEvents="none">{e.role === "player" ? "YOU" : e.role === "captive" ? isKevin(room, e) ? "KEVIN" : isMilo(room, e) ? "MILO" : e.freed ? "FREE" : "BOUND" : e.role === "observer" ? "WITNESS" : e.role === "relay" ? "RELAY" : e.role === "exit" ? "EXIT" : e.role === "cover" ? "COVER" : e.role === "guardian" ? guardianCast(room.family)?.species.toUpperCase() : e.role === "echo" ? "ECHO" : e.role === "light" ? "LIGHT" : e.role === "distraction" ? "SOUND" : "SEAL"}</text>}
+        {lens && (isMilo(room, e) || isKevin(room, e) || e.role === "echo") && <text y="57" textAnchor="middle" fill="#d2c6a8" stroke="#0c151c" strokeWidth="3" paintOrder="stroke" fontSize="9" letterSpacing=".6" pointerEvents="none">{e.role === "echo" ? "BOSS" : e.freed ? "FREE" : "BOUND"}</text>}
       </g>)}
       {ghosts.filter(s => s.operation.verb !== "MOVE").map((step, i) => <g key={i} transform={`translate(${step.to.x * 60 + 47} ${step.to.y * 60 + 9})`} pointerEvents="none"><circle r="10" fill="#b6e8cd" stroke="#182e2c" strokeWidth="2" /><text y="4" textAnchor="middle" fill="#163b32" fontSize="11" fontWeight="700">{i + 1}</text></g>)}
       {lastAction && actionTarget && <g key={lastAction.id} className={styles.actionEffect} transform={`translate(${actionTarget.x * 60 + 30} ${actionTarget.y * 60 + 20})`} pointerEvents="none" data-effect={lastAction.operation!.verb}>

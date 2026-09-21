@@ -165,7 +165,7 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
 });
 
 test("painted art loads and floor hit targets still match movement", async ({ page, isMobile }, testInfo) => {
-  const artLoaded = Promise.all(["/living-dungeon/mind-atlas-v1.webp", "/dungeon/adventurer.webp", "/dungeon/stone-room.webp", "/monsters/goblin-1-gary.webp"].map(path => page.waitForResponse(response => response.url().endsWith(path) && response.ok())));
+  const artLoaded = Promise.all(["/living-dungeon/mind-atlas-v1.webp", "/dungeon/adventurer.webp", "/dungeon/stone-room.webp", "/monsters/goblin-1-gary.webp", "/characters/milo-wrongturn-v1.png"].map(path => page.waitForResponse(response => response.url().endsWith(path) && response.ok())));
   await begin(page);
   await artLoaded;
   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-art-version", "painted-1");

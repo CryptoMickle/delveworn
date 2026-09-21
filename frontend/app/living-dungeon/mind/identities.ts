@@ -14,13 +14,27 @@ export const GUARDIAN_CAST = {
 } as const;
 
 export const KEVIN_NAME = "Quartermaster Kevin";
+export const MILO = {
+  name: "Milo Wrongturn",
+  title: "Cartographer",
+  quote: "I’m not lost. The corridor is.",
+  rescuedQuote: "Thank you. I’m marking this room ‘avoid’.",
+  story: "A gnome cartographer who insists his maps are correct. Gary caught him measuring the exits.",
+} as const;
 export const KEVIN_RELATIONSHIP = "kiln";
 export const guardianCast = (family: Family) => family === "echo" ? null : GUARDIAN_CAST[family];
 export const isKevin = (room: Room, entity: Entity) => room.family === "kiln" && entity.role === "captive";
+export const isMilo = (room: Room, entity: Entity) => room.family === "bell" && entity.role === "captive";
+export const isMiloEcho = (room: Room, entity: Entity) => room.family === "echo" && entity.role === "captive";
+export function miloDescription(freed: boolean) {
+  return freed ? `“${MILO.rescuedQuote}” Milo is free and heading for the stairs.` : `${MILO.story} Get close and open his chain to free him.`;
+}
 
 const aliases = new Map<string, string>([
   ...Object.entries(GUARDIAN_CAST).map(([family, cast]) => [FAMILY_COPY[family as keyof typeof GUARDIAN_CAST].guardian, `${cast.name} · ${cast.species}`] as [string, string]),
   [FAMILY_COPY.kiln.captive, KEVIN_NAME],
+  [FAMILY_COPY.bell.captive, `${MILO.name} · ${MILO.title}`],
+  [FAMILY_COPY.echo.captive, "Milo’s Bound Echo"],
 ]);
 const companionCopy = new Map<string, string>([
   ["I know the weight of your hand. Not why it trembles. What should I remember first?", "I'm Rook. I know these tunnels better than I know you. How should we get through them together?"],
@@ -31,7 +45,7 @@ const companionCopy = new Map<string, string>([
 export const displayName = (name: string) => aliases.get(name) ?? name;
 export function entityName(room: Room, entity: Entity): string {
   const cast = entity.role === "guardian" && guardianCast(room.family);
-  return cast ? `${cast.name} · ${cast.species}` : isKevin(room, entity) ? KEVIN_NAME : entity.name;
+  return cast ? `${cast.name} · ${cast.species}` : isKevin(room, entity) ? KEVIN_NAME : displayName(entity.name);
 }
 
 export function witnessName(run: Run, roomIndex: number, id: string): string {

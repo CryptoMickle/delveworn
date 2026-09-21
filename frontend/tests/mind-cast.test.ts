@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRun, transition } from "../app/living-dungeon/mind/engine";
-import { displayName, entityName, favorAvailability, worldText } from "../app/living-dungeon/mind/identities";
+import { displayName, entityName, favorAvailability, isMilo, isMiloEcho, worldText } from "../app/living-dungeon/mind/identities";
+import { echoScene } from "../app/living-dungeon/tutorial/lessons";
 import { decodeSave, envelope } from "../app/living-dungeon/mind/storage";
 import { entity } from "../app/living-dungeon/mind/world";
 import { kevinJourney } from "./fixtures/mind-kevin";
@@ -14,6 +15,22 @@ test("Rook's presentation preserves saved identities and player-authored maneuve
   assert.equal(worldText("The journey taught the relic that your survival is its responsibility, too."), "The journey taught Rook that your survival is her responsibility, too.");
   assert.equal(worldText('The relic used “The relic and its light”.'), 'Rook used “The relic and its light”.');
   assert.equal(worldText("Storm needs 4 relic energy."), "Storm needs 4 energy.");
+  assert.equal(JSON.stringify(envelope(run)), saved);
+  assert.deepEqual(decodeSave(saved), run);
+});
+
+test("Milo's public identity maps old saves, witnesses and his echo without renaming other captives", () => {
+  const run = createRun(414, "milo-identity"), saved = JSON.stringify(envelope(run));
+  const captive = entity(run.room, "captive")!;
+  assert.ok(isMilo(run.room, captive));
+  assert.equal(entityName(run.room, captive), "Milo Wrongturn · Cartographer");
+  assert.equal(worldText("Freed Ilyr the Cartographer."), "Freed Milo Wrongturn · Cartographer.");
+  assert.equal(worldText('Remembered “Ilyr the Cartographer”: Ilyr the Cartographer went free.'), 'Remembered “Ilyr the Cartographer”: Milo Wrongturn · Cartographer went free.');
+  assert.equal(displayName("The Nameless Scribe"), "The Nameless Scribe");
+  const echo = echoScene(), reflection = entity(echo.room, "captive")!;
+  assert.ok(isMiloEcho(echo.room, reflection));
+  assert.equal(isMilo(echo.room, reflection), false);
+  assert.equal(entityName(echo.room, reflection), "Milo’s Bound Echo");
   assert.equal(JSON.stringify(envelope(run)), saved);
   assert.deepEqual(decodeSave(saved), run);
 });

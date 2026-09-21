@@ -4,10 +4,17 @@ import { compilePlan } from "../../app/living-dungeon/mind/planning";
 import { envelope, restore, SAVE_KEY } from "../../app/living-dungeon/mind/storage";
 import type { MindRequest } from "../../app/living-dungeon/mind/ai-contract";
 
-async function begin(page: Page) {
+async function begin(page: Page, introScreenshot?: string) {
   await page.goto("/living-dungeon/tutorial");
-  await page.getByRole("button", { name: /^Examine the captive/ }).click();
-  await page.getByRole("button", { name: /^Examine the guard/ }).click();
+  await expect(page.getByRole("heading", { name: "Milo Wrongturn", exact: true })).toBeVisible();
+  const miloPortrait = page.locator('img[alt="Milo Wrongturn, the cartographer"]');
+  await expect(miloPortrait).toBeVisible();
+  await expect.poll(() => miloPortrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(page.getByTestId("mind-board").getByText("MILO", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("mind-board").locator('[data-character="milo"]')).toHaveAttribute("href", "/characters/milo-wrongturn-v1.png");
+  if (introScreenshot) await page.screenshot({ path: introScreenshot, fullPage: true });
+  await page.getByRole("button", { name: /^Examine Milo/ }).click();
+  await page.getByRole("button", { name: /^Examine Gary/ }).click();
   await page.getByRole("button", { name: "Teach that goal →", exact: true }).click();
   await expect(page.getByTestId("mind-tutorial")).toHaveAttribute("data-lesson", "1");
 }
@@ -22,7 +29,7 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   const saved = JSON.stringify(envelope(createRun(413, "preserved-expedition")));
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: saved });
   await page.route("**/api/living-dungeon/mind", route => route.fulfill({ status: 503, body: "unavailable" }));
-  await begin(page);
+  await begin(page, testInfo.outputPath("tutorial-milo-introduction.png"));
   const portrait = page.locator('img[alt="Rook, your fairy companion"]');
   await expect(portrait).toBeVisible();
   await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -49,6 +56,9 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await page.getByRole("button", { name: /^Create a hidden opening/ }).click();
   await act(page);
   await expect(page.getByText("You: 40/40 health · Rook: 14 energy", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Milo is free.", exact: true })).toBeVisible();
+  await expect(page.getByTestId("mind-board").getByText("MILO", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("mind-board").getByText("FREE", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Remember my rescue →", exact: true }).click();
   await page.getByRole("button", { name: "Practise a correction →", exact: true }).click();
   await expect(page.getByRole("heading", { name: /Nobody died/ })).toBeVisible();
@@ -64,6 +74,9 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await expect(page.getByText(/The report arrived. The dungeon has evidence/)).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("tutorial-witness.png"), fullPage: true });
   await page.getByRole("button", { name: "See how a boss learns →", exact: true }).click();
+  await expect(page.locator('[data-sprite-role="echo"] image')).toHaveAttribute("href", "/monsters/boss-4-chairman-below.webp");
+  await expect(page.getByTestId("mind-board").getByText("BOSS", { exact: true })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("tutorial-echo-boss.png"), fullPage: true });
   await page.getByRole("button", { name: /^Use Storm again/ }).click();
   await act(page);
   await expect(page.getByRole("heading", { name: "2 damage dealt", exact: true })).toBeVisible();

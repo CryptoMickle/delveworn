@@ -2,6 +2,8 @@
 
 Current companion presentation: **Rook, a female fairy**, with original portrait and board art. See [Rook art and generation prompts](ROOK_ART.md). Historical release descriptions below refer to the earlier relic presentation.
 
+The first captive is now introduced as **Milo Wrongturn, the cartographer**, with his own portrait, sprite and authored dialogue. The Echo boss uses Delveworn's existing **The Chairman Below** art and is explicitly marked as a boss. See [Milo and Echo presentation](MILO_ART.md).
+
 Tutorial release, 21 September 2026. Route: `/living-dungeon/tutorial`.
 The Living Dungeon entry and its How to play panel link to it.
 
