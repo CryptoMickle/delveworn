@@ -2,7 +2,7 @@
 
 **Dato:** 21. september 2026  
 **Grunnlag:** `d80933b` på `codex/mind-beneath`  
-**Status:** LD-01–30 er publisert på delveworn.app (`1bb4814`). Ny oppfølging LD-31–34 er rettet og kontrollert, klar for publisering. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.
+**Status:** LD-01–34 er rettet, kontrollert og publisert på delveworn.app. Siste kodeversjon er `88b119b`, med bevisst inspeksjon, nærportretter og to nye vitnefigurer. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.
 
 **Mål:** Spilleren skal forstå sine egne valg, stole på informasjonen og oppleve at Rook og fangehullet reagerer på det som faktisk skjer.
 
@@ -24,6 +24,8 @@ Endelig kontroll: [fokus og Kevins rapportvei — 7/7](audit/living-dungeon-2026
 Bevis: [samlet portrettkontroll](audit/living-dungeon-2026-09-21/portraits/cast-portraits.png), [Gary på iPhone](audit/living-dungeon-2026-09-21/portraits/gary-iphone.png), [vitnet på iPhone](audit/living-dungeon-2026-09-21/portraits/witness-iphone.png), [fangen på iPhone](audit/living-dungeon-2026-09-21/portraits/last-witness-iphone.png), [tutorial og kontroller](audit/living-dungeon-2026-09-21/portraits/tutorial-and-controls.log), [første hovedspillserie](audit/living-dungeon-2026-09-21/portraits/main-game-first-pass.log), [rettede forventninger og fokus](audit/living-dungeon-2026-09-21/portraits/selection-and-main-game.log), [enhetstester](audit/living-dungeon-2026-09-21/portraits/unit-tests.log).
 
 De to nye bildene er laget med det innebygde bildegenereringsverktøyet: [vitnet](frontend/public/characters/witness-scribe-v1.png) og [The Last Witness](frontend/public/characters/last-witness-v1.png). [Fullstendige bildeprompter og opphav](audit/living-dungeon-2026-09-21/portraits/art-prompts.md). Den midlertidige portrettoversikten ble fjernet etter visuell kontroll; den publiseres ikke som en spillrute.
+
+**Produksjon:** `88b119b` er publisert som `dpl_Gk9bRzoWu6Ezw8qj6axWHfaWAcb5`, **Ready**, med `delveworn.app` som alias. Fast versjon: [delveworn-d9sgg7dus-crypto-mickle.vercel.app](https://delveworn-d9sgg7dus-crypto-mickle.vercel.app/living-dungeon/tutorial). Produksjonsbygget bestod; oppgitt byggetid 37 sekunder. I en egen øvingsrunde på domenet er tomt førstevalg, Garys nærportrett og fokus, Milos redning, Nells nærportrett og begge vitnefigurenes kartgrafikk og inspeksjoner kontrollert. Det ble brukt en forberedt redning, ikke en ny AI-forespørsel. Hovedekspedisjonen ble ikke berørt. Bevis: [Gary i produksjon](audit/living-dungeon-2026-09-21/portraits/production-gary.png), [vitnet](audit/living-dungeon-2026-09-21/portraits/production-witness.png), [fangen](audit/living-dungeon-2026-09-21/portraits/production-last-witness.png), [publiseringslogg](audit/living-dungeon-2026-09-21/portraits/deployment.log).
 
 ## Oppfølging etter nye mobilbilder — navn, sammenheng og kort
 
