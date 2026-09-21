@@ -5,15 +5,15 @@ import { entity } from "./world";
 import type { Operation, Run } from "./types";
 import styles from "./decisions.module.css";
 
-export function ExpeditionChoices({ run, onPlan }: { run: Run; onPlan: (operations: Operation[]) => void }) {
+export function ExpeditionChoices({ run, onPlan }: { run: Run; onPlan: (operations: Operation[], name: string) => void }) {
   if (run.campaign !== FIRST_EXPEDITION || run.room.solved) return null;
   if (run.room.goal === "evidence") return <section className={styles.start} aria-label="Recover Nell’s record">
     <span className={styles.eyebrow}>THE MISSING RECORD</span><h3>The seal is the goal. Nell is a choice.</h3>
     <p>The seal beside Nell contains the missing record. Read it to complete this room. You can also free Nell, even though the record alone opens your way forward.</p>
     <div className={styles.openings}>
-      <button onClick={() => onPlan([{ verb: "REVEAL_EVIDENCE", target: "evidence" }])}><b>Reach and read the seal</b><span>Preview the route and any danger along the way.</span></button>
-      {!entity(run.room, "captive")?.freed && <button onClick={() => onPlan([{ verb: "RELEASE", target: "captive" }])}><b>Free Nell first</b><span>A rescue you choose, beyond the room’s requirement.</span></button>}
-      {run.room.light && <button onClick={() => onPlan([{ verb: "EXTINGUISH_LIGHT", target: "light" }])}><b>Create darkness first</b><span>Shorten the guard’s and witness’s sightlines.</span></button>}
+      <button onClick={() => onPlan([{ verb: "REVEAL_EVIDENCE", target: "evidence" }], "Recover the missing record")}><b>Reach and read the seal</b><span>Preview the route and any danger along the way.</span></button>
+      {!entity(run.room, "captive")?.freed && <button onClick={() => onPlan([{ verb: "RELEASE", target: "captive" }], "Free Nell first")}><b>Free Nell first</b><span>A rescue you choose, beyond the room’s requirement.</span></button>}
+      {run.room.light && <button onClick={() => onPlan([{ verb: "EXTINGUISH_LIGHT", target: "light" }], "Create darkness")}><b>Create darkness first</b><span>Shorten the guard’s and witness’s sightlines.</span></button>}
     </div>
   </section>;
   const reporter = run.room.entities.find(e => e.active && ["observer", "guardian"].includes(e.role) && run.observations.some(o => o.room === run.room.index && o.observer === `${run.room.index}:${e.id}`));
@@ -21,9 +21,9 @@ export function ExpeditionChoices({ run, onPlan }: { run: Run; onPlan: (operatio
     <span className={styles.eyebrow}>WHO GETS TO TELL IT?</span><h3>Close the route, or choose what is seen.</h3>
     <p>This room ends when you close its conduit or a report arrives. A witness needs to see a real action before it has anything to report. Already delivered reports remain.</p>
     <div className={styles.openings}>
-      <button disabled={run.relic.energy < 2} onClick={() => onPlan([{ verb: "INTERRUPT_REPORT", target: "relay" }])}><b>Close this report route</b><span>Costs 2 energy plus the time to reach it.</span></button>
-      {entity(run.room, "guardian")?.active && <button disabled={run.relic.energy < 4} onClick={() => onPlan([{ verb: "STORM", target: "guardian" }])}><b>Let them see Storm</b><span>Spend 4 energy on a real attack. Check who will see it.</span></button>}
-      <button disabled={!reporter} onClick={() => reporter && onPlan([{ verb: "REPORT", target: reporter.id }, { verb: "WAIT" }])}><b>{reporter ? `Let ${entityName(run.room, reporter).split(" · ")[0]} report` : "No observed action to report yet"}</b><span>Only actions it has actually seen can travel onward.</span></button>
+      <button disabled={run.relic.energy < 2} onClick={() => onPlan([{ verb: "INTERRUPT_REPORT", target: "relay" }], "Close the report route")}><b>Close this report route</b><span>Costs 2 energy plus the time to reach it.</span></button>
+      {entity(run.room, "guardian")?.active && <button disabled={run.relic.energy < 4} onClick={() => onPlan([{ verb: "STORM", target: "guardian" }], "Let them see Storm")}><b>Let them see Storm</b><span>Spend 4 energy on a real attack. Check who will see it.</span></button>}
+      <button disabled={!reporter} onClick={() => reporter && onPlan([{ verb: "REPORT", target: reporter.id }, { verb: "WAIT" }], "Let the witness report")}><b>{reporter ? `Let ${entityName(run.room, reporter).split(" · ")[0]} report` : "No observed action to report yet"}</b><span>Only actions it has actually seen can travel onward.</span></button>
     </div>
   </section>;
   return null;

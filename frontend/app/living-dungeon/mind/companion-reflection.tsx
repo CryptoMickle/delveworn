@@ -22,11 +22,22 @@ export function CompanionReflection({ run, busy, blocked, feedback, proposal, on
     {memory.confirmedRules.length > 0 && <details><summary>Rules you have confirmed</summary><ul>{memory.confirmedRules.map(rule => <li key={rule.id}><b>{rule.title}</b><br />{SCOPES[rule.scope]}{rule.evidence.length > 1 && " · Updated together"}</li>)}</ul></details>}
     {proposal ? <ReflectionReview key={proposal.requestId} proposal={proposal} onConfirm={onConfirm} onDismiss={onDismiss} /> : <>
       <button disabled={busy || !!blocked} onClick={() => onAsk("reflect", REFLECT_PROMPT)}>{busy ? "Rook is thinking…" : "Ask Rook what she learned"}</button>
-      {previousRoom && !run.room.solved && <button disabled={busy || !!blocked} onClick={() => onAsk("plan", REMEMBERED_PLAN_PROMPT)}>Ask Rook to use our lessons here →</button>}
     </>}
     {feedback && !proposal && <p role="status">{feedback}</p>}
     {blocked && <p role="status">{blocked}</p>}
     <small>Asking sends this expedition’s actions and private lessons to OpenAI. Only the rule you confirm is saved; Rook’s proposed interpretation is not a fact about you.</small>
+  </section>;
+}
+
+/** A current-room request stays with decisions, separate from reviewing old memories. */
+export function CompanionPlanPrompt({ run, busy, blocked, feedback, onAsk }: { run: Run; busy: boolean; blocked: string | null; feedback: string; onAsk: (text: string) => void }) {
+  const memory = companionMemory(run);
+  if (!memory.lastRescue || memory.lastRescue.chamber >= run.room.index + 1 || run.room.solved || run.status !== "playing" || run.relic.pendingChoice || run.relic.misunderstanding) return null;
+  return <section className={styles.planPrompt} aria-label="Plan with Rook’s experience">
+    <button disabled={busy || !!blocked} onClick={() => onAsk(REMEMBERED_PLAN_PROMPT)}>{busy ? "Rook is thinking…" : "Ask Rook to use our lessons here →"}</button>
+    <small>AI uses this room’s goal, your past actions and confirmed rules. Sent to OpenAI when you ask. You review the plan before acting.</small>
+    {feedback && <p role="status">{feedback}</p>}
+    {blocked && <p role="status">{blocked}</p>}
   </section>;
 }
 

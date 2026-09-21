@@ -39,12 +39,18 @@ export function RescueFollowUp({ run, canRemember, onRemember, onReuse, onCorrec
   if (!memory || run.relic.misunderstanding || run.relic.pendingChoice || run.activePlan || run.status !== "playing") return null;
   const { maneuver } = memory;
   const thisRoom = memory.rescue.room === run.room.index;
-  return <div className={styles.memory} data-testid="rescue-follow-up"><span className={styles.eyebrow}>ROOK REMEMBERS · CHAMBER {memory.rescue.room + 1}</span><p>{memory.summary}</p>
-    {maneuver ? <><p>I remember the actions as <b>“{maneuver.name}”</b>. {maneuver.boundary === "no-harm" ? "The guard must stay unharmed." : "The captive must go free; this rule allows fighting."}</p>
-      {!thisRoom && !entity(run.room, "captive")?.freed && !run.room.solved && <><p>Should we try that idea for {captiveLabel(run)}? I will check this room before we act.</p><button onClick={() => onReuse(maneuver)}>Adapt this rescue →</button></>}
-      {!maneuver.steps.some(s => ["ATTACK", "STORM"].includes(s.verb)) && <label>What must the next plan respect?<select aria-label="Rescue rule to remember" value={maneuver.boundary} onChange={event => onCorrect(maneuver.id, event.target.value as Maneuver["boundary"])}><option value="no-harm">Free the captive without harming the guard</option><option value="free-target">Free the captive; allow fighting if I choose it</option></select></label>}
-    </> : thisRoom && canRemember ? <><p>We can remember the actions you actually used and adapt them in another room.</p><button onClick={onRemember}>Remember this rescue →</button></> : <p>You have not saved this rescue as a reusable maneuver.</p>}
-    <small>Private between you and Rook. This does not send a report.</small>
+  const optional = ["evidence", "story"].includes(run.room.goal);
+  const canAdapt = maneuver && !thisRoom && !entity(run.room, "captive")?.freed && !run.room.solved;
+  return <div className={styles.memory} data-testid="rescue-follow-up">
+    {canAdapt && <><p>{optional ? `Freeing ${captiveLabel(run)} is optional here. ${run.room.goal === "evidence" ? "This remembered rescue will not complete the room’s record goal." : "The room ends when its conduit closes or a report arrives."}` : `Reuse our rescue for ${captiveLabel(run)}? These are remembered actions, adapted to this room.`}</p><button onClick={() => onReuse(maneuver)}>{optional ? "Preview the optional rescue →" : "Adapt this rescue →"}</button></>}
+    <details key={`${memory.rescue.id}-${!!maneuver}`} open={thisRoom} className={styles.memoryDetails}>
+      <summary>{maneuver ? `Saved rescue: ${maneuver.name} · review or change its rule` : `Our rescue in chamber ${memory.rescue.room + 1}`}</summary>
+      <p>{memory.summary}</p>
+      {maneuver ? <><p>I remember the actions as <b>“{maneuver.name}”</b>. {maneuver.boundary === "no-harm" ? "The guard must stay unharmed." : "The captive must go free; this rule allows fighting."}</p>
+        {!maneuver.steps.some(s => ["ATTACK", "STORM"].includes(s.verb)) && <label>What must the next plan respect?<select aria-label="Rescue rule to remember" value={maneuver.boundary} onChange={event => onCorrect(maneuver.id, event.target.value as Maneuver["boundary"])}><option value="no-harm">Free the captive without harming the guard</option><option value="free-target">Free the captive; allow fighting if I choose it</option></select></label>}
+      </> : thisRoom && canRemember ? <><p>We can remember the actions you actually used and adapt them in another room.</p><button onClick={onRemember}>Remember this rescue →</button></> : <p>You have not saved this rescue as a reusable maneuver.</p>}
+      <small>Private between you and Rook. This does not send a report.</small>
+    </details>
   </div>;
 }
 

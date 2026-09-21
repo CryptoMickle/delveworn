@@ -44,7 +44,7 @@ test("Rook's AI interpretation is corrected, saved and used in the next room wit
   await page.getByRole("button", { name: "Execute the plan →", exact: true }).click();
   await expect(page.getByRole("button", { name: "Go deeper ↓", exact: true })).toBeVisible({ timeout: 20000 });
   await page.getByRole("button", { name: "Go deeper ↓", exact: true }).click();
-  await reflection.getByRole("button", { name: "Ask Rook to use our lessons here →", exact: true }).click();
+  await page.getByRole("region", { name: "Plan with Rook’s experience" }).getByRole("button", { name: "Ask Rook to use our lessons here →", exact: true }).click();
   await expect(page.getByText("ROOK’S AI PROPOSAL", { exact: true })).toBeVisible();
   await expect(page.getByText("You narrowed our rule to protecting innocents. I can free this captive in darkness without hurting the guard.", { exact: true }).first()).toBeVisible();
   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "0");

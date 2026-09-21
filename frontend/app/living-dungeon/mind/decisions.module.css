@@ -37,3 +37,11 @@
 .ending h3 { margin: 12px 0; color: #eee4bd; font-size: 26px; line-height: 1.25; }
 .ending p, .ending li { font-size: 14px; line-height: 1.7; }
 .ending ul { padding-left: 20px; }
+
+.memoryDetails { margin-top: 12px; }
+.memoryDetails summary { padding: 10px 0; cursor: pointer; line-height: 1.5; font-size: 14px; }
+.planPrompt { padding: 14px; margin-bottom: 20px; border: 1px solid #8aac7955; background: #213328; }
+.planPrompt button { width: 100%; min-height: 44px; text-align: left; padding: 12px; color: #122119; background: #c0d9ab; border: 0; cursor: pointer; }
+.planPrompt button:disabled { opacity: .5; cursor: wait; }
+.planPrompt small { display: block; margin-top: 9px; font-size: 12px; line-height: 1.6; color: #b9c7ad; }
+.planPrompt button:focus-visible, .memoryDetails summary:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }

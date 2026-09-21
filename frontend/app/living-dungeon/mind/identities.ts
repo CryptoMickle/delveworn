@@ -54,6 +54,7 @@ const companionCopy = new Map<string, string>([
 ]);
 export const displayName = (name: string) => aliases.get(name) ?? name;
 export function entityName(room: Room, entity: Entity): string {
+  if (entity.role === "evidence" && room.goal === "evidence") return "The Missing Record";
   const cast = entity.role === "guardian" && guardianCast(room.family);
   if (isMiloEcho(room, entity)) return "Milo’s Echo";
   return cast ? `${cast.name} · ${cast.species}` : isKevin(room, entity) ? KEVIN_NAME : displayName(entity.name);
