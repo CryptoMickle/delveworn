@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:80612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:252:58 › Kevin's supplies favour changes the room and persists (2.7s)
+  ✓  2 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:252:58 › Kevin's silence favour changes the room and persists (1.6s)
+  ✓  3 [desktop-chromium] › tests/e2e/mind-expedition.spec.ts:52:5 › six-room expedition plays through distinct goals, an earned favour and Echo (1.6m)
+
+  3 passed (1.7m)

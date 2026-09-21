@@ -1,0 +1,137 @@
+- main:
+  - link "DELVEWORN":
+    - /url: /
+    - img "DELVEWORN"
+  - generic: THE LIVING DUNGEON
+  - text: ROOM 1 OF 6
+  - button "How to play"
+  - button "Enable sound": ♪ Sound off
+  - link "All modes ↗":
+    - /url: /
+  - heading "The Mind Beneath." [level=1]
+  - paragraph:
+    - text: Teach Rook who you are.
+    - emphasis: Convince the dungeon you are someone else.
+  - generic "Your resources":
+    - generic: HEALTH
+    - generic: 40/40
+    - generic: ROOK’S ENERGY
+    - generic: "16"
+    - generic: POTIONS
+    - generic: "3"
+    - generic: ROOK’S TRUST
+    - generic: "5"
+  - generic: First expedition?
+  - link "Play the tutorial →":
+    - /url: /living-dungeon/tutorial
+  - paragraph:
+    - link "← Your original journey":
+      - /url: /living-dungeon
+    - text: · This expedition has its own save.
+  - generic "How to play"
+  - region "The room":
+    - paragraph: ROOM 1 OF 6 · Milo
+    - heading "Milo Took a Wrong Turn" [level=2]
+    - button "◈ Possibility Lens L":
+      - generic: ◈
+      - text: Possibility Lens
+      - generic: L
+    - paragraph: Teach Rook who you are.
+    - generic: ▱ CHAMBER 1
+    - generic: LIGHT · TURN 0
+    - button "Closer view"
+    - group "Dungeon floor. Select a figure to inspect, or the floor to plan a move.":
+      - button "The Report Conduit"
+      - button "The Watch Lantern"
+      - button "Milo Wrongturn · Cartographer"
+      - button "The Blind Alcove"
+      - button "The Tithe Bell"
+      - button "Gary · Goblin"
+      - button "You"
+      - img "Rook, your fairy companion"
+      - button "An Unused Witness Seal"
+      - button "The Stairs Below"
+      - generic: YOU
+      - generic: GARY
+      - generic: MILO
+      - generic: CAPTIVE · BOUND
+      - generic: EXIT
+    - generic: Select something in the room
+    - generic: Select a figure to inspect
+    - status:
+      - generic: WHAT HAPPENED
+      - paragraph: Teach Rook one principle. The words stay between you.
+  - complementary "Your decisions":
+    - text: Inspect a character or object
+    - combobox "Inspect a character or object":
+      - option "Choose something in this room" [disabled] [selected]
+      - option "You"
+      - option "Gary · Goblin"
+      - option "Milo Wrongturn · Cartographer"
+      - option "The Tithe Bell"
+      - option "The Watch Lantern"
+      - option "The Report Conduit"
+      - option "The Stairs Below"
+      - option "The Blind Alcove"
+      - option "An Unused Witness Seal"
+    - generic: Not hidden · Select the floor to preview movement. Tab to a figure, then Enter to inspect.
+    - region "Next step":
+      - paragraph: YOUR FIRST RESCUE · 1 OF 5
+      - heading "Teach Rook a rule" [level=3]
+      - paragraph: You are the adventurer in the burgundy cloak, beside Rook, the winged fairy. Free Milo Wrongturn, the cartographer, and reach the stairs. Start with a rule for Rook to follow.
+      - region "Teach Rook":
+        - button "◇ Protect the innocent before me":
+          - generic: ◇
+          - text: Protect the innocent before me
+        - button "◇ Freedom without needless harm":
+          - generic: ◇
+          - text: Freedom without needless harm
+        - button "◇ Survive when no one else pays":
+          - generic: ◇
+          - text: Survive when no one else pays
+      - generic: You have time to think. The world advances one turn when you take an action. Examining is free.
+    - img "Rook, your fairy companion"
+    - generic: ROOK · YOUR FAIRY COMPANION
+    - text: A wary new companion
+    - generic: PRIVATE
+    - blockquote: “I'm Rook. I know these tunnels better than I know you. How should we get through them together?”
+    - generic: ROOK LEARNED
+    - paragraph: Your reasons are still your own.
+    - generic: Private between you
+    - generic: THE DUNGEON SUSPECTS
+    - paragraph: No story has reached it yet.
+    - generic: Only what reaches it
+    - generic "Action controls":
+      - text: Plan first · check and approve before anything happens
+      - paragraph: Map actions and floor movement always preview a plan. Examining is free and pauses your plan.
+      - button "Enable immediate actions"
+    - generic "Direct actions":
+      - button "╱ Plan attack 1 turn" [disabled]:
+        - generic: ╱
+        - text: Plan attack
+        - generic: 1 turn
+      - button "ϟ Plan storm 4 energy" [disabled]:
+        - generic: ϟ
+        - text: Plan storm
+        - generic: 4 energy
+      - button "♧ Plan potion +16 health" [disabled]:
+        - generic: ♧
+        - text: Plan potion
+        - generic: +16 health
+      - button "◇ Plan protect 2 energy" [disabled]:
+        - generic: ◇
+        - text: Plan protect
+        - generic: 2 energy
+      - button "◐ Plan hide 1 turn" [disabled]:
+        - generic: ◐
+        - text: Plan hide
+        - generic: 1 turn
+      - button "◎ Examine Free action":
+        - generic: ◎
+        - text: Examine
+        - generic: Free action
+  - generic: Your earlier expedition is preserved. This is a new chapter.
+  - generic: No wallet needed · Your memory stays in this browser
+  - generic: Every witness sees only part of you.
+  - generic: After the first Echo, your shared experiences may be sent to OpenAI to prepare the next room. Choose Plan first to preview actions, or enable Act now for immediate buttons and movement keys.
+- alert

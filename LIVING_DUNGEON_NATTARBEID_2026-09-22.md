@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Første leveranse pågår: ekte AI-basert refleksjon over faktisk gjennomført redning; spilleren bekrefter eller retter prinsipp og omfang; neste rom kan be Rook lage en ny AI-plan med de faktiske erfaringene og rettelsene. Bruk eksisterende journalførte teach/correct-kommandoer, så gamle lagringer bevares. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
+Første leveranse (ekte AI-refleksjon og neste-rom-plan) er publisert. Andre leveranse (versjonert seksromsekspedisjon) er også publisert. Neste leveranse er en mer samlet beslutningsflate på mobil og PC, særlig aktuell plan før lange minner. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/expedition/verification.md for status. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -64,3 +64,25 @@ Automasjonen beholder hard slutttid 08:35. Fra 08:15 skal neste kjøring avslutt
 Kodecommits 329f11e og 1760e8a. Produksjon Ready på delveworn.app, deployment dpl_7fA5uDLDzeXNYsHsBu9E7it8FJ4w. Hele ekspedisjonen/tutorial og 422 enhetstester bestått. Ekte AI-refleksjon og neste-rom-plan bestått: Kevin fri etter 12 turer, helse 40, energi 18; replay og forhåndsvisning stemmer. Brukerens produksjonsekspedisjon er uendret.
 
 Detaljer og begrensninger: audit/living-dungeon-2026-09-22/companion/verification.md. Start nå på den eksplisitt versjonerte seksromsekspedisjonen og komprimer aktuell beslutningsflyt. Ikke gjenta ferdige tester uten nye endringer eller konkrete grunner.
+
+
+### Leveranse 2 – seksromsekspedisjon under kontroll, ca. 01:25
+
+- Ny scenario-ID `first-expedition-v1`; fravær betyr fortsatt historisk tolvromskapittel. Nye brukere starter kort runde; gamle spillere kan gå til `/living-dungeon/expedition` med separat lagring. Byte-for-byte historisk replay og uavhengige lagringsplasser er kontrollert.
+- Seks ulike situasjoner: Milo, Kevin/første rapport, Nells dokument med valgfri redning, rapportvalg, eskorte/Rooks valg, Echo. Rapportering starter i rom 2, tilpasning krever kilder fra minst to rom, og avslutningen peker tilbake på faktiske rapporter.
+- AI får rommålet og skiller Rooks egne antakelser fra spillerbekreftede regler. Kevin-tjeneste kan brukes fra rom 3 og kan ha konkret verdi før Rook handler synlig i eskorterommet.
+- 431 enhetstester passerte, deretter ekstra seeddekning av alle tre geometri-varianter. PC, Android og liten iPhone gjennomfører seks rom + videre spill. Original tolvromsrunde passerte også; resten av regresjonen kjører fortsatt.
+- Før publisering: flytt Nells dokument sidelengs så etiketten ikke overlapper, rett entall/flertall i avslutning, kjør relevante sluttkontroller og ekte produksjons-AI med `MIND_CHECK_CAMPAIGN=first-expedition-v1`.
+
+Neste konkrete UI-leveranse etter publisering: samle aktuell plan og godkjenning før lange Rook-minner på mobil, og legg eldre læring under en utvidbar del uten å gjemme aktive tolkninger eller rettelser. Fjern doble «Remember»-innganger, og gjør det tydelig når «Adapt this rescue» er en valgfri redning i dokument-/rapportrom. Kontroller også at hendelsesmeldingene forklarer hvorfor ressurser endret seg ved Rooks selvstendige valg. Bevar motor og publisert scenariogeometri med mindre en ny versjon innføres.
+
+
+### Leveranse 2 ferdig publisert – ca. 01:31
+
+Kode b5f58ec. Deployment dpl_9zxaoTjDaYFpqQLM6MHaZYp4kzzK, Ready, delveworn.app-alias verifisert. Ny inngang: https://delveworn.app/living-dungeon/expedition. Original produksjonsrunde uendret: rom 1, tur 13, helse 40, energi 14, Milo fri.
+
+431 enhetstester passerte etter siste endringer; PC/Android/liten iPhone gjennomfører seks rom og neste rom. Eksisterende tolvromsrunde/tutorial/AI kontrolleres av 20 scenarier; to feil i felles testfixture ble rettet og de berørte Kevin-testene passerte ved ny kjøring. TypeScript/lint/diff bestått. Nells dokument er flyttet ved siden av henne før scenarioversjonen ble publisert.
+
+Ekte produksjons-AI: tre svar med source=ai. Rook foreslo en tentativ lærdom, brukte reglene i Kevin-redningen og fullførte dokumentmålet hos Nell. Alle beregnede kostnader og replay stemte. Kevin-planen var 19 turer og tapte 3 helse, altså lovlig men dårligere enn den korte manuelle løsningen. Ikke påstå optimal planlegging.
+
+Kontrollbevis: audit/living-dungeon-2026-09-22/expedition/verification.md. `first-expedition-v1` er nå publisert og skal behandles som uforanderlig geometri/regler for eksisterende journaler. Neste konkrete oppgave er UI-listen rett ovenfor: prioriter aktuell plan og tydelige mål, samle tidligere minner, unngå doble knapper og tvetydig «Adapt this rescue» i rom med andre mål. Deretter målrettet AI-kvalitet og balanse, med egnet ny versjon hvis regler endres. Ikke gjenta ferdige fulltester uten relevante endringer.

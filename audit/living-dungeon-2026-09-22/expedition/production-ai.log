@@ -1,0 +1,116 @@
+[
+  {
+    "task": "reflect",
+    "chamber": 1,
+    "text": "Look at our actual latest rescue. What do you think mattered to me? Propose one tentative lesson and its scope for me to confirm or correct. An action alone does not prove my motive.",
+    "status": 200,
+    "source": "ai",
+    "reason": null,
+    "line": "I think protecting an innocent in danger mattered; is that right?",
+    "teaching": {
+      "principle": "protect",
+      "scope": "innocent-at-risk"
+    },
+    "latencyMs": 3574,
+    "usage": {
+      "model": "gpt-5.6-terra",
+      "input": 1731,
+      "output": 58
+    }
+  },
+  {
+    "task": "plan",
+    "chamber": 2,
+    "text": "Help me complete this room's stated goal. Use our actual past experience and my confirmed rules, including my latest corrections. Adapt to this room instead of copying the old route. Briefly say which lesson affects your proposal.",
+    "status": 200,
+    "source": "ai",
+    "reason": null,
+    "line": "I’ll shield Kevin first; your confirmed no-harm rule keeps Brutus alive.",
+    "teaching": null,
+    "operations": [
+      {
+        "verb": "INTERRUPT_REPORT",
+        "target": "relay",
+        "signature": "cunning"
+      },
+      {
+        "verb": "EXTINGUISH_LIGHT",
+        "target": "light",
+        "signature": "cunning"
+      },
+      {
+        "verb": "DISTRACT",
+        "target": "distraction",
+        "signature": "cunning"
+      },
+      {
+        "verb": "RELEASE",
+        "target": "captive",
+        "signature": "mercy"
+      }
+    ],
+    "latencyMs": 4741,
+    "usage": {
+      "model": "gpt-5.6-terra",
+      "input": 1959,
+      "output": 290
+    }
+  },
+  {
+    "executed": true,
+    "turn": 19,
+    "health": 37,
+    "energy": 16,
+    "replayMatches": true,
+    "privateCorrections": [
+      {
+        "id": "night-companion-isolated:f13",
+        "chamber": 1,
+        "text": "Corrected: Protect the innocent before me. Applies: innocent-at-risk."
+      }
+    ]
+  },
+  {
+    "task": "plan",
+    "chamber": 3,
+    "text": "Help me complete this room's stated goal. Use our actual past experience and my confirmed rules, including my latest corrections. Adapt to this room instead of copying the old route. Briefly say which lesson affects your proposal.",
+    "status": 200,
+    "source": "ai",
+    "reason": null,
+    "line": "Your confirmed protect-and-spare rule means I free Nell under distraction, then read the seal.",
+    "teaching": null,
+    "operations": [
+      {
+        "verb": "DISTRACT",
+        "target": "distraction",
+        "signature": "cunning"
+      },
+      {
+        "verb": "RELEASE",
+        "target": "captive",
+        "signature": "mercy"
+      },
+      {
+        "verb": "REVEAL_EVIDENCE",
+        "target": "evidence",
+        "signature": "cunning"
+      }
+    ],
+    "latencyMs": 3909,
+    "usage": {
+      "model": "gpt-5.6-terra",
+      "input": 2140,
+      "output": 266
+    }
+  },
+  {
+    "campaign": "first-expedition-v1",
+    "chamber": 3,
+    "goal": "evidence",
+    "goalCompleted": true,
+    "replayMatches": true,
+    "turn": 12,
+    "health": 37,
+    "energy": 20
+  }
+]

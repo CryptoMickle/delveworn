@@ -1,0 +1,337 @@
+[
+  {
+    "task": "reflect",
+    "chamber": 1,
+    "text": "Look at our actual latest rescue. What do you think mattered to me? Propose one tentative lesson and its scope for me to confirm or correct. An action alone does not prove my motive.",
+    "status": 200,
+    "source": "ai",
+    "reason": null,
+    "line": "I think protecting an innocent in danger mattered; is that right?",
+    "teaching": {
+      "principle": "protect",
+      "scope": "innocent-at-risk"
+    },
+    "latencyMs": 3574,
+    "usage": {
+      "model": "gpt-5.6-terra",
+      "input": 1731,
+      "output": 58
+    },
+    "memory": {
+      "lastRescue": {
+        "factId": "night-companion-isolated:f12",
+        "chamber": 1,
+        "summary": "You freed Milo Wrongturn using darkness. You left Gary unharmed."
+      },
+      "observedEvents": [
+        {
+          "id": "night-companion-isolated:f7",
+          "chamber": 1,
+          "turn": 5,
+          "action": "EXTINGUISH_LIGHT",
+          "text": "Extinguished The Watch Lantern. Sightlines shrank."
+        },
+        {
+          "id": "night-companion-isolated:f12",
+          "chamber": 1,
+          "turn": 10,
+          "action": "RELEASE",
+          "text": "Freed Milo Wrongturn · Cartographer."
+        }
+      ],
+      "confirmedRules": [
+        {
+          "id": "protect",
+          "title": "Protect the innocent before me",
+          "scope": "innocent-at-risk",
+          "interpretation": "When someone is in danger, I go to them. Even if you have to wait.",
+          "needsCorrection": false,
+          "evidence": [
+            {
+              "id": "night-companion-isolated:f1",
+              "chamber": 1,
+              "text": "Learned: Protect the innocent before me. Applies: innocent-at-risk."
+            },
+            {
+              "id": "night-companion-isolated:f12",
+              "chamber": 1,
+              "text": "Freed Milo Wrongturn · Cartographer."
+            }
+          ]
+        }
+      ],
+      "inferredRules": [],
+      "recentCorrections": []
+    }
+  },
+  {
+    "task": "plan",
+    "chamber": 2,
+    "text": "Help me complete this room's stated goal. Use our actual past experience and my confirmed rules, including my latest corrections. Adapt to this room instead of copying the old route. Briefly say which lesson affects your proposal.",
+    "status": 200,
+    "source": "ai",
+    "reason": null,
+    "line": "I’ll shield Kevin first; your confirmed no-harm rule keeps Brutus alive.",
+    "teaching": null,
+    "operations": [
+      {
+        "verb": "INTERRUPT_REPORT",
+        "target": "relay",
+        "signature": "cunning"
+      },
+      {
+        "verb": "EXTINGUISH_LIGHT",
+        "target": "light",
+        "signature": "cunning"
+      },
+      {
+        "verb": "DISTRACT",
+        "target": "distraction",
+        "signature": "cunning"
+      },
+      {
+        "verb": "RELEASE",
+        "target": "captive",
+        "signature": "mercy"
+      }
+    ],
+    "latencyMs": 4741,
+    "usage": {
+      "model": "gpt-5.6-terra",
+      "input": 1959,
+      "output": 290
+    },
+    "memory": {
+      "lastRescue": {
+        "factId": "night-companion-isolated:f12",
+        "chamber": 1,
+        "summary": "You freed Milo Wrongturn using darkness. You left Gary unharmed."
+      },
+      "observedEvents": [
+        {
+          "id": "night-companion-isolated:f7",
+          "chamber": 1,
+          "turn": 5,
+          "action": "EXTINGUISH_LIGHT",
+          "text": "Extinguished The Watch Lantern. Sightlines shrank."
+        },
+        {
+          "id": "night-companion-isolated:f12",
+          "chamber": 1,
+          "turn": 10,
+          "action": "RELEASE",
+          "text": "Freed Milo Wrongturn · Cartographer."
+        }
+      ],
+      "confirmedRules": [
+        {
+          "id": "protect",
+          "title": "Protect the innocent before me",
+          "scope": "innocent-at-risk",
+          "interpretation": "When someone is in danger, I go to them. Even if you have to wait.",
+          "needsCorrection": false,
+          "evidence": [
+            {
+              "id": "night-companion-isolated:f1",
+              "chamber": 1,
+              "text": "Learned: Protect the innocent before me. Applies: innocent-at-risk."
+            },
+            {
+              "id": "night-companion-isolated:f12",
+              "chamber": 1,
+              "text": "Freed Milo Wrongturn · Cartographer."
+            },
+            {
+              "id": "night-companion-isolated:f13",
+              "chamber": 1,
+              "text": "Corrected: Protect the innocent before me. Applies: innocent-at-risk."
+            }
+          ]
+        },
+        {
+          "id": "no-harm",
+          "title": "Freedom without needless harm",
+          "scope": "innocent-at-risk",
+          "interpretation": "I look for a way that leaves both captive and guard alive.",
+          "needsCorrection": false,
+          "evidence": [
+            {
+              "id": "night-companion-isolated:f14",
+              "chamber": 1,
+              "text": "Learned: Freedom without needless harm. Applies: innocent-at-risk."
+            }
+          ]
+        }
+      ],
+      "inferredRules": [],
+      "recentCorrections": [
+        {
+          "id": "night-companion-isolated:f13",
+          "chamber": 1,
+          "text": "Corrected: Protect the innocent before me. Applies: innocent-at-risk."
+        }
+      ]
+    }
+  },
+  {
+    "executed": true,
+    "turn": 19,
+    "health": 37,
+    "energy": 16,
+    "replayMatches": true,
+    "privateCorrections": [
+      {
+        "id": "night-companion-isolated:f13",
+        "chamber": 1,
+        "text": "Corrected: Protect the innocent before me. Applies: innocent-at-risk."
+      }
+    ]
+  },
+  {
+    "task": "plan",
+    "chamber": 3,
+    "text": "Help me complete this room's stated goal. Use our actual past experience and my confirmed rules, including my latest corrections. Adapt to this room instead of copying the old route. Briefly say which lesson affects your proposal.",
+    "status": 200,
+    "source": "ai",
+    "reason": null,
+    "line": "Your confirmed protect-and-spare rule means I free Nell under distraction, then read the seal.",
+    "teaching": null,
+    "operations": [
+      {
+        "verb": "DISTRACT",
+        "target": "distraction",
+        "signature": "cunning"
+      },
+      {
+        "verb": "RELEASE",
+        "target": "captive",
+        "signature": "mercy"
+      },
+      {
+        "verb": "REVEAL_EVIDENCE",
+        "target": "evidence",
+        "signature": "cunning"
+      }
+    ],
+    "latencyMs": 3909,
+    "usage": {
+      "model": "gpt-5.6-terra",
+      "input": 2140,
+      "output": 266
+    },
+    "memory": {
+      "lastRescue": {
+        "factId": "night-companion-isolated:f41",
+        "chamber": 2,
+        "summary": "You freed Quartermaster Kevin using a distraction. You left Brutus unharmed."
+      },
+      "observedEvents": [
+        {
+          "id": "night-companion-isolated:f7",
+          "chamber": 1,
+          "turn": 5,
+          "action": "EXTINGUISH_LIGHT",
+          "text": "Extinguished The Watch Lantern. Sightlines shrank."
+        },
+        {
+          "id": "night-companion-isolated:f12",
+          "chamber": 1,
+          "turn": 10,
+          "action": "RELEASE",
+          "text": "Freed Milo Wrongturn · Cartographer."
+        },
+        {
+          "id": "night-companion-isolated:f31",
+          "chamber": 2,
+          "turn": 26,
+          "action": "INTERRUPT_REPORT",
+          "text": "Broke the report conduit. This route to the dungeon is closed."
+        },
+        {
+          "id": "night-companion-isolated:f35",
+          "chamber": 2,
+          "turn": 30,
+          "action": "EXTINGUISH_LIGHT",
+          "text": "Extinguished The Emberstone. Sightlines shrank."
+        },
+        {
+          "id": "night-companion-isolated:f37",
+          "chamber": 2,
+          "turn": 31,
+          "action": "DISTRACT",
+          "text": "The Pressure Valve drew the guard's attention."
+        },
+        {
+          "id": "night-companion-isolated:f41",
+          "chamber": 2,
+          "turn": 35,
+          "action": "RELEASE",
+          "text": "Freed Quartermaster Kevin."
+        }
+      ],
+      "confirmedRules": [
+        {
+          "id": "protect",
+          "title": "Protect the innocent before me",
+          "scope": "innocent-at-risk",
+          "interpretation": "When someone is in danger, I go to them. Even if you have to wait.",
+          "needsCorrection": false,
+          "evidence": [
+            {
+              "id": "night-companion-isolated:f12",
+              "chamber": 1,
+              "text": "Freed Milo Wrongturn · Cartographer."
+            },
+            {
+              "id": "night-companion-isolated:f41",
+              "chamber": 2,
+              "text": "Freed Quartermaster Kevin."
+            },
+            {
+              "id": "night-companion-isolated:f13",
+              "chamber": 1,
+              "text": "Corrected: Protect the innocent before me. Applies: innocent-at-risk."
+            }
+          ]
+        },
+        {
+          "id": "no-harm",
+          "title": "Freedom without needless harm",
+          "scope": "innocent-at-risk",
+          "interpretation": "I look for a way that leaves both captive and guard alive.",
+          "needsCorrection": false,
+          "evidence": [
+            {
+              "id": "night-companion-isolated:f14",
+              "chamber": 1,
+              "text": "Learned: Freedom without needless harm. Applies: innocent-at-risk."
+            },
+            {
+              "id": "night-companion-isolated:f41",
+              "chamber": 2,
+              "text": "Freed Quartermaster Kevin."
+            }
+          ]
+        }
+      ],
+      "inferredRules": [],
+      "recentCorrections": [
+        {
+          "id": "night-companion-isolated:f13",
+          "chamber": 1,
+          "text": "Corrected: Protect the innocent before me. Applies: innocent-at-risk."
+        }
+      ]
+    }
+  },
+  {
+    "campaign": "first-expedition-v1",
+    "chamber": 3,
+    "goal": "evidence",
+    "goalCompleted": true,
+    "replayMatches": true,
+    "turn": 12,
+    "health": 37,
+    "energy": 20
+  }
+]

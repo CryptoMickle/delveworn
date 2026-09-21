@@ -273,3 +273,12 @@ Neste arbeid er fase 3: gi spilleren meningsfulle alternativer og la Rook følge
 Egne åpninger, beregnede avveininger, Rooks konkrete redningsminner og en lesbar rapportkjede er implementert. Se [arbeidsdokumentet for spillvalgene](LIVING_DUNGEON_SPILLVALG_2026-09-22.md) for regler, kontroller og publiseringsstatus. Gamle ekspedisjoner beholder vaktreglene i sitt nåværende rom; nye regler begynner ved neste rom.
 
 Eksterne spillertester og den kortere seksroms-ekspedisjonen gjenstår. Den tekniske leveransen alene oppfyller ikke kvalitetsmålet om at nye spillere kan forklare sine egne valg.
+
+
+## Nattarbeid 22. september — seksromsekspedisjonen publisert
+
+Fase 4 har nå en spillbar, versjonert første leveranse: seks regisserte rom, rapporter fra rom 2, valgfri redning i dokumentrommet, rapportvalg, Rooks selvstendige valg, Echo og avslutning med faktiske kilder. Tidligere tolvromsrunder bevares, og en separat inngang lar eksisterende spillere prøve den korte runden.
+
+Ekte AI-refleksjon, spillerens bekreftelse/rettelse og neste-rom-plan er også publisert. Tre produksjonsforespørsler i en isolert seksromsrunde fullførte både redning og dokumentmål med korrekt forhåndsberegning/replay. Dette er ikke bevis for optimal AI eller nybegynnerforståelse. Mobilens lange beslutningskolonne og eksterne spillertester gjenstår.
+
+Se LIVING_DUNGEON_NATTARBEID_2026-09-22.md og audit/living-dungeon-2026-09-22/expedition/verification.md for videre prioritering og konkrete kontrollbevis.
