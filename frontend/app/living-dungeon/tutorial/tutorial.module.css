@@ -37,6 +37,7 @@
 .controls .primary, .finish .primaryLink { background: #b9d4a6; color: #19281c; border-color: #c2dab1; font-weight: 600; padding: 13px 16px; }
 .controls .primary:hover:not(:disabled) { background: #d0e4bb; color: #142419; }
 .choices { display: grid; gap: 3px; }
+.choices button[aria-pressed="true"] { border-color: #d3c18c; background: #9fad7317; }
 .choices button b, .examples button b { display: block; color: #e0dfc3; font-weight: 500; margin-bottom: 4px; }
 .choices button span, .examples button span { display: block; color: #b2bda4; font-size: 12px; }
 .feedback { border-left: 2px solid #abc798; background: #a7c68d0b; padding: 15px; margin: 18px 0 12px; }

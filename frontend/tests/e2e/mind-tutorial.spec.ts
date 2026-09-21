@@ -24,6 +24,55 @@ async function act(page: Page) {
   await expect(page.getByRole("heading", { name: "Watch your choice unfold.", exact: true })).not.toBeVisible({ timeout: 25000 });
 }
 
+test("the introduction follows the selected character or object", async ({ page }, testInfo) => {
+  await page.goto("/living-dungeon/tutorial");
+  const card = page.getByTestId("tutorial-inspection");
+  const board = page.getByTestId("mind-board");
+  const milo = page.getByRole("button", { name: /^Examine Milo/ });
+  const gary = page.getByRole("button", { name: /^Examine Gary/ });
+  const next = page.getByRole("button", { name: "Teach that goal →", exact: true });
+  await expect(card.getByRole("heading", { name: "Milo Wrongturn", exact: true })).toBeVisible();
+  await expect(next).toBeDisabled();
+
+  await gary.click();
+  await expect(card).toHaveAttribute("data-inspected-id", "guardian");
+  await expect(card.getByRole("heading", { name: "Gary · Goblin", exact: true })).toBeVisible();
+  await expect(card).toContainText("The guard can see nearby actions");
+  await expect(card.locator("image")).toHaveAttribute("href", "/monsters/goblin-1-gary.webp");
+  await expect(card.getByText("Milo Wrongturn", { exact: true })).toHaveCount(0);
+  await expect(card.locator('img[alt="Milo Wrongturn, the cartographer"]')).toHaveCount(0);
+  await expect(gary).toHaveAttribute("aria-pressed", "true");
+  await expect(milo).toHaveAttribute("aria-pressed", "false");
+  await expect(next).toBeDisabled();
+  await page.screenshot({ path: testInfo.outputPath("gary-selected.png"), fullPage: true });
+
+  await milo.click();
+  await expect(card).toHaveAttribute("data-inspected-id", "captive");
+  await expect(card.locator('img[alt="Milo Wrongturn, the cartographer"]')).toBeVisible();
+  await expect(milo).toHaveAttribute("aria-pressed", "true");
+  await expect(next).toBeEnabled();
+
+  await board.locator('[data-entity="guardian"]').click();
+  await expect(card.getByRole("heading", { name: "Gary · Goblin", exact: true })).toBeVisible();
+  await board.locator('[data-entity="light"]').click();
+  await expect(card).toHaveAttribute("data-inspected-id", "light");
+  await expect(card.getByRole("heading", { name: "The Watch Lantern", exact: true })).toBeVisible();
+  await expect(card).toContainText("Light makes you easier to see");
+  await expect(milo).toHaveAttribute("aria-pressed", "false");
+  await expect(gary).toHaveAttribute("aria-pressed", "false");
+  await board.locator('[data-entity="captive"]').click();
+  await expect(card.getByRole("heading", { name: "Milo Wrongturn", exact: true })).toBeVisible();
+  await expect(board).toHaveAttribute("data-turn", "0");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await page.getByRole("button", { name: "Restart this scene", exact: true }).click();
+  await expect(card).toContainText("MEET THE CAPTIVE");
+  await expect(card).toHaveAttribute("data-inspected-id", "captive");
+  await expect(milo).toHaveAttribute("aria-pressed", "false");
+  await expect(gary).toHaveAttribute("aria-pressed", "false");
+  await expect(next).toBeDisabled();
+});
+
 test("complete tutorial offline, compare reports and attacks, preserve the expedition", async ({ page }, testInfo) => {
   test.setTimeout(150000);
   const saved = JSON.stringify(envelope(createRun(413, "preserved-expedition")));

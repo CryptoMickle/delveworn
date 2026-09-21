@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MindBoard } from "../mind/board";
-import { RookPortrait, MiloPortrait } from "../mind/art";
+import { RookPortrait, EntityPortrait } from "../mind/art";
 import { ResourcePreview } from "../mind/resource-preview";
 import { operationError, transition } from "../mind/engine";
 import { compilePlan, describeOperation, previewPlan, suggestions, canSaveManeuver, suggestedBoundary } from "../mind/planning";
@@ -12,7 +12,7 @@ import { entityName, isMilo, miloDescription, MILO, worldText } from "../mind/id
 import { AI_TEXT_LIMIT, AI_CLIENT_TIMEOUT_MS, validReply, aiFeedback, type MindRequest, type MindReply } from "../mind/ai-contract";
 import { bind } from "../mind/protocol";
 import { envelope } from "../mind/storage";
-import type { Command, Operation, Plan, Run } from "../mind/types";
+import type { Command, Entity, Operation, Plan, Run } from "../mind/types";
 import { LESSONS, startTutorial, correctionScene, correctLesson, witnessScene, witnessPlan, echoScene, echoPlan, roomStormReports } from "./lessons";
 import game from "../mind/mind.module.css";
 import styles from "./tutorial.module.css";
@@ -162,7 +162,7 @@ export default function TutorialClient() {
             if (deltas[event.key]) { event.preventDefault(); if (!event.repeat) { const p = playerEntity(run.room), [dx, dy] = deltas[event.key]; move({ verb: "MOVE", at: { x: p.x + dx, y: p.y + dy } }); } }
           }} />
           <p className={styles.notice} role="status">{preparing ? "Preparing the next practice scene…" : worldText(notice)}</p>
-          {selectedEntity && <p className={styles.object}><b>{entityName(run.room, selectedEntity)}:</b> {isMilo(run.room, selectedEntity) ? miloDescription(!!selectedEntity.freed) : OBJECT_HELP[selectedEntity.id] ?? "Use a plan to explore its possibilities."}</p>}
+          {selectedEntity && lesson !== 0 && <p className={styles.object}><b>{entityName(run.room, selectedEntity)}:</b> {isMilo(run.room, selectedEntity) ? miloDescription(!!selectedEntity.freed) : OBJECT_HELP[selectedEntity.id] ?? "Use a plan to explore its possibilities."}</p>}
           <div className={styles.tools}><button disabled={preparing} onClick={restart}>Restart this scene</button><span>Practice only · Your expedition is safe</span></div>
         </section>
 
@@ -171,7 +171,7 @@ export default function TutorialClient() {
           {run.activePlan ? <div className={styles.preview}><p className={styles.eyebrow}>YOUR APPROVED PLAN</p><h3>{run.activePlan.interrupted ? "The plan was interrupted." : "Watch your choice unfold."}</h3><p>{run.activePlan.interrupted ?? `Action ${run.activePlan.cursor + 1} of ${run.activePlan.plan.steps.length}. Other characters get turns too.`}</p>{!run.activePlan.interrupted && <><button onClick={() => setAuto(v => !v)}>{auto ? "Pause the plan" : "Continue the plan"}</button><button disabled={auto} onClick={() => dispatch({ type: "step" })}>Take one step</button></>}<button onClick={() => { setAuto(false); dispatch({ type: "cancel" }); }}>Stop and choose again</button></div>
           : plan && preview ? <div className={styles.preview}><p className={styles.eyebrow}>{planSource.toUpperCase()} · NOT EXECUTED</p><h3>{plan.name}</h3><p>{worldText(preview.legal ? preview.outcome : preview.reason ?? "")}</p><p className={styles.small}>{plan.steps.length} steps, including walking to the objects. Nothing happens until you approve.</p><ol>{plan.steps.filter(s => s.verb !== "MOVE").map((op, i) => <li key={i}>{describeOperation(run, op)}</li>)}</ol><ResourcePreview run={run} preview={preview} />{preview.complications.map(line => <p className={styles.small} key={line}>{worldText(line)}</p>)}<p className={styles.small}>{preview.observations.length ? `May be seen by: ${preview.observations.join(", ")}.` : "No one observes the decisive actions in this preview."}</p><button className={styles.primary} disabled={!preview.legal || preparing} onClick={() => { dispatch({ type: "commit", plan }); setAuto(true); setNotice("You approved this plan. Watch the room; you can pause or stop it."); }}>Approve and act</button><button onClick={() => { cancelAi(); setPlan(null); setNotice("Nothing was executed. You can change the request or choose another approach."); }}>Change my plan</button></div>
           : <>
-            {lesson === 0 && <><div className={styles.characterIntro}><MiloPortrait /><div><p className={styles.eyebrow}>MEET THE CAPTIVE · CARTOGRAPHER</p><h3>{MILO.name}</h3><p className={styles.characterQuote}>“{MILO.quote}”</p></div></div><p>{MILO.story} Free him without hurting the guard.</p><div className={styles.choices}><button onClick={() => inspect("captive")}>Examine Milo {run.room.inspected.includes("captive") ? "✓" : ""}</button><button onClick={() => inspect("guardian")}>Examine Gary {run.room.inspected.includes("guardian") ? "✓" : ""}</button></div><div className={styles.feedback}><b>A goal for your companion</b><p>Start by telling Rook: “Help me free Milo without hurting Gary.” This tells Rook what matters to you; she will help you plan the rescue next.</p></div><button className={styles.primary} disabled={!run.room.inspected.includes("captive") || !run.room.inspected.includes("guardian")} onClick={() => enter(1, transition(current.current, { type: "teach", principle: "no-harm", scope: "always" }), "Rook learned your rule. Now choose how to carry it out.")}>Teach that goal →</button></>}
+            {lesson === 0 && <><TutorialInspection run={run} selectedEntity={selectedEntity} /><div className={styles.choices}><button aria-pressed={selected === "captive"} onClick={() => inspect("captive")}>Examine Milo {run.room.inspected.includes("captive") ? "✓" : ""}</button><button aria-pressed={selected === "guardian"} onClick={() => inspect("guardian")}>Examine Gary {run.room.inspected.includes("guardian") ? "✓" : ""}</button></div><div className={styles.feedback}><b>A goal for your companion</b><p>Start by telling Rook: “Help me free Milo without hurting Gary.” This tells Rook what matters to you; she will help you plan the rescue next.</p></div><button className={styles.primary} disabled={!run.room.inspected.includes("captive") || !run.room.inspected.includes("guardian")} onClick={() => enter(1, transition(current.current, { type: "teach", principle: "no-harm", scope: "always" }), "Rook learned your rule. Now choose how to carry it out.")}>Teach that goal →</button></>}
 
             {lesson === 1 && !rescued && <><h3>Ask in your own words</h3><p>Describe how you want to free Milo. Use the light, bell or cover to create an opening, then read the proposed actions before approving them.</p><p className={styles.small}><b>Your current lesson:</b> Free Milo without hurting Gary. This is a rescue exercise; you will practise attacks in later lessons.</p><label htmlFor="tutorial-intent">What would you like to try?</label><textarea id="tutorial-intent" value={text} maxLength={AI_TEXT_LIMIT} onChange={event => { if (request.current) cancelAi(); setText(event.target.value); }} placeholder="Put out the light, distract Gary with the bell, and free Milo." /><p className={styles.small}>Your words are sent to OpenAI only when you ask. They are not added to analytics or your saved journal.</p><button className={styles.primary} disabled={!text.trim() || aiBusy || requestCount >= 10 || run.status !== "playing"} onClick={() => void askRelic()}>{aiBusy ? "Rook is thinking…" : "Ask Rook for a plan"}</button><p className={styles.aiMessage} role="status">{aiMessage}</p>{requestCount >= 10 && <p className={styles.small}>This tutorial session has used its 10 AI requests. The prepared examples remain available.</p>}<details className={styles.examples}><summary>Try a prepared example instead</summary><p>These are authored examples. They work without an AI connection.</p>{examples.filter(choice => choice.operations.some(op => op.verb === "RELEASE")).map(choice => <button key={choice.label} onClick={() => showPlan(compilePlan(run, choice.operations, { boundary: choice.boundary, name: choice.label }), "Prepared example")}><b>{choice.label}</b><span>{choice.detail}</span></button>)}</details></>}
             {lesson === 1 && rescued && <div className={styles.feedback}><h3>Milo is free.</h3><p className={styles.characterQuote}>“{MILO.rescuedQuote}”</p><p>Your goal became a checked plan, then real actions. You can keep a successful sequence as a trick Rook can reuse with different objects.</p><button className={styles.primary} disabled={!canSaveManeuver(run)} onClick={() => { const next = transition(current.current, { type: "save-maneuver", name: "My first rescue", boundary: suggestedBoundary(current.current) }); if (next !== current.current) enter(2, next, "Your rescue is remembered. Next, try correcting what Rook learned."); }}>Remember my rescue →</button>{!canSaveManeuver(run) && <p>Try this scene again with a complete rescue plan to practise remembering a trick.</p>}</div>}
@@ -188,4 +188,22 @@ export default function TutorialClient() {
       <footer className={styles.footer}>Separate practice scenes · No wallet needed · Leaving or reloading restarts the tutorial · Your expedition save is never changed</footer>
     </>}
   </main>;
+}
+
+/** The opening introduction becomes an inspection of the actual board selection. */
+function TutorialInspection({ run, selectedEntity }: { run: Run; selectedEntity: Entity | undefined }) {
+  const target = selectedEntity ?? entity(run.room, "captive");
+  if (!target) return null;
+  const milo = isMilo(run.room, target);
+  return <div data-testid="tutorial-inspection" data-inspected-id={target.id} aria-live="polite">
+    <div className={styles.characterIntro}>
+      <EntityPortrait entity={target} room={run.room} />
+      <div>
+        <p className={styles.eyebrow}>{selectedEntity ? "YOU SELECTED" : "MEET THE CAPTIVE · CARTOGRAPHER"}</p>
+        <h3>{milo ? MILO.name : entityName(run.room, target)}</h3>
+        {milo && <p className={styles.characterQuote}>“{target.freed ? MILO.rescuedQuote : MILO.quote}”</p>}
+      </div>
+    </div>
+    <p>{milo ? miloDescription(!!target.freed) : OBJECT_HELP[target.id] ?? "Select an action to preview how this object can be used."}</p>
+  </div>;
 }

@@ -4,6 +4,10 @@ Current companion presentation: **Rook, a female fairy**, with original portrait
 
 The first captive is now introduced as **Milo Wrongturn, the cartographer**, with his own portrait, sprite and authored dialogue. The Echo boss uses Delveworn's existing **The Chairman Below** art and is explicitly marked as a boss. See [Milo and Echo presentation](MILO_ART.md).
 
+The opening lesson's introduction now follows the selected board character or object. Before a selection, it introduces Milo; selecting Gary shows Gary's art, name and guard explanation. Other room objects use their own art and descriptions. The examine buttons distinguish the current selection from their existing visited checkmarks. Lesson-zero inspection content is consolidated in this card. Scene restart restores the introduction and unvisited state. This is a presentation fix; inspection prerequisites and turn costs remain unchanged.
+
+Selection-fix verification: six tutorial browser cases passed on desktop Chromium and small-iPhone WebKit. The regression checks cover both examine buttons and direct board selection, Gary/Milo/light content and art, prerequisite gating, zero elapsed turns and scene restart. The full tutorial and controlled AI cancellation cases also pass. Gary-selection screenshots were visually inspected on both layouts. Focused lint, the production build and TypeScript checks passed.
+
 Tutorial release, 21 September 2026. Route: `/living-dungeon/tutorial`.
 The Living Dungeon entry and its How to play panel link to it.
 
