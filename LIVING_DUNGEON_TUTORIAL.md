@@ -8,6 +8,8 @@ The opening lesson's introduction now follows the selected board character or ob
 
 Selection-fix verification: six tutorial browser cases passed on desktop Chromium and small-iPhone WebKit. The regression checks cover both examine buttons and direct board selection, Gary/Milo/light content and art, prerequisite gating, zero elapsed turns and scene restart. The full tutorial and controlled AI cancellation cases also pass. Gary-selection screenshots were visually inspected on both layouts. Focused lint, the production build and TypeScript checks passed.
 
+Published selection fix: application commit `320fa05`, Vercel deployment `dpl_95epVn5oLHCBSLb6omxzx9rnQJFY` (https://delveworn-1tc1vl5jk-crypto-mickle.vercel.app), aliased to https://delveworn.app. The production build passed. The public tutorial returned HTTP 200 with the inspection card; its 12 loaded scripts contain the new selection-aware card and “YOU SELECTED” label.
+
 Tutorial release, 21 September 2026. Route: `/living-dungeon/tutorial`.
 The Living Dungeon entry and its How to play panel link to it.
 
