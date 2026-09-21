@@ -1,0 +1,366 @@
+{
+  "scriptedMisunderstanding": {
+    "priorGuards": [
+      {
+        "chamber": 1,
+        "guardHP": 0,
+        "guardActive": false
+      },
+      {
+        "chamber": 2,
+        "guardHP": 0,
+        "guardActive": false
+      }
+    ],
+    "room": 3,
+    "learned": {
+      "id": "survive",
+      "scope": "no-one-else-hurt",
+      "interpretation": "I choose your survival when no one else has to pay.",
+      "confidence": 0.55,
+      "examples": [
+        "audit-violent:f1"
+      ],
+      "counterexamples": [],
+      "corrections": [],
+      "conflicts": [],
+      "priority": 2
+    },
+    "line": "You opened the chain. I will remember the rescue, and the choices it took.",
+    "guardianShield": 0
+  },
+  "turnNumbering": {
+    "displayedRoomTurn": 0,
+    "globalTick": 36,
+    "trace": "Chamber 3, turn 0: Entered Too Simple a Rule."
+  },
+  "lostManeuver": {
+    "beforeWalking": {
+      "canRemember": true,
+      "sequence": [
+        {
+          "verb": "EXTINGUISH_LIGHT",
+          "target": "light"
+        },
+        {
+          "verb": "DISTRACT",
+          "target": "distraction"
+        },
+        {
+          "verb": "HIDE"
+        },
+        {
+          "verb": "RELEASE",
+          "target": "captive"
+        }
+      ]
+    },
+    "afterWalking": {
+      "canRemember": true,
+      "sequence": [
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 2,
+            "y": 5
+          }
+        },
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 2,
+            "y": 4
+          }
+        },
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 2,
+            "y": 3
+          }
+        },
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 2,
+            "y": 2
+          }
+        },
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "verb": "EXTINGUISH_LIGHT",
+          "target": "light"
+        },
+        {
+          "verb": "DISTRACT",
+          "target": "distraction"
+        },
+        {
+          "verb": "HIDE"
+        },
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 4,
+            "y": 2
+          }
+        },
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 5,
+            "y": 2
+          }
+        },
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 6,
+            "y": 2
+          }
+        },
+        {
+          "verb": "MOVE",
+          "at": {
+            "x": 7,
+            "y": 2
+          }
+        },
+        {
+          "verb": "RELEASE",
+          "target": "captive"
+        }
+      ]
+    }
+  },
+  "visibility": {
+    "player": {
+      "x": 6,
+      "y": 2
+    },
+    "tick": 10,
+    "hiddenUntil": 15,
+    "amberAtPlayer": false,
+    "actualWitnessCanSeePlayer": false
+  },
+  "examineCancelsPlan": {
+    "previousPlan": "A Possible Future",
+    "after": {
+      "plan": {
+        "id": "plan-b12e9eee",
+        "binding": {
+          "runId": "audit-inspect",
+          "revision": 1,
+          "digest": "9f2a2034",
+          "requestId": "local",
+          "generation": "local"
+        },
+        "name": "A Possible Future",
+        "boundary": "none",
+        "steps": [
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 2,
+              "y": 5
+            }
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 2,
+              "y": 4
+            }
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 2,
+              "y": 3
+            }
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 2,
+              "y": 2
+            }
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 3,
+              "y": 2
+            }
+          },
+          {
+            "verb": "EXTINGUISH_LIGHT",
+            "target": "light"
+          },
+          {
+            "verb": "DISTRACT",
+            "target": "distraction"
+          },
+          {
+            "verb": "HIDE"
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 4,
+              "y": 2
+            }
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 5,
+              "y": 2
+            }
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 6,
+              "y": 2
+            }
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 7,
+              "y": 2
+            }
+          },
+          {
+            "verb": "RELEASE",
+            "target": "captive"
+          }
+        ],
+        "intentions": [
+          {
+            "verb": "EXTINGUISH_LIGHT",
+            "target": "light"
+          },
+          {
+            "verb": "DISTRACT",
+            "target": "distraction"
+          },
+          {
+            "verb": "HIDE"
+          },
+          {
+            "verb": "RELEASE",
+            "target": "captive"
+          }
+        ]
+      },
+      "cursor": 0,
+      "startedAt": 0,
+      "facts": [],
+      "interrupted": null
+    },
+    "notice": "Examined The Masked Warden.",
+    "turns": 0
+  },
+  "autonomousCosts": {
+    "chamber": 9,
+    "title": "Who Comes First?",
+    "potions": 4,
+    "initialEnergy": 20,
+    "steps": [
+      {
+        "description": "Move to 2, 5",
+        "energy": 17,
+        "hp": 36,
+        "energyChanges": [
+          {
+            "description": "Rook protects the captive",
+            "amount": -3
+          }
+        ]
+      }
+    ],
+    "newFacts": [
+      {
+        "actor": "player",
+        "text": "Moved one tile."
+      },
+      {
+        "actor": "relic",
+        "text": "The relic flew to the captive and caught the blow in its light. You lost 4 health; it spent 3 energy."
+      }
+    ]
+  },
+  "scribeWarningForFreeExamine": {
+    "complications": [
+      "The captive is in danger after turn 10."
+    ],
+    "steps": [
+      {
+        "verb": "OBSERVE",
+        "target": "exit"
+      }
+    ]
+  },
+  "truncatedPlan": {
+    "desired": [
+      {
+        "verb": "MOVE",
+        "at": {
+          "x": 8,
+          "y": 7
+        }
+      },
+      {
+        "verb": "MOVE",
+        "at": {
+          "x": 2,
+          "y": 1
+        }
+      },
+      {
+        "verb": "MOVE",
+        "at": {
+          "x": 8,
+          "y": 7
+        }
+      },
+      {
+        "verb": "MOVE",
+        "at": {
+          "x": 2,
+          "y": 1
+        }
+      },
+      {
+        "verb": "RELEASE",
+        "target": "captive"
+      }
+    ],
+    "compiledSteps": 48,
+    "retainedRelease": false,
+    "legal": false,
+    "reason": "This plan needs more than 48 steps, including walking. Split it into shorter plans; nothing will execute until the whole plan fits.",
+    "outcome": "These steps are possible with what you know now."
+  },
+  "directorInput": {
+    "task": "director",
+    "fields": [
+      "task",
+      "playerText",
+      "antagonistKnowledge",
+      "eligibleFamilies"
+    ],
+    "privatePrinciples": [],
+    "privateManeuvers": [],
+    "deliveredReports": 0,
+    "realProviderCalled": false
+  }
+}

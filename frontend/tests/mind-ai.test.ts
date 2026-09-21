@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { createRun, transition } from "../app/living-dungeon/mind/engine";
 import { bind } from "../app/living-dungeon/mind/protocol";
 import { envelope } from "../app/living-dungeon/mind/storage";
-import { handleMind, interpretMind, mindAiInternals } from "../app/living-dungeon/mind/ai.server";
-import { validReply, aiFeedback, AI_SERVER_TIMEOUT_MS, AI_CLIENT_TIMEOUT_MS, type MindRequest, type SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
+import { handleMind, interpretMind, mindAiInternals, aiContext } from "../app/living-dungeon/mind/ai.server";
+import { validReply, aiFeedback, aiRequestBlock, AI_SERVER_TIMEOUT_MS, AI_CLIENT_TIMEOUT_MS, type MindRequest, type SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
 const run = transition(createRun(8, "ai-tests"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
 const request = (text = "Slukk lyset og få fangen fri."): MindRequest => ({ task: "plan", text, binding: bind(run, "req-1", "gen-1"), save: envelope(run) });
 const http = (body: unknown = request()) => new Request("https://delveworn.app/api/living-dungeon/mind", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -110,4 +110,40 @@ test("rate limiting and timeout explain retry while provider errors remain gener
   assert.match(aiFeedback(reply), /Wait a minute/);
   assert.match(aiFeedback({ ...reply, reason: "timeout" }), /took too long/);
   assert.doesNotMatch(aiFeedback({ ...reply, reason: "provider" }), /internal error/);
+});
+
+test("the director's entire provider input is independent of private teaching and actor state", async () => {
+  const different = structuredClone(run);
+  different.relic.principles = [];
+  different.relic.energy = 1;
+  different.relic.line = "Private words";
+  different.room.entities[0].active = false;
+  different.player.hp = 2;
+  assert.deepEqual(aiContext(run, "director"), aiContext(different, "director"));
+  const bodies: unknown[] = [];
+  for (const state of [run, different]) {
+    mindAiInternals.clearCache();
+    await interpretMind({ ...request("Do not send these private words"), task: "director" }, state, http(), {
+      env, authorize, fetchImpl: async (_url, init) => {
+        bodies.push(JSON.parse(init!.body as string));
+        return Response.json({ output_text: JSON.stringify({ ...semantic, steps: [] }) });
+      },
+    });
+  }
+  assert.equal(bodies.length, 2);
+  assert.deepEqual(bodies[0], bodies[1]);
+  const serialized = JSON.stringify(bodies[0]);
+  assert.doesNotMatch(serialized, /Private words|Do not send these/);
+  const body = bodies[0] as { input: { content: { text: string }[] }[] };
+  assert.equal(Object.hasOwn(JSON.parse(body.input[0].content[0].text), "privateRelic"), false);
+});
+
+test("AI session and save limits explain the restriction; long valid journals are not cut off at 2000", () => {
+  assert.equal(aiRequestBlock(run, 39), null);
+  assert.match(aiRequestBlock(run, 40)!, /40 AI requests.*reload/);
+  const long = structuredClone(run);
+  long.journal = Array.from({ length: 2001 }, (_, revision) => ({ revision, command: { type: "act", operation: { verb: "OBSERVE", target: "exit" } } }));
+  assert.equal(aiRequestBlock(long, 0), null);
+  long.journal = Array.from({ length: 12001 }, () => long.journal[0]);
+  assert.match(aiRequestBlock(long, 0)!, /saved-context limit/);
 });

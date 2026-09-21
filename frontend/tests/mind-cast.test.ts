@@ -30,7 +30,7 @@ test("Milo's public identity maps old saves, witnesses and his echo without rena
   const echo = echoScene(), reflection = entity(echo.room, "captive")!;
   assert.ok(isMiloEcho(echo.room, reflection));
   assert.equal(isMilo(echo.room, reflection), false);
-  assert.equal(entityName(echo.room, reflection), "Milo’s Bound Echo");
+  assert.equal(entityName(echo.room, reflection), "Milo’s Echo");
   assert.equal(JSON.stringify(envelope(run)), saved);
   assert.deepEqual(decodeSave(saved), run);
 });

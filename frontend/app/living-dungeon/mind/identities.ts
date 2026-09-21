@@ -34,7 +34,7 @@ const aliases = new Map<string, string>([
   ...Object.entries(GUARDIAN_CAST).map(([family, cast]) => [FAMILY_COPY[family as keyof typeof GUARDIAN_CAST].guardian, `${cast.name} · ${cast.species}`] as [string, string]),
   [FAMILY_COPY.kiln.captive, KEVIN_NAME],
   [FAMILY_COPY.bell.captive, `${MILO.name} · ${MILO.title}`],
-  [FAMILY_COPY.echo.captive, "Milo’s Bound Echo"],
+  [FAMILY_COPY.echo.captive, "Milo’s Echo"],
 ]);
 const companionCopy = new Map<string, string>([
   ["I know the weight of your hand. Not why it trembles. What should I remember first?", "I'm Rook. I know these tunnels better than I know you. How should we get through them together?"],
@@ -45,6 +45,7 @@ const companionCopy = new Map<string, string>([
 export const displayName = (name: string) => aliases.get(name) ?? name;
 export function entityName(room: Room, entity: Entity): string {
   const cast = entity.role === "guardian" && guardianCast(room.family);
+  if (isMiloEcho(room, entity)) return "Milo’s Echo";
   return cast ? `${cast.name} · ${cast.species}` : isKevin(room, entity) ? KEVIN_NAME : displayName(entity.name);
 }
 

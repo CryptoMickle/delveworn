@@ -29,8 +29,9 @@ function approach(run: Run, target: Point, range: number): Point[] {
 export function compilePlan(run: Run, desired: Operation[], options: { name?: string; boundary?: Maneuver["boundary"]; maneuverId?: string } = {}): Plan {
   let simulated = run;
   const steps: Operation[] = [];
+  let problem = desired.length > 16 ? "This plan has more than 16 actions. Split it into shorter plans; nothing has been removed or executed." : undefined;
   const add = (operation: Operation) => {
-    if (steps.length >= 48) return;
+    if (steps.length >= 48) { problem = "This plan needs more than 48 steps, including walking. Split it into shorter plans; nothing will execute until the whole plan fits."; return; }
     steps.push(operation);
     simulated = transition(simulated, { type: "act", operation }, simulated.revision, false);
   };
@@ -50,19 +51,29 @@ export function compilePlan(run: Run, desired: Operation[], options: { name?: st
     }
     add(wanted);
   }
-  return { id: `plan-${hash([run.revision, steps])}`, binding: bind(run), name: (options.name ?? "A Possible Future").slice(0, 60), boundary: options.boundary ?? "none", steps, ...(options.maneuverId ? { maneuverId: options.maneuverId } : {}) };
+  return { id: `plan-${hash([run.revision, steps])}`, binding: bind(run), name: (options.name ?? "A Possible Future").slice(0, 60), boundary: options.boundary ?? "none", steps, intentions: structuredClone(desired), ...(problem ? { problem } : {}), ...(options.maneuverId ? { maneuverId: options.maneuverId } : {}) };
 }
 export function previewPlan(run: Run, plan: Plan): Preview {
   let simulated = run;
   const result: Preview = { legal: true, reason: null, steps: [], healthCost: 0, energyCost: 0, potionCost: 0, complications: [], observations: [], outcome: "These steps are possible with what you know now." };
+  if (plan.problem) return { ...result, legal: false, reason: plan.problem };
+  if (plan.steps.length > 48) return { ...result, legal: false, reason: "Split this plan into fewer than 49 steps." };
   if (!plan.steps.length) return { ...result, legal: false, reason: "Choose at least one connection in the room." };
   if (plan.boundary === "no-harm" && plan.steps.some(s => ["ATTACK", "STORM"].includes(s.verb))) return { ...result, legal: false, reason: "This plan breaks your promise to let the guard live." };
   for (const operation of plan.steps) {
-    const from = { ...playerEntity(simulated.room) }, error = operationError(simulated, operation);
+    const before = simulated, from = { ...playerEntity(simulated.room) }, error = operationError(simulated, operation);
     const witnesses = simulated.room.entities.filter(e => canSee(simulated.room, e, from, simulated.player.hiddenUntil >= simulated.tick)).map(e => entityName(run.room, e));
     if (!error) simulated = transition(simulated, { type: "act", operation }, simulated.revision, false);
     const to = playerEntity(simulated.room);
-    result.steps.push({ operation, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, witnesses, hp: simulated.player.hp, energy: simulated.relic.energy, description: describeOperation(run, operation), interruption: error });
+    const facts = simulated.facts.slice(before.facts.length);
+    const energyChanges: { description: string; amount: number }[] = [];
+    for (const fact of facts) {
+      if (fact.actor === "relic" && fact.kind === "choice") energyChanges.push({ description: fact.private ? "Rook shields you" : "Rook protects the captive", amount: fact.private ? -2 : -3 });
+      if (fact.actor === "relic" && fact.kind === "learning" && fact.operation?.target === "resonator") energyChanges.push({ description: "Rook opens a path with the shadow resonator", amount: -4 });
+    }
+    const directEnergy = simulated.relic.energy - before.relic.energy - energyChanges.reduce((sum, c) => sum + c.amount, 0);
+    if (directEnergy) energyChanges.unshift({ description: describeOperation(run, operation), amount: directEnergy });
+    result.steps.push({ energyChanges, reactions: facts.filter(f => f.actor !== "player" && ["harm", "choice", "learning", "scar", "echo-break"].includes(f.kind) && !f.private).map(f => f.text), operation, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, witnesses, hp: simulated.player.hp, energy: simulated.relic.energy, description: describeOperation(run, operation), interruption: error });
     if (error) {
       const changedTarget = operation.target && entity(run.room, operation.target)?.active && !entity(simulated.room, operation.target)?.active;
       if (changedTarget && result.steps.length > 1) {
@@ -76,12 +87,17 @@ export function previewPlan(run: Run, plan: Plan): Preview {
   result.energyCost = run.relic.energy - simulated.relic.energy;
   result.potionCost = run.player.potions - simulated.player.potions;
   result.observations = [...new Set(simulated.observations.slice(run.observations.length).map(o => { const witness = entity(run.room, o.observer.split(":").slice(1).join(":")); return witness ? entityName(run.room, witness) : "A witness"; }))];
-  if (run.room.entities.some(e => e.role === "observer" && e.active)) result.complications.push("The scribe moves towards the conduit while you act.");
-  if (run.room.alert >= 2) result.complications.push("The guard may get in the way or destroy a distraction.");
-  if (run.room.captiveDeadline) result.complications.push(`The captive is in danger after turn ${run.room.captiveDeadline}.`);
+  if (simulated.room.entities.some(e => e.role === "observer" && e.active && e.intent === "report" && (() => { const before = entity(run.room, e.id); return before && (before.x !== e.x || before.y !== e.y); })())) result.complications.push("A witness moves towards the conduit during this plan.");
+  if (entity(simulated.room, "guardian")?.active && simulated.room.alert >= 2 && simulated.room.turn > run.room.turn) result.complications.push("The guard may get in the way or destroy a distraction.");
+  if (run.room.captiveDeadline && entity(simulated.room, "captive")?.active && !entity(simulated.room, "captive")?.freed) result.complications.push(`The captive is in danger after turn ${run.room.captiveDeadline}.`);
   if (simulated.status === "fallen") { result.legal = false; result.reason = "You will fall before the plan is finished."; }
   if (simulated.room.solved) result.outcome = simulated.room.escaped ? "You retreat. Those left behind keep their own story." : simulated.room.goal === "echo" ? "The Echo collapses." : simulated.room.goal === "evidence" ? "The missing memory is recovered." : simulated.room.goal === "story" ? "You decide which story travels onward." : simulated.room.goal === "escort" ? "The captive reaches the stairs safely." : "The captive goes free. The story is still yours to shape.";
   if (plan.boundary === "free-target" && !entity(simulated.room, "captive")?.freed) { result.legal = false; result.reason = "These steps do not free the captive."; }
+  result.targets = run.room.entities.filter(e => ["guardian", "echo", "captive"].includes(e.role)).flatMap(e => {
+    const after = entity(simulated.room, e.id);
+    return after && (e.hp !== after.hp || e.freed !== after.freed) ? [{ id: e.id, name: entityName(simulated.room, after), before: e.hp, after: after.hp, freed: !e.freed && after.freed }] : [];
+  });
+  result.reports = [...new Set(simulated.reports.filter(r => r.delivered !== null && !run.reports.some(old => old.id === r.id && old.delivered !== null)).map(r => r.claim))];
   return result;
 }
 
@@ -129,7 +145,7 @@ function authoredSuggestions(run: Run): { label: string; detail: string; operati
     { label: "Find the stairs", detail: "Move on with what you have learned.", operations: [{ verb: "MOVE", at: { x: 8, y: 7 } }], boundary: "none" },
   ];
   return [
-    { label: "Create a hidden opening", detail: "Extinguish the light, distract the guard, free the captive.", operations: [...(run.room.light ? [{ verb: "EXTINGUISH_LIGHT" as const, target: "light" }] : []), { verb: "DISTRACT", target: boss && run.room.components.some(c => c.id === "echo-snare") ? "resonator" : "distraction" }, { verb: "HIDE" }, { verb: "RELEASE", target: "captive" }], boundary: "no-harm" },
+    { label: "Create a hidden opening", detail: `${run.room.light ? "Extinguish the light, then distract" : "Use the darkness and distract"} the guard to free the captive.`, operations: [...(run.room.light ? [{ verb: "EXTINGUISH_LIGHT" as const, target: "light" }] : []), { verb: "DISTRACT", target: boss && run.room.components.some(c => c.id === "echo-snare") ? "resonator" : "distraction" }, { verb: "HIDE" }, { verb: "RELEASE", target: "captive" }], boundary: "no-harm" },
     { label: "Let them see Storm", detail: "Spend 4 energy on a visible pattern. Keep another way hidden.", operations: [{ verb: "STORM", target: "guardian" }], boundary: "none" },
     { label: boss ? "Strike the blind side" : "Protect and free the captive", detail: boss ? "Hide. Attack what the ward overlooks." : "Shield the captive, then release them.", operations: boss ? [...(run.room.light ? [{ verb: "EXTINGUISH_LIGHT" as const, target: "light" }] : []), { verb: "HIDE" }, { verb: "ATTACK", target: "guardian" }] : [{ verb: "PROTECT", target: "captive" }, { verb: "RELEASE", target: "captive" }], boundary: boss ? "none" : "free-target" },
   ];

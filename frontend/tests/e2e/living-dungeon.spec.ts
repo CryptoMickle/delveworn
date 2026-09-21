@@ -52,6 +52,7 @@ test("first lesson, visible future, physical rescue, custom maneuver and reload"
 test("keyboard, mouse or touch target, mobile layout and reduced motion", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await begin(page);
+  await page.getByRole("button", { name: "Enable immediate actions", exact: true }).click();
   const game = page.getByTestId("mind-game"), before = Number(await game.getAttribute("data-revision"));
   await page.getByRole("group", { name: /^Dungeon floor/ }).press("w");
   await expect(game).toHaveAttribute("data-revision", String(before + 1));
@@ -71,7 +72,7 @@ test("keyboard, mouse or touch target, mobile layout and reduced motion", async 
 test("AI timeout/failure leaves immediate movement and authored plans available", async ({ page }) => {
   await page.route("**/api/living-dungeon/mind", route => route.fulfill({ status: 503, body: "unavailable" }));
   await begin(page);
-  await page.locator("summary").filter({ hasText: "Describe your own plan" }).click();
+  await expect(page.getByLabel("What are you trying to do?")).toBeVisible();
   await page.getByLabel("What are you trying to do?").fill("Use the bell to free the captive without harming the guard.");
   await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
   await expect(page.getByText(/The words cannot reach me just now/)).toBeVisible();
@@ -88,10 +89,11 @@ test("stale AI reply cannot replace a plan after the player moves", async ({ pag
     await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", binding: request.binding, plan: null, teaching: null, family: null, line: "An old future.", reason: null, usage: null }) });
   });
   await begin(page);
-  await page.locator("summary").filter({ hasText: "Describe your own plan" }).click();
+  await expect(page.getByLabel("What are you trying to do?")).toBeVisible();
   await page.getByLabel("What are you trying to do?").fill("Create a distraction.");
   await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
   await expect.poll(() => received).toBe(true);
+  await page.getByRole("button", { name: "Enable immediate actions", exact: true }).click();
   await page.getByRole("group", { name: /^Dungeon floor/ }).press("w");
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", "2");
   release!();
@@ -101,6 +103,7 @@ test("stale AI reply cannot replace a plan after the player moves", async ({ pag
 
 test("full expedition: public Storm, private maneuver, corrected learning, Echo and continuation", async ({ page }, testInfo) => {
   test.setTimeout(240000);
+  await page.route("**/api/living-dungeon/mind", route => route.fulfill({ status: 503, body: "offline test" }));
   await begin(page);
   for (let room = 0; room < 12; room++) {
     await expect(page.locator('[data-room-art]')).toHaveAttribute("href", /\/(dungeon)\/.+\.webp$/);
@@ -113,7 +116,7 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
     if ([4, 5, 7, 10].includes(room)) {
       for (let i = 0; i < 2; i++) {
         const before = Number(await page.getByTestId("mind-game").getAttribute("data-revision"));
-        await page.getByRole("button", { name: "ϟ Storm 4 energy", exact: true }).click();
+        await page.getByRole("button", { name: "ϟ Plan storm 4 energy", exact: true }).click();
         const approve = page.getByRole("button", { name: "Execute the plan →", exact: true });
         await expect.poll(async () => Number(await page.getByTestId("mind-game").getAttribute("data-revision")) > before || await approve.isVisible()).toBe(true);
         if (await approve.isVisible()) await commit(page);
@@ -122,8 +125,10 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
     if (room === 11) {
       // Two physical turns allow Rook to make its independent, learned opening.
       await page.getByRole("group", { name: /^Dungeon floor/ }).press("w");
+      await commit(page);
       await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "1");
       await page.getByRole("group", { name: /^Dungeon floor/ }).press("s");
+      await commit(page);
       await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "2");
     }
     await rescue(page, room > 0);
@@ -137,8 +142,7 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
     }
     if (room === 11) {
       for (let i = 0; i < 10 && !await page.getByRole("heading", { name: "It was certain. You were not finished.", exact: true }).isVisible(); i++) {
-        await page.getByRole("button", { name: "◐ Hide 1 turn", exact: true }).click();
-        await page.getByRole("button", { name: "╱ Attack 1 turn", exact: true }).click();
+        await page.getByRole("button", { name: "Preview a hidden attack →", exact: true }).click();
         const approve = page.getByRole("button", { name: "Execute the plan →", exact: true });
         if (await approve.isVisible()) await commit(page);
       }
@@ -164,6 +168,45 @@ test("full expedition: public Storm, private maneuver, corrected learning, Echo 
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-room", "13");
 });
 
+test("removed and executed intentions never return when adding another action", async ({ page }) => {
+  await begin(page);
+  await page.getByRole("button", { name: /01 Create a hidden opening/ }).click();
+  await page.getByRole("button", { name: "Remove step 2", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^Remove step/ })).toHaveCount(3);
+  await page.getByLabel("Inspect a character or object").selectOption("distraction");
+  await page.getByRole("button", { name: "Add: Make noise", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^Remove step/ })).toHaveCount(4);
+  await expect(page.locator("li").filter({ has: page.getByRole("button", { name: /^Remove step/ }) })).not.toContainText(["Distract"]);
+  await page.getByRole("button", { name: "Change", exact: true }).click();
+  await rescue(page, false);
+  await page.getByLabel("Inspect a character or object").selectOption("relay");
+  await page.getByRole("button", { name: "Plan: Interrupt the report", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^Remove step/ })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Execute the plan →", exact: true })).toBeEnabled();
+});
+
+test("editing pending AI words cancels the old reply and clarification preserves the draft", async ({ page }) => {
+  let release: (() => void) | undefined;
+  let calls = 0;
+  await page.route("**/api/living-dungeon/mind", async route => {
+    const request = route.request().postDataJSON() as MindRequest;
+    calls++;
+    if (calls === 1) await new Promise<void>(resolve => { release = resolve; });
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "fallback", binding: request.binding, plan: null, teaching: null, family: null, line: "Which guard did you mean?", reason: "clarification", usage: null }) });
+  });
+  await begin(page);
+  const words = page.getByLabel("What are you trying to do?");
+  await words.fill("Attack the guard.");
+  await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
+  await expect.poll(() => calls).toBe(1);
+  await words.fill("Distract Gary and rescue Milo.");
+  release!();
+  await expect(page.getByText(/Which guard did you mean/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
+  await expect(page.getByText(/Which guard did you mean/)).toBeVisible();
+  await expect(words).toHaveValue("Distract Gary and rescue Milo.");
+});
+
 test("painted art loads and floor hit targets still match movement", async ({ page, isMobile }, testInfo) => {
   const artLoaded = Promise.all(["/living-dungeon/mind-atlas-v1.webp", "/dungeon/adventurer.webp", "/dungeon/stone-room.webp", "/monsters/goblin-1-gary.webp", "/characters/milo-wrongturn-v1.png"].map(path => page.waitForResponse(response => response.url().endsWith(path) && response.ok())));
   await begin(page);
@@ -176,7 +219,9 @@ test("painted art loads and floor hit targets still match movement", async ({ pa
   const game = page.getByTestId("mind-game"), revision = Number(await game.getAttribute("data-revision"));
   const north = page.locator('[data-cell="2,5"]');
   if (isMobile) await north.tap(); else await north.click();
-  await expect(game).toHaveAttribute("data-revision", String(revision + 1));
+  await expect(game).toHaveAttribute("data-revision", String(revision));
+  await commit(page);
+  await expect(game).toHaveAttribute("data-revision", String(revision + 2));
   await page.locator('[data-entity="player"]').click();
   await expect(page.getByRole("heading", { name: "You", exact: true })).toBeVisible();
   await page.getByRole("region", { name: "Next step", exact: true }).getByRole("button", { name: "Show a rescue plan →", exact: true }).click();
@@ -222,11 +267,11 @@ test("next-step guide carries a new player through rescue, memory, exit and corr
   await begin(page);
   const guide = page.getByRole("region", { name: "Next step", exact: true });
   await expect(guide.getByRole("heading", { name: "Preview a rescue", exact: true })).toBeVisible();
-  await expect(page.getByLabel("What are you trying to do?")).not.toBeVisible();
+  await expect(page.getByLabel("What are you trying to do?")).toBeVisible();
   await guide.getByRole("button", { name: "Show a rescue plan →", exact: true }).click();
   await expect(guide.getByText("This is only a preview", { exact: true })).toBeVisible();
   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "0");
-  await expect(page.getByLabel("Map key")).toContainText("Amber: someone can see you");
+  await expect(page.getByLabel("Map key")).toContainText("Amber: witnesses can see you here");
   await commit(page);
   await expect(guide).toContainText("The rescue can become your own ability");
   await page.reload();
@@ -265,7 +310,7 @@ test("an existing Norwegian memory resumes its approved plan in English", async 
   await page.getByRole("button", { name: "Continue here", exact: true }).click();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", "4");
   await expect(page.getByText("Saved on this device", { exact: true })).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("delveworn:mind-beneath:v2")!).version)).toBe(4);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("delveworn:mind-beneath:v2")!).version)).toBe(5);
 });
 
 
@@ -278,7 +323,7 @@ test("choosing a local preview cancels an older AI future at the same world revi
     await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", binding: request.binding, plan: { id: "late", name: "The overwritten choice", binding: request.binding, boundary: "none", steps: [{ verb: "WAIT" }] }, teaching: null, family: null, line: "An old future.", reason: null, usage: null }) });
   });
   await begin(page);
-  await page.locator("summary").filter({ hasText: "Describe your own plan" }).click();
+  await expect(page.getByLabel("What are you trying to do?")).toBeVisible();
   await page.getByLabel("What are you trying to do?").fill("Think of an opening.");
   await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
   await expect.poll(() => received).toBe(true);

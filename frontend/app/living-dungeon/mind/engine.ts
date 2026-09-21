@@ -7,7 +7,7 @@ import { buildRoom, byRole, canSee, distance, entity, equalPoint, lineOfSight, p
 const clone = <T,>(value: T): T => structuredClone(value);
 export function createRun(seed: number, runId: string): Run {
   const room = buildRoom(seed, 0, [], []);
-  const run: Run = { version: 4, rules: "mind-beneath-3", runId, seed: seed >>> 0, rng: seed >>> 0 || 1, revision: 0, tick: 0, room, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [], maneuvers: [], line: "I know the weight of your hand. Not why it trembles. What should I remember first?", misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [room.family], journal: [], activePlan: null, lastSequence: null, recentSteps: [], recentFacts: [], status: "playing", echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: "Teach the relic one principle. The words stay between you." };
+  const run: Run = { version: 5, rules: "mind-beneath-4", runId, seed: seed >>> 0, rng: seed >>> 0 || 1, revision: 0, tick: 0, room, player: { hp: 40, maxHp: 40, potions: 3, hiddenUntil: -1 }, relic: { stage: 0, energy: 16, trust: 5, principles: [], maneuvers: [], line: "I know the weight of your hand. Not why it trembles. What should I remember first?", misunderstanding: false, pendingChoice: null, lastChoice: null }, facts: [], observations: [], beliefs: [], reports: [], hypotheses: [], relationships: [], scars: [], history: [room.family], journal: [], activePlan: null, lastSequence: null, recentSteps: [], recentFacts: [], status: "playing", echoes: 0, chills: { understood: null, mistaken: null, divergence: null }, director: null, notice: "Teach the relic one principle. The words stay between you." };
   roomFact(run);
   return run;
 }
@@ -294,7 +294,7 @@ function teach(run: Run, id: PrincipleId, scope: Scope, correction: boolean): bo
   if (existing) {
     existing.scope = scope; existing.interpretation = PRINCIPLES[id].interpretation; existing.corrections.push(fact.id); existing.confidence = Math.min(0.96, existing.confidence + 0.12);
     existing.counterexamples.push(...existing.examples.slice(-1));
-    run.relic.misunderstanding = false;
+    if (!run.relic.mistakenPrinciple || run.relic.mistakenPrinciple === id) { run.relic.misunderstanding = false; delete run.relic.mistakenPrinciple; }
     run.relic.line = "I made one moment into a rule. That is how it learns. I do not want to become it.";
   } else {
     run.relic.principles.push({ id, scope, interpretation: PRINCIPLES[id].interpretation, confidence: 0.55, examples: [fact.id], counterexamples: [], corrections: [], conflicts: [], priority: run.relic.principles.length === 0 ? 2 : 1 });
@@ -345,13 +345,17 @@ function descend(run: Run): boolean {
   if (index % 3 === 0) run.player.potions = Math.min(4, run.player.potions + 1);
   run.activePlan = null; run.lastSequence = null; run.recentSteps = []; run.recentFacts = [];
   if (index === 2) {
-    run.relic.stage = 1; run.relic.misunderstanding = true;
-    const lesson = run.relic.principles[0];
-    if (lesson) { lesson.scope = "always"; lesson.interpretation = "If no one dies, we have helped enough. We can leave the captive waiting."; }
-    run.relic.line = "No one died last time. I thought that meant we had done enough.";
-    // A real wrong generalization: the relic initially shields the guardian instead of helping the captive.
-    const guardian = entity(run.room, "guardian")!; guardian.protected = 4;
-    record(run, { actor: "relic", kind: "choice", at: guardian, cost: 0, value: 4, private: false, sources: lesson?.examples.slice(-1) ?? [], text: "The relic shielded the guard and left the captive waiting." });
+    run.relic.stage = 1;
+    const lesson = run.relic.principles.find(p => ["no-harm", "protect", "promise"].includes(p.id));
+    const lastRescue = run.facts.findLast(f => f.room === index - 1 && f.operation?.verb === "RELEASE");
+    const violence = run.facts.some(f => f.room === index - 1 && ["ATTACK", "STORM"].includes(f.operation?.verb ?? ""));
+    if (lesson && lastRescue && !violence) {
+      run.relic.misunderstanding = true; run.relic.mistakenPrinciple = lesson.id;
+      lesson.scope = "always"; lesson.interpretation = "If no one dies, we have helped enough. We can leave the captive waiting.";
+      run.relic.line = "We freed the captive without attacking last time. I thought keeping everyone safe was enough.";
+      const guardian = entity(run.room, "guardian")!; guardian.protected = 4;
+      record(run, { actor: "relic", kind: "choice", at: guardian, cost: 0, value: 4, private: false, sources: [lastRescue.id, ...lesson.examples.slice(-1)], text: "The relic shielded the guard and left the captive waiting." });
+    } else run.relic.line = lastRescue ? "You opened the chain. I will remember the rescue, and the choices it took." : "We left someone behind. I will not mistake reaching the stairs for rescuing them.";
   } else if (index === 4) { run.relic.stage = 2; run.relic.line = "It only writes down what it sees. We need not show it everything."; }
   else if (index === 6) run.relic.line = run.room.adaptation ? "Someone built an expectation into the stone. Look at what they left open." : "It knows too little yet. We can choose what it sees.";
   else if (index === 8 || index === 9) {
@@ -381,11 +385,11 @@ export function transition(original: Run, command: Command, expectedRevision = o
     case "teach": accepted = teach(run, command.principle, command.scope, false); break;
     case "correct":
       accepted = teach(run, command.principle, command.scope, true);
-      if (accepted) { const guardian = entity(run.room, "guardian"); if (guardian) guardian.protected = 0; }
+      if (accepted && !run.relic.misunderstanding) { const guardian = entity(run.room, "guardian"); if (guardian) guardian.protected = 0; }
       break;
     case "commit": {
       const plan = command.plan;
-      if (!plan || !currentBinding(original, plan.binding) || !Array.isArray(plan.steps) || !plan.steps.length || plan.steps.length > 48 || !plan.steps.every(isOperation)
+      if (!plan || plan.problem || !currentBinding(original, plan.binding) || !Array.isArray(plan.steps) || !plan.steps.length || plan.steps.length > 48 || !plan.steps.every(isOperation)
         || !["no-harm", "free-target", "none"].includes(plan.boundary)
         || plan.boundary === "no-harm" && plan.steps.some(s => ["ATTACK", "STORM"].includes(s.verb))
         || plan.boundary === "free-target" && !plan.steps.some(s => s.verb === "RELEASE")
@@ -406,14 +410,14 @@ export function transition(original: Run, command: Command, expectedRevision = o
         record(run, { actor: "world", kind: "interrupt", at: playerEntity(run.room), cost: 0, value: 0, private: false, sources: [...active!.facts], text: `The plan was interrupted: ${error}` });
         run.notice = error; break;
       }
-      if (command.type === "act") run.activePlan = null;
+      if (command.type === "act" && operation.verb !== "OBSERVE") run.activePlan = null;
       const fact = execute(run, operation);
       run.recentSteps.push(clone(operation)); run.recentFacts.push(fact.id);
       if (command.type === "step") { active!.cursor++; active!.facts.push(fact.id); }
       if (operation.verb !== "OBSERVE") environmentTurn(run);
       if (command.type === "step" && active!.cursor === active!.plan.steps.length) {
         const success = active!.plan.boundary !== "free-target" || !!entity(run.room, "captive")?.freed;
-        run.lastSequence = { steps: clone(active!.plan.steps), facts: [...active!.facts], success, cost: run.facts.filter(f => active!.facts.includes(f.id)).reduce((n, f) => n + f.cost, 0) };
+        if (success && active!.plan.steps.length > 1 && active!.plan.steps.some(s => !["MOVE", "WAIT", "OBSERVE", "REPORT"].includes(s.verb))) run.lastSequence = { steps: clone(active!.plan.steps), facts: [...active!.facts], success, cost: run.facts.filter(f => active!.facts.includes(f.id)).reduce((n, f) => n + f.cost, 0) };
         if (active!.plan.maneuverId) {
           const maneuver = run.relic.maneuvers.find(m => m.id === active!.plan.maneuverId);
           if (maneuver && success) {
@@ -427,7 +431,7 @@ export function transition(original: Run, command: Command, expectedRevision = o
           }
         }
         run.activePlan = null;
-      } else if (command.type === "act" && (operation.verb === "RELEASE" || run.room.solved)) {
+      } else if (command.type === "act" && !["MOVE", "WAIT", "OBSERVE", "REPORT"].includes(operation.verb) && run.recentSteps.length > 1 && (operation.verb === "RELEASE" || run.room.solved)) {
         run.lastSequence = { steps: clone(run.recentSteps), facts: [...run.recentFacts], success: true, cost: run.facts.filter(f => run.recentFacts.includes(f.id)).reduce((sum, f) => sum + f.cost, 0) };
       }
       break;
@@ -441,7 +445,7 @@ export function transition(original: Run, command: Command, expectedRevision = o
       const fact = record(run, { actor: "player", kind: "correction", at: playerEntity(run.room), cost: 0, value: 0, private: true, sources: maneuver.examples.slice(0, 2), text: `Corrected “${maneuver.name}”: ${command.boundary === "free-target" ? "the captive must go free" : command.boundary === "no-harm" ? "no attack or lightning may harm the guard" : "judge the opening by its immediate result"}.` });
       maneuver.boundary = command.boundary; maneuver.corrections.push(fact.id); maneuver.confidence = Math.min(0.95, maneuver.confidence + 0.1);
       if (!maneuver.steps.some(s => s.verb === "RELEASE") && command.boundary === "free-target") { maneuver.steps.push({ verb: "RELEASE", role: "captive" }); maneuver.intent = "rescue"; }
-      run.relic.misunderstanding = false; run.relic.line = maneuver.intent === "rescue" ? "Not just silence. Freedom. I will remember who the silence is for." : "The boundary matters as much as the opening. I will carry both.";
+      run.relic.line = maneuver.intent === "rescue" ? "Not just silence. Freedom. I will remember who the silence is for." : "The boundary matters as much as the opening. I will carry both.";
       break;
     }
     case "override":

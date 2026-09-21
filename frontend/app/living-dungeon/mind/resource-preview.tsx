@@ -1,3 +1,4 @@
+import { worldText } from "./identities";
 import type { Preview, Run } from "./types";
 import styles from "./resource-preview.module.css";
 
@@ -7,11 +8,10 @@ export function ResourcePreview({ run, preview }: { run: Run; preview: Preview }
   const partial = preview.steps.some(step => step.interruption);
   const health = run.player.hp - preview.healthCost;
   const energy = run.relic.energy - preview.energyCost;
-  const energyChanges = preview.steps.flatMap((step, index) => {
-    const before = index ? preview.steps[index - 1].energy : run.relic.energy;
-    return step.energy === before ? [] : [{ description: step.description, change: step.energy - before, index }];
-  });
+  const energyChanges = preview.steps.flatMap((step, index) => step.energyChanges?.map(change => ({ description: change.description, change: change.amount, index })) ?? []);
+  const reactions = preview.steps.flatMap(step => step.reactions ?? []);
   return <section className={styles.resources} aria-label="What this plan means for you">
+    {preview.targets?.length ? <div className={styles.card}><b>Your plan changes the room</b>{preview.targets.map(target => <p key={target.id}>{target.name}: {target.freed ? "goes free" : `${target.before} → ${target.after} health${target.after === 0 ? " · defeated" : ""}`}</p>)}</div> : null}
     <p className={styles.caption}>{partial ? "NOW → AT THE INTERRUPTION" : "NOW → AFTER THIS PLAN"}</p>
     <div className={styles.card} data-testid="plan-health">
       <div className={styles.heading}><b>Your health</b><span aria-label={`${run.player.hp} of ${run.player.maxHp} now; ${health} of ${run.player.maxHp} in this forecast`}>{run.player.hp} → <strong>{health}</strong><small> / {run.player.maxHp}</small></span></div>
@@ -21,9 +21,11 @@ export function ResourcePreview({ run, preview }: { run: Run; preview: Preview }
     <div className={styles.card} data-testid="plan-energy">
       <div className={styles.heading}><b>Rook’s energy</b><span aria-label={`${run.relic.energy} now; ${energy} in this forecast`}>{run.relic.energy} → <strong>{energy}</strong></span></div>
       <p className={styles.effect}>{preview.energyCost > 0 ? `${preview.energyCost} energy spent overall. ${energy} left for other abilities.` : preview.energyCost < 0 ? `${-preview.energyCost} more energy overall. ${energy} available afterward.` : `You finish with ${energy} energy, the same amount as now.`}</p>
-      {energyChanges.length > 0 && <ul className={styles.changes} aria-label="Energy changes by action">{energyChanges.map(step => <li key={step.index}><span>{step.description}</span><b>{step.change < 0 ? "−" : "+"}{Math.abs(step.change)} energy</b></li>)}</ul>}
+      {energyChanges.length > 0 && <ul className={styles.changes} aria-label="Energy changes by action">{energyChanges.map((step, i) => <li key={`${step.index}-${i}`}><span>{step.description}</span><b>{step.change < 0 ? "−" : "+"}{Math.abs(step.change)} energy</b></li>)}</ul>}
       <p className={styles.meaning}>Rook uses energy for distractions, protection and Storm. Walking and sword attacks use no energy.</p>
     </div>
+    {reactions.length > 0 && <details><summary>What happens in response?</summary>{reactions.map((line, i) => <p key={i}>{worldText(line)}</p>)}</details>}
+    <p className={styles.meaning}>{preview.reports?.length ? `Reaches the dungeon during this plan: ${preview.reports.join(", ")}.` : "No report reaches the dungeon during this preview. Witnesses may still report later."}</p>
     {preview.potionCost > 0 && <p className={styles.effect}>Uses {preview.potionCost} {preview.potionCost === 1 ? "potion" : "potions"}. You will have {run.player.potions - preview.potionCost} left.</p>}
     <details className={styles.recovery}><summary>How do I recover health and energy?</summary><p>In your expedition, entering the next room restores up to 6 health and 8 energy, capped at {run.player.maxHp} health and 20 energy. A potion restores up to 16 health.</p></details>
   </section>;

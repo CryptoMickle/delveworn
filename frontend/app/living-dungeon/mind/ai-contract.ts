@@ -1,3 +1,4 @@
+import { envelope, MAX_JOURNAL, MAX_SAVE_BYTES } from "./storage";
 import { PRINCIPLES } from "./catalogue";
 import { currentBinding, isOperation } from "./protocol";
 import type { Binding, Family, Operation, Plan, PrincipleId, Run, SaveEnvelope, Scope } from "./types";
@@ -5,6 +6,13 @@ import type { Binding, Family, Operation, Plan, PrincipleId, Run, SaveEnvelope, 
 export type MindRequest = { task: "plan" | "teach" | "director"; text: string; binding: Binding; save: SaveEnvelope };
 export type MindReply = { source: "ai" | "cache" | "fallback"; binding: Binding; plan: Plan | null; teaching: { principle: PrincipleId; scope: Scope } | null; family: Family | null; line: string; reason: string | null; usage: { model: string; input: number; output: number } | null };
 export const AI_TEXT_LIMIT = 400;
+export const AI_SESSION_LIMIT = 40;
+export const AI_MAX_BODY_BYTES = MAX_SAVE_BYTES + 8192;
+export function aiRequestBlock(run: Run, calls: number): string | null {
+  if (calls >= AI_SESSION_LIMIT) return "You have used this session’s 40 AI requests. Manual plans still work. A page reload starts a new AI session.";
+  if (run.journal.length > MAX_JOURNAL || new TextEncoder().encode(JSON.stringify(envelope(run))).length > MAX_SAVE_BYTES) return "This expedition has reached the saved-context limit for AI. Manual plans still work; keep this tab open to continue this session.";
+  return null;
+}
 export const AI_SERVER_TIMEOUT_MS = 12_000;
 // Leave room for request validation, rate authorization and the return journey.
 export const AI_CLIENT_TIMEOUT_MS = AI_SERVER_TIMEOUT_MS + 3_000;

@@ -336,3 +336,16 @@
   .rookPortrait { width: 76px; height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { .actionEffect { display: none; }.roomShade { transition: none; } }
+
+.boardInspector { padding: 12px 15px; border-top: 1px solid var(--line); background: #14211b; }
+.boardInspector label { display: grid; gap: 5px; font-size: 11px; }
+.boardInspector select { width: 100%; min-height: 44px; padding: 8px; color: var(--ink); background: #101b17; border: 1px solid var(--line); }
+.boardInspector p { margin: 5px 0 10px; }
+.boardInspector small { color: #b4c4ad; }
+.figure rect:focus-visible { stroke: #fff2be; stroke-width: 3px; outline: none; }
+.controlMode { padding: 12px 15px; margin: 10px 0; border: 1px solid var(--line); background: #17251d; }
+.controlMode p { margin: 4px 0 8px; }
+.controlMode button { min-height: 44px; }
+.strategyChoices { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.strategyChoices button { flex: 1; min-height: 44px; padding: 10px; text-align: left; border: 1px solid var(--line); }
+.strategyChoices small { display: block; margin-top: 4px; }

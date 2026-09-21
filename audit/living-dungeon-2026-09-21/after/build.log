@@ -1,0 +1,48 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.3.3 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 83ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.7s
+  Running TypeScript ...
+  Finished TypeScript in 4.9s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/12) ...
+  Generating static pages using 7 workers (3/12) 
+  Generating static pages using 7 workers (6/12) 
+  Generating static pages using 7 workers (9/12) 
+✓ Generating static pages using 7 workers (12/12) in 428ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/leaderboard/[challengeId]
+├ ƒ /api/leaderboard/status
+├ ƒ /api/living-dungeon/interpret
+├ ƒ /api/living-dungeon/mind
+├ ƒ /api/living-dungeon/plan
+├ ƒ /api/living-dungeon/shape
+├ ƒ /api/onchain-leaderboard
+├ ƒ /challenge
+├ ƒ /challenge/[challengeId]
+├ ƒ /challenge/[challengeId]/leaderboard
+├ ○ /concept
+├ ○ /icon.svg
+├ ○ /living-dungeon
+├ ○ /living-dungeon/tutorial
+├ ○ /manifest.webmanifest
+├ ○ /onchain
+├ ƒ /onchain/leaderboard
+├ ○ /opengraph-image
+├ ƒ /play
+└ ○ /practice
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

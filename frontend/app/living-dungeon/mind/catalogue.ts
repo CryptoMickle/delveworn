@@ -29,18 +29,18 @@ export const FAMILY_COPY: Record<Family, { place: string; distraction: string; c
   reservoir: { place: "The Cistern Beneath", distraction: "The Sluice Wheel", captive: "The Water Bearer", guardian: "The Depth Guard", light: "The Mirror Lantern" },
   echo: { place: "The Mind Beneath", distraction: "The Borrowed Bell", captive: "Ilyr's Bound Echo", guardian: "Your Perfect Echo", light: "The Eye Above" },
 };
-export const ACTS = ["Obedience", "The First Misunderstanding", "Someone Was Watching", "A Useful Misconception", "The Relic Chooses", "The Echo"];
+export const ACTS = ["Obedience", "The First Misunderstanding", "Someone Was Watching", "A Useful Misconception", "Rook Chooses", "The Echo"];
 export const CHAPTER: { family: Family; title: string; subtitle: string }[] = [
-  { family: "bell", title: "A Voice in the Stone", subtitle: "“I was part of what waits beneath us. Teach me another way.”" },
+  { family: "bell", title: "A Voice in the Stone", subtitle: "“I know these tunnels. You decide how we get through them together.”" },
   { family: "kiln", title: "What Did You Mean by Free?", subtitle: "New tools. The same obligation." },
-  { family: "archive", title: "Too Simple a Rule", subtitle: "“No one died last time. I thought that was the whole point.”" },
+  { family: "archive", title: "Too Simple a Rule", subtitle: "What did your last rescue teach Rook?" },
   { family: "bridge", title: "The Price of a Correction", subtitle: "The one waiting on the other side has not heard your promise." },
   { family: "tribunal", title: "Someone Was Watching", subtitle: "A scribe saw your opening. Now it is looking for a way to report." },
   { family: "reservoir", title: "The Story Grows Legs", subtitle: "What happened and what gets told go their separate ways." },
   { family: "garden", title: "A Useful Misconception", subtitle: "The room has already decided who you are." },
   { family: "kiln", title: "Pay for the Lie", subtitle: "A convincing role costs something. That is why it is believed." },
-  { family: "bridge", title: "The Last Potion", subtitle: "“You taught me to protect. You also asked me to come back.”" },
-  { family: "archive", title: "A Choice of My Own", subtitle: "The relic no longer waits for every word." },
+  { family: "bridge", title: "Who Comes First?", subtitle: "“You taught me to protect. You also asked me to come back.”" },
+  { family: "archive", title: "A Choice of My Own", subtitle: "Rook no longer waits for every word." },
   { family: "tribunal", title: "Before the Conclusion", subtitle: "The last report has not been sent. Decide what the Echo will know." },
   { family: "echo", title: "Certain About the Wrong Person", subtitle: "It has learned to predict you. It has not learned to doubt." },
 ];

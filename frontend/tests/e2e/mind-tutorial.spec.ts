@@ -63,6 +63,11 @@ test("the introduction follows the selected character or object", async ({ page 
   await board.locator('[data-entity="captive"]').click();
   await expect(card.getByRole("heading", { name: "Milo Wrongturn", exact: true })).toBeVisible();
   await expect(board).toHaveAttribute("data-turn", "0");
+  await board.locator('[data-entity="distraction"]').press("Enter");
+  await expect(page.getByTestId("board-inspection")).toContainText("The Tithe Bell");
+  await page.getByLabel("Inspect a character or object").selectOption("cover");
+  await expect(page.getByTestId("board-inspection")).toContainText("The Blind Alcove");
+  await expect(board).toHaveAttribute("data-turn", "0");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   await page.getByRole("button", { name: "Restart this scene", exact: true }).click();
@@ -129,6 +134,7 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await page.getByRole("button", { name: /^Use Storm again/ }).click();
   await act(page);
   await expect(page.getByRole("heading", { name: "2 damage dealt", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Finish the tutorial →", exact: true })).toBeDisabled();
   await page.getByRole("button", { name: "Compare the other attack", exact: true }).click();
   await page.getByRole("button", { name: /^Hide and strike with steel/ }).click();
   await act(page);

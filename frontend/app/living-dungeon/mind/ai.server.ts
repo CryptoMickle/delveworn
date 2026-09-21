@@ -4,12 +4,12 @@ import { entityName } from "./identities";
 import { dungeonKnowledge } from "./knowledge";
 import { compilePlan, previewPlan, suggestions } from "./planning";
 import { currentBinding, isOperation } from "./protocol";
-import { restore } from "./storage";
+import { restore, MAX_JOURNAL } from "./storage";
 import { OPS, type Operation, type Run } from "./types";
-import { AI_TEXT_LIMIT, AI_SERVER_TIMEOUT_MS, type MindReply, type MindRequest, type SemanticOutput } from "./ai-contract";
+import { AI_TEXT_LIMIT, AI_SERVER_TIMEOUT_MS, AI_MAX_BODY_BYTES, type MindReply, type MindRequest, type SemanticOutput } from "./ai-contract";
 import { getLivingDungeonAiAuthorizer } from "../ai-rate-limit.server";
 
-const MAX_BODY = 750_000;
+const MAX_BODY = AI_MAX_BODY_BYTES;
 const MAX_PROVIDER_BODY = 24_000;
 const cache = new Map<string, { expires: number; result: SemanticOutput }>();
 const INSTRUCTIONS = `You are Rook, a female fairy adventurer and the player's companion in The Mind Beneath, a tactical dungeon game. Speak as Rook in first person. She is a person learning to cooperate with the player, not an object. The privateRelic data describes your private learning and energy; historical references to the relic mean you.
@@ -28,10 +28,10 @@ function providerTimeout(value: string | number | undefined): number {
   return value === undefined || !Number.isFinite(parsed) || parsed <= 0
     ? AI_SERVER_TIMEOUT_MS : Math.max(100, Math.min(AI_SERVER_TIMEOUT_MS, parsed));
 }
-function schema(run: Run) {
+function schema(run: Run, task: MindRequest["task"] = "plan") {
   return { type: "object", additionalProperties: false, required: ["principle", "scope", "steps", "boundary", "family", "line", "clarification"], properties: {
     principle: { type: "string", enum: ["none", ...Object.keys(PRINCIPLES)] }, scope: { type: "string", enum: ["always", "innocent-at-risk", "no-one-else-hurt", "suspicious-offer"] },
-    steps: { type: "array", maxItems: 12, items: { type: "object", additionalProperties: false, required: ["verb", "target", "x", "y", "signature"], properties: { verb: { type: "string", enum: [...OPS] }, target: { type: "string", enum: ["none", ...run.room.entities.filter(e => e.active).map(e => e.id)] }, x: { type: "integer", minimum: -1, maximum: 10 }, y: { type: "integer", minimum: -1, maximum: 8 }, signature: { type: "string", enum: ["none", "mercy", "storm", "force", "cunning", "self-preservation"] } } } },
+    steps: { type: "array", maxItems: task === "director" ? 0 : 12, items: { type: "object", additionalProperties: false, required: ["verb", "target", "x", "y", "signature"], properties: { verb: { type: "string", enum: [...OPS] }, target: { type: "string", enum: task === "director" ? ["none"] : ["none", ...run.room.entities.filter(e => e.active).map(e => e.id)] }, x: { type: "integer", minimum: -1, maximum: 10 }, y: { type: "integer", minimum: -1, maximum: 8 }, signature: { type: "string", enum: ["none", "mercy", "storm", "force", "cunning", "self-preservation"] } } } },
     boundary: { type: "string", enum: ["none", "no-harm", "free-target"] }, family: { type: "string", enum: FAMILIES.filter(f => f !== "echo") }, line: { type: "string", maxLength: 180 }, clarification: { type: "boolean" },
   } };
 }
@@ -67,19 +67,24 @@ function materialize(output: SemanticOutput, request: MindRequest, run: Run): Ma
   if (request.task === "director" && run.history.slice(-3).includes(output.family)) return { ok: false, reason: "unusable", explanation: "That room has appeared too recently. Another opening is needed." };
   return { ok: true, reply: { binding: request.binding, plan, teaching: request.task === "teach" && output.principle !== "none" ? { principle: output.principle, scope: output.scope } : null, family: request.task === "director" ? output.family : null, line, reason: null } };
 }
+/** The room director receives no private player/companion context, even in its cache key. */
+export function aiContext(run: Run, task: MindRequest["task"]) {
+  if (task === "director") return { antagonistKnowledge: dungeonKnowledge(run), eligibleFamilies: FAMILIES.filter(f => f !== "echo" && !run.history.slice(-3).includes(f)) };
+  return {
+    room: { family: run.room.family, entities: run.room.entities.map(e => ({ id: e.id, role: e.role, name: entityName(run.room, e), x: e.x, y: e.y, active: e.active, freed: e.freed, hp: e.hp, protected: e.protected })), walls: run.room.walls, light: run.room.light, turn: run.room.turn, deadline: run.room.captiveDeadline, components: run.room.components.map(c => c.id) },
+    resources: { hp: run.player.hp, potions: run.player.potions, energy: run.relic.energy },
+    privateRelic: { stage: run.relic.stage, principles: run.relic.principles.map(p => ({ id: p.id, scope: p.scope, interpretation: p.interpretation })), maneuvers: run.relic.maneuvers.map(m => ({ name: m.name, steps: m.steps, boundary: m.boundary })) },
+    antagonistKnowledge: dungeonKnowledge(run), eligibleFamilies: FAMILIES.filter(f => f !== "echo" && !run.history.slice(-3).includes(f)),
+  };
+}
 export async function interpretMind(request: MindRequest, run: Run, http: Request, options: AiOptions = {}): Promise<MindReply> {
   const env = options.env ?? process.env;
   if (env.LIVING_DUNGEON_AI_ENABLED !== "true" || !env.OPENAI_API_KEY) return fallback(request, run, "unavailable");
   const model = (request.task === "director" ? env.LIVING_DUNGEON_AI_MODEL : env.LIVING_DUNGEON_AI_SMALL_MODEL ?? env.LIVING_DUNGEON_AI_MODEL) || "gpt-5.6-terra";
   if (!/^[A-Za-z0-9._:-]{1,80}$/.test(model)) return fallback(request, run, "configuration");
   const now = options.now ?? Date.now;
-  const context = {
-    room: { family: run.room.family, entities: run.room.entities.map(e => ({ id: e.id, role: e.role, name: entityName(run.room, e), x: e.x, y: e.y, active: e.active, freed: e.freed })), walls: run.room.walls, light: run.room.light },
-    resources: { hp: run.player.hp, potions: run.player.potions, energy: run.relic.energy },
-    privateRelic: { stage: run.relic.stage, principles: run.relic.principles.map(p => ({ id: p.id, scope: p.scope, interpretation: p.interpretation })), maneuvers: run.relic.maneuvers.map(m => ({ name: m.name, steps: m.steps, boundary: m.boundary })) },
-    antagonistKnowledge: dungeonKnowledge(run), eligibleFamilies: FAMILIES.filter(f => f !== "echo" && !run.history.slice(-3).includes(f)),
-  };
-  const key = createHash("sha256").update(JSON.stringify([model, request.task, request.text.trim().toLowerCase().replace(/\s+/g, " "), context])).digest("hex");
+  const context = aiContext(run, request.task);
+  const key = createHash("sha256").update(JSON.stringify([model, request.task, (request.task === "director" ? "" : request.text.trim().toLowerCase().replace(/\s+/g, " ")), context])).digest("hex");
   const cached = cache.get(key);
   if (cached && cached.expires > now()) {
     const result = materialize(cached.result, request, run);
@@ -92,7 +97,7 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
   const timeoutMs = providerTimeout(options.timeoutMs ?? env.LIVING_DUNGEON_AI_TIMEOUT_MS);
   try {
     const provider = (async () => {
-      const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ model, store: false, instructions: INSTRUCTIONS, input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ task: request.task, playerText: request.text, ...context }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "mind_beneath_intent", strict: true, schema: schema(run) } }, max_output_tokens: 900 }) });
+      const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ model, store: false, instructions: INSTRUCTIONS, input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ task: request.task, playerText: request.task === "director" ? "" : request.text, ...context }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "mind_beneath_intent", strict: true, schema: schema(run, request.task) } }, max_output_tokens: 900 }) });
       if (!response.ok) throw new Error("provider");
       const raw = await boundedText(response.body, MAX_PROVIDER_BODY);
       const data = JSON.parse(raw);
@@ -132,7 +137,7 @@ export async function handleMind(request: Request, options: AiOptions = {}): Pro
   try {
     const raw = await Promise.race([boundedText(request.body, MAX_BODY), new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("body_timeout")), 1000); })]);
     const body = JSON.parse(raw) as MindRequest;
-    if (!body || !["teach", "plan", "director"].includes(body.task) || typeof body.text !== "string" || body.text.length > AI_TEXT_LIMIT || !body.binding || typeof body.binding.requestId !== "string" || body.binding.requestId.length > 80 || typeof body.binding.generation !== "string" || body.binding.generation.length > 80 || body.save?.journal?.length > 2000) return json({ error: "invalid_request" }, 400);
+    if (!body || !["teach", "plan", "director"].includes(body.task) || typeof body.text !== "string" || body.text.length > AI_TEXT_LIMIT || !body.binding || typeof body.binding.requestId !== "string" || body.binding.requestId.length > 80 || typeof body.binding.generation !== "string" || body.binding.generation.length > 80 || body.save?.journal?.length > MAX_JOURNAL) return json({ error: "invalid_request" }, 400);
     const run = restore(body.save);
     if (!run || !currentBinding(run, body.binding)) return json({ error: "stale_context" }, 409);
     return json(await interpretMind(body, run, request, options));

@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Plan, Preview, Run } from "./types";
+import { worldText } from "./identities";
 import { entity } from "./world";
 import styles from "./mind.module.css";
 
-type Action = "preview" | "remember" | "exit" | "correct" | "retry" | "retreat";
+type Action = "preview" | "remember" | "exit" | "correct" | "retry" | "retreat" | "shield";
 
 /** Advice is derived from the saved world, so returning players get the right next step. */
 export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atExit, onAction, children }: {
@@ -16,7 +17,7 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
   let step = 1, title = "Teach Rook a rule", body = "You are the adventurer in the burgundy cloak, beside Rook, the winged fairy. Free Milo Wrongturn, the cartographer, and reach the stairs. Start with a rule for Rook to follow.", action: Action | null = null, label = "";
   if (run.relic.principles.length) {
     step = 2; title = first ? "Preview a rescue" : "Find a way through the room";
-    body = first ? "The lantern makes you easy to see. Put it out, ring the bell to draw the guard away, and open the captive's chain. You will see the whole plan before anything happens." : run.room.objective;
+    body = first ? `${run.room.light ? "The lantern is lit. You can put it out to shorten sightlines." : "The lantern is out. Darkness has shortened sightlines."} ${entity(run.room, "guardian")?.active ? "Choose a quiet rescue with a distraction, or protect Milo and open his chain." : "The guard is defeated. Reach Milo and open his chain."} Preview the consequences before choosing.` : run.room.objective;
     action = "preview"; label = canReuse ? "Try your maneuver here" : first ? "Show a rescue plan" : "Show a suggested plan";
     if (canReuse && !first) body = "A new room, the same intention. Rook can use your maneuver with different tools. Preview the new plan before you commit.";
     if (run.relic.misunderstanding) {
@@ -63,9 +64,10 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
   if (run.status === "fallen") return null;
   return <section className={styles.playGuide} aria-label="Next step" data-testid="play-guide">
     <p className={styles.eyebrow}>{first ? `YOUR FIRST RESCUE · ${step} OF 5` : "NEXT STEP"}</p>
-    <h3>{title}</h3><p>{body}</p>
-    {run.room.index >= 4 && run.room.index < 6 && !plan && !run.activePlan && !run.room.solved && <p className={styles.guideWitness}>A witness can report what it sees. Amber tiles show its sightlines. Extinguish the light to hide more, or let the witness see what you want the dungeon to believe.</p>}
+    <h3>{title}</h3><p>{worldText(body)}</p>
+    {run.room.index >= 4 && run.room.index < 6 && !plan && !run.activePlan && !run.room.solved && <p className={styles.guideWitness}>A witness can report what it sees. Amber tiles show where it can see you now. {run.room.light ? "Extinguish the light to shorten its sightlines, or let it see what you want the dungeon to believe." : "The light is already out. Stay out of sight, or deliberately let it see what you want the dungeon to believe."}</p>}
     {action && <button className={styles.primary} onClick={() => onAction(action!)}>{label} →</button>}
+    {first && run.relic.principles.length > 0 && !run.room.solved && !plan && !run.activePlan && !run.relic.misunderstanding && <div className={styles.strategyChoices}><button onClick={() => onAction("shield")}>Protect Milo and free him<small>Spend energy on a shield. Compare who can see the rescue.</small></button><p>Or select objects below to build your own route, or tell Rook what matters to you.</p></div>}
     {children}
     {!run.activePlan && <small>You have time to think. The world advances one turn when you take an action. Examining is free.</small>}
   </section>;
@@ -79,7 +81,7 @@ export function PlayHelp({ open, onToggle }: { open: boolean; onToggle: (open: b
       <h3>One room. One plan. Who saw it?</h3>
       <ol>
         <li><b>Read the goal above the board.</b>  Your first task is to free Milo Wrongturn, the cartographer. You do not need to kill the guard.</li>
-        <li><b>Choose a suggested plan.</b>  The dashed line is a possible future. No turns pass until you choose “Execute the plan”.</li>
+        <li><b>Choose your approach.</b>  Use the room’s objects, describe a plan to Rook, or compare the prepared strategies. The dashed line is a possible future. No turns pass until you choose “Execute the plan”.</li>
         <li><b>Watch the actions unfold.</b>  Enemies act, too. Pause beside the board whenever you want to think.</li>
         <li><b>Remember what worked.</b>  A personal maneuver is a sequence of actions Rook can adapt to new rooms.</li>
         <li><b>Reach the stairs and go deeper.</b>  Later, you will also choose which witnesses get to tell your story.</li>
@@ -89,8 +91,8 @@ export function PlayHelp({ open, onToggle }: { open: boolean; onToggle: (open: b
         <p><b>The dungeon suspects</b>The story that actually arrives from witnesses. It may be incomplete or wrong.</p>
       </div>
       <p><b>An example:</b>  Use Storm several times in front of witnesses. The dungeon may build wards against lightning. Meanwhile, teach Rook a hidden rescue maneuver. Later, that secret plan can exploit what the wards overlook.</p>
-      <p><b>Controls:</b>  Select a character or object to see your options. Tap the floor, or use WASD/arrow keys, to move. A distant tile becomes a plan first. Enter examines the selected object when the board has focus.</p>
-      <p>You can play using suggestions all the way through. “Describe your own plan” is optional.</p>
+      <p><b>Controls:</b>  Select a character or object to see your options. Click the floor to preview a route. In Plan first mode, action buttons and movement keys also make previews. Enable Act now only when you want buttons and movement keys to act immediately; out-of-range actions will ask you to get closer. Tab to a figure and press Enter, or use the object selector, to inspect it for free.</p>
+      <p>You can play using suggestions all the way through. Rook can help interpret your own words, but you always choose whether her plan happens.</p>
     </div>
   </details>;
 }

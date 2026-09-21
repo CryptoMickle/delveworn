@@ -77,11 +77,11 @@ export function traceSources(run: Run, ids: string[], seen = new Set<string>()):
     if (seen.has(id)) continue;
     seen.add(id);
     const fact = run.facts.find(f => f.id === id);
-    if (fact) { lines.push(`Chamber ${fact.room + 1}, turn ${fact.tick}: ${fact.text}`); lines.push(...traceSources(run, fact.sources, seen)); continue; }
+    if (fact) { lines.push(`Chamber ${fact.room + 1}, turn ${fact.tick - (run.facts.find(f => f.kind === "room" && f.room === fact.room)?.tick ?? 0)}: ${fact.text}`); lines.push(...traceSources(run, fact.sources, seen)); continue; }
     const observation = run.observations.find(o => o.id === id);
     if (observation) { lines.push(`Someone observed: ${witnessName(run, observation.room, observation.observer.split(":").slice(1).join(":"))}.`); lines.push(...traceSources(run, [observation.factId], seen)); continue; }
     const report = run.reports.find(r => r.id === id);
-    if (report) { lines.push(`Report from chamber ${report.room + 1}, ${report.delivered === null ? "not delivered" : `delivered on turn ${report.delivered}`}.`); lines.push(...traceSources(run, report.observations, seen)); }
+    if (report) { lines.push(`Report from chamber ${report.room + 1}, ${report.delivered === null ? "not delivered" : `delivered on turn ${report.delivered - (run.facts.find(f => f.kind === "room" && f.room === report.room)?.tick ?? 0)}`}.`); lines.push(...traceSources(run, report.observations, seen)); }
   }
   return lines;
 }
