@@ -2,13 +2,13 @@
 
 **Dato:** 21. september 2026  
 **Grunnlag:** `d80933b` på `codex/mind-beneath`  
-**Status:** LD-01–18 er rettet, kontrollert og publisert på delveworn.app. Spillendringene er i `e767e81`; publisert fra `315ca7b`. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.
+**Status:** LD-01–30 er rettet, kontrollert og publisert på delveworn.app. Siste kodeversjon er `1bb4814`, etter oppfølgingen av brukerens mobilbilder. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.
 
 **Mål:** Spilleren skal forstå sine egne valg, stole på informasjonen og oppleve at Rook og fangehullet reagerer på det som faktisk skjer.
 
 ## Oppfølging etter nye mobilbilder — navn, sammenheng og kort
 
-Brukerens to nye bilder viste at den første gjennomgangen ikke fanget opp all forvirring. Spesielt var riktig innhold i inspeksjonen ikke nok når leksjonsmålet fortsatt lå i samme kort. Disse punktene er rettet i oppfølgingen. Første oppfølgingsversjon er publisert; en siste retting av bildebytte ved romskifte kontrolleres før den også publiseres.
+Brukerens to nye bilder viste at den første gjennomgangen ikke fanget opp all forvirring. Spesielt var riktig innhold i inspeksjonen ikke nok når leksjonsmålet fortsatt lå i samme kort. Alle de 12 oppfølgingspunktene er rettet og publisert. Kodeendringene ligger i `9e86f5d` og `1bb4814`.
 
 | Sak | Problem og retting | Kontroll |
 |---|---|---|
@@ -27,13 +27,21 @@ Brukerens to nye bilder viste at den første gjennomgangen ikke fanget opp all f
 
 **Lagringer:** Kun visning, presentasjonsidentitet og planredigering er endret. Historiske navn og spillmotorens regler er beholdt. Nell erstatter arkivfangens visningsnavn; hun erstatter ikke Milo eller vitnet som sender rapporter.
 
-**Kontroll:** 407/407 enhets- og motortester. 32 ulike nettleserkontroller bestått fordelt på PC, Android, liten iPhone og iPhone 11 Pro. Første serie: 12/12. Utvidet serie: 15 bestått, fire forventninger til den fjernede dobbeltknappen «Distract ＋» feilet. Kontrollene ble oppdatert til den gjenværende, tydelig merkede «Plan: Distract»; ny serie med disse fire og fire planutvidelseskontroller bestod 8/8. De tre tutorialgjennomspillingene er gjentatt med Nells endelige grafikk. Typekontroll, lint og diffkontroll bestått. Automatiske AI-svar i denne runden er simulerte; ingen ny modellkvalitetsmåling påstås. Produksjonskontroll føres inn etter publisering.
+**Kontroll:** 407/407 enhets- og motortester. 32 ulike nettleserkontroller bestått fordelt på PC, Android, liten iPhone og iPhone 11 Pro. Første serie: 12/12. Utvidet serie: 15 bestått, fire forventninger til den fjernede dobbeltknappen «Distract ＋» feilet. Kontrollene ble oppdatert til den gjenværende, tydelig merkede «Plan: Distract»; ny serie med disse fire og fire planutvidelseskontroller bestod 8/8. De tre tutorialgjennomspillingene er gjentatt med Nells endelige grafikk. Typekontroll, lint og diffkontroll bestått. Automatiske AI-svar i denne runden er simulerte; ingen ny modellkvalitetsmåling påstås. Produksjonsbygg bestått. Den siste rettingen av romskifte er i tillegg kontrollert med tre nye komplette tutorialgjennomspillinger (PC, Android og liten iPhone), alle bestått.
 
 Logger for utvidelsen: [hovedspill og endelig grafikk](audit/living-dungeon-2026-09-21/clarity/expanded-browser-tests.log), [rettede forventninger og planutvidelse](audit/living-dungeon-2026-09-21/clarity/planning-and-input-tests.log).
 
 Bevis: [mobilkort](audit/living-dungeon-2026-09-21/clarity/conduit-and-lesson-mobile.png), [Nell og Gribnob på liten iPhone](audit/living-dungeon-2026-09-21/clarity/nell-correction-iphone.png), [enhetstester](audit/living-dungeon-2026-09-21/clarity/unit-tests.log), [tutorial og kontroller](audit/living-dungeon-2026-09-21/clarity/tutorial-and-controls.log).
 
 Nells bilde er laget med det innebygde bildegenereringsverktøyet og lagret som [nell-quill-v1.png](frontend/public/characters/nell-quill-v1.png). [Full bildeprompt](audit/living-dungeon-2026-09-21/clarity/nell-art-prompt.md).
+
+### Produksjonskontroll av oppfølgingen
+
+Endelig publisert kode: `1bb4814`. Vercel bekrefter produksjon **Ready**, med domenet `delveworn.app` på `dpl_9X6UV976iv9oume9KpaQ8CANyx1M`. Fast versjon: [delveworn-n3q299lun-crypto-mickle.vercel.app](https://delveworn-n3q299lun-crypto-mickle.vercel.app/living-dungeon/tutorial). Bygget bestod på 37 sekunder. Første publiseringsforsøk ble avvist med «Not authorized»; prosjekt- og teamtilgangen ble kontrollert, og publiseringen lyktes med eksplisitt `crypto-mickle`-team. Ingen tilgangsendring var nødvendig.
+
+I en egen øvingsrunde på produksjonsdomenet ble kanalvalget kontrollert mot det separate leksjonskortet. En forberedt redning ble godkjent og fullført: Milo fri på tur 13, helse 40 og energi 14. Slukket lys stod fortsatt på kartet. Videreføring til leksjon 3 viste Nell med riktig navn, ny grafikk, helse og forklaring, adskilt fra Gribnobs skjold og leksjonens korrigering. Etter siste publisering ble siden lastet på nytt, og Gary/kanal ble valgt på nytt for å bekrefte korrekt inspeksjon og separat mål. Brukerens hovedekspedisjon ble ikke berørt.
+
+Bevis: [Nell i produksjon](audit/living-dungeon-2026-09-21/clarity/production-nell.png), [Nells tekst og roller](audit/living-dungeon-2026-09-21/clarity/production-nell.txt), [siste domenekontroll](audit/living-dungeon-2026-09-21/clarity/production-final.txt), [bygge-/publiseringslogg](audit/living-dungeon-2026-09-21/clarity/deployment-final.log), [produksjon og domene](audit/living-dungeon-2026-09-21/clarity/production-final-inspect.log), [romskiftekontroller](audit/living-dungeon-2026-09-21/clarity/room-transition-tests.log).
 
 ## Endringsoversikt og sluttkontroll
 
