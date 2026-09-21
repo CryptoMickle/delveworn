@@ -1,0 +1,15 @@
+# Romgrafikk, fase 2
+
+Laget med innebygd image_gen; referanse: milo-room-v1.webp. Originaler beholdt under ~/.codex/generated_images. WebP-konvertering uten endring av motiv.
+
+## Archive
+
+Use case: style-transfer. Asset type: production 2D painted dungeon room background, 1536x1024. Reference image is exact camera, composition and visual style. Keep the same rectangular walkable floor boundary: x=8%..92%, y=20%..91%, slightly elevated front-oblique view with near-parallel side walls. Entire middle floor empty: no figures, props, barriers, stairs, doors, holes, sigils, glowing spots or grid. Hand-painted weathered fantasy, irregular flagstones, quiet floor contrast. All thematic detail confined to perimeter walls and the top 20% of the image. No text, no interface. Create the ARCHIVE variant. Wall niches with dusty leather books and rolled scrolls; a stern carved owl relief replaces the face. Muted plum, warm walnut and slate stone. All books are built into the perimeter, none on the walkable floor. Keep the floor completely clear and uninterrupted.
+
+## Overgrown
+
+Use case: style-transfer. Asset type: production 2D painted dungeon room background, 1536x1024. Reference image is exact camera, composition and visual style. Keep the same rectangular walkable floor boundary: x=8%..92%, y=20%..91%, slightly elevated front-oblique view with near-parallel side walls. Entire middle floor empty: no figures, props, barriers, stairs, doors, holes, sigils, glowing spots or grid. Hand-painted weathered fantasy, irregular flagstones, quiet floor contrast. All thematic detail confined to perimeter walls and the top 20% of the image. No text, no interface. Create an OVERGROWN CISTERN variant for garden and reservoir levels. Damp pale limestone, desaturated teal and moss green, tiny hanging roots and ivy confined to perimeter walls. Carved weathered fish relief at back replaces the face. Floor is dry continuous walkable stone; NO water, pools, cracks resembling pits, plants, roots or mushrooms on the floor. No glowing objects.
+
+## Echo
+
+Use case: style-transfer. Asset type: production 2D painted dungeon room background, 1536x1024. Reference image is exact camera, composition and visual style. Keep the same rectangular walkable floor boundary: x=8%..92%, y=20%..91%, slightly elevated front-oblique view with near-parallel side walls. Entire middle floor empty: no figures, props, barriers, stairs, doors, holes, sigils, glowing spots or grid. Hand-painted weathered fantasy, irregular flagstones, quiet floor contrast. All thematic detail confined to perimeter walls and the top 20% of the image. No text, no interface. Create the ECHO TRIBUNAL variant. Ancient imposing basalt walls, dark burgundy banners inset in wall niches, carved stern eyeless judge face in the top wall replaces sleepingface. Muted charcoal, deep wine red and subdued bronze, subtle cold ambientlight. No throne, no statues standing on floor. No fire or light sources on floor. A continuous quiet dark flagstone floor. Readable, not pitchblack.

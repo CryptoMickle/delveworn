@@ -204,16 +204,17 @@ Fase 1 har høyest beslutningsverdi. Hvis den malte romvisningen blir penere, me
 
 ### Konkret kø for første fase
 
-- [ ] Fastsett perspektiv, figurstørrelse og fotpunkter i ett referanserom.
-- [ ] Bruk Milo, Gary og Rook; behold dagens regler og lagring.
-- [ ] Gi midtveggen en sammenhengende form som stemmer med hindringene.
-- [ ] Vis rommet rent, med sikt og rute tilgjengelig ved relevante valg.
-- [ ] Flytt mål, portrett og handling til én samlet beslutningsflate.
-- [ ] Gjør lys, distraksjon og frigjøring synlige som ulike hendelser.
-- [ ] Prøv rommet på liten iPhone, vanlig mobil og PC.
-- [ ] Sammenlign samme handlingssekvens mellom de to visningene.
+- [x] Fastsett perspektiv, figurstørrelse og fotpunkter i ett referanserom.
+- [x] Bruk Milo, Gary og Rook; behold dagens regler og lagring.
+- [x] Gi midtveggen en sammenhengende form som stemmer med hindringene.
+- [x] Vis rommet rent, med sikt og rute tilgjengelig ved relevante valg.
+- [x] Flytt mål, portrett og handling til én samlet beslutningsflate.
+- [x] Gjør lys, distraksjon og frigjøring synlige som ulike hendelser.
+- [x] Prøv rommet på liten iPhone, vanlig mobil og PC.
+- [x] Sammenlign samme handlingssekvens mellom de to visningene.
 - [ ] La fem personer som ikke kjenner spillet prøve uten muntlig forklaring.
 - [ ] Avgjør om retningen faktisk forbedrer forståelse og følelse før videre utbygging.
+
 
 ## Mål for brukertestene
 
@@ -256,3 +257,12 @@ En stor by, mange ekstra AI-figurer, fri 3D-bevegelse, sanntidsflerspiller og ue
 Denne planen anbefaler neste rekkefølge for dagens Rook-baserte spill. [Gjennomgangsdokumentet](LIVING_DUNGEON_GJENNOMGANG_2026-09-21.md) beholder ansvar for konkrete feil og kontrollbevis.
 
 **Første leveranse å bygge:** Ett spillbart Milo/Gary-rom med den nye romvisningen, samme presise regler og en vesentlig enklere beslutningsflate.
+
+
+## Leveransestatus etter romutrullingen
+
+Fase 1 er implementert og publisert som en sammenlignbar prototype. Fase 2 er implementert: malte rom er standard i tutorialen og hovedspillet, med samme regler og lagring. Hele ekspedisjonen gjennom Echo og videre er kontrollert automatisk; mobil, inspeksjon og de fem leksjonene er også testet. Se [arbeidsdokumentet for utrullingen](LIVING_DUNGEON_ROMUTRULLING_2026-09-21.md) for omfang og bevis.
+
+Fem eksterne spillertester er fortsatt ikke gjennomført. Brukerens godkjenning av retningen er grunnlaget for utrullingen; den er ikke dokumentasjon på at nye spillere forstår spillet bedre.
+
+Neste arbeid er fase 3: gi spilleren meningsfulle alternativer og la Rook følge opp spillerens valg. Deretter kommer den korte seksroms-ekspedisjonen. Ingen av disse fasene regnes som fullført av den visuelle oppgraderingen.

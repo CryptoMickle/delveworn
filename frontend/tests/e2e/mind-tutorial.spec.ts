@@ -158,6 +158,7 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await expect(page.getByTestId("board-inspection")).toHaveCount(0);
   await expect(page.getByTestId("mind-board").locator('[data-character="witness"]')).toHaveAttribute("href", "/characters/witness-scribe-v1.png");
   await expect(page.getByTestId("mind-board").locator('[data-character="last-witness"]')).toHaveAttribute("href", "/characters/last-witness-v1.png");
+  await expect(page.locator('[data-report-route="observer"]')).toBeVisible();
   for (const [id, asset] of [["observer", "witness-scribe-v1.png"], ["captive", "last-witness-v1.png"]]) {
     expect((await page.request.get("/characters/" + asset)).ok()).toBe(true);
     await page.getByLabel("Inspect a character or object").selectOption(id);
@@ -174,6 +175,7 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await expect(page.getByTestId("mind-board").locator('[data-entity="relay"]')).toBeVisible();
   await page.getByLabel("Inspect a character or object").selectOption("relay");
   await expect(page.getByTestId("board-inspection")).toContainText("This report route is closed");
+  await expect(page.locator("[data-report-route]")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Try the other choice", exact: true }).click();
   await page.getByRole("button", { name: /^Let the witness see Storm/ }).click();
@@ -184,6 +186,7 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await page.getByRole("button", { name: "See how a boss learns →", exact: true }).click();
   await expect(page.locator('[data-sprite-role="echo"] image')).toHaveAttribute("href", "/monsters/boss-4-chairman-below.webp");
   await expect(page.getByTestId("mind-board").getByText("BOSS", { exact: true })).toBeVisible();
+  await expect(page.locator('[data-boss-component="storm-ward"]')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("tutorial-echo-boss.png"), fullPage: true });
   await page.getByRole("button", { name: /^Use Storm again/ }).click();
   await act(page);

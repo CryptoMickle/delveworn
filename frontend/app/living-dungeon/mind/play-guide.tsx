@@ -65,9 +65,9 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
   return <section className={styles.playGuide} aria-label="Next step" data-testid="play-guide">
     <p className={styles.eyebrow}>{first ? `YOUR FIRST RESCUE · ${step} OF 5` : "NEXT STEP"}</p>
     <h3>{title}</h3><p>{worldText(body)}</p>
-    {run.room.index >= 4 && run.room.index < 6 && !plan && !run.activePlan && !run.room.solved && <p className={styles.guideWitness}>A witness can report what it sees. Amber tiles show where it can see you now. {run.room.light ? "Extinguish the light to shorten its sightlines, or let it see what you want the dungeon to believe." : "The light is already out. Stay out of sight, or deliberately let it see what you want the dungeon to believe."}</p>}
+    {run.room.index >= 4 && run.room.index < 6 && !plan && !run.activePlan && !run.room.solved && <p className={styles.guideWitness}>A witness can report what it sees. Turn on the Possibility Lens to see its sightlines and report route. {run.room.light ? "Extinguish the light to shorten its sightlines, or let it see what you want the dungeon to believe." : "The light is already out. Stay out of sight, or deliberately let it see what you want the dungeon to believe."}</p>}
     {action && <button className={styles.primary} onClick={() => onAction(action!)}>{label} →</button>}
-    {first && run.relic.principles.length > 0 && !run.room.solved && !plan && !run.activePlan && !run.relic.misunderstanding && <div className={styles.strategyChoices}><button onClick={() => onAction("shield")}>Protect Milo and free him<small>Spend energy on a shield. Compare who can see the rescue.</small></button><p>Or select objects below to build your own route, or tell Rook what matters to you.</p></div>}
+    {first && run.relic.principles.length > 0 && !run.room.solved && !plan && !run.activePlan && !run.relic.misunderstanding && <div className={styles.strategyChoices}><button onClick={() => onAction("shield")}>Protect Milo and free him<small>Spend energy on a shield. Compare who can see the rescue.</small></button><p>Or select objects in the room to build your own route, or tell Rook what matters to you.</p></div>}
     {children}
     {!run.activePlan && <small>You have time to think. The world advances one turn when you take an action. Examining is free.</small>}
   </section>;

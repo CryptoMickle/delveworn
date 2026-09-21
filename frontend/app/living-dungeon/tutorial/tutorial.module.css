@@ -127,3 +127,27 @@
   .roomPreview .goal { font-size: 10px; padding-block: 6px 10px; }
   .viewTools { gap: 4px; padding-bottom: 7px; }.viewTools button { font-size: 10px; padding-inline: 8px; }
 }
+
+/* One room and one decision column across all practice scenes. */
+.roomLayout { padding-inline: max(16px, calc((100vw - 1420px) / 2)); }
+.roomLayout .intro { padding-block: 14px; }
+.roomLayout .intro h1 { font-size: clamp(25px, 2.7vw, 36px); }
+.roomLayout .intro > div:first-child > p:last-child { font-size: 12px; }
+.roomLayout .lessonHeading { padding-block: 16px 10px; }
+.roomLayout .layout { grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr); }
+.roomLayout .scene { position: sticky; top: 10px; scroll-margin-top: 8px; }
+.decisionColumn { min-width: 0; margin-top: 37px; display: grid; gap: 14px; }
+.decisionColumn > div[id="mind-object-inspector"] { border: 1px solid #97ad793d; background: #102018; padding: 16px 18px; }
+.roomLayout .controls { margin-top: 0; padding: 18px; }
+.roomLayout .controls h3 { font-size: 24px; }
+@media (max-width: 850px) {
+  .roomLayout .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .roomLayout .scene { position: static; }
+  .decisionColumn { margin-top: 0; }
+}
+@media (max-width: 480px) {
+  .roomLayout { padding-inline: 10px; }
+  .roomLayout .intro h1 { font-size: 25px; }
+  .roomLayout .lessonHeading h2 { font-size: 27px; }
+  .roomLayout .goal { font-size: 10px; }
+}

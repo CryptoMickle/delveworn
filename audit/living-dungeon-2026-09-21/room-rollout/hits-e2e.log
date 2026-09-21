@@ -1,0 +1,20 @@
+
+Running 9 tests using 1 worker
+
+(node:68326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:217:5 › painted art loads and floor hit targets still match movement (3.3s)
+  ✓  2 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:277:5 › next-step guide carries a new player through rescue, memory, exit and correction (28.7s)
+  ✓  3 [desktop-chromium] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (2.7s)
+(node:68407) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [android-chromium] › tests/e2e/living-dungeon.spec.ts:217:5 › painted art loads and floor hit targets still match movement (3.9s)
+  ✓  5 [android-chromium] › tests/e2e/living-dungeon.spec.ts:277:5 › next-step guide carries a new player through rescue, memory, exit and correction (29.4s)
+  ✓  6 [android-chromium] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (2.5s)
+(node:68497) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:217:5 › painted art loads and floor hit targets still match movement (4.0s)
+  ✓  8 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:277:5 › next-step guide carries a new player through rescue, memory, exit and correction (28.5s)
+  ✓  9 [small-iphone-webkit] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (2.8s)
+
+  9 passed (1.8m)

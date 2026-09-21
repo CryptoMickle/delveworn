@@ -357,3 +357,37 @@
 .selectedInspection .eyebrow { font-size: 9px; margin-bottom: 4px; }
 .spentFigure { opacity: .55; }
 @media (pointer: coarse), (max-width: 760px) { .keyboardHelp { display: none; } }
+
+/* The room is the play surface; inspection and decisions share one column. */
+.masthead { margin-block: 16px; align-items: center; gap: 18px; }
+.masthead h1 { font-size: clamp(28px, 3vw, 40px); margin-block: 4px; }
+.masthead > div > .eyebrow { display: none; }
+.tagline { font-size: 11px; }
+.onboarding .resources { display: flex; }
+.tutorialInvite { padding-block: 8px; margin-bottom: 12px; }
+.acts { margin-bottom: 16px; }
+.layout { grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr); max-width: 1420px; gap: 24px; }
+.worldColumn { position: sticky; top: 12px; }
+.sideColumn > .boardInspector { background: #102018; border: 1px solid var(--line); margin-bottom: 14px; padding: 16px; }
+.sideColumn .playGuide { margin-top: 0; }
+.sideColumn .playGuide:has(+ .relicCard) { padding: 16px; }
+.sideColumn .identityStrip { grid-template-columns: 1fr; }
+.sideColumn .exitCard { flex-wrap: wrap; }
+.sideColumn .controlMode { margin-top: 16px; }
+.sideColumn .actionDock { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 850px) {
+  .layout { grid-template-columns: minmax(0, 1fr); max-width: 760px; gap: 14px; }
+  .worldColumn { position: static; }
+  .masthead { gap: 10px; margin-block: 12px; }
+  .resources { padding-top: 8px; }
+  .sideColumn { border-top: 0; padding-top: 0; }
+  .roomLore { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .root { padding-inline: 10px; }
+  .masthead h1 { font-size: 29px; }
+  .tagline { font-size: 10px; }
+  .resource { padding-inline: 8px; }
+  .roomHeading h2 { font-size: 24px; }
+  .roomHeading { align-items: center; }
+}

@@ -1,0 +1,149 @@
+
+Running 40 tests using 1 worker
+
+(node:67557) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [android-chromium] › tests/e2e/living-dungeon-controls.spec.ts:3:5 › planning is the default; inspection preserves a preview and immediate actions require an explicit choice (3.0s)
+  ✓   2 [android-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (26.4s)
+  ✓   3 [android-chromium] › tests/e2e/living-dungeon.spec.ts:56:5 › keyboard, mouse or touch target, mobile layout and reduced motion (1.3s)
+  ✓   4 [android-chromium] › tests/e2e/living-dungeon.spec.ts:76:5 › AI timeout/failure leaves immediate movement and authored plans available (10.7s)
+  ✓   5 [android-chromium] › tests/e2e/living-dungeon.spec.ts:86:5 › stale AI reply cannot replace a plan after the player moves (1.4s)
+  ✓   6 [android-chromium] › tests/e2e/living-dungeon.spec.ts:175:5 › removed and executed intentions never return when adding another action (12.5s)
+  ✓   7 [android-chromium] › tests/e2e/living-dungeon.spec.ts:195:5 › editing pending AI words cancels the old reply and clarification preserves the draft (1.6s)
+  ✓   8 [android-chromium] › tests/e2e/living-dungeon.spec.ts:217:5 › painted art loads and floor hit targets still match movement (3.7s)
+  ✓   9 [android-chromium] › tests/e2e/living-dungeon.spec.ts:241:58 › Kevin's supplies favour changes the room and persists (2.0s)
+  ✓  10 [android-chromium] › tests/e2e/living-dungeon.spec.ts:241:58 › Kevin's silence favour changes the room and persists (2.1s)
+  ✓  11 [android-chromium] › tests/e2e/living-dungeon.spec.ts:268:5 › home and other mode links remain available (1.7s)
+  ✘  12 [android-chromium] › tests/e2e/living-dungeon.spec.ts:277:5 › next-step guide carries a new player through rescue, memory, exit and correction (11.8s)
+(node:67817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [android-chromium] › tests/e2e/living-dungeon.spec.ts:310:5 › an existing Norwegian memory resumes its approved plan in English (2.2s)
+  ✓  14 [android-chromium] › tests/e2e/living-dungeon.spec.ts:329:5 › choosing a local preview cancels an older AI future at the same world revision (10.3s)
+  ✓  15 [android-chromium] › tests/e2e/mind-room-preview.spec.ts:14:5 › both room views execute the same rescue and preserve the saved expedition (20.0s)
+  ✓  16 [android-chromium] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (2.3s)
+  ✓  17 [android-chromium] › tests/e2e/mind-room-preview.spec.ts:71:5 › the AI path remains optional and an unavailable answer leaves the room playable (1.3s)
+  ✓  18 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (3.8s)
+  ✓  19 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (37.9s)
+  ✓  20 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:210:5 › AI proposal requires approval; changing scenes discards a late reply (1.2s)
+(node:68035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  21 [small-iphone-webkit] › tests/e2e/living-dungeon-controls.spec.ts:3:5 › planning is the default; inspection preserves a preview and immediate actions require an explicit choice (2.8s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (23.4s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:56:5 › keyboard, mouse or touch target, mobile layout and reduced motion (1.6s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:76:5 › AI timeout/failure leaves immediate movement and authored plans available (10.1s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:86:5 › stale AI reply cannot replace a plan after the player moves (1.6s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:175:5 › removed and executed intentions never return when adding another action (10.6s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:195:5 › editing pending AI words cancels the old reply and clarification preserves the draft (1.6s)
+  ✘  28 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:217:5 › painted art loads and floor hit targets still match movement (45.5s)
+(node:68334) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  29 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:241:58 › Kevin's supplies favour changes the room and persists (2.2s)
+  ✓  30 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:241:58 › Kevin's silence favour changes the room and persists (2.2s)
+  ✓  31 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:268:5 › home and other mode links remain available (2.5s)
+  ✓  32 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:277:5 › next-step guide carries a new player through rescue, memory, exit and correction (27.8s)
+  ✓  33 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:310:5 › an existing Norwegian memory resumes its approved plan in English (2.0s)
+  ✓  34 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:329:5 › choosing a local preview cancels an older AI future at the same world revision (9.6s)
+  ✓  35 [small-iphone-webkit] › tests/e2e/mind-room-preview.spec.ts:14:5 › both room views execute the same rescue and preserve the saved expedition (18.6s)
+  ✓  36 [small-iphone-webkit] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (3.0s)
+  ✓  37 [small-iphone-webkit] › tests/e2e/mind-room-preview.spec.ts:71:5 › the AI path remains optional and an unavailable answer leaves the room playable (1.6s)
+  ✓  38 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (2.6s)
+  ✓  39 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (34.0s)
+  ✓  40 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:210:5 › AI proposal requires approval; changing scenes discards a late reply (1.6s)
+
+
+  1) [android-chromium] › tests/e2e/living-dungeon.spec.ts:277:5 › next-step guide carries a new player through rescue, memory, exit and correction 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('Map key')
+    Expected substring: "Amber: witnesses can see you here"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByLabel('Map key') with timeout 10000ms
+      - waiting for getByLabel('Map key')
+
+
+      284 |   await expect(guide.getByText("This is only a preview", { exact: true })).toBeVisible();
+      285 |   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "0");
+    > 286 |   await expect(page.getByLabel("Map key")).toHaveCount(0);
+          |                                            ^
+      287 |   await page.getByRole("button", { name: /Possibility Lens/ }).click();
+      288 |   await expect(page.getByLabel("Map key")).toContainText("Amber: witnesses can see you here");
+      289 |   await commit(page);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:286:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rollout-mobile/living-dungeon-next-step-g-23469--memory-exit-and-correction-android-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rollout-mobile/living-dungeon-next-step-g-23469--memory-exit-and-correction-android-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rollout-mobile/living-dungeon-next-step-g-23469--memory-exit-and-correction-android-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rollout-mobile/living-dungeon-next-step-g-23469--memory-exit-and-correction-android-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:217:5 › painted art loads and floor hit targets still match movement 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.tap: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for locator('[data-cell="2,5"]')
+        - locator resolved to <g data-cell="2,5" class="room-scene-module__iKHCyG__floor">…</g>
+      - attempting tap action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-43" rx="15" y="-112" width="86" tabindex="0" height="154" role="button" aria-label="You" fill="transparent" data-position="2,6" aria-pressed="false" data-entity="player"></rect> from <g data-figure="player" class="room-scene-module__iKHCyG__figure">…</g> subtree intercepts pointer events
+        - retrying tap action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="-43" rx="15" y="-112" width="86" tabindex="0" height="154" role="button" aria-label="You" fill="transparent" data-position="2,6" aria-pressed="false" data-entity="player"></rect> from <g data-figure="player" class="room-scene-module__iKHCyG__figure">…</g> subtree intercepts pointer events
+        - retrying tap action
+          - waiting 100ms
+        85 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="-43" rx="15" y="-112" width="86" tabindex="0" height="154" role="button" aria-label="You" fill="transparent" data-position="2,6" aria-pressed="false" data-entity="player"></rect> from <g data-figure="player" class="room-scene-module__iKHCyG__figure">…</g> subtree intercepts pointer events
+         - retrying tap action
+           - waiting 500ms
+
+
+      227 |   const game = page.getByTestId("mind-game"), revision = Number(await game.getAttribute("data-revision"));
+      228 |   const north = page.locator('[data-cell="1,6"]');
+    > 229 |   if (isMobile) await north.tap(); else await north.click();
+          |                             ^
+      230 |   await expect(game).toHaveAttribute("data-revision", String(revision));
+      231 |   await commit(page);
+      232 |   await expect(game).toHaveAttribute("data-revision", String(revision + 2));
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:229:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rollout-mobile/living-dungeon-painted-art-ca888-argets-still-match-movement-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rollout-mobile/living-dungeon-painted-art-ca888-argets-still-match-movement-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rollout-mobile/living-dungeon-painted-art-ca888-argets-still-match-movement-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rollout-mobile/living-dungeon-painted-art-ca888-argets-still-match-movement-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [android-chromium] › tests/e2e/living-dungeon.spec.ts:277:5 › next-step guide carries a new player through rescue, memory, exit and correction 
+    [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:217:5 › painted art loads and floor hit targets still match movement 
+  38 passed (6.1m)

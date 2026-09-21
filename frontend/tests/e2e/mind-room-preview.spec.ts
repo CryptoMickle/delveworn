@@ -43,7 +43,7 @@ test("both room views execute the same rescue and preserve the saved expedition"
   }
 });
 
-test("zoom, sightlines, floor selection and keyboard inspection keep their targets", async ({ page }, info) => {
+test("zoom, sightlines, floor selection and keyboard inspection keep their targets", async ({ page, isMobile }, info) => {
   await begin(page);
   const board = page.getByTestId("mind-board"), revision = await page.getByTestId("mind-tutorial").getAttribute("data-revision");
   await expect(board.locator("[data-visible-to-witness]")).toHaveCount(0);
@@ -55,10 +55,16 @@ test("zoom, sightlines, floor selection and keyboard inspection keep their targe
   await page.getByLabel("Inspect a character or object").selectOption("guardian");
   await expect(page.getByTestId("board-inspection")).toHaveAttribute("data-inspected-id", "guardian");
   await page.getByRole("button", { name: "Whole room", exact: true }).click();
+  // A tap on the painted face selects the person, not the floor behind their head.
+  const portrait = await board.locator('[data-sprite-role="captive"]').boundingBox();
+  const face = { x: portrait!.x + portrait!.width / 2, y: portrait!.y + portrait!.height * .2 };
+  if (isMobile) await page.touchscreen.tap(face.x, face.y); else await page.mouse.click(face.x, face.y);
+  await expect(page.getByTestId("board-inspection")).toHaveAttribute("data-inspected-id", "captive");
+  await expect(page.getByRole("button", { name: "Approve and act", exact: true })).toHaveCount(0);
   await board.locator('[data-entity="distraction"]').press("Enter");
   await expect(page.getByTestId("board-inspection")).toContainText("The Tithe Bell");
   await expect(board).toHaveAttribute("data-turn", "0");
-  await board.locator('[data-cell="2,5"] rect').click();
+  await board.locator('[data-cell="1,6"] rect').click();
   await expect(page.getByRole("button", { name: "Approve and act", exact: true })).toBeEnabled();
   await expect(board).toHaveAttribute("data-turn", "0");
   await page.getByRole("button", { name: "Change my plan", exact: true }).click();

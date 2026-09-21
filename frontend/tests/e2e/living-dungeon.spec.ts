@@ -106,12 +106,12 @@ test("stale AI reply cannot replace a plan after the player moves", async ({ pag
 });
 
 test("full expedition: public Storm, private maneuver, corrected learning, Echo and continuation", async ({ page }, testInfo) => {
-  test.setTimeout(240000);
+  test.setTimeout(360000);
   await page.route("**/api/living-dungeon/mind", route => route.fulfill({ status: 503, body: "offline test" }));
   await begin(page);
   for (let room = 0; room < 12; room++) {
-    await expect(page.locator('[data-room-art]')).toHaveAttribute("href", /\/(dungeon)\/.+\.webp$/);
-    if (room === 4 || room === 11) await page.getByTestId("mind-board").screenshot({ path: testInfo.outputPath(`painted-room-${room}.png`) });
+    await expect(page.locator('[data-room-art]')).toHaveAttribute("href", /\/living-dungeon\/.+-room-v1\.webp$/);
+    await page.getByTestId("mind-board").screenshot({ path: testInfo.outputPath(`painted-room-${room}.png`) });
     if (room === 2) {
       await page.getByRole("tab", { name: "Rook", exact: true }).click();
       await page.getByRole("button", { name: "No. The captive must actually go free.", exact: true }).click();
@@ -215,16 +215,17 @@ test("editing pending AI words cancels the old reply and clarification preserves
 });
 
 test("painted art loads and floor hit targets still match movement", async ({ page, isMobile }, testInfo) => {
-  const artLoaded = Promise.all(["/living-dungeon/mind-atlas-v1.webp", "/dungeon/adventurer.webp", "/dungeon/stone-room.webp", "/monsters/goblin-1-gary.webp", "/characters/milo-wrongturn-v1.png"].map(path => page.waitForResponse(response => response.url().endsWith(path) && response.ok())));
+  const artLoaded = Promise.all(["/living-dungeon/mind-atlas-v1.webp", "/dungeon/adventurer.webp", "/living-dungeon/milo-room-v1.webp", "/monsters/goblin-1-gary.webp", "/characters/milo-wrongturn-v1.png"].map(path => page.waitForResponse(response => response.url().endsWith(path) && response.ok())));
   await begin(page);
   await artLoaded;
-  await expect(page.getByTestId("mind-board")).toHaveAttribute("data-art-version", "painted-1");
+  await expect(page.getByTestId("mind-board")).toHaveAttribute("data-art-version", "painted-room-2");
+  await page.getByRole("button", { name: /Possibility Lens/ }).click();
   await expect(page.getByTestId("mind-board").getByText("GOBLIN", { exact: true })).toBeVisible();
   await expect(page.locator('[data-art="warden"]')).toHaveCount(0);
   await page.locator('[data-entity="guardian"]').click();
   await expect(page.getByRole("heading", { name: "Gary · Goblin", exact: true })).toBeVisible();
   const game = page.getByTestId("mind-game"), revision = Number(await game.getAttribute("data-revision"));
-  const north = page.locator('[data-cell="2,5"]');
+  const north = page.locator('[data-cell="1,6"]');
   if (isMobile) await north.tap(); else await north.click();
   await expect(game).toHaveAttribute("data-revision", String(revision));
   await commit(page);
@@ -282,6 +283,8 @@ test("next-step guide carries a new player through rescue, memory, exit and corr
   await guide.getByRole("button", { name: "Show a rescue plan →", exact: true }).click();
   await expect(guide.getByText("This is only a preview", { exact: true })).toBeVisible();
   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "0");
+  await expect(page.getByLabel("Map key")).toHaveCount(0);
+  await page.getByRole("button", { name: /Possibility Lens/ }).click();
   await expect(page.getByLabel("Map key")).toContainText("Amber: witnesses can see you here");
   await commit(page);
   await expect(guide).toContainText("The rescue can become your own ability");
