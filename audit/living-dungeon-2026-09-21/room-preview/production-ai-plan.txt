@@ -1,0 +1,96 @@
+- main:
+  - link "← The Living Dungeon":
+    - /url: /living-dungeon
+  - generic: A ROOM TO EXPLORE
+  - link "Full tutorial →":
+    - /url: /living-dungeon/tutorial
+  - paragraph: THE LIVING DUNGEON · MILO’S RESCUE
+  - heading "A wrong turn. A way out." [level=1]
+  - paragraph: Find a way to free Milo. Rook will help you plan it.
+  - img "Rook, your fairy companion"
+  - region "Practice room":
+    - generic: "GOAL: FREE MILO"
+    - generic: "You: 40/40 health · Rook: 16 energy"
+    - generic "Room display":
+      - group "Compare room views":
+        - button "Room view" [pressed]
+        - button "Classic board"
+      - button "Show sightlines"
+    - generic: ▱ CHAMBER 1
+    - generic: LIGHT · TURN 0
+    - button "Closer view"
+    - group "Dungeon floor. Select a figure to inspect, or the floor to plan a move.":
+      - button "The Report Conduit"
+      - button "Milo Wrongturn · Cartographer"
+      - generic: MILO
+      - generic: BOUND
+      - button "The Watch Lantern"
+      - button "The Blind Alcove"
+      - button "Gary · Goblin"
+      - generic: GARY
+      - button "The Tithe Bell"
+      - button "You"
+      - img "Rook, your fairy companion"
+      - generic: YOU
+      - button "An Unused Witness Seal"
+      - button "The Stairs Below"
+      - generic: EXIT
+      - generic: "1"
+      - generic: "2"
+      - generic: "3"
+    - paragraph: "Dashed line: your plan. Nothing happens until you approve."
+    - generic: Select something in the room
+    - generic: Select a figure to inspect
+    - status:
+      - generic: PRACTICE UPDATE
+      - text: Read the proposed actions. You can change your wording before approving anything.
+  - region "Your next decision":
+    - text: Inspect a character or object
+    - combobox "Inspect a character or object":
+      - option "Choose something in this room" [disabled] [selected]
+      - option "You"
+      - option "Gary · Goblin"
+      - option "Milo Wrongturn · Cartographer"
+      - option "The Tithe Bell"
+      - option "The Watch Lantern"
+      - option "The Report Conduit"
+      - option "The Stairs Below"
+      - option "The Blind Alcove"
+      - option "An Unused Witness Seal"
+    - generic: Not hidden · Select the floor to preview movement. Tab to a figure, then Enter to inspect.
+    - paragraph: YOUR NEXT DECISION
+    - paragraph: AI SUGGESTION · NOT EXECUTED
+    - heading "A Possible Future" [level=3]
+    - paragraph: The captive goes free. The story is still yours to shape.
+    - paragraph: 12 steps, including walking to the objects. Nothing happens until you approve.
+    - list:
+      - listitem: Extinguish the light · The Watch Lantern
+      - listitem: Make noise · The Tithe Bell
+      - listitem: Release · Milo Wrongturn · Cartographer
+    - region "What this plan means for you":
+      - text: Your plan changes the room
+      - paragraph: "Milo Wrongturn · Cartographer: goes free"
+      - paragraph: NOW → AFTER THIS PLAN
+      - generic: Your health
+      - generic "40 of 40 now; 40 of 40 in this forecast":
+        - text: 40 →
+        - strong: "40"
+        - generic: / 40
+      - paragraph: You finish at full health.
+      - generic: Rook’s energy
+      - generic "16 now; 14 in this forecast":
+        - text: 16 →
+        - strong: "14"
+      - paragraph: 2 energy spent overall. 14 left for other abilities.
+      - list "Energy changes by action":
+        - generic: Make noise · The Tithe Bell
+        - generic: −2 energy
+      - paragraph: No report reaches the dungeon during this preview. Witnesses may still report later.
+      - generic "About health, energy and recovery"
+    - paragraph: "May be seen by: Milo Wrongturn · Cartographer."
+    - button "Approve and act"
+    - button "Change my plan"
+  - button "Restart this scene"
+  - generic: Practice only · Your expedition is safe
+  - generic: Practice room · Reloading starts a fresh rescue · Your expedition save is never changed
+- alert

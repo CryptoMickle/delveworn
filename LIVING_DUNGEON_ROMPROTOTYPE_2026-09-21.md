@@ -51,3 +51,17 @@ Laget med innebygd ImageGen. Sluttressurser:
 
 Ingen brukerinnspill fra en slik prøve er registrert ennå.
 
+## Publisering og kontroll på domenet
+Endelig spillkode `fee66c6` er publisert som `dpl_A4R47KF5u4m1RXVtupLZVwDQDena`, Ready, med `delveworn.app` som alias. [Fast versjon](https://delveworn-iz9s7mn88-crypto-mickle.vercel.app/living-dungeon/room-preview). Produksjonsbygget bestod på 50 sekunder.
+
+En faktisk AI-forespørsel ble sendt gjennom spillets eksisterende API i en egen øvingsrunde: «Put out the light, ring the bell, and free Milo without hurting Gary.» Rook foreslo å slukke lyset, lage lyd med bjellen og frigjøre Milo. Forslaget ble godkjent og gjennomført: 12 turer, Milo fri, Gary i live, 40/40 helse og 14 energi igjen. Denne kontrollen brukte første publiserte romvisning; siste publisering justerte bare stabil dybdesortering for objekter på samme rad. Den endelige versjonen er deretter lastet og kontrollert på domenet.
+
+Mobilkontrollen på domenet viste ingen horisontal side-overflyt, ingen forhåndsvalgt inspeksjon og korrekt starttilstand (tur 0). Nettleseren rapporterte ingen feil eller advarsler. Midlertidig mobilformat er tilbakestilt.
+
+- [AI-forslag](audit/living-dungeon-2026-09-21/room-preview/production-ai-plan.txt)
+- [Gjennomført AI-redning](audit/living-dungeon-2026-09-21/room-preview/production-ai-rescue.txt)
+- [Rommet på PC](audit/living-dungeon-2026-09-21/room-preview/production-desktop.png)
+- [Rommet på mobil](audit/living-dungeon-2026-09-21/room-preview/production-mobile.png)
+- [Siste publisering](audit/living-dungeon-2026-09-21/room-preview/deployment-final.log)
+- [Ready og domene](audit/living-dungeon-2026-09-21/room-preview/production-inspect.log)
+

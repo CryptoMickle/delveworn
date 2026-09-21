@@ -1,0 +1,66 @@
+- main:
+  - link "← The Living Dungeon":
+    - /url: /living-dungeon
+  - generic: A ROOM TO EXPLORE
+  - link "Full tutorial →":
+    - /url: /living-dungeon/tutorial
+  - paragraph: THE LIVING DUNGEON · MILO’S RESCUE
+  - heading "A wrong turn. A way out." [level=1]
+  - paragraph: Find a way to free Milo. Rook will help you plan it.
+  - img "Rook, your fairy companion"
+  - region "Practice room":
+    - generic: MILO IS FREE
+    - generic: "You: 40/40 health · Rook: 14 energy"
+    - generic "Room display":
+      - group "Compare room views":
+        - button "Room view" [pressed]
+        - button "Classic board"
+      - button "Show sightlines"
+    - generic: ▱ CHAMBER 1
+    - generic: DARK · TURN 12
+    - button "Closer view"
+    - group "Dungeon floor. Select a figure to inspect, or the floor to plan a move.":
+      - button "The Report Conduit"
+      - button "You"
+      - img "Rook, your fairy companion"
+      - generic: YOU
+      - button "Milo Wrongturn · Cartographer"
+      - generic: MILO
+      - generic: FREE
+      - button "The Watch Lantern"
+      - button "Gary · Goblin"
+      - generic: GARY
+      - button "The Blind Alcove"
+      - button "The Tithe Bell"
+      - button "An Unused Witness Seal"
+      - button "The Stairs Below"
+      - generic: EXIT
+    - generic: Select something in the room
+    - generic: Select a figure to inspect
+    - status:
+      - generic: PRACTICE UPDATE
+      - text: Freed Milo Wrongturn · Cartographer.
+  - region "Your next decision":
+    - text: Inspect a character or object
+    - combobox "Inspect a character or object":
+      - option "Choose something in this room" [disabled] [selected]
+      - option "You"
+      - option "Gary · Goblin"
+      - option "Milo Wrongturn · Cartographer · free"
+      - option "The Tithe Bell"
+      - option "The Watch Lantern"
+      - option "The Report Conduit"
+      - option "The Stairs Below"
+      - option "The Blind Alcove"
+      - option "An Unused Witness Seal"
+    - generic: Not hidden · Select the floor to preview movement. Tab to a figure, then Enter to inspect.
+    - paragraph: YOUR NEXT DECISION
+    - heading "Milo is free." [level=3]
+    - paragraph: “Thank you. I’m marking this room ‘avoid’.”
+    - paragraph: You freed Milo while keeping Gary alive. Try another route, or meet the dungeon’s witnesses in the full tutorial.
+    - link "Continue learning with Rook →":
+      - /url: /living-dungeon/tutorial
+  - button "Restart this scene"
+  - generic: Practice only · Your expedition is safe
+  - generic: Practice room · Reloading starts a fresh rescue · Your expedition save is never changed
+- alert
