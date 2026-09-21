@@ -1,0 +1,224 @@
+
+Running 11 tests using 2 workers
+
+(node:51335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (3.0s)
+(node:51347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (19.1s)
+  ✓   3 [android-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (19.7s)
+  ✘   4 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists (11.5s)
+(node:51495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (3.1s)
+(node:51503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   5 [android-chromium] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists (12.2s)
+(node:51519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   8 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (12.3s)
+(node:51550) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (17.0s)
+  ✘  10 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists (11.7s)
+  ✓   9 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (17.5s)
+  ✘  11 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists (11.7s)
+
+
+  1) [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('mind-board').getByText('CLOSED', { exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('mind-board').getByText('CLOSED', { exact: true }) with timeout 10000ms
+      - waiting for getByTestId('mind-board').getByText('CLOSED', { exact: true })
+
+
+      253 |   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
+      254 |   if (help === "silence") {
+    > 255 |     await expect(page.getByTestId("mind-board").getByText("CLOSED", { exact: true })).toBeVisible();
+          |                                                                                       ^
+      256 |     await page.getByLabel("Inspect a character or object").selectOption("relay");
+      257 |     await expect(page.getByTestId("board-inspection")).toContainText("This report route is closed");
+      258 |   }
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:255:87
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [android-chromium] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('mind-board').getByText('CLOSED', { exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('mind-board').getByText('CLOSED', { exact: true }) with timeout 10000ms
+      - waiting for getByTestId('mind-board').getByText('CLOSED', { exact: true })
+
+
+      253 |   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
+      254 |   if (help === "silence") {
+    > 255 |     await expect(page.getByTestId("mind-board").getByText("CLOSED", { exact: true })).toBeVisible();
+          |                                                                                       ^
+      256 |     await page.getByLabel("Inspect a character or object").selectOption("relay");
+      257 |     await expect(page.getByTestId("board-inspection")).toContainText("This report route is closed");
+      258 |   }
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:255:87
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-android-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-android-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-android-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-android-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('mind-board').getByText('CLOSED', { exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('mind-board').getByText('CLOSED', { exact: true }) with timeout 10000ms
+      - waiting for getByTestId('mind-board').getByText('CLOSED', { exact: true })
+
+
+      253 |   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
+      254 |   if (help === "silence") {
+    > 255 |     await expect(page.getByTestId("mind-board").getByText("CLOSED", { exact: true })).toBeVisible();
+          |                                                                                       ^
+      256 |     await page.getByLabel("Inspect a character or object").selectOption("relay");
+      257 |     await expect(page.getByTestId("board-inspection")).toContainText("This report route is closed");
+      258 |   }
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:255:87
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByTestId('board-inspection')
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByTestId('board-inspection') with timeout 10000ms
+      - waiting for getByTestId('board-inspection')
+        24 × locator resolved to <section tabindex="-1" aria-live="polite" data-inspected-id="captive" id="mind-selected-inspection" data-testid="board-inspection" aria-label="Selected character or object" class="mind-module__BM_rbW__selectedInspection">…</section>
+           - unexpected value "viewport ratio 0"
+
+
+      57 |   await milo.click();
+      58 |   await expect(card).toBeFocused();
+    > 59 |   await expect(card).toBeInViewport();
+         |                      ^
+      60 |   await expect(card).toHaveAttribute("data-inspected-id", "captive");
+      61 |   await expect(card.locator('img[alt="Milo Wrongturn, the cartographer"]')).toBeVisible();
+      62 |   await expect(milo).toHaveAttribute("aria-pressed", "true");
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-tutorial.spec.ts:59:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/mind-tutorial-the-introduc-49810-elected-character-or-object-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-regression/mind-tutorial-the-introduc-49810-elected-character-or-object-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/mind-tutorial-the-introduc-49810-elected-character-or-object-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-regression/mind-tutorial-the-introduc-49810-elected-character-or-object-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('mind-board').getByText('CLOSED', { exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('mind-board').getByText('CLOSED', { exact: true }) with timeout 10000ms
+      - waiting for getByTestId('mind-board').getByText('CLOSED', { exact: true })
+
+
+      253 |   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
+      254 |   if (help === "silence") {
+    > 255 |     await expect(page.getByTestId("mind-board").getByText("CLOSED", { exact: true })).toBeVisible();
+          |                                                                                       ^
+      256 |     await page.getByLabel("Inspect a character or object").selectOption("relay");
+      257 |     await expect(page.getByTestId("board-inspection")).toContainText("This report route is closed");
+      258 |   }
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:255:87
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-iphone-11-pro-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-iphone-11-pro-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-iphone-11-pro-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-regression/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-iphone-11-pro-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists 
+    [android-chromium] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists 
+    [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists 
+    [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object 
+    [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists 
+  6 passed (1.3m)

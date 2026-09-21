@@ -1,0 +1,355 @@
+
+Running 20 tests using 2 workers
+
+(node:50888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   2 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (23.3s)
+(node:50921) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [android-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (23.6s)
+(node:50922) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:55:5 › keyboard, mouse or touch target, mobile layout and reduced motion (1.4s)
+  ✓   4 [android-chromium] › tests/e2e/living-dungeon.spec.ts:55:5 › keyboard, mouse or touch target, mobile layout and reduced motion (1.5s)
+  ✓   5 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:216:5 › painted art loads and floor hit targets still match movement (3.0s)
+  ✓   6 [android-chromium] › tests/e2e/living-dungeon.spec.ts:216:5 › painted art loads and floor hit targets still match movement (3.2s)
+  ✓   7 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's supplies favour changes the room and persists (1.9s)
+  ✓   8 [android-chromium] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's supplies favour changes the room and persists (2.1s)
+  ✘   9 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists (11.5s)
+(node:50960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  10 [android-chromium] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists (11.2s)
+(node:50969) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (22.0s)
+(node:51079) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  12 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload (21.8s)
+(node:51090) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:55:5 › keyboard, mouse or touch target, mobile layout and reduced motion (2.3s)
+  ✓  14 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:55:5 › keyboard, mouse or touch target, mobile layout and reduced motion (2.5s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:216:5 › painted art loads and floor hit targets still match movement (3.4s)
+  ✓  16 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:216:5 › painted art loads and floor hit targets still match movement (3.3s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's supplies favour changes the room and persists (2.0s)
+  ✓  18 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's supplies favour changes the room and persists (2.5s)
+  ✘  19 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists (11.8s)
+  ✘  20 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists (11.6s)
+
+
+  1) [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Quartermaster Kevin', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Quartermaster Kevin', exact: true }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Quartermaster Kevin', exact: true })
+
+
+      46 |   await expect(page.getByRole("heading", { name: "A Door Without Blood", exact: true })).toBeVisible();
+      47 |   await descend(page, 0);
+    > 48 |   await expect(page.getByRole("heading", { name: "Quartermaster Kevin", exact: true })).toBeVisible();
+         |                                                                                         ^
+      49 |   await expect(page.locator('[data-sprite-role="captive"] image').first()).toHaveAttribute("href", "/characters/merchant-quartermaster-kevin.webp");
+      50 |   await rescue(page, true);
+      51 |   await page.getByRole("tab", { name: "Rook", exact: true }).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:48:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-entity="relay"]')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-entity="relay"]') with timeout 10000ms
+      - waiting for locator('[data-entity="relay"]')
+        24 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      251 |   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(run.revision + 1));
+      252 |   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
+    > 253 |   if (help === "silence") await expect(page.locator('[data-entity="relay"]')).toHaveCount(0);
+          |                                                                               ^
+      254 |   else await expect(page.getByLabel("Your resources")).toContainText(`POTIONS${run.player.potions + 1}`);
+      255 |   await routes.screenshot({ path: testInfo.outputPath(`kevin-${help}.png`) });
+      256 |   await page.reload();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:253:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [android-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Quartermaster Kevin', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Quartermaster Kevin', exact: true }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Quartermaster Kevin', exact: true })
+
+
+      46 |   await expect(page.getByRole("heading", { name: "A Door Without Blood", exact: true })).toBeVisible();
+      47 |   await descend(page, 0);
+    > 48 |   await expect(page.getByRole("heading", { name: "Quartermaster Kevin", exact: true })).toBeVisible();
+         |                                                                                         ^
+      49 |   await expect(page.locator('[data-sprite-role="captive"] image').first()).toHaveAttribute("href", "/characters/merchant-quartermaster-kevin.webp");
+      50 |   await rescue(page, true);
+      51 |   await page.getByRole("tab", { name: "Rook", exact: true }).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:48:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-android-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-android-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-android-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-android-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [android-chromium] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-entity="relay"]')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-entity="relay"]') with timeout 10000ms
+      - waiting for locator('[data-entity="relay"]')
+        24 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      251 |   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(run.revision + 1));
+      252 |   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
+    > 253 |   if (help === "silence") await expect(page.locator('[data-entity="relay"]')).toHaveCount(0);
+          |                                                                               ^
+      254 |   else await expect(page.getByLabel("Your resources")).toContainText(`POTIONS${run.player.potions + 1}`);
+      255 |   await routes.screenshot({ path: testInfo.outputPath(`kevin-${help}.png`) });
+      256 |   await page.reload();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:253:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-android-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-android-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-android-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-android-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Quartermaster Kevin', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Quartermaster Kevin', exact: true }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Quartermaster Kevin', exact: true })
+
+
+      46 |   await expect(page.getByRole("heading", { name: "A Door Without Blood", exact: true })).toBeVisible();
+      47 |   await descend(page, 0);
+    > 48 |   await expect(page.getByRole("heading", { name: "Quartermaster Kevin", exact: true })).toBeVisible();
+         |                                                                                         ^
+      49 |   await expect(page.locator('[data-sprite-role="captive"] image').first()).toHaveAttribute("href", "/characters/merchant-quartermaster-kevin.webp");
+      50 |   await rescue(page, true);
+      51 |   await page.getByRole("tab", { name: "Rook", exact: true }).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:48:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-entity="relay"]')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-entity="relay"]') with timeout 10000ms
+      - waiting for locator('[data-entity="relay"]')
+        24 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      251 |   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(run.revision + 1));
+      252 |   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
+    > 253 |   if (help === "silence") await expect(page.locator('[data-entity="relay"]')).toHaveCount(0);
+          |                                                                               ^
+      254 |   else await expect(page.getByLabel("Your resources")).toContainText(`POTIONS${run.player.potions + 1}`);
+      255 |   await routes.screenshot({ path: testInfo.outputPath(`kevin-${help}.png`) });
+      256 |   await page.reload();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:253:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Quartermaster Kevin', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Quartermaster Kevin', exact: true }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Quartermaster Kevin', exact: true })
+
+
+      46 |   await expect(page.getByRole("heading", { name: "A Door Without Blood", exact: true })).toBeVisible();
+      47 |   await descend(page, 0);
+    > 48 |   await expect(page.getByRole("heading", { name: "Quartermaster Kevin", exact: true })).toBeVisible();
+         |                                                                                         ^
+      49 |   await expect(page.locator('[data-sprite-role="captive"] image').first()).toHaveAttribute("href", "/characters/merchant-quartermaster-kevin.webp");
+      50 |   await rescue(page, true);
+      51 |   await page.getByRole("tab", { name: "Rook", exact: true }).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:48:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-iphone-11-pro-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-iphone-11-pro-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-iphone-11-pro-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-main/living-dungeon-first-lesso-8efad--custom-maneuver-and-reload-iphone-11-pro-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-entity="relay"]')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-entity="relay"]') with timeout 10000ms
+      - waiting for locator('[data-entity="relay"]')
+        23 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      251 |   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(run.revision + 1));
+      252 |   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
+    > 253 |   if (help === "silence") await expect(page.locator('[data-entity="relay"]')).toHaveCount(0);
+          |                                                                               ^
+      254 |   else await expect(page.getByLabel("Your resources")).toContainText(`POTIONS${run.player.potions + 1}`);
+      255 |   await routes.screenshot({ path: testInfo.outputPath(`kevin-${help}.png`) });
+      256 |   await page.reload();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:253:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-iphone-11-pro-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-iphone-11-pro-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-iphone-11-pro-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delve-portrait-main/living-dungeon-Kevin-s-sil-8d8e8-anges-the-room-and-persists-iphone-11-pro-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8 failed
+    [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload 
+    [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists 
+    [android-chromium] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload 
+    [android-chromium] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists 
+    [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload 
+    [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists 
+    [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:34:5 › first lesson, visible future, physical rescue, custom maneuver and reload 
+    [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:239:58 › Kevin's silence favour changes the room and persists 
+  12 passed (1.5m)

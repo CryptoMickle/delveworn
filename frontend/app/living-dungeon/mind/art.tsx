@@ -3,9 +3,9 @@
 import { memo, useId } from "react";
 import Image from "next/image";
 import { AvatarSprite } from "../../dungeon/avatar-art";
-import { EnemySprite } from "../../dungeon/scene";
+import { EnemySprite, getEnemyArt } from "../../dungeon/scene";
 import { MerchantSprite } from "../../dungeon/merchant-art";
-import { guardianCast, isKevin, isMilo, isMiloEcho, isNell, MILO } from "./identities";
+import { entityName, guardianCast, isKevin, isMilo, isMiloEcho, isNell, KEVIN_NAME, MILO } from "./identities";
 import type { Entity, Family, Room, Verb } from "./types";
 import styles from "./mind.module.css";
 
@@ -16,6 +16,25 @@ export const ROOK_PORTRAIT = "/characters/rook-fairy-portrait-v1.png";
 export const MILO_SPRITE = "/characters/milo-wrongturn-v1.png";
 export const NELL_SPRITE = "/characters/nell-quill-v1.png";
 export const MILO_PORTRAIT = "/characters/milo-wrongturn-portrait-v1.png";
+export const WITNESS_SPRITE = "/characters/witness-scribe-v1.png";
+export const LAST_WITNESS_SPRITE = "/characters/last-witness-v1.png";
+
+// Face-and-shoulder windows into the original paintings preserve each character's identity.
+const GUARDIAN_FACES: Record<Exclude<Family, "echo">, string> = {
+  bell: "205 25 330 330", kiln: "655 125 350 350", archive: "160 0 290 290",
+  bridge: "675 135 350 350", garden: "665 5 350 350",
+  tribunal: "630 145 360 360", reservoir: "570 20 370 370",
+};
+
+function FacePortrait({ src, width = 1254, height = 1254, viewBox, label }: { src: string; width?: number; height?: number; viewBox: string; label: string }) {
+  return <div className={styles.rookPortrait}><svg viewBox={viewBox} role="img" aria-label={label} focusable="false" data-character-portrait>
+    <image href={src} width={width} height={height} />
+  </svg></div>;
+}
+
+export function KevinPortrait() {
+  return <FacePortrait src="/characters/merchant-quartermaster-kevin.webp" width={1672} height={941} viewBox="585 85 280 280" label={KEVIN_NAME} />;
+}
 
 export function RookSprite({ x = -26, y = -36, size = 52 }: { x?: number; y?: number; size?: number }) {
   return <image href={ROOK_SPRITE} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMid meet" data-companion="rook" role="img" aria-label="Rook, your fairy companion" />;
@@ -80,9 +99,11 @@ export function EntityArtwork({ entity: e, room, orientation = "north" }: { enti
   else if (isKevin(room, e)) artwork = <MerchantSprite />;
   else if (isMilo(room, e) || isMiloEcho(room, e)) artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true" opacity={isMiloEcho(room, e) ? .72 : 1}><image href={MILO_SPRITE} width="1254" height="1254" data-character="milo" /></svg>;
   else if (isNell(room, e)) artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={NELL_SPRITE} width="1254" height="1254" data-character="nell" /></svg>;
+  else if (e.role === "observer") artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={WITNESS_SPRITE} width="1254" height="1254" data-character="witness" /></svg>;
+  else if (e.role === "captive" && room.family === "tribunal") artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={LAST_WITNESS_SPRITE} width="1254" height="1254" data-character="last-witness" /></svg>;
   else if (e.role === "distraction" && !["bell", "tribunal", "echo"].includes(room.family)) artwork = <Mechanism family={room.family} />;
   else if (e.role === "evidence") artwork = <svg viewBox="-30 -34 60 65" aria-hidden="true"><path d="M-21-26 16-30 24 18 -16 26Z" fill="#d0b788" stroke="#695337" strokeWidth="2" /><path d="M-13-18 10-21M-11-12 12-15M-10-6 5-8" stroke="#725c41" strokeWidth="2" /><circle cx="5" cy="10" r="9" fill="#863b45" stroke="#d39a77" /><path d="M5 4 9 10 5 16 1 10Z" fill="none" stroke="#e7b889" /></svg>;
-  else artwork = <AtlasSprite part={e.role === "captive" ? "cartographer" : e.role === "observer" ? "scribe" : e.role === "distraction" ? "bell" : e.role === "light" ? "brazier" : e.role as "relay" | "cover" | "exit"} />;
+  else artwork = <AtlasSprite part={e.role === "captive" ? "cartographer" : e.role === "distraction" ? "bell" : e.role === "light" ? "brazier" : e.role as "relay" | "cover" | "exit"} />;
   return <g pointerEvents="none">
     <ellipse cy="19" rx={boss ? 28 : actor ? 20 : 24} ry="8" fill="#000" opacity=".65" />
     {e.role === "player" && <ellipse cy="19" rx="24" ry="11" fill="#8ce0c32a" stroke="#9ce9cb" strokeWidth="1.6" />}
@@ -98,6 +119,20 @@ export function EntityArtwork({ entity: e, room, orientation = "north" }: { enti
 
 export function EntityPortrait({ entity, room }: { entity: Entity; room: Room }) {
   if (isMilo(room, entity)) return <MiloPortrait />;
+  const label = entityName(room, entity);
+  if (isMiloEcho(room, entity)) return <div className={styles.echoPortrait}><FacePortrait src={MILO_PORTRAIT} viewBox="0 0 1254 1254" label={label} /></div>;
+  if (isKevin(room, entity)) return <KevinPortrait />;
+  if (isNell(room, entity)) return <FacePortrait src={NELL_SPRITE} viewBox="330 0 500 500" label={label} />;
+  if (entity.role === "observer") return <FacePortrait src={WITNESS_SPRITE} viewBox="440 0 450 450" label={label} />;
+  if (entity.role === "captive") return room.family === "tribunal"
+    ? <FacePortrait src={LAST_WITNESS_SPRITE} viewBox="400 0 450 450" label={label} />
+    : <FacePortrait src={MIND_ATLAS} width={1536} height={1024} viewBox="505 55 190 190" label={label} />;
+  if (entity.role === "guardian" || entity.role === "echo") {
+    const cast = guardianCast(room.family), boss = entity.role === "echo";
+    const art = getEnemyArt(boss ? 3 : cast!.type, boss ? 31 : cast!.room);
+    return <FacePortrait src={art.src} width={art.width} height={art.height} viewBox={boss ? "650 45 400 400" : GUARDIAN_FACES[room.family as Exclude<Family, "echo">]} label={label} />;
+  }
+  if (entity.role === "player") return <FacePortrait src="/dungeon/adventurer-south.webp" width={480} height={499} viewBox="155 15 195 195" label={label} />;
   return <svg viewBox="-43 -67 86 109" className={styles.entityPortrait} aria-hidden="true"><EntityArtwork entity={entity} room={room} orientation="south" /></svg>;
 }
 

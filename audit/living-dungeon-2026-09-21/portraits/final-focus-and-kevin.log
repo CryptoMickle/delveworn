@@ -1,0 +1,26 @@
+
+Running 7 tests using 2 workers
+
+(node:51794) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51793) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists (2.3s)
+(node:51820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (2.6s)
+(node:51822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [android-chromium] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists (2.3s)
+(node:51836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (3.7s)
+(node:51861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists (2.7s)
+(node:51875) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  6 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (3.0s)
+  ✓  7 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:240:58 › Kevin's silence favour changes the room and persists (2.3s)
+
+  7 passed (12.4s)

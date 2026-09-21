@@ -6,6 +6,8 @@ import type { MindRequest } from "../../app/living-dungeon/mind/ai-contract";
 
 async function begin(page: Page, introScreenshot?: string) {
   await page.goto("/living-dungeon/tutorial");
+  await expect(page.getByTestId("board-inspection")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Examine Milo/ }).click();
   await expect(page.getByRole("heading", { name: "Milo Wrongturn · Cartographer", exact: true })).toBeVisible();
   const miloPortrait = page.locator('img[alt="Milo Wrongturn, the cartographer"]');
   await expect(miloPortrait).toBeVisible();
@@ -13,7 +15,6 @@ async function begin(page: Page, introScreenshot?: string) {
   await expect(page.getByTestId("mind-board").getByText("MILO", { exact: true })).toBeVisible();
   await expect(page.getByTestId("mind-board").locator('[data-character="milo"]')).toHaveAttribute("href", "/characters/milo-wrongturn-v1.png");
   if (introScreenshot) await page.screenshot({ path: introScreenshot, fullPage: true });
-  await page.getByRole("button", { name: /^Examine Milo/ }).click();
   await page.getByRole("button", { name: /^Examine Gary/ }).click();
   await page.getByRole("button", { name: "Teach that goal →", exact: true }).click();
   await expect(page.getByTestId("mind-tutorial")).toHaveAttribute("data-lesson", "1");
@@ -31,14 +32,21 @@ test("the introduction follows the selected character or object", async ({ page 
   const milo = page.getByRole("button", { name: /^Examine Milo/ });
   const gary = page.getByRole("button", { name: /^Examine Gary/ });
   const next = page.getByRole("button", { name: "Teach that goal →", exact: true });
-  await expect(card.getByRole("heading", { name: "Milo Wrongturn · Cartographer", exact: true })).toBeVisible();
+  await expect(page.getByTestId("mind-tutorial")).toBeVisible();
+  await expect(card).toHaveCount(0);
+  await expect(page.getByLabel("Inspect a character or object")).toHaveValue("");
+  await expect(milo).toHaveAttribute("aria-pressed", "false");
+  await expect(gary).toHaveAttribute("aria-pressed", "false");
   await expect(next).toBeDisabled();
 
   await gary.click();
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
   await expect(card).toHaveAttribute("data-inspected-id", "guardian");
   await expect(card.getByRole("heading", { name: "Gary · Goblin", exact: true })).toBeVisible();
   await expect(card).toContainText("The guard can see nearby actions");
   await expect(card.locator("image")).toHaveAttribute("href", "/monsters/goblin-1-gary.webp");
+  await expect(card.getByRole("img", { name: "Gary · Goblin", exact: true })).toBeVisible();
   await expect(card.getByText("Milo Wrongturn", { exact: true })).toHaveCount(0);
   await expect(card.locator('img[alt="Milo Wrongturn, the cartographer"]')).toHaveCount(0);
   await expect(gary).toHaveAttribute("aria-pressed", "true");
@@ -47,6 +55,8 @@ test("the introduction follows the selected character or object", async ({ page 
   await page.screenshot({ path: testInfo.outputPath("gary-selected.png"), fullPage: true });
 
   await milo.click();
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
   await expect(card).toHaveAttribute("data-inspected-id", "captive");
   await expect(card.locator('img[alt="Milo Wrongturn, the cartographer"]')).toBeVisible();
   await expect(milo).toHaveAttribute("aria-pressed", "true");
@@ -81,9 +91,9 @@ test("the introduction follows the selected character or object", async ({ page 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   await page.getByRole("button", { name: "Restart this scene", exact: true }).click();
-  await expect(card).toContainText("YOU SELECTED");
-  await expect(card).toHaveAttribute("data-inspected-id", "captive");
-  await expect(milo).toHaveAttribute("aria-pressed", "true");
+  await expect(card).toHaveCount(0);
+  await expect(page.getByLabel("Inspect a character or object")).toHaveValue("");
+  await expect(milo).toHaveAttribute("aria-pressed", "false");
   await expect(gary).toHaveAttribute("aria-pressed", "false");
   await expect(next).toBeDisabled();
 });
@@ -145,6 +155,19 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
 
   await page.getByRole("button", { name: "Correct: Nell must go free", exact: true }).click();
   await page.getByRole("button", { name: "Meet a witness →", exact: true }).click();
+  await expect(page.getByTestId("board-inspection")).toHaveCount(0);
+  await expect(page.getByTestId("mind-board").locator('[data-character="witness"]')).toHaveAttribute("href", "/characters/witness-scribe-v1.png");
+  await expect(page.getByTestId("mind-board").locator('[data-character="last-witness"]')).toHaveAttribute("href", "/characters/last-witness-v1.png");
+  for (const [id, asset] of [["observer", "witness-scribe-v1.png"], ["captive", "last-witness-v1.png"]]) {
+    expect((await page.request.get("/characters/" + asset)).ok()).toBe(true);
+    await page.getByLabel("Inspect a character or object").selectOption(id);
+    const inspection = page.getByTestId("board-inspection");
+    await expect(inspection).toHaveAttribute("data-inspected-id", id);
+    await expect(inspection.getByRole("img")).toBeVisible();
+    await expect(inspection.locator("image")).toHaveAttribute("href", "/characters/" + asset);
+    await inspection.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: testInfo.outputPath(id + "-portrait.png"), fullPage: true });
+  }
   await page.getByRole("button", { name: /^Close the report route first/ }).click();
   await act(page);
   await expect(page.getByText(/closed route kept that report/)).toBeVisible();
@@ -177,6 +200,7 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("link", { name: "Enter or resume my expedition →", exact: true }).click();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", "0");
+  await expect(page.getByTestId("board-inspection")).toHaveCount(0);
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe(saved);
 });
 

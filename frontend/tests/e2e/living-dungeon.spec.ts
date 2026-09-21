@@ -3,6 +3,8 @@ import type { MindRequest } from "../../app/living-dungeon/mind/ai-contract";
 
 async function begin(page: Page) {
   await page.goto("/living-dungeon");
+  await expect(page.getByTestId("mind-game")).toBeVisible();
+  await expect(page.getByTestId("board-inspection")).toHaveCount(0);
   await page.getByRole("button", { name: "◇ Protect the innocent before me", exact: true }).click();
   await expect(page.getByText("THIS IS HOW I UNDERSTAND IT", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Yes. Remember it that way →", exact: true }).click();
@@ -26,6 +28,7 @@ async function descend(page: Page, room: number) {
   if (await walk.isVisible()) { await walk.click(); await commit(page); }
   await page.getByRole("button", { name: "Go deeper ↓", exact: true }).click();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-room", String(room + 1));
+  await expect(page.getByTestId("board-inspection")).toHaveCount(0);
 }
 
 test("first lesson, visible future, physical rescue, custom maneuver and reload", async ({ page }) => {
@@ -42,6 +45,7 @@ test("first lesson, visible future, physical rescue, custom maneuver and reload"
   await page.getByRole("tab", { name: "Rook", exact: true }).click();
   await expect(page.getByRole("heading", { name: "A Door Without Blood", exact: true })).toBeVisible();
   await descend(page, 0);
+  await page.getByLabel("Inspect a character or object").selectOption("captive");
   await expect(page.getByRole("heading", { name: "Quartermaster Kevin", exact: true })).toBeVisible();
   await expect(page.locator('[data-sprite-role="captive"] image').first()).toHaveAttribute("href", "/characters/merchant-quartermaster-kevin.webp");
   await rescue(page, true);
@@ -247,7 +251,11 @@ for (const help of ["supplies", "silence"] as const) test(`Kevin's ${help} favou
   if (isMobile) await action.tap(); else await action.click();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(run.revision + 1));
   await expect(routes.getByText(/^Quartermaster Kevin repaid a favour:/)).toBeVisible();
-  if (help === "silence") await expect(page.locator('[data-entity="relay"]')).toHaveCount(0);
+  if (help === "silence") {
+    await expect(page.getByTestId("mind-board").locator('[data-entity="relay"]')).toBeVisible();
+    await page.getByLabel("Inspect a character or object").selectOption("relay");
+    await expect(page.getByTestId("board-inspection")).toContainText("This report route is closed");
+  }
   else await expect(page.getByLabel("Your resources")).toContainText(`POTIONS${run.player.potions + 1}`);
   await routes.screenshot({ path: testInfo.outputPath(`kevin-${help}.png`) });
   await page.reload();

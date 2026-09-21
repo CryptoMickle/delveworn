@@ -1,0 +1,21 @@
+# Witness and Last Witness artwork
+
+Generated 21 September 2026 with Codex’s built-in image generation tool. Art direction follows Milo Wrongturn and Nell Quill (existing project art). Full-body transparent PNGs, 1254 × 1254. Original generation output copied without pixel edits. Face-and-shoulder portraits are display viewports of the same asset in `mind/art.tsx`.
+
+## Witness
+
+Asset: `frontend/public/characters/witness-scribe-v1.png`
+Source: `/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-4136ec8c-6256-4334-a333-bfdb6988b0c3.png`
+
+Use case: stylized-concept. Asset type: transparent full-body fantasy RPG character sprite for Delveworn. Highly polished hand-painted fantasy illustration, expressive slightly exaggerated proportions and large readable face, warm realistic material detail, charming dark dungeon adventure cast like a quirky storybook RPG. Distinct readable silhouette even at 75 pixels high. Square canvas, entire figure including boots centered with minimal margins, three-quarter pose facing slightly right, genuinely transparent alpha background. No scenery, no floor, no cast shadow, no text or lettering, no frame, no other characters. Keep face visible and crisp for a later head-and-shoulders portrait crop. No chains or magical visual effects: game adds status separately. Subject: the dungeon's Witness, an eccentric older male human messenger and court scribe, wiry short stature, large sharp nose, alert inquisitive dark eyes, exaggerated bushy dark eyebrows, thinning black hair with a single unruly curl, clean shaven, no glasses. Plum purple long formal coat with worn gold piping, cream cravat, calf boots and an oversized brass dispatch tube strapped across his back, a notebook suspended on a chest strap. Holds a large ivory writing quill in his right hand over the notebook. His empty left sleeve is neatly pinned to his coat: he is the One-Handed Scribe. Expression smugly observant, as though he has just spotted something worth reporting. Purple and brass palette relates him to the violet report route. Clearly a clerk and messenger, not a warrior, wizard, cartographer or captive.
+
+## The Last Witness
+
+Asset: `frontend/public/characters/last-witness-v1.png`
+Source: `/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-ab4ce9ef-1245-4045-a781-269e0060ec29.png`
+
+Use case: stylized-concept. Asset type: transparent full-body fantasy RPG character sprite for Delveworn. Highly polished hand-painted fantasy illustration, expressive slightly exaggerated proportions and large readable face, warm realistic material detail, charming dark dungeon adventure cast like a quirky storybook RPG. Distinct readable silhouette even at 75 pixels high. Square canvas, entire figure including boots centered with minimal margins, three-quarter pose facing slightly right, genuinely transparent alpha background. No scenery, no floor, no cast shadow, no text or lettering, no frame, no other characters. Keep face visible and crisp for a later head-and-shoulders portrait crop. No chains or magical visual effects: game adds status separately. Subject: The Last Witness, a detained civilian who must be rescued, a stocky middle-aged male human with a very large expressive face, wavy salt-and-pepper hair, a short broad grey beard, bushy eyebrows, worried but stubborn kind brown eyes, no glasses. Worn teal waistcoat over a rolled-sleeve cream linen shirt, rust-orange neckerchief, brown trousers, scuffed leather boots. Hands held close together at his waist as if awaiting release, without ropes or chains. He grips a crumpled folded parchment in one hand. He leans back warily but looks determined. Teal and rust palette, visibly distinct from a purple-coated messenger, a blue-coated blond gnome cartographer, and a silver-haired female archivist. Unarmed, no backpack, no staff, no armor.
+
+## Other portraits
+
+Gary, Brutus, Gribnob, Thud, Gronk, Miss Morgue, Velvet Rot, Echo, Kevin, Nell, the adventurer and other captives use face-and-shoulder viewports of their established original artwork. Milo and Rook retain their existing dedicated portraits. Map sprites remain full-body. Runtime status markers (captivity, protection, distraction, injury) stay separate from the artwork.

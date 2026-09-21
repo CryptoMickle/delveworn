@@ -2,9 +2,28 @@
 
 **Dato:** 21. september 2026  
 **Grunnlag:** `d80933b` på `codex/mind-beneath`  
-**Status:** LD-01–30 er rettet, kontrollert og publisert på delveworn.app. Siste kodeversjon er `1bb4814`, etter oppfølgingen av brukerens mobilbilder. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.
+**Status:** LD-01–30 er publisert på delveworn.app (`1bb4814`). Ny oppfølging LD-31–34 er rettet og kontrollert, klar for publisering. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.
 
 **Mål:** Spilleren skal forstå sine egne valg, stole på informasjonen og oppleve at Rook og fangehullet reagerer på det som faktisk skjer.
+
+## Ny oppfølging — bevisst inspeksjon og tydelige ansikter
+
+De siste tre mobilbildene viste en feil som fortsatt stod igjen: Milo var forhåndsvalgt, selv om spilleren ikke hadde undersøkt ham. De viste også at små helfigurer gjorde andre inspeksjoner mindre lesbare enn Milos portrett.
+
+| Sak | Retting | Kontroll |
+|---|---|---|
+| LD-31 | Ingen figur er valgt ved første åpning, omstart, ny leksjon eller nytt rom i hovedspillet. Inspeksjonen åpnes først etter et uttrykkelig valg. | Tomt kort/valg ved oppstart og omstart; Kevin velges eksplisitt etter romskifte; å åpne tutorial endrer ikke lagret ekspedisjon |
+| LD-32 | Alle figurinspeksjoner bruker nærbilder av ansikt og skuldre i samme ramme som Milo. Gary, øvrige vakter, Echo, Kevin, Nell og spilleren beholder sin etablerte grafikk og identitet. Kevin har samme nærportrett i tjenestekortet. | Visuell gjennomgang av hele persongalleriet; inspeksjon og Kevins tjenester på PC, Android og iPhone |
+| LD-33 | Rapporterende vitne og «The Last Witness» har egne illustrasjoner: lilla skriver/budbringer med rapporthylster, og en bekymret fange i turkis vest. Begge har helfigur på kartet og nærportrett i inspeksjonen. | Egne illustrasjoner og riktige valgte kort i leksjon 4, også på liten iPhone; rapportene fungerer videre |
+| LD-34 | Leksjonens «Examine»-knapper flytter fokus til inspeksjonen. Spilleren slipper å lete etter ny informasjon over knappene på mobil. | Fokus, synlighet, tastaturvalg, berøring og omstart på tre enhetsoppsett |
+
+**Kontroll:** 407/407 enhets- og motortester. 32 ulike nettleserkontroller bestått totalt: 12 tutorial-/kontrolltester og 20 kontroller av hovedspillets første redning, romskifte, gjenåpning, grafikk, bevegelser og Kevins tjenester. Første hovedspillserie ga 12 bestått og 8 feil: fire forventet automatisk Kevin-inspeksjon som nå er fjernet; fire forventet at en lukket rapportkanal forsvinner, i strid med LD-24. Testene velger nå Kevin eksplisitt og kontrollerer den synlige kanalens lukkede tilstand. Ny serie ga 6 bestått og 5 feil: fire testforventninger krevde karttekst med kartforklaringen slått av; én avdekket at iPhone ikke rullet til et kort som allerede hadde fokus. Det siste er rettet med eksplisitt rulling. Alle de siste sju kontrollene av fokus, omstart og Kevins lukkede kanal består. Ingen spillregler eller lagringsformat er endret. Typekontroll, lint og diffkontroll bestått.
+
+Endelig kontroll: [fokus og Kevins rapportvei — 7/7](audit/living-dungeon-2026-09-21/portraits/final-focus-and-kevin.log).
+
+Bevis: [samlet portrettkontroll](audit/living-dungeon-2026-09-21/portraits/cast-portraits.png), [Gary på iPhone](audit/living-dungeon-2026-09-21/portraits/gary-iphone.png), [vitnet på iPhone](audit/living-dungeon-2026-09-21/portraits/witness-iphone.png), [fangen på iPhone](audit/living-dungeon-2026-09-21/portraits/last-witness-iphone.png), [tutorial og kontroller](audit/living-dungeon-2026-09-21/portraits/tutorial-and-controls.log), [første hovedspillserie](audit/living-dungeon-2026-09-21/portraits/main-game-first-pass.log), [rettede forventninger og fokus](audit/living-dungeon-2026-09-21/portraits/selection-and-main-game.log), [enhetstester](audit/living-dungeon-2026-09-21/portraits/unit-tests.log).
+
+De to nye bildene er laget med det innebygde bildegenereringsverktøyet: [vitnet](frontend/public/characters/witness-scribe-v1.png) og [The Last Witness](frontend/public/characters/last-witness-v1.png). [Fullstendige bildeprompter og opphav](audit/living-dungeon-2026-09-21/portraits/art-prompts.md). Den midlertidige portrettoversikten ble fjernet etter visuell kontroll; den publiseres ikke som en spillrute.
 
 ## Oppfølging etter nye mobilbilder — navn, sammenheng og kort
 

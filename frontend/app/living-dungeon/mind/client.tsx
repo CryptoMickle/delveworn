@@ -14,8 +14,7 @@ import { AI_TEXT_LIMIT, AI_CLIENT_TIMEOUT_MS, aiRequestBlock, validReply, aiFeed
 import { distance, entity, playerEntity } from "./world";
 import { MindBoard } from "./board";
 import { ResourcePreview } from "./resource-preview";
-import { ActionArtwork, RookPortrait } from "./art";
-import { MerchantSprite } from "../../dungeon/merchant-art";
+import { ActionArtwork, KevinPortrait, RookPortrait } from "./art";
 import { displayName, entityName, favorAvailability,  KEVIN_NAME, KEVIN_RELATIONSHIP, worldText } from "./identities";
 import { PlayGuide, PlayHelp } from "./play-guide";
 import { createMindAudio } from "./audio";
@@ -28,7 +27,7 @@ const meaningful = (run: Run) => run.facts.filter(f => !f.operation || !["MOVE",
 
 export default function MindBeneathClient() {
   const [run, setRun] = useState<Run | null>(null), runRef = useRef<Run | null>(null);
-  const [selected, setSelected] = useState<string | null>("captive"), [lens, setLens] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null), [lens, setLens] = useState(false);
   const [tab, setTab] = useState<"room" | "relic" | "memory">("room");
   const [plan, setPlan] = useState<Plan | null>(null), [connections, setConnections] = useState<Operation[]>([]);
   const [instant, setInstant] = useState(false);
@@ -92,6 +91,7 @@ export default function MindBeneathClient() {
       }
       runRef.current = next; setRun(next); setNotice("");
       if (command.type === "act" && command.operation.verb === "OBSERVE") {
+        if (command.operation.target) setSelected(command.operation.target);
         setAuto(false);
         setPlan(previous => previous ? compilePlan(next, previous.intentions ?? previous.steps, { name: previous.name, boundary: previous.boundary, maneuverId: previous.maneuverId }) : null);
       } else { setPlan(null); setConnections([]); }
@@ -99,7 +99,7 @@ export default function MindBeneathClient() {
       else if (next.reports.filter(r => r.delivered !== null).length > current.reports.filter(r => r.delivered !== null).length) audio.current?.motif("learn");
       else if (next.echoes > current.echoes) audio.current?.motif("echo");
       else if (command.type === "step" || command.type === "act") audio.current?.motif("step");
-      if (command.type === "descend") { setConnections([]); setSelected("captive"); setTab("room"); setAiLine(""); setAuto(false); }
+      if (command.type === "descend") { setConnections([]); setSelected(null); setTab("room"); setAiLine(""); setAuto(false); }
       if (command.type === "teach" || command.type === "correct") { setPendingTeaching(null); setLens(true); }
       if (["teach", "descend"].includes(command.type)) focusBoard();
     } finally { busy.current = false; }
@@ -311,7 +311,7 @@ function FavorActions({ run, relationship, onFavor }: { run: Run; relationship: 
 function KevinHelp({ run, relationship, onFavor }: { run: Run; relationship: Relationship; onFavor: (help: "supplies" | "silence") => void }) {
   const helped = run.facts.findLast(f => f.room === run.room.index && f.actor === relationship.id && f.kind === "choice");
   return <section className={styles.kevinHelp} aria-label="Kevin's supply routes">
-    <div className={styles.kevinHeading}><MerchantSprite /><div><span className={styles.eyebrow}>SOMEONE REMEMBERED</span><h3>{KEVIN_NAME}</h3><small>{relationship.debt} {relationship.debt === 1 ? "favour" : "favours"} owed · earned by freeing him</small></div></div>
+    <div className={styles.kevinHeading}><KevinPortrait /><div><span className={styles.eyebrow}>SOMEONE REMEMBERED</span><h3>{KEVIN_NAME}</h3><small>{relationship.debt} {relationship.debt === 1 ? "favour" : "favours"} owed · earned by freeing him</small></div></div>
     <p>{helped ? worldText(helped.text) : "His supply routes reach ahead of you. Call in a favour for a potion, or have him close a reporting conduit from the other side."}</p>
     <FavorActions run={run} relationship={relationship} onFavor={onFavor} />
     <Why run={run} sources={helped ? [helped.id] : relationship.witnessed.slice(-1)} />

@@ -320,7 +320,8 @@
 .inspection { background: linear-gradient(120deg, #40372655, #1a271d); border-color: #a88b5745; }
 .relicCard { border-color: #c2a77655; background: radial-gradient(ellipse at 10% 10%, #64938230, transparent 70%), linear-gradient(130deg, #242e29, #121d1d); box-shadow: inset 0 2px #c4a96840, 0 10px 25px #0002; }
 .rookPortrait { width: 104px; height: 104px; flex-shrink: 0; border: 1px solid #ac9c6a50; border-radius: 18px; background: radial-gradient(ellipse, #46654b66, #0d1919); overflow: hidden; }
-.rookPortrait img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rookPortrait img, .rookPortrait > svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+.echoPortrait { flex-shrink: 0; opacity: .72; }
 .root .actionDock > button { background: linear-gradient(#343529, #19221e); border-color: #b0966548; box-shadow: inset 0 1px #e4d5a111; }
 .actionDock > button > .actionIcon { display: flex; align-items: center; justify-content: center; height: 39px; width: 47px; }
 .actionArtwork { width: 44px; height: 38px; object-fit: contain; mask-image: radial-gradient(ellipse, #000 40%, transparent 76%); }
