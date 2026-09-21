@@ -1,0 +1,23 @@
+.room { background: #101917; position: relative; }
+.cameraTools { position: absolute; left: 8px; top: 8px; z-index: 1; display: flex; gap: 8px; font-size: 11px; color: #afbaa4; }
+.cameraTools span { display: none; }
+.cameraTools button { font-size: 11px; min-width: 92px; min-height: 44px; padding: 7px 10px; }
+.viewport { overflow: auto; aspect-ratio: 1000/667; overscroll-behavior: contain; scrollbar-color: #65755a #13221b; }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 1000/667; touch-action: pan-x pan-y; }
+.scene.close { width: 160%; max-width: none; }
+.scene:focus-visible { outline: 2px solid #c4e1b0; outline-offset: -3px; }
+.figure { transition: transform 380ms ease; }
+.figure rect { cursor: pointer; }
+.figure rect:focus-visible { stroke: #ffe6a7; stroke-width: 3px; outline: none; }
+.figure:has(rect:hover) > g { filter: brightness(1.15); }
+.floor { cursor: crosshair; }
+.floorHint { opacity: 0; }
+@media (hover: hover) { .floor:hover .floorHint { opacity: .7; } }
+.shade { transition: opacity .6s; }
+.effect { animation: action 1.1s ease-out both; }
+@keyframes action { from { opacity: 1; } to { opacity: 0; } }
+.overlap { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-top: 1px solid #82937555; }
+.overlap span { width: 100%; }
+.mapNote { padding: 8px 12px; font-size: 11px; color: #c5ddc6; border-top: 1px solid #82937533; }
+@media (max-width: 760px) { .cameraTools { font-size: 10px; }.scene.close { width: 180%; } }
+@media (prefers-reduced-motion: reduce) { .figure, .shade { transition: none; }.effect { animation: none; display: none; } }

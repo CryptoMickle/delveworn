@@ -1,0 +1,29 @@
+
+Running 18 tests using 1 worker
+
+(node:62895) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/mind-room-preview.spec.ts:14:5 › both room views execute the same rescue and preserve the saved expedition (19.2s)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (1.8s)
+  ✓   3 [desktop-chromium] › tests/e2e/mind-room-preview.spec.ts:71:5 › the AI path remains optional and an unavailable answer leaves the room playable (1.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (2.1s)
+  ✓   5 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (22.8s)
+  ✓   6 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:207:5 › AI proposal requires approval; changing scenes discards a late reply (1.4s)
+(node:62965) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [android-chromium] › tests/e2e/mind-room-preview.spec.ts:14:5 › both room views execute the same rescue and preserve the saved expedition (19.8s)
+  ✓   8 [android-chromium] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (2.7s)
+  ✓   9 [android-chromium] › tests/e2e/mind-room-preview.spec.ts:71:5 › the AI path remains optional and an unavailable answer leaves the room playable (1.2s)
+  ✓  10 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (3.1s)
+  ✓  11 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (25.0s)
+  ✓  12 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:207:5 › AI proposal requires approval; changing scenes discards a late reply (1.2s)
+(node:63084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [small-iphone-webkit] › tests/e2e/mind-room-preview.spec.ts:14:5 › both room views execute the same rescue and preserve the saved expedition (20.1s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/mind-room-preview.spec.ts:46:5 › zoom, sightlines, floor selection and keyboard inspection keep their targets (2.3s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/mind-room-preview.spec.ts:71:5 › the AI path remains optional and an unavailable answer leaves the room playable (2.4s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:28:5 › the introduction follows the selected character or object (2.9s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (24.0s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:207:5 › AI proposal requires approval; changing scenes discards a late reply (2.0s)
+
+  18 passed (2.6m)

@@ -14,3 +14,7 @@
 .recovery { font-size: 12px; color: #b5c5a7; }
 .recovery summary { cursor: pointer; padding: 6px 0; }
 .resources .recovery p { margin: 6px 0; line-height: 1.6; font-size: 12px; }
+.compact { margin-block: 12px; }
+.compact .card { padding: 9px 11px; margin-bottom: 6px; }
+.compact .effect { font-size: 12px; margin-block: 5px; }
+.compact .changes { margin-block: 5px; }

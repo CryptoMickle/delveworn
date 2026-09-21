@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { RoomScene } from "./room-scene";
 import type { Operation, Plan, Point, Preview, Run } from "./types";
 import { canSee, pathTo, playerEntity } from "./world";
 import { EntityArtwork, EntityPortrait, RookSprite, roomArtwork } from "./art";
@@ -9,7 +10,7 @@ import { availableVerbs, VERB_COPY } from "./planning";
 import { inspectEntity } from "./inspection";
 import styles from "./mind.module.css";
 
-export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile, onKey, onConnect, onAction }: { run: Run; lens: boolean; selected: string | null; plan: Plan | null; preview: Preview | null; onSelect: (id: string) => void; onTile: (at: Point) => void; onKey: (event: React.KeyboardEvent) => void; onConnect: (from: string, to: string) => void; onAction?: (operation: Operation) => void }) {
+export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile, onKey, onConnect, onAction, view = "board", inspector = true }: { view?: "board" | "room"; inspector?: boolean; run: Run; lens: boolean; selected: string | null; plan: Plan | null; preview: Preview | null; onSelect: (id: string) => void; onTile: (at: Point) => void; onKey: (event: React.KeyboardEvent) => void; onConnect: (from: string, to: string) => void; onAction?: (operation: Operation) => void }) {
   const dragFrom = useRef<string | null>(null);
   const room = run.room, player = playerEntity(room), ghosts = preview?.steps ?? [];
   const witnesses = room.entities.filter(e => ["guardian", "observer", "captive", "echo"].includes(e.role) && e.active);
@@ -21,9 +22,9 @@ export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile
   const light = room.entities.find(e => e.role === "light");
   const boss = room.entities.find(e => e.role === "echo");
   const toScreen = (p: Point) => `${p.x * 60 + 30},${p.y * 60 + 30}`;
-  return <div key={`${room.id}:${room.family}`} className={`${styles.boardFrame} ${room.family === "echo" ? styles.echoFrame : ""}`} data-testid="mind-board" data-room={room.index} data-turn={room.turn} data-art-version="painted-1" data-family={room.family}>
+  return <div key={`${room.id}:${room.family}`} className={`${styles.boardFrame} ${room.family === "echo" ? styles.echoFrame : ""}`} data-testid="mind-board" data-room={room.index} data-turn={room.turn} data-art-version={view === "room" ? "painted-room-2" : "painted-1"} data-family={room.family}>
     <div className={styles.boardTop}><span>▱ CHAMBER {room.index + 1}</span><span>{room.light ? "LIGHT" : "DARK"}  · TURN {room.turn}</span></div>
-    <svg className={`${styles.board} ${lens ? styles.lensBoard : ""}`} viewBox="0 0 660 500" role="group" aria-label="Dungeon floor. Use WASD or arrow keys to move. Enter examines the selected object." tabIndex={0} onKeyDown={onKey} onPointerUp={event => {
+    {view === "room" ? <RoomScene run={run} lens={lens} selected={selected} plan={plan} preview={preview} onSelect={onSelect} onTile={onTile} onKey={onKey} /> : <svg className={`${styles.board} ${lens ? styles.lensBoard : ""}`} viewBox="0 0 660 500" role="group" aria-label="Dungeon floor. Use WASD or arrow keys to move. Enter examines the selected object." tabIndex={0} onKeyDown={onKey} onPointerUp={event => {
       const target = (event.target as Element).closest('[data-entity]')?.getAttribute('data-entity');
       if (lens && dragFrom.current && target && dragFrom.current !== target) onConnect(dragFrom.current, target);
       dragFrom.current = null;
@@ -70,7 +71,7 @@ export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile
       {room.entities.filter(e => e.active || ["light", "relay"].includes(e.role)).sort((a, b) => a.y - b.y).map(e => <g key={e.id} transform={`translate(${e.x * 60 + 30} ${e.y * 60 + 30})`} onPointerDown={() => { dragFrom.current = e.id; }} onClick={() => onSelect(e.id)} className={`${styles.figure} ${selected === e.id ? styles.selectedFigure : ""} ${!e.active || e.role === "light" && !room.light ? styles.spentFigure : ""}`}>
         <rect role="button" tabIndex={0} onKeyDown={event => {
           if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); onSelect(e.id); }
-        }} aria-label={`${entityName(room, e)}${e.freed ? ", free" : ""}`} data-entity={e.id} x="-28" y="-42" width="56" height="77" rx="8" fill="transparent" pointerEvents="all" />
+        }} aria-label={`${entityName(room, e)}${e.freed ? ", free" : ""}`} data-entity={e.id} data-position={`${e.x},${e.y}`} x="-28" y="-42" width="56" height="77" rx="8" fill="transparent" pointerEvents="all" />
         {selected === e.id && <ellipse cy="19" rx="28" ry="14" fill="#e4c78625" stroke="#f2d399" strokeWidth="2" pointerEvents="none" />}
         {e.role === "player" && run.player.hiddenUntil >= run.tick && <circle r="28" fill="#66accb22" stroke="#8acbd1" strokeDasharray="3 5" pointerEvents="none" />}
         <EntityArtwork entity={e} room={room} orientation={orientation} />
@@ -85,15 +86,20 @@ export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile
       </g>
       {/* Seal the painting's south stair: the actual exit is the marked world entity. */}
       <path d="M0 488H660V540H0Z" fill="url(#masonry)" pointerEvents="none" /><path d="M0 488H660M0 511H660M60 488V511M180 488V511M300 488V511M420 488V511M540 488V511M120 511V540M240 511V540M360 511V540M480 511V540M600 511V540" stroke="#090f14" strokeWidth="4" pointerEvents="none" /><path d="M0 486H660" stroke="#baa47a" strokeOpacity=".45" strokeWidth="2" pointerEvents="none" />
-    </svg>
-    {lens && <div className={styles.boardLegend} aria-label="Map key"><span><i className={styles.sightKey} />Amber: witnesses can see you here</span>{plan && <span><i className={styles.pathKey} />Dashed: your planned route</span>}{room.entities.some(e => e.role === "observer" && e.active) && <span><i className={styles.reportKey} />Violet: the witness&apos;s report route</span>}</div>}
-    <div className={styles.boardInspector} id="mind-object-inspector">
-      <label>Inspect a character or object<select aria-label="Inspect a character or object" value={selected ?? ""} onChange={event => onSelect(event.target.value)}><option value="" disabled>Choose something in this room</option>{room.entities.map(e => <option key={e.id} value={e.id}>{entityName(room, e)}{!e.active ? " · unavailable" : e.freed ? " · free" : ""}</option>)}</select></label>
-      {selectedEntity && <section id="mind-selected-inspection" tabIndex={-1} aria-label="Selected character or object" aria-live="polite" data-testid="board-inspection" data-inspected-id={selectedEntity.id} className={styles.selectedInspection}><div className={styles.inspectionHeading}><EntityPortrait entity={selectedEntity} room={room} /><div><p className={styles.eyebrow}>YOU SELECTED</p><h3>{entityName(room, selectedEntity)}</h3></div></div><p>{inspectEntity(run, selectedEntity)}</p>{onAction && <div className={styles.contextActions}>{availableVerbs(run, selectedEntity.id).filter(verb => (run.relic.principles.length || verb === "OBSERVE") && run.status === "playing").map(verb => <button key={verb} disabled={!!run.activePlan && verb !== "OBSERVE"} onClick={() => onAction({ verb, ...(!["WAIT", "POTION", "RETREAT"].includes(verb) ? { target: selectedEntity.id } : {}) })}>{verb === "OBSERVE" ? "Examine freely" : `${plan ? "Add" : "Plan"}: ${VERB_COPY[verb]}`}</button>)}</div>}</section>}
-      <small>{run.player.hiddenUntil >= run.tick ? `Hidden · ${run.player.hiddenUntil === run.tick ? "fades after your next turn" : `${run.player.hiddenUntil - run.tick} turns left`}. A witness one tile away can still see you.` : "Not hidden"} · Select the floor to preview movement.<span className={styles.keyboardHelp}> Tab to a figure, then Enter to inspect.</span></small>
-    </div>
-    <div className={styles.boardBottom}><span><i className={styles.tealDot} />{selectedEntity ? entityName(room, selectedEntity) : "Select something in the room"}</span><span>{lens ? "◉ Sightlines are visible" : "WASD / arrow keys"}</span></div>
+    </svg>}
+    {lens && <div className={styles.boardLegend} aria-label="Map key"><span><i className={styles.sightKey} />Amber: witnesses can see you here</span>{view === "room" && <span>Moon: a place to use Hide</span>}{plan && <span><i className={styles.pathKey} />Dashed: your planned route</span>}{room.entities.some(e => e.role === "observer" && e.active) && <span><i className={styles.reportKey} />Violet: the witness&apos;s report route</span>}</div>}
+    {inspector && <MindInspection run={run} selected={selected} plan={plan} onSelect={onSelect} onAction={onAction} />}
+    <div className={styles.boardBottom}><span><i className={styles.tealDot} />{selectedEntity ? entityName(room, selectedEntity) : "Select something in the room"}</span><span>{lens ? "◉ Sightlines are visible" : view === "room" ? "Select a figure to inspect" : "WASD / arrow keys"}</span></div>
     {run.room.adaptation && <div className={styles.arenaRule}><span>THE DUNGEON SUSPECTS</span>{room.family === "echo" ? room.components.map(c => COMPONENT_LABELS[c.id]).join(" · ") || "It is still looking for a pattern." : room.adaptation === "storm" ? "The stone conducts lightning. The dark side passage is open." : room.adaptation === "mercy" ? "The captive stands where it expects you to go." : "The room has moved resistance into your usual path."}</div>}
   </div>;
 }
 const COMPONENT_LABELS: Record<string, string> = { "storm-ward": "Storm Ward", "hostage-thread": "Hostage Thread", "echo-snare": "Distraction Trap", "iron-mirror": "Iron Mirror", "thirst-trap": "Circle of Thirst" };
+
+export function MindInspection({ run, selected, plan, onSelect, onAction }: { run: Run; selected: string | null; plan: Plan | null; onSelect: (id: string) => void; onAction?: (operation: Operation) => void }) {
+  const room = run.room, selectedEntity = room.entities.find(e => e.id === selected);
+  return <div className={styles.boardInspector} id="mind-object-inspector">
+      <label>Inspect a character or object<select aria-label="Inspect a character or object" value={selected ?? ""} onChange={event => onSelect(event.target.value)}><option value="" disabled>Choose something in this room</option>{room.entities.map(e => <option key={e.id} value={e.id}>{entityName(room, e)}{!e.active ? " · unavailable" : e.freed ? " · free" : ""}</option>)}</select></label>
+      {selectedEntity && <section id="mind-selected-inspection" tabIndex={-1} aria-label="Selected character or object" aria-live="polite" data-testid="board-inspection" data-inspected-id={selectedEntity.id} className={styles.selectedInspection}><div className={styles.inspectionHeading}><EntityPortrait entity={selectedEntity} room={room} /><div><p className={styles.eyebrow}>YOU SELECTED</p><h3>{entityName(room, selectedEntity)}</h3></div></div><p>{inspectEntity(run, selectedEntity)}</p>{onAction && <div className={styles.contextActions}>{availableVerbs(run, selectedEntity.id).filter(verb => (run.relic.principles.length || verb === "OBSERVE") && run.status === "playing").map(verb => <button key={verb} disabled={!!run.activePlan && verb !== "OBSERVE"} onClick={() => onAction({ verb, ...(!["WAIT", "POTION", "RETREAT"].includes(verb) ? { target: selectedEntity.id } : {}) })}>{verb === "OBSERVE" ? "Examine freely" : `${plan ? "Add" : "Plan"}: ${VERB_COPY[verb]}`}</button>)}</div>}</section>}
+      <small>{run.player.hiddenUntil >= run.tick ? `Hidden · ${run.player.hiddenUntil === run.tick ? "fades after your next turn" : `${run.player.hiddenUntil - run.tick} turns left`}. A witness one tile away can still see you.` : "Not hidden"} · Select the floor to preview movement.<span className={styles.keyboardHelp}> Tab to a figure, then Enter to inspect.</span></small>
+    </div>;
+}
