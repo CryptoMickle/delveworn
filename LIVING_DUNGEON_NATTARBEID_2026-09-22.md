@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Første leveranse (ekte AI-refleksjon og neste-rom-plan) er publisert. Andre leveranse (versjonert seksromsekspedisjon) er også publisert. Neste leveranse er en mer samlet beslutningsflate på mobil og PC, særlig aktuell plan før lange minner. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/expedition/verification.md for status. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
+Første leveranse (ekte AI-refleksjon og neste-rom-plan) er publisert. Andre leveranse (versjonert seksromsekspedisjon) er også publisert. Tredje leveranse (samlet beslutningsflate og trygg planlesing) er publisert. Neste leveranse er en avgrenset evaluering og forbedring av Rooks AI-planer i flere konkrete situasjoner. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/expedition/verification.md for status. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -86,3 +86,22 @@ Kode b5f58ec. Deployment dpl_9zxaoTjDaYFpqQLM6MHaZYp4kzzK, Ready, delveworn.app-
 Ekte produksjons-AI: tre svar med source=ai. Rook foreslo en tentativ lærdom, brukte reglene i Kevin-redningen og fullførte dokumentmålet hos Nell. Alle beregnede kostnader og replay stemte. Kevin-planen var 19 turer og tapte 3 helse, altså lovlig men dårligere enn den korte manuelle løsningen. Ikke påstå optimal planlegging.
 
 Kontrollbevis: audit/living-dungeon-2026-09-22/expedition/verification.md. `first-expedition-v1` er nå publisert og skal behandles som uforanderlig geometri/regler for eksisterende journaler. Neste konkrete oppgave er UI-listen rett ovenfor: prioriter aktuell plan og tydelige mål, samle tidligere minner, unngå doble knapper og tvetydig «Adapt this rescue» i rom med andre mål. Deretter målrettet AI-kvalitet og balanse, med egnet ny versjon hvis regler endres. Ikke gjenta ferdige fulltester uten relevante endringer.
+
+### Leveranse 3 – beslutningsflate under kontroll, ca. 01:40
+
+Aktuell plan/romvalg står nå før lange Rook-minner; gamle redningsregler kan åpnes og endres. Ekte AI med tidligere erfaring har en egen knapp ved romvalgene, og feil vises der. Valgfri redning i dokument-/rapportrom er tydelig merket. Planens resultat vises før kostnad; aktuelle mål får egne navn; dokumentet omtales som The Missing Record. Dobbel oppfordring om å lagre samme redning er fjernet. Snarvei fra rom til plan viser turer, helse og energi, flytter fokus og utfører ingenting.
+
+PC/liten iPhone: refleksjon/rettelser/egenkomponert redning passerte; nye oppsett-/fokustester passerte etter rettet testfixture. Åtte scenariotester og tre figurtester passerte, tsc/lint passerte. Hele korte ekspedisjonen testes nå på PC/liten iPhone.
+
+Visuell kontroll avdekket at ArrowDown i den fokuserte planen kunne erstatte den med en bevegelse. En regresjonssjekk er lagt til, men handleren må avgrenses etter at pågående langt testløp er ferdig (unngå Fast Refresh under ekspedisjonen). Deretter ny fokus-/keyboardtest og publisering. Ingen motor, geometri eller lagrede regler er endret. Se audit/living-dungeon-2026-09-22/decisions/verification.md.
+
+
+### Leveranse 3 ferdig publisert – ca. 01:47
+
+Kode a2bc892 + 00e1fa9. Ready: dpl_7z5hPtVHitxuqCi2sXUh1gSjW7xi, https://delveworn-6r67wmo4m-crypto-mickle.vercel.app, delveworn.app-alias verifisert. Brukerens produksjonsrunde fortsatt uendret (rom 1/tur 13/Milo fri/40 helse/14 energi).
+
+Plan og mål kommer før tidligere minner. Forventet resultat, konkret plannavn og kostnad er samlet; snarvei fra rommet flytter fokus til gjennomgang. Piltaster i fokusert plan endrer ikke lenger planen; Escape og gulvets betjening fungerer. Rooks kortreplikk og varsling om neste selvstendige handling står fortsatt før beslutningen. Tidligere redningsregler kan åpnes og endres. AI-plan med tidligere erfaring har en egen knapp ved målvalgene og feil ved samme knapp. Valgfri redning er tydelig merket.
+
+Kontroller: 8 scenario-/save-tester og 3 figurtester; refleksjon/rettelser/redningsvalg på PC og liten iPhone; 10 scenarier med hele seksromsrunden og videre spill; 6 sluttkontroller av fokus/piltaster/Escape/gulv og AI-feil. TypeScript/lint/diff bestått. Visuell mobilkontroll i integrert nettleser, samt publisert UI kontrollert uten gameplayhandlinger. Se audit/living-dungeon-2026-09-22/decisions/verification.md.
+
+Neste konkrete leveranse: lag en liten reproducerbar evalueringsrunde med rundt 5–8 isolerte AI-forespørsler gjennom eksisterende API (autorisert). Dekk skjult redning, tydelig spillerrettelse, Nells dokumentmål/valgfri redning, rapportvalg og eventuelt Echo. Mål faktisk måloppnåelse, lovlighet, helse/energi/turer og om forklaringen stemmer med bekreftede regler. Sammenlign relevante, lovlige manuelle planer uten å kalle enhver dyrere plan feil; ekstra beskyttelse kan være et bevisst krav. Forbedre bare påviste svakheter, og ikke endre first-expedition-v1-regler/geometri uten versjonering. UI kan fortsatt komprimeres senere; eksterne brukertester er fortsatt ikke gjennomført.

@@ -1,0 +1,11 @@
+✔ Rook's presentation preserves saved identities and player-authored maneuver names (1.991167ms)
+✔ Milo's public identity maps old saves, witnesses and his echo without rewriting historical world names (663.70325ms)
+✔ Kevin's rescue funds real help with causal evidence, once per chamber, and survives reload (175.629084ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1012.607

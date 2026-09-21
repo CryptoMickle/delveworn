@@ -1,0 +1,16 @@
+✔ new expedition has six directed rooms, distinct goals and earlier witnesses (1.176958ms)
+✔ quiet and deliberately public six-room routes finish, adapt honestly and replay (6287.945584ms)
+✔ a single reporting room cannot create an Echo defence (0.532833ms)
+✔ historical v6 saves match the previously published engine byte for byte (30.292167ms)
+✔ scenario identity is replayed, validated and bound to approved plans (0.526958ms)
+✔ separate expedition cannot overwrite the original save or ignore a concurrent writer (0.289125ms)
+✔ Kevin’s favour is earned and can affect the third room, not granted for arriving (89.6255ms)
+✔ an intermediate room only claims an adaptation with a physical effect (0.186042ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6899.306083
