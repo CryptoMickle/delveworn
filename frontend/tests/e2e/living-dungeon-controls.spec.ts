@@ -10,6 +10,7 @@ test("planning is the default; inspection preserves a preview and immediate acti
   await expect(game).toHaveAttribute("data-revision", "1");
   await expect(page.getByRole("button", { name: "Execute the plan →", exact: true })).toBeEnabled();
   await page.getByLabel("Inspect a character or object").selectOption("guardian");
+  await expect(page.getByRole("heading", { name: "Gary · Goblin", exact: true })).toHaveCount(1);
   await page.getByRole("button", { name: "Examine freely", exact: true }).click();
   await expect(game).toHaveAttribute("data-revision", "2");
   await expect(page.getByRole("button", { name: "Execute the plan →", exact: true })).toBeEnabled();

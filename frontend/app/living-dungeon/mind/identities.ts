@@ -21,6 +21,13 @@ export const MILO = {
   rescuedQuote: "Thank you. I’m marking this room ‘avoid’.",
   story: "A gnome cartographer who insists his maps are correct. Gary caught him measuring the exits.",
 } as const;
+export const NELL = {
+  name: "Nell Quill",
+  title: "Archive keeper",
+  quote: "I corrected his spelling. He called it treason.",
+  story: "Nell keeps the archive in order. Gribnob locked her up after she corrected his incident report.",
+} as const;
+export const isNell = (room: Room, entity: Entity) => room.family === "archive" && entity.role === "captive";
 export const KEVIN_RELATIONSHIP = "kiln";
 export const guardianCast = (family: Family) => family === "echo" ? null : GUARDIAN_CAST[family];
 export const isKevin = (room: Room, entity: Entity) => room.family === "kiln" && entity.role === "captive";
@@ -35,6 +42,7 @@ const aliases = new Map<string, string>([
   [FAMILY_COPY.kiln.captive, KEVIN_NAME],
   [FAMILY_COPY.bell.captive, `${MILO.name} · ${MILO.title}`],
   [FAMILY_COPY.echo.captive, "Milo’s Echo"],
+  [FAMILY_COPY.archive.captive, `${NELL.name} · ${NELL.title}`],
 ]);
 const companionCopy = new Map<string, string>([
   ["I know the weight of your hand. Not why it trembles. What should I remember first?", "I'm Rook. I know these tunnels better than I know you. How should we get through them together?"],

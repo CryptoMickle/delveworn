@@ -164,3 +164,23 @@ test("inspection and consequences describe the actual selected actor and current
   entity(rescue.room, "captive")!.freed = true;
   assert.match(inspectEntity(rescue, entity(rescue.room, "captive")!), /free/i);
 });
+
+
+test("named captives retain live health, protection and deadline information", () => {
+  for (const family of ["bell", "kiln", "archive"] as const) {
+    const run = taught();
+    run.room.family = family;
+    run.room.captiveDeadline = 10;
+    run.room.turn = 8;
+    const captive = entity(run.room, "captive")!;
+    captive.hp = 3;
+    assert.match(inspectEntity(run, captive), /3\/8 health.*Still bound.*In 2 turns/);
+    run.room.turn = 10;
+    captive.protected = 3;
+    assert.match(inspectEntity(run, captive), /1 damage each turn while they are unprotected.*Protected for 3 turns/);
+    captive.freed = true;
+    assert.doesNotMatch(inspectEntity(run, captive), /Still bound|damage each turn/);
+    captive.active = false; captive.hp = 0;
+    assert.match(inspectEntity(run, captive), /did not survive/);
+  }
+});

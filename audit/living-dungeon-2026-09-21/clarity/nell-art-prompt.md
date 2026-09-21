@@ -1,0 +1,7 @@
+# Nell Quill — illustration
+
+Generated with the built-in image generation tool. Final asset: `frontend/public/characters/nell-quill-v1.png`. The transparent original is used without image editing, for both the map and the shared inspection portrait.
+
+## Prompt
+
+Use case: stylized-concept. Asset type: transparent full-body fantasy game character sprite for Delveworn, readable at 70 pixels tall. Create Nell Quill, a memorable elderly female human archive keeper: short stocky silhouette, expressive knowing face, silver hair in an untidy bun held by a large ivory quill, tiny half-moon spectacles, burgundy plum academic coat over parchment cream clothing, sturdy boots. She clutches one oversized green leather ledger, with ink stains on her fingers and a determined, mildly offended expression. High-quality hand-painted fantasy RPG art, warm dimensional lighting, realistic illustrated textures with slightly exaggerated storybook proportions. Match a charming detailed fantasy character cast, not pixel art or photorealism. Three-quarter view facing slightly right, entire figure including both boots, centered, minimal margins in a square canvas. Distinctive purple-and-green silhouette unlike a blue-coated blond male cartographer. Genuine transparent alpha background. No floor, no scene, no text, no lettering, no border, no extra characters, no shadows beyond the figure. Do not include chains: the game overlays these conditionally.

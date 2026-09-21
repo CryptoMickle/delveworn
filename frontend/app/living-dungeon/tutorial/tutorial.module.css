@@ -80,3 +80,9 @@
   .finish { padding: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .root *, .root *::before, .root *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Selection stays with the map; lesson goals always have their own card. */
+.controls > .eyebrow { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #97ad793d; }
+.notice { min-height: 0; }
+.notice > b { display: block; margin-bottom: 5px; font-size: 9px; letter-spacing: .14em; color: #d4c991; }
+.tools { margin-top: 24px; padding-top: 16px; border-top: 1px solid #97ad793d; }

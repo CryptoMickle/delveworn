@@ -19,14 +19,14 @@ test("Rook's presentation preserves saved identities and player-authored maneuve
   assert.deepEqual(decodeSave(saved), run);
 });
 
-test("Milo's public identity maps old saves, witnesses and his echo without renaming other captives", () => {
+test("Milo's public identity maps old saves, witnesses and his echo without rewriting historical world names", () => {
   const run = createRun(414, "milo-identity"), saved = JSON.stringify(envelope(run));
   const captive = entity(run.room, "captive")!;
   assert.ok(isMilo(run.room, captive));
   assert.equal(entityName(run.room, captive), "Milo Wrongturn · Cartographer");
   assert.equal(worldText("Freed Ilyr the Cartographer."), "Freed Milo Wrongturn · Cartographer.");
   assert.equal(worldText('Remembered “Ilyr the Cartographer”: Ilyr the Cartographer went free.'), 'Remembered “Ilyr the Cartographer”: Milo Wrongturn · Cartographer went free.');
-  assert.equal(displayName("The Nameless Scribe"), "The Nameless Scribe");
+  assert.equal(displayName("The Nameless Scribe"), "Nell Quill · Archive keeper");
   const echo = echoScene(), reflection = entity(echo.room, "captive")!;
   assert.ok(isMiloEcho(echo.room, reflection));
   assert.equal(isMilo(echo.room, reflection), false);

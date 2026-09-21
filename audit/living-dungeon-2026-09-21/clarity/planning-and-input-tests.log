@@ -1,0 +1,21 @@
+
+Running 8 tests using 2 workers
+
+(node:48012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [android-chromium] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion (2.7s)
+  ✓  2 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion (3.8s)
+  ✓  3 [android-chromium] › tests/e2e/living-dungeon.spec.ts:171:5 › removed and executed intentions never return when adding another action (10.5s)
+  ✓  4 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:171:5 › removed and executed intentions never return when adding another action (9.5s)
+(node:48053) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  6 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion (2.9s)
+  ✓  5 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion (3.1s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:171:5 › removed and executed intentions never return when adding another action (9.0s)
+  ✓  8 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:171:5 › removed and executed intentions never return when adding another action (8.9s)
+
+  8 passed (27.4s)

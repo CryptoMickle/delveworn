@@ -1,0 +1,25 @@
+
+Running 12 tests using 2 workers
+
+(node:47112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:27:5 › the introduction follows the selected character or object (3.3s)
+  ✓   1 [desktop-chromium] › tests/e2e/living-dungeon-controls.spec.ts:3:5 › planning is the default; inspection preserves a preview and immediate actions require an explicit choice (3.5s)
+(node:47173) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [android-chromium] › tests/e2e/living-dungeon-controls.spec.ts:3:5 › planning is the default; inspection preserves a preview and immediate actions require an explicit choice (2.9s)
+  ✓   5 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:27:5 › the introduction follows the selected character or object (3.4s)
+  ✓   3 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (22.1s)
+  ✓   7 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:181:5 › AI proposal requires approval; changing scenes discards a late reply (1.4s)
+(node:47247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/living-dungeon-controls.spec.ts:3:5 › planning is the default; inspection preserves a preview and immediate actions require an explicit choice (2.7s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:27:5 › the introduction follows the selected character or object (2.5s)
+  ✓   6 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (23.5s)
+  ✓  11 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:181:5 › AI proposal requires approval; changing scenes discards a late reply (1.4s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (22.1s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:181:5 › AI proposal requires approval; changing scenes discards a late reply (2.1s)
+
+  12 passed (58.9s)

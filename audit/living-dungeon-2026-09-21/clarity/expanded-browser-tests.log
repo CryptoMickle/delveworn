@@ -1,0 +1,200 @@
+
+Running 19 tests using 2 workers
+
+(node:47503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47502) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:31:5 › first lesson, visible future, physical rescue, custom maneuver and reload (19.5s)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (22.0s)
+(node:47584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   3 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion (11.4s)
+(node:47622) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:210:5 › painted art loads and floor hit targets still match movement (3.5s)
+  ✓   4 [android-chromium] › tests/e2e/living-dungeon.spec.ts:31:5 › first lesson, visible future, physical rescue, custom maneuver and reload (19.8s)
+  ✘   7 [android-chromium] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion (11.4s)
+(node:47687) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [android-chromium] › tests/e2e/living-dungeon.spec.ts:210:5 › painted art loads and floor hit targets still match movement (2.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:265:5 › next-step guide carries a new player through rescue, memory, exit and correction (22.0s)
+(node:47697) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [android-chromium] › tests/e2e/living-dungeon.spec.ts:265:5 › next-step guide carries a new player through rescue, memory, exit and correction (21.6s)
+(node:47775) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [android-chromium] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (23.3s)
+(node:47790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:31:5 › first lesson, visible future, physical rescue, custom maneuver and reload (17.4s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:91:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (23.7s)
+(node:47914) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  13 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion (12.0s)
+(node:47943) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:210:5 › painted art loads and floor hit targets still match movement (4.0s)
+  ✓  14 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:31:5 › first lesson, visible future, physical rescue, custom maneuver and reload (17.8s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:265:5 › next-step guide carries a new player through rescue, memory, exit and correction (21.6s)
+  ✘  17 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion (12.3s)
+(node:48107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:210:5 › painted art loads and floor hit targets still match movement (3.2s)
+  ✓  19 [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:265:5 › next-step guide carries a new player through rescue, memory, exit and correction (20.0s)
+
+
+  1) [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Distract ＋', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Distract ＋', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Distract ＋', exact: true })
+
+
+      62 |   if (isMobile) await bell.tap(); else await bell.click();
+      63 |   await expect(page.getByRole("heading", { name: "The Tithe Bell", exact: true })).toBeVisible();
+    > 64 |   await expect(page.getByRole("button", { name: "Distract ＋", exact: true })).toBeVisible();
+         |                                                                               ^
+      65 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      66 |   const rect = await page.getByTestId("mind-board").boundingBox();
+      67 |   expect(rect!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:64:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [android-chromium] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Distract ＋', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Distract ＋', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Distract ＋', exact: true })
+
+
+      62 |   if (isMobile) await bell.tap(); else await bell.click();
+      63 |   await expect(page.getByRole("heading", { name: "The Tithe Bell", exact: true })).toBeVisible();
+    > 64 |   await expect(page.getByRole("button", { name: "Distract ＋", exact: true })).toBeVisible();
+         |                                                                               ^
+      65 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      66 |   const rect = await page.getByTestId("mind-board").boundingBox();
+      67 |   expect(rect!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:64:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-android-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-android-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-android-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-android-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Distract ＋', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Distract ＋', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Distract ＋', exact: true })
+
+
+      62 |   if (isMobile) await bell.tap(); else await bell.click();
+      63 |   await expect(page.getByRole("heading", { name: "The Tithe Bell", exact: true })).toBeVisible();
+    > 64 |   await expect(page.getByRole("button", { name: "Distract ＋", exact: true })).toBeVisible();
+         |                                                                               ^
+      65 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      66 |   const rect = await page.getByTestId("mind-board").boundingBox();
+      67 |   expect(rect!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:64:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Distract ＋', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Distract ＋', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Distract ＋', exact: true })
+
+
+      62 |   if (isMobile) await bell.tap(); else await bell.click();
+      63 |   await expect(page.getByRole("heading", { name: "The Tithe Bell", exact: true })).toBeVisible();
+    > 64 |   await expect(page.getByRole("button", { name: "Plan: Distract", exact: true })).toBeVisible();
+         |                                                                               ^
+      65 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      66 |   const rect = await page.getByTestId("mind-board").boundingBox();
+      67 |   expect(rect!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/living-dungeon.spec.ts:64:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-iphone-11-pro-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-iphone-11-pro-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-iphone-11-pro-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-clarity-final/living-dungeon-keyboard-mo-98dd4-e-layout-and-reduced-motion-iphone-11-pro-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [desktop-chromium] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion 
+    [android-chromium] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion 
+    [small-iphone-webkit] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion 
+    [iphone-11-pro-webkit] › tests/e2e/living-dungeon.spec.ts:52:5 › keyboard, mouse or touch target, mobile layout and reduced motion 
+  15 passed (2.7m)

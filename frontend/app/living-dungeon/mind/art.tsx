@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AvatarSprite } from "../../dungeon/avatar-art";
 import { EnemySprite } from "../../dungeon/scene";
 import { MerchantSprite } from "../../dungeon/merchant-art";
-import { guardianCast, isKevin, isMilo, isMiloEcho, MILO } from "./identities";
+import { guardianCast, isKevin, isMilo, isMiloEcho, isNell, MILO } from "./identities";
 import type { Entity, Family, Room, Verb } from "./types";
 import styles from "./mind.module.css";
 
@@ -14,6 +14,7 @@ export const RELIC_ART = "/assets/relics/echo-lens.webp";
 export const ROOK_SPRITE = "/characters/rook-fairy-v1.png";
 export const ROOK_PORTRAIT = "/characters/rook-fairy-portrait-v1.png";
 export const MILO_SPRITE = "/characters/milo-wrongturn-v1.png";
+export const NELL_SPRITE = "/characters/nell-quill-v1.png";
 export const MILO_PORTRAIT = "/characters/milo-wrongturn-portrait-v1.png";
 
 export function RookSprite({ x = -26, y = -36, size = 52 }: { x?: number; y?: number; size?: number }) {
@@ -78,6 +79,7 @@ export function EntityArtwork({ entity: e, room, orientation = "north" }: { enti
   else if (e.role === "guardian") { const cast = guardianCast(room.family)!; artwork = <EnemySprite type={cast.type} room={cast.room} />; }
   else if (isKevin(room, e)) artwork = <MerchantSprite />;
   else if (isMilo(room, e) || isMiloEcho(room, e)) artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true" opacity={isMiloEcho(room, e) ? .72 : 1}><image href={MILO_SPRITE} width="1254" height="1254" data-character="milo" /></svg>;
+  else if (isNell(room, e)) artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={NELL_SPRITE} width="1254" height="1254" data-character="nell" /></svg>;
   else if (e.role === "distraction" && !["bell", "tribunal", "echo"].includes(room.family)) artwork = <Mechanism family={room.family} />;
   else if (e.role === "evidence") artwork = <svg viewBox="-30 -34 60 65" aria-hidden="true"><path d="M-21-26 16-30 24 18 -16 26Z" fill="#d0b788" stroke="#695337" strokeWidth="2" /><path d="M-13-18 10-21M-11-12 12-15M-10-6 5-8" stroke="#725c41" strokeWidth="2" /><circle cx="5" cy="10" r="9" fill="#863b45" stroke="#d39a77" /><path d="M5 4 9 10 5 16 1 10Z" fill="none" stroke="#e7b889" /></svg>;
   else artwork = <AtlasSprite part={e.role === "captive" ? "cartographer" : e.role === "observer" ? "scribe" : e.role === "distraction" ? "bell" : e.role === "light" ? "brazier" : e.role as "relay" | "cover" | "exit"} />;

@@ -61,7 +61,7 @@ test("keyboard, mouse or touch target, mobile layout and reduced motion", async 
   const bell = page.locator('[data-entity="distraction"]');
   if (isMobile) await bell.tap(); else await bell.click();
   await expect(page.getByRole("heading", { name: "The Tithe Bell", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Distract ＋", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Plan: Distract", exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const rect = await page.getByTestId("mind-board").boundingBox();
   expect(rect!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
@@ -173,7 +173,10 @@ test("removed and executed intentions never return when adding another action", 
   await page.getByRole("button", { name: /01 Create a hidden opening/ }).click();
   await page.getByRole("button", { name: "Remove step 2", exact: true }).click();
   await expect(page.getByRole("button", { name: /^Remove step/ })).toHaveCount(3);
-  await page.getByLabel("Inspect a character or object").selectOption("distraction");
+  await page.getByLabel("Add an action from another object").selectOption("distraction");
+  await expect(page.getByRole("button", { name: /^Remove step/ })).toHaveCount(3);
+  await expect(page.getByTestId("board-inspection")).toContainText("The Tithe Bell");
+  await expect(page.getByRole("button", { name: "Execute the plan →", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Add: Make noise", exact: true }).click();
   await expect(page.getByRole("button", { name: /^Remove step/ })).toHaveCount(4);
   await expect(page.locator("li").filter({ has: page.getByRole("button", { name: /^Remove step/ }) })).not.toContainText(["Distract"]);

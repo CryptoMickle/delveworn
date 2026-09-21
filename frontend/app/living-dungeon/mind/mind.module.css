@@ -349,3 +349,10 @@
 .strategyChoices { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .strategyChoices button { flex: 1; min-height: 44px; padding: 10px; text-align: left; border: 1px solid var(--line); }
 .strategyChoices small { display: block; margin-top: 4px; }
+
+.selectedInspection { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.selectedInspection h3 { font-size: 24px; overflow-wrap: anywhere; }
+.selectedInspection p { font-size: 13px; line-height: 1.65; }
+.selectedInspection .eyebrow { font-size: 9px; margin-bottom: 4px; }
+.spentFigure { opacity: .55; }
+@media (pointer: coarse), (max-width: 760px) { .keyboardHelp { display: none; } }

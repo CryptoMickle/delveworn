@@ -6,6 +6,34 @@
 
 **Mål:** Spilleren skal forstå sine egne valg, stole på informasjonen og oppleve at Rook og fangehullet reagerer på det som faktisk skjer.
 
+## Oppfølging etter nye mobilbilder — navn, sammenheng og kort
+
+Brukerens to nye bilder viste at den første gjennomgangen ikke fanget opp all forvirring. Spesielt var riktig innhold i inspeksjonen ikke nok når leksjonsmålet fortsatt lå i samme kort. Disse punktene er rettet i den nye oppfølgingen; produksjonskontrollen føres inn etter publisering.
+
+| Sak | Problem og retting | Kontroll |
+|---|---|---|
+| LD-19 | «Nameless Scribe» dukket opp uten identitet. Arkivfangen er nå **Nell Quill**, med egen illustrasjon, rolle, bakgrunn og replikk. Navnet følger kart, inspeksjon, planer, historikk og AI-kontekst. | Navnekartlegging og lagringskompatibilitet; tutorial og bildelasting |
+| LD-20 | Rapportkanalens kort så ut til å eie redningsmålet. Objektinformasjon ligger nå bare under kartet; leksjonsmål har et eget kort med tydelig overskrift. | Valg av Milo, Gary, lys, kanal og dekning; uavhengige kort verifisert |
+| LD-21 | Skifte av øvingsrom introduserte ikke nye figurer. Leksjon 3 sier hvem Nell og Gribnob er, og at Milo er trygg. Leksjon 4 skiller vitnet fra fangen. | Full gjennomspilling på PC, Android og iPhone |
+| LD-22 | «Restart» brøt forbindelsen mellom kartet og neste beslutning på mobil. Flyttet etter leksjonskortet. Tomme meldinger tar ikke plass. | Rekkefølge målt i nettleseren; mobilbilder |
+| LD-23 | Hovedspillet hadde to inspeksjoner og to sett objektknapper. Samlet i ett kartnært kort; fjernet den ekstra objektlisten som kunne endre informasjon langt unna på mobil. | Ett navn/kort for valgt Gary; berøring og tastatur |
+| LD-24 | Slukket lys og lukket kanal forsvant fra kartet. Begge forblir synlige, dempes og merkes **LIGHT OUT / CLOSED**, og kan inspiseres. | Gjennomspilling av redning og stengt rapportvei |
+| LD-25 | Milo og Kevin hoppet over fangers helse, beskyttelse og tidsfrist. Alle fanger får faktisk tilstand; etter fristen forklares pågående skade i stedet for «0 turns until». | Regresjon for skadet, beskyttet, frigitt og død fange |
+| LD-26 | Korrigeringsknappen kunne oppfattes som en redning. Teksten sier nå at Nell fortsatt er bundet, hva skjoldet betyr, og at neste steg fullfører redningen og hopper videre. | Korrigeringsscene og videreføring |
+| LD-27 | Echo-sammenligningen gjenga faste skadetall. Viser nå resultatene fra spillerens faktiske forsøk, beholdt gjennom sammenligningsomstarter. | Begge angrep og låst fullføring før begge er prøvd |
+| LD-28 | «Connect another object» skjulte den eksisterende planen. Velgeren beholder nå planen, viser valgt objekts handlinger, og utvidelsen beholder planens målregel. | Utvidelse av eksisterende plan etter sletting; ingen gamle handlinger kommer tilbake |
+| LD-29 | Hjelpetekst ga uklare løfter: cover skjuler ikke automatisk; alle knapper handler ikke umiddelbart; tidlige rapporter venter. Disse forskjellene forklares der de brukes. Tastaturhjelp skjules på smale/berøringsskjermer. | Kontroll mot spillreglene, visningskontroll og kontrolltest |
+
+**Lagringer:** Kun visning, presentasjonsidentitet og planredigering er endret. Historiske navn og spillmotorens regler er beholdt. Nell erstatter arkivfangens visningsnavn; hun erstatter ikke Milo eller vitnet som sender rapporter.
+
+**Kontroll:** 407/407 enhets- og motortester. 32 ulike nettleserkontroller bestått fordelt på PC, Android, liten iPhone og iPhone 11 Pro. Første serie: 12/12. Utvidet serie: 15 bestått, fire forventninger til den fjernede dobbeltknappen «Distract ＋» feilet. Kontrollene ble oppdatert til den gjenværende, tydelig merkede «Plan: Distract»; ny serie med disse fire og fire planutvidelseskontroller bestod 8/8. De tre tutorialgjennomspillingene er gjentatt med Nells endelige grafikk. Typekontroll, lint og diffkontroll bestått. Automatiske AI-svar i denne runden er simulerte; ingen ny modellkvalitetsmåling påstås. Produksjonskontroll føres inn etter publisering.
+
+Logger for utvidelsen: [hovedspill og endelig grafikk](audit/living-dungeon-2026-09-21/clarity/expanded-browser-tests.log), [rettede forventninger og planutvidelse](audit/living-dungeon-2026-09-21/clarity/planning-and-input-tests.log).
+
+Bevis: [mobilkort](audit/living-dungeon-2026-09-21/clarity/conduit-and-lesson-mobile.png), [Nell og Gribnob på liten iPhone](audit/living-dungeon-2026-09-21/clarity/nell-correction-iphone.png), [enhetstester](audit/living-dungeon-2026-09-21/clarity/unit-tests.log), [tutorial og kontroller](audit/living-dungeon-2026-09-21/clarity/tutorial-and-controls.log).
+
+Nells bilde er laget med det innebygde bildegenereringsverktøyet og lagret som [nell-quill-v1.png](frontend/public/characters/nell-quill-v1.png). [Full bildeprompt](audit/living-dungeon-2026-09-21/clarity/nell-art-prompt.md).
+
 ## Endringsoversikt og sluttkontroll
 
 De 18 feilene er rettet i arbeidsgrenen. Kontrollen under er bestått før publisering. Designarbeidet har fått en første implementasjon; det er ennå ikke prøvd i en blind brukertest.

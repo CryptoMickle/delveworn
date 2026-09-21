@@ -6,7 +6,7 @@ import type { MindRequest } from "../../app/living-dungeon/mind/ai-contract";
 
 async function begin(page: Page, introScreenshot?: string) {
   await page.goto("/living-dungeon/tutorial");
-  await expect(page.getByRole("heading", { name: "Milo Wrongturn", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Milo Wrongturn · Cartographer", exact: true })).toBeVisible();
   const miloPortrait = page.locator('img[alt="Milo Wrongturn, the cartographer"]');
   await expect(miloPortrait).toBeVisible();
   await expect.poll(() => miloPortrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -26,12 +26,12 @@ async function act(page: Page) {
 
 test("the introduction follows the selected character or object", async ({ page }, testInfo) => {
   await page.goto("/living-dungeon/tutorial");
-  const card = page.getByTestId("tutorial-inspection");
+  const card = page.getByTestId("board-inspection");
   const board = page.getByTestId("mind-board");
   const milo = page.getByRole("button", { name: /^Examine Milo/ });
   const gary = page.getByRole("button", { name: /^Examine Gary/ });
   const next = page.getByRole("button", { name: "Teach that goal →", exact: true });
-  await expect(card.getByRole("heading", { name: "Milo Wrongturn", exact: true })).toBeVisible();
+  await expect(card.getByRole("heading", { name: "Milo Wrongturn · Cartographer", exact: true })).toBeVisible();
   await expect(next).toBeDisabled();
 
   await gary.click();
@@ -60,8 +60,18 @@ test("the introduction follows the selected character or object", async ({ page 
   await expect(card).toContainText("Light makes you easier to see");
   await expect(milo).toHaveAttribute("aria-pressed", "false");
   await expect(gary).toHaveAttribute("aria-pressed", "false");
+  await board.locator('[data-entity="relay"]').click();
+  await expect(card.getByRole("heading", { name: "The Report Conduit", exact: true })).toBeVisible();
+  // Selection and the lesson must not share a semantic card, even when stacked on mobile.
+  const lesson = page.getByRole("region", { name: "Your next decision", exact: true });
+  await expect(lesson.getByRole("heading", { name: "Free Milo without hurting Gary.", exact: true })).toBeVisible();
+  await expect(card.getByRole("button", { name: "Teach that goal →", exact: true })).toHaveCount(0);
+  await expect(lesson.getByRole("heading", { name: "The Report Conduit", exact: true })).toHaveCount(0);
+  const bounds = await Promise.all([lesson.boundingBox(), page.getByRole("button", { name: "Restart this scene", exact: true }).boundingBox()]);
+  expect(bounds[1]!.y).toBeGreaterThanOrEqual(bounds[0]!.y + bounds[0]!.height);
+  await page.screenshot({ path: testInfo.outputPath("conduit-and-lesson-separated.png"), fullPage: true });
   await board.locator('[data-entity="captive"]').click();
-  await expect(card.getByRole("heading", { name: "Milo Wrongturn", exact: true })).toBeVisible();
+  await expect(card.getByRole("heading", { name: "Milo Wrongturn · Cartographer", exact: true })).toBeVisible();
   await expect(board).toHaveAttribute("data-turn", "0");
   await board.locator('[data-entity="distraction"]').press("Enter");
   await expect(page.getByTestId("board-inspection")).toContainText("The Tithe Bell");
@@ -71,9 +81,9 @@ test("the introduction follows the selected character or object", async ({ page 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   await page.getByRole("button", { name: "Restart this scene", exact: true }).click();
-  await expect(card).toContainText("MEET THE CAPTIVE");
+  await expect(card).toContainText("YOU SELECTED");
   await expect(card).toHaveAttribute("data-inspected-id", "captive");
-  await expect(milo).toHaveAttribute("aria-pressed", "false");
+  await expect(milo).toHaveAttribute("aria-pressed", "true");
   await expect(gary).toHaveAttribute("aria-pressed", "false");
   await expect(next).toBeDisabled();
 });
@@ -111,16 +121,37 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await act(page);
   await expect(page.getByText("You: 40/40 health · Rook: 14 energy", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Milo is free.", exact: true })).toBeVisible();
+  await expect(page.getByTestId("mind-board").locator('[data-entity="light"]')).toBeVisible();
+  await page.getByLabel("Inspect a character or object").selectOption("light");
+  await expect(page.getByTestId("board-inspection")).toContainText("The light is out");
+
   await expect(page.getByTestId("mind-board").getByText("MILO", { exact: true })).toBeVisible();
   await expect(page.getByTestId("mind-board").getByText("FREE", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Remember my rescue →", exact: true }).click();
   await page.getByRole("button", { name: "Practise a correction →", exact: true }).click();
   await expect(page.getByRole("heading", { name: /Nobody died/ })).toBeVisible();
-  await page.getByRole("button", { name: "Correct: the captive must go free", exact: true }).click();
+  await expect(page.getByTestId("mind-board").getByText("NELL", { exact: true })).toBeVisible();
+  await expect(page.getByTestId("mind-board").locator('[data-character="nell"]')).toHaveAttribute("href", "/characters/nell-quill-v1.png");
+  expect((await page.request.get("/characters/nell-quill-v1.png")).ok()).toBe(true);
+  await expect(page.getByText(/Milo is already safe/)).toBeVisible();
+  await page.getByLabel("Inspect a character or object").selectOption("captive");
+  await expect(page.getByTestId("board-inspection")).toContainText("Nell Quill");
+  await expect(page.getByTestId("board-inspection")).toContainText("8/8 health");
+  await expect(page.getByTestId("board-inspection")).toContainText("Still bound");
+  await expect(page.getByTestId("mind-tutorial")).not.toContainText("Nameless Scribe");
+  await page.getByLabel("Inspect a character or object").selectOption("guardian");
+  await expect(page.getByTestId("board-inspection")).toContainText("Protected for");
+  await page.screenshot({ path: testInfo.outputPath("nell-correction.png"), fullPage: true });
+
+  await page.getByRole("button", { name: "Correct: Nell must go free", exact: true }).click();
   await page.getByRole("button", { name: "Meet a witness →", exact: true }).click();
   await page.getByRole("button", { name: /^Close the report route first/ }).click();
   await act(page);
   await expect(page.getByText(/closed route kept that report/)).toBeVisible();
+  await expect(page.getByTestId("mind-board").locator('[data-entity="relay"]')).toBeVisible();
+  await page.getByLabel("Inspect a character or object").selectOption("relay");
+  await expect(page.getByTestId("board-inspection")).toContainText("This report route is closed");
+
   await page.getByRole("button", { name: "Try the other choice", exact: true }).click();
   await page.getByRole("button", { name: /^Let the witness see Storm/ }).click();
   await act(page);
@@ -139,6 +170,7 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await page.getByRole("button", { name: /^Hide and strike with steel/ }).click();
   await act(page);
   await expect(page.getByRole("heading", { name: "9 damage dealt", exact: true })).toBeVisible();
+  await expect(page.getByText(/Your results: Storm dealt 2 damage; your sword dealt 9/)).toBeVisible();
   await page.getByRole("button", { name: "Finish the tutorial →", exact: true }).click();
   await expect(page.getByTestId("mind-tutorial")).toHaveAttribute("data-finished", "true");
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe(saved);
