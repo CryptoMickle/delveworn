@@ -36,3 +36,17 @@ Initial local verification: 389 unit/integration tests passed; all four tutorial
 A user-approved real request returned a valid provider response that could not be materialized as a game plan (`unusable`). The tutorial previously labelled every fallback as unavailable AI. The shared feedback now distinguishes clarification, rule rejection, rate limiting, timeouts and service failure. Clarifications retain the bounded explanation; invalid plans show the actual engine reason. Neither is cached as an executable response. The tutorial also keeps its current no-harm goal visible beside the request field.
 
 The release checks passed with 392 unit/integration tests, a production build and zero lint errors in the changed files. The earlier browser checks remain applicable to the tutorial flow. Production verification and deployment identity are recorded separately after publishing. See [OpenAI's structured-output guidance](https://developers.openai.com/api/docs/guides/structured-outputs) for the provider contract; legal game actions are still determined by Delveworn's own validator.
+
+## Production verification — 21 September 2026
+
+Published at https://delveworn.app/living-dungeon/tutorial. Final application commit: `72d8ab9`; Vercel deployment: `dpl_BdL9siNERfYcB9T7zNsFkxJzqT48` (`https://delveworn-3i12ooqfj-crypto-mickle.vercel.app`). The production build and TypeScript checks passed, as did all 393 unit/integration tests and focused lint.
+
+The first production calls hit the existing approximately four-second provider deadline. Production `LIVING_DUNGEON_AI_TIMEOUT_MS` is now `12000`; the Mind endpoint enforces a twelve-second maximum and both its clients allow fifteen seconds. Invalid deadline configuration uses the bounded default. Older intent endpoints retain their four-second cap. Model, credentials, rate limits and gameplay rules are unchanged.
+
+User-authorized real requests went through the production game's API with a separate, replayable tutorial state:
+
+- The screenshot request (cover, bell, surprise attack) returned HTTP 200 in 3.524 seconds with a specific clarification: the attack conflicts with the lesson's no-harm goal. It was not displayed as a service outage or accepted as an executable AI plan.
+- The rescue request returned HTTP 200 in 4.201 seconds with `source: ai`, model `gpt-5.6-terra`, 1,073 input tokens and 193 output tokens. It proposed extinguishing the light, making noise with the bell and releasing the captive. The response passed binding validation and deterministic preview. Replaying this production-returned plan in an isolated practice state freed the captive, kept the guard alive at full health, cost two energy and cost no player health.
+- The production tutorial returned HTTP 200 with the tutorial content present.
+
+These are API and deterministic replay checks of two live responses, not a new full browser walkthrough or evidence of general AI reliability. The four earlier browser cases cover the tutorial flow with controlled AI responses. No player save was changed by verification.
