@@ -10,7 +10,7 @@ import { traceSources } from "./knowledge";
 import { compilePlan, describeOperation, generalizeManeuver, previewPlan, suggestions, VERB_COPY, availableVerbs, canSaveManeuver, suggestedBoundary } from "./planning";
 import { bind } from "./protocol";
 import { decodeSave, envelope, legacyNotice, persist, SAVE_KEY } from "./storage";
-import { AI_TEXT_LIMIT, validReply, aiFeedback, type MindReply, type MindRequest } from "./ai-contract";
+import { AI_TEXT_LIMIT, AI_CLIENT_TIMEOUT_MS, validReply, aiFeedback, type MindReply, type MindRequest } from "./ai-contract";
 import { distance, entity, playerEntity } from "./world";
 import { MindBoard } from "./board";
 import { ActionArtwork, EntityPortrait, RelicPortrait } from "./art";
@@ -139,7 +139,7 @@ export default function MindBeneathClient() {
     calls.current++; setCallCount(calls.current); requestRef.current?.controller.abort();
     const controller = new AbortController(), generation = crypto.randomUUID(), binding = bind(current, crypto.randomUUID(), generation);
     requestRef.current = { controller, generation }; setAiBusy(true); setAiLine("");
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), AI_CLIENT_TIMEOUT_MS);
     try {
       const response = await fetch("/api/living-dungeon/mind", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ task, text: text.trim(), binding, save: envelope(current) } satisfies MindRequest) });
       if (!response.ok) throw new Error("unavailable");
@@ -164,7 +164,7 @@ export default function MindBeneathClient() {
     const timer = setTimeout(() => {
       preparedRoom.current = current.room.index;
       calls.current++; setCallCount(calls.current);
-      timeout = setTimeout(() => controller.abort(), 8000);
+      timeout = setTimeout(() => controller.abort(), AI_CLIENT_TIMEOUT_MS);
       void fetch("/api/living-dungeon/mind", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ task: "director", text: "", binding, save: envelope(current) } satisfies MindRequest) })
         .then(async response => {
           if (!response.ok) return;

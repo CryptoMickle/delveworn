@@ -5,6 +5,9 @@ import type { Binding, Family, Operation, Plan, PrincipleId, Run, SaveEnvelope, 
 export type MindRequest = { task: "plan" | "teach" | "director"; text: string; binding: Binding; save: SaveEnvelope };
 export type MindReply = { source: "ai" | "cache" | "fallback"; binding: Binding; plan: Plan | null; teaching: { principle: PrincipleId; scope: Scope } | null; family: Family | null; line: string; reason: string | null; usage: { model: string; input: number; output: number } | null };
 export const AI_TEXT_LIMIT = 400;
+export const AI_SERVER_TIMEOUT_MS = 12_000;
+// Leave room for request validation, rate authorization and the return journey.
+export const AI_CLIENT_TIMEOUT_MS = AI_SERVER_TIMEOUT_MS + 3_000;
 /** Explain game-rule rejection separately from provider availability; never render raw provider errors. */
 export function aiFeedback(reply: Pick<MindReply, "source" | "reason" | "line">): string {
   if (reply.source !== "fallback") return reply.line;

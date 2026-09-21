@@ -8,7 +8,7 @@ import { operationError, transition } from "../mind/engine";
 import { compilePlan, describeOperation, previewPlan, suggestions, canSaveManeuver, suggestedBoundary } from "../mind/planning";
 import { entity, playerEntity } from "../mind/world";
 import { entityName, worldText } from "../mind/identities";
-import { AI_TEXT_LIMIT, validReply, aiFeedback, type MindRequest, type MindReply } from "../mind/ai-contract";
+import { AI_TEXT_LIMIT, AI_CLIENT_TIMEOUT_MS, validReply, aiFeedback, type MindRequest, type MindReply } from "../mind/ai-contract";
 import { bind } from "../mind/protocol";
 import { envelope } from "../mind/storage";
 import type { Command, Operation, Plan, Run } from "../mind/types";
@@ -105,7 +105,7 @@ export default function TutorialClient() {
     const atRequest = current.current, controller = new AbortController(), generation = crypto.randomUUID();
     const binding = bind(atRequest, crypto.randomUUID(), generation);
     request.current = { controller, generation }; setAiBusy(true);
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), AI_CLIENT_TIMEOUT_MS);
     try {
       const response = await fetch("/api/living-dungeon/mind", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ task: "plan", text: text.trim(), binding, save: envelope(atRequest) } satisfies MindRequest) });
       if (!response.ok) throw new Error("unavailable");
