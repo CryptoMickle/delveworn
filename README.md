@@ -69,6 +69,8 @@ Weekly Challenge runs the same local game rules with a controlled seed derived f
 
 ### The Living Dungeon
 
+The [playable tutorial](https://delveworn.app/living-dungeon/tutorial) teaches goals, AI plan review, corrections, witnesses and a boss's learned defense in separate practice scenes. It preserves the player's expedition and has explicitly labelled examples when AI is unavailable. Clarifications and impossible plans explain what needs to change instead of claiming that AI is offline. See [tutorial scope and validation](LIVING_DUNGEON_TUTORIAL.md).
+
 The Mind Beneath is a chain-neutral, persistent tactical mode. Its defining tension is private understanding versus public identity: teach the relic who you are, then convince the dungeon you are someone else. Exploration and combat share one deterministic, event-sourced grid engine. Darkness, walls, witnesses and moving reports determine what can become dungeon knowledge.
 
 Players can connect visible objects, compose typed actions or describe an intention. The possibility lens previews movement, costs, observations and interruptions before sealing a plan. Successful improvisations become named maneuvers whose semantic roles can bind to different objects. Teaching, correction and examples shape the relic's independent decisions. Costly public performances can create a credible false theory; arbitrary noise cannot.

@@ -1,0 +1,190 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MindBoard } from "../mind/board";
+import { RelicPortrait } from "../mind/art";
+import { operationError, transition } from "../mind/engine";
+import { compilePlan, describeOperation, previewPlan, suggestions, canSaveManeuver, suggestedBoundary } from "../mind/planning";
+import { entity, playerEntity } from "../mind/world";
+import { entityName, worldText } from "../mind/identities";
+import { AI_TEXT_LIMIT, validReply, aiFeedback, type MindRequest, type MindReply } from "../mind/ai-contract";
+import { bind } from "../mind/protocol";
+import { envelope } from "../mind/storage";
+import type { Command, Operation, Plan, Run } from "../mind/types";
+import { LESSONS, startTutorial, correctionScene, correctLesson, witnessScene, witnessPlan, echoScene, echoPlan, roomStormReports } from "./lessons";
+import game from "../mind/mind.module.css";
+import styles from "./tutorial.module.css";
+
+const OBJECT_HELP: Record<string, string> = {
+  player: "This is you. Moving or acting gives the other characters a turn, too.",
+  captive: "The captive is chained. Freeing them is your first goal; killing the guard is optional.",
+  guardian: "The guard can see nearby actions and react. A distraction can create an opening.",
+  distraction: "This object makes a sound. You can use it to draw the guard away.",
+  light: "Light makes you easier to see. Extinguishing it changes what witnesses can observe.",
+  observer: "This witness remembers what it sees. It must get a report to the conduit before the dungeon learns it.",
+  relay: "Reports travel through this conduit. Closing it stops that route, but does not erase a witness's memory.",
+  exit: "These stairs lead onward after the room's goal is complete.",
+  cover: "Shadows help conceal your next action. You must still consider how close a witness is.",
+  evidence: "A seal can carry evidence. You will explore this in the expedition.",
+};
+
+export default function TutorialClient() {
+  const [run, setRun] = useState(startTutorial), current = useRef(run);
+  const [lesson, setLesson] = useState(0), [selected, setSelected] = useState<string | null>(null);
+  const [plan, setPlan] = useState<Plan | null>(null), [auto, setAuto] = useState(false);
+  const [notice, setNotice] = useState("Select the captive to find out what they need.");
+  const [text, setText] = useState(""), [aiBusy, setAiBusy] = useState(false), [aiMessage, setAiMessage] = useState("");
+  const [finished, setFinished] = useState(false), [preparing, setPreparing] = useState(false);
+  const [planSource, setPlanSource] = useState("Your choice");
+  const [requestCount, setRequestCount] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null), mounted = useRef(true);
+  const request = useRef<{ controller: AbortController; generation: string } | null>(null), calls = useRef(0);
+  const checkpoint = useRef(run);
+
+  const cancelAi = useCallback(() => {
+    request.current?.controller.abort(); request.current = null;
+    setAiBusy(false); setAiMessage("");
+  }, []);
+  const update = useCallback((next: Run) => {
+    cancelAi(); current.current = next; setRun(next); setPlan(null);
+  }, [cancelAi]);
+  const dispatch = useCallback((command: Command) => {
+    const previous = current.current, next = transition(previous, command);
+    if (next === previous) {
+      setNotice(command.type === "act" ? operationError(previous, command.operation) ?? "Try another action." : "The room changed. Preview your choice again.");
+      setAuto(false); return;
+    }
+    update(next);
+    const latest = next.facts.findLast(f => f.kind === "report" || f.operation && f.operation.verb !== "MOVE");
+    if (latest && latest.id !== previous.facts.findLast(f => f.kind === "report" || f.operation && f.operation.verb !== "MOVE")?.id) setNotice(worldText(latest.text));
+  }, [update]);
+
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; request.current?.controller.abort(); }; }, []);
+  useEffect(() => {
+    if (!auto || !run.activePlan || run.activePlan.interrupted || run.status !== "playing") return;
+    const timer = setTimeout(() => { if (document.hidden) setAuto(false); else dispatch({ type: "step" }); }, 280);
+    return () => clearTimeout(timer);
+  }, [auto, run, dispatch]);
+
+  function focusLesson() { requestAnimationFrame(() => heading.current?.focus({ preventScroll: false })); }
+  function showPlan(next: Plan, source = "Your choice") {
+    cancelAi(); setAuto(false); setPlan(next); setPlanSource(source); setNotice("This is a preview. The room has not changed. Check it before you act.");
+  }
+  function inspect(id: string) {
+    setSelected(id);
+    if (entity(current.current.room, id)?.active) dispatch({ type: "act", operation: { verb: "OBSERVE", target: id } });
+    setNotice(OBJECT_HELP[id] ?? "Select an action to preview how this object can be used.");
+  }
+  function move(operation: Operation) {
+    if (run.activePlan || preparing || finished) return;
+    if (!run.relic.principles.length) { setNotice("First inspect the captive and guard, then give the relic a goal below."); return; }
+    showPlan(compilePlan(current.current, [operation]), "Your movement");
+  }
+  function restart() {
+    setAuto(false); update(structuredClone(checkpoint.current)); setSelected(null); setText(""); setFinished(false);
+    setNotice("Practice scene restarted. Try a different choice."); focusLesson();
+  }
+  function enter(nextLesson: number, next: Run, message: string) {
+    setAuto(false); update(next); checkpoint.current = structuredClone(next);
+    setLesson(nextLesson); setSelected(null); setText(""); setNotice(message); focusLesson();
+  }
+  async function prepare(nextLesson: number, make: () => Run, message: string) {
+    cancelAi(); setAuto(false); setPreparing(true);
+    // Paint the explanation before replaying the short, prepared journey.
+    await new Promise<void>(resolve => setTimeout(resolve, 30));
+    if (!mounted.current) return;
+    try { enter(nextLesson, make(), message); }
+    catch { setNotice("This scene could not be prepared. Restart this practice scene and try again."); }
+    finally { if (mounted.current) setPreparing(false); }
+  }
+
+  async function askRelic() {
+    if (!text.trim() || aiBusy || calls.current >= 10 || run.activePlan || run.status !== "playing") return;
+    cancelAi(); setPlan(null); calls.current++; setRequestCount(calls.current);
+    const atRequest = current.current, controller = new AbortController(), generation = crypto.randomUUID();
+    const binding = bind(atRequest, crypto.randomUUID(), generation);
+    request.current = { controller, generation }; setAiBusy(true);
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch("/api/living-dungeon/mind", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ task: "plan", text: text.trim(), binding, save: envelope(atRequest) } satisfies MindRequest) });
+      if (!response.ok) throw new Error("unavailable");
+      const reply = await response.json() as MindReply;
+      if (!mounted.current || request.current?.generation !== generation) return;
+      if (!validReply(current.current, reply, binding)) { setAiMessage("The room changed. Ask again from your new position."); return; }
+      if (reply.source === "fallback") { setAiMessage(aiFeedback(reply)); return; }
+      setAiMessage(reply.line);
+      if (reply.plan) { setPlan(reply.plan); setPlanSource(reply.source === "cache" ? "Previously interpreted AI suggestion" : "AI suggestion"); setNotice("Read the proposed actions. You can change your wording before approving anything."); }
+      else setAiMessage(reply.line || "Try naming a visible object and what you want to do with it.");
+    } catch {
+      if (mounted.current && request.current?.generation === generation) setAiMessage("The AI could not answer. Try again or choose a prepared example below. You can finish the tutorial without it.");
+    } finally {
+      clearTimeout(timer);
+      if (mounted.current && request.current?.generation === generation) { request.current = null; setAiBusy(false); }
+    }
+  }
+
+  const shownPlan = useMemo(() => plan ?? (run.activePlan ? { ...run.activePlan.plan, steps: run.activePlan.plan.steps.slice(run.activePlan.cursor) } : null), [plan, run.activePlan]);
+  const preview = useMemo(() => shownPlan ? previewPlan(run, shownPlan) : null, [run, shownPlan]);
+  const selectedEntity = entity(run.room, selected ?? undefined);
+  const rescued = !!entity(run.room, "captive")?.freed;
+  const stored = run.relic.maneuvers.length > 0;
+  const witnessedStorm = run.observations.some(o => o.room === run.room.index && o.signature === "storm");
+  const delivered = roomStormReports(run).length > 0;
+  const routeClosed = !entity(run.room, "relay")?.active;
+  const witnessDone = witnessedStorm && (delivered || routeClosed);
+  const attack = lesson === 4 ? run.facts.findLast(f => f.room === 11 && f.actor === "player" && ["ATTACK", "STORM"].includes(f.operation?.verb ?? "")) : null;
+  const busy = !!run.activePlan || preparing;
+  const examples = lesson === 1 ? suggestions(run) : [];
+  const titles = ["A captive needs your help.", "Tell the relic what you want.", "Learning includes mistakes.", "Seen is not the same as reported.", "The boss prepares for what it believes."];
+  const hints = [
+    "Examine the captive and guard. Looking costs no turn. You are the adventurer marked YOU.",
+    "AI turns your words into a proposed sequence of actions. You check the plan and decide whether it happens.",
+    "Keep a successful trick, then see what happens when the relic takes a lesson too literally.",
+    "Try using Storm where a witness can see it. Choose whether the report route stays open.",
+    "This prepared example comes from several rooms of reported Storm attacks. It is separate from your last practice choice.",
+  ];
+
+  return <main className={`${game.root} ${styles.root}`} lang="en" data-testid="mind-tutorial" data-lesson={lesson} data-revision={run.revision} data-finished={finished}>
+    <header className={styles.header}><Link href="/living-dungeon">← The Living Dungeon</Link><span>PLAYABLE TUTORIAL</span><Link href="/living-dungeon">Skip tutorial</Link></header>
+    <div className={styles.intro}><div><p className={styles.eyebrow}>LEARN BY TRYING</p><h1>Your relic. Your decisions.</h1><p>Practice here, then take what you learn into your expedition.</p></div><div className={styles.relic}><RelicPortrait /><p><b>You choose the goal.</b><br />The AI proposes a way.<br />The room follows its rules.</p></div></div>
+    <ol className={styles.progress} aria-label="Tutorial lessons">{LESSONS.map((label, index) => <li key={label} aria-current={index === lesson && !finished ? "step" : undefined} className={index < lesson || finished ? styles.done : ""}><span>{index < lesson || finished ? "✓" : index + 1}</span>{label}</li>)}</ol>
+
+    {finished ? <section className={styles.finish}><p className={styles.eyebrow}>READY TO EXPLORE</p><h2 ref={heading} tabIndex={-1}>What will you let the dungeon learn?</h2><p>You have tried giving a goal, checking a plan, correcting a lesson and choosing what gets reported. In your expedition, those choices are yours.</p><ul><li>Look at the room and choose what you want to achieve.</li><li>Use objects, a learned trick or your own words to make a plan.</li><li>Check the costs and who can see you before acting.</li><li>Notice what the relic learns and what the dungeon hears.</li></ul><Link className={styles.primaryLink} href="/living-dungeon">Enter or resume my expedition →</Link><button onClick={() => { enter(0, startTutorial(), "Select the captive to begin."); setFinished(false); }}>Play the tutorial again</button><p className={styles.small}>Your existing expedition is preserved. Practice actions are not transferred into it.</p></section> : <>
+      <section className={styles.lessonHeading}><p className={styles.eyebrow}>LESSON {lesson + 1} OF {LESSONS.length}</p><h2 ref={heading} tabIndex={-1}>{titles[lesson]}</h2><p>{hints[lesson]}</p></section>
+      <div className={styles.layout}>
+        <section className={styles.scene} aria-label="Practice room">
+          <div className={styles.goal}><b>{lesson < 2 ? "GOAL: FREE THE CAPTIVE" : lesson === 2 ? "GOAL: HELP THE RELIC LEARN" : lesson === 3 ? "GOAL: FOLLOW A REPORT" : "GOAL: TRY A DIFFERENT ATTACK"}</b><span>Health {run.player.hp} · Energy {run.relic.energy}</span></div>
+          <MindBoard run={run} lens selected={selected} plan={shownPlan} preview={preview} onSelect={id => { if (!busy) inspect(id); }} onTile={at => move({ verb: "MOVE", at })} onConnect={() => setNotice("Try one object at a time here. You can combine objects freely in your expedition.")} onKey={event => {
+            const deltas: Record<string, [number, number]> = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] };
+            if (event.key === "Enter" && selected && !busy) { event.preventDefault(); inspect(selected); }
+            if (deltas[event.key]) { event.preventDefault(); if (!event.repeat) { const p = playerEntity(run.room), [dx, dy] = deltas[event.key]; move({ verb: "MOVE", at: { x: p.x + dx, y: p.y + dy } }); } }
+          }} />
+          <p className={styles.notice} role="status">{preparing ? "Preparing the next practice scene…" : notice}</p>
+          {selectedEntity && <p className={styles.object}><b>{entityName(run.room, selectedEntity)}:</b> {OBJECT_HELP[selectedEntity.id] ?? "Use a plan to explore its possibilities."}</p>}
+          <div className={styles.tools}><button disabled={preparing} onClick={restart}>Restart this scene</button><span>Practice only · Your expedition is safe</span></div>
+        </section>
+
+        <section className={styles.controls} aria-label="Your next decision" aria-busy={preparing}>
+          {run.status === "fallen" && <div className={styles.feedback}><h3>You can try again.</h3><p>This is practice. Restart the scene to explore a different choice.</p><button onClick={restart}>Retry this lesson</button></div>}
+          {run.activePlan ? <div className={styles.preview}><p className={styles.eyebrow}>YOUR APPROVED PLAN</p><h3>{run.activePlan.interrupted ? "The plan was interrupted." : "Watch your choice unfold."}</h3><p>{run.activePlan.interrupted ?? `Action ${run.activePlan.cursor + 1} of ${run.activePlan.plan.steps.length}. Other characters get turns too.`}</p>{!run.activePlan.interrupted && <><button onClick={() => setAuto(v => !v)}>{auto ? "Pause the plan" : "Continue the plan"}</button><button disabled={auto} onClick={() => dispatch({ type: "step" })}>Take one step</button></>}<button onClick={() => { setAuto(false); dispatch({ type: "cancel" }); }}>Stop and choose again</button></div>
+          : plan && preview ? <div className={styles.preview}><p className={styles.eyebrow}>{planSource.toUpperCase()} · NOT EXECUTED</p><h3>{plan.name}</h3><p>{preview.steps.length} steps · {preview.energyCost} energy · {preview.healthCost > 0 ? `${preview.healthCost} health lost` : "No health lost"} in this preview</p><ol>{plan.steps.filter(s => s.verb !== "MOVE").map((op, i) => <li key={i}>{describeOperation(run, op)}</li>)}</ol><p>{preview.legal ? worldText(preview.outcome) : preview.reason}</p>{preview.complications.map(line => <p className={styles.small} key={line}>{line}</p>)}<p className={styles.small}>{preview.observations.length ? `May be seen by: ${preview.observations.join(", ")}.` : "No one observes the decisive actions in this preview."}</p><button className={styles.primary} disabled={!preview.legal || preparing} onClick={() => { dispatch({ type: "commit", plan }); setAuto(true); setNotice("You approved this plan. Watch the room; you can pause or stop it."); }}>Approve and act</button><button onClick={() => { cancelAi(); setPlan(null); setNotice("Nothing was executed. You can change the request or choose another approach."); }}>Change my plan</button></div>
+          : <>
+            {lesson === 0 && <><h3>Read the situation</h3><p>The captive needs to get free. The guard is an obstacle. Select them in the room or use these buttons.</p><div className={styles.choices}><button onClick={() => inspect("captive")}>Examine the captive {run.room.inspected.includes("captive") ? "✓" : ""}</button><button onClick={() => inspect("guardian")}>Examine the guard {run.room.inspected.includes("guardian") ? "✓" : ""}</button></div><div className={styles.feedback}><b>A goal for your companion</b><p>Start by teaching: “Help me free the captive without hurting the guard.” This sets a private rule for the relic; it does not execute a rescue.</p></div><button className={styles.primary} disabled={!run.room.inspected.includes("captive") || !run.room.inspected.includes("guardian")} onClick={() => enter(1, transition(current.current, { type: "teach", principle: "no-harm", scope: "always" }), "The relic learned your rule. Now choose how to carry it out.")}>Teach that goal →</button></>}
+
+            {lesson === 1 && !rescued && <><h3>Ask in your own words</h3><p>Point to things that exist in the room. A short sentence is enough. The relic can misunderstand, so read its proposal.</p><p className={styles.small}><b>Your current lesson:</b> Free the captive without hurting the guard.</p><label htmlFor="tutorial-intent">What would you like to try?</label><textarea id="tutorial-intent" value={text} maxLength={AI_TEXT_LIMIT} onChange={event => { if (request.current) cancelAi(); setText(event.target.value); }} placeholder="Put out the light, distract the guard with the bell, and free the captive." /><p className={styles.small}>Your words are sent to OpenAI only when you ask. They are not added to analytics or your saved journal.</p><button className={styles.primary} disabled={!text.trim() || aiBusy || requestCount >= 10 || run.status !== "playing"} onClick={() => void askRelic()}>{aiBusy ? "The relic is thinking…" : "Ask the relic for a plan"}</button><p className={styles.aiMessage} role="status">{aiMessage}</p>{requestCount >= 10 && <p className={styles.small}>This tutorial session has used its 10 AI requests. The prepared examples remain available.</p>}<details className={styles.examples}><summary>Try a prepared example instead</summary><p>These are authored examples. They work without an AI connection.</p>{examples.filter(choice => choice.operations.some(op => op.verb === "RELEASE")).map(choice => <button key={choice.label} onClick={() => showPlan(compilePlan(run, choice.operations, { boundary: choice.boundary, name: choice.label }), "Prepared example")}><b>{choice.label}</b><span>{choice.detail}</span></button>)}</details></>}
+            {lesson === 1 && rescued && <div className={styles.feedback}><h3>You made the rescue happen.</h3><p>Your goal became a checked plan, then real actions. You can keep a successful sequence as a trick the relic can reuse with different objects.</p><button className={styles.primary} disabled={!canSaveManeuver(run)} onClick={() => { const next = transition(current.current, { type: "save-maneuver", name: "My first rescue", boundary: suggestedBoundary(current.current) }); if (next !== current.current) enter(2, next, "Your rescue is remembered. Next, try correcting what the relic learned."); }}>Remember my rescue →</button>{!canSaveManeuver(run) && <p>Try this scene again with a complete rescue plan to practise remembering a trick.</p>}</div>}
+
+            {lesson === 2 && run.room.index < 2 && <><h3>Your first learned trick</h3><p>“{run.relic.maneuvers[0]?.name}” comes from the actions you just performed.</p><p>Next is a prepared misunderstanding in a later practice room. Travel and an intervening rescue are skipped so you can focus on correcting it.</p><button className={styles.primary} disabled={!stored || preparing} onClick={() => void prepare(2, () => correctionScene(current.current), "The relic protected the guard, but left the captive waiting. Look at what it learned.")}>Practise a correction →</button></>}
+            {lesson === 2 && run.room.index === 2 && <><div className={styles.feedback}><p className={styles.eyebrow}>WHAT THE RELIC THINKS</p><h3>{run.relic.misunderstanding ? "“Nobody died. That means I helped.”" : "The captive must actually go free."}</h3><p>{run.relic.misunderstanding ? "The guard has a protective shield, but the captive is still chained. This is a prepared example of a lesson being taken too literally." : "The mistaken shield is gone. The relic now remembers who the rescue is for, and keeps the boundary against harming the guard."}</p></div>{run.relic.misunderstanding ? <button className={styles.primary} onClick={() => { update(correctLesson(current.current)); setNotice("The lesson changed. Teaching the relic did not send a report to the dungeon."); }}>Correct: the captive must go free</button> : <><p>Your lesson is private from the dungeon. It learns through reports, which you will try next.</p><button className={styles.primary} disabled={preparing} onClick={() => void prepare(3, () => witnessScene(current.current), "Prepared witness scene. Try both choices and compare what reaches the dungeon.")}>Meet a witness →</button></>}</>}
+
+            {lesson === 3 && <><h3>Same attack. Different information.</h3><p>Amber tiles show where someone can see you. Violet shows the witness&apos;s route to the report conduit.</p><div className={styles.evidence}><p><b>Witness saw Storm:</b> {witnessedStorm ? "Yes" : "Not yet"}</p><p><b>Report route:</b> {routeClosed ? "Closed" : "Open"}</p><p><b>Storm reached the dungeon:</b> {delivered ? "Yes" : "No"}</p></div>{!witnessedStorm ? <div className={styles.choices}><button onClick={() => showPlan(witnessPlan(run, false))}><b>Let the witness see Storm</b><span>Spend energy on two attacks. Leave the report route open.</span></button><button onClick={() => showPlan(witnessPlan(run, true))}><b>Close the report route first</b><span>Spend extra energy to stop the report, then use the same attacks.</span></button></div> : <><p className={styles.feedback}>{delivered ? "The report arrived. The dungeon has evidence of your Storm attacks. One room alone does not create a boss defense." : routeClosed ? "The witness saw Storm, but the closed route kept that report from the dungeon. Seeing and knowing are different." : "The witness saw Storm. The report has not arrived yet. Let a turn pass and watch its route."}</p>{!witnessDone && <button className={styles.primary} onClick={() => dispatch({ type: "act", operation: { verb: "WAIT" } })}>Let one turn pass</button>}{witnessDone && <><button onClick={restart}>Try the other choice</button><button className={styles.primary} disabled={preparing} onClick={() => void prepare(4, echoScene, "Example expedition: several delivered Storm reports created this Echo's defense.")}>See how a boss learns →</button></>}</>}</>}
+
+            {lesson === 4 && <><h3>It expects lightning.</h3><p>The Echo has a Storm Ward because reports from several rooms described that strategy. The player&apos;s private lessons were not part of those reports.</p><details className={styles.examples}><summary>See the reports behind this defense</summary><ul>{[...new Set(run.reports.filter(r => r.delivered !== null && r.claim === "storm" && !r.intercepted).map(r => r.room + 1))].map(room => <li key={room}>Storm reported from chamber {room}.</li>)}</ul></details>{!attack ? <div className={styles.choices}><button onClick={() => showPlan(echoPlan(run, false))}><b>Use Storm again</b><span>Try the attack the Echo prepared for.</span></button><button onClick={() => showPlan(echoPlan(run, true))}><b>Hide and strike with steel</b><span>Try a different approach. Check its movement and costs.</span></button></div> : <><div className={styles.feedback}><h3>{attack.value} damage dealt</h3><p>{attack.operation?.verb === "STORM" ? "The Storm Ward weakened your lightning. Try the hidden attack to compare." : "The hidden strike used a different opening. The Echo's lightning defense did not protect it from your sword."}</p></div><button onClick={restart}>Compare the other attack</button><button className={styles.primary} onClick={() => { cancelAi(); setAuto(false); setFinished(true); focusLesson(); }}>Finish the tutorial →</button></>}</>}
+          </>}
+        </section>
+      </div>
+      <footer className={styles.footer}>Separate practice scenes · No wallet needed · Leaving or reloading restarts the tutorial · Your expedition save is never changed</footer>
+    </>}
+  </main>;
+}

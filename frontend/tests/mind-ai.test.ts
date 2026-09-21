@@ -4,7 +4,7 @@ import { createRun, transition } from "../app/living-dungeon/mind/engine";
 import { bind } from "../app/living-dungeon/mind/protocol";
 import { envelope } from "../app/living-dungeon/mind/storage";
 import { handleMind, interpretMind, mindAiInternals } from "../app/living-dungeon/mind/ai.server";
-import { validReply, type MindRequest, type SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
+import { validReply, aiFeedback, type MindRequest, type SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
 const run = transition(createRun(8, "ai-tests"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
 const request = (text = "Slukk lyset og få fangen fri."): MindRequest => ({ task: "plan", text, binding: bind(run, "req-1", "gen-1"), save: envelope(run) });
 const http = (body: unknown = request()) => new Request("https://delveworn.app/api/living-dungeon/mind", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -63,4 +63,38 @@ test("a valid reply becomes unusable after movement or superseding generation", 
   const moved = transition(run, { type: "act", operation: { verb: "MOVE", at: { x: 2, y: 5 } } });
   assert.equal(validReply(moved, reply, request().binding), false);
   assert.equal(validReply(run, reply, bind(run, "req-1", "new-generation")), false);
+});
+
+test("AI clarification explains the conflicting goal without claiming a service outage", async () => {
+  mindAiInternals.clearCache();
+  const before = JSON.stringify(run);
+  const explanation = "You asked me to spare the guard, but this attack would hurt it. Try distracting it instead.";
+  const reply = await interpretMind(request(), run, http(), { env, authorize, fetchImpl: async () => Response.json({ output_text: JSON.stringify({ ...semantic, clarification: true, line: explanation }) }) });
+  assert.equal(reply.reason, "clarification");
+  assert.equal(reply.line, explanation);
+  assert.match(aiFeedback(reply), /spare the guard/);
+  assert.doesNotMatch(aiFeedback(reply), /unavailable/i);
+  assert.equal(validReply(run, reply, request().binding), true);
+  assert.equal(JSON.stringify(run), before);
+});
+
+test("a rejected plan returns the engine's reason and never caches it as executable", async () => {
+  mindAiInternals.clearCache();
+  let calls = 0;
+  const output = { ...semantic, steps: [{ verb: "ATTACK", target: "guardian", x: -1, y: -1, signature: "none" }], boundary: "no-harm" };
+  const options = { env, authorize, fetchImpl: async () => { calls++; return Response.json({ output_text: JSON.stringify(output) }); } };
+  const reply = await interpretMind(request(), run, http(), options);
+  assert.equal(reply.reason, "unusable");
+  assert.match(reply.line, /breaks your promise/);
+  assert.match(aiFeedback(reply), /cannot be carried out/);
+  assert.doesNotMatch(aiFeedback(reply), /unavailable/i);
+  await interpretMind(request(), run, http(), options);
+  assert.equal(calls, 2);
+});
+
+test("rate limiting and timeout explain retry while provider errors remain generic", () => {
+  const reply = { source: "fallback" as const, line: "Do not expose internal error text", reason: "limited" };
+  assert.match(aiFeedback(reply), /Wait a minute/);
+  assert.match(aiFeedback({ ...reply, reason: "timeout" }), /took too long/);
+  assert.doesNotMatch(aiFeedback({ ...reply, reason: "provider" }), /internal error/);
 });

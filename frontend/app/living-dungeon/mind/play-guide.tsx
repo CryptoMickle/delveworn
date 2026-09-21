@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import type { Plan, Preview, Run } from "./types";
 import { entity } from "./world";
 import styles from "./mind.module.css";
@@ -74,6 +75,7 @@ export function PlayHelp({ open, onToggle }: { open: boolean; onToggle: (open: b
   return <details id="mind-how-to" className={styles.playHelp} open={open} onToggle={event => onToggle(event.currentTarget.open)}>
     <summary>How to play</summary>
     <div>
+      <p><Link href="/living-dungeon/tutorial">Play the tutorial →</Link> Practise AI requests, corrections and witnesses in separate scenes. Your expedition is preserved.</p>
       <h3>One room. One plan. Who saw it?</h3>
       <ol>
         <li><b>Read the goal above the board.</b>  Your first task is to free the cartographer. You do not need to kill the guard.</li>

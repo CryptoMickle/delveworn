@@ -33,6 +33,10 @@
 .masthead h1 > span { color: var(--gold); }
 .tagline { color: #b9c2a9; font-size: 12px; }
 .tagline em { font-style: normal; color: #889680; }
+.tutorialInvite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; max-width: 1450px; margin: 0 auto 22px; padding: 17px 20px; background: #283b2988; border: 1px solid #a2bf8755; }
+.tutorialInvite b { display: block; color: #dbdfbe; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.tutorialInvite p { font-size: 12px; color: #b3c0a4; }
+.tutorialInvite a { display: inline-flex; align-items: center; padding: 12px 16px; min-height: 44px; background: #bdd2a8; color: #1b291c; border-radius: 3px; font-weight: 600; font-size: 12px; }
 .resources { display: flex; border-left: 1px solid var(--line); margin-bottom: 5px; }
 .resource { padding: 0 17px; min-width: 70px; }
 .resource > span { display: block; font-size: 8px; color: #97a18a; letter-spacing: .15em; }

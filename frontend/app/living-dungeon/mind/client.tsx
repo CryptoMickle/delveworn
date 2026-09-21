@@ -10,7 +10,7 @@ import { traceSources } from "./knowledge";
 import { compilePlan, describeOperation, generalizeManeuver, previewPlan, suggestions, VERB_COPY, availableVerbs, canSaveManeuver, suggestedBoundary } from "./planning";
 import { bind } from "./protocol";
 import { decodeSave, envelope, legacyNotice, persist, SAVE_KEY } from "./storage";
-import { AI_TEXT_LIMIT, validReply, type MindReply, type MindRequest } from "./ai-contract";
+import { AI_TEXT_LIMIT, validReply, aiFeedback, type MindReply, type MindRequest } from "./ai-contract";
 import { distance, entity, playerEntity } from "./world";
 import { MindBoard } from "./board";
 import { ActionArtwork, EntityPortrait, RelicPortrait } from "./art";
@@ -146,7 +146,7 @@ export default function MindBeneathClient() {
       const reply = await response.json() as MindReply;
       if (requestRef.current?.generation !== generation) return;
       if (!runRef.current || !validReply(runRef.current, reply, binding)) { setAiLine("The room changed while I was thinking. Choose a new opening."); return; }
-      setAiLine(reply.source === "fallback" ? "I cannot make sense of the words just now. Try one of the openings in the room." : reply.line);
+      setAiLine(aiFeedback(reply));
       if (reply.teaching) setPendingTeaching(reply.teaching);
       if (reply.plan && reply.source !== "fallback") { setPlan(reply.plan); setConnections(reply.plan.steps.filter(s => s.verb !== "MOVE")); setLens(true); setTab("room"); }
       if (reply.family) await dispatch({ type: "director", family: reply.family });
@@ -210,6 +210,7 @@ export default function MindBeneathClient() {
       <div><p className={styles.eyebrow}>AN INTELLIGENCE WAITS BENEATH YOU</p><h1>The Mind Beneath<span>.</span></h1><p className={styles.tagline}>Teach the relic who you are. <em>Convince the dungeon you are someone else.</em></p></div>
       <div className={styles.resources} aria-label="Your resources"><Resource label="HEALTH" value={`${run.player.hp}/${run.player.maxHp}`} ratio={run.player.hp / run.player.maxHp} /><Resource label="RELIC" value={`${run.relic.energy}`} ratio={run.relic.energy / 20} /><Resource label="POTIONS" value={`${run.player.potions}`} /><Resource label="TRUST" value={`${run.relic.trust}`} /></div>
     </section>
+    <div className={styles.tutorialInvite}><div><b>New to the living dungeon?</b><p>Learn to give the AI a goal, check its plan and choose what the dungeon discovers.</p></div><Link href="/living-dungeon/tutorial">Play the tutorial →</Link></div>
     <nav className={styles.acts} aria-label="The expedition's six acts">{ACTS.map((act, i) => <div key={act} className={Math.min(run.room.act, 5) === i ? styles.currentAct : run.room.act > i ? styles.pastAct : ""}><span>{String(i + 1).padStart(2, "0")}</span><b>{act}</b></div>)}</nav>
     <PlayHelp open={helpOpen} onToggle={open => { setHelpOpen(open); if (open) setAuto(false); }} />
     <div className={styles.layout}>

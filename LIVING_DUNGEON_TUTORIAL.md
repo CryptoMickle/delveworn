@@ -1,0 +1,38 @@
+# Playable Living Dungeon tutorial
+
+Tutorial release, 21 September 2026. Route: `/living-dungeon/tutorial`.
+The Living Dungeon entry and its How to play panel link to it.
+
+## Player journey
+
+1. **Read the room.** Inspect the captive and guard, understand the objective, and give the relic a concrete no-harm goal.
+2. **Ask, check, act.** Describe an intention through the existing AI endpoint, inspect the proposed operations, costs and witnesses, then approve or change the plan. Authored alternatives are explicitly labelled and let the tutorial work without AI availability.
+3. **Teach and correct.** Remember the successful rescue, encounter a labelled, prepared misunderstanding, and correct it. The shield and learning state change through actual engine commands.
+4. **Who saw you?** Compare visible Storm attacks with an open or closed report conduit. Separate observation, route status and successful delivery. Restart the scene to try the other decision.
+5. **Change your strategy.** A separately labelled example expedition has corroborated Storm reports from several rooms. Compare a real Storm attack against its ward with a hidden sword attack. The result displays actual damage from the engine.
+
+The closing screen returns to the player's existing expedition and offers replay.
+Scenes focus on one concept at a time and reuse the existing painted board.
+Movement, plan previews, pause, individual steps and cancellation remain available.
+
+## Boundaries
+
+- The tutorial neither reads nor writes the expedition save. No tutorial progress is persisted; leaving or reloading starts it again. It never transfers example actions, loot or progress into a player's run.
+- Prepared scenes are created with accepted commands and replayable journals. Intervening travel and the separate example expedition are explicitly labelled. A single observed attack does not magically create an Echo defense.
+- The gameplay engine, save version and main expedition rules are unchanged. The tutorial teaches the current prerequisite of giving the relic a principle before acting; the larger proposal for action-first onboarding remains design work.
+- The AI service is called only when the player submits their words. Existing server validation, privacy boundaries and state binding are reused. Tutorial requests have an eight-second client deadline, cancellation and a ten-request session limit. Cached or fallback responses are distinguished from a fresh AI proposal. No response executes a plan automatically.
+- The tutorial explains the difference between AI interpreting intent, the relic's gameplay learning and the dungeon's report-driven adaptation. It does not claim that a live language model controls every character or invents arbitrary game rules.
+
+## Validation
+
+Unit coverage checks both prepared rescue approaches, correction, open/closed report outcomes, replayability and actual Echo damage differences. Browser coverage exercises a complete tutorial with AI unavailable, save preservation, scene restarts, both information choices and both attacks. A mocked AI contract checks preview-before-approval and rejection of a late response after scene restart.
+
+These checks establish implementation behavior. They do not establish that new players understand or enjoy the tutorial. A new live provider call and physical-device testing are not implied by mocked API or browser-emulation checks. Human walkthroughs should observe where players ask for a full solution and whether they can explain their own decisions afterward.
+
+Initial local verification: 389 unit/integration tests passed; all four tutorial browser cases passed across desktop Chromium and small-iPhone WebKit; the production build passed; full lint completed with zero errors and 13 existing warnings outside the tutorial. Desktop and mobile screenshots were visually inspected, and the mobile introduction was tightened before the final browser run.
+
+## AI feedback correction before publication
+
+A user-approved real request returned a valid provider response that could not be materialized as a game plan (`unusable`). The tutorial previously labelled every fallback as unavailable AI. The shared feedback now distinguishes clarification, rule rejection, rate limiting, timeouts and service failure. Clarifications retain the bounded explanation; invalid plans show the actual engine reason. Neither is cached as an executable response. The tutorial also keeps its current no-harm goal visible beside the request field.
+
+The release checks passed with 392 unit/integration tests, a production build and zero lint errors in the changed files. The earlier browser checks remain applicable to the tutorial flow. Production verification and deployment identity are recorded separately after publishing. See [OpenAI's structured-output guidance](https://developers.openai.com/api/docs/guides/structured-outputs) for the provider contract; legal game actions are still determined by Delveworn's own validator.

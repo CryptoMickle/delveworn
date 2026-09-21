@@ -5,6 +5,15 @@ import type { Binding, Family, Operation, Plan, PrincipleId, Run, SaveEnvelope, 
 export type MindRequest = { task: "plan" | "teach" | "director"; text: string; binding: Binding; save: SaveEnvelope };
 export type MindReply = { source: "ai" | "cache" | "fallback"; binding: Binding; plan: Plan | null; teaching: { principle: PrincipleId; scope: Scope } | null; family: Family | null; line: string; reason: string | null; usage: { model: string; input: number; output: number } | null };
 export const AI_TEXT_LIMIT = 400;
+/** Explain game-rule rejection separately from provider availability; never render raw provider errors. */
+export function aiFeedback(reply: Pick<MindReply, "source" | "reason" | "line">): string {
+  if (reply.source !== "fallback") return reply.line;
+  if (reply.reason === "clarification") return `The relic needs a clarification: ${reply.line}`;
+  if (reply.reason === "unusable") return `That plan cannot be carried out: ${reply.line}`;
+  if (reply.reason === "limited") return "The relic needs a short pause. Wait a minute before asking again, or try a prepared plan.";
+  if (reply.reason === "timeout") return "The relic took too long to answer. Try again with a shorter request, or use a prepared plan.";
+  return "AI interpretation is unavailable right now. You can try again or use a prepared plan; prepared plans are examples, not AI replies.";
+}
 export function validReply(run: Run, reply: MindReply, expected: Binding): boolean {
   if (!reply || !["ai", "cache", "fallback"].includes(reply.source) || !currentBinding(run, reply.binding, expected)) return false;
   if (reply.teaching && (!Object.hasOwn(PRINCIPLES, reply.teaching.principle) || !["always", "innocent-at-risk", "no-one-else-hurt", "suspicious-offer"].includes(reply.teaching.scope))) return false;
