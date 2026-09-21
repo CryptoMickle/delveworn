@@ -131,7 +131,7 @@ function authoredSuggestions(run: Run): { label: string; detail: string; operati
   return [
     { label: "Create a hidden opening", detail: "Extinguish the light, distract the guard, free the captive.", operations: [...(run.room.light ? [{ verb: "EXTINGUISH_LIGHT" as const, target: "light" }] : []), { verb: "DISTRACT", target: boss && run.room.components.some(c => c.id === "echo-snare") ? "resonator" : "distraction" }, { verb: "HIDE" }, { verb: "RELEASE", target: "captive" }], boundary: "no-harm" },
     { label: "Let them see Storm", detail: "Spend 4 energy on a visible pattern. Keep another way hidden.", operations: [{ verb: "STORM", target: "guardian" }], boundary: "none" },
-    { label: boss ? "Strike the blind side" : "Protect before you attack", detail: boss ? "Hide. Attack what the ward overlooks." : "Reach the captive and protect them.", operations: boss ? [...(run.room.light ? [{ verb: "EXTINGUISH_LIGHT" as const, target: "light" }] : []), { verb: "HIDE" }, { verb: "ATTACK", target: "guardian" }] : [{ verb: "PROTECT", target: "captive" }, { verb: "RELEASE", target: "captive" }], boundary: boss ? "none" : "free-target" },
+    { label: boss ? "Strike the blind side" : "Protect and free the captive", detail: boss ? "Hide. Attack what the ward overlooks." : "Shield the captive, then release them.", operations: boss ? [...(run.room.light ? [{ verb: "EXTINGUISH_LIGHT" as const, target: "light" }] : []), { verb: "HIDE" }, { verb: "ATTACK", target: "guardian" }] : [{ verb: "PROTECT", target: "captive" }, { verb: "RELEASE", target: "captive" }], boundary: boss ? "none" : "free-target" },
   ];
 }
 
