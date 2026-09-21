@@ -1,0 +1,16 @@
+.resources { margin: 18px 0; }
+.resources .caption { margin: 0 0 9px; color: #b5c5a7; font-size: 10px; letter-spacing: .09em; }
+.card { padding: 13px 14px; border: 1px solid #99b48735; background: #101e1770; margin-bottom: 9px; }
+.heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; color: #e0e7ce; }
+.heading > b { font-size: 13px; font-weight: 500; }
+.heading > span { font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.heading strong { color: #d3e6b7; font-weight: 600; }
+.heading small { font-size: 12px; color: #b5c5a7; }
+.resources .effect { margin: 7px 0; font-size: 13px; color: #dde3cb; line-height: 1.5; }
+.resources .meaning { margin: 0; font-size: 12px; color: #b5c5a7; line-height: 1.5; }
+.resources .changes { list-style: none; margin: 8px 0; padding: 0; border-top: 1px solid #99b48725; }
+.resources .changes li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-top: 7px; margin: 0; font-size: 12px; line-height: 1.5; color: #c7d4b9; }
+.changes b { white-space: nowrap; font-weight: 500; }
+.recovery { font-size: 12px; color: #b5c5a7; }
+.recovery summary { cursor: pointer; padding: 6px 0; }
+.resources .recovery p { margin: 6px 0; line-height: 1.6; font-size: 12px; }
