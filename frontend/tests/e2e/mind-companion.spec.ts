@@ -73,3 +73,19 @@ test("failed and late reflections never teach a lesson or replace a newer action
   await expect(page.getByRole("region", { name: "What Rook makes of your choices" })).toContainText("cannot reach me");
   await expect(page.getByLabel("What I meant")).not.toBeVisible();
 });
+
+test("an AI failure cannot relabel an existing manual preview as an AI proposal", async ({ page }) => {
+  await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: SAVE_KEY, value: rescuedSave() });
+  await page.route("**/api/living-dungeon/mind", async route => {
+    const request = route.request().postDataJSON();
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "fallback", binding: request.binding, plan: null, teaching: null, family: null, line: "No generated answer.", reason: "unavailable", usage: null }) });
+  });
+  await page.goto("/living-dungeon");
+  await page.getByRole("button", { name: "Go to the stairs →", exact: true }).click();
+  await page.getByText("Make your own plan with Rook", { exact: true }).click();
+  await page.getByLabel("What are you trying to do?").fill("Walk to the stairs.");
+  await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
+  await expect(page.getByText(/AI interpretation is unavailable right now/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Execute the plan →", exact: true })).toBeEnabled();
+  await expect(page.getByText("ROOK’S AI PROPOSAL", { exact: true })).not.toBeVisible();
+});

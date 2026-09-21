@@ -37,6 +37,7 @@ export default function MindBeneathClient() {
   const [auto, setAuto] = useState(false), [notice, setNotice] = useState("");
   const [pendingTeaching, setPendingTeaching] = useState<{ principle: PrincipleId; scope: Scope } | null>(null);
   const [text, setText] = useState(""), [aiBusy, setAiBusy] = useState(false), [aiLine, setAiLine] = useState("");
+  const [aiPlanLine, setAiPlanLine] = useState("");
   const [reflection, setReflection] = useState<ReflectionProposal | null>(null);
   const [aiTask, setAiTask] = useState<MindRequest["task"] | null>(null);
   const [maneuverName, setManeuverName] = useState("Quiet Mercy"), [sound, setSound] = useState(false);
@@ -84,7 +85,7 @@ export default function MindBeneathClient() {
 
   const cancelAi = useCallback(() => {
     requestRef.current?.controller.abort(); requestRef.current = null;
-    setAiBusy(false); setAiLine(""); setReflection(null); setAiTask(null);
+    setAiBusy(false); setAiLine(""); setReflection(null); setAiTask(null); setAiPlanLine("");
   }, []);
 
   const dispatch = useCallback(async (command: Command) => {
@@ -162,7 +163,7 @@ export default function MindBeneathClient() {
     if (!current || current.status !== "playing" || aiBusy || !!aiRequestBlock(current, calls.current) || !input.trim() && task !== "director") return;
     calls.current++; setCallCount(calls.current); requestRef.current?.controller.abort();
     const controller = new AbortController(), generation = crypto.randomUUID(), binding = bind(current, crypto.randomUUID(), generation);
-    requestRef.current = { controller, generation }; setAiBusy(true); setAiLine(""); setReflection(null); setAiTask(task);
+    requestRef.current = { controller, generation }; setAiBusy(true); setAiLine(""); setReflection(null); setAiTask(task); setAiPlanLine("");
     const timeout = setTimeout(() => controller.abort(), AI_CLIENT_TIMEOUT_MS);
     try {
       const response = await fetch("/api/living-dungeon/mind", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ task, text: input.trim(), binding, save: envelope(current) } satisfies MindRequest) });
@@ -175,7 +176,7 @@ export default function MindBeneathClient() {
         if (task === "reflect") setReflection({ teaching: reply.teaching, line: reply.line, requestId: binding.requestId });
         else setPendingTeaching(reply.teaching);
       }
-      if (reply.plan && reply.source !== "fallback") { setPlan(reply.plan); setConnections(reply.plan.intentions ?? reply.plan.steps); setAuto(false); setTab("room"); }
+      if (reply.plan && reply.source !== "fallback") { setAiPlanLine(reply.line); setPlan(reply.plan); setConnections(reply.plan.intentions ?? reply.plan.steps); setAuto(false); setTab("room"); }
       if (reply.family) await dispatch({ type: "director", family: reply.family });
       if (reply.source !== "fallback" && (reply.plan || reply.teaching)) setText("");
     } catch { if (mounted.current && requestRef.current?.generation === generation) setAiLine("The words cannot reach me just now. The room and its visible possibilities still work."); }
@@ -287,7 +288,7 @@ export default function MindBeneathClient() {
           <div className={styles.tabs} role="tablist" aria-label="Knowledge"><button role="tab" aria-selected={tab === "room"} onClick={() => setTab("room")}>Possibilities</button><button role="tab" aria-selected={tab === "relic"} onClick={() => setTab("relic")}>Rook</button><button role="tab" aria-selected={tab === "memory"} onClick={() => setTab("memory")}>Traces</button></div>
           {tab === "room" && <section className={styles.panel}>
             {run.activePlan ? <div className={styles.activePlan}><p className={styles.eyebrow}>{run.activePlan.interrupted ? "INTERRUPTED" : "PLAN IN MOTION"}</p><h3>{run.activePlan.plan.name}</h3><p>{run.activePlan.interrupted ? worldText(run.activePlan.interrupted) : `Step ${run.activePlan.cursor + 1} of ${run.activePlan.plan.steps.length}`}</p><div className={styles.buttonRow}><button className={styles.primary} disabled={!!run.activePlan.interrupted} onClick={() => { setAuto(false); void dispatch({ type: "step" }); }}>Next step →</button><button onClick={() => setAuto(v => !v)} disabled={!!run.activePlan.interrupted}>{auto ? "Pause here" : "Continue here"}</button></div><button className={styles.textButton} onClick={() => { setAuto(false); void dispatch({ type: "cancel" }); }}>Stop and improvise</button></div>
-              : plan && preview ? <div className={styles.planCard}><p className={styles.eyebrow}>A POSSIBLE FUTURE</p><h3>{plan.name}</h3>{aiTask === "plan" && aiLine && <div className={styles.consequence}><span className={styles.eyebrow}>ROOK’S AI PROPOSAL</span><p>{worldText(aiLine)}</p></div>}<p>{plan.steps.filter(s => s.verb !== "OBSERVE").length} turns, including walking.</p><ResourcePreview run={run} preview={preview} compact /><ol className={styles.planSteps}>{(plan.intentions ?? plan.steps).map((step, i) => !plan.intentions && step.verb === "MOVE" ? null : <li key={i}><span>{describeOperation(run, step)}</span><button aria-label={`Remove step ${i + 1}`} onClick={() => { const desired = (plan.intentions ?? plan.steps).filter((_, j) => i !== j); choosePlan(desired, plan.boundary, plan.name); }}>×</button></li>)}</ol><details className={styles.why}><summary>Show movement · {plan.steps.filter(s => s.verb === "MOVE").length}  tiles</summary><ol>{plan.steps.map((step, i) => <li key={i}>{describeOperation(run, step)}</li>)}</ol></details><p className={preview.legal ? styles.consequence : styles.warning}>{worldText(preview.legal ? preview.outcome : preview.reason ?? "")}</p><p className={styles.audience}><span>SOMEONE MAY OBSERVE</span>{preview.observations.length ? preview.observations.join(", ") : "No one sees the decisive actions."}</p>{preview.complications.length > 0 && <details className={styles.why}><summary>Possible consequence</summary>{preview.complications.map(c => <p key={c}>{worldText(c)}</p>)}</details>}<div className={styles.buttonRow}><button className={styles.primary} disabled={!preview.legal} onClick={() => { void dispatch({ type: "commit", plan }); setAuto(true); focusBoard(); }}>Execute the plan →</button><button onClick={() => { setPlan(null); setConnections([]); }}>Change</button></div></div>
+              : plan && preview ? <div className={styles.planCard}><p className={styles.eyebrow}>A POSSIBLE FUTURE</p><h3>{plan.name}</h3>{aiPlanLine && <div className={styles.consequence}><span className={styles.eyebrow}>ROOK’S AI PROPOSAL</span><p>{worldText(aiPlanLine)}</p></div>}<p>{plan.steps.filter(s => s.verb !== "OBSERVE").length} turns, including walking.</p><ResourcePreview run={run} preview={preview} compact /><ol className={styles.planSteps}>{(plan.intentions ?? plan.steps).map((step, i) => !plan.intentions && step.verb === "MOVE" ? null : <li key={i}><span>{describeOperation(run, step)}</span><button aria-label={`Remove step ${i + 1}`} onClick={() => { const desired = (plan.intentions ?? plan.steps).filter((_, j) => i !== j); choosePlan(desired, plan.boundary, plan.name); }}>×</button></li>)}</ol><details className={styles.why}><summary>Show movement · {plan.steps.filter(s => s.verb === "MOVE").length}  tiles</summary><ol>{plan.steps.map((step, i) => <li key={i}>{describeOperation(run, step)}</li>)}</ol></details><p className={preview.legal ? styles.consequence : styles.warning}>{worldText(preview.legal ? preview.outcome : preview.reason ?? "")}</p><p className={styles.audience}><span>SOMEONE MAY OBSERVE</span>{preview.observations.length ? preview.observations.join(", ") : "No one sees the decisive actions."}</p>{preview.complications.length > 0 && <details className={styles.why}><summary>Possible consequence</summary>{preview.complications.map(c => <p key={c}>{worldText(c)}</p>)}</details>}<div className={styles.buttonRow}><button className={styles.primary} disabled={!preview.legal} onClick={() => { void dispatch({ type: "commit", plan }); setAuto(true); focusBoard(); }}>Execute the plan →</button><button onClick={() => { setPlan(null); setConnections([]); }}>Change</button></div></div>
               : <><DecisionStart run={run} onPlan={operations => choosePlan(operations)} onInspect={id => { setSelected(id); direct({ verb: "OBSERVE", target: id }); requestAnimationFrame(() => document.getElementById("mind-object-inspector")?.scrollIntoView({ block: "center" })); }} />
                 <details className={styles.why}><summary>Need an example? Compare complete plans</summary>
                   <RescueComparisons run={run} onPlan={showLearnedPlan} />
