@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:77091) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-companion.spec.ts:15:5 › Rook's AI interpretation is corrected, saved and used in the next room without auto-executing (8.2s)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-companion.spec.ts:56:5 › failed and late reflections never teach a lesson or replace a newer action (1.4s)
+  ✓  3 [desktop-chromium] › tests/e2e/mind-companion.spec.ts:77:5 › an AI failure cannot relabel an existing manual preview as an AI proposal (1.2s)
+(node:77153) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/mind-companion.spec.ts:15:5 › Rook's AI interpretation is corrected, saved and used in the next room without auto-executing (7.8s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/mind-companion.spec.ts:56:5 › failed and late reflections never teach a lesson or replace a newer action (1.4s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/mind-companion.spec.ts:77:5 › an AI failure cannot relabel an existing manual preview as an AI proposal (1.1s)
+
+  6 passed (23.4s)

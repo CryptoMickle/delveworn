@@ -1,0 +1,68 @@
+[
+  {
+    "task": "reflect",
+    "chamber": 1,
+    "text": "Look at our actual latest rescue. What do you think mattered to me? Propose one tentative lesson and its scope for me to confirm or correct. An action alone does not prove my motive.",
+    "status": 200,
+    "source": "ai",
+    "reason": null,
+    "line": "I think Milo’s safety mattered: protect innocents at risk. Is that right?",
+    "teaching": {
+      "principle": "protect",
+      "scope": "innocent-at-risk"
+    },
+    "latencyMs": 3576,
+    "usage": {
+      "model": "gpt-5.6-terra",
+      "input": 1692,
+      "output": 62
+    }
+  },
+  {
+    "task": "plan",
+    "chamber": 2,
+    "text": "Help me free this room's captive. Use our actual past experience and my confirmed rules, including my latest corrections. Adapt to this room instead of copying the old route. Briefly say which lesson affects your proposal.",
+    "status": 200,
+    "source": "ai",
+    "reason": null,
+    "line": "Your correction puts Kevin first; darkness and the valve may free him without harming Brutus.",
+    "teaching": null,
+    "operations": [
+      {
+        "verb": "EXTINGUISH_LIGHT",
+        "target": "light",
+        "signature": "cunning"
+      },
+      {
+        "verb": "DISTRACT",
+        "target": "distraction",
+        "signature": "cunning"
+      },
+      {
+        "verb": "RELEASE",
+        "target": "captive",
+        "signature": "mercy"
+      }
+    ],
+    "latencyMs": 4432,
+    "usage": {
+      "model": "gpt-5.6-terra",
+      "input": 1866,
+      "output": 258
+    }
+  },
+  {
+    "executed": true,
+    "turn": 12,
+    "health": 40,
+    "energy": 18,
+    "replayMatches": true,
+    "privateCorrections": [
+      {
+        "id": "night-companion-isolated:f13",
+        "chamber": 1,
+        "text": "Corrected: Protect the innocent before me. Applies: innocent-at-risk."
+      }
+    ]
+  }
+]
