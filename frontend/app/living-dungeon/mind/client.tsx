@@ -14,6 +14,7 @@ import { AI_TEXT_LIMIT, AI_CLIENT_TIMEOUT_MS, aiRequestBlock, validReply, aiFeed
 import { distance, entity, playerEntity } from "./world";
 import { MindBoard, MindInspection } from "./board";
 import { DecisionStart, RescueComparisons, RescueFollowUp, ReportTrail } from "./decision-panel";
+import { CompanionReflection, type ReflectionProposal } from "./companion-reflection";
 import { rescueName, captiveLabel } from "./decisions";
 import { ResourcePreview } from "./resource-preview";
 import { ActionArtwork, KevinPortrait, RookPortrait } from "./art";
@@ -36,6 +37,8 @@ export default function MindBeneathClient() {
   const [auto, setAuto] = useState(false), [notice, setNotice] = useState("");
   const [pendingTeaching, setPendingTeaching] = useState<{ principle: PrincipleId; scope: Scope } | null>(null);
   const [text, setText] = useState(""), [aiBusy, setAiBusy] = useState(false), [aiLine, setAiLine] = useState("");
+  const [reflection, setReflection] = useState<ReflectionProposal | null>(null);
+  const [aiTask, setAiTask] = useState<MindRequest["task"] | null>(null);
   const [maneuverName, setManeuverName] = useState("Quiet Mercy"), [sound, setSound] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Loading your memory …"), [rawLessons, setRawLessons] = useState(false);
   const boardAnchor = useRef<HTMLDivElement>(null);
@@ -81,7 +84,7 @@ export default function MindBeneathClient() {
 
   const cancelAi = useCallback(() => {
     requestRef.current?.controller.abort(); requestRef.current = null;
-    setAiBusy(false); setAiLine("");
+    setAiBusy(false); setAiLine(""); setReflection(null); setAiTask(null);
   }, []);
 
   const dispatch = useCallback(async (command: Command) => {
@@ -154,21 +157,24 @@ export default function MindBeneathClient() {
   }, [direct, selected, cancelAi]);
   useEffect(() => { window.addEventListener("keydown", handleKey); return () => window.removeEventListener("keydown", handleKey); }, [handleKey]);
 
-  const askRelic = async (task: MindRequest["task"]) => {
+  const askRelic = async (task: MindRequest["task"], input = text) => {
     const current = runRef.current;
-    if (!current || current.status !== "playing" || aiBusy || !!aiRequestBlock(current, calls.current) || !text.trim() && task !== "director") return;
+    if (!current || current.status !== "playing" || aiBusy || !!aiRequestBlock(current, calls.current) || !input.trim() && task !== "director") return;
     calls.current++; setCallCount(calls.current); requestRef.current?.controller.abort();
     const controller = new AbortController(), generation = crypto.randomUUID(), binding = bind(current, crypto.randomUUID(), generation);
-    requestRef.current = { controller, generation }; setAiBusy(true); setAiLine("");
+    requestRef.current = { controller, generation }; setAiBusy(true); setAiLine(""); setReflection(null); setAiTask(task);
     const timeout = setTimeout(() => controller.abort(), AI_CLIENT_TIMEOUT_MS);
     try {
-      const response = await fetch("/api/living-dungeon/mind", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ task, text: text.trim(), binding, save: envelope(current) } satisfies MindRequest) });
+      const response = await fetch("/api/living-dungeon/mind", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ task, text: input.trim(), binding, save: envelope(current) } satisfies MindRequest) });
       if (!response.ok) throw new Error("unavailable");
       const reply = await response.json() as MindReply;
       if (requestRef.current?.generation !== generation) return;
       if (!runRef.current || !validReply(runRef.current, reply, binding)) { setAiLine("The room changed while I was thinking. Choose a new opening."); return; }
       setAiLine(aiFeedback(reply));
-      if (reply.teaching) setPendingTeaching(reply.teaching);
+      if (reply.teaching && reply.source !== "fallback") {
+        if (task === "reflect") setReflection({ teaching: reply.teaching, line: reply.line, requestId: binding.requestId });
+        else setPendingTeaching(reply.teaching);
+      }
       if (reply.plan && reply.source !== "fallback") { setPlan(reply.plan); setConnections(reply.plan.intentions ?? reply.plan.steps); setAuto(false); setTab("room"); }
       if (reply.family) await dispatch({ type: "director", family: reply.family });
       if (reply.source !== "fallback" && (reply.plan || reply.teaching)) setText("");
@@ -275,12 +281,13 @@ export default function MindBeneathClient() {
         <div className={styles.relicCard} key={`${run.relic.stage}-${run.chills.understood ?? ""}`}><div className={styles.relicTop}><RookPortrait /><div><span className={styles.eyebrow}>ROOK · YOUR FAIRY COMPANION</span><span className={styles.relicStage}>{STAGES[run.relic.stage]}</span></div><span className={styles.privateBadge}>PRIVATE</span></div><blockquote>“{worldText(run.relic.line)}”</blockquote>
           {run.relic.pendingChoice && <div className={styles.choice}><p>Rook turns towards {run.relic.pendingChoice.protect ? "the captive" : "you"}. She will act on the next turn.</p><small>{run.relic.energy < 2 ? "Rook has too little energy to act." : run.relic.pendingChoice.protect && run.relic.energy >= 3 ? `You lose ${Math.min(4, run.player.hp)} health. Rook spends 3 energy protecting the captive.${run.player.hp <= 4 ? " This will make you fall." : ""}` : "Rook spends 2 energy shielding you."}</small><button disabled={run.relic.energy < 4 || run.relic.trust < 1} onClick={() => void dispatch({ type: "override" })}>Override · 4 energy + 1 trust</button><Why run={run} sources={run.relic.pendingChoice.sources} /></div>}
           <RescueFollowUp run={run} canRemember={canRemember} onRemember={() => void dispatch({ type: "save-maneuver", name: rescueName(run), boundary: suggestedBoundary(run) })} onReuse={maneuver => showLearnedPlan(generalizeManeuver(run, maneuver))} onCorrect={(id, boundary) => void dispatch({ type: "correct-maneuver", id, boundary })} />
+          <CompanionReflection run={run} busy={aiBusy} blocked={aiRequestBlock(run, callCount)} feedback={aiTask === "reflect" ? aiLine : ""} proposal={reflection} onAsk={(task, input) => void askRelic(task, input)} onConfirm={(principle, scope) => void dispatch({ type: run.relic.principles.some(p => p.id === principle) ? "correct" : "teach", principle, scope })} onDismiss={cancelAi} />
         </div>
         {run.relic.principles.length > 0 && <>
           <div className={styles.tabs} role="tablist" aria-label="Knowledge"><button role="tab" aria-selected={tab === "room"} onClick={() => setTab("room")}>Possibilities</button><button role="tab" aria-selected={tab === "relic"} onClick={() => setTab("relic")}>Rook</button><button role="tab" aria-selected={tab === "memory"} onClick={() => setTab("memory")}>Traces</button></div>
           {tab === "room" && <section className={styles.panel}>
             {run.activePlan ? <div className={styles.activePlan}><p className={styles.eyebrow}>{run.activePlan.interrupted ? "INTERRUPTED" : "PLAN IN MOTION"}</p><h3>{run.activePlan.plan.name}</h3><p>{run.activePlan.interrupted ? worldText(run.activePlan.interrupted) : `Step ${run.activePlan.cursor + 1} of ${run.activePlan.plan.steps.length}`}</p><div className={styles.buttonRow}><button className={styles.primary} disabled={!!run.activePlan.interrupted} onClick={() => { setAuto(false); void dispatch({ type: "step" }); }}>Next step →</button><button onClick={() => setAuto(v => !v)} disabled={!!run.activePlan.interrupted}>{auto ? "Pause here" : "Continue here"}</button></div><button className={styles.textButton} onClick={() => { setAuto(false); void dispatch({ type: "cancel" }); }}>Stop and improvise</button></div>
-              : plan && preview ? <div className={styles.planCard}><p className={styles.eyebrow}>A POSSIBLE FUTURE</p><h3>{plan.name}</h3><p>{plan.steps.filter(s => s.verb !== "OBSERVE").length} turns, including walking.</p><ResourcePreview run={run} preview={preview} compact /><ol className={styles.planSteps}>{(plan.intentions ?? plan.steps).map((step, i) => !plan.intentions && step.verb === "MOVE" ? null : <li key={i}><span>{describeOperation(run, step)}</span><button aria-label={`Remove step ${i + 1}`} onClick={() => { const desired = (plan.intentions ?? plan.steps).filter((_, j) => i !== j); choosePlan(desired, plan.boundary, plan.name); }}>×</button></li>)}</ol><details className={styles.why}><summary>Show movement · {plan.steps.filter(s => s.verb === "MOVE").length}  tiles</summary><ol>{plan.steps.map((step, i) => <li key={i}>{describeOperation(run, step)}</li>)}</ol></details><p className={preview.legal ? styles.consequence : styles.warning}>{worldText(preview.legal ? preview.outcome : preview.reason ?? "")}</p><p className={styles.audience}><span>SOMEONE MAY OBSERVE</span>{preview.observations.length ? preview.observations.join(", ") : "No one sees the decisive actions."}</p>{preview.complications.length > 0 && <details className={styles.why}><summary>Possible consequence</summary>{preview.complications.map(c => <p key={c}>{worldText(c)}</p>)}</details>}<div className={styles.buttonRow}><button className={styles.primary} disabled={!preview.legal} onClick={() => { void dispatch({ type: "commit", plan }); setAuto(true); focusBoard(); }}>Execute the plan →</button><button onClick={() => { setPlan(null); setConnections([]); }}>Change</button></div></div>
+              : plan && preview ? <div className={styles.planCard}><p className={styles.eyebrow}>A POSSIBLE FUTURE</p><h3>{plan.name}</h3>{aiTask === "plan" && aiLine && <div className={styles.consequence}><span className={styles.eyebrow}>ROOK’S AI PROPOSAL</span><p>{worldText(aiLine)}</p></div>}<p>{plan.steps.filter(s => s.verb !== "OBSERVE").length} turns, including walking.</p><ResourcePreview run={run} preview={preview} compact /><ol className={styles.planSteps}>{(plan.intentions ?? plan.steps).map((step, i) => !plan.intentions && step.verb === "MOVE" ? null : <li key={i}><span>{describeOperation(run, step)}</span><button aria-label={`Remove step ${i + 1}`} onClick={() => { const desired = (plan.intentions ?? plan.steps).filter((_, j) => i !== j); choosePlan(desired, plan.boundary, plan.name); }}>×</button></li>)}</ol><details className={styles.why}><summary>Show movement · {plan.steps.filter(s => s.verb === "MOVE").length}  tiles</summary><ol>{plan.steps.map((step, i) => <li key={i}>{describeOperation(run, step)}</li>)}</ol></details><p className={preview.legal ? styles.consequence : styles.warning}>{worldText(preview.legal ? preview.outcome : preview.reason ?? "")}</p><p className={styles.audience}><span>SOMEONE MAY OBSERVE</span>{preview.observations.length ? preview.observations.join(", ") : "No one sees the decisive actions."}</p>{preview.complications.length > 0 && <details className={styles.why}><summary>Possible consequence</summary>{preview.complications.map(c => <p key={c}>{worldText(c)}</p>)}</details>}<div className={styles.buttonRow}><button className={styles.primary} disabled={!preview.legal} onClick={() => { void dispatch({ type: "commit", plan }); setAuto(true); focusBoard(); }}>Execute the plan →</button><button onClick={() => { setPlan(null); setConnections([]); }}>Change</button></div></div>
               : <><DecisionStart run={run} onPlan={operations => choosePlan(operations)} onInspect={id => { setSelected(id); direct({ verb: "OBSERVE", target: id }); requestAnimationFrame(() => document.getElementById("mind-object-inspector")?.scrollIntoView({ block: "center" })); }} />
                 <details className={styles.why}><summary>Need an example? Compare complete plans</summary>
                   <RescueComparisons run={run} onPlan={showLearnedPlan} />

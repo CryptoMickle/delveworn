@@ -18,3 +18,17 @@
 .trail li { display: grid; gap: 5px; font-size: 14px; line-height: 1.5; }
 .trail li span { color: #bdc8b2; }
 .start button:focus-visible, .comparisons button:focus-visible, .memory button:focus-visible, .memory select:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }
+
+.reflection { border-top: 1px solid #c4d0a32c; margin-top: 20px; padding-top: 20px; }
+.reflection h3 { font-size: 22px; margin: 8px 0; }
+.reflection details { margin: 12px 0 18px; font-size: 14px; }
+.reflection summary { cursor: pointer; padding: 8px 0; }
+.reflection ul { padding-left: 20px; display: grid; gap: 12px; }
+.reflection small { display: block; margin-top: 14px; font-size: 12px; line-height: 1.6; color: #aebca5; }
+.reflection button { display: block; width: 100%; padding: 13px; margin-top: 10px; min-height: 44px; white-space: normal; text-align: left; }
+.reflection button:disabled { opacity: .55; cursor: wait; }
+.reflectionReview { background: #b6d3a20b; border-left: 2px solid #bfd3a6; padding: 16px; margin-top: 16px; }
+.reflectionReview blockquote { margin: 12px 0; }
+.reflectionReview label { display: grid; gap: 8px; margin: 16px 0; font-size: 14px; }
+.reflectionReview select { min-width: 0; width: 100%; max-width: 100%; background: #102018; color: #e5ebd8; padding: 12px 8px; border: 1px solid #c4d0a344; font-size: 16px; }
+.reflection button:focus-visible, .reflection select:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }

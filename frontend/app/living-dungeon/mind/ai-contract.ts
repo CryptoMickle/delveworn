@@ -3,7 +3,7 @@ import { PRINCIPLES } from "./catalogue";
 import { currentBinding, isOperation } from "./protocol";
 import type { Binding, Family, Operation, Plan, PrincipleId, Run, SaveEnvelope, Scope } from "./types";
 
-export type MindRequest = { task: "plan" | "teach" | "director"; text: string; binding: Binding; save: SaveEnvelope };
+export type MindRequest = { task: "plan" | "teach" | "reflect" | "director"; text: string; binding: Binding; save: SaveEnvelope };
 export type MindReply = { source: "ai" | "cache" | "fallback"; binding: Binding; plan: Plan | null; teaching: { principle: PrincipleId; scope: Scope } | null; family: Family | null; line: string; reason: string | null; usage: { model: string; input: number; output: number } | null };
 export const AI_TEXT_LIMIT = 400;
 export const AI_SESSION_LIMIT = 40;
