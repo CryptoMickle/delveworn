@@ -1,0 +1,80 @@
+- main:
+  - link "← The Living Dungeon":
+    - /url: /living-dungeon
+  - generic: PLAYABLE TUTORIAL
+  - link "Skip tutorial":
+    - /url: /living-dungeon
+  - paragraph: LEARN BY TRYING
+  - heading "Your companion. Your decisions." [level=1]
+  - paragraph: Meet Rook, your fairy companion. Practise making plans together, then return to your expedition.
+  - img "Rook, your fairy companion"
+  - paragraph:
+    - text: You choose the goal.
+    - text: Rook proposes a way.
+    - text: The room follows its rules.
+  - list "Tutorial lessons":
+    - generic: ✓
+    - text: Read the room
+    - generic: "2"
+    - text: Ask, check, act
+    - generic: "3"
+    - text: Teach and correct
+    - generic: "4"
+    - text: Who saw you?
+    - generic: "5"
+    - text: Change your strategy
+  - paragraph: LESSON 2 OF 5
+  - heading "Tell Rook what you want." [level=2]
+  - paragraph: AI turns your words into a proposed sequence of actions. You check the plan and decide whether it happens.
+  - region "Practice room":
+    - generic: "GOAL: FREE MILO"
+    - generic: "You: 40/40 health · Rook: 14 energy"
+    - generic: ▱ CHAMBER 1
+    - generic: DARK · TURN 12
+    - group "Dungeon floor. Use WASD or arrow keys to move. Enter examines the selected object.":
+      - button "The Report Conduit"
+      - generic: RELAY
+      - button "You"
+      - img "Rook, your fairy companion"
+      - generic: YOU
+      - button "Milo Wrongturn · Cartographer, free"
+      - generic: MILO
+      - generic: FREE
+      - button "Gary · Goblin"
+      - generic: GARY
+      - generic: GOBLIN
+      - button "The Blind Alcove"
+      - generic: COVER
+      - button "The Tithe Bell"
+      - generic: SOUND
+      - button "An Unused Witness Seal"
+      - generic: SEAL
+      - button "The Stairs Below"
+      - generic: EXIT
+    - generic "Map key":
+      - generic: "Amber: witnesses can see you here"
+    - text: Inspect a character or object
+    - combobox "Inspect a character or object":
+      - option "Choose something in this room" [disabled] [selected]
+      - option "You"
+      - option "Gary · Goblin"
+      - option "Milo Wrongturn · Cartographer · free"
+      - option "The Tithe Bell"
+      - option "The Watch Lantern"
+      - option "The Report Conduit"
+      - option "The Stairs Below"
+      - option "The Blind Alcove"
+      - option "An Unused Witness Seal"
+    - generic: Not hidden · Click the floor to preview movement. Tab to a figure, then Enter to inspect.
+    - generic: Select something in the room
+    - generic: ◉ Sightlines are visible
+    - status: Freed Milo Wrongturn · Cartographer.
+    - button "Restart this scene"
+    - generic: Practice only · Your expedition is safe
+  - region "Your next decision":
+    - heading "Milo is free." [level=3]
+    - paragraph: “Thank you. I’m marking this room ‘avoid’.”
+    - paragraph: Your goal became a checked plan, then real actions. You can keep a successful sequence as a trick Rook can reuse with different objects.
+    - button "Remember my rescue →"
+  - generic: Separate practice scenes · No wallet needed · Leaving or reloading restarts the tutorial · Your expedition save is never changed
+- alert

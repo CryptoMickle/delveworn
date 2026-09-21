@@ -2,7 +2,8 @@
 
 **Dato:** 21. september 2026  
 **Grunnlag:** `d80933b` på `codex/mind-beneath`  
-**Status:** LD-01–18 er rettet og kontrollert i versjon `e767e81`. Klar for publisering; avventer eksplisitt godkjenning etter automatisk avslag. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.  
+**Status:** LD-01–18 er rettet, kontrollert og publisert på delveworn.app. Spillendringene er i `e767e81`; publisert fra `315ca7b`. UX-01–04 har en første implementasjon; brukertest med nye spillere gjenstår.
+
 **Mål:** Spilleren skal forstå sine egne valg, stole på informasjonen og oppleve at Rook og fangehullet reagerer på det som faktisk skjer.
 
 ## Endringsoversikt og sluttkontroll
@@ -34,11 +35,27 @@ De 18 feilene er rettet i arbeidsgrenen. Kontrollen under er bestått før publi
 
 **Designstatus:** UX-01 tilbyr skjult redning og beskyttelse som to tidlige valg, åpner egen tekst i første rom og lar tutorialspilleren bygge en plan via objektene. UX-02 viser målutfall, helse, energi med årsak, reaksjoner og leverte rapporter; observasjoner vises separat. UX-03 gir vaktene navn/art på brettet, skiller Echo-bossen fra Milo-kopien og resonatoren fra bjellen. Flere øvrige fanger deler fortsatt grafikk; egne portretter er et senere innholdsarbeid. UX-04 samler objektvalg, tilstand og handlinger rett under brettet, og fjerner gjentatt inspeksjonstekst under kortet.
 
-**Sluttkontroll:** 406/406 enhets- og motortester bestått. 65/65 nettlesertester bestått på PC, Android og to iPhone-oppsett (9,2 minutter), pluss 3/3 nye kontroller av Plan first/Act now, gratis inspeksjon og forhåndsvisning på PC, Android og liten iPhone. Totalt **68/68 nettlesertester**. Typekontroll, kontroll av endrede filer og produksjonsbygg bestått. AI-testene bruker simulerte leverandørsvar. Produksjonspublisering ble stoppet av automatisk godkjenningskontroll før kjøring; den ba om eksplisitt produksjonsautorisasjon på grunn av mulig tjenesteforstyrrelse. delveworn.app er derfor ikke oppdatert av denne rettingen ennå. Faktisk AI i produksjon kontrolleres etter godkjent publisering.
+**Sluttkontroll:** 406/406 enhets- og motortester bestått. 65/65 nettlesertester bestått på PC, Android og to iPhone-oppsett (9,2 minutter), pluss 3/3 nye kontroller av Plan first/Act now, gratis inspeksjon og forhåndsvisning på PC, Android og liten iPhone. Totalt **68/68 nettlesertester**. Typekontroll, kontroll av endrede filer og produksjonsbygg bestått. De automatiserte AI-testene bruker simulerte leverandørsvar. Etter brukerens eksplisitte produksjonsgodkjenning ble versjonen publisert og kontrollert med virkelige AI-svar, som beskrevet nedenfor.
 
 Logger: [Enhetstester](audit/living-dungeon-2026-09-21/after/unit-tests.log), [nettlesertester](audit/living-dungeon-2026-09-21/after/browser-tests.log), [styringskontroll](audit/living-dungeon-2026-09-21/after/controls-tests.log), [produksjonsbygg](audit/living-dungeon-2026-09-21/after/build.log).
 
 **Etter-bevis:** [Reproduksjoner etter retting](audit/living-dungeon-2026-09-21/after/probes.json), [objektvalg og handlinger på mobil](audit/living-dungeon-2026-09-21/after/mobile-board-actions.png), [egen redningsplan med konsekvenser](audit/living-dungeon-2026-09-21/after/own-rescue-preview.png). Før-bilder og opprinnelige feilbeskrivelser er beholdt nedenfor.
+
+### Publisering og kontroll på delveworn.app
+
+Publisert 21. september 2026 til [delveworn.app](https://delveworn.app/living-dungeon/tutorial). Vercel bekrefter `READY` og at domenet peker til `dpl_7TtGpZjyQJ3MtxcQcfE6zAKH5hYw`. Fast versjonsadresse: [delveworn-3hznhmals-crypto-mickle.vercel.app](https://delveworn-3hznhmals-crypto-mickle.vercel.app/living-dungeon/tutorial).
+
+Kontrollert i en egen tutorialrunde i den integrerte nettleseren:
+
+- Valg av Gary viser Garys navn, helse og forklaring i både objektkortet og introduksjonen.
+- Den tidligere forespørselen om å skjule seg, ringe bjellen og angripe vakten fikk en faktisk AI-avklaring: angrepet bryter regelen om å skåne Gary. Spillerens tekst ble beholdt.
+- Revidert forespørsel om å slukke lyset, distrahere Gary med bjellen og frigjøre Milo ga en AI-plan med 12 steg. Forhåndsvisningen viste Milo fri, helse 40 → 40 og energi 16 → 14, med bjellen som energikostnad.
+- Planen ble godkjent og utført. Resultatet ble Milo fri på tur 12, helse 40 og energi 14. Redningen kunne deretter huskes som «My first rescue».
+- AI-romvelgeren ble kontrollert separat gjennom det publiserte spill-API-et med en egen testrunde: HTTP 200, `source: ai`, romfamilie `archive`, uten feil. Testen kontrollerer at det endrede AI-skjemaet også fungerer hos den virkelige leverandøren.
+
+Dette er konkrete produksjonsstikkprøver, ikke en full modellkvalitetsmåling eller en ny blind brukertest. Brukerens hovedekspedisjon ble ikke brukt til disse testene.
+
+Bevis: [AI-avklaring](audit/living-dungeon-2026-09-21/after/production-clarification.txt), [AI-plan i nettleseren](audit/living-dungeon-2026-09-21/after/production-ai-plan.png), [utført redning](audit/living-dungeon-2026-09-21/after/production-rescue.txt), [romvelger](audit/living-dungeon-2026-09-21/after/production-director.json), [publiseringslogg](audit/living-dungeon-2026-09-21/after/deployment.log), [bekreftet domene](audit/living-dungeon-2026-09-21/after/production-inspect.log).
 
 ### Navn og roller
 
@@ -429,6 +446,6 @@ Kjøringene er bevart som [enhetstestlogg](audit/living-dungeon-2026-09-21/unit-
 
 ### Avgrensninger og videre kontroll
 
-Denne gjennomgangen kan ikke bevise at alle frie AI-formuleringer, alle tilfeldige runder eller alle mobilnettlesere virker. Virkelige modellutdata, nettverksvariasjon i produksjon, langtidsspill helt opp til lagringsgrensen og testing med faktiske nye spillere gjenstår. Det ble ikke utført en full sikkerhetsrevisjon, en onchain-/Monad-revisjon eller en ytelsesrevisjon av hele Delveworn.
+Denne gjennomgangen kan ikke bevise at alle frie AI-formuleringer, alle tilfeldige runder eller alle mobilnettlesere virker. Bredere kontroll av virkelige modellutdata, nettverksvariasjon i produksjon, langtidsspill helt opp til lagringsgrensen og testing med faktiske nye spillere gjenstår. Produksjonsstikkprøvene etter retting er dokumentert øverst. Det ble ikke utført en full sikkerhetsrevisjon, en onchain-/Monad-revisjon eller en ytelsesrevisjon av hele Delveworn.
 
 **Neste konkrete milepæl:** En ny spiller frigjør Milo med en egen plan, forstår hva Rook lærte og hva et vitne kan rapportere, og velger en annen strategi mot Echo — uten at vi må forklare grensesnittet underveis.

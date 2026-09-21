@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-09-21T16:04:09.041Z",
+  "endpoint": "https://delveworn.app/api/living-dungeon/mind",
+  "task": "director",
+  "status": 200,
+  "source": "ai",
+  "family": "archive",
+  "reason": null,
+  "line": "I choose the archive; secrets make better traps than orders.",
+  "usage": {
+    "model": "gpt-5.6-terra",
+    "input": 693,
+    "output": 52
+  },
+  "isolatedRun": true
+}
