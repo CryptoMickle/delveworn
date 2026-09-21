@@ -43,4 +43,10 @@ Fullstendige prompter: [art-prompts.md](audit/living-dungeon-2026-09-21/room-rol
 
 ## Publisering
 
-Avventer ferdig validering og produksjonskontroll.
+Publisert til [delveworn.app/living-dungeon](https://delveworn.app/living-dungeon) og [tutorialen](https://delveworn.app/living-dungeon/tutorial).
+
+- Kode: `b79d95d`.
+- Produksjon: `dpl_2VK4Zc1gnZ9ef4i66aM2V7duxJ92`, status Ready, alias delveworn.app kontrollert.
+- Uforanderlig adresse: https://delveworn-158a5yz47-crypto-mickle.vercel.app
+- Ekte AI-forespørsel gjennom tutorialen på delveworn.app returnerte en godkjennbar plan: slukke lys, lage lyd med bjellen, frigjøre Milo. Forhåndsvisning: 40 → 40 helse, 16 → 14 energi. Planen ble deretter godkjent og gjennomført: Milo fri, 40/40 helse og 14 energi, som forespeilet. Ingen nettleserfeil observert ved denne kontrollen.
+
