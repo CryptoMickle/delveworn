@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:1646) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-recovery.spec.ts:16:5 › a potion explains capped healing, consumption and the guard's response before approval (2.7s)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-recovery.spec.ts:40:5 › returning after a fall states and preserves the room's consequences (1.3s)
+(node:1664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/mind-recovery.spec.ts:16:5 › a potion explains capped healing, consumption and the guard's response before approval (3.2s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/mind-recovery.spec.ts:40:5 › returning after a fall states and preserves the room's consequences (1.5s)
+
+  4 passed (10.7s)

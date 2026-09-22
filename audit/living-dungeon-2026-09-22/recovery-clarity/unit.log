@@ -1,0 +1,29 @@
+✔ facts snapshot coordinates and sources instead of retaining live world objects (2.011583ms)
+✔ props cannot witness forgery; seeing forgery is evidence of cunning, never Storm (1.35975ms)
+✔ hidden player does not hide a relic action at another visible location (0.212666ms)
+✔ an interrupted report can be retold from surviving memory (0.366125ms)
+✔ interrupting reports requires an unobstructed line of sight (0.218292ms)
+✔ a captive dying does not complete rescue or evidence objectives (0.410583ms)
+✔ retreating from an Echo does not claim victory (1.464959ms)
+✔ revealing the same recovered memory cannot replenish energy repeatedly (0.788458ms)
+✔ recovery preserves dead people, broken objects, chosen room and fulfilled favors (0.343375ms)
+✔ hazards produce durable damage facts and the relic cannot revive a fallen player (0.471583ms)
+✔ combat sequences have a savable boundary; walking alone is not a maneuver (0.524042ms)
+✔ generalization preserves required objects and does not turn concealment into rescue (2.238666ms)
+✔ version 3 history is preserved exactly across a version 4 upgrade and new actions (4.711042ms)
+✔ new expedition has six directed rooms, distinct goals and earlier witnesses (1.079292ms)
+✔ quiet and deliberately public six-room routes finish, adapt honestly and replay (4736.291417ms)
+✔ a single reporting room cannot create an Echo defence (0.171584ms)
+✔ historical v6 saves match the previously published engine byte for byte (31.849166ms)
+✔ scenario identity is replayed, validated and bound to approved plans (0.651666ms)
+✔ separate expedition cannot overwrite the original save or ignore a concurrent writer (0.321834ms)
+✔ Kevin’s favour is earned and can affect the third room, not granted for arriving (102.733584ms)
+✔ an intermediate room only claims an adaptation with a physical effect (0.226333ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5075.734583
