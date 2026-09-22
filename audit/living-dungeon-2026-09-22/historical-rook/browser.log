@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-historical-rook.spec.ts:6:5 › historical Rook subtitle displays correctly without rewriting the saved journey (1.7s)
+(node:166) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/mind-historical-rook.spec.ts:6:5 › historical Rook subtitle displays correctly without rewriting the saved journey (2.0s)
+
+  2 passed (5.2s)

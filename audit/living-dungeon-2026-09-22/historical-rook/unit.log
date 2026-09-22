@@ -1,0 +1,25 @@
+✔ new expedition has six directed rooms, distinct goals and earlier witnesses (1.845375ms)
+✔ quiet and deliberately public six-room routes finish, adapt honestly and replay (5166.182ms)
+✔ a single reporting room cannot create an Echo defence (0.160666ms)
+✔ historical v6 saves match the previously published engine byte for byte (29.526458ms)
+✔ scenario identity is replayed, validated and bound to approved plans (0.514792ms)
+✔ separate expedition cannot overwrite the original save or ignore a concurrent writer (0.250458ms)
+✔ Kevin’s favour is earned and can affect the third room, not granted for arriving (91.415375ms)
+✔ an intermediate room only claims an adaptation with a physical effect (0.187833ms)
+✔ historical authored room quote changes only in its subtitle presentation (1.767084ms)
+✔ Rook's presentation preserves saved identities and player-authored maneuver names (1.816833ms)
+✔ Milo's public identity maps old saves, witnesses and his echo without rewriting historical world names (808.582125ms)
+✔ Kevin's rescue funds real help with causal evidence, once per chamber, and survives reload (155.545833ms)
+✔ Norwegian v2 memory migrates mid-plan, keeps causal state and finishes in English (172.434791ms)
+✔ migration preserves player names, examples, corrections, relationships and next-room play (28.921792ms)
+✔ legacy migration rejects stale or forged plans even with a recomputed checksum (19.029916ms)
+✔ a migrated save replaces the old format only on a successful persisted action (7.840333ms)
+✔ fresh English saves and legacy memories use distinct rule versions (0.2935ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5715.455125
