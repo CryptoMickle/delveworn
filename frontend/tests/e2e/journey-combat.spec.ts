@@ -2,7 +2,8 @@ import { test, expect, type Page } from "@playwright/test";
 import { SAVE_KEY, GUIDE_SAVE_KEY, newSave, restoreSave } from "../../app/living-dungeon/journey/engine";
 import { combatProposal } from "../../app/living-dungeon/journey/combat";
 import { fixture, wait } from "../fixtures/journey";
-import { closePanel, openPanel } from "./journey-navigation";
+import { closePanel, openPanel, onPhone } from "./journey-navigation";
+const move = async (page: Page, name: string) => { if (onPhone(page)) await openPanel(page, "rook"); await page.getByRole("button", {name,exact:true}).click(); };
 const act = (page: Page) => page.getByRole("button", { name: "Try it · 1 turn", exact: true }).click();
 test("combat previews health, reacts, offers alternatives and replays without changing the main expedition", async ({page}, info) => {
  const main = JSON.stringify(fixture(1));
@@ -16,14 +17,21 @@ test("combat previews health, reacts, offers alternatives and replays without ch
  await expect(page.getByText(/Gary hits back for 3 damage/).first()).toBeVisible();
  expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBeNull();
  await page.screenshot({path:info.outputPath("combat-preview.png"),fullPage:true});
- await act(page); await closePanel(page);
+ await act(page);
+ if (onPhone(page)) {
+   const moves=page.getByRole("region",{name:"Combat moves"});
+   await expect(moves.getByRole("button",{name:"Strike",exact:true})).toBeInViewport();
+   await expect(moves.getByRole("button",{name:"Retreat",exact:true})).toBeInViewport();
+   await page.screenshot({path:info.outputPath("mobile-combat-moves.png"),fullPage:true});
+ }
+ await closePanel(page);
  await expect(page.getByLabel("Your health and combat")).toContainText("21/24 health");
  await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toContainText("Fighting · 7/12");
- await page.getByRole("button",{name:"Guard",exact:true}).click(); await expect(page.getByText(/You block Gary’s blow/)).toBeVisible(); await act(page); await closePanel(page);
- await page.getByRole("button",{name:"Disarm",exact:true}).click(); await expect(page.getByText("95% chance",{exact:true})).toBeVisible(); await act(page); await closePanel(page);
+ await move(page,"Guard"); await expect(page.getByText(/You block Gary’s blow/)).toBeVisible(); await act(page); await closePanel(page);
+ await move(page,"Disarm"); await expect(page.getByText("95% chance",{exact:true})).toBeVisible(); await act(page); await closePanel(page);
  await expect(page.getByLabel("Your health and combat")).toContainText("20/24 health");
  await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("disarmed-gary.png")});
- await page.getByRole("button",{name:"Retreat",exact:true}).click(); await act(page); await closePanel(page);
+ await move(page,"Retreat"); await act(page); await closePanel(page);
  await expect(page.getByRole("button",{name:"Guard",exact:true})).toHaveCount(0);
  await page.reload(); await expect(page.getByLabel("Your health and combat")).toContainText("20/24 health");
  await page.getByRole("button",{name:"Inspect Gary",exact:true}).click(); await expect(page.getByText("7/12 health · Disarmed",{exact:true})).toBeVisible();

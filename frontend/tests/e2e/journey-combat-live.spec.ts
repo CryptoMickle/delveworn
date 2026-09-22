@@ -1,0 +1,24 @@
+import { test, expect } from "@playwright/test";
+import { GUIDE_SAVE_KEY, restoreSave } from "../../app/living-dungeon/journey/engine";
+import { compose, closePanel } from "./journey-navigation";
+test("a real AI sword attack is playable in separate practice", async ({page}, info) => {
+ test.skip(process.env.LIVING_DUNGEON_LIVE_AI !== "1" || info.project.name !== "small-iphone-webkit", "Requires explicit live-AI opt-in; run only once on iPhone.");
+ await page.addInitScript(()=>{crypto.getRandomValues=((a:Uint32Array)=>{a.fill(0);return a;}) as typeof crypto.getRandomValues;});
+ await page.goto("/living-dungeon/learn");
+ const response = page.waitForResponse(r=>r.url().endsWith("/api/living-dungeon/journey") && r.request().method()==="POST");
+ await compose(page,"Fight Gary with my sword.");
+ const reply = await (await response).json();
+ expect(reply.source).toBe("ai"); expect(reply.proposal.status).toBe("ready"); expect(reply.proposal.effects.some((e:{kind:string;target:string})=>e.kind==="strike" && e.target==="gary")).toBe(true);
+ await expect(page.getByText("COMBAT PLAN · NOTHING HAS HAPPENED",{exact:true})).toBeVisible();
+ expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBeNull();
+ await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).scrollIntoViewIfNeeded();
+ await page.screenshot({path:info.outputPath("live-ai-combat-risk.png"),fullPage:true});
+ await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+ await expect(page.getByText(/Gary hits back for 3 damage/)).toBeVisible();
+ const save=JSON.parse((await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY))!); const world=restoreSave(save)!;
+ expect(world.combat!.health.player).toBe(21); expect(world.combat!.health.gary).toBeLessThan(12);
+ await closePanel(page); await expect(page.getByLabel("Your health and combat")).toContainText("21/24 health");
+ await page.screenshot({path:info.outputPath("live-ai-fighting-gary.png"),fullPage:true});
+ await page.reload(); await expect(page.getByLabel("Your health and combat")).toContainText("21/24 health");
+ await test.info().attach("live-ai-reply",{body:JSON.stringify({reply,save},null,2),contentType:"application/json"});
+});
