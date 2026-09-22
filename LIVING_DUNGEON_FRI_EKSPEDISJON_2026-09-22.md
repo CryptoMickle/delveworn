@@ -115,3 +115,13 @@ Retningen følger nå hvert strekk av den faktiske gåruten. Figuren vendes mot 
 Gåområdet følger nå føttene innenfor de malte veggene (x 6–94 %, y 20–89 %) i stedet for den tidligere, trange boksen (x 10–91 %, y 35–87 %). Møbler, figurer og dører beholder hindringene sine. Helt bakerst brukes moderat perspektivskalering og navn under figuren, slik at grafikken forblir synlig.
 
 Et nytt gulvtrykk eller en piltast under en vandring erstatter ruten fra den faktisk viste posisjonen. Den gamle bevegelsen og retningsoppdateringen avsluttes uten at gamle callbacks kan stoppe den nye ruten. Gjeldende størrelse beholdes ved rutebytte. Spilleren slipper gulvtrykk gjennom mens han går; andre objekter kan fortsatt inspiseres. Ugyldige nye mål avbryter ikke den pågående ruten. Bare siste mål lagres, uten ekstra turer eller AI-kall. Gamle lagringer bevares. Bevis: `audit/living-dungeon-2026-09-22/free-walking-retarget/`.
+
+### Kamp som en del av det frie spillet
+
+Tilly kan nå tolke angrep, avvæpning, forsvar og retrett. Kamp følger samme tur-/forhåndsvisningssystem som andre handlinger: ett kampgrep per tur, med mulige utfall og skade beregnet av spillmotoren. Et bomslag provoserer også målet. En fiende som fortsatt kan kjempe svarer på andre handlinger i kampen, inkludert mislykkede forsøk og samtaler. Distraksjoner, tau, overtalelse og medbrakte barrierer har fortsatt konkret verdi.
+
+Spilleren har 24 helse og et utstyrt sverd. Et vanlig treff gjør 5 skade; et dristig treff gjør 7 med lavere sjanse. Forsvar reduserer neste motangrep med 4 og gir en åpning på neste tur. Avvæpning reduserer motstanderens skade til 1; retrett avslutter nærkampen uten å helbrede, åpne porten eller redde Milo automatisk. Gary, Kevin og Witness overgir seg ved lav helse; Echo kjemper videre. Kamp mot Witness kan gi en rapport som lærer Echo å møte angrep og avvæpning. Nederlag avslutter forsøket og beholder journalen frem til spilleren bekrefter en ny start.
+
+Helse og kampstatus vises i rom og inspeksjon. Inspeksjon har en knapp for å vurdere angrep; under kamp finnes raske forhåndsvisninger for forsvar, avvæpning og retrett. Fri tekst til Tilly fungerer fortsatt. Dette er første versjon av turbasert kamp; egne slag-/våpenanimasjoner og helbredelse inngår ikke.
+
+Kampdata oppstår først når en kamp begynner. Lagringsnøkler og eksisterende v1/v2-journaler er bevart; åtte gamle journaler gjennom alle fire rom er sammenlignet direkte med forrige publiserte motor og gir identisk tilstand. Alle kontroller bruker egne øvingsrunder. Kontrollbevis og publiseringsstatus: `audit/living-dungeon-2026-09-22/combat/README.md`.

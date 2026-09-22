@@ -1,4 +1,5 @@
 /** Free expedition v1. Released practice engines remain frozen. */
+import { combatEffect, combatBonus, combatContext, isAttack, journeyLost, opponents, provoke, retaliation, subdued, validateCombat, vitality, type Combat } from "./combat";
 import { ROOMS, startingThings } from "./rooms";
 import { walkRoute, floorPlace, validPoint, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
@@ -9,7 +10,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number };
-export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -22,8 +23,8 @@ export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer";
 export type Entry = { proposal: Proposal; roll: number } | { walk: Point };
 export type Save = { version: 1 | 2; runId: string; entries: Entry[] };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
-export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped" };
-export type World = { navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
+export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped" };
+export type World = { combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -42,7 +43,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -51,7 +52,7 @@ export function relationship(world: World): string {
   return world.garyTrust < 0 ? "Gary remembers a broken promise." : world.garyTrust > 0 ? "Gary remembers you keeping your word." : "Gary is still deciding whether to trust you.";
 }
 export const here = (w: World) => w.things.filter(t => t.room === w.room || t.room === "party");
-export const watcher = (w: World) => here(w).find(t => t.id === ROOMS[w.room].watcher);
+export const watcher = (w: World) => here(w).find(t => t.id === ROOMS[w.room].watcher && !subdued(w, t.id));
 const door = (w: World) => w.things.find(t => t.id === ROOMS[w.room].door)!;
 const npcHolder = (place: string) => ["gary", "kevin", "witness", "echo"].includes(place);
 const carried = (t: Thing) => t.place === "player" || t.place === "milo";
@@ -182,8 +183,8 @@ function passageOfTime(before: World, next: World, changes: string[], distracted
   for (const gary of next.things.filter(t => t.kind === "person" && !["player", "milo"].includes(t.id))) {
     if (gary.tags.includes("distracted") && !(distractedThisTurn && gary.room === before.room)) {
       gary.tags = gary.tags.filter(t => t !== "distracted");
-      if (!gary.tags.includes("bound")) gary.place = "gate";
-      if (gary.room === next.room) changes.push(`${gary.name} returns to watching the gate.`);
+      if (!gary.tags.includes("bound") && !subdued(next, gary.id)) gary.place = "gate";
+      if (gary.room === next.room && !subdued(next, gary.id)) changes.push(`${gary.name} returns to watching the gate.`);
     }
   }
   if (next.lastSound && next.lastSound.turn < next.turn) next.lastSound = null;
@@ -200,11 +201,13 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
   const next = clone(world), changes: string[] = [];
   const get = (id: string) => getHere(next, id);
   const gary = next.things.find(t => t.id === "gary")!;
+  validateCombat(world, proposal);
   if (proposal.effects.some(e => e.kind === "travel")) return travel(world, proposal);
+  provoke(next, proposal, changes);
   if (proposal.garyDecision !== "none" && world.room !== 0) throw new Error("Gary is in the Watch Room. You cannot negotiate with him from here.");
   if (proposal.agreements.length) {
     if (proposal.risk === "safe") throw new Error("Gary can refuse a deal. Propose an uncertain or bold negotiation.");
-    if (gary.tags.includes("bound")) throw new Error("Untie Gary before negotiating his willing cooperation.");
+    if (gary.tags.includes("bound") || subdued(world, "gary")) throw new Error("Untie Gary before negotiating his willing cooperation.");
     for (const condition of proposal.agreements) {
       if (next.agreements.some(a => a.condition === condition && a.status === "active")) throw new Error("That promise is already active; keep it instead of making it again.");
       const key = next.things.find(t => t.id === "key");
@@ -216,8 +219,9 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
     changes.push("In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help.");
   }
   let foodOffered = false;
-  const consent = (person = watcher(next)) => !person || person.tags.some(tag => ["friendly", "distracted", "bound"].includes(tag));
+  const consent = (person = watcher(next)) => !person || subdued(next, person.id) || person.tags.some(tag => ["friendly", "distracted", "bound"].includes(tag));
   for (const [i, e] of proposal.effects.entries()) {
+    if (combatEffect(next, e, proposal.risk, changes)) continue;
     if (materialEffect(next, e, proposal.risk, changes)) { followPromises(next, e, changes); continue; }
     if (e.kind === "craft") {
       if (!e.name.trim() || !e.text.trim() || !e.materials.length || new Set(e.materials).size !== e.materials.length || next.things.length >= 64) throw new Error("A construction needs available, distinct materials and a description.");
@@ -235,6 +239,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
       continue;
     }
     const t = get(e.target);
+    if (t.kind === "person" && vitality(next, t.id).health === 0) throw new Error(`${t.name} has been defeated and cannot act or speak.`);
     if (e.kind === "say") {
       if (t.kind !== "person" || !e.text.trim()) throw new Error("Dialogue needs a person and something to say.");
       changes.push(`${t.name}: “${e.text}”`);
@@ -294,6 +299,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
   return { world: next, changes };
 }
 export function preparation(world: World, p: Proposal): { bonus: number; reason: string } {
+  const combat = combatBonus(world, p); if (combat) return combat;
   const guard = watcher(world), knowledge = world.room === 3 ? echoKnowledge(world) : [];
   const pastGuard = p.effects.some(e => e.kind === "move" && npcHolder(here(world).find(t => t.id === e.target)?.place ?? "") || e.kind === "tag" && e.target === ROOMS[world.room].door && e.tag === "open" && e.enabled);
   if (!guard || !pastGuard) return { bonus: 0, reason: "" };
@@ -307,17 +313,19 @@ export function preparation(world: World, p: Proposal): { bonus: number; reason:
 export function counterPenalty(world: World, p: Proposal): number {
   if (world.room !== 3) return 0;
   const known = echoKnowledge(world);
-  return p.effects.some(e => known.includes("restraint") && e.kind === "tag" && e.target === "echo" && e.tag === "bound" && e.enabled || known.includes("theft") && e.kind === "move" && here(world).find(t => t.id === e.target)?.place === "echo") ? 15 : 0;
+  return p.effects.some(e => known.includes("violence") && isAttack(e) && e.target === "echo" || known.includes("restraint") && e.kind === "tag" && e.target === "echo" && e.tag === "bound" && e.enabled || known.includes("theft") && e.kind === "move" && here(world).find(t => t.id === e.target)?.place === "echo") ? 15 : 0;
 }
 export function chance(world: World, p: Proposal): number {
   return p.risk === "safe" ? 100 : Math.min(95, Math.max(25, (p.risk === "uncertain" ? 80 : 55) - world.alert * 5 + preparation(world, p).bonus - counterPenalty(world, p)));
 }
 function outcome(world: World, p: Proposal, success: boolean) {
   const result = success ? applyEffects(world, p) : { world: clone(world), changes: ["The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
+  if (!success) provoke(result.world, p, result.changes);
   result.world.turn++;
   if (!success) result.world.alert = Math.min(5, result.world.alert + 1);
   const distracted = success && p.effects.some(e => e.kind === "sound" || e.target === watcher(world)?.id && e.kind === "tag" && e.tag === "distracted" && e.enabled);
   observe(world, result.world, p, success);
+  retaliation(result.world, p, success, result.changes);
   passageOfTime(world, result.world, result.changes, distracted);
   sendReports(result.world, result.changes);
   if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push("You and Milo pass Echo and reach the surface together. Your choices brought you here."); }
@@ -326,6 +334,7 @@ function outcome(world: World, p: Proposal, success: boolean) {
 export function checkProposal(world: World, p: Proposal): { ok: boolean; reason: string; changes: string[]; failureChanges: string[]; chance: number } {
   try {
     if (!validProposal(p) || p.status !== "ready") throw new Error("Tilly needs a clearer attempt first.");
+    if (journeyLost(world)) throw new Error("This journey has ended in defeat. Your journal is kept; start a new approach to play again.");
     if (world.won) throw new Error("Milo is already out. Start another separate attempt to try a different approach.");
     if (world.turn >= MAX_TURNS) throw new Error("This expedition has reached 120 attempts. Start another journey to continue.");
     if (!applyEffects(world, p).changes.length) throw new Error("That is already true. Describe what you want to change or ask someone a question.");
@@ -366,7 +375,7 @@ export function resolveWalk(world: World, target: Point, from?: Point): World {
 /** Replay recorded positions without rechecking changeable art footprints.
  * Future room layouts must not make an existing journal unreadable. */
 function applyWalkPosition(world: World, target: Point): World {
-  if (!validPoint(target) || world.won || world.things.find(t => t.id === "player")?.tags.includes("bound")) throw new Error("You cannot walk there now.");
+  if (!validPoint(target) || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")) throw new Error("You cannot walk there now.");
   const next = clone(world), player = next.things.find(t => t.id === "player")!;
   const soundPoint = roomLayout(world).soundPoint;
   if (next.lastSound && !next.lastSound.point && soundPoint) next.lastSound.point = soundPoint;
@@ -396,6 +405,7 @@ export function travelProposal(world: World, destination: number): Proposal {
 }
 function travel(world: World, proposal: Proposal): { world: World; changes: string[] } {
   if (proposal.effects.length !== 1 || proposal.agreements.length || proposal.risk !== "safe") throw new Error("Review travel separately from other actions, with safe risk.");
+  if (opponents(world).length) throw new Error("An enemy is fighting you. Retreat, distract, persuade or subdue them before travelling.");
   const destination = Number(proposal.effects[0].target);
   if (!Number.isInteger(destination) || String(destination) !== proposal.effects[0].target || destination < 0 || destination > ROOMS.length || Math.abs(destination - world.room) !== 1) throw new Error("Travel only to the next or previous connected room.");
   if (world.things.find(t => t.id === "milo")!.tags.includes("bound")) throw new Error("Free Milo before travelling together.");
@@ -422,15 +432,17 @@ function travel(world: World, proposal: Proposal): { world: World; changes: stri
   return { world: next, changes };
 }
 function observe(before: World, next: World, proposal: Proposal, success: boolean) {
-  if (!success || before.room !== 2 || proposal.effects.some(e => e.kind === "travel")) return;
+  if ((!success && !proposal.effects.some(isAttack)) || before.room !== 2 || proposal.effects.some(e => e.kind === "travel")) return;
   const observations: Array<{ kind: Report["kind"]; detail: string }> = [];
   for (const [i, e] of proposal.effects.entries()) {
     // Earlier effects in the same attempt can change what the witness sees.
-    const at = i === 0 ? before : applyEffects(before, { ...proposal, effects: proposal.effects.slice(0, i) }).world;
+    if (!success && !isAttack(e)) continue;
+    const at = !success || i === 0 ? before : applyEffects(before, { ...proposal, effects: proposal.effects.slice(0, i) }).world;
     const witness = at.things.find(t => t.id === "witness")!, conduit = at.things.find(t => t.id === "conduit")!;
-    if (witness.tags.some(t => ["friendly", "bound", "distracted"].includes(t)) || !conduit.tags.includes("open") || conduit.tags.includes("broken")) continue;
+    if (subdued(at, "witness") || witness.tags.some(t => ["friendly", "bound", "distracted"].includes(t)) || !conduit.tags.includes("open") || conduit.tags.includes("broken")) continue;
     const visible = !roomConditions(at).dark && !roomConditions(at).smoke;
-    if (e.kind === "tag" && e.tag === "burning" && e.enabled) observations.push({ kind: "fire", detail: `You lit ${here(before).find(t => t.id === e.target)?.name ?? "a material"}.` });
+    if (visible && isAttack(e)) observations.push({ kind: "violence", detail: "You attacked someone. Echo can prepare for your strikes and disarms." });
+    else if (e.kind === "tag" && e.tag === "burning" && e.enabled) observations.push({ kind: "fire", detail: `You lit ${here(before).find(t => t.id === e.target)?.name ?? "a material"}.` });
     else if (visible && e.kind === "craft") observations.push({ kind: "construction", detail: `You built ${e.name}.` });
     else if (visible && e.kind === "tag" && e.tag === "bound" && e.enabled) observations.push({ kind: "restraint", detail: "You used restraints on someone." });
     else if (visible && e.kind === "move" && npcHolder(here(at).find(t => t.id === e.target)?.place ?? "") && e.place === "player") {
@@ -442,7 +454,7 @@ function observe(before: World, next: World, proposal: Proposal, success: boolea
 }
 function sendReports(world: World, changes: string[]) {
   const witness = world.things.find(t => t.id === "witness")!, conduit = world.things.find(t => t.id === "conduit")!;
-  const stopped = !conduit.tags.includes("open") || conduit.tags.includes("broken") || witness.tags.some(t => ["bound", "friendly"].includes(t));
+  const stopped = subdued(world, "witness") || !conduit.tags.includes("open") || conduit.tags.includes("broken") || witness.tags.some(t => ["bound", "friendly"].includes(t));
   for (const report of world.reports.filter(r => r.status === "pending")) {
     if (stopped) { report.status = "stopped"; changes.push(`Report stopped before reaching Echo: ${report.detail}`); }
     else if (world.turn >= report.dueAt && !witness.tags.includes("distracted")) { report.status = "sent"; changes.push(`Echo received a report: ${report.detail}`); }
@@ -451,5 +463,5 @@ function sendReports(world: World, changes: string[]) {
 }
 /** Only current-room objects are actionable. Earlier outcomes/obligations remain explicit context. */
 export function aiContext(world: World) {
-  return { ...world, things: here(world), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...ROOMS[world.room] }, connections: { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
+  return { ...world, combatRules: combatContext(world), things: here(world), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...ROOMS[world.room] }, connections: { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
 }
