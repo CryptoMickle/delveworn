@@ -1,4 +1,4 @@
-import { hasWitnessedRescue } from "./ai-plan-check";
+import { hasDeliveredRescueReport, hasWitnessedRescue } from "./ai-plan-check";
 import { captiveLabel } from "./decisions";
 import { entity } from "./world";
 import type { Run } from "./types";
@@ -6,10 +6,10 @@ import type { Run } from "./types";
 /** Explicit player-chosen subgoals; never silently replace a free-form request. */
 export function publicRescueStage(run: Run) {
   const captive = entity(run.room, "captive");
-  if (run.room.goal !== "story" || run.room.solved || !captive?.active || !entity(run.room, "relay")?.active) return null;
+  if (run.room.goal !== "story" || run.room.escaped || run.status !== "playing" || hasDeliveredRescueReport(run) || !captive?.active || !entity(run.room, "relay")?.active) return null;
   if (!captive.freed) return {
     stage: 1, label: "Ask Rook to plan a witnessed rescue",
-    detail: "First free the captive where a guard or scribe can see it. Review and approve that plan. Then ask Rook to get the report through.",
+    detail: `${run.room.solved ? "Another report has already opened the way onward. This rescue is optional. " : ""}First free the captive where a guard or scribe can see it. Review and approve that plan. Then ask Rook to get the report through.`,
     prompt: `Free ${captiveLabel(run)} where a surviving guard or scribe can witness the actual rescue. Keep the conduit open and do not attack anyone. This is only step one: do not wait for report delivery yet.`,
   };
   if (!hasWitnessedRescue(run)) return {

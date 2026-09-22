@@ -27,3 +27,17 @@ for (const stage of [1, 2]) test(`player explicitly asks Rook for public rescue 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await prompt.screenshot({ path: info.outputPath(`public-stage-${stage}.png`) });
 });
+
+test("a different delivered report leaves an explicitly optional rescue available", async ({ page }, info) => {
+  const start = cases().find(c => c.id === "garden-public-report")!.run;
+  const run = execute(start, compilePlan(start, [{ verb: "PROTECT", target: "captive" }, { verb: "MOVE", at: { x: 8, y: 1 } }, { verb: "REPORT", target: "guardian" }, ...Array.from({ length: 8 }, () => ({ verb: "WAIT" as const }))]));
+  expect(run.room.solved).toBe(true);
+  await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: EXPEDITION_SAVE_KEY, value: JSON.stringify(envelope(run)) });
+  await page.goto("/living-dungeon/expedition");
+  const prompt = page.getByRole("region", { name: "Plan a public rescue in two steps" });
+  await expect(prompt).toContainText("This rescue is optional");
+  await expect(prompt.getByRole("button")).toBeEnabled();
+  await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", String(run.room.turn));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await prompt.screenshot({ path: info.outputPath("optional-rescue.png") });
+});

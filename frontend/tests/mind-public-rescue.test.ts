@@ -7,6 +7,23 @@ import { compilePlan } from "../app/living-dungeon/mind/planning";
 import { entity } from "../app/living-dungeon/mind/world";
 const garden = () => cases().find(c => c.id === "garden-public-report")!.run;
 
+test("an unrelated delivered report does not finish the optional rescue follow-up", () => {
+  const original = garden();
+  const reported = execute(original, compilePlan(original, [{ verb: "PROTECT", target: "captive" }, { verb: "MOVE", at: { x: 8, y: 1 } }, { verb: "REPORT", target: "guardian" }, ...Array.from({ length: 8 }, () => ({ verb: "WAIT" as const }))]));
+  assert.equal(reported.room.solved, true);
+  assert.ok(reported.reports.some(r => r.room === reported.room.index && r.delivered !== null));
+  assert.equal(hasDeliveredRescueReport(reported), false);
+  assert.equal(publicRescueStage(reported)?.stage, 1);
+  assert.match(publicRescueStage(reported)!.detail, /rescue is optional/);
+  const witnessed = execute(original, compilePlan(original, [{ verb: "DISTRACT", target: "distraction" }, { verb: "RELEASE", target: "captive" }]));
+  witnessed.room.solved = true; // Projection must distinguish a generic goal flag from rescue evidence.
+  assert.equal(publicRescueStage(witnessed)?.stage, 2);
+  witnessed.room.escaped = true;
+  assert.equal(publicRescueStage(witnessed), null);
+  witnessed.room.escaped = false; witnessed.status = "fallen";
+  assert.equal(publicRescueStage(witnessed), null);
+});
+
 test("an explicitly chosen witnessed rescue is a real first subgoal, not a delivered report", () => {
   const run = garden(), before = JSON.stringify(run);
   const first = publicRescueStage(run)!;
