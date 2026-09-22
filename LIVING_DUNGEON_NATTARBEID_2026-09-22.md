@@ -2,15 +2,17 @@
 
 Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte timer mens han sover. Arbeidsvindu: 00:35–08:35 Europe/Oslo, 22. september 2026 (22:35–06:35 UTC). Ingen nye utviklingsoppgaver etter sluttiden.
 
-## Fortsett her
+## Avsluttet kl. 08:15
 
-Tjuesju leveranser er publisert. Siste kode174b244 er en liten tekstretting fra visuell sluttkontroll: usett redning er ingen rapport som bare venter. Seks PC/iPhone-kontroller passerte, inkludert hele tutorialen. Produksjon Ready dpl_6BL4Z1rovFwaBJm65k9QDbAgRzdr, https://delveworn-1cfho4eeb-crypto-mickle.vercel.app, alias bekreftet. Originalrunde fortsatt urørt.
+Nattarbeidet er avsluttet 22. september 2026 kl. 08:15 Europe/Oslo. Automasjonen living-dungeon-nattutvikling-til-08-35 er bekreftet PAUSED via automation_update; eksisterende navn, instruksjoner, tidsplan og oppgavetilknytning er bevart. Ingen flere nattkjøringer skal starte.
 
-SLUTTKONTROLL ER FERDIG: session95703 avsluttet0. Alle48spillforløp på PC/liten iPhone passerte i15,8minutter på ef72dc2: begge ekspedisjoner gjennom Echo/videre, fem tutorialleksjoner, romvisninger, historisk lagring, betjening, AI-feil og sene svar. 467enhetstester passerte. Den etterfølgende tekstpresiseringen174b244 er separat kontrollert med6tilfeller; ingen motor-/lagringsendring. Se audit/living-dungeon-2026-09-22/final-review/verification.md og report-wording/verification.md. Ikke start disse pakkene på nytt uten et nytt konkret funn.
+Tjuesju leveranser er publisert. Siste kode174b244 skiller usett redning fra en rapport som ikke er mottatt. Produksjon Ready dpl_6BL4Z1rovFwaBJm65k9QDbAgRzdr, https://delveworn-1cfho4eeb-crypto-mickle.vercel.app, alias bekreftet. Originalrunde fortsatt urørt.
 
-Neste: fullfør dokumentkontroll av LIVING_DUNGEON_NATTRAPPORT_2026-09-22.md (nå utkast med ferdige resultater), kontroller kildetall/lenker og forbered samlet norsk sluttsvar. Ingen nye større spillfunksjoner. Dokumenter ærlig at ekte AI-prøver er begrensede og til dels uoptimale/timet ut, og at eksterne spillertester ikke er gjort. Ved08:15 eller senere: ferdigstill status, sett living-dungeon-nattutvikling-til-08-35 til PAUSED via automation_update med eksisterende fulle felter, og lever samlet rapport innen08:35. Ikke avslutt med bare en ny liten status om uendret kontroll.
+SLUTTKONTROLL ER FERDIG: 467 enhetstester og alle 48 spillforløp på PC/liten iPhone passerte på ef72dc2. Den etterfølgende tekstpresiseringen174b244 er separat kontrollert med seks tilfeller, inkludert hele tutorialen på begge skjermtyper; ingen motor-/lagringsendring. Se audit/living-dungeon-2026-09-22/final-review/verification.md og report-wording/verification.md. Ingen pakker kjørt på nytt uten nytt funn.
 
-Etterpå: fase 5 i videreutviklingsplanen, særlig mobil, forståelige konsekvenser, brukerens valg og robusthet. Hele tutorialen og seksromsspillet er nylig kjørt på PC/iPhone; ikke gjenta lange tester uten relevant endring. Eksterne spillertester gjenstår og kan ikke erstattes av automatiske kontroller. first-expedition-v1-regler/geometri er fortsatt frosset.
+Samlet resultat, startvei, bevis og begrensninger finnes i LIVING_DUNGEON_NATTRAPPORT_2026-09-22.md. Alle sju lokale dokumentasjonslenker kontrollert. Ingen ny publisering, AI-forespørsel eller spillhandling under avslutningen.
+
+Ved senere videreutvikling: eksterne spillertester, AI-planenes taktiske kvalitet/stabilitet og kortere beslutningsflater på mobil. first-expedition-v1-regler/geometri og historiske lagringer skal bevares; nye dilemmaer trenger en ny scenarioversjon. Monad-integrasjon og konkurranseinnsending er ikke dokumentert som nye leveranser denne natten.
 
 AI-status: bedre faktakontekst om sikt/farer/helse–energi (7b6e0a3) er publisert. Tre opprinnelige staged-prøver passerte. Etter endringen sparte seed 42 ni helse i redningen, men brukte ni mer ved levering (15 helse totalt, nå 2 energi); seed 43 timeout i første generering, ingen omprøve. Ikke påstå bedre samlet effektivitet/pålitelighet. Ikke øk frister eller gjenta uendrede AI-kall. Fortsett produktforståelighet og korrekte konsekvenser før mer prompting.
 
@@ -342,3 +344,8 @@ Ready dpl_6BL4Z1rovFwaBJm65k9QDbAgRzdr, https://delveworn-1cfho4eeb-crypto-mickl
 ### Dokumentkontroll – ca. 07:57
 
 Sluttrapportens lokale kildelenker kontrollert mot faktiske filer. Enhetsloggen bekrefter467 bestått/0feil/0skipped, spillforløpsloggen48bestått, og siste tekstendrings bevis dokumenterer seks ekstra kontroller. Rapporten lenker nå også direkte til variantprøvene med timeout og manglende samlet helsegevinst, siste tekstkontroll og den faste produksjonsutgaven174b244. Lagt inn kort startvei via tutorial til separat seksromsekspedisjon. Ingen kode, ny publisering, AI-kall eller spillhandlinger i denne kontrollen. Automasjonen er fortsatt aktiv; neste avslutningskjøring skal bekrefte klokkeslett og pause den fra08:15, med samlet norsk rapport senest08:35.
+
+
+### Nattarbeidet avsluttet – 08:15
+
+Klokken bekreftet06:15:10UTC. automation_update returnerte statusPAUSED. Sluttrapport og arbeidsdokument ferdigstilt med avslutningsstatus og videre prioritering. Siste produktkode174b244 er uendret; opprinnelig ekspedisjon ikke berørt.

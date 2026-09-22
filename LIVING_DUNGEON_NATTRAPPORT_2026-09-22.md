@@ -1,6 +1,6 @@
 # Living Dungeon – rapport fra nattarbeidet
 
-Status: 22. september 2026. Arbeidet avsluttes senest 08:35 Europe/Oslo. Spillforløpskontrollen og siste tekstpresisering er ferdige og publisert. Automasjonen er fortsatt aktiv frem til avslutningen.
+Status: Nattarbeidet er avsluttet 22. september 2026 kl. 08:15 Europe/Oslo. Spillforløpskontrollen og siste tekstpresisering er ferdige og publisert. Automasjonen living-dungeon-nattutvikling-til-08-35 er bekreftet PAUSED. Ingen nye utviklingsoppgaver er startet i avslutningsperioden.
 
 ## Det viktigste som er levert
 
