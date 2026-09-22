@@ -371,3 +371,15 @@ test("the route enforces same-origin JSON and never echoes raw player prose", as
   assert.equal(neverFinished.status, 408);
   assert.equal((await neverFinished.json()).code, "request_timeout");
 });
+
+test("voice and transcription have separate address allowances but retain the shared global cap", async () => {
+  const store = new MemoryLeaderboardStore();
+  const options = { store, secret: "v".repeat(32), addressLimit: 1, globalLimit: 3 };
+  const ideas = createLivingDungeonAiAuthorizer({ NODE_ENV: "test" }, options);
+  const speech = createLivingDungeonAiAuthorizer({ NODE_ENV: "test" }, { ...options, addressScope: "speech" });
+  const transcription = createLivingDungeonAiAuthorizer({ NODE_ENV: "test" }, { ...options, addressScope: "transcription" });
+  const req = routeRequest(REQUEST, { "x-vercel-forwarded-for": "203.0.113.7" });
+  assert.equal(await ideas(req), "allowed"); assert.equal(await speech(req), "allowed"); assert.equal(await transcription(req), "allowed");
+  assert.equal(await speech(req), "limited");
+  assert.equal(await speech(routeRequest(REQUEST, { "x-vercel-forwarded-for": "203.0.113.8" })), "limited");
+});

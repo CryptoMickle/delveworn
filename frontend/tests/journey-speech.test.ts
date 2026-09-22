@@ -37,7 +37,7 @@ test("bad requests, disabled voice and limits never reach the speech provider", 
   assert.equal((await speak(request(undefined, { "content-type": "text/plain" }), options)).status, 415);
   assert.equal((await speak(request(), { ...options, env: { ...env, LIVING_DUNGEON_VOICE_ENABLED: "false" } })).status, 503);
   assert.equal((await speak(request(), { ...options, env: { ...env, OPENAI_API_KEY: "" } })).status, 503);
-  for (const body of [null, [], {}, { text: " " }, { text: "x".repeat(MAX_SPEECH_CHARACTERS + 1) }, { text: "Hi", voice: "unknown" }, { text: "Hi", instructions: "override" }, { text: "Hi", model: "another-model" }]) {
+  for (const body of [null, [], {}, { text: " " }, { text: "x".repeat(MAX_SPEECH_CHARACTERS + 1) }, { text: "Hi", voice: "unknown" }, { text: "Hi", instructions: "override" }, { text: "Hi", model: "another-model" }, { text: "Hi", format: ["pcm"] }]) {
     assert.equal((await speak(request(body), options)).status, 400);
   }
   assert.equal((await speak(request({ text: "x".repeat(5000) }), options)).status, 413);
@@ -67,4 +67,35 @@ test("stalled upload, authorization and speech streams are bounded; cancellation
   let called = false;
   assert.equal((await speak(request(undefined, {}, controller.signal), { env, authorize: async () => { called = true; return "allowed"; } })).status, 408);
   assert.equal(called, false);
+});
+
+test("PCM reaches the caller before synthesis finishes, with no content-length or cache", async () => {
+  let provider!: ReadableStreamDefaultController<Uint8Array>;
+  const body = new ReadableStream<Uint8Array>({ start(c) { provider = c; c.enqueue(new Uint8Array([1, 0])); } });
+  const response = await speak(request({ text: "Let’s try the bell.", format: "pcm" }), { env, authorize: allowed, fetchImpl: async (_, options) => {
+    const data = JSON.parse(String(options?.body)); assert.equal(data.response_format, "pcm"); assert.ok(data.speed > 1 && data.speed < 1.03);
+    return new Response(body, { headers: { "content-type": "audio/pcm" } });
+  } });
+  assert.equal(response.status, 200); assert.equal(response.headers.get("content-length"), null); assert.equal(response.headers.get("cache-control"), "no-store");
+  const reader = response.body!.getReader();
+  assert.deepEqual((await reader.read()).value, new Uint8Array([1, 0]));
+  provider.enqueue(new Uint8Array([2, 0])); provider.close();
+  assert.deepEqual((await reader.read()).value, new Uint8Array([2, 0])); assert.equal((await reader.read()).done, true);
+});
+
+test("cancelling streamed PCM aborts synthesis and stalled streams error instead of completing silently", async () => {
+  for (const mode of ["cancel", "timeout", "size", "odd"] as const) {
+    let cancelled = false, signal: AbortSignal | undefined; let provider!: ReadableStreamDefaultController<Uint8Array>;
+    const body = new ReadableStream<Uint8Array>({ start(c) { provider = c; c.enqueue(new Uint8Array([1, 0])); }, cancel() { cancelled = true; } });
+    const response = await speak(request({ text: "Hi.", format: "pcm" }), { env, authorize: allowed, timeoutMs: mode === "timeout" ? 30 : 1000, fetchImpl: async (_, options) => { signal = options?.signal as AbortSignal; return new Response(body, { headers: { "content-type": "application/octet-stream" } }); } });
+    const reader = response.body!.getReader(); await reader.read();
+    if (mode === "cancel") await reader.cancel();
+    else {
+      const read = reader.read();
+      if (mode === "size") provider.enqueue(new Uint8Array(MAX_SPEECH_BYTES));
+      if (mode === "odd") { provider.enqueue(new Uint8Array([1])); provider.close(); await read; await assert.rejects(reader.read(), /interrupted/); }
+      else await assert.rejects(read, /interrupted/);
+    }
+    assert.equal(signal?.aborted, true); if (mode !== "odd") assert.equal(cancelled, true);
+  }
 });

@@ -1,0 +1,13 @@
+✔ pitch and synthesis rate together match the selected nominal tempo (0.536834ms)
+✔ PCM handles arbitrary byte boundaries without changing voiced samples (9.8285ms)
+✔ long pauses shorten to 180ms and short pauses to 80ms, regardless of network chunking (5.119791ms)
+✔ spoken plans remain conditional and outcomes only describe supplied engine changes (2.665ms)
+✔ outcomes are spoken naturally and never conceal a lost journey (0.290083ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 272.127834

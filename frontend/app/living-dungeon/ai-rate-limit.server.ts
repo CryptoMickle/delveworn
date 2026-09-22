@@ -15,6 +15,7 @@ type AiRateLimitOptions = Readonly<{
   secret?: string;
   fetcher?: typeof fetch;
   addressLimit?: number;
+  addressScope?: "speech" | "transcription";
   addressWindowSeconds?: number;
   globalLimit?: number;
   globalWindowSeconds?: number;
@@ -25,7 +26,7 @@ export type AiProviderAuthorizer = (request: Request) => Promise<AiProviderAutho
 
 let developmentStore: MemoryLeaderboardStore | null = null;
 let developmentSecret: string | null = null;
-let configuredAuthorizer: AiProviderAuthorizer | null = null;
+const configuredAuthorizers = new Map<string, AiProviderAuthorizer>();
 
 function positiveInteger(value: number | undefined, fallback: number): number {
   return Number.isSafeInteger(value) && value! > 0 ? value! : fallback;
@@ -106,7 +107,7 @@ export function createLivingDungeonAiAuthorizer(
   return async (request: Request): Promise<AiProviderAuthorization> => {
     try {
       const addressAllowed = await store.consumeRateLimit(
-        `address:${requesterKey(request, secret)}`,
+        `address:${options.addressScope ? `${options.addressScope}:` : ""}${requesterKey(request, secret)}`,
         addressLimit,
         addressWindowSeconds,
       );
@@ -120,9 +121,11 @@ export function createLivingDungeonAiAuthorizer(
   };
 }
 
-export function getLivingDungeonAiAuthorizer(): AiProviderAuthorizer {
-  configuredAuthorizer ??= createLivingDungeonAiAuthorizer(process.env);
-  return configuredAuthorizer;
+/** Separate per-person media allowances; all calls still share the 300/hour cap. */
+export function getLivingDungeonAiAuthorizer(scope?: "speech" | "transcription"): AiProviderAuthorizer {
+  const name = scope ?? "ideas";
+  if (!configuredAuthorizers.has(name)) configuredAuthorizers.set(name, createLivingDungeonAiAuthorizer(process.env, { addressScope: scope, addressLimit: scope === "speech" ? 12 : 6 }));
+  return configuredAuthorizers.get(name)!;
 }
 
 export const livingDungeonAiRateLimitInternals = {

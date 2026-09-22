@@ -1,0 +1,146 @@
+import { test, expect, type Page } from "@playwright/test";
+import { SAVE_KEY, GUIDE_SAVE_KEY, restoreSave } from "../../app/living-dungeon/journey/engine";
+import { proposal, effect } from "../fixtures/journey";
+const bell = proposal([effect({ kind: "move", target: "bell", place: "player" })], { understanding: "Pick up the brass bell." });
+const bubble = (page: Page) => page.getByRole("complementary", { name: "Talk with Tilly" });
+async function setup(page: Page, mode: "normal" | "denied" | "pending" = "normal") {
+  await page.addInitScript(({ mode, mainKey }) => {
+    localStorage.setItem(mainKey, "untouched-expedition");
+    const state = { started: 0, stopped: 0, played: 0, stoppedAudio: 0, speechRequests: 0, speechCancelled: 0, release: () => {} };
+    Object.assign(window, { voiceTest: state });
+    Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: async () => {
+      state.started++;
+      if (mode === "denied") throw new DOMException("denied", "NotAllowedError");
+      if (mode === "pending") await new Promise<void>(resolve => { state.release = resolve; });
+      return { getTracks: () => [{ stop() { state.stopped++; } }] };
+    } } });
+    class Recorder {
+      static isTypeSupported() { return true; }
+      state = "inactive"; mimeType = "audio/mp4";
+      ondataavailable?: (event: { data: Blob }) => void; onstop?: () => void;
+      start() { this.state = "recording"; }
+      stop() { this.state = "inactive"; queueMicrotask(() => { this.ondataavailable?.({ data: new Blob([new Uint8Array(96)], { type: this.mimeType }) }); this.onstop?.(); }); }
+    }
+    Object.defineProperty(window, "MediaRecorder", { configurable: true, value: Recorder });
+    const start = AudioBufferSourceNode.prototype.start, stop = AudioBufferSourceNode.prototype.stop;
+    AudioBufferSourceNode.prototype.start = function(...args) { if ((this.buffer?.length ?? 0) > 1) state.played++; return start.apply(this, args); };
+    AudioBufferSourceNode.prototype.stop = function(...args) { state.stoppedAudio++; return stop.apply(this, args); };
+    const original = window.fetch.bind(window);
+    window.fetch = async (url, init) => {
+      if (String(url) !== "/api/living-dungeon/speak") return original(url, init);
+      state.speechRequests++;
+      const pcm = new Uint8Array(48000); const view = new DataView(pcm.buffer);
+      for (let i = 0; i < 24000; i++) view.setInt16(i * 2, Math.sin(i / 20) * 2000, true);
+      return new Response(new ReadableStream<Uint8Array>({
+        start(output) {
+          output.enqueue(pcm);
+          const timer = setTimeout(() => { try { output.enqueue(pcm); output.close(); } catch {} }, 2500);
+          init?.signal?.addEventListener("abort", () => { state.speechCancelled++; clearTimeout(timer); try { output.error(new Error("aborted")); } catch {} }, { once: true });
+        },
+      }), { headers: { "content-type": "audio/pcm" } });
+    };
+  }, { mode, mainKey: SAVE_KEY });
+  await page.route("**/api/living-dungeon/transcribe", route => route.fulfill({ json: { text: "Pick up the brass bell." } }));
+  await page.route("**/api/living-dungeon/journey", route => {
+    const body = route.request().postDataJSON(), world = restoreSave(body.save)!;
+    return route.fulfill({ json: { source: "ai", proposal: bell, message: "", runId: world.runId, revision: world.turn, requestId: body.requestId } });
+  });
+}
+const metrics = (page: Page) => page.evaluate(() => (window as unknown as { voiceTest: { started: number; stopped: number; played: number; stoppedAudio: number; speechRequests: number; speechCancelled: number; release: () => void } }).voiceTest);
+async function open(page: Page) { await page.goto("/living-dungeon/learn"); await page.getByRole("button", { name: "Open Tilly’s speech bubble", exact: true }).click(); }
+async function send(page: Page) { await bubble(page).getByRole("button", { name: "Start talking", exact: true }).click(); await expect(bubble(page).getByText("Listening · 0s / 60s", { exact: true })).toBeVisible(); await bubble(page).getByRole("button", { name: "Send to Tilly", exact: true }).click(); }
+
+test("voice streams before completion, keeps the room visible and only acts after confirmation", async ({ page }, info) => {
+  await setup(page); await open(page);
+  expect((await metrics(page)).started).toBe(0); // Opening is not microphone consent.
+  await send(page);
+  await expect(bubble(page).getByText("Proposed · not yet tried", { exact: true })).toBeVisible();
+  await expect.poll(async () => (await metrics(page)).played).toBeGreaterThan(0);
+  await expect(bubble(page).getByRole("button", { name: "Stop voice", exact: true })).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
+  await page.screenshot({ path: info.outputPath("voice-proposal.png") });
+  await bubble(page).getByRole("button", { name: "Try it · 1 turn", exact: true }).click();
+  await expect(bubble(page).getByText("What actually happened", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Room outcome")).toContainText("bell");
+  expect(restoreSave(JSON.parse((await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY))!))!.turn).toBe(1);
+  expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe("untouched-expedition");
+  expect((await metrics(page)).stopped).toBeGreaterThan(0);
+  await expect.poll(async () => (await metrics(page)).speechRequests).toBe(2);
+  await page.screenshot({ path: info.outputPath("voice-outcome.png") });
+  await bubble(page).getByRole("button", { name: "Close Tilly’s speech bubble", exact: true }).click();
+  await expect.poll(async () => (await metrics(page)).speechCancelled).toBeGreaterThan(0);
+  expect((await metrics(page)).stoppedAudio).toBeGreaterThan(0);
+});
+
+test("closing during a delayed interpretation prevents a late spoken reply", async ({ page }) => {
+  await setup(page); let release!: () => void;
+  await page.route("**/api/living-dungeon/journey", async route => {
+    const b = route.request().postDataJSON(), w = restoreSave(b.save)!;
+    await new Promise<void>(resolve => { release = resolve; });
+    await route.fulfill({ json: { source: "ai", proposal: bell, revision: w.turn, runId: w.runId, requestId: b.requestId } }).catch(() => {});
+  });
+  await open(page); await send(page); await expect(bubble(page).getByText("Tilly is considering your idea…")).toBeVisible();
+  await expect.poll(() => Boolean(release)).toBe(true);
+  await bubble(page).getByRole("button", { name: "Close Tilly’s speech bubble" }).click(); release();
+  await page.getByRole("button", { name: "Open Tilly’s speech bubble" }).click();
+  await expect(bubble(page).getByRole("button", { name: "🎙 Talk to Tilly", exact: true })).toBeVisible();
+  expect((await metrics(page)).speechRequests).toBe(0);
+  expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
+});
+
+test("denied microphone offers typing, and closing pending permission stops a late stream", async ({ page }) => {
+  await setup(page, "denied"); await open(page); await bubble(page).getByRole("button", { name: "Start talking" }).click();
+  await expect(bubble(page).getByRole("alert")).toContainText("Microphone access was not allowed");
+  await bubble(page).getByRole("button", { name: "Write instead" }).click();
+  await expect(page.getByLabel("Describe your action and what you hope it will do.")).toBeFocused();
+  expect((await metrics(page)).speechRequests).toBe(0);
+});
+
+test("abandoned microphone permission cannot start recording later", async ({ page }) => {
+  await setup(page, "pending"); await open(page); await bubble(page).getByRole("button", { name: "Start talking" }).click();
+  await expect(bubble(page).getByText("Allow microphone access to begin…")).toBeVisible();
+  await bubble(page).getByRole("button", { name: "Close Tilly’s speech bubble" }).click();
+  await page.evaluate(() => (window as unknown as { voiceTest: { release: () => void } }).voiceTest.release());
+  await expect.poll(async () => (await metrics(page)).stopped).toBeGreaterThan(0);
+  expect((await metrics(page)).speechRequests).toBe(0);
+});
+
+test("voice controls fit a narrow phone without a keyboard or horizontal overflow", async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 568 }); await setup(page); await open(page);
+  await expect(bubble(page).getByRole("button", { name: "Start talking" })).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.screenshot({ path: info.outputPath("voice-intro-320.png") });
+  await send(page); await expect(bubble(page).getByRole("button", { name: "Try it · 1 turn" })).toBeInViewport();
+  await page.screenshot({ path: info.outputPath("voice-review-320.png") });
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe("TEXTAREA");
+});
+
+test("voice failure keeps the proposal readable and a clarification cannot be executed", async ({ page }) => {
+  await setup(page);
+  await page.addInitScript(() => {
+    const original = fetch.bind(window);
+    window.fetch = (url, init) => String(url) === "/api/living-dungeon/speak" ? Promise.resolve(Response.json({ code: "voice_unavailable" }, { status: 503 })) : original(url, init);
+  });
+  await page.route("**/api/living-dungeon/journey", route => {
+    const b = route.request().postDataJSON(), w = restoreSave(b.save)!;
+    return route.fulfill({ json: { source: "ai", proposal: { ...bell, status: "clarify", effects: [], reason: "Which object would you like to use?" }, revision: w.turn, runId: w.runId, requestId: b.requestId } });
+  });
+  await open(page); await send(page);
+  await expect(bubble(page).getByRole("status")).toContainText("Which object would you like to use?");
+  await expect(bubble(page).getByRole("alert")).toContainText("still read");
+  await expect(bubble(page).getByRole("button", { name: "Try it · 1 turn" })).toHaveCount(0);
+  expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
+});
+
+test("a typed plan can be heard without granting microphone access", async ({ page }) => {
+  await setup(page); await open(page); await bubble(page).getByRole("button", { name: "Write instead" }).click();
+  await page.getByLabel("Describe your action and what you hope it will do.").fill("Pick up the brass bell.");
+  await page.getByRole("button", { name: "Consider my idea", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Try it · 1 turn", exact: true })).toBeVisible();
+  if (await page.getByRole("button", { name: "Close panel", exact: true }).isVisible()) await page.getByRole("button", { name: "Close panel", exact: true }).click();
+  await page.getByRole("button", { name: "Open Tilly’s speech bubble" }).click();
+  await bubble(page).getByRole("button", { name: "Listen", exact: true }).click();
+  await expect.poll(async () => (await metrics(page)).played).toBeGreaterThan(0);
+  expect((await metrics(page)).started).toBe(0);
+  expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
+});

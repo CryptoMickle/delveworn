@@ -13,7 +13,7 @@ export async function transcribe(request: Request, options: Options = {}): Promi
   if (Number(request.headers.get("content-length")) > MAX_AUDIO_BYTES) return error("That recording is too large. Try a shorter idea.", 413);
   const env = options.env ?? process.env;
   if (env.LIVING_DUNGEON_AI_ENABLED !== "true" || !env.OPENAI_API_KEY) return error("Dictation is unavailable. Your draft is safe; you can type instead.", 503);
-  const allowed = await (options.authorize ?? getLivingDungeonAiAuthorizer())(request);
+  const allowed = await (options.authorize ?? getLivingDungeonAiAuthorizer("transcription"))(request);
   if (allowed !== "allowed") return error(allowed === "limited" ? "Please wait a minute before dictating again. You can still type." : "Dictation is unavailable. You can type instead.", allowed === "limited" ? 429 : 503);
   const reader = request.body?.getReader();
   if (!reader) return error("No recording received.", 400);
