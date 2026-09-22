@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:4874) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading figure pauses an approved plan without spending a turn or discarding it (9.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading selector pauses an approved plan without spending a turn or discarding it (8.8s)
+  ✓   3 [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading Rook pauses an approved plan without spending a turn or discarding it (8.6s)
+  ✓   4 [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading Traces pauses an approved plan without spending a turn or discarding it (8.7s)
+  ✓   5 [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading overlap pauses an approved plan without spending a turn or discarding it (8.7s)
+(node:5039) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading figure pauses an approved plan without spending a turn or discarding it (9.6s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading selector pauses an approved plan without spending a turn or discarding it (9.0s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading Rook pauses an approved plan without spending a turn or discarding it (8.8s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading Traces pauses an approved plan without spending a turn or discarding it (8.7s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading overlap pauses an approved plan without spending a turn or discarding it (8.5s)
+
+  10 passed (1.5m)

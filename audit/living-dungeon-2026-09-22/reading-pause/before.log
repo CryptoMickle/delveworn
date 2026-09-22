@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+(node:4711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading figure pauses an approved plan without spending a turn or discarding it (2.7s)
+
+
+  1) [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading figure pauses an approved plan without spending a turn or discarding it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "{\"version\":6,\"rules\":\"mind-beneath-5\",\"runId\":\"reading-figure\",\"seed\":42,\"revision\":2,\"journal\":[{\"revision\":0,\"command\":{\"type\":\"teach\",\"principle\":\"protect\",\"scope\":\"innocent-at-risk\"}},{\"revision\":1,\"command\":{\"type\":\"commit\",\"plan\":{\"id\":\"plan-7ce4c7f2\",\"binding\":{\"runId\":\"reading-figure\",\"revision\":1,\"digest\":\"7b5d2470\",\"requestId\":\"local\",\"generation\":\"local\"},\"name\":\"A Possible Future\",\"boundary\":\"none\",\"steps\":[{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"}],\"intentions\":[{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"}]}}}],\"checksum\":\"35898932\"}"
+    Received: "{\"version\":6,\"rules\":\"mind-beneath-5\",\"runId\":\"reading-figure\",\"seed\":42,\"revision\":4,\"journal\":[{\"revision\":0,\"command\":{\"type\":\"teach\",\"principle\":\"protect\",\"scope\":\"innocent-at-risk\"}},{\"revision\":1,\"command\":{\"type\":\"commit\",\"plan\":{\"id\":\"plan-7ce4c7f2\",\"binding\":{\"runId\":\"reading-figure\",\"revision\":1,\"digest\":\"7b5d2470\",\"requestId\":\"local\",\"generation\":\"local\"},\"name\":\"A Possible Future\",\"boundary\":\"none\",\"steps\":[{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"}],\"intentions\":[{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"},{\"verb\":\"WAIT\"}]}}},{\"revision\":2,\"command\":{\"type\":\"step\"}},{\"revision\":3,\"command\":{\"type\":\"step\"}}],\"checksum\":\"9df2a079\"}"
+
+      25 |     // More than two automatic turn intervals: reading must freeze the actual journal.
+      26 |     await page.waitForTimeout(1200);
+    > 27 |     expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe(paused);
+         |                                                                             ^
+      28 |     expect(decodeSave(paused!)!.activePlan?.plan.id).toBe(plan.id);
+      29 |     if (reading === "overlap") await page.getByRole("group", { name: "Characters sharing this spot" }).getByRole("button", { name: "You", exact: true }).click();
+      30 |     await page.getByRole("tab", { name: "Possibilities", exact: true }).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-reading-pause.spec.ts:27:77
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/reading-pause/before/mind-reading-pause-reading-42ce7-ing-a-turn-or-discarding-it-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/reading-pause/before/mind-reading-pause-reading-42ce7-ing-a-turn-or-discarding-it-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/reading-pause/before/mind-reading-pause-reading-42ce7-ing-a-turn-or-discarding-it-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/reading-pause/before/mind-reading-pause-reading-42ce7-ing-a-turn-or-discarding-it-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:8:7 › reading figure pauses an approved plan without spending a turn or discarding it 
