@@ -1,6 +1,6 @@
 // Run explicitly to generate a bounded set of non-player voice samples.
 import { createRequire } from 'node:module';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const require = createRequire(import.meta.url);
 require('@next/env').loadEnvConfig(process.cwd(), false, { info() {}, error() {} });
@@ -18,8 +18,20 @@ const requests = [
   { voice: 'marin', language: 'no', input: norwegian },
 ];
 const results = [];
+if (process.argv.includes('--resume')) {
+  try {
+    const previous = JSON.parse(await readFile(resolve(output, 'samples.json'), 'utf8'));
+    if (previous.instructions === style && Array.isArray(previous.samples)) {
+      for (const sample of previous.samples) {
+        const expected = requests.find(item => item.voice === sample.voice && item.language === sample.language && item.input === sample.input);
+        if (expected && sample.model === 'gpt-4o-mini-tts' && sample.file === `tilly-${expected.voice}-${expected.language}.mp3` && (await stat(resolve(output, sample.file))).size === sample.bytes) results.push(sample);
+      }
+    }
+  } catch { /* Missing samples are generated below. */ }
+}
 // Sequential samples let us measure each request independently.
 for (const sample of requests) {
+  if (results.some(done => done.voice === sample.voice && done.language === sample.language)) continue;
   const start = performance.now();
   const response = await fetch('https://api.openai.com/v1/audio/speech', {
     method: 'POST', signal: AbortSignal.timeout(45000),
