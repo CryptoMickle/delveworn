@@ -56,7 +56,7 @@ export function RoomScene({ run, lens, selected, plan, preview, onSelect, onTile
   return <div className={styles.room} data-testid="painted-room">
     <div className={styles.cameraTools}><span>{close ? "Scroll to look around" : "Select someone or something in the room"}</span><button onClick={zoom} aria-pressed={close}>{close ? "Whole room" : "Closer view"}</button></div>
     <div ref={viewport} className={styles.viewport}>
-      <svg className={`${styles.scene} ${close ? styles.close : ""}`} viewBox="0 0 1000 667" role="group" aria-label="Dungeon floor. Select a figure to inspect, or the floor to plan a move." tabIndex={0} onKeyDown={onKey} onPointerUp={event => {
+      <svg className={`${styles.scene} ${close ? styles.close : ""}`} viewBox="0 0 1000 667" data-movement-surface role="group" aria-label="Dungeon floor. When focused, use WASD or arrow keys to move. Tab to a figure and press Enter to inspect." tabIndex={0} onKeyDown={onKey} onPointerUp={event => {
         const target = (event.target as Element).closest("[data-entity]")?.getAttribute("data-entity");
         if (lens && !close && dragFrom.current && target && dragFrom.current !== target) { connected.current = true; onConnect(dragFrom.current, target); }
         dragFrom.current = null;

@@ -93,7 +93,7 @@ export function PlayHelp({ open, onToggle }: { open: boolean; onToggle: (open: b
         <p><b>The dungeon suspects</b>The story that actually arrives from witnesses. It may be incomplete or wrong.</p>
       </div>
       <p><b>An example:</b>  Use Storm several times in front of witnesses. The dungeon may build wards against lightning. Meanwhile, teach Rook a hidden rescue maneuver. Later, that secret plan can exploit what the wards overlook.</p>
-      <p><b>Controls:</b>  Select a character or object to see your options. Click the floor to preview a route. In Plan first mode, action buttons and movement keys also make previews. Enable Act now only when you want buttons and movement keys to act immediately; out-of-range actions will ask you to get closer. Tab to a figure and press Enter, or use the object selector, to inspect it for free.</p>
+      <p><b>Controls:</b>  Select a character or object to see your options. Click the floor to preview a route. To use WASD or arrow keys, first Tab to the dungeon floor itself. These keys do not move you while a figure or reading control has focus. In Plan first mode, action buttons and movement keys also make previews. Enable Act now only when you want buttons and movement keys to act immediately; out-of-range actions will ask you to get closer. Tab to a figure and press Enter, or use the object selector, to inspect it for free.</p>
       <p>You can play using suggestions all the way through. Rook can help interpret your own words, but you always choose whether her plan happens.</p>
     </div>
   </details>;

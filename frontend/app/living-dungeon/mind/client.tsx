@@ -159,6 +159,8 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
     const delta: Record<string, [number, number]> = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] };
     const current = runRef.current; if (!current) return;
     if (delta[event.key]) {
+      // Movement belongs to the focused floor, never to reading controls or figures.
+      if (!target.matches("svg[data-movement-surface]")) return;
       event.preventDefault(); if (event.repeat && Date.now() - lastKey.current < 140) return; lastKey.current = Date.now(); setAuto(false);
       const p = playerEntity(current.room), [dx, dy] = delta[event.key];
       direct({ verb: "MOVE", at: { x: p.x + dx, y: p.y + dy } });
