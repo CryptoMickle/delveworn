@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { trackChallenge } from "./challenge/analytics";
 import { loadWeeklyDescent } from "./descent/weekly-storage";
 import { weeklyDescentIdForDate } from "./descent/weekly";
+import { DungeonFieldGuide } from "./dungeon/field-guide";
 import { DesktopNavigation } from "./desktop-navigation";
 import { GameLogo } from "./game-logo";
 import { useGameAudio } from "./use-game-audio";
@@ -30,7 +31,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
     eyebrow: "WEEKLY CHALLENGE · NO WALLET NEEDED",
     title: "The First Descent starts here.",
     intro: "Take on this week’s fixed 10-room descent. Everyone faces the same dungeon, while your decisions determine how the story ends.",
-    points: ["A new controlled dungeon opens each week.", "Finish the run, earn a replay-verified score and share your result."],
+    points: ["Defeat the Room 10 boss and choose your relic to finish the challenge.", "Keep going in Endless Practice: carry your kit and relic into Room 11."],
     facts: ["No wallet", "10 rooms", "Replay verified"],
     resume: "Your run for this week resumes on this browser when available.",
     cta: weeklyResumable ? "RESUME WEEKLY RUN" : "PLAY FREE",
@@ -39,8 +40,8 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
     eyebrow: "ENDLESS PRACTICE · NO WALLET NEEDED",
     title: "Find your feet. Then keep going.",
     intro: "Fight monsters, upgrade your equipment and collect boss relics. Learn the dungeon at your own pace and see how deep you can go.",
-    points: ["Attack for a steadier hit, risk a Storm or use a potion. Survivors hit back.", "Visit Kevin between rooms. Every tenth room brings a boss."],
-    facts: ["Local play", "No wallet", "Endless rooms"],
+    points: ["Four enemy tiers across the first 40 rooms. Every tenth room brings a stronger boss.", "Collect 15 different relics with benefits and trade-offs. Equip one at a time."],
+    facts: ["No wallet", "4 enemy tiers", "15 relics"],
     resume: "A saved local run will resume when you enter Endless Practice.",
     cta: "PLAY / RESUME LOCAL",
     note: "Local simulation. Progress is saved in this browser when available. No transactions or onchain rewards.",
@@ -89,10 +90,12 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
           <p>Fight the monsters. Face the boss. Live with your choices.</p>
         </header>
         <div data-keyboard-actions>
+          <p className={styles.chapter}><span>THE DUNGEON REGISTER</span><span>Choose your way down</span></p>
           <div className={styles.modes} role="group" aria-label="Choose your dungeon">
-            {(["weekly", "practice", "living-dungeon", "onchain"] as const).map(value => (
-              <button key={value} type="button" className={styles.mode} aria-pressed={mode === value} aria-controls="dungeon-details" data-keyboard-default={value === "weekly" ? "true" : undefined} onClick={() => setMode(value)}>
-                {value === "weekly" ? "Weekly Challenge: The First Descent" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon · Experimental" : `${networkBrand} Onchain`}
+            {(["weekly", "practice", "living-dungeon", "onchain"] as const).map((value, index) => (
+              <button key={value} type="button" className={styles.mode} aria-label={value === "weekly" ? "Weekly Challenge: The First Descent" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon · Experimental" : `${networkBrand} Onchain`} aria-pressed={mode === value} aria-controls="dungeon-details" data-keyboard-default={value === "weekly" ? "true" : undefined} onClick={() => setMode(value)}>
+                <span className={styles.modeNumber} aria-hidden="true">{["I", "II", "III", "IV"][index]}</span>
+                <span className={styles.modeLabel}><strong>{value === "weekly" ? "Weekly Challenge" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon" : `${networkBrand} Onchain`}</strong><small>{value === "weekly" ? "10 rooms · start here" : value === "practice" ? "Keep going · collect relics" : value === "living-dungeon" ? "Experimental" : "Wallet · testnet"}</small></span>
               </button>
             ))}
           </div>
@@ -121,6 +124,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
             </div>
           </section>
         </div>
+        {(mode === "weekly" || mode === "practice") && <DungeonFieldGuide />}
         <footer className={styles.footer}><span>DELVEWORN · WEEKLY · PRACTICE · LIVING DUNGEON · {onchainNetwork.toUpperCase()}</span><span>Dungeon management accepts no responsibility.</span></footer>
       </div>
     </main>

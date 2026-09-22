@@ -41,6 +41,7 @@ export function PracticeContinuation({ run }: { run: Descent }) {
         Carry this run&apos;s HP, supplies, equipment and relic into Endless Practice.
         Your completed First Descent stays here.
       </p>
+      <p>The next tier brings new versions of every monster and the Senior Dungeon Lord at Room 20. Keep collecting relics, equip one at a time and switch between cleared rooms.</p>
       <div className="descent-result-actions" data-keyboard-actions>
         <Link
           href={href}

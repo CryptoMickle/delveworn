@@ -35,7 +35,7 @@ test("weekly grid starts wallet-free, accepts Enter and replays the saved action
   await page.reload();
   await expect(main).toHaveAttribute("data-descent-phase", "combat");
   await expect(main).toHaveAttribute("data-descent-revision", revision!);
-  await expect(page.getByRole("button", { name: /HP AFTER POTION/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^🧪 POTION/ })).toBeVisible();
   expect(forbidden).toEqual([]);
 });
 
@@ -60,9 +60,9 @@ test("door bypass records the missed reward and enters the next room", async ({ 
   expect(replayWeeklyDescent(getWeeklyDescentDefinition(id)!, snapshot.runId, [...snapshot.actions]).game.gold).toBe(0);
 });
 
-test("shared result preserves the friend's target after a reload", async ({ page }) => {
+test("shared result preserves the friend's target after a reload", async ({ page, baseURL }) => {
   const { verified } = await finished();
-  const link = weeklyDescentShareUrl("http://127.0.0.1:3100", verified);
+  const link = weeklyDescentShareUrl(baseURL!, verified);
   await page.goto(link);
   await expect(page.getByText("✓ Verified by replay", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Try to beat this", exact: true }).click();

@@ -47,7 +47,7 @@ import {
   savePracticeRunIfUnchanged,
   type PracticeImportIdentity,
 } from "./storage";
-import { describePracticeAction, practiceLoot, practiceRoom, practiceShareText, type PracticeActionKind, type PracticeFeedback } from "./feedback";
+import { collectedLootSummary, describePracticeAction, practiceLoot, practiceRoom, practiceShareText, type PracticeActionKind, type PracticeFeedback } from "./feedback";
 import { useGameAudio } from "../use-game-audio";
 import { DungeonRecovery } from "../between-rooms";
 import { DungeonRunEnd } from "../run-end";
@@ -69,6 +69,7 @@ import {
   type PracticeLocalAction,
   type PracticeGridState,
 } from "./grid-state";
+import { DungeonFieldGuide } from "../dungeon/field-guide";
 import { EndlessRoom } from "../dungeon/endless-room";
 import { DesktopNavigation } from "../desktop-navigation";
 import type { SceneCue } from "../dungeon/scene";
@@ -594,7 +595,7 @@ export default function PracticePage() {
     const next = collectPracticeLoot(gameRef.current, gridRef.current);
     commit(next.game, next.grid);
     setCue(null);
-    setFeedback({ title: "Loot collected", detail: practiceLootSummary(before), tone: "good" });
+    setFeedback({ title: "Loot collected", detail: collectedLootSummary(before, next.game), tone: "good" });
     audio.playOutcome(gameRef.current.monsterType === 3 ? "victory" : "loot");
   };
 
@@ -1048,7 +1049,7 @@ export default function PracticePage() {
         ownedRelicCount={game.ownedRelics.length}
         reward={reward}
         notices={continuationNotice || storageNotice || restartRequested ? notices : undefined}
-        menu={<button type="button" onClick={() => setRestartRequested(true)} disabled={busy}>Start a new run</button>}
+        menu={<><button type="button" onClick={() => setRestartRequested(true)} disabled={busy}>Start a new run</button><DungeonFieldGuide /></>}
         feedback={feedback ? { title: feedback.title, detail: feedback.detail } : undefined}
         log={game.log}
         sound={{ enabled: audio.enabled, available: audio.available, paused: audio.paused, toggleSound: audio.toggleSound }}
@@ -1140,7 +1141,7 @@ export default function PracticePage() {
             <DungeonEntry
               mode="practice"
               eyebrow="PRACTICE MODE"
-              description="Learn the dungeon, test builds and make terrible decisions instantly. This run never touches a chain."
+              description="Go beyond Room 10. Face four enemy tiers, collect boss relics and see how deep your build can take you. No wallet needed."
             >
               <div className="practice-onboarding mt-5 grid gap-2 text-left text-sm">
                 <p><strong>⚔️ Attack:</strong> steady damage, with a chance to hit critically.</p>
@@ -1150,7 +1151,8 @@ export default function PracticePage() {
               <button type="button" data-keyboard-default="true" onClick={() => restart()} disabled={!practiceStorageReady} className="delveworn-primary-cta mt-7 w-full rounded-xl py-4 text-lg font-black transition disabled:opacity-50">
                 {storageNotice === "invalid" || storageNotice === "conflict" ? "⚔️ START WITHOUT SAVING" : "⚔️ START LOCAL RUN"}
               </button>
-              <p className="mt-4 text-xs text-zinc-400">Gold buys preparation. Every 10th room brings a boss and a relic with a tradeoff.</p>
+              <p className="mt-4 text-xs text-zinc-400">Armor and weapons upgrade automatically when collected. Every 10th room brings a boss and a relic: choose whether to equip it.</p>
+              <DungeonFieldGuide />
             </DungeonEntry>
           ) : !game.active ? (
             <DungeonRunEnd

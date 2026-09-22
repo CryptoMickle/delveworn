@@ -17,6 +17,16 @@ export function practiceLoot(game: PracticeGame): string {
   return "No extra loot. The dungeon cites budget constraints.";
 }
 
+/** Describe equipment only after the floor reward has been collected. */
+export function collectedLootSummary(loot: { gold: number; potions: number; weapon: number; armor: number }, game: Pick<PracticeGame, "weaponLevel" | "armorLevel">): string {
+  return [
+    loot.gold ? `${loot.gold} gold` : "",
+    loot.potions ? `${loot.potions} potion` : "",
+    loot.weapon ? `Weapon level ${game.weaponLevel - loot.weapon} → ${game.weaponLevel} · equipped for this run` : "",
+    loot.armor ? `Armor level ${game.armorLevel - loot.armor} → ${game.armorLevel} · equipped for this run` : "",
+  ].filter(Boolean).join(" · ");
+}
+
 function signed(amount: number): string { return amount >= 0 ? `+${amount}` : String(amount); }
 
 export function describePracticeAction(before: PracticeGame, after: PracticeGame, kind: PracticeActionKind): PracticeFeedback {
@@ -48,8 +58,8 @@ export function describePracticeAction(before: PracticeGame, after: PracticeGame
   const changes = [
     hpChange ? hp : "",
     after.potions !== before.potions ? `${signed(after.potions - before.potions)} potion · ${after.potions}/5 carried` : "",
-    after.weaponLevel !== before.weaponLevel ? `Weapon level ${after.weaponLevel} · +2 base damage` : "",
-    after.armorLevel !== before.armorLevel ? `Armor level ${after.armorLevel} · stronger protection` : "",
+    after.weaponLevel !== before.weaponLevel ? `Weapon level ${after.weaponLevel} · +2 base damage · active now` : "",
+    after.armorLevel !== before.armorLevel ? `Armor level ${after.armorLevel} · stronger protection · active now` : "",
   ].filter(Boolean);
   return { title: `Kevin's receipt · ${before.gold - after.gold} gold spent`, detail: changes.join(" · ") || after.log[0], tone: "good" };
 }

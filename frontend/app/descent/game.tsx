@@ -4,14 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { combatRelicSummary, incomingRange, type ShopAction } from "../practice/engine";
-import { describePracticeAction, practiceLoot, type PracticeFeedback } from "../practice/feedback";
+import { collectedLootSummary, describePracticeAction, practiceLoot, type PracticeFeedback } from "../practice/feedback";
 import { cryptoRandomInt } from "../practice/random";
 import { getRelicDefinition } from "../relics";
 import { useGameAudio } from "../use-game-audio";
 import { GameLogo } from "../game-logo";
 import { GameHud } from "../game-ui";
 import { DungeonScene, ENEMY_ART, type SceneCue } from "../dungeon/scene";
-import { ROOMS, createDescent, enemyIntent, phase, roomNumber, transition, type Descent, type DescentAction, type PendingLoot } from "./model";
+import { ROOMS, createDescent, enemyIntent, phase, roomNumber, transition, type Descent, type DescentAction } from "./model";
 import { DESCENT_SAVE_KEY, loadDescent, saveDescent } from "./storage";
 import { exclusiveSave } from "./save-lock";
 import { DescentCombatPanel, DescentEnemyStatus } from "./combat-panel";
@@ -38,9 +38,6 @@ import "./weekly.css";
 
 const storage = () => window.localStorage;
 const range = ([min,max]: [number,number]) => min === max ? String(min) : `${min}–${max}`;
-function lootSummary(loot: PendingLoot) {
-  return [loot.gold ? `${loot.gold} gold` : "",loot.potions ? `${loot.potions} potion` : "",loot.weapon ? "weapon +1" : "",loot.armor ? "armor +1" : ""].filter(Boolean).join(" · ");
-}
 export default function DescentGame({ weeklyDefinition, referral = null, onchainNetwork = null, friendScore }: {
   weeklyDefinition?: WeeklyDescentDefinition;
   referral?: string | null;
@@ -183,7 +180,7 @@ export default function DescentGame({ weeklyDefinition, referral = null, onchain
       if (action === "enter") setFeedback(null);
       else if (action === "engage") setFeedback({title:"Your turn.",detail:"A killing blow prevents the enemy's reply.",tone:"neutral"});
       else if (action === "skip-loot") setFeedback({title:"Loot left behind.",detail:phase(next) === "reward" ? "The floor supplies were not added. Choose what to do with your boss relic." : "The floor reward was not added. Heal, visit Kevin, or walk to the next room.",tone:"neutral"});
-      else if (action === "collect" && before.pendingLoot) setFeedback({title:"Loot collected.",detail:lootSummary(before.pendingLoot),tone:"good"});
+      else if (action === "collect" && before.pendingLoot) setFeedback({title:"Loot collected.",detail:collectedLootSummary(before.pendingLoot,next.game),tone:"good"});
       else setFeedback(describePracticeAction(before.game,next.game,action === "potion" ? "potion" : action === "claim" || action === "claim-equip" ? "relic" : "shop"));
       if (action === "collect") audio.playOutcome(next.game.roomsCleared === 10 ? "victory" : "loot");
       if (action === "claim" || action === "claim-equip") audio.playOutcome("relic");
@@ -213,7 +210,7 @@ export default function DescentGame({ weeklyDefinition, referral = null, onchain
   if (!run || confirmRestart) return <main className="descent-shell">{header}<section className="descent-entrance">
     <div className="descent-entrance-intro"><p className="descent-kicker">{weeklyId ? `${weeklyId} · WEEKLY CHALLENGE` : "TEN ROOMS · NO WALLET NEEDED"}</p><h1>Management<br />is expecting you.</h1><p>Walk into the dungeon. Attack for a reliable hit, risk a Storm, or use a potion when you need it.</p></div>
     {(saveNotice || confirmRestart) && <p className="descent-notice" role="status">{confirmRestart ? "Starting again replaces this run. Your other saves are kept." : saveNotice}{saveBlocked && <button onClick={() => window.location.reload()}>Resume saved run</button>}</p>}
-    <div className="descent-start-card" data-keyboard-action-scope data-keyboard-actions><div><p className="descent-kicker">YOUR STARTING KIT</p><h2>100 HP · 3 potions · no relic</h2><p>Gold and upgrades stay on the floor until you walk over and pick them up.</p></div><button data-keyboard-default="true" disabled={saveBlocked} onClick={() => void start(invalidSave || confirmRestart)}>{invalidSave ? "Replace saved run & start" : confirmRestart ? "Start a new run" : "Start run"} <span>↗</span></button></div>
+    <div className="descent-start-card" data-keyboard-action-scope data-keyboard-actions><div><p className="descent-kicker">YOUR STARTING KIT</p><h2>100 HP · 3 potions · no relic</h2><p>Gold and upgrades stay on the floor until you walk over and pick them up. Collected armor and weapon upgrades are equipped automatically for this run.</p></div><button data-keyboard-default="true" disabled={saveBlocked} onClick={() => void start(invalidSave || confirmRestart)}>{invalidSave ? "Replace saved run & start" : confirmRestart ? "Start a new run" : "Start run"} <span>↗</span></button></div>
     {weeklyDefinition && <div className="weekly-entry-rules"><p><strong>The First Descent</strong> · Ten rooms, one shared seed. No wallet needed.</p><p>Collect loot by walking to it, or leave it by walking through the door. Finish the boss relic choice to confirm your result.</p><p>New challenge every Monday at 00:00 UTC. This challenge ends {new Date(weeklyDefinition.endsAt).toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"})} at 00:00 UTC.</p>{friendScore !== undefined && <p>Friend’s target: <strong>{friendScore.toLocaleString("en-US")} points</strong></p>}<details><summary>How points work</summary><p>Rooms × 10,000; clear bonus 5,000; HP × 20; gold × 5; potions × 100; equipment levels × 250; combat turns −10 each. Walking and reading cost no points. Results are verified by replay.</p></details></div>}
     <p className="descent-subtle">Saved in this browser when available. No payment, account or onchain rewards.</p>
     <div className="descent-entrance-links">{confirmRestart && <button onClick={() => setConfirmRestart(false)}>Keep playing</button>}{legacySaveAvailable && <Link href="/play?legacy=1">Continue saved First Descent</Link>}{weeklyId && <Link href={`/challenge/${weeklyId}/leaderboard`}>Weekly leaderboard</Link>}<Link href="/practice">Endless Practice</Link><Link href="/">All modes</Link></div>
@@ -265,7 +262,7 @@ export default function DescentGame({ weeklyDefinition, referral = null, onchain
     <div className="descent-mobile-topbar">
       <details className="descent-mobile-menu"><summary aria-label="Open game menu">☰ <span>Menu</span></summary><div className="descent-mobile-menu-panel">
         <p className="descent-kicker">{weeklyId ? `WEEKLY · ${weeklyId}` : "THE FIRST DESCENT"}</p><h2>Dungeon menu</h2>{friendScore !== undefined && <p>Friend’s target: {friendScore.toLocaleString("en-US")} points</p>}
-        <details><summary>How to play</summary><p>Tap the floor or use WASD to walk. Use the arrow keys to choose room and combat actions, then press Enter. After a victory, tap the loot or use the door to continue.</p></details>
+        <details><summary>How to play</summary><p>Tap the floor or use WASD to walk. Use the arrow keys to choose room and combat actions, then press Enter. After a victory, tap the loot or use the door to continue. Armor and weapon upgrades apply as soon as you collect them. Relics have a separate equip choice.</p></details>
         {p !== "loot" && <details><summary>Dungeon journal · {run.turns} turns</summary><div className="descent-mobile-journal">{g.log.map((line,i) => <p key={i}>{line}</p>)}</div></details>}
         {recoveryPotion}
         <button onClick={() => setConfirmRestart(true)} disabled={busy}>Start again</button>{weeklyId && <Link href={`/challenge/${weeklyId}/leaderboard`}>Weekly leaderboard</Link>}<Link href="/practice">Endless Practice</Link><Link href="/">All modes</Link>
