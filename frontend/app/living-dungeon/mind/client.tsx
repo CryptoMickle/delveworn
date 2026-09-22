@@ -275,6 +275,7 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
     <div className={styles.tutorialInvite}><div><b>First expedition?</b></div><Link href="/living-dungeon/tutorial">Play the tutorial →</Link></div>
     <nav className={styles.acts} aria-label={run.campaign ? "Your six-room expedition" : "The expedition's six acts"}>{acts.map((act, i) => <div key={act} className={Math.min(run.room.act, 5) === i ? styles.currentAct : run.room.act > i ? styles.pastAct : ""}><span>{String(i + 1).padStart(2, "0")}</span><b>{act}</b></div>)}</nav>
     {!run.campaign && <div className={styles.tutorialInvite}><div><b>A shorter expedition is ready</b><small>Six rooms to Echo. Your current journey stays here.</small></div><Link href="/living-dungeon/expedition">Play the six-room expedition →</Link></div>}
+    <div className={styles.tutorialInvite}><div><b>Want to try your own ideas?</b><small>Talk, bargain and build with Rook in a separate practice room.</small></div><Link href="/living-dungeon/freeplay">Try free play →</Link></div>
     {separateExpedition && <p className={styles.muted}><Link href="/living-dungeon">← Your original journey</Link> · This expedition has its own save.</p>}
     <PlayHelp open={helpOpen} onToggle={open => { setHelpOpen(open); if (open) setAuto(false); }} />
     <div className={styles.layout}>
