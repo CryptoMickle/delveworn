@@ -19,6 +19,7 @@ import { DecisionStart, RescueComparisons, RescueFollowUp, ReportTrail } from ".
 import { CompanionReflection, CompanionPlanPrompt, type ReflectionProposal } from "./companion-reflection";
 import { rescueName, captiveLabel } from "./decisions";
 import { PlanReview } from "./plan-review";
+import { ReportStatusPanel } from "./report-status-panel";
 import { ActionArtwork, KevinPortrait, RookPortrait } from "./art";
 import { displayName, entityName, favorAvailability,  KEVIN_NAME, KEVIN_RELATIONSHIP, worldText } from "./identities";
 import { PlayGuide, PlayHelp } from "./play-guide";
@@ -267,7 +268,7 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
         </div>
         {plan && preview && !run.activePlan && <button className={styles.reviewPlan} aria-controls="mind-current-plan" onClick={() => { setTab("room"); requestAnimationFrame(() => { const target = document.getElementById("mind-current-plan"); target?.scrollIntoView({ block: "start", behavior: "instant" }); target?.focus({ preventScroll: true }); }); }}><b>Review your plan →</b><span>{plannedTurns} {plannedTurns === 1 ? "turn" : "turns"} · Health {run.player.hp} → {run.player.hp - preview.healthCost} · Energy {run.relic.energy} → {run.relic.energy - preview.energyCost}</span></button>}
         <div className={styles.worldNotice} role="status" aria-live="polite"><span>WHAT HAPPENED</span><p>{worldText(notice || run.notice)}</p></div>
-        {run.observations.some(o => o.room === run.room.index && !o.observer.endsWith(":captive")) && <button className={styles.reportSignal} onClick={() => { setAuto(false); setTab("memory"); requestAnimationFrame(() => document.getElementById("mind-traces")?.scrollIntoView({ block: "start" })); }}><b>{run.reports.some(r => r.room === run.room.index && r.delivered !== null) ? "A report from this room reached the dungeon" : "Someone saw your actions · no report delivered yet"}</b><span>Follow the story: action → witness → report → consequence</span></button>}
+        <ReportStatusPanel run={run} onTrace={() => { setAuto(false); setTab("memory"); requestAnimationFrame(() => document.getElementById("mind-traces")?.scrollIntoView({ block: "start" })); }} />
 
       </section>
       <aside className={styles.sideColumn} aria-label="Your decisions">

@@ -45,7 +45,7 @@ export function reportTrail(run: Run) {
     const fact = run.facts.find(f => f.id === observation.factId);
     if (!fact || fact.private) return [];
     const id = observation.observer.split(":").slice(1).join(":");
-    if (id !== "guardian" && id !== "observer") return [];
+    if (id !== "guardian" && !/^observer(?:-\d+)?$/.test(id)) return [];
     const matching = run.reports.filter(r => r.observations.includes(observation.id));
     // A later, successfully delivered report takes precedence over a stopped attempt.
     const delivered = matching.find(r => r.delivered !== null && !r.intercepted);
@@ -54,11 +54,11 @@ export function reportTrail(run: Run) {
     const current = observation.room === run.room.index;
     const witness = current ? entity(run.room, id) : null;
     const routeClosed = current && !entity(run.room, "relay")?.active;
-    const status = delivered ? "Delivered to the dungeon" : pending ? "Report on its way" : stopped ? "Report stopped" : routeClosed ? "Seen · report route closed" : witness && !witness.active ? "Seen · witness defeated" : "Seen · not delivered";
+    const status = delivered ? "Delivered to the dungeon" : routeClosed ? "Seen · report route closed" : witness && (!witness.active || witness.hp <= 0) ? "Seen · witness defeated" : pending ? "Report on its way" : stopped ? "Report stopped" : "Seen · not delivered";
     const components = delivered ? run.room.components.filter(c => c.sources.includes(delivered.id)).map(c => COMPONENTS[c.id].name) : [];
     const adapted = delivered && run.room.adaptationSources.includes(delivered.id);
     const effect = components.length ? `Helped shape this room: ${components.join(", ")}.` : adapted ? `Helped shape this room: ${run.room.adaptation}.` : delivered ? `Evidence for “${THEORY_COPY[delivered.claim]}”. One report alone does not guarantee a defence.` : "The dungeon has not received this observation.";
-    return [{ id: observation.id, tick: observation.tick, room: observation.room, action: worldText(fact.text), witness: witnessName(run, observation.room, id), status, effect, delivered: !!delivered, causesDefence: !!components.length || !!adapted }];
+    return [{ id: observation.id, tick: observation.tick, room: observation.room, actor: fact.actor === "relic" ? "Rook acted" : fact.actor === "player" ? "You acted" : "An action was seen", action: worldText(fact.text), witness: witnessName(run, observation.room, id), status, effect, delivered: !!delivered, causesDefence: !!components.length || !!adapted }];
   }).sort((a, b) => Number(b.causesDefence) - Number(a.causesDefence) || b.room - a.room || b.tick - a.tick);
 }
 

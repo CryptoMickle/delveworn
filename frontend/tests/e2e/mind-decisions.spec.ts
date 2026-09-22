@@ -24,7 +24,8 @@ test("player builds a rescue from an opening and Rook recalls that exact choice"
   await page.getByLabel("Rescue rule to remember").selectOption("free-target");
   await page.reload();
   await expect(page.getByLabel("Rescue rule to remember")).toHaveValue("free-target");
-  await page.getByRole("button", { name: /Someone saw your actions · no report delivered yet/ }).click();
+  await page.getByText("Witnesses and Echo’s evidence", { exact: true }).click();
+  await page.getByRole("button", { name: "Follow the evidence: action → witness → report", exact: true }).click();
   await expect(page.getByRole("region", { name: "From action to consequence" })).toContainText("Seen · not delivered");
   await expect(page.getByRole("region", { name: "From action to consequence" })).not.toContainText("Delivered to the dungeon");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

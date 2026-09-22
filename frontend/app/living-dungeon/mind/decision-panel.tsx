@@ -58,7 +58,7 @@ export function ReportTrail({ run }: { run: Run }) {
   const rows = reportTrail(run);
   return <section className={styles.trail} aria-label="From action to consequence"><h3>Who told the dungeon?</h3><p>Seeing an action and delivering a report are different steps. Rook’s private lessons are not part of this chain.</p>
     {!rows.length && <p>No hostile witness has seen an action it can report yet.</p>}
-    {rows.slice(0, 8).map(row => <article key={row.id}><span className={styles.eyebrow}>CHAMBER {row.room + 1}</span><ol><li><b>You acted</b><span>{row.action}</span></li><li><b>{row.witness} saw it</b></li><li><b>{row.status}</b><span>{row.effect}</span></li></ol></article>)}
+    {rows.slice(0, 8).map(row => <article key={row.id}><span className={styles.eyebrow}>CHAMBER {row.room + 1}</span><ol><li><b>{row.actor}</b><span>{row.action}</span></li><li><b>{row.witness} saw it</b></li><li><b>{row.status}</b><span>{row.effect}</span></li></ol></article>)}
     {rows.length > 8 && <small>Showing 8 observations, with evidence behind this room’s defences first. The history below keeps the other traces.</small>}
   </section>;
 }

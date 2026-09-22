@@ -45,3 +45,13 @@
 .planPrompt button:disabled { opacity: .5; cursor: wait; }
 .planPrompt small { display: block; margin-top: 9px; font-size: 12px; line-height: 1.6; color: #b9c7ad; }
 .planPrompt button:focus-visible, .memoryDetails summary:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }
+
+.reportStatus { margin-top: 14px; padding: 14px 16px; border: 1px solid #b59cbc55; background: #251e2b; color: #e4d8bf; border-radius: 3px; }
+.reportStatus h3 { font-size: 22px; line-height: 1.25; margin: 7px 0; }
+.reportStatus p { font-size: 13px; line-height: 1.6; margin: 9px 0; color: #d0c5d3; }
+.reportStatus .departure { border-left: 2px solid #bfa275; padding-left: 10px; color: #e4d8bf; }
+.reportStatus summary { min-height: 44px; cursor: pointer; padding-block: 10px; font-size: 13px; }
+.reportStatus h4 { font-size: 14px; margin: 18px 0 8px; }
+.reportStatus details > p { padding-top: 8px; border-top: 1px solid #b59cbc22; }
+.reportStatus button { min-height: 44px; text-align: left; font-size: 13px; }
+.reportStatus summary:focus-visible, .reportStatus button:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }
