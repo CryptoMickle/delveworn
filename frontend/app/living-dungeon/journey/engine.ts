@@ -359,8 +359,8 @@ export function restoreSave(value: unknown): World | null {
   } catch { return null; }
 }
 /** Exploration does not advance attempts, reports, fire or agreements. */
-export function resolveWalk(world: World, target: Point): World {
-  if (!walkRoute(world, target)) throw new Error("Choose a clear spot on the floor.");
+export function resolveWalk(world: World, target: Point, from?: Point): World {
+  if (!walkRoute(world, target, from)) throw new Error("Choose a clear spot on the floor.");
   return applyWalkPosition(world, target);
 }
 /** Replay recorded positions without rechecking changeable art footprints.
@@ -374,10 +374,10 @@ function applyWalkPosition(world: World, target: Point): World {
   player.place = floorPlace(target);
   return next;
 }
-export function walkingSave(save: Save, target: Point): Save {
+export function walkingSave(save: Save, target: Point, from?: Point): Save {
   const world = restoreSave(save);
   if (!world) throw new Error("This journey could not be read.");
-  resolveWalk(world, target);
+  resolveWalk(world, target, from);
   // Only the final position matters between attempts; repeated taps cannot grow the journal.
   const entries = save.entries.slice();
   if (entries.length && "walk" in entries[entries.length - 1]) entries.pop();

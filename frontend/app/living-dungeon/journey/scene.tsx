@@ -9,8 +9,8 @@ import { CHARACTER_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../
 import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
 import { roomLayout, sceneLocation, hasPaintedProp, shortName, BENCH_POSITION } from "./scene-layout";
 import styles from "./journey.module.css";
-import { walkDuration, type Point } from "./navigation";
-export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisabled = false, compact = false }: { compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point) => Point[] | null; walkingDisabled?: boolean }) {
+import { floorScale, walkDuration, type Point } from "./navigation";
+export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisabled = false, compact = false }: { compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
   const player = useRef<HTMLButtonElement>(null), animation = useRef<Animation | null>(null);
   const directionFrame = useRef<number | null>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
@@ -23,11 +23,25 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
   }, [world.room, world.turn, walkingDisabled]);
   const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
   const layout = roomLayout(world);
+  function currentPosition(): Point {
+    if (animation.current && player.current) {
+      const bounds = player.current.parentElement!.getBoundingClientRect(), style = getComputedStyle(player.current);
+      return { left: parseFloat(style.left) / bounds.width * 100, top: parseFloat(style.top) / bounds.height * 100 };
+    }
+    return layout.pointFor("player");
+  }
   function go(point: Point) {
-    if (!onWalk || walkingDisabled || animation.current) return;
+    if (!onWalk || walkingDisabled) return;
     const target = { left: Math.round(point.left * 100) / 100, top: Math.round(point.top * 100) / 100 };
-    const route = onWalk(target);
-    if (!route) { setWalkHint("Choose a clear spot on the floor."); return; }
+    const startingWidth = player.current ? `${parseFloat(getComputedStyle(player.current).width) / player.current.parentElement!.getBoundingClientRect().width * 100}%` : undefined;
+    const route = onWalk(target, currentPosition());
+    if (!route) { setWalkHint(animation.current ? "That spot is blocked. Still walking to your last destination." : "Choose a clear spot on the floor."); return; }
+    // Replace the old movement only after the new route is accepted. Detach its
+    // callbacks so a queued cancellation cannot stop the replacement animation.
+    const old = animation.current;
+    if (old) { old.onfinish = null; old.oncancel = null; old.cancel(); animation.current = null; }
+    if (directionFrame.current !== null) cancelAnimationFrame(directionFrame.current);
+    directionFrame.current = null;
     // Face each leg of the actual route, including detours and horizontal walks.
     // Reuse Delveworn's direction rules: a stationary axis keeps its last facing.
     let previous = heading;
@@ -37,7 +51,7 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
       return previous;
     });
     setHeading(headings[0]);
-    setDestination(target); setWalkHint("Walking · no turn spent.");
+    setDestination(target); setWalkHint("Walking · tap elsewhere to change direction.");
     const finish = () => {
       if (directionFrame.current !== null) cancelAnimationFrame(directionFrame.current);
       directionFrame.current = null; animation.current = null;
@@ -47,7 +61,7 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
     const lengths = [0];
     route.slice(1).forEach((p, i) => lengths.push(lengths[i] + Math.hypot(p.left - route[i].left, (p.top - route[i].top) * .667)));
     const offsets = lengths.map(length => length / lengths.at(-1)!), duration = walkDuration(route);
-    const motion = player.current.animate(route.map((p, i) => ({ left: `${p.left}%`, top: `${p.top}%`, zIndex: String(Math.round(p.top * 10)), offset: offsets[i] })), { duration, easing: "linear" });
+    const motion = player.current.animate(route.map((p, i) => ({ left: `${p.left}%`, top: `${p.top}%`, width: i === 0 && startingWidth ? startingWidth : sceneSize({ ...CHARACTER_SCALE.player, height: CHARACTER_SCALE.player.height * floorScale(p) }).width, zIndex: String(Math.round(p.top * 10)), offset: offsets[i] })), { duration, easing: "linear" });
     animation.current = motion;
     let segment = 0;
     const faceMovement = () => {
@@ -92,14 +106,14 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
         if (event.target !== event.currentTarget || event.repeat) return;
         const delta: Record<string, [number, number]> = { ArrowLeft: [-6, 0], a: [-6, 0], ArrowRight: [6, 0], d: [6, 0], ArrowUp: [0, -6], w: [0, -6], ArrowDown: [0, 6], s: [0, 6] };
         const step = delta[event.key]; if (!step) return;
-        event.preventDefault(); const position = layout.pointFor("player"); go({ left: position.left + step[0], top: position.top + step[1] });
+        event.preventDefault(); const position = currentPosition(); go({ left: position.left + step[0], top: position.top + step[1] });
       }}>
       <div className={styles.atmosphere} aria-hidden="true" />
       <div className={styles.workspace} style={{ left: `${BENCH_POSITION.left}%`, top: `${BENCH_POSITION.top}%`, width: `${WORKBENCH_WIDTH / 10}%`, aspectRatio: String(WORKBENCH_ASPECT), zIndex: Math.round(BENCH_POSITION.top * 10) }} role="group" aria-label="Worktable">
         <WorkbenchArtwork />{layout.bench.map((t, i) => renderProp(t, i))}
         <span className={styles.zoneTable}>WORKSPACE</span>
       </div>
-      {layout.people.map(t => { const spot = layout.pointFor(t.id); return <button key={t.id} ref={t.id === "player" ? player : undefined} data-walking={t.id === "player" && !!destination || undefined} className={styles.figure} style={{ ...sceneSize(CHARACTER_SCALE[t.id as SceneCharacter]), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
+      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_SCALE[t.id as SceneCharacter]; return <button key={t.id} ref={t.id === "player" ? player : undefined} data-walking={t.id === "player" && !!destination || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
         <CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? heading.orientation : "north"} facing={t.id === "player" ? heading.facing : "right"} walking={t.id === "player" && !!destination} />{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{shortName(t)}</b><small>{t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
       </button>; })}
       <span className={styles.zoneEntry}>ENTRANCE</span>

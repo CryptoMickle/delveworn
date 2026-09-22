@@ -123,14 +123,14 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     dictation.cancel(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); setReview({ proposal: travelProposal(world, destination), snapshot: binding(save) });
     requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
   }
-  function walk(target: Point): Point[] | null {
+  function walk(target: Point, from?: Point): Point[] | null {
     const latest = current.current;
     const now = latest && restoreSave(latest);
     if (!latest || !now || conflict || now.won) return null;
-    const route = walkRoute(now, target);
+    const route = walkRoute(now, target, from);
     if (!route) return null;
     try {
-      const next = walkingSave(latest, target);
+      const next = walkingSave(latest, target, from);
       if (!persist(next)) return null;
       dictation.cancel(); stop(""); setReview(null); setResult([]); setSelected(null);
       return route;

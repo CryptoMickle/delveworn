@@ -51,6 +51,36 @@ test("free movement cannot release Milo, open a gate, leave a room or move a bou
   assert.throws(() => resolveWalk(world, { left: 85, top: 69 }));
 });
 
+test("the open floor extends to the back and sides in every room without invalidating old saves", () => {
+  for (const room of [0, 1, 2, 3]) {
+    const save = fixture(room), world = restoreSave(save)!, raw = JSON.stringify(save);
+    for (const point of [{left:50,top:22},{left:7,top:60},{left:93,top:75},{left:50,top:88}]) {
+      assert.ok(walkRoute(world, point), `Room ${room}: floor at ${JSON.stringify(point)}`);
+      const next = walkingSave(save, point);
+      assert.deepEqual(restoreSave(next)?.navigation?.point, point);
+      assert.equal(restoreSave(next)?.turn, world.turn);
+    }
+    assert.equal(walkRoute(world, {left:50,top:9}), null);
+    assert.equal(walkRoute(world, {left:3,top:60}), null);
+    assert.equal(JSON.stringify(save), raw);
+  }
+});
+
+test("a changed destination routes from the visible position and keeps only the newest destination", () => {
+  const first = walkingSave(newSave(), {left:80,top:85}), world = restoreSave(first)!;
+  const from = {left:37,top:83}, target = {left:12,top:65};
+  const route = walkRoute(world, target, from)!;
+  assert.deepEqual(route[0], from);
+  assert.deepEqual(route.at(-1), target);
+  const changed = walkingSave(first, target, from);
+  assert.deepEqual(changed.entries, [{walk:target}]);
+  assert.equal(restoreSave(changed)?.turn, 0);
+  // Clicking the old destination is valid while still on the way to it.
+  assert.doesNotThrow(() => walkingSave(first, {left:80,top:85}, from));
+  assert.equal(walkRoute(world, {left:44,top:48}, from), null);
+  assert.equal(walkRoute(world, target, {left:NaN,top:80}), null);
+});
+
 test("later attempts retain or reset position correctly and the old sound stays at its origin", () => {
   const save = fixture(1), before = restoreSave(save)!;
   const p = proposal([effect({ kind: "sound", target: "bell" })]);

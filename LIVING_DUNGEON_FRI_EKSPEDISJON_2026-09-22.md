@@ -109,3 +109,9 @@ Eksisterende v1-lagringer beholdes og åpnes som før. Første gulvflytting bruk
 Gulvbevegelsen bruker nå Delveworns eksisterende `AvatarSprite`-gåanimasjon, med samme beinbevegelser og nord-/sørvendte figurer. Animasjonen er aktiv bare under bevegelsen og stopper ved ankomst eller avbrudd. Stilarket lastes også ved direkte åpning av Living Dungeon. Kontrollert på desktop og iPhone, inkludert redusert bevegelse. Bevis: `audit/living-dungeon-2026-09-22/player-walking-motion/`.
 
 Retningen følger nå hvert strekk av den faktiske gåruten. Figuren vendes mot venstre/høyre og nord/sør med eksisterende Delveworn-regler; en akse uten bevegelse beholder siste retning. Bare spillerens grafikk speiles, ikke navn eller Tilly. Oppdateringen følger bevegelsesklokken ved svinger og pauser. Kontrollert med seks ruter på både desktop og iPhone, inkludert begge veier rundt bordet, vannrett/loddrett gange, ankomst og redusert bevegelse. Bevis: `audit/living-dungeon-2026-09-22/walking-direction/`.
+
+### Hele gulvet og nye mål underveis
+
+Gåområdet følger nå føttene innenfor de malte veggene (x 6–94 %, y 20–89 %) i stedet for den tidligere, trange boksen (x 10–91 %, y 35–87 %). Møbler, figurer og dører beholder hindringene sine. Helt bakerst brukes moderat perspektivskalering og navn under figuren, slik at grafikken forblir synlig.
+
+Et nytt gulvtrykk eller en piltast under en vandring erstatter ruten fra den faktisk viste posisjonen. Den gamle bevegelsen og retningsoppdateringen avsluttes uten at gamle callbacks kan stoppe den nye ruten. Gjeldende størrelse beholdes ved rutebytte. Spilleren slipper gulvtrykk gjennom mens han går; andre objekter kan fortsatt inspiseres. Ugyldige nye mål avbryter ikke den pågående ruten. Bare siste mål lagres, uten ekstra turer eller AI-kall. Gamle lagringer bevares. Bevis: `audit/living-dungeon-2026-09-22/free-walking-retarget/`.

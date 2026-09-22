@@ -3,19 +3,25 @@ import { roomLayout, BENCH_POSITION, type Point } from "./scene-layout";
 import { ROOMS } from "./rooms";
 
 export type { Point } from "./scene-layout";
+// Foot positions inside the painted walls, not a box that must fit the entire sprite.
+export const FLOOR_BOUNDS = { left: 6, right: 94, top: 20, bottom: 89 } as const;
 export const floorPlace = (p: Point): Place => p.left >= 73 ? "gate" : p.top >= 69 ? "entry" : "table";
 export const validPoint = (p: unknown): p is Point => !!p && typeof p === "object" && !Array.isArray(p)
   && Object.keys(p).sort().join() === "left,top" && ["left", "top"].every(key => typeof (p as Record<string, unknown>)[key] === "number" && Number.isFinite((p as Record<string, number>)[key]))
-  && (p as Point).left >= 10 && (p as Point).left <= 91 && (p as Point).top >= 35 && (p as Point).top <= 87;
+  && (p as Point).left >= FLOOR_BOUNDS.left && (p as Point).left <= FLOOR_BOUNDS.right && (p as Point).top >= FLOOR_BOUNDS.top && (p as Point).top <= FLOOR_BOUNDS.bottom;
+
+/** Modest perspective at the far wall keeps the full character inside the room. */
+export const floorScale = (p: Point) => Math.min(1, .6 + .4 * Math.max(0, p.top - FLOOR_BOUNDS.top) / 15);
 
 const distance = (a: Point, b: Point) => Math.hypot(a.left - b.left, (a.top - b.top) * .667);
 type Obstacle = { left: number; right: number; top: number; bottom: number };
 const contains = (b: Obstacle, p: Point) => p.left > b.left && p.left < b.right && p.top > b.top && p.top < b.bottom;
 
 /** Footprints on the floor, not the tall paintings above them. No visible grid. */
-export function walkRoute(world: World, target: Point): Point[] | null {
+export function walkRoute(world: World, target: Point, from?: Point): Point[] | null {
   if (!validPoint(target) || world.won || world.things.find(t => t.id === "player")?.tags.includes("bound")) return null;
-  const layout = roomLayout(world), start = layout.pointFor("player");
+  if (from && !validPoint(from)) return null;
+  const layout = roomLayout(world), start = from ?? layout.pointFor("player");
   if (distance(start, target) < 1) return null;
   const obstacles: Obstacle[] = [{ left: BENCH_POSITION.left - 18, right: BENCH_POSITION.left + 18, top: BENCH_POSITION.top - 15, bottom: BENCH_POSITION.top + 3 }];
   for (const person of layout.people.filter(t => t.id !== "player")) {
