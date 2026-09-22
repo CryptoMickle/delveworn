@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Ni leveranser er publisert, sist rapportstatus med faktiske vitner og Echo-kilder (kode b73e205). Neste konkrete AI-arbeid: stram inn beviset for «la noen se redningen og sende den videre». Dagens generelle report-delivered-mål og eval-case kan godta en annen levert rapport enn selve redningen. Knytt den spesifikke forespørselen til rapport → observasjon → faktisk RELEASE-handling, uten å endre motor eller anta at fangen fri betyr observert redning. Den vanskelige AI-planen er ellers fortsatt uløst: første forslag 7211 ms (goal-unmet), rettingen timeout etter 4766 ms. Ikke gjenta uten relevant endring, svekk kontrollen eller øk fristen blindt. Se siste fremdrift og audit/living-dungeon-2026-09-22/report-status/verification.md.
+Ti leveranser er publisert, sist spesifikt bevis for rapportert redning (kode e99e74c), før det rapportstatus/vitner/Echo-kilder (b73e205). Den vanskelige AI-planen er fortsatt uløst: siste uendrede prøve 12821 ms totalt; første forslag 5679 ms (goal-unmet), rettingen timeout etter 6302 ms. Neste konkrete arbeid: vurder en avgrenset tidsreserve kun når første svar kommer og den mekaniske kontrollen ber om retting. Behold 12 sekunder for fastlåst første generering, maksimalt to ratebelastede providerforsøk og alle mål/krav. En samlet grense rundt 20 sekunder ved retting kan nå prøves begrunnet i to instrumenterte prøver; klienten må ha returmargin. Test grenser/abort/sene svar/cache og én uendret produksjonsprøve. Ikke påstå løst før den faktisk gir en lovlig plan med levert rapport om selve redningen. Se siste fremdrift og audit/living-dungeon-2026-09-22/rescue-report-proof/verification.md.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -185,3 +185,19 @@ Rettet også at ekstra nummererte vitner forsvant fra historikken, at Rooks offe
 Kode b73e205. Ready dpl_4gigRSihTezxTmRZhgAmVfcoBo29, https://delveworn-a31kpoxue-crypto-mickle.vercel.app, delveworn.app-alias verifisert. Produksjonslagringen er uendret (Milo fri, rom 1/tur 13/40 helse/14 energi). 13 relevante enhetstester og 14 PC/liten-iPhone-scenarier, typekontroll/lint/diff og visuell mobilkontroll bestått.
 
 Neste påviste svakhet: Den generelle AI-måltesten report-delivered og garden-public-report-evalueringen krever bare en levert rapport, ikke at nettopp redningen er blant observasjonene. En offentlig distraksjon og skjult redning kan derfor feiltolkes som «noen så redningen». Innfør et separat spesifikt mål og følg faktisk kildekjede til RELEASE når brukeren ber om at redningen skal rapporteres. Dette strammer riktighet, men løser ikke alene tidligere tidsavbrudd. Ikke fremstill strengere verifikasjon som bedre planlegging før målt.
+
+
+### Leveranse 10 – bevis for rapportert redning, under publisering
+
+Kode e99e74c. Nytt spesifikt AI-mål rescue-report-delivered følger levert rapport → samme vitnes observasjon → offentlig RELEASE av denne fangens redning i samme rom. Generell report-delivered beholdes når brukeren bare ber om en rapport. Provider får tydelig skille; retting kan ikke fjerne målet. garden-public-report evalueres nå mot faktisk redningsbevis, og den uendrede manuelle referansen passerer fortsatt (22 turer/9 helse/2 energi/én levert redningsrapport).
+
+32 AI-/minne-/bevistester, typekontroll/lint/diff passerer. Ingen UI/motor/lagring endret. Publisering og én ekte uendret AI-forespørsel gjenstår. Ikke presenter strengere kontroll som bedre planlegging: modellen velger fortsatt semantiske mål, og tidligere timeout kan fortsatt oppstå.
+
+
+### Leveranse 10 ferdig publisert – ca. 03:08
+
+Kode e99e74c. Ready dpl_Dz6Eu7srcztto5FGsBBHLjZKCviY, https://delveworn-59wuk0pk8-crypto-mickle.vercel.app, delveworn.app-alias verifisert. 32 relevante enhetstester + typekontroll/lint/diff passerer. Uendret referanse gir faktisk levert redningsrapport (22 turer/9 helse/2 energi). Ingen UI/motor/lagring endret; visuell kontroll av forrige rapportleveranse gjelder fortsatt. Brukerens produksjonsrunde er uendret.
+
+Én ekte forespørsel med uendret tekst: timeout, 12821 ms totalt. Måling: første forslag 5679 ms, goal-unmet; retting 6302 ms før samlet 12-sekundersfrist. Strengere kildekontroll er publisert; bedre planlegging er ikke dokumentert. AI velger fortsatt hvilke mål teksten betyr, så dette er ikke en fullstendig naturlig-språk-garanti.
+
+Neste tidsreserve er nå begrunnet i konkrete målinger, ikke blindt økt frist: bevar førsteforsøkets 12-sekunders tak, men la en raskt mottatt og mekanisk avvist plan få ett rettingsforsøk innen omtrent 20 sekunder totalt. Klientens timeout må dekke samlet tak + transport, og alle eksisterende ratebudsjetter/mål/krav gjelder. Unngå at sene svar caches eller får godkjenning etter abort. Ett nytt isolert produksjonskall etter denne endringen kan avgjøre om rettingen er brukbar; ikke gjenta for å få et heldig svar. Dersom den fortsatt ikke lykkes, prioriter eksplisitt oppdeling av komplekse mål fremfor flere blinde forsøk.
