@@ -4,7 +4,7 @@ import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_SPRITE, RookSprite } fr
 import { here, roomConditions, type Thing, type World } from "./engine";
 import { ROOMS } from "./rooms";
 import { CHARACTER_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
-import { WaterJugArtwork } from "../item-art";
+import { WaterJugArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT, onWorkbench } from "../item-art";
 import styles from "./journey.module.css";
 export function JourneyScene({ world, selected, onSelect }: { world: World; selected: string | null; onSelect: (id: string) => void }) {
   const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
@@ -12,23 +12,28 @@ export function JourneyScene({ world, selected, onSelect }: { world: World; sele
   const position = (place: string) => ({ entry: { left: 20, top: 77 }, table: { left: 50, top: 70 }, gate: { left: 82, top: 65 } }[place] ?? { left: 50, top: 70 });
   const props = things.filter(t => (t.water !== undefined || t.id === "bell" || t.id === room.torch || t.id === "conduit" || t.id === room.door) && ["entry", "table", "gate"].includes(t.place) && !world.attachments.some(a => a.material === t.id));
   const remaining = Math.min(...things.filter(t => conditions.fires.includes(t.id)).map(t => Math.max(0, (t.litAt ?? world.turn) + 2 - world.turn)));
+  const renderProp = (t: (typeof props)[number]) => {
+    const bench = onWorkbench(t);
+    const torch = t.id === room.torch, door = t.id === room.door;
+    const slot = t.id === "bell" ? 1 : t.id === "stores-water" ? 2 : 0;
+    const spot = bench ? { left: [26, 60, 84][slot], top: 24 + slot * 5 } : torch ? { left: 49, top: 34 } : door ? { left: 88, top: 87 } : t.id === "conduit" ? { left: 78, top: 76 } : t.place === "entry" ? { left: 10 + slot * 14, top: 34 } : t.place === "gate" ? { left: 70 + slot * 14, top: 64 } : { left: 48 + slot * 12, top: 86 };
+    return <button key={t.id} className={`${styles.roomProp} ${torch && !t.tags.includes("burning") ? styles.unlit : ""}`} style={{ ...sceneSize(t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.brazier : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : PROP_SCALE.bell, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%` }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
+      {t.water !== undefined ? <WaterJugArtwork /> : torch && !t.tags.includes("burning") ? <svg viewBox="0 0 80 90" aria-hidden="true"><path d="M18 45Q40 70 62 45L56 63H24Z" fill="#675e4b" stroke="#ad9e78" strokeWidth="3"/><path d="M31 64L24 87M49 64L56 87M40 66V88" stroke="#837357" strokeWidth="5"/><path d="M26 45L38 39L47 44L55 40" fill="none" stroke="#414847" strokeWidth="5"/></svg> : <AtlasSprite part={torch ? "brazier" : door ? "exit" : t.id === "conduit" ? "relay" : "bell"} />}
+      <small>{torch ? t.tags.includes("burning") ? "LIGHT" : "UNLIT" : door ? gate.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? t.tags.includes("open") && !t.tags.includes("broken") ? "REPORTS OPEN" : "REPORTS STOPPED" : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : `WATER ${t.water}`}</small>
+    </button>;
+  };
   return <div className={styles.room} aria-label="The room as it is now">
     <div className={styles.roomTop}><span>{room.name}</span><span>Turn {world.turn} · Suspicion {world.alert}/5</span></div>
     <div className={`${styles.painting} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} style={{ backgroundImage: `url('${room.art}')` }} data-light={conditions.dark ? "dark" : "lit"}>
       <div className={styles.atmosphere} aria-hidden="true" />
+      <div className={styles.workspace} style={{ width: `${WORKBENCH_WIDTH / 10}%`, aspectRatio: String(WORKBENCH_ASPECT) }} role="group" aria-label="Worktable">
+        <WorkbenchArtwork />{props.filter(onWorkbench).map(renderProp)}
+      </div>
       {things.filter(t => t.kind === "person").map(t => <button key={t.id} className={`${styles.figure} ${styles[t.place]} ${styles[t.id]}`} style={sceneSize(CHARACTER_SCALE[t.id as SceneCharacter])} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
         <CastSprite character={t.id as SceneCharacter} />{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{t.id === "milo" ? "Milo" : t.id === "kevin" ? "Kevin" : t.name}</b><small>{t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
       </button>)}
       <span className={styles.zoneEntry}>ENTRANCE</span><span className={styles.zoneTable}>WORKSPACE</span>
-      {props.map(t => {
-        const torch = t.id === room.torch, door = t.id === room.door;
-        const slot = t.id === "bell" ? 1 : t.id === "stores-water" ? 2 : 0;
-        const spot = torch ? { left: 49, top: 34 } : door ? { left: 88, top: 87 } : t.id === "conduit" ? { left: 48, top: 84 } : t.place === "entry" ? { left: 10 + slot * 14, top: 34 } : t.place === "gate" ? { left: 70 + slot * 14, top: 64 } : { left: 48 + slot * 12, top: 86 };
-        return <button key={t.id} className={`${styles.roomProp} ${torch && !t.tags.includes("burning") ? styles.unlit : ""}`} style={{ ...sceneSize(t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.brazier : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : PROP_SCALE.bell), left: `${spot.left}%`, top: `${spot.top}%` }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
-          {t.water !== undefined ? <WaterJugArtwork /> : torch && !t.tags.includes("burning") ? <svg viewBox="0 0 80 90" aria-hidden="true"><path d="M18 45Q40 70 62 45L56 63H24Z" fill="#675e4b" stroke="#ad9e78" strokeWidth="3"/><path d="M31 64L24 87M49 64L56 87M40 66V88" stroke="#837357" strokeWidth="5"/><path d="M26 45L38 39L47 44L55 40" fill="none" stroke="#414847" strokeWidth="5"/></svg> : <AtlasSprite part={torch ? "brazier" : door ? "exit" : t.id === "conduit" ? "relay" : "bell"} />}
-          <small>{torch ? t.tags.includes("burning") ? "LIGHT" : "UNLIT" : door ? gate.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? t.tags.includes("open") && !t.tags.includes("broken") ? "REPORTS OPEN" : "REPORTS STOPPED" : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : `WATER ${t.water}`}</small>
-        </button>;
-      })}
+      {props.filter(t => !onWorkbench(t)).map(renderProp)}
       {conditions.braced && <div className={styles.gateBrace} aria-label="The gate is held open by a support"><span />GATE BRACED</div>}
       {world.lastSound && <div className={styles.soundMark} style={{ left: `${position(world.lastSound.place).left}%`, top: `${position(world.lastSound.place).top - 12}%` }} role="img" aria-label={`Last sound at the ${world.lastSound.place}`}>◎</div>}
       {conditions.fires.map(id => { const t = things.find(t => t.id === id)!; const spot = position(t.place); return <div key={id} className={styles.fireMark} style={{ left: `${spot.left}%`, top: `${spot.top - 10}%` }} role="img" aria-label={`${t.name}: burning`}><span />{t.name}</div>; })}

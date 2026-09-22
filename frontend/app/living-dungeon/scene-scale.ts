@@ -19,6 +19,6 @@ export const PROP_SCALE = {
   cover: { height: 98, aspect: 368 / 424 },
   evidence: { height: 40, aspect: 60 / 65 },
 } as const;
-export function sceneSize(size: { height: number; aspect: number }) {
-  return { width: `${size.height * size.aspect / 10}%`, aspectRatio: String(size.aspect) };
+export function sceneSize(size: { height: number; aspect: number }, containerWidth = 1000) {
+  return { width: `${size.height * size.aspect / containerWidth * 100}%`, aspectRatio: String(size.aspect) };
 }

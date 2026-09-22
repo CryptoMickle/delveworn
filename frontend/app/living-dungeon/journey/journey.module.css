@@ -40,3 +40,9 @@
 
 .itemPortrait{float:left;width:72px;height:88px;margin:12px 16px 12px 0;filter:drop-shadow(0 3px 3px #0008)}
 .inspected{display:flow-root}
+
+/* The table and its loose items share one surface on every screen size. */
+.workspace{position:absolute;left:56%;top:94%;transform:translate(-50%,-100%);z-index:1;pointer-events:none}
+.workspace>svg{position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px #0008)}
+.workspace .roomProp{pointer-events:auto}
+.page .zoneTable{left:56%;bottom:1%;transform:translateX(-50%)}
