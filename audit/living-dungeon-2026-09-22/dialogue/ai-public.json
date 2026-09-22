@@ -1,0 +1,52 @@
+{
+  "origin": "https://delveworn.app",
+  "status": "passed",
+  "note": "Isolated fresh in-memory worlds, including one synthetic historical bad line. No user's browser or saved expedition read or changed. No automatic evaluation retries. Fixed roll 0 checks only the approved success branch.",
+  "results": [
+    {
+      "id": "gary-terms-english",
+      "text": "What do you want in exchange for freeing Milo?",
+      "elapsedMs": 4122,
+      "reply": {
+        "revision": 0,
+        "runId": "1caafc94-231d-4933-9cd1-eadd20c2c411",
+        "requestId": "7aae3fee-bb18-4c03-bde5-cd6018128fcf",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "counteroffer",
+          "status": "ready",
+          "understanding": "Ask Gary his price for releasing Milo.",
+          "assumption": "Gary is hungry and wants to keep his job.",
+          "reason": "He can name terms, but no deal is accepted yet.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "What do you want in exchange for freeing Milo?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "That cheese would settle my stomach, but I need a promise too: return my key before you leave this room, and do not bind me. Then I will let you free Milo and use the gate."
+            }
+          ]
+        },
+        "message": ""
+      }
+    }
+  ]
+}

@@ -20,4 +20,11 @@ Prompt/schema guidance: [OpenAI Docs — Structured Outputs](https://developers.
 
 ## Publication
 
-Awaiting protected deployment and real AI checks.
+Published on https://delveworn.app/living-dungeon.
+
+- Source commit: `7503f1a`.
+- Deployment: `dpl_RtF2z9m4yVUxaj8S2L3KiggPaoBJ`, https://delveworn-iamlfjm7w-crypto-mickle.vercel.app.
+- Production compilation and type check passed; deployment READY and promotion succeeded.
+- Three real AI checks on the protected deployment passed: English question, Norwegian question and a clarification following a synthetic historical bad line. Every reply gave concrete spoken terms, with no accepted agreement, key transfer or release.
+- One further real AI check passed on the public domain. Gary asked for cheese, return of the key and not being bound. These were proposed conditions, not an accepted deal.
+- The real checks used fresh in-memory worlds only. No user's browser storage or expedition was read or changed. AI variability remains; the boundary detects the reported direction pattern and similar explicit stage directions, not all possible semantic defects.

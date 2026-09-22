@@ -30,3 +30,9 @@ Utvid friheten med flere konkrete kombinasjoner av gjenstander og tydelige NPC-m
 Rommet får hovedplassen på PC, med et smalere handlingspanel. På mindre skjermer plasseres rommet over kontrollene; på telefon bruker det hele bredden og får større figurer. Tidligere tutorial og romforhåndsvisning er også utvidet. En breddefeil før valg av figur ble oppdaget ved kontroll på offentlig domene og rettet. Spilleregler og lagringer er uendret.
 
 14 nettleserkontroller samt to oppfølgingsrunder på PC og iPhone bestått; produksjonsbygg og visuell kontroll på delveworn.app fullført. [Kontrolljournal](audit/living-dungeon-2026-09-22/room-size/VERIFICATION.md).
+
+## Faktiske replikker fra Gary — publisert 22. september
+
+En regiinstruks («State his terms for Milo’s release») ble vist som Garys replikk. AI-instruksjonen og feltbeskrivelsen krever nå faktisk tale. Tydelige regiinstrukser utløser ett avgrenset omskrivingsforsøk som bare kan endre NPC-ens ord; det kan ikke endre handlinger, risiko, spillerens ord eller avtaler. Samtaler merkes som samtaler, uten «It worked» som kan mistolkes som redning eller avtale. Gamle lagringer spilles av med samme regler.
+
+18 enhetstester, 14 nettleserkontroller og fire ekte AI-samtaler bestått, inkludert en samtale etter den historiske feilreplikken og en kontroll på offentlig domene. [Kontrolljournal](audit/living-dungeon-2026-09-22/dialogue/VERIFICATION.md).

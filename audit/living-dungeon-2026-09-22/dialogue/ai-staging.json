@@ -1,0 +1,142 @@
+{
+  "origin": "https://delveworn-iamlfjm7w-crypto-mickle.vercel.app",
+  "status": "passed",
+  "note": "Isolated fresh in-memory worlds, including one synthetic historical bad line. No user's browser or saved expedition read or changed. No automatic evaluation retries. Fixed roll 0 checks only the approved success branch.",
+  "results": [
+    {
+      "id": "gary-terms-english",
+      "text": "What do you want in exchange for freeing Milo?",
+      "elapsedMs": 8832,
+      "reply": {
+        "revision": 0,
+        "runId": "d35eefcf-e758-4be3-adcb-dbc04e675995",
+        "requestId": "741d1d56-b9c1-4064-824a-477c95733a13",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "counteroffer",
+          "status": "ready",
+          "understanding": "Ask Gary his price for Milo's release.",
+          "assumption": "Gary is hungry and holds Milo's key.",
+          "reason": "He may bargain for your cheese rather than surrender the key outright.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "What do you want in exchange for freeing Milo?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "That cheese, handed over properly. Then I'll lend you the key to unchain Milo, and you return it before you leave this room."
+            }
+          ]
+        },
+        "message": ""
+      }
+    },
+    {
+      "id": "gary-terms-norwegian",
+      "text": "Spør Gary hva han vil ha for å slippe Milo fri. Jeg vil høre svaret før jeg bestemmer meg.",
+      "elapsedMs": 7209,
+      "reply": {
+        "revision": 0,
+        "runId": "b23b67be-e38d-44a2-a0e1-49c9833cfc60",
+        "requestId": "04fd6000-08e9-4ae7-851c-0771678b4e7c",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "counteroffer",
+          "status": "ready",
+          "understanding": "You ask Gary for his price before committing.",
+          "assumption": "Gary is willing to state terms but remains on guard.",
+          "reason": "He wants the iron key returned before you leave, plus a promise not to start any more fires until the final escape.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "What do you want in exchange for letting Milo go?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before you leave this room, and promise no new fires until you are finally out. Agree to that, and I will let you borrow the key, free Milo, and use my gate."
+            }
+          ]
+        },
+        "message": ""
+      }
+    },
+    {
+      "id": "recover-historical-direction",
+      "text": "Gary, I did not understand your last answer. What exactly do you want from me before you will help free Milo? I am only asking, not agreeing yet.",
+      "elapsedMs": 7478,
+      "reply": {
+        "revision": 1,
+        "runId": "2ecf2291-b207-4079-8c66-4252cc2a184e",
+        "requestId": "03d12cd0-b569-4b99-a197-d803b3ab766e",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You ask Gary to state his exact terms without accepting anything.",
+          "assumption": "Gary is willing to answer, but remains on guard.",
+          "reason": "This is an informational conversation only.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary, I did not understand your last answer. What exactly do you want from me before you will help free Milo? I am only asking, not agreeing yet."
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Bring my iron key back before you leave this room, promise not to light any new fires until you are finally out, and do not tie me up. Agree to that, and I will let you borrow the key, free Milo, and use the gate."
+            }
+          ]
+        },
+        "message": ""
+      }
+    }
+  ]
+}
