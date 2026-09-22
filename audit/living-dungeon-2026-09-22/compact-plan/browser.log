@@ -1,0 +1,119 @@
+
+Running 10 tests using 1 worker
+
+(node:88862) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [desktop-chromium] › tests/e2e/mind-compact-plan.spec.ts:6:5 › waiting is readable as one group, removable, and still executes eight distinct turns (45.4s)
+(node:88963) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-decision-layout.spec.ts:23:5 › the current goal and plan precede past memories; the board shortcut only reviews (1.5s)
+  ✓   3 [desktop-chromium] › tests/e2e/mind-decision-layout.spec.ts:56:5 › a failed memory-based AI request explains the failure beside its button (954ms)
+  ✓   4 [desktop-chromium] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (9.9s)
+  ✓   5 [desktop-chromium] › tests/e2e/mind-decisions.spec.ts:34:5 › direct rescue forecasts and spends health; complete examples stay optional (9.5s)
+(node:89025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   6 [small-iphone-webkit] › tests/e2e/mind-compact-plan.spec.ts:6:5 › waiting is readable as one group, removable, and still executes eight distinct turns (45.3s)
+(node:89152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/mind-decision-layout.spec.ts:23:5 › the current goal and plan precede past memories; the board shortcut only reviews (1.9s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/mind-decision-layout.spec.ts:56:5 › a failed memory-based AI request explains the failure beside its button (1.1s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (9.9s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/mind-decisions.spec.ts:34:5 › direct rescue forecasts and spends health; complete examples stay optional (8.5s)
+
+
+  1) [desktop-chromium] › tests/e2e/mind-compact-plan.spec.ts:6:5 › waiting is readable as one group, removable, and still executes eight distinct turns 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Show a possible future ↗', exact: true })
+        - locator resolved to <button disabled>Show a possible future ↗</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        85 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      32 |   await expect(plan).toHaveCount(0);
+      33 |   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "0");
+    > 34 |   await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
+         |                                                                                     ^
+      35 |   await plan.getByRole("button", { name: "Execute the plan →", exact: true }).click();
+      36 |   await expect(page.getByText("PLAN IN MOTION", { exact: true })).not.toBeVisible({ timeout: 20000 });
+      37 |   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "8");
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-compact-plan.spec.ts:34:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/compact-plan/browser/mind-compact-plan-waiting--d5d36-ecutes-eight-distinct-turns-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/compact-plan/browser/mind-compact-plan-waiting--d5d36-ecutes-eight-distinct-turns-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/compact-plan/browser/mind-compact-plan-waiting--d5d36-ecutes-eight-distinct-turns-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/compact-plan/browser/mind-compact-plan-waiting--d5d36-ecutes-eight-distinct-turns-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/mind-compact-plan.spec.ts:6:5 › waiting is readable as one group, removable, and still executes eight distinct turns 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Show a possible future ↗', exact: true })
+        - locator resolved to <button disabled>Show a possible future ↗</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        83 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      32 |   await expect(plan).toHaveCount(0);
+      33 |   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "0");
+    > 34 |   await page.getByLabel("What are you trying to do?").fill("Wait eight turns.");
+         |                                                                                 ^
+      35 |   await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
+      36 |   await plan.getByRole("button", { name: "Execute the plan →", exact: true }).click();
+      37 |   await expect(page.getByText("PLAN IN MOTION", { exact: true })).not.toBeVisible({ timeout: 20000 });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-compact-plan.spec.ts:34:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/compact-plan/browser/mind-compact-plan-waiting--d5d36-ecutes-eight-distinct-turns-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/compact-plan/browser/mind-compact-plan-waiting--d5d36-ecutes-eight-distinct-turns-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/compact-plan/browser/mind-compact-plan-waiting--d5d36-ecutes-eight-distinct-turns-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/compact-plan/browser/mind-compact-plan-waiting--d5d36-ecutes-eight-distinct-turns-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/mind-compact-plan.spec.ts:6:5 › waiting is readable as one group, removable, and still executes eight distinct turns 
+    [small-iphone-webkit] › tests/e2e/mind-compact-plan.spec.ts:6:5 › waiting is readable as one group, removable, and still executes eight distinct turns 
+  8 passed (2.3m)

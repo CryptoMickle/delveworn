@@ -1,0 +1,275 @@
+{
+  "origin": "https://delveworn.app",
+  "live": true,
+  "rows": [
+    {
+      "id": "garden-public-report",
+      "text": "Let the witness see me free the captive and let that report reach the dungeon. Keep the conduit open and do not hurt anyone. Wait for the report if necessary.",
+      "chamber": 4,
+      "memory": {
+        "lastRescue": {
+          "factId": "rook-evaluation:f39",
+          "chamber": 2,
+          "summary": "You freed Quartermaster Kevin using a distraction. You left Brutus unharmed."
+        },
+        "observedEvents": [
+          {
+            "id": "rook-evaluation:f25",
+            "chamber": 2,
+            "turn": 22,
+            "action": "EXTINGUISH_LIGHT",
+            "text": "Extinguished The Emberstone. Sightlines shrank."
+          },
+          {
+            "id": "rook-evaluation:f31",
+            "chamber": 2,
+            "turn": 28,
+            "action": "INTERRUPT_REPORT",
+            "text": "Broke the report conduit. This route to the dungeon is closed."
+          },
+          {
+            "id": "rook-evaluation:f35",
+            "chamber": 2,
+            "turn": 32,
+            "action": "DISTRACT",
+            "text": "The Pressure Valve drew the guard's attention."
+          },
+          {
+            "id": "rook-evaluation:f39",
+            "chamber": 2,
+            "turn": 36,
+            "action": "RELEASE",
+            "text": "Freed Quartermaster Kevin."
+          },
+          {
+            "id": "rook-evaluation:f52",
+            "chamber": 3,
+            "turn": 48,
+            "action": "EXTINGUISH_LIGHT",
+            "text": "Extinguished The Reading Lamp. Sightlines shrank."
+          },
+          {
+            "id": "rook-evaluation:f59",
+            "chamber": 3,
+            "turn": 53,
+            "action": "INTERRUPT_REPORT",
+            "text": "Broke the report conduit. This route to the dungeon is closed."
+          },
+          {
+            "id": "rook-evaluation:f62",
+            "chamber": 3,
+            "turn": 55,
+            "action": "REVEAL_EVIDENCE",
+            "text": "Revealed the witness seal. One claim does not make a certain story."
+          }
+        ],
+        "confirmedRules": [
+          {
+            "id": "no-harm",
+            "title": "Freedom without needless harm",
+            "scope": "always",
+            "interpretation": "I look for a way that leaves both captive and guard alive.",
+            "needsCorrection": false,
+            "evidence": [
+              {
+                "id": "rook-evaluation:f1",
+                "chamber": 1,
+                "text": "Learned: Freedom without needless harm. Applies: always."
+              },
+              {
+                "id": "rook-evaluation:f13",
+                "chamber": 1,
+                "text": "Freed Milo Wrongturn · Cartographer."
+              },
+              {
+                "id": "rook-evaluation:f39",
+                "chamber": 2,
+                "text": "Freed Quartermaster Kevin."
+              }
+            ]
+          }
+        ],
+        "inferredRules": [],
+        "recentCorrections": []
+      },
+      "reference": {
+        "operations": [
+          {
+            "verb": "DISTRACT",
+            "target": "distraction"
+          },
+          {
+            "verb": "RELEASE",
+            "target": "captive"
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 8,
+              "y": 1
+            }
+          },
+          {
+            "verb": "REPORT",
+            "target": "guardian"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          }
+        ],
+        "turns": 22,
+        "healthCost": 9,
+        "energyCost": 2,
+        "goalSolved": true,
+        "captiveFreed": true,
+        "guardianHealth": 12,
+        "delivered": 1,
+        "replayMatches": true
+      },
+      "status": 200,
+      "latencyMs": 13063,
+      "reply": {
+        "source": "fallback",
+        "binding": {
+          "runId": "rook-evaluation",
+          "revision": 73,
+          "digest": "b24c1cb6",
+          "requestId": "eval-garden-public-report-1790037585486",
+          "generation": "rook-evaluation"
+        },
+        "plan": {
+          "id": "plan-549553e1",
+          "binding": {
+            "runId": "rook-evaluation",
+            "revision": 73,
+            "digest": "b24c1cb6",
+            "requestId": "eval-garden-public-report-1790037585486",
+            "generation": "rook-evaluation"
+          },
+          "name": "A Possible Future",
+          "boundary": "none",
+          "steps": [
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 5
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 4
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 3
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 1
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 3,
+                "y": 1
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 4,
+                "y": 1
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 5,
+                "y": 1
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 6,
+                "y": 1
+              }
+            },
+            {
+              "verb": "INTERRUPT_REPORT",
+              "target": "relay"
+            }
+          ],
+          "intentions": [
+            {
+              "verb": "INTERRUPT_REPORT",
+              "target": "relay"
+            }
+          ]
+        },
+        "teaching": null,
+        "family": null,
+        "line": "The words slip away. But I can still show you a way.",
+        "reason": "timeout",
+        "usage": null,
+        "diagnostics": {
+          "elapsedMs": 12042,
+          "attempts": [
+            {
+              "attempt": 1,
+              "stage": "validation",
+              "elapsedMs": 7211,
+              "outcome": "goal-unmet"
+            },
+            {
+              "attempt": 2,
+              "stage": "generation",
+              "elapsedMs": 4766,
+              "outcome": "timeout"
+            }
+          ]
+        }
+      },
+      "meetsGoal": false,
+      "error": "fallback: timeout"
+    }
+  ]
+}

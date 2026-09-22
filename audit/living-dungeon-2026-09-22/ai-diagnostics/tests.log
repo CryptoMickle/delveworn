@@ -1,0 +1,37 @@
+✔ legal waiting is not a rescue or a delivered report; partial movement remains valid (2.918583ms)
+✔ a repair uses actual preview feedback, preserves promises, and sums both provider calls (12.917834ms)
+✔ a second reply cannot make an incomplete plan valid by deleting its goals (12.359209ms)
+✔ preservation requirements survive repair independently of a completion goal (12.339458ms)
+✔ a repair obeys the rate limit and shares the original request deadline (114.150584ms)
+✔ a repaired success is cached, but rebound to the next request (8.246417ms)
+✔ invalid or unknown goal names cannot enter the plan contract (0.088917ms)
+✔ compact waiting expands into visible certified turns without advancing the real game (2.844542ms)
+✔ compact waiting cannot exceed the existing action budget or repeat attacks (8.950083ms)
+✔ text-free diagnostics distinguish first generation, repair and its timeout (225.704667ms)
+✔ diagnostics classify provider failures without exposing provider error text (32.722667ms)
+✔ successful repair reports both attempts; cached replies do not repeat stale timings (7.462709ms)
+✔ server allows a bounded planning deadline and clients wait longer (0.732166ms)
+✔ provider receives strict bounded operations, existing server model and store:false (27.188417ms)
+✔ semantic cache rebinds a response to a new request without reusing its generation (9.662666ms)
+✔ timeout, unavailable rate store, malformed output and excessive output fall back without changing the run (149.131125ms)
+✔ server replay validates bindings, origin, type, arbitrary resource writes and malformed saves (7.732791ms)
+✔ a valid reply becomes unusable after movement or superseding generation (6.390667ms)
+✔ AI clarification explains the conflicting goal without claiming a service outage (7.184792ms)
+✔ a rejected plan returns the engine's reason and never caches it as executable (13.771584ms)
+✔ rate limiting and timeout explain retry while provider errors remain generic (0.169041ms)
+✔ the director's entire provider input is independent of private teaching and actor state (0.953542ms)
+✔ AI session and save limits explain the restriction; long valid journals are not cut off at 2000 (3.764417ms)
+✔ private experience contains real events, not hypothetical plans or inferred motives (9.772708ms)
+✔ reflection without experience never calls a paid model (14.043959ms)
+✔ reflection is a proposal; only confirmation changes the replayed lesson (11.083042ms)
+✔ a correction survives the next room, changes the AI context/cache, and stays private from the director (31.8585ms)
+✔ reflection cannot smuggle actions through a teaching reply (6.973459ms)
+✔ Rook's own inferred lesson is not presented as player confirmation (3.222834ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 776.241083

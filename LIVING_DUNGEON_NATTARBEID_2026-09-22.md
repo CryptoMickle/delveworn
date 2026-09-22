@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Sju leveranser er publisert, sist tekstfrie AI-målinger (kode 14119f1). Isolert uendret rapportprøve: første forslag 7211 ms, avvist fordi mål manglet; rettingen traff samlet 12-sekunders frist etter ytterligere 4766 ms. Ikke svekk målkontrollen eller gjenta uten endring. Rapportplanen er fortsatt uløst; neste AI-forbedring må gjøre første plan riktigere eller dele opp målet tydelig. Mobilkomprimering av plan/kostnader påbegynnes nå; se siste fremdrift og audit/living-dungeon-2026-09-22/ai-diagnostics/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
+Åtte leveranser er publisert, sist kortere planvisning på mobil (kode 5bddec8) og tekstfrie AI-målinger (14119f1). Neste konkrete produktarbeid: tydelig rapportstatus med faktisk vitne/kilde og hva Echo får vite, før spilleren velger neste handling. Bruk eksisterende ReportTrail/decisions-projeksjoner og motorens fakta; ikke endre publiserte regler/geometri. Deretter målrettet forbedring av AI-rapportplanen: uendret prøve viste 7211 ms første forslag (goal-unmet), så timeout under retting etter 4766 ms. Ikke gjenta uten relevant endring, svekk målkontroll eller øk fristen blindt. Se siste fremdrift og audit/living-dungeon-2026-09-22/{compact-plan,ai-diagnostics}/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -157,3 +157,17 @@ Etterpå: planvisningen på liten mobil er fortsatt lang. Komprimer gjentatt ove
 Kode 14119f1. Ready dpl_Hhv2To78Tpaz12SjwxK2eJV33GQd, https://delveworn-8b4kvpr5h-crypto-mickle.vercel.app, alias verifisert. 29 AI-/minnetester og typekontroll/lint/diff passerer. Målingen inneholder bare faste kategorier og tid; ingen private tekster, modellutdata, credentials eller identifikatorer. Ingen UI-/motor-/lagringsendring. Produksjonsrunden er uendret.
 
 Én uendret ekte rapportprøve: 13063 ms totalt; første forslag 7211 ms ble avvist med goal-unmet, andre generering timeout etter 4766 ms. Det er rettingsforsøket som ikke rekker frem i denne prøven. Deadline og kontroll beholdt. Ikke påstå hvilken konkret del av målet som manglet ut fra den grove kategorien. Neste produktleveranse: komprimer planvisningen på mobil uten å skjule faktiske kostnader eller forhåndsutføre handlinger. Rapportmål krever fortsatt bedre førstegangsplanlegging/tydelig oppdeling.
+
+
+### Leveranse 8 – kortere planvisning, under publisering
+
+Kode 5bddec8. Planen har én overskrift, tydelig «ingenting har skjedd ennå», synlige handlinger, samlet helse/energi før–etter og godkjenning ved kostnadene. Sammenhengende WAIT vises som én linje; hver tur finnes fortsatt i detaljlisten og utførelsen. Forklaringer om energiforbruk/reaksjoner er samlet bak én åpning. Tutorialens grundige ressursforklaring er beholdt. Å fjerne siste handling går tilbake til planlegging, uten å godkjenne en tom plan.
+
+Ti PC/liten-iPhone-scenarier passerer (åtte eksisterende + to nye etter rettet testfixture). Typekontroll/lint/diff passerer; screenshots visuelt kontrollert. Publisering/kontroll av produksjonslagringen gjenstår. Ingen motor, lagring eller AI-protokoll endret. Neste produktleveranse bør gjøre rapporttilstanden tydelig: ingen relevante observasjoner, sett men ikke sendt, på vei eller levert; vis hvem som så/sender og hva Echo faktisk får vite, uten å blande privat læring inn i offentlige rapporter.
+
+
+### Leveranse 8 ferdig publisert – ca. 02:49
+
+Kode 5bddec8. Ready dpl_128bdJHjgNeAqSEJWx5XnHzkZKzF, https://delveworn-fttggm9ca-crypto-mickle.vercel.app, delveworn.app-alias verifisert. Ti relevante PC/liten-iPhone-kontroller og typekontroll/lint/diff bestått. Visuell PC/mobilkontroll viser lesbare før–etter-tall, ingen horisontal overflow og godkjenning ved kostnadene. Produksjonsrunde uendret (Milo fri, rom 1/tur 13/40 helse/14 energi).
+
+Neste konkrete leveranse: en kort rapportstatus i rapportrommet/aktuelle beslutninger, bygget fra faktiske observasjoner og rapporter. Skill ingen relevante observasjoner fra sett men ikke levert, rapport på vei og faktisk levert; skill lukket conduit fra allerede leverte rapporter. Vis hvem og hvilken handling/signatur Echo kan kjenne til, og hvor mange uavhengige rom som faktisk støtter en tolkning. Eksisterende ReportTrail finnes i decision-panel.tsx/decisions.ts, men er ikke tilstrekkelig synlig før valget. Privat læring må fortsatt ikke bli offentlig. Bevar brukerens produksjonslagring og first-expedition-v1. AI-rapportmålet er fortsatt uløst; målingsresultatet er forklart over og skal ikke skjules av den nye statusvisningen.
