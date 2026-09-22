@@ -71,3 +71,19 @@ test("corrupt and cross-tab saves cannot be overwritten",async({page})=>{
  await page.addInitScript(key=>localStorage.setItem(key,"broken"),SAVE_KEY);await setup(page,[wait]);await page.goto("/living-dungeon");await expect(page.getByText(/Existing data has been left untouched/)).toBeVisible();await ask(page,"Wait a moment.");await act(page);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("broken");
  await page.evaluate(key=>window.dispatchEvent(new StorageEvent("storage",{key,newValue:"changed"})),SAVE_KEY);await expect(page.getByRole("button",{name:"Reload the updated room"})).toBeVisible();await expect(page.getByRole("button",{name:"Consider my idea",exact:true})).toBeDisabled();
 });
+
+test("asking Gary for terms is a conversation, not a successful rescue or accepted deal",async({page},info)=>{
+ await setup(page,[proposal([effect({target:"player",text:"What do you want in exchange for freeing Milo?"}),effect({text:"Promise to bring my key back before you leave. I need to keep this job."})])]);
+ await page.goto("/living-dungeon");await ask(page,"Ask Gary what he wants in exchange for freeing Milo.");
+ await expect(page.getByText("A conversation",{exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"What you would say",exact:true})).toBeVisible();
+ await expect(page.getByText("100% chance",{exact:true})).toHaveCount(0);
+ await act(page);
+ await expect(page.getByRole("status")).toContainText("You talked.");
+ await expect(page.getByRole("status")).toContainText("Promise to bring my key back");
+ await expect(page.getByRole("status")).not.toContainText("It worked.");
+ const world=restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY))!))!;
+ expect(world.turn).toBe(1);expect(world.garyPermission).toBe(false);expect(world.agreements).toEqual([]);
+ expect(world.things.find(t=>t.id==="milo")!.tags).toContain("bound");expect(world.things.find(t=>t.id==="key")!.place).toBe("gary");
+ await page.screenshot({path:info.outputPath("gary-conversation.png"),fullPage:true});
+});
