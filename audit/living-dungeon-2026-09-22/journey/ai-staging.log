@@ -1,0 +1,6 @@
+gary-offer AI accepted, 9716ms, room 1, turn 1
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'unavailable'
+- 'ai'

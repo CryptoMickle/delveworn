@@ -97,3 +97,9 @@ test("the new API rejects an AI action against an absent person instead of retur
  const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async()=>Response.json({status:"completed",output_text:JSON.stringify(proposal([effect({target:"gary",text:"I magically hear you"})]))})) as typeof fetch});
  const body=await response.json();assert.equal(body.proposal,null);assert.match(body.message,/not in this room/);
 });
+test("incomplete provider replies remain unplayable and have a safe diagnostic without exposing provider content", async () => {
+ journeyAiInternals.clearCache();const save=fixture(0),raw=JSON.stringify(save);
+ const request=new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save,text:"Ask Milo a question",requestId:"journey-incomplete-test"})});
+ const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async()=>Response.json({status:"incomplete",output_text:"private provider details"})) as typeof fetch});
+ const body=await response.json();assert.equal(body.failureCode,"incomplete");assert.equal(body.proposal,null);assert.equal(body.source,"unavailable");assert.equal(JSON.stringify(body).includes("private provider"),false);assert.equal(JSON.stringify(save),raw);
+});
