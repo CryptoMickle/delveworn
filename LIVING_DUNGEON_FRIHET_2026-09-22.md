@@ -37,3 +37,7 @@ Du kan snakke med Gary, forhandle om nøkkelen, prøve bedrag, kle deg ut, bygge
 479 enhetstester og ti PC/iPhone-scenarier bestod. Ekte norske AI-forespørsler avdekket og førte til rettinger av dialogens taler, bytte versus tyveri og overflødige delsteg. Siste sammenhengende samtale–bytte–redning gav tre brukbare forslag. Testen brukte fast utfall for å kontrollere suksessgrenene og beviser ikke sannsynlighet eller generell modellkvalitet. Se [kontrollbevis og begrensninger](audit/living-dungeon-2026-09-22/freeplay/verification.md).
 
 Dette er første spillbare utprøving av retningen. Den støtter ikke bokstavelig talt alt ennå. Nye konstruksjoner vises foreløpig med navn/markør, og rommet har soner fremfor taktisk rutefinning. Gamle lagringer og brukerens opprinnelige ekspedisjon er bevart. Den avsluttede natt-automasjonen er fortsatt pauset.
+
+## Neste leveranse: Gary husker avtaler
+
+Under kontroll: gjennomførbare avtaler om å returnere nøkkelen, unngå nye branner eller la være å binde Gary. Spilleren ser betingelsene før forslaget forsøkes; Gary kan avslå. Avtalebrudd trekker tilbake hans hjelp og øker mistanken. Oppfylte og brutte løfter følger med til senere AI-svar. Gamle frispillhandlinger spilles av med frosne regler før nye handlinger legges til i en separat versjon 2-lagring. Se [kontrolljournal](audit/living-dungeon-2026-09-22/agreements/verification.md).

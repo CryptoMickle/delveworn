@@ -1,0 +1,113 @@
+
+Running 20 tests using 1 worker
+
+(node:31506) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:12:5 › a clearly reviewed loan is kept through reload and a complete rescue (1.8s)
+  ✘   2 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:27:5 › broken promise stays visible and Gary refuses his old permission (1.3s)
+(node:31514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:38:5 › v1 save remains byte-identical while its continuation saves to v2 (1.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:48:5 › changes by a still-open v1 tab stop a migrating tab from forking stale history (1.0s)
+  ✓   5 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:56:5 › malformed current save never falls back to and overwrites an older valid save (705ms)
+  ✓   6 [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (2.1s)
+  ✓   7 [desktop-chromium] › tests/e2e/freeplay.spec.ts:47:5 › a constructed screen exists, can be carried, and survives reload (1.4s)
+  ✓   8 [desktop-chromium] › tests/e2e/freeplay.spec.ts:59:5 › failure does not hand over the key or speak the success dialogue (719ms)
+  ✓   9 [desktop-chromium] › tests/e2e/freeplay.spec.ts:67:5 › stop waiting keeps words and ignores an obsolete answer (704ms)
+  ✓  10 [desktop-chromium] › tests/e2e/freeplay.spec.ts:80:5 › corrupt saves stay untouched and another tab cannot be overwritten (1.1s)
+(node:31571) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:12:5 › a clearly reviewed loan is kept through reload and a complete rescue (2.2s)
+  ✘  12 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:27:5 › broken promise stays visible and Gary refuses his old permission (1.5s)
+(node:31608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:38:5 › v1 save remains byte-identical while its continuation saves to v2 (1.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:48:5 › changes by a still-open v1 tab stop a migrating tab from forking stale history (1.4s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:56:5 › malformed current save never falls back to and overwrites an older valid save (842ms)
+  ✓  16 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (2.5s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:47:5 › a constructed screen exists, can be carried, and survives reload (1.4s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:59:5 › failure does not hand over the key or speak the success dialogue (870ms)
+  ✓  19 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:67:5 › stop waiting keeps words and ignores an obsolete answer (846ms)
+  ✓  20 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:80:5 › corrupt saves stay untouched and another tab cannot be overwritten (1.4s)
+
+
+  1) [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:27:5 › broken promise stays visible and Gary refuses his old permission 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Opening the gate under Gary's watch is a bold attempt"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <p role="alert">Opening the gate under Gary's watch is a bold att…</p> aka getByText('Opening the gate under Gary\'s')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 10000ms
+      - waiting for getByRole('alert')
+
+
+      33 |   await expect(page.getByText("Turn 2 · Suspicion 1/5", { exact: true })).toBeVisible();
+      34 |   await ask(page, "Open the gate as if he still agreed."); await expect(page.getByRole("button", { name: "Try it · 1 turn", exact: true })).toBeDisabled();
+    > 35 |   await expect(page.getByRole("alert")).toContainText("Opening the gate under Gary's watch is a bold attempt");
+         |                                         ^
+      36 |   await page.screenshot({ path: info.outputPath("promise-broken.png"), fullPage: true });
+      37 | });
+      38 | test("v1 save remains byte-identical while its continuation saves to v2", async ({ page }) => {
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/freeplay-agreements.spec.ts:35:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/agreements/browser/freeplay-agreements-broken-be1ed--refuses-his-old-permission-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/agreements/browser/freeplay-agreements-broken-be1ed--refuses-his-old-permission-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/agreements/browser/freeplay-agreements-broken-be1ed--refuses-his-old-permission-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/agreements/browser/freeplay-agreements-broken-be1ed--refuses-his-old-permission-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:27:5 › broken promise stays visible and Gary refuses his old permission 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Opening the gate under Gary's watch is a bold attempt"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <p role="alert">Opening the gate under Gary's watch is a bold att…</p> aka getByText('Opening the gate under Gary\'s')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 10000ms
+      - waiting for getByRole('alert')
+
+
+      33 |   await expect(page.getByText("Turn 2 · Suspicion 1/5", { exact: true })).toBeVisible();
+      34 |   await ask(page, "Open the gate as if he still agreed."); await expect(page.getByRole("button", { name: "Try it · 1 turn", exact: true })).toBeDisabled();
+    > 35 |   await expect(page.getByRole("alert")).toContainText("Opening the gate under Gary's watch is a bold attempt");
+         |                                         ^
+      36 |   await page.screenshot({ path: info.outputPath("promise-broken.png"), fullPage: true });
+      37 | });
+      38 | test("v1 save remains byte-identical while its continuation saves to v2", async ({ page }) => {
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/freeplay-agreements.spec.ts:35:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/agreements/browser/freeplay-agreements-broken-be1ed--refuses-his-old-permission-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/agreements/browser/freeplay-agreements-broken-be1ed--refuses-his-old-permission-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/agreements/browser/freeplay-agreements-broken-be1ed--refuses-his-old-permission-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/agreements/browser/freeplay-agreements-broken-be1ed--refuses-his-old-permission-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:27:5 › broken promise stays visible and Gary refuses his old permission 
+    [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:27:5 › broken promise stays visible and Gary refuses his old permission 
+  18 passed (29.8s)

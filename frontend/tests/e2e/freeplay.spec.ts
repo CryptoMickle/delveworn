@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { SAVE_KEY, restoreSave, type Proposal } from "../../app/living-dungeon/freeplay/engine";
+import { SAVE_KEY, restoreSave, type Proposal as CurrentProposal } from "../../app/living-dungeon/freeplay/v2/engine";
 import { bargain, conversation, effect, escape, proposal, screen } from "../fixtures/freeplay";
 import { createRun } from "../../app/living-dungeon/mind/engine";
 import { envelope, SAVE_KEY as ORIGINAL_KEY } from "../../app/living-dungeon/mind/storage";
@@ -9,11 +9,11 @@ const act = async (page: Page) => { await page.getByRole("button", { name: "Try 
 async function fixedRoll(page: Page, n = 0) {
   await page.addInitScript(value => { crypto.getRandomValues = ((array: Uint32Array) => { array.fill(value); return array; }) as typeof crypto.getRandomValues; }, n);
 }
-function replies(page: Page, proposals: Proposal[]) {
+function replies(page: Page, proposals: Array<Omit<CurrentProposal, "agreements">>) {
   let index = 0;
   return page.route("**/api/living-dungeon/freeplay", async route => {
     const b = route.request().postDataJSON(); const world = restoreSave(b.save)!;
-    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", proposal: proposals[index++], message: "", revision: world.turn, runId: world.runId, requestId: b.requestId }) });
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", proposal: { ...proposals[index++], agreements: [] }, message: "", revision: world.turn, runId: world.runId, requestId: b.requestId }) });
   });
 }
 test("conversation and barter become a visible rescue, saved independently", async ({ page }, info) => {
