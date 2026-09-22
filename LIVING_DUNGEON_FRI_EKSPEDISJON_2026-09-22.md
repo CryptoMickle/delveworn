@@ -96,3 +96,12 @@ Lagringsnøkler, versjoner, historiske scenarier og interne figur-ID-er er uendr
 ### Tilly i bevegelse
 
 Feen har fått rolig sveving, små sidebevegelser og lett rotasjon. Vingene beveger seg uavhengig av kropp og ansikt, med litt ulik rytme. Animasjonen bruker utsnitt av den eksisterende malte figuren; ingen nye bildefiler eller endringer i spillregler og lagringer. Felles figurvisning gir samme bevegelse i hovedrom, tutorial og eldre romvisninger. Enheter med redusert bevegelse viser en rolig, statisk fe. Kontrollbevis: `audit/living-dungeon-2026-09-22/tilly-motion/`.
+
+
+### Fri gåing ved gulvtrykk
+
+Trykk på ledig gulv flytter nå spilleren og Tilly til et konkret sted i rommet, langs en rute rundt arbeidsbenk, figurer og løse ting. Piltaster/WASD fungerer når gulvet har fokus. Trykk på personer og gjenstander beholder inspeksjon, og berøringsrulling skal ikke tolkes som gåing. Redusert bevegelse hopper direkte til målet.
+
+Vanlig gåing er gratis utforskning: ingen AI-forespørsel, brukt tur, fremskritt i rapporter eller brann, automatisk frigjøring eller rombytte. Handlinger og reise følger eksisterende regler. Posisjonen og romområdet følger med i neste AI-forespørsel. Flytting avbryter eldre AI-svar og planer, mens utkastet beholdes. Tilly følger spilleren.
+
+Eksisterende v1-lagringer beholdes og åpnes som før. Første gulvflytting bruker en v2-journal med egne gåoppføringer; flere bevegelser mellom handlinger samles til siste posisjon. Historiske posisjoner spilles av uten å valideres på nytt mot fremtidige endringer i romgrafikken. Brukerens egne lagringer er ikke åpnet i arbeidet. Alle kontroller bruker isolerte øvinger. Bevis: `audit/living-dungeon-2026-09-22/free-walking/`.

@@ -1,6 +1,6 @@
 import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
-import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
-import { here, type Thing, type World } from "./engine";
+import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-layout";
+import type { Thing, World } from "./engine";
 import { ROOMS } from "./rooms";
 
 export type Point = { left: number; top: number };
@@ -22,7 +22,7 @@ export const shortName = (t: Thing) => t.id === "milo" ? "Milo" : t.id === "kevi
 
 /** Presentation only: actual locations and the saved simulation are never changed. */
 export function roomLayout(world: World) {
-  const things = here(world), room = ROOMS[world.room];
+  const things = world.things.filter(t => t.room === world.room || t.room === "party"), room = ROOMS[world.room];
   const points = new Map<string, Point>([[room.torch, WALL_TORCH_POSITION], [room.door, EXIT_POSITION], ["conduit", CONDUIT_POSITION]]);
   const people = things.filter(t => t.kind === "person");
   const fixtures = [box(EXIT_POSITION, 13, 20, 0, 5)];
@@ -32,7 +32,7 @@ export function roomLayout(world: World) {
   const workbench = box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67);
   for (const t of [...people].sort((a, b) => CHARACTER_SCALE[b.id as SceneCharacter].height - CHARACTER_SCALE[a.id as SceneCharacter].height)) {
     const size = CHARACTER_SCALE[t.id as SceneCharacter];
-    const start = preferred[t.place]?.[t.id === "player" || t.id === "milo" ? t.id : "npc"] ?? preferred.entry.player;
+    const start = preferred[t.id === "player" ? world.navigation?.anchorPlace ?? t.place : t.place]?.[t.id === "player" || t.id === "milo" ? t.id : "npc"] ?? preferred.entry.player;
     const candidates = [start];
     for (const y of [start.top, 40, 49, 62, 77, 84, 87]) for (const x of [18, 28, 40, 55, 68, 80, 87]) candidates.push({ left: x, top: y });
     candidates.sort((a, b) => Math.abs(a.left - start.left) + Math.abs(a.top - start.top) - Math.abs(b.left - start.left) - Math.abs(b.top - start.top));
@@ -65,6 +65,7 @@ export function roomLayout(world: World) {
     const point = candidates.find(p => inside(bounds(p)) && !floorOccupied.some(b => overlaps(bounds(p), b)));
     if (point) { points.set(t.id, point); floorOccupied.push(bounds(point)); renderedFloor.push(t); }
   }
+  if (world.navigation) points.set("player", world.navigation.point);
   const pointFor = (id: string, visited = new Set<string>()): Point => {
     const known = points.get(id); if (known) return known;
     if (visited.has(id)) return BENCH_POSITION;
@@ -82,8 +83,8 @@ export function roomLayout(world: World) {
   };
   // A sound belongs to where it happened, even if the source was moved afterwards.
   const sound = world.lastSound;
-  const soundPoint = sound ? placeFor(sound.source) === sound.place ? pointFor(sound.source)
-    : sound.place === "entry" ? { left: 10, top: 76 } : sound.place === "gate" ? EXIT_POSITION : BENCH_POSITION : null;
+  const soundPoint = sound?.point ?? (sound ? placeFor(sound.source) === sound.place ? pointFor(sound.source)
+    : sound.place === "entry" ? { left: 10, top: 76 } : sound.place === "gate" ? EXIT_POSITION : BENCH_POSITION : null);
   return { soundPoint, people, bench: bench.slice(0, 3), floor: renderedFloor, omitted: floor.length - renderedFloor.length + Math.max(0, bench.length - 3), points, pointFor };
 }
 

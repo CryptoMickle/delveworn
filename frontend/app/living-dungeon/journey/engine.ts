@@ -1,5 +1,7 @@
 /** Free expedition v1. Released practice engines remain frozen. */
 import { ROOMS, startingThings } from "./rooms";
+import { walkRoute, floorPlace, validPoint, type Point } from "./navigation";
+import { roomLayout } from "./scene-layout";
 export const SAVE_KEY = "delveworn:journey:v1";
 export const GUIDE_SAVE_KEY = "delveworn:journey-tutorial:v1";
 export const TAGS = ["wooden", "metal", "cloth", "flexible", "portable", "edible", "burning", "wet", "broken", "open", "bound", "distracted", "friendly", "disguised", "quiet", "tool", "barrier"] as const;
@@ -17,11 +19,11 @@ export const PROMISES: Record<Condition, string> = {
 };
 export type Agreement = { id: string; condition: Condition; status: "active" | "kept" | "broken"; madeAt: number; resolvedAt: number | null; borrowed: boolean };
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
-export type Entry = { proposal: Proposal; roll: number };
-export type Save = { version: 1; runId: string; entries: Entry[] };
+export type Entry = { proposal: Proposal; roll: number } | { walk: Point };
+export type Save = { version: 1 | 2; runId: string; entries: Entry[] };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped" };
-export type World = { room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number } | null };
+export type World = { navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -247,6 +249,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
       if (t.kind === "person" && !["player", "milo"].includes(t.id) && !consent(t) && proposal.risk === "safe") throw new Error("An unwilling person will not move on command without a chance to refuse.");
       if (t.kind === "object" && t.tags.includes("edible") && e.place === "gary") foodOffered = true;
       if (npcHolder(e.place)) get(e.place);
+      if (t.id === "player") delete next.navigation;
       t.place = e.place;
       if (t.kind === "object") t.room = carried(t) ? "party" : next.room;
       changes.push(`${t.name} → ${e.place === "player" ? "your satchel" : e.place}.`);
@@ -340,11 +343,50 @@ export function restoreSave(value: unknown): World | null {
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    if (!keys(s, ["version", "runId", "entries"]) || s.version !== 1 || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > MAX_TURNS) return null;
+    if (!keys(s, ["version", "runId", "entries"]) || ![1, 2].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
     let w = initialWorld(s.runId);
-    for (const e of s.entries) { if (!e || !keys(e, ["proposal", "roll"]) || !validProposal(e.proposal)) return null; w = resolve(w, e.proposal, e.roll).world; }
+    for (const e of s.entries) {
+      if (!e || typeof e !== "object") return null;
+      if ("walk" in e) {
+        if (s.version !== 2 || !keys(e, ["walk"]) || !validPoint(e.walk)) return null;
+        w = applyWalkPosition(w, e.walk);
+      } else {
+        if (!keys(e, ["proposal", "roll"]) || !validProposal(e.proposal)) return null;
+        w = resolve(w, e.proposal, e.roll).world;
+      }
+    }
     return w;
   } catch { return null; }
+}
+/** Exploration does not advance attempts, reports, fire or agreements. */
+export function resolveWalk(world: World, target: Point): World {
+  if (!walkRoute(world, target)) throw new Error("Choose a clear spot on the floor.");
+  return applyWalkPosition(world, target);
+}
+/** Replay recorded positions without rechecking changeable art footprints.
+ * Future room layouts must not make an existing journal unreadable. */
+function applyWalkPosition(world: World, target: Point): World {
+  if (!validPoint(target) || world.won || world.things.find(t => t.id === "player")?.tags.includes("bound")) throw new Error("You cannot walk there now.");
+  const next = clone(world), player = next.things.find(t => t.id === "player")!;
+  const soundPoint = roomLayout(world).soundPoint;
+  if (next.lastSound && !next.lastSound.point && soundPoint) next.lastSound.point = soundPoint;
+  next.navigation = { point: { ...target }, anchorPlace: world.navigation?.anchorPlace ?? player.place };
+  player.place = floorPlace(target);
+  return next;
+}
+export function walkingSave(save: Save, target: Point): Save {
+  const world = restoreSave(save);
+  if (!world) throw new Error("This journey could not be read.");
+  resolveWalk(world, target);
+  // Only the final position matters between attempts; repeated taps cannot grow the journal.
+  const entries = save.entries.slice();
+  if (entries.length && "walk" in entries[entries.length - 1]) entries.pop();
+  const base = restoreSave({ ...save, version: 2, entries });
+  const origin = base && roomLayout(base).pointFor("player");
+  if (!origin || Math.hypot(origin.left - target.left, origin.top - target.top) >= 1) entries.push({ walk: { ...target } });
+  const next: Save = { ...save, version: 2, entries };
+  if (!restoreSave(next)) throw new Error("That spot is no longer reachable.");
+  return next;
 }
 export const binding = (s: Save) => JSON.stringify(s); // Exact local snapshot, not an authentication claim.
 export function newSave(): Save { return { version: 1, runId: crypto.randomUUID(), entries: [] }; }
@@ -372,6 +414,7 @@ function travel(world: World, proposal: Proposal): { world: World; changes: stri
   if (left.length) changes.push(`Left in ${ROOMS[world.room].name}: ${left.map(t => t.name).join(", ")}. ${destination === ROOMS.length ? "They remain behind when you escape." : "You can return for them."}`);
   if (destination === ROOMS.length) { next.won = true; return { world: next, changes }; }
   next.room = destination; next.visited = [...new Set([...next.visited, destination])]; next.lastSound = null;
+  delete next.navigation;
   next.things.filter(t => t.id === "player" || t.id === "milo").forEach(t => { t.place = "entry"; });
   changes.push(`You and Milo enter ${ROOMS[destination].name}. ${ROOMS[destination].goal}`);
   if (next.agreements.some(a => a.status === "active")) changes.push("Your outstanding promises still apply in this room.");

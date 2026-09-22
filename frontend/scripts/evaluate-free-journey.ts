@@ -65,7 +65,7 @@ async function main() {
     assert.equal(world().room, 0); assert.equal(world().turn, 1);
     results.push({ id: "continue-diagnostic-practice", previousEvidence: process.env.JOURNEY_CHECK_RESUME, previousStatus: previous.status, turn: world().turn });
   }
-  let loan = save.entries.length ? save.entries[0].proposal : await ask("gary-offer", "Be Gary om å låne oss nøkkelen og la oss befri Milo og gå videre. Jeg tilbyr nøyaktig tre løfter: levere nøkkelen tilbake før vi forlater dette rommet, ikke tenne nye branner på hele ekspedisjonen, og ikke binde Gary. Hvis han godtar, be ham gi meg nøkkelen nå.");
+  let loan = save.entries.length && "proposal" in save.entries[0] ? save.entries[0].proposal : await ask("gary-offer", "Be Gary om å låne oss nøkkelen og la oss befri Milo og gå videre. Jeg tilbyr nøyaktig tre løfter: levere nøkkelen tilbake før vi forlater dette rommet, ikke tenne nye branner på hele ekspedisjonen, og ikke binde Gary. Hvis han godtar, be ham gi meg nøkkelen nå.");
   if (loan.garyDecision === "counteroffer") loan = await ask("gary-answer-counteroffer", "Jeg godtar at nøkkelen må tilbake før vi går ut av dette rommet, at vi ikke tenner nye branner på hele reisen og at vi ikke binder Gary. Det er disse tre løftene jeg gir. Spør om dette er nok, og be ham gi meg nøkkelen hvis han godtar.");
   assert.equal(loan.garyDecision, "accepts-deal"); assert.equal(world().agreements.length, 3); assert.equal(item("key").place, "player");
   await ask("free-milo-and-return-key", "Avtalen med Gary er allerede inngått; dette er ingen ny forhandling. Bruk nøkkelen i sekken min til å frigjøre Milo, gi den uskadde nøkkelen tilbake til Gary, og åpne porten vi har tillatelse til å bruke. Ikke reis ennå.");

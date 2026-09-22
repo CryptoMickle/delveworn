@@ -13,17 +13,10 @@ export function WallTorchArtwork({ lit, className, label }: { lit: boolean; clas
 }
 
 /** Bottom of the shaft, on the back wall above the floor seam in each room painting. */
-export const WALL_TORCH_POSITION = { left: 34.5, top: 15.5 };
+export { WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT, onWorkbench } from "./item-layout";
 
-export const WORKBENCH_WIDTH = 300;
-export const WORKBENCH_ASPECT = 1942 / 809;
 export function WorkbenchArtwork() {
   return <svg viewBox="0 0 1942 809" aria-hidden="true">
     <image href="/living-dungeon/items/workbench-v1.webp" width="1942" height="809" />
   </svg>;
-}
-
-/** Loose water vessels and bells sit on the bench; fixed fixtures stay outside it. */
-export function onWorkbench(item: { place: string; id: string; water?: number }) {
-  return item.place === "table" && (item.water !== undefined || item.id === "bell");
 }

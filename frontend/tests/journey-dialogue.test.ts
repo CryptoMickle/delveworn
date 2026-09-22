@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
 import { hasDialogueDirection, isConversation, repairDialogue } from "../app/living-dungeon/journey/dialogue";
-import { newSave, restoreSave, resolve, type Proposal } from "../app/living-dungeon/journey/engine";
+import { newSave, restoreSave, resolve, walkingSave, type Proposal } from "../app/living-dungeon/journey/engine";
 import { effect, proposal, loan } from "./fixtures/journey";
 
 const question = effect({ target: "player", text: "What do you want in exchange for freeing Milo?" });
@@ -68,4 +68,22 @@ test("bad or mechanically different rewrites remain unplayable and are not cache
     assert.deepEqual(reply.validationIssues, ["dialogue-direction"]);
     await handleJourney(request(save), { ...options, fetchImpl }); assert.equal(calls, 4);
   }
+});
+
+
+test("the AI endpoint accepts a walking journal and sees the actual floor position without advancing time", async () => {
+  journeyAiInternals.clearCache();
+  const save = walkingSave(newSave(), { left: 75, top: 84 }), original = JSON.stringify(save);
+  const fetchImpl = (async (_url: unknown, init: RequestInit) => {
+    const body = JSON.parse(String(init.body));
+    const context = JSON.parse(body.input[0].content[0].text).world;
+    assert.equal(context.turn, 0);
+    assert.deepEqual(context.navigation.point, { left: 75, top: 84 });
+    assert.equal(context.things.find((t: { id: string }) => t.id === "player").place, "gate");
+    return provider(good);
+  }) as typeof fetch;
+  const response = await handleJourney(request(save), { ...options, fetchImpl });
+  assert.equal(response.status, 200);
+  const reply = await response.json(); assert.equal(reply.source, "ai"); assert.equal(reply.revision, 0);
+  assert.equal(JSON.stringify(save), original);
 });
