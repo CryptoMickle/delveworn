@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:10699) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (3.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:110:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (1.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:127:5 › voice failure keeps the proposal readable and a clarification cannot be executed (1.4s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:157:5 › a combat suggestion explains health risk instead of claiming there is a promise (1.5s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:173:5 › the portrait stops on Escape, restores focus and respects reduced motion (1.4s)
+(node:10736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (2.6s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:110:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (2.3s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:127:5 › voice failure keeps the proposal readable and a clarification cannot be executed (1.6s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:157:5 › a combat suggestion explains health risk instead of claiming there is a promise (1.6s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:173:5 › the portrait stops on Escape, restores focus and respects reduced motion (2.1s)
+
+  10 passed (21.6s)
