@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { PRINCIPLES, FAMILIES } from "./catalogue";
+import { checkAiPlan, PLAN_GOALS, PLAN_CONSTRAINTS } from "./ai-plan-check";
 import { companionMemory } from "./companion-memory";
 import { entityName } from "./identities";
 import { dungeonKnowledge } from "./knowledge";
-import { compilePlan, previewPlan, suggestions } from "./planning";
+import { compilePlan, suggestions } from "./planning";
 import { currentBinding, isOperation } from "./protocol";
 import { restore, MAX_JOURNAL } from "./storage";
 import { OPS, type Operation, type Run } from "./types";
@@ -20,6 +21,9 @@ Equivalent meanings must yield equivalent mechanical choices regardless of wordi
 Your privateExperience contains actual observedEvents, confirmedRules and recentCorrections. Never claim an event that is absent. Actions are evidence of what happened, not proof of why the player chose them. Player-confirmed corrections take precedence over inferred motives. inferredRules are Rook's own lessons and have not been confirmed by the player. Rules marked needsCorrection are Rook's misunderstanding, not a new player instruction.
 For reflection requests, use the latest actual rescue to propose one tentative principle and scope. Say "I think" or ask whether your interpretation is right; never claim the lesson is already accepted. Return no steps. If no rescue exists, ask for an experience first.
 For plans, explicitly connect your proposal to a relevant confirmed rule or correction when one exists. Respect its scope. Check current geometry and resources; remembering a rescue does not mean copying its path. HIDE without a target hides at the current position; targeting cover walks there first. Do not add that detour unless the player asked to reach cover or it is necessary.
+For plans, declare only the goals the player actually asks this proposal to complete in goals, and explicit preservation requirements in constraints. A partial action may have no completion goal. Do not turn a document-only goal into an unwanted rescue. Use empty goals/constraints for other tasks.
+The boundary is a mechanical constraint for THIS plan, not the name of a remembered moral principle. no-harm forbids ALL attacks and Storm. A no-harm principle corrected to innocent-at-risk does not protect an attacking guard; use boundary=none when the player explicitly permits attacking that guard. The latest scope overrides the generic interpretation wording. Do not add costly extra objectives such as closing a conduit unless requested or needed for the player's goal.
+REPORT asks a guardian or observer to carry only actions it actually witnessed. WAIT consumes one turn; neither invents observations nor guarantees delivery. Observers report automatically once they have seen a meaningful action; a guard needs REPORT. Reports require reaching the active conduit after reportDelay. A hostile guard may keep chasing the player while trying to report; moving nearer the conduit can let it arrive. A rescue alone does not mean the observer saw it. Use supplied preview feedback to repair missing goals without removing them or changing the player's request.
 For teaching, identify the underlying moral principle and its scope, not a room-specific object.
 For plans, compose a sequence of operations; movement to interaction range is inserted by the deterministic engine. At most 12 operations. Use target 'none' and x/y -1 when irrelevant. MOVE uses real grid coordinates.
 For a director request, select an eligible next scenario family. The antagonist only knows delivered reports in antagonistKnowledge. It must NEVER learn private teaching.
@@ -33,7 +37,8 @@ function providerTimeout(value: string | number | undefined): number {
     ? AI_SERVER_TIMEOUT_MS : Math.max(100, Math.min(AI_SERVER_TIMEOUT_MS, parsed));
 }
 function schema(run: Run, task: MindRequest["task"] = "plan") {
-  return { type: "object", additionalProperties: false, required: ["principle", "scope", "steps", "boundary", "family", "line", "clarification"], properties: {
+  return { type: "object", additionalProperties: false, required: ["goals", "constraints", "principle", "scope", "steps", "boundary", "family", "line", "clarification"], properties: {
+    goals: { type: "array", maxItems: 5, items: { type: "string", enum: [...PLAN_GOALS] } }, constraints: { type: "array", maxItems: 3, items: { type: "string", enum: [...PLAN_CONSTRAINTS] } },
     principle: { type: "string", enum: ["none", ...Object.keys(PRINCIPLES)] }, scope: { type: "string", enum: ["always", "innocent-at-risk", "no-one-else-hurt", "suspicious-offer"] },
     steps: { type: "array", maxItems: task === "director" || task === "reflect" ? 0 : 12, items: { type: "object", additionalProperties: false, required: ["verb", "target", "x", "y", "signature"], properties: { verb: { type: "string", enum: [...OPS] }, target: { type: "string", enum: task === "director" ? ["none"] : ["none", ...run.room.entities.filter(e => e.active).map(e => e.id)] }, x: { type: "integer", minimum: -1, maximum: 10 }, y: { type: "integer", minimum: -1, maximum: 8 }, signature: { type: "string", enum: ["none", "mercy", "storm", "force", "cunning", "self-preservation"] } } } },
     boundary: { type: "string", enum: ["none", "no-harm", "free-target"] }, family: { type: "string", enum: FAMILIES.filter(f => f !== "echo") }, line: { type: "string", maxLength: 180 }, clarification: { type: "boolean" },
@@ -42,7 +47,9 @@ function schema(run: Run, task: MindRequest["task"] = "plan") {
 function validSemantic(value: unknown, run: Run): value is SemanticOutput {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const v = value as SemanticOutput;
-  if (Object.keys(v).sort().join() !== ["principle", "scope", "steps", "boundary", "family", "line", "clarification"].sort().join()
+  if (Object.keys(v).sort().join() !== ["goals", "constraints", "principle", "scope", "steps", "boundary", "family", "line", "clarification"].sort().join()
+    || !Array.isArray(v.goals) || v.goals.length > 5 || !v.goals.every(g => PLAN_GOALS.includes(g))
+    || !Array.isArray(v.constraints) || v.constraints.length > 3 || !v.constraints.every(c => PLAN_CONSTRAINTS.includes(c))
     || !["none", ...Object.keys(PRINCIPLES)].includes(v.principle) || !["always", "innocent-at-risk", "no-one-else-hurt", "suspicious-offer"].includes(v.scope)
     || !["none", "no-harm", "free-target"].includes(v.boundary) || !FAMILIES.includes(v.family) || v.family === "echo"
     || typeof v.line !== "string" || v.line.length > 180 || typeof v.clarification !== "boolean" || !Array.isArray(v.steps) || v.steps.length > 12) return false;
@@ -55,7 +62,7 @@ function fallback(request: MindRequest, run: Run, reason: string, explanation?: 
   if (plan) plan.binding = request.binding;
   return { source: "fallback", binding: request.binding, plan, teaching: null, family: null, line: explanation ?? "The words slip away. But I can still show you a way.", reason, usage: null };
 }
-type Materialized = { ok: true; reply: Omit<MindReply, "source" | "usage"> } | { ok: false; reason: "clarification" | "unusable"; explanation: string };
+type Materialized = { ok: true; reply: Omit<MindReply, "source" | "usage"> } | { ok: false; reason: "clarification" | "unusable"; explanation: string; feedback?: ReturnType<typeof checkAiPlan> };
 function materialize(output: SemanticOutput, request: MindRequest, run: Run): Materialized {
   const line = output.line.replace(/[<>\u0000-\u001f]/g, "").trim();
   if (output.clarification) return { ok: false, reason: "clarification", explanation: line || "Tell me which object to use and what you want to happen." };
@@ -64,8 +71,8 @@ function materialize(output: SemanticOutput, request: MindRequest, run: Run): Ma
     const operations: Operation[] = output.steps.map(s => ({ verb: s.verb, ...(s.target !== "none" ? { target: s.target } : {}), ...(s.verb === "MOVE" ? { at: { x: s.x, y: s.y } } : {}), ...(s.signature !== "none" ? { signature: s.signature } : {}) }));
     if (!operations.length || !operations.every(isOperation)) return { ok: false, reason: "unusable", explanation: "That request did not produce an action I can use. Try naming an object and one action." };
     plan = compilePlan(run, operations, { boundary: output.boundary }); plan.binding = request.binding;
-    const preview = previewPlan(run, plan);
-    if (!preview.legal) return { ok: false, reason: "unusable", explanation: (preview.reason ?? "That sequence is not possible from here. Try a different approach.").slice(0, 220) };
+    const assessment = checkAiPlan(run, plan, output.goals, output.constraints);
+    if (!assessment.ok) return { ok: false, reason: "unusable", explanation: (assessment.reason ?? "That sequence is not possible from here. Try a different approach.").slice(0, 220), feedback: assessment };
   }
   if ((request.task === "teach" || request.task === "reflect") && output.principle === "none") return { ok: false, reason: "clarification", explanation: line || "Tell me what principle I should learn from that." };
   if (request.task === "director" && run.history.slice(-3).includes(output.family)) return { ok: false, reason: "unusable", explanation: "That room has appeared too recently. Another opening is needed." };
@@ -75,7 +82,10 @@ function materialize(output: SemanticOutput, request: MindRequest, run: Run): Ma
 export function aiContext(run: Run, task: MindRequest["task"]) {
   if (task === "director") return { antagonistKnowledge: dungeonKnowledge(run), eligibleFamilies: FAMILIES.filter(f => f !== "echo" && !run.history.slice(-3).includes(f)) };
   return {
-    room: { chamber: run.room.index + 1, goal: run.room.goal, objective: run.room.objective, solved: run.room.solved, family: run.room.family, entities: run.room.entities.map(e => ({ id: e.id, role: e.role, name: entityName(run.room, e), x: e.x, y: e.y, active: e.active, freed: e.freed, hp: e.hp, protected: e.protected })), walls: run.room.walls, light: run.room.light, turn: run.room.turn, deadline: run.room.captiveDeadline, components: run.room.components.map(c => c.id) },
+    room: { chamber: run.room.index + 1, goal: run.room.goal, objective: run.room.objective, solved: run.room.solved, family: run.room.family, entities: run.room.entities.map(e => ({ id: e.id, role: e.role, name: entityName(run.room, e), x: e.x, y: e.y, active: e.active, freed: e.freed, hp: e.hp, protected: e.protected, sight: e.sight, intent: e.intent, distracted: e.distracted })), reportDelay: run.room.reportDelay, shadows: run.room.shadows, walls: run.room.walls, light: run.room.light, turn: run.room.turn, deadline: run.room.captiveDeadline, components: run.room.components.map(c => c.id) },
+    witnessedActions: run.observations.filter(o => o.room === run.room.index).slice(-24).map(o => ({ witness: o.observer.split(":").at(-1), claim: o.signature, action: run.facts.find(f => f.id === o.factId)?.operation?.verb })),
+    pendingReports: run.reports.filter(r => r.room === run.room.index && r.delivered === null && !r.intercepted).slice(-24).map(r => ({ witness: r.originator.split(":").at(-1), claim: r.claim })),
+    mechanics: { distraction: "Costs 2 energy; draws the guard toward its target for 6 turns.", hide: "Lasts 6 ticks; nearby witnesses can still see you.", protection: "Costs 2 energy; protects the captive for 5 turns, not the player.", storm: "Costs 4 energy; normally 8 damage, reduced by shields or wards.", record: "REVEAL_EVIDENCE on evidence completes an evidence room. Rescuing its captive does not.", movement: "Every inserted movement costs a turn. Guards and witnesses move too." },
     resources: { hp: run.player.hp, potions: run.player.potions, energy: run.relic.energy },
     privateExperience: companionMemory(run),
     privateRelic: { stage: run.relic.stage, principles: run.relic.principles.map(p => ({ id: p.id, scope: p.scope, interpretation: p.interpretation })), maneuvers: run.relic.maneuvers.map(m => ({ name: m.name, steps: m.steps, boundary: m.boundary })) },
@@ -103,21 +113,40 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
   const timeoutMs = providerTimeout(options.timeoutMs ?? env.LIVING_DUNGEON_AI_TIMEOUT_MS);
   try {
     const provider = (async () => {
-      const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ model, store: false, instructions: INSTRUCTIONS, input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ task: request.task, playerText: request.task === "director" ? "" : request.text, ...context }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "mind_beneath_intent", strict: true, schema: schema(run, request.task) } }, max_output_tokens: 900 }) });
-      if (!response.ok) throw new Error("provider");
-      const raw = await boundedText(response.body, MAX_PROVIDER_BODY);
-      const data = JSON.parse(raw);
-      if (data.status && data.status !== "completed") throw new Error("incomplete");
-      const text = data.output_text ?? data.output?.filter((m: { type: string }) => m.type === "message").flatMap((m: { content: { type: string; text: string }[] }) => m.content.filter(c => c.type === "output_text").map(c => c.text)).join("");
-      const semantic: unknown = JSON.parse(text);
-      if (!validSemantic(semantic, run) || request.task === "reflect" && semantic.steps.length > 0) throw new Error("schema");
-      const result = materialize(semantic, request, run);
-      if (!result.ok) return fallback(request, run, result.reason, result.explanation);
-      if (controller.signal.aborted) throw new Error("timeout");
-      if (cache.size >= 128) cache.delete(cache.keys().next().value!);
-      cache.set(key, { expires: now() + 300_000, result: semantic });
-      const input = Number(data.usage?.input_tokens ?? 0), output = Number(data.usage?.output_tokens ?? 0);
-      return { ...result.reply, source: "ai" as const, usage: { model, input: Number.isFinite(input) ? input : 0, output: Number.isFinite(output) ? output : 0 } };
+      let repair: { previous: SemanticOutput; feedback: ReturnType<typeof checkAiPlan> } | undefined;
+      let usageInput = 0, usageOutput = 0;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        // A repair is a real provider call and must consume the same rate budget.
+        if (attempt > 0) {
+          const allowed = await (options.authorize ?? getLivingDungeonAiAuthorizer())(http);
+          if (allowed !== "allowed") return fallback(request, run, allowed);
+          if (controller.signal.aborted) throw new Error("timeout");
+        }
+        const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ model, store: false, instructions: INSTRUCTIONS, input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ task: request.task, playerText: request.task === "director" ? "" : request.text, ...context, ...(repair ? { repair } : {}) }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "mind_beneath_intent", strict: true, schema: schema(run, request.task) } }, max_output_tokens: 900 }) });
+        if (!response.ok) throw new Error("provider");
+        const raw = await boundedText(response.body, MAX_PROVIDER_BODY);
+        const data = JSON.parse(raw);
+        if (data.status && data.status !== "completed") throw new Error("incomplete");
+        const text = data.output_text ?? data.output?.filter((m: { type: string }) => m.type === "message").flatMap((m: { content: { type: string; text: string }[] }) => m.content.filter(c => c.type === "output_text").map(c => c.text)).join("");
+        const semantic: unknown = JSON.parse(text);
+        if (!validSemantic(semantic, run) || request.task === "reflect" && semantic.steps.length > 0) throw new Error("schema");
+
+        usageInput += Number(data.usage?.input_tokens ?? 0) || 0;
+        usageOutput += Number(data.usage?.output_tokens ?? 0) || 0;
+        // The repair cannot pass by quietly dropping a promise or preservation requirement.
+        if (repair) { semantic.goals = repair.previous.goals; semantic.constraints = repair.previous.constraints; }
+        const result = materialize(semantic, request, run);
+        if (!result.ok) {
+          if (attempt === 0 && request.task === "plan" && result.feedback) { repair = { previous: semantic, feedback: result.feedback }; continue; }
+          return fallback(request, run, result.reason, result.explanation);
+        }
+        if (controller.signal.aborted) throw new Error("timeout");
+        if (cache.size >= 128) cache.delete(cache.keys().next().value!);
+        cache.set(key, { expires: now() + 300_000, result: semantic });
+        const input = usageInput, output = usageOutput;
+        return { ...result.reply, source: "ai" as const, usage: { model, input: Number.isFinite(input) ? input : 0, output: Number.isFinite(output) ? output : 0 } };
+      }
+      return fallback(request, run, "unusable");
     })();
     return await Promise.race([provider, new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error("timeout")); }, timeoutMs); })]);
   } catch (error) { return fallback(request, run, error instanceof Error && ["timeout", "unusable"].includes(error.message) ? error.message : "provider"); }

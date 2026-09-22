@@ -1,0 +1,82 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRun, transition } from "../app/living-dungeon/mind/engine";
+import { compilePlan } from "../app/living-dungeon/mind/planning";
+import { bind } from "../app/living-dungeon/mind/protocol";
+import { envelope } from "../app/living-dungeon/mind/storage";
+import { interpretMind, mindAiInternals } from "../app/living-dungeon/mind/ai.server";
+import { checkAiPlan } from "../app/living-dungeon/mind/ai-plan-check";
+import type { MindRequest, SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
+
+const run = transition(createRun(8, "goal-check"), { type: "teach", principle: "no-harm", scope: "always" });
+const request: MindRequest = { task: "plan", text: "Free Milo without hurting Gary", binding: bind(run, "goals", "g1"), save: envelope(run) };
+const http = new Request("https://delveworn.app/api/living-dungeon/mind");
+const env = { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-key" };
+const incomplete: SemanticOutput = { goals: ["captive-free"], constraints: ["guard-unharmed"], principle: "none", scope: "always", steps: [{ verb: "WAIT", target: "none", x: -1, y: -1, signature: "none" }], boundary: "no-harm", family: "archive", line: "I will free Milo without harming Gary.", clarification: false };
+const success: SemanticOutput = { ...incomplete, steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none" }, { verb: "DISTRACT", target: "distraction", x: -1, y: -1, signature: "none" }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none" }] };
+const provider = (output: SemanticOutput) => Response.json({ status: "completed", output_text: JSON.stringify(output), usage: { input_tokens: 10, output_tokens: 20 } });
+
+test("legal waiting is not a rescue or a delivered report; partial movement remains valid", () => {
+  const before = JSON.stringify(run), wait = compilePlan(run, [{ verb: "WAIT" }]);
+  const checked = checkAiPlan(run, wait, ["captive-free", "report-delivered"], []);
+  assert.equal(checked.ok, false); assert.deepEqual(checked.unmet, ["captive-free", "report-delivered"]);
+  assert.equal(checked.completed["room-complete"], false);
+  assert.equal(checkAiPlan(run, wait, [], []).ok, true);
+  assert.equal(JSON.stringify(run), before);
+});
+
+test("a repair uses actual preview feedback, preserves promises, and sums both provider calls", async () => {
+  mindAiInternals.clearCache(); let calls = 0, authorizations = 0;
+  const before = JSON.stringify(run);
+  const reply = await interpretMind(request, run, http, { env, authorize: async () => { authorizations++; return "allowed"; }, fetchImpl: async (_url, init) => {
+    const input = JSON.parse(JSON.parse(init!.body as string).input[0].content[0].text);
+    if (calls++ === 0) { assert.equal(input.repair, undefined); return provider(incomplete); }
+    assert.deepEqual(input.repair.previous.goals, ["captive-free"]);
+    assert.deepEqual(input.repair.feedback.unmet, ["captive-free"]);
+    assert.equal(input.repair.feedback.completed["captive-free"], false);
+    return provider(success);
+  } });
+  assert.equal(reply.source, "ai"); assert.ok(reply.plan);
+  assert.equal(checkAiPlan(run, reply.plan, ["captive-free"], ["guard-unharmed"]).ok, true);
+  assert.equal(calls, 2); assert.equal(authorizations, 2);
+  assert.equal(reply.usage?.input, 20); assert.equal(reply.usage?.output, 40);
+  assert.equal(JSON.stringify(run), before);
+});
+
+test("a second reply cannot make an incomplete plan valid by deleting its goals", async () => {
+  mindAiInternals.clearCache(); let calls = 0;
+  const reply = await interpretMind(request, run, http, { env, authorize: async () => "allowed", fetchImpl: async () => provider(calls++ === 0 ? incomplete : { ...incomplete, goals: [], constraints: [] }) });
+  assert.equal(calls, 2); assert.equal(reply.source, "fallback"); assert.equal(reply.reason, "unusable");
+  assert.match(reply.line, /do not free the captive/);
+});
+
+test("preservation requirements survive repair independently of a completion goal", async () => {
+  mindAiInternals.clearCache(); let calls = 0;
+  const output: SemanticOutput = { ...success, goals: [], constraints: ["captive-stays-bound"] };
+  const reply = await interpretMind(request, run, http, { env, authorize: async () => "allowed", fetchImpl: async () => provider(calls++ === 0 ? output : { ...output, constraints: [] }) });
+  assert.equal(reply.source, "fallback"); assert.match(reply.line, /leave the captive bound/); assert.equal(calls, 2);
+});
+
+test("a repair obeys the rate limit and shares the original request deadline", async () => {
+  mindAiInternals.clearCache(); let calls = 0, authorizations = 0;
+  const limited = await interpretMind(request, run, http, { env, authorize: async () => authorizations++ === 0 ? "allowed" : "limited", fetchImpl: async () => { calls++; return provider(incomplete); } });
+  assert.equal(limited.reason, "limited"); assert.equal(calls, 1);
+  let attempts = 0;
+  const timed = await interpretMind(request, run, http, { env, timeoutMs: 100, authorize: async () => "allowed", fetchImpl: async () => attempts++ === 0 ? provider(incomplete) : new Promise<Response>(() => {}) });
+  assert.equal(timed.reason, "timeout"); assert.equal(attempts, 2);
+});
+
+test("a repaired success is cached, but rebound to the next request", async () => {
+  mindAiInternals.clearCache(); let calls = 0;
+  const options = { env, authorize: async () => "allowed" as const, fetchImpl: async () => provider(calls++ === 0 ? incomplete : success) };
+  const first = await interpretMind(request, run, http, options);
+  const next = { ...request, binding: bind(run, "next", "g2") };
+  const cached = await interpretMind(next, run, http, options);
+  assert.equal(first.source, "ai"); assert.equal(cached.source, "cache"); assert.equal(calls, 2);
+  assert.deepEqual(cached.binding, next.binding); assert.deepEqual(cached.plan?.binding, next.binding);
+});
+
+test("invalid or unknown goal names cannot enter the plan contract", () => {
+  assert.equal(mindAiInternals.validSemantic({ ...success, goals: ["invent-a-report"] }, run), false);
+  assert.equal(mindAiInternals.validSemantic({ ...success, constraints: "guard-unharmed" }, run), false);
+});

@@ -8,7 +8,7 @@ import { validReply, aiFeedback, aiRequestBlock, AI_SERVER_TIMEOUT_MS, AI_CLIENT
 const run = transition(createRun(8, "ai-tests"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
 const request = (text = "Slukk lyset og få fangen fri."): MindRequest => ({ task: "plan", text, binding: bind(run, "req-1", "gen-1"), save: envelope(run) });
 const http = (body: unknown = request()) => new Request("https://delveworn.app/api/living-dungeon/mind", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify(body) });
-const semantic: SemanticOutput = { principle: "none", scope: "always", steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none" }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none" }], boundary: "no-harm", family: "archive", line: "I can hide the opening. Who should see you afterwards?", clarification: false };
+const semantic: SemanticOutput = { goals: [], constraints: [], principle: "none", scope: "always", steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none" }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none" }], boundary: "no-harm", family: "archive", line: "I can hide the opening. Who should see you afterwards?", clarification: false };
 const env = { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-key", LIVING_DUNGEON_AI_MODEL: "configured-model" };
 const authorize = async () => "allowed" as const;
 
@@ -102,7 +102,7 @@ test("a rejected plan returns the engine's reason and never caches it as executa
   assert.match(aiFeedback(reply), /cannot be carried out/);
   assert.doesNotMatch(aiFeedback(reply), /unavailable/i);
   await interpretMind(request(), run, http(), options);
-  assert.equal(calls, 2);
+  assert.equal(calls, 4); // One bounded repair per request; neither failure is cached.
 });
 
 test("rate limiting and timeout explain retry while provider errors remain generic", () => {

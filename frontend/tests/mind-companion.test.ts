@@ -11,7 +11,7 @@ import type { Operation, Run } from "../app/living-dungeon/mind/types";
 
 const env = { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-key", LIVING_DUNGEON_AI_MODEL: "configured-model" };
 const authorize = async () => "allowed" as const;
-const output: SemanticOutput = { principle: "no-harm", scope: "always", steps: [], boundary: "no-harm", family: "archive", line: "I think leaving Gary unharmed mattered to you. Should that guide our next rescue?", clarification: false };
+const output: SemanticOutput = { goals: [], constraints: [], principle: "no-harm", scope: "always", steps: [], boundary: "no-harm", family: "archive", line: "I think leaving Gary unharmed mattered to you. Should that guide our next rescue?", clarification: false };
 const requestFor = (run: Run, task: MindRequest["task"] = "reflect"): MindRequest => ({ task, text: task === "reflect" ? REFLECT_PROMPT : REMEMBERED_PLAN_PROMPT, binding: bind(run, "memory-request", "memory-generation"), save: envelope(run) });
 const http = (run: Run) => new Request("https://delveworn.app/api/living-dungeon/mind", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify(requestFor(run)) });
 function act(run: Run, operations: Operation[]) {
