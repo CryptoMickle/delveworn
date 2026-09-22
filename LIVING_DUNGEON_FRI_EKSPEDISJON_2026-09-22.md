@@ -125,3 +125,5 @@ Spilleren har 24 helse og et utstyrt sverd. Et vanlig treff gjør 5 skade; et dr
 Helse og kampstatus vises i rom og inspeksjon. Inspeksjon har en knapp for å vurdere angrep; under kamp finnes raske forhåndsvisninger for forsvar, avvæpning og retrett. Fri tekst til Tilly fungerer fortsatt. Dette er første versjon av turbasert kamp; egne slag-/våpenanimasjoner og helbredelse inngår ikke.
 
 Kampdata oppstår først når en kamp begynner. Lagringsnøkler og eksisterende v1/v2-journaler er bevart; åtte gamle journaler gjennom alle fire rom er sammenlignet direkte med forrige publiserte motor og gir identisk tilstand. Alle kontroller bruker egne øvingsrunder. Kontrollbevis og publiseringsstatus: `audit/living-dungeon-2026-09-22/combat/README.md`.
+
+Mobilkontrollen flyttet de fire kampvalgene øverst i Tilly-panelet, slik at de er synlige uten å rulle ned bak bunnmenyen. Ekte AI er kontrollert gjennom angrep → avvæpning → retrett i én øvingsjournal, samt et faktisk angrep via iPhone-visningen på delveworn.app.

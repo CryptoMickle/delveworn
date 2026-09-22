@@ -1,0 +1,35 @@
+{
+  "save": {
+    "version": 1,
+    "runId": "ac3a16a5-032d-4311-8c4f-f380416a441b",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You draw your sword and make a normal attack on Gary.",
+          "assumption": "Gary will retaliate after the attempt if he remains able.",
+          "reason": "A normal sword strike is uncertain; it deals 5 damage on success.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "strike",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0
+      }
+    ]
+  },
+  "text": "I change my mind about hurting Gary. Knock his weapon away with my sword so he cannot hit as hard.",
+  "requestId": "7774c86d-f030-40e0-8047-5eecb7e252c2"
+}

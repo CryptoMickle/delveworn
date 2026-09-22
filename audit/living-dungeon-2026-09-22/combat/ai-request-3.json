@@ -1,0 +1,60 @@
+{
+  "save": {
+    "version": 1,
+    "runId": "ac3a16a5-032d-4311-8c4f-f380416a441b",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You draw your sword and make a normal attack on Gary.",
+          "assumption": "Gary will retaliate after the attempt if he remains able.",
+          "reason": "A normal sword strike is uncertain; it deals 5 damage on success.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "strike",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Disarm Gary with your sword, reducing his retaliation if successful.",
+          "assumption": "Gary is actively fighting and has a weapon to knock aside.",
+          "reason": "A normal disarm is an uncertain combat action. Gary retaliates whether it succeeds or fails.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "disarm",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0
+      }
+    ]
+  },
+  "text": "Back away from Gary to the entrance and stop fighting. Leave Milo and the gate as they are.",
+  "requestId": "f4bf4f1e-d163-4f4f-98f1-e8216719ed35"
+}
