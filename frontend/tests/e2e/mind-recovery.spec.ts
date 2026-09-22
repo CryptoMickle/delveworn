@@ -18,7 +18,7 @@ test("a potion explains capped healing, consumption and the guard's response bef
   const forecast = previewPlan(run, compilePlan(run, [{ verb: "POTION" }]));
   expect(forecast.healthCost).toBe(0); expect(forecast.potionCost).toBe(1);
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: saved });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   const potion = page.getByRole("button", { name: /Plan potion/ });
   await expect(potion).toContainText("Heal up to 3 · 1 potion · 1 turn");
   await potion.click();
@@ -43,7 +43,7 @@ test("returning after a fall states and preserves the room's consequences", asyn
   expect(run.status).toBe("fallen");
   const saved = JSON.stringify(envelope(run));
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: saved });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   const recovery = page.getByRole("region", { name: "Return after falling" });
   await expect(recovery).toContainText("24/40 health and 12 energy for Rook");
   await expect(recovery).toContainText("Your potions are not refilled");

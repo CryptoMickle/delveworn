@@ -7,7 +7,7 @@ test("a fallen player can read and inspect, then return without resuming the fat
   let aiCalls = 0;
   await page.route("**/api/living-dungeon/mind", route => { aiCalls++; return route.abort(); });
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: saved });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-status", "fallen");
   await expect(page.getByRole("button", { name: "Continue here", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Stop and improvise", exact: true })).toHaveCount(0);

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("planning is the default; inspection preserves a preview and immediate actions require an explicit choice", async ({ page }) => {
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await page.getByRole("button", { name: "◇ Protect the innocent before me", exact: true }).click();
   await page.getByRole("button", { name: "Yes. Remember it that way →", exact: true }).click();
   const game = page.getByTestId("mind-game");

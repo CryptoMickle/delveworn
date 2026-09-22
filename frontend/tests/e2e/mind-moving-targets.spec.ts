@@ -22,7 +22,7 @@ test("review and execute a route to a moving guard, including after reload", asy
   const run = guardInMotion();
   expect(entity(run.room, "guardian")!.distracted).toBeGreaterThan(0);
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: JSON.stringify(envelope(run)) });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await page.getByLabel("Inspect a character or object").selectOption("guardian");
   await page.getByRole("button", { name: /^╱ Plan attack/ }).click();
   const review = page.getByTestId("current-plan");

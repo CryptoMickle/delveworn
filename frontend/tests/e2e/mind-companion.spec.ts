@@ -27,7 +27,7 @@ test("Rook's AI interpretation is corrected, saved and used in the next room wit
     }
     await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", binding: request.binding, plan, teaching: request.task === "reflect" ? { principle: "no-harm", scope: "always" } : null, family: null, line: request.task === "reflect" ? "I think sparing Gary mattered. Should I always keep the guard safe?" : "You narrowed our rule to protecting innocents. I can free this captive in darkness without hurting the guard.", reason: null, usage: null }) });
   });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   const reflection = page.getByRole("region", { name: "What Rook makes of your choices" });
   await expect(reflection.getByText("ROOK’S INTERPRETATION · NOT YET SAVED", { exact: true })).not.toBeVisible();
   await reflection.getByRole("button", { name: "Ask Rook what she learned", exact: true }).click();
@@ -60,7 +60,7 @@ test("failed and late reflections never teach a lesson or replace a newer action
     const request = route.request().postDataJSON();
     late = async () => { await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", binding: request.binding, plan: null, teaching: { principle: "survive", scope: "always" }, family: null, line: "A stale interpretation.", reason: null, usage: null }) }).catch(() => {}); };
   });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await page.getByRole("button", { name: "Ask Rook what she learned", exact: true }).click();
   await expect.poll(() => !!late).toBe(true);
   await page.getByRole("button", { name: "Go to the stairs →", exact: true }).click();
@@ -80,7 +80,7 @@ test("an AI failure cannot relabel an existing manual preview as an AI proposal"
     const request = route.request().postDataJSON();
     await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "fallback", binding: request.binding, plan: null, teaching: null, family: null, line: "No generated answer.", reason: "unavailable", usage: null }) });
   });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await page.getByRole("button", { name: "Go to the stairs →", exact: true }).click();
   await page.getByText("Make your own plan with Rook", { exact: true }).click();
   await page.getByLabel("What are you trying to do?").fill("Walk to the stairs.");

@@ -9,7 +9,7 @@ for (const lifecycle of ["visibility", "pagehide"] as const) {
     const plan = compilePlan(run, Array.from({ length: 10 }, () => ({ verb: "WAIT" as const })));
     run = transition(run, { type: "commit", plan });
     await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: JSON.stringify(envelope(run)) });
-    await page.goto("/living-dungeon");
+    await page.goto("/living-dungeon/classic");
     await page.getByRole("button", { name: "Continue here", exact: true }).click();
     await expect(page.getByText("PLAN IN MOTION", { exact: true })).toBeVisible();
     // Simulated lifecycle, not an OS app switch. Leave and return in the same

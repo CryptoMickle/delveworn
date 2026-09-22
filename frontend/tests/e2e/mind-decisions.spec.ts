@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("player builds a rescue from an opening and Rook recalls that exact choice", async ({ page, isMobile }, info) => {
   test.setTimeout(60000);
   if (!isMobile) await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await page.getByRole("button", { name: "◇ Protect the innocent before me", exact: true }).click();
   await page.getByRole("button", { name: "Yes. Remember it that way →", exact: true }).click();
   await expect(page.getByRole("button", { name: /01 Create a hidden opening/ })).not.toBeVisible();
@@ -33,7 +33,7 @@ test("player builds a rescue from an opening and Rook recalls that exact choice"
 });
 
 test("direct rescue forecasts and spends health; complete examples stay optional", async ({ page }, info) => {
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await page.getByRole("button", { name: "◇ Protect the innocent before me", exact: true }).click();
   await page.getByRole("button", { name: "Yes. Remember it that way →", exact: true }).click();
   await page.getByText("Need an example? Compare complete plans", { exact: true }).click();

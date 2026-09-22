@@ -11,7 +11,7 @@ for (const input of ["keyboard", "quick action"] as const) for (const running of
     const plan = compilePlan(run, Array.from({ length: 10 }, () => ({ verb: "WAIT" as const })));
     run = transition(run, { type: "commit", plan });
     await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: JSON.stringify(envelope(run)) });
-    await page.goto("/living-dungeon");
+    await page.goto("/living-dungeon/classic");
     await page.getByRole("button", { name: "Enable immediate actions", exact: true }).click();
     if (running) await page.getByRole("button", { name: "Continue here", exact: true }).click();
     const tryAction = async () => {

@@ -21,7 +21,7 @@ async function descend(page: Page, room: number) {
 }
 
 test("a new player starts six rooms from Echo and gets the right report explanation", async ({ page }) => {
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-campaign", FIRST_EXPEDITION);
   await expect(page.getByRole("region", { name: "The room", exact: true })).toContainText("ROOM 1 OF 6");
   await page.getByLabel("Inspect a character or object").selectOption("relay");
@@ -34,7 +34,7 @@ test("a new player starts six rooms from Echo and gets the right report explanat
 test("an original journey stays intact while a separate short expedition is saved", async ({ page }) => {
   const original = JSON.stringify(envelope(createRun(12, "preserved-original")));
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: original });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-campaign", "original-chapter");
   await page.getByRole("link", { name: "Play the six-room expedition →", exact: true }).click();
   await expect(page).toHaveURL(/\/living-dungeon\/expedition$/);

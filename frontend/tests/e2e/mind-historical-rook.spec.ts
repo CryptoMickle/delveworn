@@ -9,7 +9,7 @@ test("historical Rook subtitle displays correctly without rewriting the saved jo
   const saved = JSON.stringify({ ...data, checksum: hash(data) });
   expect(decodeSave(saved)?.room.subtitle).toContain("I was part of what waits beneath us");
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: saved });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   const quote = page.getByText("“I know these tunnels. You decide how we get through them together.”", { exact: true });
   await expect(quote).toBeVisible();
   await expect(page.getByText(/I was part of what waits beneath us/)).toHaveCount(0);

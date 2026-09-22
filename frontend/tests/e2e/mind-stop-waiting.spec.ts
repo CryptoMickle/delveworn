@@ -21,7 +21,7 @@ for (const source of ["words", "memory", "reflection", "public rescue", "teachin
         await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", binding: request.binding, plan, teaching: request.task !== "plan" ? { principle: "survive", scope: "always" } : null, family: null, line, reason: null, usage: null }) }).catch(() => {});
       });
     });
-    await page.goto("/living-dungeon");
+    await page.goto("/living-dungeon/classic");
     let ask;
     if (source === "words") {
       await page.getByText("Make your own plan with Rook", { exact: true }).click();

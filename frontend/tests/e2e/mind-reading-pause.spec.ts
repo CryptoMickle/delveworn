@@ -14,7 +14,7 @@ for (const reading of ["figure", "selector", "Rook", "Traces", "overlap", "lens"
     run = transition(run, { type: "commit", plan });
     expect(run.activePlan).not.toBeNull();
     await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: JSON.stringify(envelope(run)) });
-    await page.goto("/living-dungeon");
+    await page.goto("/living-dungeon/classic");
     await page.getByRole("button", { name: "Continue here", exact: true }).click();
     await expect(page.getByRole("button", { name: "Pause here", exact: true })).toBeVisible();
     if (reading === "figure") await page.getByTestId("mind-board").getByRole("button", { name: "The Watch Lantern", exact: true }).click();

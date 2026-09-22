@@ -7,7 +7,7 @@ import type { MindRequest } from "../../app/living-dungeon/mind/ai-contract";
 // expeditions have a separate suite and must not rewrite historical expectations.
 async function begin(page: Page) {
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: JSON.stringify(envelope(createRun(20260921, "original-chapter-browser"))) });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await expect(page.getByTestId("mind-game")).toBeVisible();
   await expect(page.getByTestId("board-inspection")).toHaveCount(0);
   await page.getByRole("button", { name: "◇ Protect the innocent before me", exact: true }).click();
@@ -256,7 +256,7 @@ for (const help of ["supplies", "silence"] as const) test(`Kevin's ${help} favou
   await page.addInitScript(save => {
     if (!localStorage.getItem("delveworn:mind-beneath:v2")) localStorage.setItem("delveworn:mind-beneath:v2", save);
   }, JSON.stringify(envelope(run)));
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   const routes = page.getByRole("region", { name: "Kevin's supply routes" });
   await expect(routes.getByText("1 favour owed · earned by freeing him", { exact: true })).toBeVisible();
   const action = routes.getByRole("button", { name: help === "supplies" ? "Ask for a potion · 1 favour" : "Close the report route · 1 favour", exact: true });
@@ -279,8 +279,10 @@ for (const help of ["supplies", "silence"] as const) test(`Kevin's ${help} favou
 test("home and other mode links remain available", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "The Living Dungeon · Experimental", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Teach Rook. Deceive the dungeon.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your idea. A dungeon that answers.", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "ENTER THE LIVING DUNGEON", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "The Living Dungeon", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Continue your original expedition", exact: true }).click();
   await expect(page.getByRole("heading", { name: "The Mind Beneath.", exact: true })).toBeVisible();
 });
 
@@ -329,7 +331,7 @@ test("an existing Norwegian memory resumes its approved plan in English", async 
   old = transition(old, { type: "step" });
   const data = { version: 2, rules: "mind-beneath-1", runId: old.runId, seed: old.seed, revision: old.revision, journal: old.journal };
   await page.addInitScript(save => localStorage.setItem("delveworn:mind-beneath:v2", save), JSON.stringify({ ...data, checksum: hash(data) }));
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await expect(page.getByTestId("mind-game")).toHaveAttribute("lang", "en");
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", "3");
   await expect(page.getByRole("heading", { name: "The plan is paused", exact: true })).toBeVisible();

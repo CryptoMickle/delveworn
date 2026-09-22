@@ -6,7 +6,7 @@ for (const immediate of [true, false]) {
   test(`reading controls do not move the player in ${immediate ? "immediate" : "preview"} mode`, async ({ page }, info) => {
     const run = reportJourney().empty;
     await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: JSON.stringify(envelope(run)) });
-    await page.goto("/living-dungeon");
+    await page.goto("/living-dungeon/classic");
     if (immediate) await page.getByRole("button", { name: "Enable immediate actions", exact: true }).click();
     const saved = await page.evaluate(key => localStorage.getItem(key), SAVE_KEY);
     const unchanged = async () => {

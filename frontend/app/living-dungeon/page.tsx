@@ -1,23 +1,9 @@
 import type { Metadata } from "next";
-import MindBeneathClient from "./mind/client";
-
-const description =
-  "Teach Rook who you are. Convince the dungeon you are someone else. A persistent, tactical expedition beneath Delveworn.";
-
+import JourneyClient from "./journey/client";
+const description = "Your ideas change the journey. Talk, bargain, build and improvise with Rook through four connected rooms. The dungeon remembers.";
 export const metadata: Metadata = {
-  title: "The Mind Beneath · The Living Dungeon · Delveworn",
-  description,
-  alternates: { canonical: "/living-dungeon" },
-  openGraph: {
-    title: "The Living Dungeon · Delveworn",
-    description,
-    type: "website",
-    siteName: "Delveworn",
-    url: "/living-dungeon",
-  },
+  title: "The Living Dungeon · Delveworn", description, alternates: { canonical: "/living-dungeon" },
+  openGraph: { title: "The Living Dungeon · Delveworn", description, type: "website", siteName: "Delveworn", url: "/living-dungeon" },
   twitter: { card: "summary_large_image", title: "The Living Dungeon · Delveworn", description },
 };
-
-export default function LivingDungeonPage() {
-  return <MindBeneathClient key="main-journey" />;
-}
+export default function LivingDungeonPage() { return <JourneyClient />; }

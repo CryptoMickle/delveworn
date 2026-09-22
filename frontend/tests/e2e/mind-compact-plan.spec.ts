@@ -12,7 +12,7 @@ test("waiting is readable as one group, removable, and still executes eight dist
     plan.binding = request.binding;
     await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", binding: request.binding, plan, teaching: null, family: null, line: "I will wait eight turns beside you.", reason: null, usage: null }) });
   });
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/classic");
   await page.getByLabel("What are you trying to do?").fill("Wait eight turns.");
   await page.getByRole("button", { name: "Show a possible future ↗", exact: true }).click();
   const plan = page.getByTestId("current-plan");
