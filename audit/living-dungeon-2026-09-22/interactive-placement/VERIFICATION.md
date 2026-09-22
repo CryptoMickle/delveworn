@@ -28,4 +28,5 @@ Coverage includes player, Milo, Gary, Kevin, Witness, Echo; wall torch, water co
 - In-app local browser: inspected the bell; correct item and selected state.
 - Visually reviewed baseline rooms, crowded entrance/workspace/exit, dropped objects and braced door. Small items which cannot fit are counted in the selector notice. Existing art is reused; no raster asset changes.
 - No AI request, engine edit, save-format change or user-expedition mutation is part of this work. Isolated automated fixtures replay valid engine actions.
-- Production deployment and public-domain visual check: pending.
+- Production build passed. Source `9e4f9e3`; deployment `dpl_9UCp5HUzLQhYd2mtYdVyCerDfEtx`, https://delveworn-8ahzyiy4z-crypto-mickle.vercel.app. Ready status verified before promotion to https://delveworn.app.
+- Public-domain in-app browser check passed: new selector and placements visible, bottle and Milo open their own matching inspection headings, selection matches the depicted object. Screenshot visually reviewed. Only inspection performed; no turn, AI request, travel or save reset.
