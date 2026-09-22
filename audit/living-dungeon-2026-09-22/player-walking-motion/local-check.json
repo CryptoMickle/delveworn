@@ -1,0 +1,82 @@
+[
+  {
+    "name": "desktop",
+    "directions": [
+      {
+        "direction": "south",
+        "steps": [
+          {
+            "name": "dungeon-avatar-step-back",
+            "before": "matrix(0.993418, -0.114548, 0.114548, 0.993418, -3.9559, 2.79865)",
+            "after": "matrix(0.993418, 0.114548, -0.114548, 0.993418, 5.36789, -0.716931)"
+          },
+          {
+            "name": "dungeon-avatar-step-front-small",
+            "before": "matrix(0.998699, 0.0509999, -0.0509999, 0.998699, 1.49704, -0.65534)",
+            "after": "matrix(0.998699, -0.0509999, 0.0509999, 0.998699, -1.4225, 0.80443)"
+          }
+        ],
+        "stoppedOnArrival": true
+      },
+      {
+        "direction": "north",
+        "steps": [
+          {
+            "name": "dungeon-avatar-step-back-small",
+            "before": "matrix(0.998699, -0.0509999, 0.0509999, 0.998699, -1.4225, 0.80443)",
+            "after": "matrix(0.998699, 0.0509999, -0.0509999, 0.998699, 1.49704, -0.65534)"
+          },
+          {
+            "name": "dungeon-avatar-step-front",
+            "before": "matrix(0.993418, 0.114548, -0.114548, 0.993418, 5.36789, -0.716931)",
+            "after": "matrix(0.993418, -0.114548, 0.114548, 0.993418, -3.9559, 2.79865)"
+          }
+        ],
+        "stoppedOnArrival": true
+      }
+    ],
+    "reducedMotion": true,
+    "mainSaveUntouched": true,
+    "errors": []
+  },
+  {
+    "name": "iphone",
+    "directions": [
+      {
+        "direction": "south",
+        "steps": [
+          {
+            "name": "dungeon-avatar-step-back",
+            "before": "matrix(0.993418, -0.114548, 0.114548, 0.993418, -3.955896, 2.79865)",
+            "after": "matrix(0.993418, 0.114548, -0.114548, 0.993418, 5.367891, -0.716931)"
+          },
+          {
+            "name": "dungeon-avatar-step-front-small",
+            "before": "matrix(0.998699, 0.051, -0.051, 0.998699, 1.497043, -0.65534)",
+            "after": "matrix(0.998699, -0.051, 0.051, 0.998699, -1.422498, 0.80443)"
+          }
+        ],
+        "stoppedOnArrival": true
+      },
+      {
+        "direction": "north",
+        "steps": [
+          {
+            "name": "dungeon-avatar-step-back-small",
+            "before": "matrix(0.998699, -0.051, 0.051, 0.998699, -1.422498, 0.80443)",
+            "after": "matrix(0.998699, 0.051, -0.051, 0.998699, 1.497043, -0.65534)"
+          },
+          {
+            "name": "dungeon-avatar-step-front",
+            "before": "matrix(0.993418, 0.114548, -0.114548, 0.993418, 5.367891, -0.716931)",
+            "after": "matrix(0.993418, -0.114548, 0.114548, 0.993418, -3.955896, 2.79865)"
+          }
+        ],
+        "stoppedOnArrival": true
+      }
+    ],
+    "reducedMotion": true,
+    "mainSaveUntouched": true,
+    "errors": []
+  }
+]
