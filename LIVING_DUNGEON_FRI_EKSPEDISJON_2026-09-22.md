@@ -36,3 +36,9 @@ Rommet får hovedplassen på PC, med et smalere handlingspanel. På mindre skjer
 En regiinstruks («State his terms for Milo’s release») ble vist som Garys replikk. AI-instruksjonen og feltbeskrivelsen krever nå faktisk tale. Tydelige regiinstrukser utløser ett avgrenset omskrivingsforsøk som bare kan endre NPC-ens ord; det kan ikke endre handlinger, risiko, spillerens ord eller avtaler. Samtaler merkes som samtaler, uten «It worked» som kan mistolkes som redning eller avtale. Gamle lagringer spilles av med samme regler.
 
 18 enhetstester, 14 nettleserkontroller og fire ekte AI-samtaler bestått, inkludert en samtale etter den historiske feilreplikken og en kontroll på offentlig domene. [Kontrolljournal](audit/living-dungeon-2026-09-22/dialogue/VERIFICATION.md).
+
+## Proporsjonale figurer og gjenstander — publisert 22. september
+
+Gary er nå omtrent 62 prosent av spillerens høyde og Milo omtrent 58 prosent. Kevin og vitnene har menneskehøyde, Rook er en liten fe og Echo beholder størrelsen som boss. Vannmugger, klokker, ildsteder og andre gjenstander har egne størrelser. Tomrom rundt originalbildene påvirker ikke lenger målestokken. Samme størrelsesforhold gjelder på mobil, og figurenes føtter forblir på gulvet. Den større romvisningen er beholdt.
+
+Endringen gjelder hovedekspedisjonen, læringsmodusen, tidligere frispill og delt grafikk for tutorial og tidligere ekspedisjoner. 32 nettleserkontroller på PC/iPhone, typekontroll, kodekontroll, produksjonsbygg og visuell kontroll på offentlig domene bestått. [Kontrolljournal](audit/living-dungeon-2026-09-22/proportions/VERIFICATION.md).

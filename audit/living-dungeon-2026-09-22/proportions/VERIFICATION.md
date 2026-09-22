@@ -20,4 +20,8 @@ Representative screenshots: `watch-room-desktop-chromium.png`, `watch-room-small
 
 ## Release
 
-Pending production build and public-domain verification.
+- Source commit: `23b98e1`.
+- Production build passed; deployment `dpl_sv5vmNvnckx8xEZS3zZBEZ2vCXzM` reached `READY`.
+- Deployment: https://delveworn-h3bvf2822-crypto-mickle.vercel.app
+- Promoted successfully to https://delveworn.app (`deployment.log`, `promotion.log`).
+- Public-domain visual check completed in a separate in-app browser tab after promotion: the room retains its larger size, Gary and Milo are clearly smaller than the player, Rook and objects are proportionate, and clicking Gary shows his matching portrait. No game action was executed and no user save was reset.
