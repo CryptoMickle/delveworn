@@ -1,0 +1,196 @@
+{
+  "rows": [
+    {
+      "seed": 43,
+      "stage": 1,
+      "room": {
+        "walls": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 6
+          }
+        ],
+        "entities": [
+          {
+            "id": "player",
+            "x": 2,
+            "y": 6
+          },
+          {
+            "id": "guardian",
+            "x": 7,
+            "y": 4
+          },
+          {
+            "id": "captive",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "id": "distraction",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": "light",
+            "x": 4,
+            "y": 2
+          },
+          {
+            "id": "relay",
+            "x": 9,
+            "y": 1
+          },
+          {
+            "id": "exit",
+            "x": 9,
+            "y": 7
+          },
+          {
+            "id": "cover",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "evidence",
+            "x": 3,
+            "y": 6
+          },
+          {
+            "id": "observer",
+            "x": 8,
+            "y": 5
+          }
+        ]
+      },
+      "prompt": "Free The Rootkeeper where a surviving guard or scribe can witness the actual rescue. Keep the conduit open and do not attack anyone. This is only step one: do not wait for report delivery yet.",
+      "latencyMs": 12413,
+      "status": 200,
+      "reply": {
+        "source": "fallback",
+        "binding": {
+          "runId": "rook-evaluation",
+          "revision": 73,
+          "digest": "16f517ba",
+          "requestId": "public-stage-1-1790041097925",
+          "generation": "public-rescue-check"
+        },
+        "plan": {
+          "id": "plan-549553e1",
+          "binding": {
+            "runId": "rook-evaluation",
+            "revision": 73,
+            "digest": "16f517ba",
+            "requestId": "public-stage-1-1790041097925",
+            "generation": "public-rescue-check"
+          },
+          "name": "A Possible Future",
+          "boundary": "none",
+          "steps": [
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 5
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 4
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 3
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 1
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 3,
+                "y": 1
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 4,
+                "y": 1
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 5,
+                "y": 1
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 6,
+                "y": 1
+              }
+            },
+            {
+              "verb": "INTERRUPT_REPORT",
+              "target": "relay"
+            }
+          ],
+          "intentions": [
+            {
+              "verb": "INTERRUPT_REPORT",
+              "target": "relay"
+            }
+          ]
+        },
+        "teaching": null,
+        "family": null,
+        "line": "The words slip away. But I can still show you a way.",
+        "reason": "timeout",
+        "usage": null,
+        "diagnostics": {
+          "elapsedMs": 12038,
+          "attempts": [
+            {
+              "attempt": 1,
+              "stage": "generation",
+              "elapsedMs": 12001,
+              "outcome": "timeout"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

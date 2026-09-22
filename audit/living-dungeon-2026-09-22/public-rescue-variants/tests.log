@@ -1,0 +1,45 @@
+✔ legal waiting is not a rescue or a delivered report; partial movement remains valid (3.811375ms)
+✔ a repair uses actual preview feedback, preserves promises, and sums both provider calls (15.737833ms)
+✔ a second reply cannot make an incomplete plan valid by deleting its goals (12.4965ms)
+✔ preservation requirements survive repair independently of a completion goal (18.368708ms)
+✔ a repair obeys the rate limit and a bounded total request deadline (180.452292ms)
+✔ a repaired success is cached, but rebound to the next request (7.295333ms)
+✔ invalid or unknown goal names cannot enter the plan contract (0.1085ms)
+✔ compact waiting expands into visible certified turns without advancing the real game (2.930916ms)
+✔ compact waiting cannot exceed the existing action budget or repeat attacks (8.393125ms)
+✔ text-free diagnostics distinguish first generation, repair and its timeout (291.505209ms)
+✔ diagnostics classify provider failures without exposing provider error text (39.428791ms)
+✔ successful repair reports both attempts; cached replies do not repeat stale timings (7.998417ms)
+✔ only a rejected executable proposal earns the scaled repair time reserve (467.553708ms)
+✔ a late repaired response cannot be cached or accepted after the total ceiling (214.285625ms)
+✔ Rook's tactical context follows actual visibility, distraction and legacy guard behaviour (3.679583ms)
+✔ server allows a bounded planning deadline and clients wait longer (0.260709ms)
+✔ provider receives strict bounded operations, existing server model and store:false (24.351541ms)
+✔ semantic cache rebinds a response to a new request without reusing its generation (8.472ms)
+✔ timeout, unavailable rate store, malformed output and excessive output fall back without changing the run (136.183375ms)
+✔ server replay validates bindings, origin, type, arbitrary resource writes and malformed saves (8.178583ms)
+✔ a valid reply becomes unusable after movement or superseding generation (5.490625ms)
+✔ AI clarification explains the conflicting goal without claiming a service outage (6.66825ms)
+✔ a rejected plan returns the engine's reason and never caches it as executable (13.48925ms)
+✔ rate limiting and timeout explain retry while provider errors remain generic (0.16775ms)
+✔ the director's entire provider input is independent of private teaching and actor state (0.976667ms)
+✔ AI session and save limits explain the restriction; long valid journals are not cut off at 2000 (1.858917ms)
+✔ private experience contains real events, not hypothetical plans or inferred motives (11.6195ms)
+✔ reflection without experience never calls a paid model (17.357708ms)
+✔ reflection is a proposal; only confirmation changes the replayed lesson (10.5395ms)
+✔ a correction survives the next room, changes the AI context/cache, and stays private from the director (34.462208ms)
+✔ reflection cannot smuggle actions through a teaching reply (6.070625ms)
+✔ Rook's own inferred lesson is not presented as player confirmation (3.77425ms)
+✔ an explicitly chosen witnessed rescue is a real first subgoal, not a delivered report (199.624375ms)
+✔ a captive remembering their own rescue is not a surviving hostile reporter (175.412084ms)
+✔ a free captive and a delivered unrelated report do not prove a witnessed rescue (14.582416ms)
+✔ a queued rescue observation is not delivered; its real source chain proves arrival (6.950417ms)
+✔ another room, another witness, private facts and invented mercy cannot satisfy rescue reporting (3.490959ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1590.697792

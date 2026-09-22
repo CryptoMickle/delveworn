@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: fallback: timeout
+    at main (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/scripts/check-public-rescue.ts:28:12) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

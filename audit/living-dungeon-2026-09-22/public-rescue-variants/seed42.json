@@ -1,0 +1,418 @@
+{
+  "rows": [
+    {
+      "seed": 42,
+      "stage": 1,
+      "room": {
+        "walls": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 6
+          }
+        ],
+        "entities": [
+          {
+            "id": "player",
+            "x": 2,
+            "y": 6
+          },
+          {
+            "id": "guardian",
+            "x": 7,
+            "y": 4
+          },
+          {
+            "id": "captive",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "id": "distraction",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": "light",
+            "x": 3,
+            "y": 2
+          },
+          {
+            "id": "relay",
+            "x": 9,
+            "y": 1
+          },
+          {
+            "id": "exit",
+            "x": 9,
+            "y": 7
+          },
+          {
+            "id": "cover",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "evidence",
+            "x": 3,
+            "y": 6
+          },
+          {
+            "id": "observer",
+            "x": 8,
+            "y": 6
+          }
+        ]
+      },
+      "prompt": "Free The Rootkeeper where a surviving guard or scribe can witness the actual rescue. Keep the conduit open and do not attack anyone. This is only step one: do not wait for report delivery yet.",
+      "latencyMs": 3746,
+      "status": 200,
+      "reply": {
+        "binding": {
+          "runId": "rook-evaluation",
+          "revision": 73,
+          "digest": "5d1348ed",
+          "requestId": "public-stage-1-1790040854568",
+          "generation": "public-rescue-check"
+        },
+        "plan": {
+          "id": "plan-7c5da2c5",
+          "binding": {
+            "runId": "rook-evaluation",
+            "revision": 73,
+            "digest": "5d1348ed",
+            "requestId": "public-stage-1-1790040854568",
+            "generation": "public-rescue-check"
+          },
+          "name": "A Possible Future",
+          "boundary": "no-harm",
+          "steps": [
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 5
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 4
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 3
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 3,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 4,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 5,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 6,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 7,
+                "y": 2
+              }
+            },
+            {
+              "verb": "RELEASE",
+              "target": "captive",
+              "signature": "mercy"
+            }
+          ],
+          "intentions": [
+            {
+              "verb": "RELEASE",
+              "target": "captive",
+              "signature": "mercy"
+            }
+          ]
+        },
+        "teaching": null,
+        "family": null,
+        "line": "I’ll free the Rootkeeper under the scribe’s sight, honoring our no-harm rule; no report wait.",
+        "reason": null,
+        "source": "ai",
+        "usage": {
+          "model": "gpt-5.6-terra",
+          "input": 2790,
+          "output": 126
+        },
+        "diagnostics": {
+          "elapsedMs": 3348,
+          "attempts": [
+            {
+              "attempt": 1,
+              "stage": "validation",
+              "elapsedMs": 3348,
+              "outcome": "accepted"
+            }
+          ]
+        }
+      },
+      "actual": {
+        "turns": 10,
+        "healthCost": 12,
+        "energyCost": 0,
+        "goalSolved": false,
+        "rescueReportDelivered": false,
+        "captiveFreed": true,
+        "guardianHealth": 12,
+        "delivered": 0,
+        "replayMatches": true
+      },
+      "goalMet": true
+    },
+    {
+      "seed": 42,
+      "stage": 2,
+      "room": {
+        "walls": [
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 6
+          }
+        ],
+        "entities": [
+          {
+            "id": "player",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "id": "guardian",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "id": "captive",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "id": "distraction",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": "light",
+            "x": 3,
+            "y": 2
+          },
+          {
+            "id": "relay",
+            "x": 9,
+            "y": 1
+          },
+          {
+            "id": "exit",
+            "x": 9,
+            "y": 7
+          },
+          {
+            "id": "cover",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "id": "evidence",
+            "x": 3,
+            "y": 6
+          },
+          {
+            "id": "observer",
+            "x": 8,
+            "y": 6
+          }
+        ]
+      },
+      "prompt": "Deliver a witness report of the captive's actual rescue in this room. Use a witness who saw the release. Keep the conduit open and do not attack anyone. Move closer to the conduit if needed and wait only until that rescue report arrives.",
+      "latencyMs": 8937,
+      "status": 200,
+      "reply": {
+        "binding": {
+          "runId": "rook-evaluation",
+          "revision": 84,
+          "digest": "61e14e32",
+          "requestId": "public-stage-2-1790040875570",
+          "generation": "public-rescue-check"
+        },
+        "plan": {
+          "id": "plan-56ce18d3",
+          "binding": {
+            "runId": "rook-evaluation",
+            "revision": 84,
+            "digest": "61e14e32",
+            "requestId": "public-stage-2-1790040875570",
+            "generation": "public-rescue-check"
+          },
+          "name": "A Possible Future",
+          "boundary": "no-harm",
+          "steps": [
+            {
+              "verb": "REPORT",
+              "target": "guardian",
+              "signature": "mercy"
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 8,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 9,
+                "y": 2
+              }
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            }
+          ],
+          "intentions": [
+            {
+              "verb": "REPORT",
+              "target": "guardian",
+              "signature": "mercy"
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 9,
+                "y": 2
+              }
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            }
+          ]
+        },
+        "teaching": null,
+        "family": null,
+        "line": "Velvet Rot saw the release; I’ll keep us near the conduit while it carries that rescue report.",
+        "reason": null,
+        "source": "ai",
+        "usage": {
+          "model": "gpt-5.6-terra",
+          "input": 2856,
+          "output": 493
+        },
+        "diagnostics": {
+          "elapsedMs": 8630,
+          "attempts": [
+            {
+              "attempt": 1,
+              "stage": "validation",
+              "elapsedMs": 8630,
+              "outcome": "accepted"
+            }
+          ]
+        }
+      },
+      "actual": {
+        "turns": 9,
+        "healthCost": 3,
+        "energyCost": 0,
+        "goalSolved": true,
+        "rescueReportDelivered": true,
+        "captiveFreed": true,
+        "guardianHealth": 12,
+        "delivered": 1,
+        "replayMatches": true
+      },
+      "goalMet": true
+    }
+  ]
+}
