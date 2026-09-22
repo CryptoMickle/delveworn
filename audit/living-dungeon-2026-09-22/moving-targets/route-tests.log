@@ -1,0 +1,12 @@
+✔ an attack follows the guard's simulated movement instead of its old location (71.269875ms)
+✔ a chasing guard is attacked when it comes into reach, without walking past it (15.232791ms)
+✔ unreachable targets and insufficient action budgets stop without executing a truncated chase (17.643875ms)
+✔ an approved old route keeps its exact saved steps while newly proposed routes improve (9.298875ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 248.458958

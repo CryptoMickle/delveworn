@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Fire leveranser er publisert: ekte AI-refleksjon/neste-rom-plan, versjonert seksromsekspedisjon, samlet beslutningsflate og kontroll av AI-planenes erklærte mål. Siste kode 72aa9a2. Neste konkrete arbeid er rutekompilering mot bevegelige mål, deretter den fortsatt vanskelige AI-planen for offentlig redning + levert rapport. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/ai-quality/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
+Fem leveranser er publisert: ekte AI-refleksjon/neste-rom-plan, seksromsekspedisjon, samlet beslutningsflate, kontroll av AI-mål og ruter mot bevegelige mål. Siste kode eaccb95. Neste konkrete arbeid er den vanskelige AI-planen for offentlig redning + levert rapport, deretter mobilkomprimering og tydeligere rapport-/Echo-konsekvenser. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/moving-targets/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -124,3 +124,16 @@ Kode 72aa9a2. Ready deployment dpl_Eh9ivkdrasVPzTCxEeuezv8JzKeC, https://delvewo
 Samme sju ekte AI-oppgaver: seks oppnår målet, mot fem før endringen. Rettet no-harm-omfang fungerer med ønsket Storm. Dokument alene og dokument + redning skiller riktig. Alle seks utførelser stemmer med forhåndsvisning og replay. Kevin-planen ble kortere og skadefri, men gir to rapporter; dette er en avveining, ikke ubetinget forbedring. Den vanskelige offentlige redningen/rapporten traff 12-sekunders fristen og ble ærlig avvist. Ikke påstå at denne er løst, eller at prøven på ett seed beviser generell pålitelighet.
 
 Neste konkrete leveranse: rett `compilePlan` slik at ruten til en bevegelig vakt bruker simulert målposisjon underveis. En distraksjon → ATTACK i det andre rommet kan nå ende med «Move beside the target first». Kompilatoren kan trolig forbedres uten endret motor/replay fordi journalen lagrer ferdige plansteg; bevis dette med historiske fixtures. Behold trinngrenser og unngå løkker ved uoppnåelige mål. Vurder deretter fortsatt offentlig AI-rapportplan (ikke hardkod eval-seed/rute). Vaktens jaging + rapportering er et separat motorproblem som krever versjonshensyn. Fortsett så mobilkomprimering og begripelige rapport-/Echo-konsekvenser etter arbeidsplanen.
+
+### Leveranse 5 – ruter mot bevegelige mål, under publisering
+
+Kode eaccb95. Kompilatoren følger nå simulert målposisjon etter hvert gåsteg og stopper når vakten er innen rekkevidde. Feilene «Move beside the target first» etter distraksjon og unødvendig gåing forbi en jagende vakt er reprodusert og dekket av tester. Motoren er uendret; ny golden fixture fra 72aa9a2 beviser at en godkjent eldre plan fortsatt gir identisk full tilstand etter gjenåpning/gjennomføring. Nye planer kan få kortere ruter.
+
+441 enhetstester passerte, deretter én ytterligere historisk-plan-test (442 forskjellige tester totalt). PC/liten iPhone: gjennomgang, godkjenning og reload passerte. Typekontroll/lint/diff passerte. Publisering pågår. Neste kontroll er én faktisk AI-forespørsel i isolert runde: «kevin-moving-guard» i evaluate-rook-plans.ts. Offentlig redning + levert rapport er fortsatt ikke løst; ikke gjenta det uendret for å finne et heldig svar.
+
+
+### Leveranse 5 ferdig publisert – ca. 02:21
+
+Kode eaccb95. Ready dpl_hFTfY9jQ5QAzz1RQZkMS94mfGpBg, https://delveworn-1670r8nro-crypto-mickle.vercel.app, delveworn.app-alias verifisert. Den tidligere feilende distraksjon/sverdangrep/redning-planen fungerer nå også som ekte produksjons-AI: 3384 ms, 17 turer, 3 helse, 2 energi, Kevin fri, Brutus truffet én gang. Forhåndsvisning, referanse og replay stemmer. Produksjonslagringen er uendret. Se audit/living-dungeon-2026-09-22/moving-targets/verification.md.
+
+Neste: undersøk om en kompakt, eksplisitt representasjon av flere WAIT-turer kan redusere tiden for lange AI-rapportplaner innen eksisterende deadline. Dagens provider-skjema bruker ett stort objekt per enkel ventetur. Det kan være en medvirkende årsak til tidsbruken, men er ikke bevist som årsak til siste timeout. En eventuell kompakt form må ekspanderes til eksisterende sertifiserte handlinger, fortsatt gjennom forhåndsvisning og godkjenning, bevare opprinnelige mål og ikke omgå begrensninger. Ikke hardkod referanseruten eller anta at redning betyr levert rapport. Motorproblem med vakt som både jager og rapporterer krever fortsatt versjonshensyn.

@@ -1,0 +1,51 @@
+✖ an attack follows the guard's simulated movement instead of its old location (22.340208ms)
+✖ a chasing guard is attacked when it comes into reach, without walking past it (12.296291ms)
+✔ unreachable targets and insufficient action budgets stop without executing a truncated chase (18.59325ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 331.756916
+
+✖ failing tests:
+
+test at tests/mind-moving-targets.test.ts:2:2587
+✖ an attack follows the guard's simulated movement instead of its old location (22.340208ms)
+  AssertionError [ERR_ASSERTION]: Move beside the target first.
+  
+  false !== true
+  
+      at execute (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-moving-targets.test.ts:12:10)
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-moving-targets.test.ts:35:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mind-moving-targets.test.ts:2:3365
+✖ a chasing guard is attacked when it comes into reach, without walking past it (12.296291ms)
+  AssertionError [ERR_ASSERTION]: Stop walking once the moving guard is in sword range
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/mind-moving-targets.test.ts:50:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
