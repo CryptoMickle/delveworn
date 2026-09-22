@@ -28,6 +28,7 @@ import { createMindAudio } from "./audio";
 import type { Command, Maneuver, Operation, Plan, PrincipleId, Relationship, Run, Scope, Verb } from "./types";
 import styles from "./mind.module.css";
 
+const APPROVED_PLAN_GUIDANCE = "Your current plan is paused. Choose “Stop and improvise” before taking a different action.";
 const STAGES = ["A wary new companion", "Learning to trust you", "A trusted partner", "A will of her own"];
 const SCOPE_COPY: Record<Scope, string> = { always: "Every time", "innocent-at-risk": "When an innocent is in danger", "no-one-else-hurt": "When no one else is harmed", "suspicious-offer": "When an offer seems too easy" };
 const meaningful = (run: Run) => run.facts.filter(f => !f.operation || !["MOVE", "WAIT", "OBSERVE"].includes(f.operation.verb));
@@ -138,13 +139,14 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
   const choosePlan = useCallback((operations: Operation[], boundary: Maneuver["boundary"] = "none", name?: string) => {
     const current = runRef.current; if (!current) return;
     if (current.status === "fallen") { setNotice(FALLEN_GUIDANCE); return; }
-    if (current.activePlan) { setAuto(false); setNotice("Your current plan is paused. Choose “Stop and improvise” before making another plan."); return; }
+    if (current.activePlan) { setAuto(false); setNotice(APPROVED_PLAN_GUIDANCE); return; }
     cancelAi(); setAuto(false); setTab("room"); setConnections(operations);
     setPlan(compilePlan(current, operations, { boundary, name }));
     focusBoard();
   }, [focusBoard, cancelAi]);
   const direct = useCallback((operation: Operation) => {
     const current = runRef.current; if (!current) return;
+    if (current.activePlan && operation.verb !== "OBSERVE") { setAuto(false); setNotice(APPROVED_PLAN_GUIDANCE); return; }
     if (operation.verb === "OBSERVE" || instant) {
       const error = operationError(current, operation);
       if (error) { setNotice(error); return; }
@@ -238,7 +240,7 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
   const plannedTurns = plan?.steps.filter(step => step.verb !== "OBSERVE").length ?? 0;
   const chapterSize = chapterLength(run);
   const acts = run.campaign ? FIRST_CHAPTER.map(room => room.label) : ACTS;
-  const showLearnedPlan = (next: Plan) => { if (run.status === "fallen") return; if (run.activePlan) { setAuto(false); setNotice("Your current plan is paused. Choose “Stop and improvise” before making another plan."); return; } cancelAi(); setAuto(false); setPlan(next); setConnections(next.intentions ?? next.steps); setTab("room"); focusBoard(); };
+  const showLearnedPlan = (next: Plan) => { if (run.status === "fallen") return; if (run.activePlan) { setAuto(false); setNotice(APPROVED_PLAN_GUIDANCE); return; } cancelAi(); setAuto(false); setPlan(next); setConnections(next.intentions ?? next.steps); setTab("room"); focusBoard(); };
   const nextAction = run.status === "fallen" ? "You fell. Return to the entrance to continue." : !run.relic.principles.length ? "Teach Rook who you are." : run.activePlan?.interrupted ? "The plan has broken. Find a new opening." : run.room.solved ? "Decide which story you let travel onward." : run.room.objective;
 
   return <main className={`${styles.root} ${!run.relic.principles.length ? styles.onboarding : ""}`} lang="en" data-testid="mind-game" data-revision={run.revision} data-room={run.room.index} data-status={run.status} data-hp={run.player.hp} data-campaign={run.campaign ?? "original-chapter"}>
@@ -340,7 +342,7 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
         <ExpeditionEnding run={run} />
         {run.room.solved && run.status === "playing" && <div className={styles.exitCard}><div><span className={styles.eyebrow}>{run.room.escaped ? "YOU RETREATED" : run.room.family === "echo" ? "THE ECHO BROKE" : "A WAY FORWARD"}</span><h3>{run.room.escaped ? "The unfinished story follows you." : run.room.family === "echo" ? "It was certain. You were not finished." : "Who gets to tell the story?"}</h3><p>{entity(run.room, "relay")?.active && run.room.index >= reportsStart(run) ? "Surviving witnesses can report when you leave the room." : "The report route is quiet. What you learned goes with you."}</p></div><button className={styles.primary} onClick={() => atExit ? void dispatch({ type: "descend" }) : choosePlan([{ verb: "MOVE", at: { x: 8, y: 7 } }])}>{atExit ? "Go deeper ↓" : "Go to the stairs →"}</button></div>}
         <div className={styles.identityStrip}><div><span className={styles.eyebrow}>ROOK LEARNED <i className={styles.tealDot} /></span><p>{run.relic.principles[0] ? PRINCIPLES[run.relic.principles[0].id].title : "Your reasons are still your own."}</p><small>Private between you</small></div><div><span className={styles.eyebrow}>THE DUNGEON SUSPECTS <i className={styles.goldDot} /></span><p>{latestTheory && (run.room.index >= (run.campaign ? 3 : 6) || run.room.inspected.includes("relay")) ? THEORY_COPY[latestTheory.claim] : run.reports.some(r => r.delivered !== null) ? "A story has reached the depths. The signs will follow." : "No story has reached it yet."}</p><small>{latestTheory && run.room.index >= (run.campaign ? 3 : 6) ? latestTheory.confidence >= .65 ? "It seems certain" : "It is testing a theory" : "Only what reaches it"}</small></div></div>
-        <div className={styles.controlMode} aria-label="Action controls"><b>{instant ? "Act now · quick actions and movement keys take a turn immediately" : "Plan first · check and approve before anything happens"}</b><p>Map actions and floor movement always preview a plan. Examining is free and pauses your plan.</p><button disabled={run.status !== "playing"} aria-pressed={instant} onClick={() => { setAuto(false); setInstant(v => !v); }}>{instant ? "Switch to planning" : "Enable immediate actions"}</button></div>
+        <div className={styles.controlMode} aria-label="Action controls"><b>{instant ? "Act now · quick actions and movement keys take a turn immediately" : "Plan first · check and approve before anything happens"}</b><p>Map actions and floor movement always preview a plan. Examining is free and pauses your plan.{run.activePlan && " To take a different action, choose Stop and improvise first."}</p><button disabled={run.status !== "playing"} aria-pressed={instant} onClick={() => { setAuto(false); setInstant(v => !v); }}>{instant ? "Switch to planning" : "Enable immediate actions"}</button></div>
         <div className={styles.actionDock} aria-label="Direct actions">
           {([ ["ATTACK", "Attack", "╱"], ["STORM", "Storm", "ϟ"], ["POTION", "Potion", "♧"], ["PROTECT", "Protect", "◇"], ["HIDE", "Hide", "◐"], ["OBSERVE", "Examine", "◎"] ] as [Verb, string, string][]).map(([verb, label, icon]) => <button key={verb} disabled={!run.relic.principles.length && verb !== "OBSERVE" || run.status !== "playing" || verb === "POTION" && (run.player.potions === 0 || run.player.hp === run.player.maxHp) || verb === "STORM" && run.relic.energy < 4 || ["ATTACK", "STORM"].includes(verb) && !guardian?.active || verb === "PROTECT" && (run.relic.energy < 2 || !entity(run.room, "captive")?.active)} onClick={() => direct({ verb, ...(["ATTACK", "STORM"].includes(verb) ? { target: "guardian" } : verb === "PROTECT" ? { target: "captive" } : verb === "OBSERVE" ? { target: selected ?? "captive" } : {}) })}><span className={styles.actionIcon}><span className={styles.srOnly}>{icon}</span><ActionArtwork verb={verb} /></span>{verb === "OBSERVE" || instant ? label : `Plan ${label.toLowerCase()}`}<small>{verb === "STORM" ? "4 energy" : verb === "PROTECT" ? "2 energy" : verb === "POTION" ? run.player.potions === 0 ? "No potions left" : run.player.hp === run.player.maxHp ? "Health full" : `Heal up to ${Math.min(16, run.player.maxHp - run.player.hp)} · 1 potion · 1 turn` : verb === "OBSERVE" ? "Free action" : "1 turn"}</small></button>)}
         </div>
