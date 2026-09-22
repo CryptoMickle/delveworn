@@ -104,7 +104,7 @@ function finishPromises(world: World, changes: string[]) {
 }
 function applyEffects(world: World, proposal: Proposal): { world: World; changes: string[] } {
   const next = clone(world), changes: string[] = [];
-  const get = (id: string) => { const t = next.things.find(t => t.id === id); if (!t) throw new Error("That person or object is no longer here. Ask Rook again."); return t; };
+  const get = (id: string) => { const t = next.things.find(t => t.id === id); if (!t) throw new Error("That person or object is no longer here. Ask Tilly again."); return t; };
   const gary = get("gary");
   if (proposal.agreements.length) {
     if (proposal.risk === "safe") throw new Error("Gary can refuse a deal. Propose an uncertain or bold negotiation.");
@@ -191,7 +191,7 @@ export function chance(world: World, p: Proposal): number {
 }
 export function checkProposal(world: World, p: Proposal): { ok: boolean; reason: string; changes: string[]; chance: number } {
   try {
-    if (!validProposal(p) || p.status !== "ready") throw new Error("Rook needs a clearer attempt first.");
+    if (!validProposal(p) || p.status !== "ready") throw new Error("Tilly needs a clearer attempt first.");
     if (world.won) throw new Error("Milo is already out. Start another separate attempt to try a different approach.");
     if (world.turn >= MAX_TURNS) throw new Error("This practice has reached 60 attempts. Start a new practice to continue.");
     const { changes } = applyEffects(world, p);

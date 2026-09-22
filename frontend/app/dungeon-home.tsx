@@ -57,12 +57,12 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
   } : mode === "living-dungeon" ? {
     eyebrow: "THE LIVING DUNGEON · EXPERIMENTAL",
     title: "Your idea. A dungeon that answers.",
-    intro: "Tell Rook what you want to try. Talk your way past a guard, build with what you find and bring Milo home. Your choices follow you from Gary’s watch room to Echo.",
+    intro: "Tell Tilly what you want to try. Talk your way past a guard, build with what you find and bring Milo home. Your choices follow you from Gary’s watch room to Echo.",
     points: ["Describe your attempt in your own words. Review the possible consequences before choosing to act.", "Carry your constructions, keep or break your promises, and decide what the dungeon learns about you."],
-    facts: ["Four connected rooms", "Rook remembers", "No wallet"],
+    facts: ["Four connected rooms", "Tilly remembers", "No wallet"],
     resume: "Your free expedition resumes on this device. Earlier expeditions remain available inside.",
     cta: "ENTER THE LIVING DUNGEON",
-    note: "Rook needs a connection to consider new ideas. Progress is saved on this device; no transaction or onchain reward.",
+    note: "Tilly needs a connection to consider new ideas. Progress is saved on this device; no transaction or onchain reward.",
   } : {
     eyebrow: `WALLET · ${onchainNetwork.toUpperCase()}`,
     title: "Enter the dungeon onchain.",

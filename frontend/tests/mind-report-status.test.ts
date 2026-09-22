@@ -81,9 +81,9 @@ test("repeated reports from one room do not become independent evidence; current
   assert.deepEqual(reportingStatus(run).defences, [{ name: "Storm Ward", rooms: [1, 2] }]);
 });
 
-test("public actions by Rook are not attributed to the player in the causal chain", () => {
+test("public actions by Tilly are not attributed to the player in the causal chain", () => {
   const run = seen();
   const observed = run.observations.find(o => o.observer.endsWith(":guardian"))!;
   run.facts.find(f => f.id === observed.factId)!.actor = "relic";
-  assert.equal(reportTrail(run).find(row => row.id === observed.id)!.actor, "Rook acted");
+  assert.equal(reportTrail(run).find(row => row.id === observed.id)!.actor, "Tilly acted");
 });

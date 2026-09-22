@@ -5,7 +5,7 @@ import { inferHypotheses } from "./knowledge";
 import { composeBoss, entity } from "./world";
 import type { Run } from "./types";
 
-/** A read-only public evidence view. Never derive the dungeon's knowledge from Rook's lessons. */
+/** A read-only public evidence view. Never derive the dungeon's knowledge from Tilly's lessons. */
 export function reportingStatus(run: Run) {
   const publicIds = new Set(run.facts.filter(f => !f.private).map(f => f.id));
   const observations = run.observations.filter(o => publicIds.has(o.factId));

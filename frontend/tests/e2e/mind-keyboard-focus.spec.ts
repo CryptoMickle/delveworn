@@ -13,7 +13,7 @@ for (const immediate of [true, false]) {
       expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe(saved);
       await expect(page.locator("#mind-current-plan")).toHaveCount(0);
     };
-    for (const tab of ["Rook", "Traces"] as const) {
+    for (const tab of ["Tilly", "Traces"] as const) {
       const target = page.getByRole("tab", { name: tab, exact: true });
       await target.click();
       await target.press("ArrowUp");

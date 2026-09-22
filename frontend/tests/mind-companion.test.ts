@@ -87,9 +87,9 @@ test("reflection cannot smuggle actions through a teaching reply", async () => {
 });
 
 
-test("Rook's own inferred lesson is not presented as player confirmation", () => {
+test("Tilly's own inferred lesson is not presented as player confirmation", () => {
   const run = rescue();
-  run.facts.push({ id: "inferred-survival", tick: run.tick, room: run.room.index, actor: "relic", kind: "learning", at: { x: 2, y: 6 }, cost: 0, value: 0, private: true, sources: [], text: "Rook worries about your survival." });
+  run.facts.push({ id: "inferred-survival", tick: run.tick, room: run.room.index, actor: "relic", kind: "learning", at: { x: 2, y: 6 }, cost: 0, value: 0, private: true, sources: [], text: "Tilly worries about your survival." });
   run.relic.principles.push({ id: "survive", scope: "always", interpretation: "I want you to survive.", confidence: .4, examples: ["inferred-survival"], counterexamples: [], corrections: [], conflicts: [], priority: 0 });
   assert.equal(companionMemory(run).confirmedRules.some(rule => rule.id === "survive"), false);
   assert.equal(companionMemory(run).inferredRules[0].id, "survive");

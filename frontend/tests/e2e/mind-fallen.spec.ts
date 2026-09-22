@@ -11,12 +11,12 @@ test("a fallen player can read and inspect, then return without resuming the fat
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-status", "fallen");
   await expect(page.getByRole("button", { name: "Continue here", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Stop and improvise", exact: true })).toHaveCount(0);
-  await expect(page.getByText("Make your own plan with Rook", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Make your own plan with Tilly", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Choose your first action" })).toHaveCount(0);
   await page.getByRole("combobox", { name: "Inspect a character or object" }).selectOption("guardian");
   await expect(page.getByTestId("board-inspection")).toContainText("Gary");
   await expect(page.getByTestId("board-inspection").getByRole("button")).toHaveCount(0);
-  await page.getByRole("tab", { name: "Rook", exact: true }).click();
+  await page.getByRole("tab", { name: "Tilly", exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Correct Protect the innocent before me" })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Teach another principle ＋", exact: true })).toBeDisabled();
   await page.getByRole("combobox", { name: "Correct Protect the innocent before me" }).scrollIntoViewIfNeeded();
@@ -29,9 +29,9 @@ test("a fallen player can read and inspect, then return without resuming the fat
   await page.getByRole("region", { name: "Return after falling" }).screenshot({ path: info.outputPath("fallen-read-only.png") });
   await page.getByRole("button", { name: "Return to the entrance", exact: true }).click();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-status", "playing");
-  await expect(page.getByText("Make your own plan with Rook", { exact: true })).toBeVisible();
+  await expect(page.getByText("Make your own plan with Tilly", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Continue here", exact: true })).toHaveCount(0);
-  await page.getByRole("tab", { name: "Rook", exact: true }).click();
+  await page.getByRole("tab", { name: "Tilly", exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Correct Protect the innocent before me" })).toBeEnabled();
   await page.reload();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-hp", "24");

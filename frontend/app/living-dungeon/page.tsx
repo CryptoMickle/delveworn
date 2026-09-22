@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JourneyClient from "./journey/client";
-const description = "Your ideas change the journey. Talk, bargain, build and improvise with Rook through four connected rooms. The dungeon remembers.";
+const description = "Your ideas change the journey. Talk, bargain, build and improvise with Tilly through four connected rooms. The dungeon remembers.";
 export const metadata: Metadata = {
   title: "The Living Dungeon · Delveworn", description, alternates: { canonical: "/living-dungeon" },
   openGraph: { title: "The Living Dungeon · Delveworn", description, type: "website", siteName: "Delveworn", url: "/living-dungeon" },

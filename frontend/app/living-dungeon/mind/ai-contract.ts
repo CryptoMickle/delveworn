@@ -12,7 +12,7 @@ export type MindReply = { diagnostics?: AiDiagnostics; source: "ai" | "cache" | 
 export const AI_TEXT_LIMIT = 400;
 export const AI_SESSION_LIMIT = 40;
 export const AI_MAX_BODY_BYTES = MAX_SAVE_BYTES + 8192;
-export const FALLEN_GUIDANCE = "Return to the entrance before making plans or changing Rook’s lessons. You can still inspect the room and read your memories.";
+export const FALLEN_GUIDANCE = "Return to the entrance before making plans or changing Tilly’s lessons. You can still inspect the room and read your memories.";
 export function aiRequestBlock(run: Run, calls: number): string | null {
   if (run.status === "fallen") return FALLEN_GUIDANCE;
   if (calls >= AI_SESSION_LIMIT) return "You have used this session’s 40 AI requests. Manual plans still work. A page reload starts a new AI session.";
@@ -27,10 +27,10 @@ export const AI_CLIENT_TIMEOUT_MS = AI_REPAIR_TOTAL_TIMEOUT_MS + 3_000;
 /** Explain game-rule rejection separately from provider availability; never render raw provider errors. */
 export function aiFeedback(reply: Pick<MindReply, "source" | "reason" | "line">): string {
   if (reply.source !== "fallback" || reply.reason === "fallen") return reply.line;
-  if (reply.reason === "clarification") return `Rook needs a clarification: ${reply.line}`;
+  if (reply.reason === "clarification") return `Tilly needs a clarification: ${reply.line}`;
   if (reply.reason === "unusable") return `That plan cannot be carried out: ${reply.line}`;
-  if (reply.reason === "limited") return "Rook needs a short pause. Wait a minute before asking again, or try a prepared plan.";
-  if (reply.reason === "timeout") return "Rook took too long to answer. Try again with a shorter request, or use a prepared plan.";
+  if (reply.reason === "limited") return "Tilly needs a short pause. Wait a minute before asking again, or try a prepared plan.";
+  if (reply.reason === "timeout") return "Tilly took too long to answer. Try again with a shorter request, or use a prepared plan.";
   return "AI interpretation is unavailable right now. You can try again or use a prepared plan; prepared plans are examples, not AI replies.";
 }
 export function validReply(run: Run, reply: MindReply, expected: Binding): boolean {

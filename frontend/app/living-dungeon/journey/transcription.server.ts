@@ -41,7 +41,7 @@ export async function transcribe(request: Request, options: Options = {}): Promi
     form.set("file", new Blob([bytes], { type: mime }), `idea.${extension}`);
     form.set("model", env.LIVING_DUNGEON_TRANSCRIBE_MODEL ?? "gpt-4o-mini-transcribe");
     form.set("response_format", "json");
-    form.set("prompt", "Living Dungeon character names: Rook, Milo Wrongturn, Gary, Quartermaster Kevin, Echo.");
+    form.set("prompt", "Living Dungeon character names: Tilly, Milo Wrongturn, Gary, Quartermaster Kevin, Echo.");
     const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { authorization: `Bearer ${env.OPENAI_API_KEY}` }, body: form, signal: controller.signal });
     if (!response.ok) return error("The recording could not be transcribed. Your draft is safe; try again or type instead.", 502);
     const replyReader = response.body?.getReader();

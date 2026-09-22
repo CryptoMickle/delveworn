@@ -16,24 +16,24 @@ export function PlayGuide({ run, plan, preview, auto, canRemember, canReuse, atE
   onAction: (action: Action) => void; children?: ReactNode;
 }) {
   const first = run.room.index === 0, captive = entity(run.room, "captive");
-  let step = 1, title = "Teach Rook a rule", body = "You are the adventurer in the burgundy cloak, beside Rook, the winged fairy. Free Milo Wrongturn, the cartographer, and reach the stairs. Start with a rule for Rook to follow.", action: Action | null = null, label = "";
+  let step = 1, title = "Teach Tilly a rule", body = "You are the adventurer in the burgundy cloak, beside Tilly, the winged fairy. Free Milo Wrongturn, the cartographer, and reach the stairs. Start with a rule for Tilly to follow.", action: Action | null = null, label = "";
   if (run.relic.principles.length) {
     step = 2; title = first ? "How do we get Milo out?" : "Find a way through the room";
-    body = "Select a person or object to choose your first action. You can combine actions, or ask Rook to interpret your own idea. Complete examples are available under ‘Need an example?’";
+    body = "Select a person or object to choose your first action. You can combine actions, or ask Tilly to interpret your own idea. Complete examples are available under ‘Need an example?’";
     action = null;
-    if (canReuse && !first) body = "Rook remembers a rescue you made work. You can adapt that memory, or start a different approach with the objects here.";
+    if (canReuse && !first) body = "Tilly remembers a rescue you made work. You can adapt that memory, or start a different approach with the objects here.";
     if (run.relic.misunderstanding) {
-      title = "Rook misunderstood";
-      body = "Rook protected the guard and left the captive waiting. Tell her the captive must actually go free. Your correction changes what she does next.";
+      title = "Tilly misunderstood";
+      body = "Tilly protected the guard and left the captive waiting. Tell her the captive must actually go free. Your correction changes what she does next.";
       action = "correct"; label = "Correct the lesson";
     }
     if (run.room.solved) {
       step = 5; title = run.room.escaped ? "You left the room behind" : first ? "First room complete" : "Room complete";
-      body = run.room.index < reportsStart(run) ? "Reach the stairs and choose “Go deeper”. What you taught Rook carries into the next room." : "You can move on now. An open report route lets surviving witnesses tell what they saw. Close it to protect your secret.";
+      body = run.room.index < reportsStart(run) ? "Reach the stairs and choose “Go deeper”. What you taught Tilly carries into the next room." : "You can move on now. An open report route lets surviving witnesses tell what they saw. Close it to protect your secret.";
       action = "exit"; label = atExit ? "Continue to the next room" : "Show the way to the stairs";
       if (first && !run.room.escaped && canRemember && !run.relic.maneuvers.length) {
         step = 4; title = "The rescue can become your own ability";
-        body = `Milo is free. Remember the actions you chose as “${rescueName(run)}” so Rook can adapt them later. This costs no turn.`;
+        body = `Milo is free. Remember the actions you chose as “${rescueName(run)}” so Tilly can adapt them later. This costs no turn.`;
         action = null;
       }
     }
@@ -83,18 +83,18 @@ export function PlayHelp({ open, onToggle }: { open: boolean; onToggle: (open: b
       <h3>One room. One plan. Who saw it?</h3>
       <ol>
         <li><b>Read the goal above the board.</b>  Your first task is to free Milo Wrongturn, the cartographer. You do not need to kill the guard.</li>
-        <li><b>Choose your approach.</b>  Use the room’s objects, describe a plan to Rook, or compare the prepared strategies. The dashed line is a possible future. No turns pass until you choose “Execute the plan”.</li>
+        <li><b>Choose your approach.</b>  Use the room’s objects, describe a plan to Tilly, or compare the prepared strategies. The dashed line is a possible future. No turns pass until you choose “Execute the plan”.</li>
         <li><b>Watch the actions unfold.</b>  Enemies act, too. Pause beside the board whenever you want to think.</li>
-        <li><b>Remember what worked.</b>  A personal maneuver is a sequence of actions Rook can adapt to new rooms.</li>
+        <li><b>Remember what worked.</b>  A personal maneuver is a sequence of actions Tilly can adapt to new rooms.</li>
         <li><b>Reach the stairs and go deeper.</b>  Later, you will also choose which witnesses get to tell your story.</li>
       </ol>
       <div className={styles.helpIdentities}>
-        <p><b>Rook learned</b>The rules and reasons you teach her in private. The dungeon cannot hear this conversation.</p>
+        <p><b>Tilly learned</b>The rules and reasons you teach her in private. The dungeon cannot hear this conversation.</p>
         <p><b>The dungeon suspects</b>The story that actually arrives from witnesses. It may be incomplete or wrong.</p>
       </div>
-      <p><b>An example:</b>  Use Storm several times in front of witnesses. The dungeon may build wards against lightning. Meanwhile, teach Rook a hidden rescue maneuver. Later, that secret plan can exploit what the wards overlook.</p>
+      <p><b>An example:</b>  Use Storm several times in front of witnesses. The dungeon may build wards against lightning. Meanwhile, teach Tilly a hidden rescue maneuver. Later, that secret plan can exploit what the wards overlook.</p>
       <p><b>Controls:</b>  Select a character or object to see your options. Click the floor to preview a route. To use WASD or arrow keys, first Tab to the dungeon floor itself. These keys do not move you while a figure or reading control has focus. In Plan first mode, action buttons and movement keys also make previews. Enable Act now only when you want buttons and movement keys to act immediately; out-of-range actions will ask you to get closer. Tab to a figure and press Enter, or use the object selector, to inspect it for free.</p>
-      <p>You can play using suggestions all the way through. Rook can help interpret your own words, but you always choose whether her plan happens.</p>
+      <p>You can play using suggestions all the way through. Tilly can help interpret your own words, but you always choose whether her plan happens.</p>
     </div>
   </details>;
 }

@@ -35,7 +35,7 @@ test("a free expedition reaches Kevin, Witness and Echo with its actual possessi
 test("the guide follows an original idea and writes only to its separate practice",async({page},info)=>{
  const main=JSON.stringify(fixture(1));await page.addInitScript(({key,value})=>localStorage.setItem(key,value),{key:SAVE_KEY,value:main});
  await setup(page,[proposal([effect({target:"milo",text:"Gary has missed lunch. I measured the exit, he measured the chain."})])]);await page.goto("/living-dungeon/learn");
- await expect(page.getByRole("heading",{name:"Start by looking around."})).toBeVisible();await page.getByRole("button",{name:"Inspect Milo Wrongturn"}).click();await expect(page.getByRole("heading",{name:"Tell Rook what you want to try."})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Start by looking around."})).toBeVisible();await page.getByRole("button",{name:"Inspect Milo Wrongturn"}).click();await expect(page.getByRole("heading",{name:"Tell Tilly what you want to try."})).toBeVisible();
  await ask(page,"Ask Milo what he noticed about Gary.");await expect(page.getByRole("heading",{name:"Read the possible consequences."})).toBeVisible();await page.screenshot({path:info.outputPath("learning.png"),fullPage:true});
  expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBeNull();await act(page);await expect(page.getByRole("heading",{name:"Build on what actually happened."})).toBeVisible();
  expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe(main);expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY))!))!.turn).toBe(1);
@@ -50,7 +50,7 @@ test("reports have visible pending and delivered outcomes, and Echo uses only de
 test("backtracking retrieves the same room while an old pending AI response cannot execute after travel preview",async({page})=>{
  await seed(page,1);let release!:()=>void;
  await page.route("**/api/living-dungeon/journey",async route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;await new Promise<void>(r=>release=r);await route.fulfill({contentType:"application/json",body:JSON.stringify({source:"ai",proposal:wait,message:"",revision:w.turn,runId:w.runId,requestId:b.requestId})}).catch(()=>{});});
- await page.goto("/living-dungeon");await ask(page,"Wait with Kevin.");await expect(page.getByText("Rook is considering your idea…")).toBeVisible();await travelTo(page,"Return to The Watch Room");release();await act(page);await currentRoom(page,"The Watch Room");await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toBeVisible();
+ await page.goto("/living-dungeon");await ask(page,"Wait with Kevin.");await expect(page.getByText("Tilly is considering your idea…")).toBeVisible();await travelTo(page,"Return to The Watch Room");release();await act(page);await currentRoom(page,"The Watch Room");await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toBeVisible();
  expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY))!))!.room).toBe(0);
 });
 test("stopping a queued report and extinguishing a flame are reflected in the room",async({page},info)=>{

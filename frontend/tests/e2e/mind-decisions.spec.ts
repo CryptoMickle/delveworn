@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("player builds a rescue from an opening and Rook recalls that exact choice", async ({ page, isMobile }, info) => {
+test("player builds a rescue from an opening and Tilly recalls that exact choice", async ({ page, isMobile }, info) => {
   test.setTimeout(60000);
   if (!isMobile) await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/living-dungeon/classic");
@@ -38,7 +38,7 @@ test("direct rescue forecasts and spends health; complete examples stay optional
   await page.getByRole("button", { name: "Yes. Remember it that way →", exact: true }).click();
   await page.getByText("Need an example? Compare complete plans", { exact: true }).click();
   await expect(page.getByRole("button", { name: /^Go straight to the captive/ })).toContainText("Your health 40 → 37");
-  await expect(page.getByRole("button", { name: /^Use the darkness/ })).toContainText("Rook’s energy 16 → 16");
+  await expect(page.getByRole("button", { name: /^Use the darkness/ })).toContainText("Tilly’s energy 16 → 16");
   await page.getByText("Need an example? Compare complete plans", { exact: true }).click();
   await page.getByRole("button", { name: /^Go straight to Milo Wrongturn/ }).click();
   await expect(page.getByTestId("plan-health")).toContainText("40 → 37");

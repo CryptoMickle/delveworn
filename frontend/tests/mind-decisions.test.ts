@@ -82,7 +82,7 @@ test("migration boundaries and stale plan bindings cannot be forged", () => {
   }
 });
 
-test("Rook recalls an actual rescue, preserves the custom name, and applies a changed boundary", () => {
+test("Tilly recalls an actual rescue, preserves the custom name, and applies a changed boundary", () => {
   let run = execute(fresh(), rescueComparisons(fresh())[1].plan);
   assert.match(rescueMemory(run)!.summary, /Milo.*darkness.*Gary unharmed/);
   assert.equal(rescueName(run), "Rescue in the dark");
@@ -101,7 +101,7 @@ test("Rook recalls an actual rescue, preserves the custom name, and applies a ch
   assert.deepEqual(decodeSave(JSON.stringify(envelope(run))), run);
 });
 
-test("Rook distinguishes a violent rescue from sparing the guard", () => {
+test("Tilly distinguishes a violent rescue from sparing the guard", () => {
   const run = act(fresh(), [{ verb: "STORM", target: "guardian" }, { verb: "STORM", target: "guardian" }, { verb: "RELEASE", target: "captive" }]);
   assert.equal(rescueMemory(run)!.violent, true); assert.match(rescueMemory(run)!.summary, /struck Gary/);
   assert.equal(rescueName(run), "Lightning rescue");

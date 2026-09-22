@@ -19,7 +19,7 @@ export function companionMemory(run: Run) {
     })),
     confirmedRules: run.relic.principles.filter(p => confirmed([...p.examples, ...p.corrections])).map(principle => ({
       id: principle.id, title: PRINCIPLES[principle.id].title, scope: principle.scope,
-      // Rook may have overgeneralised a rule. Keep that distinct from player confirmation.
+      // Tilly may have overgeneralised a rule. Keep that distinct from player confirmation.
       interpretation: principle.interpretation,
       needsCorrection: run.relic.misunderstanding && (!run.relic.mistakenPrinciple || run.relic.mistakenPrinciple === principle.id),
       evidence: evidence([...principle.examples, ...principle.corrections]),

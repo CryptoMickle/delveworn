@@ -25,7 +25,7 @@ export function PlanReview({ run, plan, preview, aiLine, turns, onChange, onExec
   return <div className={styles.planCard} id="mind-current-plan" tabIndex={-1} data-testid="current-plan">
     <p className={styles.eyebrow}>REVIEW · NOTHING HAS HAPPENED YET</p>
     <h3>{plan.name === "A Possible Future" ? "Your next move" : plan.name}</h3>
-    {aiLine && <div className={styles.consequence}><span className={styles.eyebrow}>ROOK’S AI PROPOSAL</span><p>{worldText(aiLine)}</p></div>}
+    {aiLine && <div className={styles.consequence}><span className={styles.eyebrow}>TILLY’S AI PROPOSAL</span><p>{worldText(aiLine)}</p></div>}
     <p>{turns} {turns === 1 ? "turn" : "turns"}, including walking.</p>
     {(!preview.rescue || !preview.legal || preview.steps.some(step => step.interruption)) && <p className={preview.legal ? styles.consequence : styles.warning}>{worldText(preview.legal ? preview.outcome === "The missing memory is recovered." ? "The missing record is recovered." : preview.outcome : preview.reason ?? "")}</p>}
     <ol className={styles.planSteps} aria-label="Planned actions">{steps.map(({ step, start, count }) => <li key={start}>

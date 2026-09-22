@@ -41,7 +41,7 @@ function expedition(seed: number, publicStorm: boolean) {
     }
     if (!publicStorm && index === 4) {
       run = transition(run, { type: "favor", relationshipId: "kiln", help: "silence" });
-      assert.equal(entity(run.room, "relay")!.active, false, "Kevin can close the route before Rook’s visible choice");
+      assert.equal(entity(run.room, "relay")!.active, false, "Kevin can close the route before Tilly’s visible choice");
     }
     if (!publicStorm && [1, 2, 3].includes(index)) run = act(run, [...darkness(run), { verb: "INTERRUPT_REPORT", target: "relay" }]);
     if (run.room.goal === "evidence") {

@@ -45,7 +45,7 @@ test("returning after a fall states and preserves the room's consequences", asyn
   await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: SAVE_KEY, value: saved });
   await page.goto("/living-dungeon/classic");
   const recovery = page.getByRole("region", { name: "Return after falling" });
-  await expect(recovery).toContainText("24/40 health and 12 energy for Rook");
+  await expect(recovery).toContainText("24/40 health and 12 energy for Tilly");
   await expect(recovery).toContainText("Your potions are not refilled");
   await expect(recovery).toContainText("delivered reports remain delivered");
   await recovery.screenshot({ path: info.outputPath("return-after-falling.png") });

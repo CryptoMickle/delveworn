@@ -13,6 +13,7 @@ test("dictation forwards bounded audio with server credentials and returns only 
     calls++; assert.equal(url, "https://api.openai.com/v1/audio/transcriptions");
     const form = options!.body as FormData;
     assert.equal(form.get("model"), "gpt-4o-mini-transcribe");
+    assert.match(String(form.get("prompt")), /Tilly, Milo Wrongturn, Gary/);
     const file = form.get("file") as File; assert.equal(file.name, "idea.wav"); assert.equal(file.type, "audio/wav"); assert.equal(file.size, 96);
     assert.deepEqual(options!.headers, { authorization: "Bearer test-key" });
     return Response.json({ text: "  Ask Gary to free Milo.  ", extra: "never returned" });

@@ -92,7 +92,7 @@ test("six-room expedition plays through distinct goals, an earned favour and Ech
         }
         const ending = page.getByRole("region", { name: "Your expedition’s conclusion" });
         await expect(ending).toContainText("YOUR FIRST EXPEDITION COMPLETE");
-        await expect(ending).toContainText("Your private lessons stayed with Rook");
+        await expect(ending).toContainText("Your private lessons stayed with Tilly");
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await ending.screenshot({ path: info.outputPath("six-room-conclusion.png") });
         await page.reload(); await expect(ending).toBeVisible();

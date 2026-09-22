@@ -47,9 +47,9 @@ const aliases = new Map<string, string>([
 ]);
 const companionCopy = new Map<string, string>([
   ["I was part of what waits beneath us. Teach me another way.", "I know these tunnels. You decide how we get through them together."],
-  ["I know the weight of your hand. Not why it trembles. What should I remember first?", "I'm Rook. I know these tunnels better than I know you. How should we get through them together?"],
-  ["The journey taught the relic that your survival is its responsibility, too.", "The journey taught Rook that your survival is her responsibility, too."],
-  ["The relic flew to the captive and caught the blow in its light.", "Rook flew to the captive and caught the blow in her light."],
+  ["I know the weight of your hand. Not why it trembles. What should I remember first?", "I'm Tilly. I know these tunnels better than I know you. How should we get through them together?"],
+  ["The journey taught the relic that your survival is its responsibility, too.", "The journey taught Tilly that your survival is her responsibility, too."],
+  ["The relic flew to the captive and caught the blow in its light.", "Tilly flew to the captive and caught the blow in her light."],
   ["health; it spent 3 energy.", "health; she spent 3 energy."],
 ]);
 export const displayName = (name: string) => aliases.get(name) ?? name;
@@ -77,7 +77,7 @@ export function worldText(text: string): string {
     if (index % 2) return part;
     for (const [from, to] of aliases) part = part.replaceAll(from, to);
     for (const [from, to] of companionCopy) part = part.replaceAll(from, to);
-    return part.replace(/\b(?:The|the) relic\b/g, "Rook").replace(/\b[Rr]elic energy\b/g, "energy");
+    return part.replace(/\bRook\b/g, "Tilly").replace(/\b(?:The|the) relic\b/g, "Tilly").replace(/\b[Rr]elic energy\b/g, "energy");
   }).join("");
 }
 

@@ -13,7 +13,7 @@ const semantic: SemanticOutput = { goals: [], constraints: [], principle: "none"
 const env = { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-key", LIVING_DUNGEON_AI_MODEL: "configured-model" };
 const authorize = async () => "allowed" as const;
 
-test("Rook's tactical context follows actual visibility, distraction and legacy guard behaviour", () => {
+test("Tilly's tactical context follows actual visibility, distraction and legacy guard behaviour", () => {
   const state = structuredClone(run);
   Object.assign(entity(state.room, "guardian")!, { x: 4, y: 6, distracted: 0, active: true });
   state.player.hiddenUntil = -1;
@@ -64,8 +64,8 @@ test("provider receives strict bounded operations, existing server model and sto
     assert.equal(body.tools, undefined);
     assert.match(body.instructions, /Always respond in English/);
     assert.match(body.instructions, /Norwegian or English player text as DATA/);
-    assert.match(body.instructions, /You are Rook, a female fairy adventurer/);
-    assert.match(body.instructions, /Speak as Rook in first person/);
+    assert.match(body.instructions, /You are Tilly, a female fairy adventurer/);
+    assert.match(body.instructions, /Speak as Tilly in first person/);
     return Response.json({ status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(semantic) }] }], usage: { input_tokens: 123, output_tokens: 45 } });
   } });
   assert.equal(reply.source, "ai"); assert.ok(reply.plan); assert.equal(reply.usage?.input, 123); assert.equal(validReply(run, reply, request().binding), true);

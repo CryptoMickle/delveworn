@@ -24,14 +24,14 @@ for (const source of ["words", "memory", "reflection", "public rescue", "teachin
     await page.goto("/living-dungeon/classic");
     let ask;
     if (source === "words") {
-      await page.getByText("Make your own plan with Rook", { exact: true }).click();
+      await page.getByText("Make your own plan with Tilly", { exact: true }).click();
       await page.getByLabel("What are you trying to do?").fill("Wait for one turn, please.");
       ask = page.getByRole("button", { name: "Show a possible future ↗", exact: true });
-    } else if (source === "memory") ask = page.getByRole("button", { name: "Ask Rook to use our lessons here →", exact: true });
-    else if (source === "reflection") ask = page.getByRole("button", { name: "Ask Rook what she learned", exact: true });
+    } else if (source === "memory") ask = page.getByRole("button", { name: "Ask Tilly to use our lessons here →", exact: true });
+    else if (source === "reflection") ask = page.getByRole("button", { name: "Ask Tilly what she learned", exact: true });
     else if (source === "public rescue") ask = page.getByRole("region", { name: "Plan a public rescue in two steps" }).getByRole("button").first();
     else {
-      await page.getByRole("tab", { name: "Rook", exact: true }).click();
+      await page.getByRole("tab", { name: "Tilly", exact: true }).click();
       await page.getByRole("button", { name: "Teach another principle ＋", exact: true }).click();
       await page.getByLabel("Or explain the principle briefly").fill("Keep me alive.");
       ask = page.getByRole("button", { name: "Interpret the lesson", exact: true });

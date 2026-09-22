@@ -46,7 +46,7 @@ export function ExpeditionEnding({ run }: { run: Run }) {
   const reportingRooms = new Set(reports.map(r => r.room)).size;
   return <section className={styles.ending} aria-label="Your expedition’s conclusion">
     <span className={styles.eyebrow}>SIX ROOMS · YOUR FIRST EXPEDITION COMPLETE</span><h3>You reached the other side of its story.</h3>
-    <p>You freed someone in {rescues.size} of six rooms. {reports.length ? `${reports.length} ${reports.length === 1 ? "report" : "reports"} reached the dungeon from ${reportingRooms} ${reportingRooms === 1 ? "room" : "rooms"}.` : "No witness reports reached the dungeon."} Your private lessons stayed with Rook.</p>
+    <p>You freed someone in {rescues.size} of six rooms. {reports.length ? `${reports.length} ${reports.length === 1 ? "report" : "reports"} reached the dungeon from ${reportingRooms} ${reportingRooms === 1 ? "room" : "rooms"}.` : "No witness reports reached the dungeon."} Your private lessons stayed with Tilly.</p>
     {run.room.components.length ? <><p>The Echo prepared these defences from delivered reports:</p><ul>{run.room.components.map(component => <li key={component.id}><b>{COMPONENTS[component.id].name}</b> · reports from chambers {[...new Set(component.sources.flatMap(id => { const report = reports.find(r => r.id === id); return report ? [report.room + 1] : []; }))].join(", ")}</li>)}</ul></> : <p>It lacked enough consistent evidence from different rooms to build a specialised defence.</p>}
     <p>You can stop here; your expedition is saved. The stairs continue into changing rooms if you want to go deeper.</p>
   </section>;

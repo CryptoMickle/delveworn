@@ -58,7 +58,7 @@ export function reportTrail(run: Run) {
     const components = delivered ? run.room.components.filter(c => c.sources.includes(delivered.id)).map(c => COMPONENTS[c.id].name) : [];
     const adapted = delivered && run.room.adaptationSources.includes(delivered.id);
     const effect = components.length ? `Helped shape this room: ${components.join(", ")}.` : adapted ? `Helped shape this room: ${run.room.adaptation}.` : delivered ? `Evidence for “${THEORY_COPY[delivered.claim]}”. One report alone does not guarantee a defence.` : "The dungeon has not received this observation.";
-    return [{ id: observation.id, tick: observation.tick, room: observation.room, actor: fact.actor === "relic" ? "Rook acted" : fact.actor === "player" ? "You acted" : "An action was seen", action: worldText(fact.text), witness: witnessName(run, observation.room, id), status, effect, delivered: !!delivered, causesDefence: !!components.length || !!adapted }];
+    return [{ id: observation.id, tick: observation.tick, room: observation.room, actor: fact.actor === "relic" ? "Tilly acted" : fact.actor === "player" ? "You acted" : "An action was seen", action: worldText(fact.text), witness: witnessName(run, observation.room, id), status, effect, delivered: !!delivered, causesDefence: !!components.length || !!adapted }];
   }).sort((a, b) => Number(b.causesDefence) - Number(a.causesDefence) || b.room - a.room || b.tick - a.tick);
 }
 

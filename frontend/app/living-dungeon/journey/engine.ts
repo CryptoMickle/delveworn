@@ -322,7 +322,7 @@ function outcome(world: World, p: Proposal, success: boolean) {
 }
 export function checkProposal(world: World, p: Proposal): { ok: boolean; reason: string; changes: string[]; failureChanges: string[]; chance: number } {
   try {
-    if (!validProposal(p) || p.status !== "ready") throw new Error("Rook needs a clearer attempt first.");
+    if (!validProposal(p) || p.status !== "ready") throw new Error("Tilly needs a clearer attempt first.");
     if (world.won) throw new Error("Milo is already out. Start another separate attempt to try a different approach.");
     if (world.turn >= MAX_TURNS) throw new Error("This expedition has reached 120 attempts. Start another journey to continue.");
     if (!applyEffects(world, p).changes.length) throw new Error("That is already true. Describe what you want to change or ask someone a question.");

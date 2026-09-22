@@ -48,7 +48,7 @@ export function KevinPortrait() {
 }
 
 export function RookSprite({ x = -26, y = -36, size = 52 }: { x?: number; y?: number; size?: number }) {
-  return <image href={ROOK_SPRITE} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMid meet" data-companion="rook" role="img" aria-label="Rook, your fairy companion" />;
+  return <image href={ROOK_SPRITE} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMid meet" data-companion="rook" role="img" aria-label="Tilly, your fairy companion" />;
 }
 
 /** Shared Delveworn paintings. Presentation never selects or changes a scenario. */
@@ -149,7 +149,7 @@ export function EntityPortrait({ entity, room }: { entity: Entity; room: Room })
 }
 
 export function RookPortrait() {
-  return <div className={styles.rookPortrait}><Image src={ROOK_PORTRAIT} width={1254} height={1254} alt="Rook, your fairy companion" sizes="(max-width: 760px) 76px, 104px" /></div>;
+  return <div className={styles.rookPortrait}><Image src={ROOK_PORTRAIT} width={1254} height={1254} alt="Tilly, your fairy companion" sizes="(max-width: 760px) 76px, 104px" /></div>;
 }
 
 export function MiloPortrait() {

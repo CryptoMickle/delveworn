@@ -57,8 +57,8 @@ test("a failed memory-based AI request explains the failure beside its button", 
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: EXPEDITION_SAVE_KEY, value: archiveSave() });
   await page.route("**/api/living-dungeon/mind", route => route.fulfill({ status: 503, body: "offline test" }));
   await page.goto("/living-dungeon/expedition");
-  const request = page.getByRole("region", { name: "Plan with Rook’s experience" });
-  await request.getByRole("button", { name: "Ask Rook to use our lessons here →", exact: true }).click();
+  const request = page.getByRole("region", { name: "Plan with Tilly’s experience" });
+  await request.getByRole("button", { name: "Ask Tilly to use our lessons here →", exact: true }).click();
   await expect(request.getByRole("status")).toContainText("cannot reach me");
   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", "0");
   await expect(page.getByTestId("current-plan")).toHaveCount(0);

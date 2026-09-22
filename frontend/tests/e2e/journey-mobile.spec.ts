@@ -34,7 +34,7 @@ async function startVoice(page: Page) { await openPanel(page, "rook"); await pag
 
 for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932]]) test(`room and main actions fit ${width}px, panels preserve the draft and room position`, async ({ page }, info) => {
   await page.setViewportSize({ width, height }); await page.goto("/living-dungeon/learn");
-  await expect(page.getByRole("button", { name: "🎙 Tell Rook" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "🎙 Tell Tilly" })).toBeInViewport();
   await expect(page.getByLabel("The room as it is now")).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   const metrics = await page.evaluate(() => ({ height: innerHeight, pageHeight: document.documentElement.scrollHeight, scroll: scrollY }));
@@ -101,7 +101,7 @@ test("late transcription after closing is discarded and full drafts are never ov
   await page.route("**/api/living-dungeon/transcribe", async route => { await new Promise<void>(r => release = r); await route.fulfill({ json: { text: "Hjelp Milo og distraher Gary." } }).catch(() => {}); });
   await page.goto("/living-dungeon"); await openPanel(page, "rook"); await draft(page).fill("a".repeat(990)); await page.getByRole("button", { name: "🎙 Dictate your idea", exact: true }).click(); await page.getByRole("button", { name: "Stop and transcribe", exact: true }).click();
   await expect(page.getByText("Turning your voice into text…", { exact: true })).toBeVisible(); await closePanel(page); release();
-  await openPanel(page, "things"); await page.getByRole("navigation", { name: "Switch panel" }).getByRole("button", { name: "Rook", exact: true }).click(); await expect(draft(page)).toHaveValue("a".repeat(990));
+  await openPanel(page, "things"); await page.getByRole("navigation", { name: "Switch panel" }).getByRole("button", { name: "Tilly", exact: true }).click(); await expect(draft(page)).toHaveValue("a".repeat(990));
   await page.unroute("**/api/living-dungeon/transcribe"); await page.route("**/api/living-dungeon/transcribe", route => route.fulfill({ json: { text: "Hjelp Milo og distraher Gary." } }));
   await page.getByRole("button", { name: "🎙 Dictate your idea", exact: true }).click(); await page.getByRole("button", { name: "Stop and transcribe", exact: true }).click();
   await expect(page.getByText("Hjelp Milo og distraher Gary.", { exact: true })).toBeVisible(); await expect(draft(page)).toHaveValue("a".repeat(990)); await page.getByRole("button", { name: "Keep original draft", exact: true }).click();

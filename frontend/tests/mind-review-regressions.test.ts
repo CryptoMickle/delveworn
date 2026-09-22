@@ -30,7 +30,7 @@ function execute(run: Run, operations: Operation[]): Run {
 }
 const taught = () => command(createRun(812, "review"), { type: "teach", principle: "no-harm", scope: "always" });
 
-test("walking to the stairs preserves the rescue Rook can remember, including after reload", () => {
+test("walking to the stairs preserves the rescue Tilly can remember, including after reload", () => {
   let run = execute(taught(), suggestions(taught())[0].operations);
   const rescue = structuredClone(run.lastSequence);
   assert.equal(canSaveManeuver(run), true);
@@ -71,7 +71,7 @@ test("old version 4 actions replay unchanged while future inspection adopts the 
   assert.deepEqual(decodeSave(JSON.stringify(envelope(migrated))), migrated);
 });
 
-test("Rook does not invent a merciful rescue after the player killed both guards", () => {
+test("Tilly does not invent a merciful rescue after the player killed both guards", () => {
   let run = command(createRun(812, "review-violent"), { type: "teach", principle: "survive", scope: "no-one-else-hurt" });
   for (let room = 0; room < 2; room++) {
     run = execute(run, [{ verb: "STORM", target: "guardian" }, { verb: "STORM", target: "guardian" }]);
@@ -133,7 +133,7 @@ test("plans exceeding either action or walking limits are rejected before any ex
   }
 });
 
-test("a walking forecast names Rook's autonomous energy use instead of charging walking", () => {
+test("a walking forecast names Tilly's autonomous energy use instead of charging walking", () => {
   let run = command(createRun(812, "review-choice"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
   for (let i = 0; i < 8; i++) {
     run = execute(run, [{ verb: "RETREAT" }]);
@@ -141,7 +141,7 @@ test("a walking forecast names Rook's autonomous energy use instead of charging 
   }
   const preview = previewPlan(run, compilePlan(run, [{ verb: "MOVE", at: { x: 2, y: 5 } }]));
   const charges = preview.steps.flatMap(step => step.energyChanges ?? []);
-  assert.ok(charges.some(c => c.description === "Rook protects the captive" && c.amount === -3));
+  assert.ok(charges.some(c => c.description === "Tilly protects the captive" && c.amount === -3));
   assert.ok(!charges.some(c => c.description.startsWith("Move")));
   assert.equal(-charges.reduce((sum, c) => sum + c.amount, 0), preview.energyCost);
   const free = previewPlan(run, compilePlan(run, [{ verb: "OBSERVE", target: "exit" }]));

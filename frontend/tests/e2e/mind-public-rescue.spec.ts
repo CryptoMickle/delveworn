@@ -4,7 +4,7 @@ import { compilePlan } from "../../app/living-dungeon/mind/planning";
 import { envelope } from "../../app/living-dungeon/mind/storage";
 import { EXPEDITION_SAVE_KEY } from "../../app/living-dungeon/mind/campaign";
 
-for (const stage of [1, 2]) test(`player explicitly asks Rook for public rescue stage ${stage}`, async ({ page }, info) => {
+for (const stage of [1, 2]) test(`player explicitly asks Tilly for public rescue stage ${stage}`, async ({ page }, info) => {
   let run = cases().find(c => c.id === "garden-public-report")!.run;
   if (stage === 2) run = execute(run, compilePlan(run, [{ verb: "DISTRACT", target: "distraction" }, { verb: "RELEASE", target: "captive" }]));
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: EXPEDITION_SAVE_KEY, value: JSON.stringify(envelope(run)) });

@@ -84,3 +84,10 @@ Kompakt mobilvisning og diktasjon er nå aktivt i hovedekspedisjonen og lærings
 Etter iPhone-tilbakemelding er bord, utgang, rapportmonument og figurer fordelt over mer av rommet. Bordet står sentralt, portalen lenger bak, og figurene finner ledig gulv uten å bli tegnet gjennom bordet. Bord-/utgangstekst er plassert slik at den ikke treffer figurnavn. Alle fire rom er kontrollert på mobil og desktop. Bevis: `audit/living-dungeon-2026-09-22/room-spacing/`.
 
 Romfordelingen er publisert på delveworn.app fra `8f179f1` og kontrollert på offentlig øvingsside i isolert WebKit.
+
+
+### Feen heter Tilly
+
+Etter brukerens navnevalg er den nåværende feen omdøpt til Tilly i hovedspillet, mobilpaneler, læringsmodus, tutorial, tidligere spillmoduser, forsidelenker og sidetekster. AI-instruksjoner bruker Tilly og kjenner igjen Rook som det tidligere navnet i gamle minner og spillerens ord. Diktasjonens navnehjelp er oppdatert. Samme grafikk og personlighet er beholdt.
+
+Lagringsnøkler, versjoner, historiske scenarier og interne figur-ID-er er uendret. Eldre forfattertekst vises med Tilly gjennom presentasjonslaget; siterte spillernavn og selve lagringene skrives ikke om. Kontroller og publisering dokumenteres i `audit/living-dungeon-2026-09-22/tilly/README.md`.

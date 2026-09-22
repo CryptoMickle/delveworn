@@ -3,7 +3,7 @@ import { createRun, transition } from "../../app/living-dungeon/mind/legacy-v3/e
 import { hash } from "../../app/living-dungeon/mind/protocol";
 import { decodeSave, SAVE_KEY } from "../../app/living-dungeon/mind/storage";
 
-test("historical Rook subtitle displays correctly without rewriting the saved journey", async ({ page }, info) => {
+test("historical Tilly subtitle displays correctly without rewriting the saved journey", async ({ page }, info) => {
   const run = transition(createRun(413, "historical-rook-copy"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
   const data = { version: run.version, rules: run.rules, runId: run.runId, seed: run.seed, revision: run.revision, journal: run.journal };
   const saved = JSON.stringify({ ...data, checksum: hash(data) });

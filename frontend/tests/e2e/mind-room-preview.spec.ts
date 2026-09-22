@@ -33,7 +33,7 @@ test("both room views execute the same rescue and preserve the saved expedition"
     await page.getByRole("button", { name: "Approve and act", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Milo is free.", exact: true })).toBeVisible({ timeout: 25000 });
     await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", String(expected.room.turn));
-    await expect(page.getByText(`You: ${expected.player.hp}/40 health · Rook: ${expected.relic.energy} energy`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`You: ${expected.player.hp}/40 health · Tilly: ${expected.relic.energy} energy`, { exact: true })).toBeVisible();
     for (const entity of expected.room.entities) {
       await expect(page.getByTestId("mind-board").locator(`[data-entity="${entity.id}"]`)).toHaveAttribute("data-position", `${entity.x},${entity.y}`);
     }
@@ -78,9 +78,9 @@ test("the AI path remains optional and an unavailable answer leaves the room pla
   await page.route("**/api/living-dungeon/mind", route => route.fulfill({ status: 503, body: "unavailable" }));
   await begin(page);
   await expect(page.getByLabel("What would you like to try?")).toHaveCount(0);
-  await page.getByRole("button", { name: "Ask Rook", exact: true }).click();
+  await page.getByRole("button", { name: "Ask Tilly", exact: true }).click();
   await page.getByLabel("What would you like to try?").fill("Put out the light and free Milo.");
-  await page.getByRole("button", { name: "Ask Rook for a plan", exact: true }).click();
+  await page.getByRole("button", { name: "Ask Tilly for a plan", exact: true }).click();
   await expect(page.getByText(/The AI could not answer/)).toBeVisible();
   await page.getByRole("button", { name: "Use room objects", exact: true }).click();
   await page.getByLabel("Inspect a character or object").selectOption("captive");

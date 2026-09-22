@@ -28,7 +28,7 @@ export function RescueComparisons({ run, onPlan }: { run: Run; onPlan: (plan: Pl
   if (!comparisons.length) return null;
   return <div className={styles.comparisons}><p>These examples all free {captiveLabel(run)} without attacking the guard. Compare the whole rescue from where you stand now.</p>
     {comparisons.map(({ title, plan, forecast }) => <button key={title} onClick={() => onPlan(plan)}>
-      <b>{title}</b><span>{forecast.steps.length} turns · Your health {run.player.hp} → {run.player.hp - forecast.healthCost} · Rook’s energy {run.relic.energy} → {run.relic.energy - forecast.energyCost}</span>
+      <b>{title}</b><span>{forecast.steps.length} turns · Your health {run.player.hp} → {run.player.hp - forecast.healthCost} · Tilly’s energy {run.relic.energy} → {run.relic.energy - forecast.energyCost}</span>
       <small>{forecast.observations.length ? `Seen by: ${forecast.observations.join(", ")}.` : "No one sees the decisive actions."}</small><small>{forecast.reports?.length ? "A report reaches the dungeon during this plan." : "No report is delivered during this plan."}</small><em>Preview this example →</em>
     </button>)}
   </div>;
@@ -49,14 +49,14 @@ export function RescueFollowUp({ run, canRemember, onRemember, onReuse, onCorrec
       {maneuver ? <><p>I remember the actions as <b>“{maneuver.name}”</b>. {maneuver.boundary === "no-harm" ? "The guard must stay unharmed." : "The captive must go free; this rule allows fighting."}</p>
         {!maneuver.steps.some(s => ["ATTACK", "STORM"].includes(s.verb)) && <label>What must the next plan respect?<select aria-label="Rescue rule to remember" value={maneuver.boundary} onChange={event => onCorrect(maneuver.id, event.target.value as Maneuver["boundary"])}><option value="no-harm">Free the captive without harming the guard</option><option value="free-target">Free the captive; allow fighting if I choose it</option></select></label>}
       </> : thisRoom && canRemember ? <><p>We can remember the actions you actually used and adapt them in another room.</p><button onClick={onRemember}>Remember this rescue →</button></> : <p>You have not saved this rescue as a reusable maneuver.</p>}
-      <small>Private between you and Rook. This does not send a report.</small>
+      <small>Private between you and Tilly. This does not send a report.</small>
     </details>
   </div>;
 }
 
 export function ReportTrail({ run }: { run: Run }) {
   const rows = reportTrail(run);
-  return <section className={styles.trail} aria-label="From action to consequence"><h3>Who told the dungeon?</h3><p>Seeing an action and delivering a report are different steps. Rook’s private lessons are not part of this chain.</p>
+  return <section className={styles.trail} aria-label="From action to consequence"><h3>Who told the dungeon?</h3><p>Seeing an action and delivering a report are different steps. Tilly’s private lessons are not part of this chain.</p>
     {!rows.length && <p>No hostile witness has seen an action it can report yet.</p>}
     {rows.slice(0, 8).map(row => <article key={row.id}><span className={styles.eyebrow}>CHAMBER {row.room + 1}</span><ol><li><b>{row.actor}</b><span>{row.action}</span></li><li><b>{row.witness} saw it</b></li><li><b>{row.status}</b><span>{row.effect}</span></li></ol></article>)}
     {rows.length > 8 && <small>Showing 8 observations, with evidence behind this room’s defences first. The history below keeps the other traces.</small>}

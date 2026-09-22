@@ -80,8 +80,8 @@ export function previewPlan(run: Run, plan: Plan): Preview {
     const facts = simulated.facts.slice(before.facts.length);
     const energyChanges: { description: string; amount: number }[] = [];
     for (const fact of facts) {
-      if (fact.actor === "relic" && fact.kind === "choice") energyChanges.push({ description: fact.private ? "Rook shields you" : "Rook protects the captive", amount: fact.private ? -2 : -3 });
-      if (fact.actor === "relic" && fact.kind === "learning" && fact.operation?.target === "resonator") energyChanges.push({ description: "Rook opens a path with the shadow resonator", amount: -4 });
+      if (fact.actor === "relic" && fact.kind === "choice") energyChanges.push({ description: fact.private ? "Tilly shields you" : "Tilly protects the captive", amount: fact.private ? -2 : -3 });
+      if (fact.actor === "relic" && fact.kind === "learning" && fact.operation?.target === "resonator") energyChanges.push({ description: "Tilly opens a path with the shadow resonator", amount: -4 });
     }
     const directEnergy = simulated.relic.energy - before.relic.energy - energyChanges.reduce((sum, c) => sum + c.amount, 0);
     if (directEnergy) energyChanges.unshift({ description: describeOperation(run, operation), amount: directEnergy });

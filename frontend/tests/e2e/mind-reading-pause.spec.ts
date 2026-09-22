@@ -5,7 +5,7 @@ import { envelope, decodeSave, SAVE_KEY } from "../../app/living-dungeon/mind/st
 import { reportJourney } from "../fixtures/mind-report-journey";
 import { execute } from "../../scripts/evaluate-rook-plans";
 
-for (const reading of ["figure", "selector", "Rook", "Traces", "overlap", "lens", "keyboard", "menu-focus", "reports"] as const) {
+for (const reading of ["figure", "selector", "Tilly", "Traces", "overlap", "lens", "keyboard", "menu-focus", "reports"] as const) {
   test(`reading ${reading} pauses an approved plan without spending a turn or discarding it`, async ({ page }, info) => {
     let run = transition(createRun(42, `reading-${reading}`), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
     if (reading === "reports") run = reportJourney().empty;
@@ -33,8 +33,8 @@ for (const reading of ["figure", "selector", "Rook", "Traces", "overlap", "lens"
     expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe(paused);
     expect(decodeSave(paused!)!.activePlan?.plan.id).toBe(plan.id);
     if (reading === "overlap") await page.getByRole("group", { name: "Characters sharing this spot" }).getByRole("button", { name: "You", exact: true }).click();
-    if (reading === "Rook" || reading === "Traces") {
-      if (reading === "Rook") {
+    if (reading === "Tilly" || reading === "Traces") {
+      if (reading === "Tilly") {
         await page.getByRole("button", { name: "Back to my paused plan →", exact: true }).scrollIntoViewIfNeeded();
         await page.screenshot({ path: info.outputPath("return-to-paused-plan.png") });
       }
