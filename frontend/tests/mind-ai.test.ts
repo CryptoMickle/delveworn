@@ -8,7 +8,7 @@ import { validReply, aiFeedback, aiRequestBlock, AI_SERVER_TIMEOUT_MS, AI_CLIENT
 const run = transition(createRun(8, "ai-tests"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
 const request = (text = "Slukk lyset og få fangen fri."): MindRequest => ({ task: "plan", text, binding: bind(run, "req-1", "gen-1"), save: envelope(run) });
 const http = (body: unknown = request()) => new Request("https://delveworn.app/api/living-dungeon/mind", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify(body) });
-const semantic: SemanticOutput = { goals: [], constraints: [], principle: "none", scope: "always", steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none" }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none" }], boundary: "no-harm", family: "archive", line: "I can hide the opening. Who should see you afterwards?", clarification: false };
+const semantic: SemanticOutput = { goals: [], constraints: [], principle: "none", scope: "always", steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none", repeat: 1 }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none", repeat: 1 }], boundary: "no-harm", family: "archive", line: "I can hide the opening. Who should see you afterwards?", clarification: false };
 const env = { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-key", LIVING_DUNGEON_AI_MODEL: "configured-model" };
 const authorize = async () => "allowed" as const;
 
@@ -69,7 +69,7 @@ test("server replay validates bindings, origin, type, arbitrary resource writes 
   assert.equal((await handleMind(http(forged), { env: {} })).status, 409);
   assert.equal((await handleMind(new Request("https://delveworn.app/api/living-dungeon/mind", { method: "POST", headers: { origin: "https://attacker.invalid", "content-type": "application/json" }, body: "{}" }))).status, 403);
   assert.equal((await handleMind(http({ ...request(), text: "x".repeat(401) }))).status, 400);
-  assert.equal(mindAiInternals.validSemantic({ ...semantic, steps: [{ verb: "SET_HP", target: "player", x: 999, y: -1, signature: "none" }] }, run), false);
+  assert.equal(mindAiInternals.validSemantic({ ...semantic, steps: [{ verb: "SET_HP", target: "player", x: 999, y: -1, signature: "none", repeat: 1 }] }, run), false);
 });
 test("a valid reply becomes unusable after movement or superseding generation", async () => {
   const reply = await interpretMind(request(), run, http(), { env: {} });
@@ -94,7 +94,7 @@ test("AI clarification explains the conflicting goal without claiming a service 
 test("a rejected plan returns the engine's reason and never caches it as executable", async () => {
   mindAiInternals.clearCache();
   let calls = 0;
-  const output = { ...semantic, steps: [{ verb: "ATTACK", target: "guardian", x: -1, y: -1, signature: "none" }], boundary: "no-harm" };
+  const output = { ...semantic, steps: [{ verb: "ATTACK", target: "guardian", x: -1, y: -1, signature: "none", repeat: 1 }], boundary: "no-harm" };
   const options = { env, authorize, fetchImpl: async () => { calls++; return Response.json({ output_text: JSON.stringify(output) }); } };
   const reply = await interpretMind(request(), run, http(), options);
   assert.equal(reply.reason, "unusable");

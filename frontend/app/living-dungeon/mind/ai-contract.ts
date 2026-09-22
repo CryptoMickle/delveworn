@@ -32,4 +32,4 @@ export function validReply(run: Run, reply: MindReply, expected: Binding): boole
   if (reply.plan && (!Array.isArray(reply.plan.steps) || !reply.plan.steps.length || reply.plan.steps.length > 48 || !reply.plan.steps.every(isOperation) || !currentBinding(run, reply.plan.binding, expected))) return false;
   return typeof reply.line === "string" && reply.line.length <= 220;
 }
-export type SemanticOutput = { goals: PlanGoal[]; constraints: PlanConstraint[]; principle: PrincipleId | "none"; scope: Scope; steps: { verb: Operation["verb"]; target: string; x: number; y: number; signature: "none" | NonNullable<Operation["signature"]> }[]; boundary: "none" | "no-harm" | "free-target"; family: Family; line: string; clarification: boolean };
+export type SemanticOutput = { goals: PlanGoal[]; constraints: PlanConstraint[]; principle: PrincipleId | "none"; scope: Scope; steps: { verb: Operation["verb"]; repeat: number; target: string; x: number; y: number; signature: "none" | NonNullable<Operation["signature"]> }[]; boundary: "none" | "no-harm" | "free-target"; family: Family; line: string; clarification: boolean };

@@ -12,8 +12,8 @@ const run = transition(createRun(8, "goal-check"), { type: "teach", principle: "
 const request: MindRequest = { task: "plan", text: "Free Milo without hurting Gary", binding: bind(run, "goals", "g1"), save: envelope(run) };
 const http = new Request("https://delveworn.app/api/living-dungeon/mind");
 const env = { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-key" };
-const incomplete: SemanticOutput = { goals: ["captive-free"], constraints: ["guard-unharmed"], principle: "none", scope: "always", steps: [{ verb: "WAIT", target: "none", x: -1, y: -1, signature: "none" }], boundary: "no-harm", family: "archive", line: "I will free Milo without harming Gary.", clarification: false };
-const success: SemanticOutput = { ...incomplete, steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none" }, { verb: "DISTRACT", target: "distraction", x: -1, y: -1, signature: "none" }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none" }] };
+const incomplete: SemanticOutput = { goals: ["captive-free"], constraints: ["guard-unharmed"], principle: "none", scope: "always", steps: [{ verb: "WAIT", target: "none", x: -1, y: -1, signature: "none", repeat: 1 }], boundary: "no-harm", family: "archive", line: "I will free Milo without harming Gary.", clarification: false };
+const success: SemanticOutput = { ...incomplete, steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none", repeat: 1 }, { verb: "DISTRACT", target: "distraction", x: -1, y: -1, signature: "none", repeat: 1 }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none", repeat: 1 }] };
 const provider = (output: SemanticOutput) => Response.json({ status: "completed", output_text: JSON.stringify(output), usage: { input_tokens: 10, output_tokens: 20 } });
 
 test("legal waiting is not a rescue or a delivered report; partial movement remains valid", () => {
@@ -79,4 +79,28 @@ test("a repaired success is cached, but rebound to the next request", async () =
 test("invalid or unknown goal names cannot enter the plan contract", () => {
   assert.equal(mindAiInternals.validSemantic({ ...success, goals: ["invent-a-report"] }, run), false);
   assert.equal(mindAiInternals.validSemantic({ ...success, constraints: "guard-unharmed" }, run), false);
+});
+
+test("compact waiting expands into visible certified turns without advancing the real game", async () => {
+  mindAiInternals.clearCache();
+  const before = JSON.stringify(run);
+  const output: SemanticOutput = { ...incomplete, goals: [], constraints: [], steps: [{ ...incomplete.steps[0], repeat: 8 }], line: "I will wait eight turns." };
+  const reply = await interpretMind({ ...request, text: "Wait eight turns" }, run, http, { env, authorize: async () => "allowed", fetchImpl: async () => provider(output) });
+  assert.equal(reply.source, "ai"); assert.ok(reply.plan);
+  assert.deepEqual(reply.plan.steps, Array.from({ length: 8 }, () => ({ verb: "WAIT" })));
+  assert.deepEqual(reply.plan.intentions, reply.plan.steps);
+  assert.equal(checkAiPlan(run, reply.plan, [], []).turns, 8);
+  assert.equal(JSON.stringify(run), before);
+});
+
+test("compact waiting cannot exceed the existing action budget or repeat attacks", async () => {
+  for (const repeat of [0, 13, 1.5, null, "8"]) {
+    assert.equal(mindAiInternals.validSemantic({ ...incomplete, steps: [{ ...incomplete.steps[0], repeat }] }, run), false);
+  }
+  assert.equal(mindAiInternals.validSemantic({ ...success, steps: [{ ...success.steps[0], repeat: 2 }] }, run), false);
+  mindAiInternals.clearCache();
+  const excessive: SemanticOutput = { ...incomplete, goals: [], constraints: [], steps: [{ ...incomplete.steps[0], repeat: 12 }, { ...incomplete.steps[0], repeat: 12 }] };
+  const reply = await interpretMind(request, run, http, { env, authorize: async () => "allowed", fetchImpl: async () => provider(excessive) });
+  assert.equal(reply.source, "fallback"); assert.equal(reply.reason, "unusable");
+  assert.match(reply.line, /more than 16 actions/);
 });

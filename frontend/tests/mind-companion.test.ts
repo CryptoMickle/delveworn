@@ -71,7 +71,7 @@ test("a correction survives the next room, changes the AI context/cache, and sta
   const options = { env, authorize, fetchImpl: async (_url: unknown, init?: RequestInit) => {
     const body = JSON.parse(init!.body as string), context = JSON.parse(body.input[0].content[0].text);
     scopes.push(context.privateExperience.confirmedRules.find((rule: { id: string }) => rule.id === "no-harm")!.scope);
-    return Response.json({ output_text: JSON.stringify({ ...output, principle: "none", steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none" }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none" }] }) });
+    return Response.json({ output_text: JSON.stringify({ ...output, principle: "none", steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none", repeat: 1 }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none", repeat: 1 }] }) });
   } };
   for (const state of [run, corrected]) {
     const reply = await interpretMind(requestFor(state, "plan"), state, http(state), options);
@@ -82,7 +82,7 @@ test("a correction survives the next room, changes the AI context/cache, and sta
 
 test("reflection cannot smuggle actions through a teaching reply", async () => {
   mindAiInternals.clearCache(); const run = rescue();
-  const reply = await interpretMind(requestFor(run), run, http(run), { env, authorize, fetchImpl: async () => Response.json({ output_text: JSON.stringify({ ...output, steps: [{ verb: "WAIT", target: "none", x: -1, y: -1, signature: "none" }] }) }) });
+  const reply = await interpretMind(requestFor(run), run, http(run), { env, authorize, fetchImpl: async () => Response.json({ output_text: JSON.stringify({ ...output, steps: [{ verb: "WAIT", target: "none", x: -1, y: -1, signature: "none", repeat: 1 }] }) }) });
   assert.equal(reply.source, "fallback"); assert.equal(reply.teaching, null); assert.equal(reply.plan, null);
 });
 
