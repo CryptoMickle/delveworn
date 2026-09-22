@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:26715) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (2.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/freeplay.spec.ts:47:5 › a constructed screen exists, can be carried, and survives reload (1.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/freeplay.spec.ts:59:5 › failure does not hand over the key or speak the success dialogue (737ms)
+  ✓   4 [desktop-chromium] › tests/e2e/freeplay.spec.ts:67:5 › stop waiting keeps words and ignores an obsolete answer (699ms)
+  ✓   5 [desktop-chromium] › tests/e2e/freeplay.spec.ts:80:5 › corrupt saves stay untouched and another tab cannot be overwritten (1.2s)
+(node:26737) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (3.0s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:47:5 › a constructed screen exists, can be carried, and survives reload (1.4s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:59:5 › failure does not hand over the key or speak the success dialogue (933ms)
+  ✓   9 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:67:5 › stop waiting keeps words and ignores an obsolete answer (891ms)
+  ✓  10 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:80:5 › corrupt saves stay untouched and another tab cannot be overwritten (1.5s)
+
+  10 passed (15.7s)

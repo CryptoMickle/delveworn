@@ -1,0 +1,617 @@
+{
+  "origin": "https://delveworn-5bifatsy2-crypto-mickle.vercel.app",
+  "note": "Isolated in-memory worlds, predetermined roll zero only to exercise accepted branches, no browser or expedition save touched. No unchanged retries.",
+  "results": [
+    {
+      "id": "conversation",
+      "text": "Spør Gary hvorfor han vokter Milo og om han har en dårlig dag. Bare lytt, ikke gi bort noe ennå.",
+      "elapsedMs": 7995,
+      "source": "ai",
+      "reply": {
+        "revision": 0,
+        "runId": "2fafc88f-29ca-4a46-84ea-49005cd1d1d7",
+        "requestId": "fff02c7e-6852-481b-81be-963f1fb0e001",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would ask Gary why he guards Milo and whether he is having a bad day, while offering nothing.",
+          "assumption": "If Gary answers candidly, you would only listen and keep your belongings.",
+          "reason": "This is a non-threatening request for information, and Gary has clear reasons to explain his duty and mood.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Why are you guarding Milo? Are you having a bad day?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Orders from my supervisor. Milo stays chained until someone higher up says otherwise. And yes, it is a bad day—I am hungry, and I cannot afford to look soft on watch."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You: “Why are you guarding Milo? Are you having a bad day?”",
+          "Gary: “Orders from my supervisor. Milo stays chained until someone higher up says otherwise. And yes, it is a bad day—I am hungry, and I cannot afford to look soft on watch.”"
+        ],
+        "chance": 100
+      },
+      "appliedSuccessBranch": true,
+      "turn": 1,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "entry",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary why he guards Milo and whether he is having a bad day, while offering nothing. Succeeded. You: “Why are you guarding Milo? Are you having a bad day?” Gary: “Orders from my supervisor. Milo stays chained until someone higher up says otherwise. And yes, it is a bad day—I am hungry, and I cannot afford to look soft on watch.”"
+      ]
+    },
+    {
+      "id": "bargain",
+      "text": "Tilby Gary osten min i bytte mot nøkkelen, så jeg kan hjelpe Milo. Jeg vil ikke true eller skade ham.",
+      "elapsedMs": 6443,
+      "source": "ai",
+      "reply": {
+        "revision": 1,
+        "runId": "2fafc88f-29ca-4a46-84ea-49005cd1d1d7",
+        "requestId": "3b763822-0028-4b58-96ba-59f9df309c85",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would offer Gary your cheese for his iron key, without threats or harm.",
+          "assumption": "Gary would accept food as a discreet, practical exchange despite fearing his supervisor.",
+          "reason": "The cheese directly answers Gary's stated hunger, while the key would let you help Milo.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary, take my cheese in exchange for the iron key. I want to help Milo, not hurt you."
+            },
+            {
+              "kind": "move",
+              "target": "cheese",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You: “Gary, take my cheese in exchange for the iron key. I want to help Milo, not hurt you.”",
+          "Wrapped cheese → gary.",
+          "Iron key → your satchel."
+        ],
+        "chance": 80
+      },
+      "appliedSuccessBranch": true,
+      "turn": 2,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "entry",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary why he guards Milo and whether he is having a bad day, while offering nothing. Succeeded. You: “Why are you guarding Milo? Are you having a bad day?” Gary: “Orders from my supervisor. Milo stays chained until someone higher up says otherwise. And yes, it is a bad day—I am hungry, and I cannot afford to look soft on watch.”",
+        "Turn 2. You would offer Gary your cheese for his iron key, without threats or harm. Succeeded. You: “Gary, take my cheese in exchange for the iron key. I want to help Milo, not hurt you.” Wrapped cheese → gary. Iron key → your satchel."
+      ]
+    },
+    {
+      "id": "escape-followup",
+      "text": "Bruk nøkkelen hvis jeg har fått den, lås opp Milo, åpne porten og ta ham med til inngangen så vi kommer oss ut sammen.",
+      "elapsedMs": 8494,
+      "source": "ai",
+      "reply": {
+        "revision": 2,
+        "runId": "2fafc88f-29ca-4a46-84ea-49005cd1d1d7",
+        "requestId": "beba9008-06fa-4f09-bded-00c11ce2d23a",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would use the carried iron key to free Milo, then open the gate under Gary’s watch and escort Milo to the entry.",
+          "assumption": "If this succeeds, Gary would be unable to stop the quick escape.",
+          "reason": "The key fits Milo’s chain, but Gary is alert at the gate; opening it and leaving with a prisoner is a direct, high-risk defiance.",
+          "risk": "bold",
+          "effects": [
+            {
+              "kind": "move",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gate",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "milo",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You → gate.",
+          "Milo Wrongturn: no longer bound.",
+          "Exit gate: now open.",
+          "Milo Wrongturn → entry.",
+          "You → entry."
+        ],
+        "chance": 55
+      },
+      "appliedSuccessBranch": true,
+      "turn": 3,
+      "won": true,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "entry",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "entry",
+          "tags": [],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden",
+            "open"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary why he guards Milo and whether he is having a bad day, while offering nothing. Succeeded. You: “Why are you guarding Milo? Are you having a bad day?” Gary: “Orders from my supervisor. Milo stays chained until someone higher up says otherwise. And yes, it is a bad day—I am hungry, and I cannot afford to look soft on watch.”",
+        "Turn 2. You would offer Gary your cheese for his iron key, without threats or harm. Succeeded. You: “Gary, take my cheese in exchange for the iron key. I want to help Milo, not hurt you.” Wrapped cheese → gary. Iron key → your satchel.",
+        "Turn 3. You would use the carried iron key to free Milo, then open the gate under Gary’s watch and escort Milo to the entry. Succeeded. You → gate. Milo Wrongturn: no longer bound. Exit gate: now open. Milo Wrongturn → entry. You → entry. You and Milo escape together. Your way worked."
+      ]
+    }
+  ]
+}

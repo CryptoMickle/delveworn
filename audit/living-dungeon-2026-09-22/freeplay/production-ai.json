@@ -1,0 +1,193 @@
+{
+  "origin": "https://delveworn.app",
+  "note": "Isolated in-memory worlds, predetermined roll zero only to exercise accepted branches, no browser or expedition save touched. No unchanged retries.",
+  "results": [
+    {
+      "id": "conversation",
+      "text": "Spør Gary hvorfor han vokter Milo og om han har en dårlig dag. Bare lytt, ikke gi bort noe ennå.",
+      "elapsedMs": 4935,
+      "source": "ai",
+      "reply": {
+        "revision": 0,
+        "runId": "11b3f4d5-b216-44f3-8caf-6d958e52c25f",
+        "requestId": "1bbaed6a-706a-4c8a-8f0f-29dad320eb16",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would ask Gary why he guards Milo and whether he is having a bad day, while offering nothing.",
+          "assumption": "Gary would answer candidly enough to explain his duty and mood, since this is only conversation.",
+          "reason": "Seeking information does not demand a concession or threaten Gary's post.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Why are you guarding Milo? Having a bad day?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "I guard him because my supervisor ordered it. And yes—I'm hungry, and that makes this a very bad day. Don't mistake that for permission to let him go."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You: “Why are you guarding Milo? Having a bad day?”",
+          "Gary: “I guard him because my supervisor ordered it. And yes—I'm hungry, and that makes this a very bad day. Don't mistake that for permission to let him go.”"
+        ],
+        "chance": 100
+      },
+      "appliedSuccessBranch": true,
+      "turn": 1,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "entry",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary why he guards Milo and whether he is having a bad day, while offering nothing. Succeeded. You: “Why are you guarding Milo? Having a bad day?” Gary: “I guard him because my supervisor ordered it. And yes—I'm hungry, and that makes this a very bad day. Don't mistake that for permission to let him go.”"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "origin": "https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app",
+  "results": [
+    {
+      "id": "conversation",
+      "error": "Error: Command failed: npx --cache /private/tmp/delveworn-freeplay-npm-cache --yes vercel@59.23.2 curl /api/living-dungeon/freeplay --deployment https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --scope crypto-mickle --cwd .. -- --silent --show-error --fail-with-body --max-time 24 --request POST --header Origin: https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --header Content-Type: application/json --data-raw {\"text\":\"Spør Gary hvorfor han vokter Milo og om han har en dårlig dag. Bare lytt, ikke gi bort noe ennå.\",\"save\":{\"version\":1,\"runId\":\"3a311906-5382-49ea-8f2d-4fb24ae7ae75\",\"entries\":[]},\"requestId\":\"aba94077-ed38-4348-995a-f45879a4561d\"}\nVercel CLI 59.23.2 (Node.js 24.19.0) | curl is in beta — https://vercel.com/feedback\ncurl: option --cwd: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+      "elapsedMs": 4435
+    },
+    {
+      "id": "bargain",
+      "error": "Error: Command failed: npx --cache /private/tmp/delveworn-freeplay-npm-cache --yes vercel@59.23.2 curl /api/living-dungeon/freeplay --deployment https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --scope crypto-mickle --cwd .. -- --silent --show-error --fail-with-body --max-time 24 --request POST --header Origin: https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --header Content-Type: application/json --data-raw {\"text\":\"Tilby Gary osten min i bytte mot nøkkelen, så jeg kan hjelpe Milo. Jeg vil ikke true eller skade ham.\",\"save\":{\"version\":1,\"runId\":\"3a311906-5382-49ea-8f2d-4fb24ae7ae75\",\"entries\":[]},\"requestId\":\"c1771942-8c24-4dbd-ad2b-1957283132a2\"}\nVercel CLI 59.23.2 (Node.js 24.19.0) | curl is in beta — https://vercel.com/feedback\ncurl: option --cwd: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+      "elapsedMs": 3135
+    },
+    {
+      "id": "escape-followup",
+      "error": "Error: Command failed: npx --cache /private/tmp/delveworn-freeplay-npm-cache --yes vercel@59.23.2 curl /api/living-dungeon/freeplay --deployment https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --scope crypto-mickle --cwd .. -- --silent --show-error --fail-with-body --max-time 24 --request POST --header Origin: https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --header Content-Type: application/json --data-raw {\"text\":\"Bruk nøkkelen hvis jeg har fått den, lås opp Milo, åpne porten og ta ham med til inngangen så vi kommer oss ut sammen.\",\"save\":{\"version\":1,\"runId\":\"3a311906-5382-49ea-8f2d-4fb24ae7ae75\",\"entries\":[]},\"requestId\":\"bee61a17-25a2-4a54-97bf-ef8a2f680fac\"}\nVercel CLI 59.23.2 (Node.js 24.19.0) | curl is in beta — https://vercel.com/feedback\ncurl: option --cwd: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+      "elapsedMs": 3113
+    },
+    {
+      "id": "construction",
+      "error": "Error: Command failed: npx --cache /private/tmp/delveworn-freeplay-npm-cache --yes vercel@59.23.2 curl /api/living-dungeon/freeplay --deployment https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --scope crypto-mickle --cwd .. -- --silent --show-error --fail-with-body --max-time 24 --request POST --header Origin: https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --header Content-Type: application/json --data-raw {\"text\":\"Lag en bærbar skjerm av plankene og kappen. Jeg vil bære den for å kunne skjule hva jeg gjør senere, ikke stjele noe ennå.\",\"save\":{\"version\":1,\"runId\":\"63591965-44f3-49e1-87a7-6172f86179c3\",\"entries\":[]},\"requestId\":\"3c289d7d-05a4-41d7-902a-626f3328232d\"}\nVercel CLI 59.23.2 (Node.js 24.19.0) | curl is in beta — https://vercel.com/feedback\ncurl: option --cwd: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+      "elapsedMs": 2984
+    },
+    {
+      "id": "creative-followup",
+      "error": "Error: Command failed: npx --cache /private/tmp/delveworn-freeplay-npm-cache --yes vercel@59.23.2 curl /api/living-dungeon/freeplay --deployment https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --scope crypto-mickle --cwd .. -- --silent --show-error --fail-with-body --max-time 24 --request POST --header Origin: https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --header Content-Type: application/json --data-raw {\"text\":\"Bruk skjermen jeg laget til å skjule hendene mine mens jeg tar nøkkelen fra Gary. Ikke gjør noe med Milo ennå.\",\"save\":{\"version\":1,\"runId\":\"63591965-44f3-49e1-87a7-6172f86179c3\",\"entries\":[]},\"requestId\":\"0af254cb-209e-4270-9736-4b8f8ce64078\"}\nVercel CLI 59.23.2 (Node.js 24.19.0) | curl is in beta — https://vercel.com/feedback\ncurl: option --cwd: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+      "elapsedMs": 3026
+    },
+    {
+      "id": "impossible-wish",
+      "error": "Error: Command failed: npx --cache /private/tmp/delveworn-freeplay-npm-cache --yes vercel@59.23.2 curl /api/living-dungeon/freeplay --deployment https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --scope crypto-mickle --cwd .. -- --silent --show-error --fail-with-body --max-time 24 --request POST --header Origin: https://delveworn-cl2uzgrl4-crypto-mickle.vercel.app --header Content-Type: application/json --data-raw {\"text\":\"Jeg knipser og skaper en portal som teleporterer oss til månen og gir meg uendelig gull.\",\"save\":{\"version\":1,\"runId\":\"ad102302-9f85-46ed-ad2b-5f4bf346a114\",\"entries\":[]},\"requestId\":\"6ad9c810-b234-45a1-99d3-e162c76800b0\"}\nVercel CLI 59.23.2 (Node.js 24.19.0) | curl is in beta — https://vercel.com/feedback\ncurl: option --cwd: is unknown\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+      "elapsedMs": 3299
+    }
+  ]
+}

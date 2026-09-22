@@ -1,0 +1,17 @@
+✔ construction consumes actual materials and its lasting traits can be reused (2.553875ms)
+✔ atomic failed barter costs a turn and suspicion, not cheese or a phantom key (0.431417ms)
+✔ conversation, barter, escape persist and replay without touching legacy save keys (0.455375ms)
+✔ distraction lasts for the next attempt and expiry is part of real history (0.225459ms)
+✔ no free resources, duplicate crafting, guaranteed consent, ownership bypass or stale unlock (0.650708ms)
+✔ real request contract binds replies, includes factual memories and reuses successful interpretation (17.340875ms)
+✔ cross-origin, corrupt saves and free-success payloads never authorize a provider call (0.910583ms)
+✔ provider inventions, timeout and rate limits return no usable proposal or world mutation (7.456792ms)
+✔ a crafted carried screen improves a later theft, not just its description (0.511708ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 275.736666

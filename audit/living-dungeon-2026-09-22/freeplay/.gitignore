@@ -1,0 +1,4 @@
+# Retain intermediate screenshots locally; keep the final reviewed set in Git.
+/browser/
+/browser-final/
+/browser-reviewed/

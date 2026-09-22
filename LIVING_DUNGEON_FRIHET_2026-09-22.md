@@ -27,3 +27,13 @@ Første rom er en utprøving, ikke et løfte om en ferdig generell verdenssimula
 4. Først da vurder generert rominnhold. Mer frihet kommer av kombinerbare systemer og konsekvenser, ikke bare mer AI-prosa.
 
 Teknisk kilde for svarformat: https://developers.openai.com/api/docs/guides/structured-outputs (lest 22. september 2026). Strukturert format erstatter ikke mekanisk validering eller vurdering av modellkvalitet.
+
+## Første rom publisert
+
+[Spill frispillrommet](https://delveworn.app/living-dungeon/freeplay). Kode b5d83e9 er publisert og kontrollert. Lenke finnes også som «Try free play» i hovedspillet og seksromsrunden.
+
+Du kan snakke med Gary, forhandle om nøkkelen, prøve bedrag, kle deg ut, bygge av materialene og bruke det du bygger i en senere handling. Eksempel: AI laget en bærbar skjerm og brukte den i neste forespørsel til å skjule et nøkkeltyveri. Forberedelsen gav faktisk bedre sjanse, ikke bare en annen beskrivelse. Forsøk kan mislykkes; du ser sjanse, konsekvenser og antakelser før godkjenning.
+
+479 enhetstester og ti PC/iPhone-scenarier bestod. Ekte norske AI-forespørsler avdekket og førte til rettinger av dialogens taler, bytte versus tyveri og overflødige delsteg. Siste sammenhengende samtale–bytte–redning gav tre brukbare forslag. Testen brukte fast utfall for å kontrollere suksessgrenene og beviser ikke sannsynlighet eller generell modellkvalitet. Se [kontrollbevis og begrensninger](audit/living-dungeon-2026-09-22/freeplay/verification.md).
+
+Dette er første spillbare utprøving av retningen. Den støtter ikke bokstavelig talt alt ennå. Nye konstruksjoner vises foreløpig med navn/markør, og rommet har soner fremfor taktisk rutefinning. Gamle lagringer og brukerens opprinnelige ekspedisjon er bevart. Den avsluttede natt-automasjonen er fortsatt pauset.
