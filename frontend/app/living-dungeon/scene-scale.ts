@@ -14,6 +14,7 @@ export const PROP_SCALE = {
   jug: { height: 42, aspect: 965 / 1187 },
   bell: { height: 80, aspect: 359 / 437 },
   brazier: { height: 104, aspect: 254 / 379 },
+  wallTorch: { height: 94, aspect: 370 / 1400 },
   relay: { height: 155, aspect: 293 / 435 },
   exit: { height: 130, aspect: 379 / 404 },
   cover: { height: 98, aspect: 368 / 424 },

@@ -58,14 +58,22 @@ test("stopping a queued report and extinguishing a flame are reflected in the ro
   proposal([effect({kind:"craft",materials:["archive-boards"],name:"Archive lever",traits:["wooden","portable","tool"],text:"A sturdy wooden lever.",place:"player"})]),
   proposal([effect({kind:"tag",target:"conduit",tag:"open",enabled:false}),effect({kind:"pour",target:"archive-torch",materials:["water-jug"]})]),
  ]);
- await page.goto("/living-dungeon");await ask(page,"Build a lever in view of the witness.");await act(page);
+ await page.goto("/living-dungeon");
+ const torch=page.getByRole("button",{name:"Inspect Wall torch",exact:true});
+ await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-lit-v1.webp");
+ await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","lit");
+ await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("lit-archive-room.png")});
+ await ask(page,"Build a lever in view of the witness.");await act(page);
  await expect(page.getByRole("region",{name:"What Echo knows"})).toContainText("Pending · 2 turns");
  await ask(page,"Close the conduit and pour water on the torch.");await act(page);
  await expect(page.getByRole("region",{name:"What Echo knows"})).toContainText("Stopped");
- const torch=page.getByRole("button",{name:"Inspect Wall torch",exact:true});
- await expect(torch).toContainText("UNLIT");await expect(torch.locator("image")).toHaveCount(0);
+ await expect(torch).toContainText("UNLIT");await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-unlit-v1.webp");
+ await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","unlit");
+ await expect(page.getByText("Now: Back wall · wooden, wet",{exact:true})).toBeVisible();
  await expect(page.getByLabel("Room conditions")).toContainText("Dark");
  await page.screenshot({path:info.outputPath("quiet-archive.png"),fullPage:true});
+ await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("unlit-archive-room.png")});
+ await page.reload();await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-unlit-v1.webp");
 });
 test("corrupt and cross-tab saves cannot be overwritten",async({page})=>{
  await page.addInitScript(key=>localStorage.setItem(key,"broken"),SAVE_KEY);await setup(page,[wait]);await page.goto("/living-dungeon");await expect(page.getByText(/Existing data has been left untouched/)).toBeVisible();await ask(page,"Wait a moment.");await act(page);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("broken");

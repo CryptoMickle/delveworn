@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:60229) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (2.7s)
+  ✓   2 [desktop-chromium] › tests/e2e/freeplay.spec.ts:47:5 › a constructed screen exists, can be carried, and survives reload (1.4s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey.spec.ts:14:5 › a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves (3.9s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey.spec.ts:35:5 › the guide follows an original idea and writes only to its separate practice (1.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey.spec.ts:56:5 › stopping a queued report and extinguishing a flame are reflected in the room (2.7s)
+(node:60257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (3.5s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:47:5 › a constructed screen exists, can be carried, and survives reload (1.5s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey.spec.ts:14:5 › a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves (3.0s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey.spec.ts:35:5 › the guide follows an original idea and writes only to its separate practice (1.3s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey.spec.ts:56:5 › stopping a queued report and extinguishing a flame are reflected in the room (2.1s)
+
+  10 passed (25.9s)

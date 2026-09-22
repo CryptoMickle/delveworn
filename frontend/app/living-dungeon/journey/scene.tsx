@@ -4,7 +4,7 @@ import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_SPRITE, RookSprite } fr
 import { here, roomConditions, type Thing, type World } from "./engine";
 import { ROOMS } from "./rooms";
 import { CHARACTER_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
-import { WaterJugArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT, onWorkbench } from "../item-art";
+import { WaterJugArtwork, WallTorchArtwork, WALL_TORCH_POSITION, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT, onWorkbench } from "../item-art";
 import styles from "./journey.module.css";
 export function JourneyScene({ world, selected, onSelect }: { world: World; selected: string | null; onSelect: (id: string) => void }) {
   const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
@@ -16,10 +16,10 @@ export function JourneyScene({ world, selected, onSelect }: { world: World; sele
     const bench = onWorkbench(t);
     const torch = t.id === room.torch, door = t.id === room.door;
     const slot = t.id === "bell" ? 1 : t.id === "stores-water" ? 2 : 0;
-    const spot = bench ? { left: [26, 60, 84][slot], top: 24 + slot * 5 } : torch ? { left: 49, top: 34 } : door ? { left: 88, top: 87 } : t.id === "conduit" ? { left: 78, top: 76 } : t.place === "entry" ? { left: 10 + slot * 14, top: 34 } : t.place === "gate" ? { left: 70 + slot * 14, top: 64 } : { left: 48 + slot * 12, top: 86 };
-    return <button key={t.id} className={`${styles.roomProp} ${torch && !t.tags.includes("burning") ? styles.unlit : ""}`} style={{ ...sceneSize(t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.brazier : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : PROP_SCALE.bell, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%` }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
-      {t.water !== undefined ? <WaterJugArtwork /> : torch && !t.tags.includes("burning") ? <svg viewBox="0 0 80 90" aria-hidden="true"><path d="M18 45Q40 70 62 45L56 63H24Z" fill="#675e4b" stroke="#ad9e78" strokeWidth="3"/><path d="M31 64L24 87M49 64L56 87M40 66V88" stroke="#837357" strokeWidth="5"/><path d="M26 45L38 39L47 44L55 40" fill="none" stroke="#414847" strokeWidth="5"/></svg> : <AtlasSprite part={torch ? "brazier" : door ? "exit" : t.id === "conduit" ? "relay" : "bell"} />}
-      <small>{torch ? t.tags.includes("burning") ? "LIGHT" : "UNLIT" : door ? gate.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? t.tags.includes("open") && !t.tags.includes("broken") ? "REPORTS OPEN" : "REPORTS STOPPED" : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : `WATER ${t.water}`}</small>
+    const spot = bench ? { left: [26, 60, 84][slot], top: 24 + slot * 5 } : torch ? WALL_TORCH_POSITION : door ? { left: 88, top: 87 } : t.id === "conduit" ? { left: 78, top: 76 } : t.place === "entry" ? { left: 10 + slot * 14, top: 34 } : t.place === "gate" ? { left: 70 + slot * 14, top: 64 } : { left: 48 + slot * 12, top: 86 };
+    return <button key={t.id} className={styles.roomProp} style={{ ...sceneSize(t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.wallTorch : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : PROP_SCALE.bell, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%` }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
+      {t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : <AtlasSprite part={door ? "exit" : t.id === "conduit" ? "relay" : "bell"} />}
+      <small>{torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? gate.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? t.tags.includes("open") && !t.tags.includes("broken") ? "REPORTS OPEN" : "REPORTS STOPPED" : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : `WATER ${t.water}`}</small>
     </button>;
   };
   return <div className={styles.room} aria-label="The room as it is now">
