@@ -1,0 +1,91 @@
+
+Running 4 tests using 1 worker
+
+(node:92686) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 1 (1.5s)
+  ✘  2 [desktop-chromium] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 2 (11.4s)
+(node:92703) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 1 (2.2s)
+  ✘  4 [small-iphone-webkit] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 2 (11.4s)
+
+
+  1) [desktop-chromium] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 2 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'Plan with Rook’s experience' }).getByRole('status')
+    Expected substring: "took too long"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'Plan with Rook’s experience' }).getByRole('status') with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Plan with Rook’s experience' }).getByRole('status')
+
+
+      20 |   expect(calls).toBe(0);
+      21 |   await prompt.getByRole("button").click();
+    > 22 |   await expect(page.getByRole("region", { name: "Plan with Rook’s experience" }).getByRole("status")).toContainText("took too long");
+         |                                                                                                       ^
+      23 |   expect(calls).toBe(1);
+      24 |   expect(asked).toMatch(stage === 1 ? /do not wait for report delivery yet/ : /Deliver a witness report of the captive's actual rescue/);
+      25 |   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", String(run.room.turn));
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-public-rescue.spec.ts:22:103
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/public-rescue/browser/mind-public-rescue-player--8a86f-k-for-public-rescue-stage-2-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/public-rescue/browser/mind-public-rescue-player--8a86f-k-for-public-rescue-stage-2-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/public-rescue/browser/mind-public-rescue-player--8a86f-k-for-public-rescue-stage-2-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/public-rescue/browser/mind-public-rescue-player--8a86f-k-for-public-rescue-stage-2-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 2 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'Plan with Rook’s experience' }).getByRole('status')
+    Expected substring: "took too long"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'Plan with Rook’s experience' }).getByRole('status') with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Plan with Rook’s experience' }).getByRole('status')
+
+
+      20 |   expect(calls).toBe(0);
+      21 |   await prompt.getByRole("button").click();
+    > 22 |   await expect(page.getByRole("region", { name: "Plan with Rook’s experience" }).getByRole("status")).toContainText("took too long");
+         |                                                                                                       ^
+      23 |   expect(calls).toBe(1);
+      24 |   expect(asked).toMatch(stage === 1 ? /do not wait for report delivery yet/ : /Deliver a witness report of the captive's actual rescue/);
+      25 |   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", String(run.room.turn));
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-public-rescue.spec.ts:22:103
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/public-rescue/browser/mind-public-rescue-player--8a86f-k-for-public-rescue-stage-2-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/public-rescue/browser/mind-public-rescue-player--8a86f-k-for-public-rescue-stage-2-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/public-rescue/browser/mind-public-rescue-player--8a86f-k-for-public-rescue-stage-2-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/public-rescue/browser/mind-public-rescue-player--8a86f-k-for-public-rescue-stage-2-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 2 
+    [small-iphone-webkit] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 2 
+  2 passed (28.9s)

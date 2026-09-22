@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:92870) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-decision-layout.spec.ts:23:5 › the current goal and plan precede past memories; the board shortcut only reviews (1.4s)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-decision-layout.spec.ts:56:5 › a failed memory-based AI request explains the failure beside its button (1.1s)
+  ✓  3 [desktop-chromium] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 1 (1.2s)
+  ✓  4 [desktop-chromium] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 2 (1.1s)
+(node:92911) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/mind-decision-layout.spec.ts:23:5 › the current goal and plan precede past memories; the board shortcut only reviews (2.0s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/mind-decision-layout.spec.ts:56:5 › a failed memory-based AI request explains the failure beside its button (1.0s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 1 (1.2s)
+  ✓  8 [small-iphone-webkit] › tests/e2e/mind-public-rescue.spec.ts:7:33 › player explicitly asks Rook for public rescue stage 2 (1.2s)
+
+  8 passed (11.8s)
