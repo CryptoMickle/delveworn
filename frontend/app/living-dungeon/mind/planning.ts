@@ -1,6 +1,7 @@
 import { operationError, transition } from "./engine";
 import { entityName } from "./identities";
 import { bind, hash } from "./protocol";
+import { rescuePreview } from "./rescue-preview";
 import type { Maneuver, Operation, Plan, Point, Preview, Role, Run, Verb } from "./types";
 import { canSee, distance, entity, lineOfSight, passable, playerEntity } from "./world";
 
@@ -109,6 +110,8 @@ export function previewPlan(run: Run, plan: Plan): Preview {
     return after && (e.hp !== after.hp || e.freed !== after.freed) ? [{ id: e.id, name: entityName(simulated.room, after), before: e.hp, after: after.hp, freed: !e.freed && after.freed }] : [];
   });
   result.reports = [...new Set(simulated.reports.filter(r => r.delivered !== null && !run.reports.some(old => old.id === r.id && old.delivered !== null)).map(r => r.claim))];
+  const rescue = rescuePreview(run, simulated);
+  if (rescue) result.rescue = rescue;
   return result;
 }
 

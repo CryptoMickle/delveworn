@@ -3,7 +3,7 @@ import type { Preview, Run } from "./types";
 import styles from "./resource-preview.module.css";
 
 /** Explain the engine's forecast; do not present an unfinished plan as a safe outcome. */
-export function ResourcePreview({ run, preview, compact = false }: { run: Run; preview: Preview; compact?: boolean }) {
+export function ResourcePreview({ run, preview, compact = false, rescueEvidenceShown = false }: { run: Run; preview: Preview; compact?: boolean; rescueEvidenceShown?: boolean }) {
   if (!preview.legal) return null;
   const partial = preview.steps.some(step => step.interruption);
   const health = run.player.hp - preview.healthCost;
@@ -18,8 +18,9 @@ export function ResourcePreview({ run, preview, compact = false }: { run: Run; p
     </div>
     {preview.targets?.length ? <p className={styles.effect}>{preview.targets.map(target => `${target.name}: ${target.freed ? "goes free" : `${target.before} → ${target.after} health${target.after === 0 ? " · defeated" : ""}`}`).join(". ")}</p> : null}
     {preview.potionCost > 0 && <p className={styles.effect}>Uses {preview.potionCost} {preview.potionCost === 1 ? "potion" : "potions"}. You will have {run.player.potions - preview.potionCost} left.</p>}
-    <p className={styles.meaning}>{preview.reports?.length ? `Reaches the dungeon: ${preview.reports.join(", ")}.` : "No report delivered during this plan. Witnesses may report later."}</p>
+    {!rescueEvidenceShown && <p className={styles.meaning}>{preview.reports?.length ? `Reaches the dungeon: ${preview.reports.join(", ")}.` : "No report delivered during this plan. Witnesses may report later."}</p>}
     <details className={styles.recovery}><summary>Why these costs? Health, energy and reactions</summary>
+      {rescueEvidenceShown && <p>{preview.reports?.length ? `All reports delivered in this plan: ${preview.reports.join(", ")}.` : "No report delivered during this plan."}</p>}
       {energyChanges.length > 0 && <ul className={styles.changes} aria-label="Energy changes by action">{energyChanges.map((step, i) => <li key={`${step.index}-${i}`}><span>{step.description}</span><b>{step.change < 0 ? "−" : "+"}{Math.abs(step.change)} energy</b></li>)}</ul>}
       {reactions.map((line, i) => <p key={i}>{worldText(line)}</p>)}
       <p>Health is how much damage you can survive. At 0, you fall. Rook uses energy for distractions, protection and Storm. Walking and sword attacks use no energy.</p>
