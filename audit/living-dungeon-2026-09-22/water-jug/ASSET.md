@@ -24,4 +24,5 @@ Shared art is used for every water container in the free expedition and learning
 - Six existing desktop Chromium / small iPhone WebKit checks passed: four-room journey, guide, and earlier freeplay rescue. No actual AI requests.
 - Room and inspection panel checked visually using the in-app browser; proper transparency, matching quantity text and unchanged proportional height.
 - Two additional journey checks passed with the final metal asset, on desktop and iPhone; the final mobile screenshot and desktop inspection panel were visually reviewed. Final WebP size: 75,520 bytes, with alpha preserved.
-- Public deployment check pending.
+- Production build passed. Source commit `7704f5f`; deployment `dpl_FExUPR66MzkwzER3MgCzQoE8ZvMw`, https://delveworn-nkrfjab47-crypto-mickle.vercel.app, promoted successfully to https://delveworn.app.
+- Public-domain visual check passed in a separate in-app browser tab: selected the jug and confirmed the new metal sprite in the room and larger inspection illustration. No game action or save reset was performed.

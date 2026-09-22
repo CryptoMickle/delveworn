@@ -42,3 +42,7 @@ En regiinstruks («State his terms for Milo’s release») ble vist som Garys re
 Gary er nå omtrent 62 prosent av spillerens høyde og Milo omtrent 58 prosent. Kevin og vitnene har menneskehøyde, Rook er en liten fe og Echo beholder størrelsen som boss. Vannmugger, klokker, ildsteder og andre gjenstander har egne størrelser. Tomrom rundt originalbildene påvirker ikke lenger målestokken. Samme størrelsesforhold gjelder på mobil, og figurenes føtter forblir på gulvet. Den større romvisningen er beholdt.
 
 Endringen gjelder hovedekspedisjonen, læringsmodusen, tidligere frispill og delt grafikk for tutorial og tidligere ekspedisjoner. 32 nettleserkontroller på PC/iPhone, typekontroll, kodekontroll, produksjonsbygg og visuell kontroll på offentlig domene bestått. [Kontrolljournal](audit/living-dungeon-2026-09-22/proportions/VERIFICATION.md).
+
+## Vannflaske med malt grafikk — publisert 22. september
+
+Det enkle flate symbolet er erstattet med egen grafikk av en slitt metallflaske med patina, kork og lærrem. Materialet samsvarer med gjenstandens eksisterende egenskaper. Flasken beholder riktig størrelse i rommet og vises større når den undersøkes. Delt grafikk i hovedekspedisjon, læringsmodus og tidligere frispill. Seks nettleserkontroller, to oppfølgingskontroller av endelig grafikk, typekontroll og kodekontroll bestått. Produksjonsbygg og visuell kontroll på delveworn.app fullført. [Grafikk, prompt og kontroll](audit/living-dungeon-2026-09-22/water-jug/ASSET.md).
