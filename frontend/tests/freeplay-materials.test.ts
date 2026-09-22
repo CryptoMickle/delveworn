@@ -16,6 +16,8 @@ test("soak + smother spends one water measure, reserves the cloth and changes th
   const w = act(start(), darken); assert.equal(roomConditions(w).dark, true); assert.equal(roomConditions(w).water, 1);
   assert.deepEqual(w.attachments, [{ material: "cloth", target: "torch", mode: "smother" }]);
   assert.equal(checkProposal(start(), steal).chance, 55); assert.equal(checkProposal(w, steal).chance, 70);
+  assert.equal(checkProposal(w, { ...steal, risk: "uncertain" }).ok, false);
+  assert.equal(w.things.find(t => t.id === "gary")!.tags.includes("distracted"), false);
   assert.equal(checkProposal(w, proposal([effect({ kind: "craft", materials: ["cloth"], name: "Bandage", traits: ["cloth"], text: "Folded cloth." })])).ok, false);
   assert.equal(checkProposal(w, proposal([effect({ kind: "move", target: "cloth", place: "player" })])).ok, false);
   assert.match(itemCondition(w, w.things.find(t => t.id === "cloth")!), /Attached to Wall torch/);

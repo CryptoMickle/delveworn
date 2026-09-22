@@ -1,0 +1,18 @@
+✔ soak + smother spends one water measure, reserves the cloth and changes the next theft chance (2.654459ms)
+✔ water is finite, a damp cloth is not an infinite source, and failure does not spend a measure (0.937917ms)
+✔ muffling reserves cloth, moving a wrapped bell carries the wrapping and detaching restores its sound (1.108667ms)
+✔ bracing prevents a real automatic closure; detaching restores the material and lets Gary close it (1.028208ms)
+✔ loose fire yields smoke, burns out after two further attempts and cannot be reused as intact material (0.89475ms)
+✔ quenching a loose fire saves its material and smoke bonus is not stacked with other preparations (0.754583ms)
+✔ new material effects obey promises, preserve ownership and cannot forge resources or arbitrary tags (1.340958ms)
+✔ attached or damaged cloth cannot be reused as restraints or a disguise (1.212917ms)
+✔ v3 preserves a v2 loan and its historical world, without conjuring a water jug into an old room (2.278542ms)
+✔ current API dispatches three released journal shapes and gives AI actual water, attachments and darkness (14.292792ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.309375
