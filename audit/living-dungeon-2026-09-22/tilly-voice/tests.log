@@ -1,0 +1,18 @@
+✔ Tilly speech uses the server credential and fixed character instructions, returning only private MP3 audio (14.378584ms)
+✔ a dedicated speech key takes precedence without changing the game AI key (0.669917ms)
+✔ bad requests, disabled voice and limits never reach the speech provider (2.709959ms)
+✔ provider errors, non-audio bodies and oversized audio expose no secrets or provider text (4.128041ms)
+✔ stalled upload, authorization and speech streams are bounded; cancellation stops reading (34.280334ms)
+✔ dictation forwards bounded audio with server credentials and returns only editable text (14.766834ms)
+✔ cross-origin, disabled, unsupported, oversized and invalid recordings never call OpenAI (2.12425ms)
+✔ Safari MP4 and WebM recordings preserve the correct upload filename and type (0.91425ms)
+✔ provider limits and errors expose no credentials or raw provider response (3.013125ms)
+✔ stalled upload and stalled provider body both stop within their time budget (22.923625ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.230167

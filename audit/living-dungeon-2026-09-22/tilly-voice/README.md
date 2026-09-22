@@ -2,7 +2,7 @@
 
 The user requests an always-available speech bubble, spoken conversation with a pleasant female voice, and visible outcomes in the room. This stage assesses the voice before implementing the interaction.
 
-## Verified
+## Initial assessment, before activation
 
 - Existing journey input uses a bounded MediaRecorder upload and OpenAI transcription. No speech output is implemented yet.
 - Official OpenAI speech documentation supports prompted tone, pace and emotional delivery with gpt-4o-mini-tts, streamed audio and Norwegian. Voices are optimized for English. OpenAI recommends Marin or Cedar for best quality.
@@ -38,4 +38,18 @@ Sources accessed:
 - Ten focused speech/dictation tests pass; TypeScript, targeted ESLint and the production build pass. `tests.log` and `build.log` record the results. The initial sandboxed build stalled; rerunning with local process permission completed successfully.
 - `frontend/scripts/tilly-voice-api-smoke.mjs <site origin>` tests one fixed, non-player introduction against the application endpoint and writes audio plus timing evidence. It does not enable voice or change configuration.
 - OpenAI dashboard inspection found that the existing configured key matches `vane-local` in project `Vane`. Its Text-to-speech permission is `None`, while Responses is `Write`. Only the speech permission needs to change. No credential was revealed or replaced.
-- An explicit confirmation to change Text-to-speech to Write is pending. No permission, production configuration or deployment has been changed at this point.
+- The user explicitly confirmed activation. The dashboard's speech-specific enabled permission is named `Request` (its only other choice is `None`), not `Write`. After verifying the exact menu and unchanged other permissions, saved and reopened the key settings to confirm Text-to-speech = Request. No key was replaced; Responses remains Write and Realtime remains None.
+
+## Activation and real audio checks
+
+- Initial requests immediately after the permission change still returned `missing_scope`; the dashboard warns propagation can take a few minutes. Two English samples then succeeded, while the third still hit an old permission state. A resumed run generated only the two missing samples and succeeded.
+- Four real samples now exist: Marin/Coral/Shimmer in English, plus Marin in Norwegian. All are valid 24 kHz mono MP3 files, verified with ffprobe. Audio lengths are 9–10.7 seconds. Complete provider responses took 1.8–3.3 seconds; these are observations from four short calls, not a latency guarantee.
+- Local application endpoint passed: HTTP200, `audio/mpeg`, 99,456 bytes in 3,139 ms for a 6.2-second Tilly introduction. No player data or save was sent.
+- The server-only voice feature flag is enabled locally and in Vercel Production. Deployment `dpl_5aZxoUJMueSFY3C6FgY2hMuvscyd` (`https://delveworn-oputhgurq-crypto-mickle.vercel.app`) was tested and promoted to delveworn.app. Source commits: `538ddc7`, `d4a7866`.
+- The first staged request returned HTTP503; the next returned HTTP200 with valid MP3 (104,064 bytes, 3,879 ms). The public post-promotion request also returned HTTP200 with valid MP3 (88,320 bytes, 2,781 ms). See `api-staged.json` and `api-deployed.json`.
+- A public cross-origin POST returned HTTP403 with code `origin`, before any provider call. Existing 10 automated speech/dictation checks, TypeScript, ESLint and production build passed before deployment.
+- See `samples.json`, `audio-validation.json`, `api-local.json`, `tests.log` and `build.log`. Pleasantness is subjective; present the actual audio to the user rather than claiming a listening assessment that has not been performed.
+
+## Remaining client integration
+
+The speech API is active, but this release does not add automatic spoken replies or the persistent Tilly bubble to the game. Present the real voice auditions first, then connect the chosen voice to the conversation flow with captions, interruption, iPhone playback checks and visible resolved outcomes. No user expedition was loaded, changed or reset during these checks.

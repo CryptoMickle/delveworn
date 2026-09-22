@@ -1,0 +1,8 @@
+{
+  "origin": "http://127.0.0.1:3100",
+  "status": 200,
+  "type": "audio/mpeg",
+  "bytes": 99456,
+  "elapsedMs": 3139,
+  "playerDataSent": false
+}

@@ -1,0 +1,22 @@
+{
+  "origin": "https://delveworn-oputhgurq-crypto-mickle.vercel.app",
+  "status": 200,
+  "type": "audio/mpeg",
+  "bytes": 104064,
+  "elapsedMs": 3879,
+  "playerDataSent": false,
+  "audio": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "6.504000"
+    }
+  }
+}

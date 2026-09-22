@@ -1,0 +1,45 @@
+{
+  "instructions": "Speak as Tilly, an adult female fairy companion in a quiet fantasy adventure. Warm, gentle, clear and reassuring, with a small hint of playful wit. Natural conversational delivery at an unhurried but responsive pace. Light rather than shrill. Avoid breathiness, exaggerated acting, whispering, childlike delivery and artificial giggles. Keep volume and tone even. Use short natural pauses. Speak directly to one companion.",
+  "samples": [
+    {
+      "voice": "marin",
+      "language": "en",
+      "input": "Easy now. Gary is watching the gate. Try ringing the bell while I keep an eye on him. That might give you an opening to reach Milo. Shall we try?",
+      "model": "gpt-4o-mini-tts",
+      "file": "tilly-marin-en.mp3",
+      "bytes": 153600,
+      "firstAudioMs": 1620,
+      "elapsedMs": 2775
+    },
+    {
+      "voice": "coral",
+      "language": "en",
+      "input": "Easy now. Gary is watching the gate. Try ringing the bell while I keep an eye on him. That might give you an opening to reach Milo. Shall we try?",
+      "model": "gpt-4o-mini-tts",
+      "file": "tilly-coral-en.mp3",
+      "bytes": 155520,
+      "firstAudioMs": 877,
+      "elapsedMs": 2384
+    },
+    {
+      "voice": "shimmer",
+      "language": "en",
+      "input": "Easy now. Gary is watching the gate. Try ringing the bell while I keep an eye on him. That might give you an opening to reach Milo. Shall we try?",
+      "model": "gpt-4o-mini-tts",
+      "file": "tilly-shimmer-en.mp3",
+      "bytes": 144000,
+      "firstAudioMs": 909,
+      "elapsedMs": 1836
+    },
+    {
+      "voice": "marin",
+      "language": "no",
+      "input": "Rolig nå. Gary passer på porten. Prøv å ringe med bjella, så holder jeg øye med ham. Det kan gi deg en åpning til å nå Milo. Skal vi prøve?",
+      "model": "gpt-4o-mini-tts",
+      "file": "tilly-marin-no.mp3",
+      "bytes": 171264,
+      "firstAudioMs": 1002,
+      "elapsedMs": 3255
+    }
+  ]
+}
