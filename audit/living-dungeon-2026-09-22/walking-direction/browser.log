@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:84343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:14:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.9s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:32:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (766ms)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:43:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position (2.8s)
+  ✓  4 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:63:5 › walking does not consume a pending report or travel through the gate (2.5s)
+(node:84371) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:14:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.9s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:32:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (1.1s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:43:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position (3.1s)
+  ✓  8 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:63:5 › walking does not consume a pending report or travel through the gate (2.9s)
+
+  8 passed (28.4s)

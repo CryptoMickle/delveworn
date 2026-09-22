@@ -1,0 +1,390 @@
+[
+  {
+    "name": "desktop",
+    "routes": [
+      {
+        "label": "around-table-right",
+        "legs": [
+          {
+            "from": {
+              "left": 20,
+              "top": 46,
+              "offset": 0
+            },
+            "to": {
+              "left": 25.6,
+              "top": 38.6,
+              "offset": 0.11955207645737287
+            },
+            "facing": "right",
+            "orientation": "north",
+            "mirror": 1
+          },
+          {
+            "from": {
+              "left": 25.6,
+              "top": 38.6,
+              "offset": 0.11955207645737287
+            },
+            "to": {
+              "left": 62.4,
+              "top": 38.6,
+              "offset": 0.7089262760784001
+            },
+            "facing": "right",
+            "orientation": "north",
+            "mirror": 1
+          },
+          {
+            "from": {
+              "left": 62.4,
+              "top": 38.6,
+              "offset": 0.7089262760784001
+            },
+            "to": {
+              "left": 79.91,
+              "top": 45.9,
+              "offset": 1
+            },
+            "facing": "right",
+            "orientation": "south",
+            "mirror": 1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "around-table-left",
+        "legs": [
+          {
+            "from": {
+              "left": 79.91,
+              "top": 45.9,
+              "offset": 0
+            },
+            "to": {
+              "left": 62.4,
+              "top": 38.6,
+              "offset": 0.2912081840407438
+            },
+            "facing": "left",
+            "orientation": "north",
+            "mirror": -1
+          },
+          {
+            "from": {
+              "left": 62.4,
+              "top": 38.6,
+              "offset": 0.2912081840407438
+            },
+            "to": {
+              "left": 25.6,
+              "top": 38.6,
+              "offset": 0.8808546422635909
+            },
+            "facing": "left",
+            "orientation": "north",
+            "mirror": -1
+          },
+          {
+            "from": {
+              "left": 25.6,
+              "top": 38.6,
+              "offset": 0.8808546422635909
+            },
+            "to": {
+              "left": 19.98,
+              "top": 45.9,
+              "offset": 1
+            },
+            "facing": "left",
+            "orientation": "south",
+            "mirror": -1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "down",
+        "legs": [
+          {
+            "from": {
+              "left": 19.98,
+              "top": 45.9,
+              "offset": 0
+            },
+            "to": {
+              "left": 19.98,
+              "top": 84.89,
+              "offset": 1
+            },
+            "facing": "left",
+            "orientation": "south",
+            "mirror": -1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "horizontal-right",
+        "legs": [
+          {
+            "from": {
+              "left": 19.98,
+              "top": 84.89,
+              "offset": 0
+            },
+            "to": {
+              "left": 79.91,
+              "top": 84.89,
+              "offset": 1
+            },
+            "facing": "right",
+            "orientation": "south",
+            "mirror": 1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "horizontal-left",
+        "legs": [
+          {
+            "from": {
+              "left": 79.91,
+              "top": 84.89,
+              "offset": 0
+            },
+            "to": {
+              "left": 19.98,
+              "top": 84.89,
+              "offset": 1
+            },
+            "facing": "left",
+            "orientation": "south",
+            "mirror": -1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "up",
+        "legs": [
+          {
+            "from": {
+              "left": 19.98,
+              "top": 84.89,
+              "offset": 0
+            },
+            "to": {
+              "left": 19.98,
+              "top": 45.9,
+              "offset": 1
+            },
+            "facing": "left",
+            "orientation": "north",
+            "mirror": -1
+          }
+        ],
+        "stoppedAtArrival": true
+      }
+    ],
+    "reducedMotion": true,
+    "errors": [],
+    "aiRequests": 0
+  },
+  {
+    "name": "iphone",
+    "routes": [
+      {
+        "label": "around-table-right",
+        "legs": [
+          {
+            "from": {
+              "left": 20,
+              "top": 46,
+              "offset": 0
+            },
+            "to": {
+              "left": 25.6,
+              "top": 38.6,
+              "offset": 0.11962478219252513
+            },
+            "facing": "right",
+            "orientation": "north",
+            "mirror": 1
+          },
+          {
+            "from": {
+              "left": 25.6,
+              "top": 38.6,
+              "offset": 0.11962478219252513
+            },
+            "to": {
+              "left": 62.4,
+              "top": 38.6,
+              "offset": 0.7093574104225152
+            },
+            "facing": "right",
+            "orientation": "north",
+            "mirror": 1
+          },
+          {
+            "from": {
+              "left": 62.4,
+              "top": 38.6,
+              "offset": 0.7093574104225152
+            },
+            "to": {
+              "left": 79.9,
+              "top": 45.74,
+              "offset": 1
+            },
+            "facing": "right",
+            "orientation": "south",
+            "mirror": 1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "around-table-left",
+        "legs": [
+          {
+            "from": {
+              "left": 79.9,
+              "top": 45.74,
+              "offset": 0
+            },
+            "to": {
+              "left": 62.4,
+              "top": 38.6,
+              "offset": 0.29063615060142844
+            },
+            "facing": "left",
+            "orientation": "north",
+            "mirror": -1
+          },
+          {
+            "from": {
+              "left": 62.4,
+              "top": 38.6,
+              "offset": 0.29063615060142844
+            },
+            "to": {
+              "left": 25.6,
+              "top": 38.6,
+              "offset": 0.88035571373219
+            },
+            "facing": "left",
+            "orientation": "north",
+            "mirror": -1
+          },
+          {
+            "from": {
+              "left": 25.6,
+              "top": 38.6,
+              "offset": 0.88035571373219
+            },
+            "to": {
+              "left": 19.85,
+              "top": 45.74,
+              "offset": 1
+            },
+            "facing": "left",
+            "orientation": "south",
+            "mirror": -1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "down",
+        "legs": [
+          {
+            "from": {
+              "left": 19.85,
+              "top": 45.74,
+              "offset": 0
+            },
+            "to": {
+              "left": 19.85,
+              "top": 84.92,
+              "offset": 1
+            },
+            "facing": "left",
+            "orientation": "south",
+            "mirror": -1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "horizontal-right",
+        "legs": [
+          {
+            "from": {
+              "left": 19.85,
+              "top": 84.92,
+              "offset": 0
+            },
+            "to": {
+              "left": 79.9,
+              "top": 84.92,
+              "offset": 1
+            },
+            "facing": "right",
+            "orientation": "south",
+            "mirror": 1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "horizontal-left",
+        "legs": [
+          {
+            "from": {
+              "left": 79.9,
+              "top": 84.92,
+              "offset": 0
+            },
+            "to": {
+              "left": 19.85,
+              "top": 84.92,
+              "offset": 1
+            },
+            "facing": "left",
+            "orientation": "south",
+            "mirror": -1
+          }
+        ],
+        "stoppedAtArrival": true
+      },
+      {
+        "label": "up",
+        "legs": [
+          {
+            "from": {
+              "left": 19.85,
+              "top": 84.92,
+              "offset": 0
+            },
+            "to": {
+              "left": 19.85,
+              "top": 45.74,
+              "offset": 1
+            },
+            "facing": "left",
+            "orientation": "north",
+            "mirror": -1
+          }
+        ],
+        "stoppedAtArrival": true
+      }
+    ],
+    "reducedMotion": true,
+    "errors": [],
+    "aiRequests": 0
+  }
+]
