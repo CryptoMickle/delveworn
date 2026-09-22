@@ -39,3 +39,7 @@ The audit-only command was corrected to use an async main function for this repo
 ## Final consequence wording refinement
 
 A final code review found the generic detail notice could describe a combat plan as a promise/report, and an ordinary action during an existing fight could omit retaliation from the short speech. The notice now names the actual issue (health, promise terms/breach, report timing or abbreviated interpretation). Such plans direct the player to the complete review. Pure tests cover retaliation during an ordinary pickup; browser tests verify the health notice and confirmation. This changes presentation only, not the engine or saves.
+
+Final source `e17faaf`, Ready deployment `dpl_ESdDxdyQvbDs9YQ8vvPMsNZ2FNWi` at https://delveworn-864velenj-crypto-mickle.vercel.app, promoted to delveworn.app. Staged learning route returned HTTP 200. Speech synthesis, streaming and rate limits are identical to the live-measured version; the follow-up refines consequence summaries and the audit script. Six focused unit tests and four additional local Chromium/WebKit checks passed for the refinement, with a fresh production build.
+
+Final public checks: **4/4 passed** on the final deployment in Chromium and iPhone WebKit, covering streamed proposal/result playback and the correct combat consequence notice. See `final-public-tests.log`.
