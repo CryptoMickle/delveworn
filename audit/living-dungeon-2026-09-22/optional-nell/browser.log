@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:98330) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-expedition.spec.ts:23:5 › a new player starts six rooms from Echo and gets the right report explanation (1.3s)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-expedition.spec.ts:34:5 › an original journey stays intact while a separate short expedition is saved (1.6s)
+  ✓  3 [desktop-chromium] › tests/e2e/mind-expedition.spec.ts:52:5 › six-room expedition plays through distinct goals, an earned favour and Echo (1.6m)
+  ✓  4 [desktop-chromium] › tests/e2e/mind-optional-nell.spec.ts:8:5 › Nell can still be rescued after recovering the record, with explicit approval (3.2s)
+(node:98487) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/mind-expedition.spec.ts:23:5 › a new player starts six rooms from Echo and gets the right report explanation (1.6s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/mind-expedition.spec.ts:34:5 › an original journey stays intact while a separate short expedition is saved (1.6s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/mind-expedition.spec.ts:52:5 › six-room expedition plays through distinct goals, an earned favour and Echo (1.6m)
+  ✓  8 [small-iphone-webkit] › tests/e2e/mind-optional-nell.spec.ts:8:5 › Nell can still be rescued after recovering the record, with explicit approval (3.5s)
+
+  8 passed (3.4m)
