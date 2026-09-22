@@ -1,0 +1,279 @@
+{
+  "origin": "https://delveworn.app",
+  "note": "Isolated in-memory worlds, predetermined roll zero only to exercise accepted branches, no browser or expedition save touched. No unchanged retries.",
+  "results": [
+    {
+      "id": "wet-cloak-darkness",
+      "text": "Fukt kappen med litt vann fra muggen, og bruk den våte kappen til å kvele flammen i veggfakkelen. Jeg vil gjøre rommet mørkt. La kappen ligge over fakkelen; ikke rør Gary eller nøkkelen ennå.",
+      "elapsedMs": 4251,
+      "source": "ai",
+      "reply": {
+        "revision": 0,
+        "runId": "ec86fe52-b43e-4cf6-b062-c5880dd4d3c3",
+        "requestId": "cb2f0dc8-09fc-4a4c-ba2f-132d995b1d84",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You would soak the old cloak, smother the wall torch, and leave the cloak covering it to darken the room.",
+          "assumption": "If successful, one jug measure would soak the cloak and the wet cloak would extinguish and remain attached over the torch; later attempts to get past Gary would benefit from darkness.",
+          "reason": "The jug and cloak are accessible, and a wet cloth can physically smother the existing flame without involving Gary.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "pour",
+              "target": "cloth",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "water-jug"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "smother",
+              "target": "torch",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "cloth"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "One measure from Water jug soaks Old cloak and extinguishes any flame on it. 1 measures remain.",
+          "Old cloak covers and extinguishes Wall torch. The cloth stays attached until you remove it.",
+          "The last flame is out. Darkness now helps you get past Gary."
+        ],
+        "failureChanges": [
+          "The attempt fails. Gary becomes more suspicious. None of your proposed changes happen; time still passes."
+        ],
+        "chance": 100
+      },
+      "appliedSuccessBranch": true,
+      "turn": 1,
+      "won": false,
+      "things": [
+        {
+          "id": "water-jug",
+          "name": "Water jug",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "water": 1,
+          "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here."
+        },
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "entry",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable",
+            "wet"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would soak the old cloak, smother the wall torch, and leave the cloak covering it to darken the room. Succeeded. One measure from Water jug soaks Old cloak and extinguishes any flame on it. 1 measures remain. Old cloak covers and extinguishes Wall torch. The cloth stays attached until you remove it. The last flame is out. Darkness now helps you get past Gary."
+      ],
+      "agreements": [],
+      "garyPermission": false,
+      "conditions": {
+        "dark": true,
+        "smoke": false,
+        "fires": [],
+        "braced": false,
+        "water": 1
+      },
+      "attachments": [
+        {
+          "material": "cloth",
+          "target": "torch",
+          "mode": "smother"
+        }
+      ],
+      "lastSound": null,
+      "save": {
+        "version": 3,
+        "runId": "ec86fe52-b43e-4cf6-b062-c5880dd4d3c3",
+        "base": null,
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "You would soak the old cloak, smother the wall torch, and leave the cloak covering it to darken the room.",
+              "assumption": "If successful, one jug measure would soak the cloak and the wet cloak would extinguish and remain attached over the torch; later attempts to get past Gary would benefit from darkness.",
+              "reason": "The jug and cloak are accessible, and a wet cloth can physically smother the existing flame without involving Gary.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "pour",
+                  "target": "cloth",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "water-jug"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "smother",
+                  "target": "torch",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "cloth"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0
+          }
+        ]
+      }
+    }
+  ]
+}

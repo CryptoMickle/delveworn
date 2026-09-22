@@ -1,0 +1,11 @@
+PASS: 10 real proposals across 4 linked sequences. Finite water, reserved cloth, darkness 70%, sound location/expiry, brace/removal, smoke 75% and automatic burnout all verified. Fixed successful rolls only; not a probability measurement.
+wet-cloak-darkness 7436 ms 100 percent 1 turns
+use-darkness 8304 ms 70 percent 2 turns
+muffle-and-carry 6160 ms 100 percent 1 turns
+unwrap-and-ring 6735 ms 80 percent 2 turns
+use-distraction 6971 ms 80 percent 3 turns
+prop-gate 9948 ms 55 percent 1 turns
+remove-support 10376 ms 100 percent 2 turns
+smoke-preparation 6376 ms 100 percent 1 turns
+watch-fire 7248 ms 100 percent 2 turns
+smoke-followup 6297 ms 75 percent 3 turns

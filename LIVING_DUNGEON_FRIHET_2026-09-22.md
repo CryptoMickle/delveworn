@@ -47,8 +47,13 @@ Kontrollert med 491 enhetstester, 22 PC/iPhone-scenarier og to sammenhengende fo
 
 Neste prioritet er flere kreative bruksmåter for gjenstander og synlige reaksjoner i rommet. Deretter bør ting, avtaler og vitner følge spilleren gjennom flere rom i en ny ekspedisjonsversjon. Behold friheten til å prøve og også til å svikte; konsekvensene skal følge det spilleren faktisk gjorde.
 
-## Neste leveranse: ting påvirker rommet
+## Publisert: ting påvirker rommet
 
-Versjon 3 er implementert og under sluttkontroll: endelig vannmengde, våt kappe som slukker lys, flyttbar og dempet bjelle, avledning som flytter Gary, fysisk støtte som holder porten åpen, og røyk som gir dekning mens materialet brenner. Lys, røyk, støtte og lyd vises i rommet. Materialer kan ikke brukes to steder samtidig; tid og reaksjoner inngår også i forhåndsvisningen av mislykkede forsøk.
+Versjon 3 er publisert som kode `3212290`: endelig vannmengde, våt kappe som slukker lys, flyttbar og dempet bjelle, avledning som flytter Gary, fysisk støtte som holder porten åpen, og røyk som gir dekning mens materialet brenner. Lys, røyk, støtte og lyd vises i rommet. Materialer kan ikke brukes to steder samtidig; tid og reaksjoner inngår også i forhåndsvisningen av mislykkede forsøk.
 
 Gamle frispillhistorier beholdes med sine opprinnelige regler og gjenstander. Ingen vannkrukke legges automatisk inn i et rom som allerede finnes. Nytt frispill starter med to mål vann. Publiseringsstatus og bevis føres i [kontrolljournal for materialer](audit/living-dungeon-2026-09-22/materials/verification.md).
+
+
+Sluttkontroll: 501 enhetstester, 34 PC/iPhone-scenarier og ti ekte AI-forespørsler i fire sammenhengende forløp. En ekstra direkte AI-kontroll på delveworn.app bestod etter publisering. Virkelige modellprøver avdekket to misforståelser før publisering: mørke endret ikke grunnrisikoen for å stjele fra Gary, og naturlig utbrenning skulle ikke legges inn som spillerens slukkehandling. Begge er rettet i instruksjonene og kontrollert i nye forløp. Modellprøvene bruker faste suksessutfall og beviser konkrete samspill, ikke at alle tenkelige ideer tolkes riktig.
+
+Neste prioritet: flere rom der medbrakte ting, avtaler og reaksjoner følger spilleren videre. Den kreative retningen er nå hovedsporet. Kombinerbare egenskaper og forståelige konsekvenser må komme før flere isolerte forhåndsskrevne løsninger. Romgrafikken trenger også et eget kunstpass for nye gjenstander, som foreløpig har enkle markører/tegninger.
