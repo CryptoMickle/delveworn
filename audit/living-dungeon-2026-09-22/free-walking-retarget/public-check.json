@@ -1,0 +1,90 @@
+[
+  {
+    "name": "desktop",
+    "retargetFrom": {
+      "left": 40.96328125,
+      "top": 79.51006065676637,
+      "width": 17.66529017857143
+    },
+    "retargetStart": {
+      "offset": 0,
+      "easing": "linear",
+      "composite": "auto",
+      "zIndex": "795",
+      "left": "40.9633%",
+      "top": "79.5101%",
+      "width": "17.6653%",
+      "computedOffset": 0
+    },
+    "keyboardTarget": {
+      "left": 36.8,
+      "top": 81.39
+    },
+    "reached": [
+      {
+        "left": 50,
+        "top": 21.98
+      },
+      {
+        "left": 6.92,
+        "top": 59.96
+      },
+      {
+        "left": 92.97,
+        "top": 74.85
+      },
+      {
+        "left": 50,
+        "top": 87.9
+      }
+    ],
+    "reloadPreserved": true,
+    "turn": 0,
+    "aiRequests": 0,
+    "errors": []
+  },
+  {
+    "name": "iphone",
+    "retargetFrom": {
+      "left": 40.87467783505155,
+      "top": 79.4727233676976,
+      "width": 17.662693298969074
+    },
+    "retargetStart": {
+      "composite": "auto",
+      "easing": "linear",
+      "offset": 0,
+      "computedOffset": 0,
+      "zIndex": "795",
+      "top": "79.472723%",
+      "left": "40.874678%",
+      "width": "17.662693%"
+    },
+    "keyboardTarget": {
+      "left": 36.72,
+      "top": 81.38
+    },
+    "reached": [
+      {
+        "left": 50,
+        "top": 21.69
+      },
+      {
+        "left": 6.96,
+        "top": 59.83
+      },
+      {
+        "left": 92.78,
+        "top": 74.95
+      },
+      {
+        "left": 50,
+        "top": 87.67
+      }
+    ],
+    "reloadPreserved": true,
+    "turn": 0,
+    "aiRequests": 0,
+    "errors": []
+  }
+]
