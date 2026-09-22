@@ -8,6 +8,7 @@ Only CSS changed. Room geometry, rules, AI, storage and saved expeditions are un
 
 - 14 existing browser checks passed across desktop Chromium and small iPhone WebKit: complete journey, separate learning save, original-save preservation, report consequences, late AI responses, damaged/cross-tab saves, and correct tutorial inspection.
 - After adjusting the phone labels, the complete journey check passed again on both browsers (2 checks).
+- The first public check revealed the flex parent could shrink the page before a character was inspected. Explicit page width fixes that; the full journey passed again on both browsers (browser-width.log, 2 checks).
 - Visually reviewed desktop and phone rooms and the earlier tutorial. Phone labels remain separate; no horizontal page overflow in the browser checks.
 - Evidence: browser-local.log, browser-final.log, desktop-room.png and mobile-room.png.
 
