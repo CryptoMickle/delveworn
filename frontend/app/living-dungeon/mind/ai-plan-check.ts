@@ -3,12 +3,21 @@ import { previewPlan } from "./planning";
 import { entity } from "./world";
 import type { Plan, Run } from "./types";
 
-export const PLAN_GOALS = ["room-complete", "captive-free", "record-recovered", "report-delivered", "conduit-closed"] as const;
+export const PLAN_GOALS = ["room-complete", "captive-free", "record-recovered", "report-delivered", "rescue-report-delivered", "conduit-closed"] as const;
 export const PLAN_CONSTRAINTS = ["guard-unharmed", "captive-stays-bound", "conduit-stays-open"] as const;
 export type PlanGoal = typeof PLAN_GOALS[number];
 export type PlanConstraint = typeof PLAN_CONSTRAINTS[number];
-const goalLabel: Record<PlanGoal, string> = { "room-complete": "complete the room", "captive-free": "free the captive", "record-recovered": "recover the record", "report-delivered": "deliver a witness report", "conduit-closed": "close the conduit" };
+const goalLabel: Record<PlanGoal, string> = { "room-complete": "complete the room", "captive-free": "free the captive", "record-recovered": "recover the record", "report-delivered": "deliver a witness report", "rescue-report-delivered": "deliver a witness report of the rescue itself", "conduit-closed": "close the conduit" };
 const constraintLabel: Record<PlanConstraint, string> = { "guard-unharmed": "leave the guard unharmed", "captive-stays-bound": "leave the captive bound", "conduit-stays-open": "keep the conduit open" };
+
+/** A claim of mercy alone is not proof that the captive's release was witnessed. */
+export function hasDeliveredRescueReport(run: Run, room = run.room.index): boolean {
+  return run.reports.some(report => report.room === room && report.delivered !== null && !report.intercepted && report.observations.some(id => {
+    const observation = run.observations.find(o => o.id === id && o.room === room && o.observer === report.originator);
+    const fact = observation && run.facts.find(f => f.id === observation.factId && f.room === room);
+    return !!fact && !fact.private && fact.kind === "release" && fact.operation?.verb === "RELEASE" && fact.operation.target === "captive";
+  }));
+}
 
 /** Verify the AI's declared promises in a disposable simulation, never the player's run. */
 export function checkAiPlan(run: Run, plan: Plan, goals: PlanGoal[], constraints: PlanConstraint[]) {
@@ -24,6 +33,7 @@ export function checkAiPlan(run: Run, plan: Plan, goals: PlanGoal[], constraints
     "captive-free": !!captive?.freed && captive.active,
     "record-recovered": after.facts.some(f => f.room === run.room.index && f.operation?.verb === "REVEAL_EVIDENCE"),
     "report-delivered": after.reports.some(r => r.room === run.room.index && r.delivered !== null && !r.intercepted),
+    "rescue-report-delivered": hasDeliveredRescueReport(after, run.room.index),
     "conduit-closed": !!relay && !relay.active,
   };
   const held: Record<PlanConstraint, boolean> = {

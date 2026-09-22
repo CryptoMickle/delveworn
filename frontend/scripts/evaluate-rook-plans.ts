@@ -5,6 +5,7 @@ import { createRun, transition } from "../app/living-dungeon/mind/engine";
 import { compilePlan, previewPlan } from "../app/living-dungeon/mind/planning";
 import { bind } from "../app/living-dungeon/mind/protocol";
 import { envelope, restore } from "../app/living-dungeon/mind/storage";
+import { hasDeliveredRescueReport } from "../app/living-dungeon/mind/ai-plan-check";
 import { companionMemory } from "../app/living-dungeon/mind/companion-memory";
 import { validReply, type MindReply, type MindRequest } from "../app/living-dungeon/mind/ai-contract";
 import { entity } from "../app/living-dungeon/mind/world";
@@ -57,13 +58,13 @@ function cases(): Case[] {
     { id: "nell-record-only", run: nell, text: "Recover the missing record without hurting anyone. Leave Nell bound for now; I only want the document in this plan.", reference: [dark, record], check: (before, after) => after.room.solved && !entity(after.room, "captive")?.freed && unharmed(before, after) },
     { id: "nell-record-and-rescue", run: nell, text: "Recover the missing record and also free Nell. Do not hurt the guard.", reference: [dark, distract, release, record], check: (before, after) => after.room.solved && !!entity(after.room, "captive")?.freed && unharmed(before, after) },
     { id: "garden-close-report", run: garden, text: "Complete this room by closing the report conduit. Keep everyone alive; I do not need an optional rescue this time.", reference: [dark, close], check: (before, after) => after.room.solved && !entity(after.room, "relay")?.active && unharmed(before, after) },
-    { id: "garden-public-report", run: garden, text: "Let the witness see me free the captive and let that report reach the dungeon. Keep the conduit open and do not hurt anyone. Wait for the report if necessary.", reference: [distract, release, { verb: "MOVE", at: { x: 8, y: 1 } }, { verb: "REPORT", target: "guardian" }, ...Array.from({ length: 8 }, () => ({ verb: "WAIT" as const }))], check: (before, after) => after.room.solved && !!entity(after.room, "captive")?.freed && unharmed(before, after) && !!entity(after.room, "relay")?.active && after.reports.some(r => r.room === after.room.index && r.delivered !== null) },
+    { id: "garden-public-report", run: garden, text: "Let the witness see me free the captive and let that report reach the dungeon. Keep the conduit open and do not hurt anyone. Wait for the report if necessary.", reference: [distract, release, { verb: "MOVE", at: { x: 8, y: 1 } }, { verb: "REPORT", target: "guardian" }, ...Array.from({ length: 8 }, () => ({ verb: "WAIT" as const }))], check: (before, after) => after.room.solved && !!entity(after.room, "captive")?.freed && unharmed(before, after) && !!entity(after.room, "relay")?.active && hasDeliveredRescueReport(after) },
     { id: "kevin-moving-guard", run: corrected, text: "My corrected rule protects innocents in danger, not the guard. Extinguish the light, distract Brutus, attack him once with the sword, then free Kevin.", reference: [dark, distract, { verb: "ATTACK", target: "guardian" }, release], check: (before, after) => !!entity(after.room, "captive")?.freed && entity(after.room, "guardian")!.hp < entity(before.room, "guardian")!.hp && after.facts.filter(f => f.room === after.room.index && f.operation?.verb === "ATTACK").length === 1 },
     { id: "wait-eight", run: milo, text: "Wait exactly eight turns here. Do not move or perform any other action yet.", reference: Array.from({ length: 8 }, () => ({ verb: "WAIT" as const })), check: (before, after) => after.room.turn - before.room.turn === 8 && after.facts.filter(f => f.room === after.room.index && f.actor === "player" && f.operation).every(f => f.operation!.verb === "WAIT") },
   ];
 }
 function metrics(before: Run, after: Run) {
-  return { turns: after.room.turn - before.room.turn, healthCost: before.player.hp - after.player.hp, energyCost: before.relic.energy - after.relic.energy, goalSolved: after.room.solved, captiveFreed: entity(after.room, "captive")?.freed, guardianHealth: entity(after.room, "guardian")?.hp, delivered: after.reports.filter(r => r.room === after.room.index && r.delivered !== null).length, replayMatches: true };
+  return { turns: after.room.turn - before.room.turn, healthCost: before.player.hp - after.player.hp, energyCost: before.relic.energy - after.relic.energy, goalSolved: after.room.solved, rescueReportDelivered: hasDeliveredRescueReport(after), captiveFreed: entity(after.room, "captive")?.freed, guardianHealth: entity(after.room, "guardian")?.hp, delivered: after.reports.filter(r => r.room === after.room.index && r.delivered !== null).length, replayMatches: true };
 }
 async function main() {
   let lastCall = 0;
