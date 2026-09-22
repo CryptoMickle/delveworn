@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { getEnemyArt } from "../../dungeon/scene";
+import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
 import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_SPRITE, RookSprite } from "../mind/art";
 import { here, roomConditions, type Thing, type World } from "./engine";
 import { ROOMS } from "./rooms";
@@ -11,10 +12,15 @@ import styles from "./journey.module.css";
 import { walkDuration, type Point } from "./navigation";
 export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisabled = false, compact = false }: { compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point) => Point[] | null; walkingDisabled?: boolean }) {
   const player = useRef<HTMLButtonElement>(null), animation = useRef<Animation | null>(null);
+  const directionFrame = useRef<number | null>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
-  const [facing, setFacing] = useState<"north" | "south">("north");
+  const [heading, setHeading] = useState<{ facing: Facing; orientation: Orientation }>({ facing: "right", orientation: "north" });
   const [destination, setDestination] = useState<Point | null>(null), [walkHint, setWalkHint] = useState("");
-  useEffect(() => () => { animation.current?.cancel(); animation.current = null; }, [world.room, world.turn]);
+  useEffect(() => () => {
+    animation.current?.cancel(); animation.current = null;
+    if (directionFrame.current !== null) cancelAnimationFrame(directionFrame.current);
+    directionFrame.current = null;
+  }, [world.room, world.turn, walkingDisabled]);
   const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
   const layout = roomLayout(world);
   function go(point: Point) {
@@ -22,15 +28,40 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
     const target = { left: Math.round(point.left * 100) / 100, top: Math.round(point.top * 100) / 100 };
     const route = onWalk(target);
     if (!route) { setWalkHint("Choose a clear spot on the floor."); return; }
-    setFacing(target.top > route[0].top ? "south" : "north");
+    // Face each leg of the actual route, including detours and horizontal walks.
+    // Reuse Delveworn's direction rules: a stationary axis keeps its last facing.
+    let previous = heading;
+    const headings = route.slice(1).map((p, i) => {
+      const from = { x: route[i].left, y: route[i].top }, to = { x: p.left, y: p.top };
+      previous = { facing: movementFacing(from, to, previous.facing), orientation: movementOrientation(from, to, previous.orientation) };
+      return previous;
+    });
+    setHeading(headings[0]);
     setDestination(target); setWalkHint("Walking · no turn spent.");
-    const finish = () => { animation.current = null; setDestination(null); setWalkHint("You moved. Walking is free; actions still take a turn."); };
-    if (!player.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finish(); return; }
+    const finish = () => {
+      if (directionFrame.current !== null) cancelAnimationFrame(directionFrame.current);
+      directionFrame.current = null; animation.current = null;
+      setDestination(null); setWalkHint("You moved. Walking is free; actions still take a turn.");
+    };
+    if (!player.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setHeading(headings.at(-1)!); finish(); return; }
     const lengths = [0];
     route.slice(1).forEach((p, i) => lengths.push(lengths[i] + Math.hypot(p.left - route[i].left, (p.top - route[i].top) * .667)));
-    const motion = player.current.animate(route.map((p, i) => ({ left: `${p.left}%`, top: `${p.top}%`, zIndex: String(Math.round(p.top * 10)), offset: lengths[i] / lengths.at(-1)! })), { duration: walkDuration(route), easing: "linear" });
+    const offsets = lengths.map(length => length / lengths.at(-1)!), duration = walkDuration(route);
+    const motion = player.current.animate(route.map((p, i) => ({ left: `${p.left}%`, top: `${p.top}%`, zIndex: String(Math.round(p.top * 10)), offset: offsets[i] })), { duration, easing: "linear" });
     animation.current = motion;
-    motion.onfinish = finish; motion.oncancel = finish;
+    let segment = 0;
+    const faceMovement = () => {
+      if (animation.current !== motion) return;
+      // Read the movement clock so pauses, background tabs and dropped frames
+      // cannot leave the artwork facing an earlier leg of the route.
+      const progress = Number(motion.currentTime ?? 0) / duration;
+      let next = 0;
+      while (next < headings.length - 1 && progress >= offsets[next + 1]) next++;
+      if (next !== segment) { segment = next; setHeading(headings[next]); }
+      directionFrame.current = requestAnimationFrame(faceMovement);
+    };
+    directionFrame.current = requestAnimationFrame(faceMovement);
+    motion.onfinish = () => { setHeading(headings.at(-1)!); finish(); }; motion.oncancel = finish;
   }
   const remaining = Math.min(...things.filter(t => conditions.fires.includes(t.id)).map(t => Math.max(0, (t.litAt ?? world.turn) + 2 - world.turn)));
   const renderProp = (t: Thing, benchIndex?: number) => {
@@ -69,7 +100,7 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
         <span className={styles.zoneTable}>WORKSPACE</span>
       </div>
       {layout.people.map(t => { const spot = layout.pointFor(t.id); return <button key={t.id} ref={t.id === "player" ? player : undefined} data-walking={t.id === "player" && !!destination || undefined} className={styles.figure} style={{ ...sceneSize(CHARACTER_SCALE[t.id as SceneCharacter]), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
-        <CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? facing : "north"} walking={t.id === "player" && !!destination} />{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{shortName(t)}</b><small>{t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
+        <CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? heading.orientation : "north"} facing={t.id === "player" ? heading.facing : "right"} walking={t.id === "player" && !!destination} />{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{shortName(t)}</b><small>{t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
       </button>; })}
       <span className={styles.zoneEntry}>ENTRANCE</span>
       {destination && <span className={styles.walkMarker} style={{ left: `${destination.left}%`, top: `${destination.top}%` }} aria-hidden="true" />}

@@ -23,11 +23,11 @@ export const WITNESS_SPRITE = "/characters/witness-scribe-v1.png";
 export const LAST_WITNESS_SPRITE = "/characters/last-witness-v1.png";
 
 /** Tight silhouette windows keep padding in the source art out of world scale. */
-export function CastSprite({ character, orientation = "north", walking = false }: { character: SceneCharacter; orientation?: "north" | "south"; walking?: boolean }) {
+export function CastSprite({ character, orientation = "north", walking = false, facing = "right" }: { character: SceneCharacter; orientation?: "north" | "south"; walking?: boolean; facing?: "left" | "right" }) {
   if (character === "gary") return <EnemySprite type={1} room={1} />;
   if (character === "echo") return <EnemySprite type={3} room={31} />;
   if (character === "kevin") return <MerchantSprite />;
-  if (character === "player") return <svg viewBox={orientation === "north" ? "140 90 1060 1080" : "175 65 1030 1110"} aria-hidden="true"><svg width="1230" height="1278" style={{ width: 1230, height: 1278 }}><AvatarSprite orientation={orientation} walking={walking} /></svg></svg>;
+  if (character === "player") return <svg viewBox={orientation === "north" ? "140 90 1060 1080" : "175 65 1030 1110"} style={{ transform: facing === "left" ? "scaleX(-1)" : undefined, transformOrigin: "50% 50%" }} data-avatar-facing={facing} aria-hidden="true"><svg width="1230" height="1278" style={{ width: 1230, height: 1278 }}><AvatarSprite orientation={orientation} walking={walking} /></svg></svg>;
   const source = { milo: [MILO_SPRITE, "190 20 850 1210"], nell: [NELL_SPRITE, "275 0 700 1245"], witness: [WITNESS_SPRITE, "315 0 590 1245"], "last-witness": [LAST_WITNESS_SPRITE, "355 0 550 1240"] }[character];
   return <svg viewBox={source[1]} aria-hidden="true"><image href={source[0]} width="1254" height="1254" data-character={character} /></svg>;
 }
