@@ -8,7 +8,7 @@ import { compilePlan, suggestions } from "./planning";
 import { currentBinding, isOperation } from "./protocol";
 import { restore, MAX_JOURNAL } from "./storage";
 import { OPS, type Operation, type Run } from "./types";
-import { AI_TEXT_LIMIT, AI_SERVER_TIMEOUT_MS, AI_MAX_BODY_BYTES, type MindReply, type MindRequest, type SemanticOutput } from "./ai-contract";
+import { AI_TEXT_LIMIT, AI_SERVER_TIMEOUT_MS, AI_MAX_BODY_BYTES, type AiAttemptDiagnostic, type MindReply, type MindRequest, type SemanticOutput } from "./ai-contract";
 import { getLivingDungeonAiAuthorizer } from "../ai-rate-limit.server";
 
 const MAX_BODY = AI_MAX_BODY_BYTES;
@@ -112,6 +112,15 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeoutMs = providerTimeout(options.timeoutMs ?? env.LIVING_DUNGEON_AI_TIMEOUT_MS);
+  const started = performance.now();
+  const attempts: AiAttemptDiagnostic[] = [];
+  let active: { attempt: number; stage: AiAttemptDiagnostic["stage"]; started: number } | undefined;
+  const finishAttempt = (outcome: AiAttemptDiagnostic["outcome"]) => {
+    if (!active) return;
+    attempts.push({ attempt: active.attempt, stage: active.stage, elapsedMs: Math.round(performance.now() - active.started), outcome });
+    active = undefined;
+  };
+  const diagnosed = (reply: MindReply): MindReply => ({ ...reply, diagnostics: { elapsedMs: Math.round(performance.now() - started), attempts: attempts.map(a => ({ ...a })) } });
   try {
     const provider = (async () => {
       let repair: { previous: SemanticOutput; feedback: ReturnType<typeof checkAiPlan> } | undefined;
@@ -123,9 +132,11 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
           if (allowed !== "allowed") return fallback(request, run, allowed);
           if (controller.signal.aborted) throw new Error("timeout");
         }
+        active = { attempt: attempt + 1, stage: "generation", started: performance.now() };
         const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ model, store: false, instructions: INSTRUCTIONS, input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ task: request.task, playerText: request.task === "director" ? "" : request.text, ...context, ...(repair ? { repair } : {}) }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "mind_beneath_intent", strict: true, schema: schema(run, request.task) } }, max_output_tokens: 900 }) });
         if (!response.ok) throw new Error("provider");
         const raw = await boundedText(response.body, MAX_PROVIDER_BODY);
+        if (controller.signal.aborted) throw new Error("timeout");
         const data = JSON.parse(raw);
         if (data.status && data.status !== "completed") throw new Error("incomplete");
         const text = data.output_text ?? data.output?.filter((m: { type: string }) => m.type === "message").flatMap((m: { content: { type: string; text: string }[] }) => m.content.filter(c => c.type === "output_text").map(c => c.text)).join("");
@@ -136,12 +147,15 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
         usageOutput += Number(data.usage?.output_tokens ?? 0) || 0;
         // The repair cannot pass by quietly dropping a promise or preservation requirement.
         if (repair) { semantic.goals = repair.previous.goals; semantic.constraints = repair.previous.constraints; }
+        if (active) active.stage = "validation";
         const result = materialize(semantic, request, run);
         if (!result.ok) {
+          finishAttempt(result.reason === "clarification" ? "clarification" : result.feedback?.unmet.length ? "goal-unmet" : result.feedback?.violated.length ? "constraint-violated" : result.feedback ? "illegal-plan" : "unusable");
           if (attempt === 0 && request.task === "plan" && result.feedback) { repair = { previous: semantic, feedback: result.feedback }; continue; }
           return fallback(request, run, result.reason, result.explanation);
         }
         if (controller.signal.aborted) throw new Error("timeout");
+        finishAttempt("accepted");
         if (cache.size >= 128) cache.delete(cache.keys().next().value!);
         cache.set(key, { expires: now() + 300_000, result: semantic });
         const input = usageInput, output = usageOutput;
@@ -149,8 +163,12 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
       }
       return fallback(request, run, "unusable");
     })();
-    return await Promise.race([provider, new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error("timeout")); }, timeoutMs); })]);
-  } catch (error) { return fallback(request, run, error instanceof Error && ["timeout", "unusable"].includes(error.message) ? error.message : "provider"); }
+    return diagnosed(await Promise.race([provider, new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error("timeout")); }, timeoutMs); })]));
+  } catch (error) {
+    const failure = controller.signal.aborted ? "timeout" : error instanceof Error ? error.message : "provider";
+    finishAttempt(failure === "timeout" ? "timeout" : failure === "incomplete" ? "incomplete" : failure === "too_large" ? "too-large" : error instanceof SyntaxError || failure === "schema" ? "invalid-output" : "provider-error");
+    return diagnosed(fallback(request, run, ["timeout", "unusable"].includes(failure) ? failure : "provider"));
+  }
   finally { if (timer) clearTimeout(timer); }
 }
 async function boundedText(body: ReadableStream<Uint8Array> | null, max: number): Promise<string> {

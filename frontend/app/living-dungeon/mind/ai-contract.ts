@@ -5,7 +5,10 @@ import { currentBinding, isOperation } from "./protocol";
 import type { Binding, Family, Operation, Plan, PrincipleId, Run, SaveEnvelope, Scope } from "./types";
 
 export type MindRequest = { task: "plan" | "teach" | "reflect" | "director"; text: string; binding: Binding; save: SaveEnvelope };
-export type MindReply = { source: "ai" | "cache" | "fallback"; binding: Binding; plan: Plan | null; teaching: { principle: PrincipleId; scope: Scope } | null; family: Family | null; line: string; reason: string | null; usage: { model: string; input: number; output: number } | null };
+export type AiAttemptDiagnostic = { attempt: number; stage: "generation" | "validation"; elapsedMs: number; outcome: "accepted" | "goal-unmet" | "constraint-violated" | "illegal-plan" | "clarification" | "unusable" | "timeout" | "incomplete" | "invalid-output" | "too-large" | "provider-error" };
+/** Bounded, text-free request diagnostics. Never persisted in expedition saves. */
+export type AiDiagnostics = { elapsedMs: number; attempts: AiAttemptDiagnostic[] };
+export type MindReply = { diagnostics?: AiDiagnostics; source: "ai" | "cache" | "fallback"; binding: Binding; plan: Plan | null; teaching: { principle: PrincipleId; scope: Scope } | null; family: Family | null; line: string; reason: string | null; usage: { model: string; input: number; output: number } | null };
 export const AI_TEXT_LIMIT = 400;
 export const AI_SESSION_LIMIT = 40;
 export const AI_MAX_BODY_BYTES = MAX_SAVE_BYTES + 8192;

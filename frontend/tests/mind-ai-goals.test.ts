@@ -104,3 +104,41 @@ test("compact waiting cannot exceed the existing action budget or repeat attacks
   assert.equal(reply.source, "fallback"); assert.equal(reply.reason, "unusable");
   assert.match(reply.line, /more than 16 actions/);
 });
+
+test("text-free diagnostics distinguish first generation, repair and its timeout", async () => {
+  for (const repair of [false, true]) {
+    mindAiInternals.clearCache(); let calls = 0;
+    const reply = await interpretMind(request, run, http, { env, timeoutMs: 100, authorize: async () => "allowed", fetchImpl: async () => repair && calls++ === 0 ? provider(incomplete) : new Promise<Response>(() => {}) });
+    assert.equal(reply.reason, "timeout");
+    assert.deepEqual(reply.diagnostics?.attempts.map(a => [a.attempt, a.stage, a.outcome]), repair ? [[1, "validation", "goal-unmet"], [2, "generation", "timeout"]] : [[1, "generation", "timeout"]]);
+    assert.ok(reply.diagnostics!.elapsedMs >= 90);
+    for (const attempt of reply.diagnostics!.attempts) {
+      assert.deepEqual(Object.keys(attempt).sort(), ["attempt", "elapsedMs", "outcome", "stage"]);
+      assert.ok(Number.isFinite(attempt.elapsedMs) && attempt.elapsedMs >= 0);
+    }
+    assert.doesNotMatch(JSON.stringify(reply.diagnostics), /Milo|Gary|test-key|goals|g1|goal-check/);
+  }
+});
+
+test("diagnostics classify provider failures without exposing provider error text", async () => {
+  for (const [response, outcome] of [
+    [Response.json({ status: "incomplete", privateError: "SENSITIVE" }), "incomplete"],
+    [new Response("SENSITIVE", { status: 500 }), "provider-error"],
+    [Response.json({ output_text: "SENSITIVE" }), "invalid-output"],
+    [new Response("SENSITIVE".repeat(4000)), "too-large"],
+  ] as const) {
+    mindAiInternals.clearCache();
+    const reply = await interpretMind(request, run, http, { env, authorize: async () => "allowed", fetchImpl: async () => response });
+    assert.equal(reply.diagnostics?.attempts[0].outcome, outcome);
+    assert.doesNotMatch(JSON.stringify(reply), /SENSITIVE/);
+  }
+});
+
+test("successful repair reports both attempts; cached replies do not repeat stale timings", async () => {
+  mindAiInternals.clearCache(); let calls = 0;
+  const options = { env, authorize: async () => "allowed" as const, fetchImpl: async () => provider(calls++ === 0 ? incomplete : success) };
+  const first = await interpretMind(request, run, http, options);
+  assert.deepEqual(first.diagnostics?.attempts.map(a => a.outcome), ["goal-unmet", "accepted"]);
+  const cached = await interpretMind(request, run, http, options);
+  assert.equal(cached.source, "cache"); assert.equal(cached.diagnostics, undefined);
+});
