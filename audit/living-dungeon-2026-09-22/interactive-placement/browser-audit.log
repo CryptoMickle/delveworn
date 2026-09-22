@@ -1,0 +1,25 @@
+
+Running 16 tests using 1 worker
+
+(node:63757) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:27:34 › all scene targets and all belongings can be inspected in room 1 (1.9s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:27:34 › all scene targets and all belongings can be inspected in room 2 (1.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:27:34 › all scene targets and all belongings can be inspected in room 3 (1.6s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:27:34 › all scene targets and all belongings can be inspected in room 4 (1.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:61 › three people stay selectable together at entry (1.2s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:61 › three people stay selectable together at table (1.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:61 › three people stay selectable together at gate (1.2s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:43:5 › moved belongings, constructions, attached support and sound stay with their locations (1.6s)
+(node:63826) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:27:34 › all scene targets and all belongings can be inspected in room 1 (2.4s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:27:34 › all scene targets and all belongings can be inspected in room 2 (1.8s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:27:34 › all scene targets and all belongings can be inspected in room 3 (2.1s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:27:34 › all scene targets and all belongings can be inspected in room 4 (2.0s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:61 › three people stay selectable together at entry (1.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:61 › three people stay selectable together at table (1.5s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:61 › three people stay selectable together at gate (1.4s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:43:5 › moved belongings, constructions, attached support and sound stay with their locations (1.8s)
+
+  16 passed (28.7s)

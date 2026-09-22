@@ -67,6 +67,7 @@ test("stopping a queued report and extinguishing a flame are reflected in the ro
  await expect(page.getByRole("region",{name:"What Echo knows"})).toContainText("Pending · 2 turns");
  await ask(page,"Close the conduit and pour water on the torch.");await act(page);
  await expect(page.getByRole("region",{name:"What Echo knows"})).toContainText("Stopped");
+ await expect(page.getByRole("button",{name:"Inspect Report conduit",exact:true})).toContainText("STOPPED");
  await expect(torch).toContainText("UNLIT");await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-unlit-v1.webp");
  await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","unlit");
  await expect(page.getByText("Now: Back wall · wooden, wet",{exact:true})).toBeVisible();

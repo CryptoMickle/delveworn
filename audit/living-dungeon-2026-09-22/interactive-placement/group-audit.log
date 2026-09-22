@@ -1,0 +1,111 @@
+
+Running 18 tests using 1 worker
+
+(node:64461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at entry with kevin (1.5s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with kevin (1.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at gate with kevin (1.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at entry with witness (1.5s)
+  ✘   5 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with witness (11.2s)
+(node:64486) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at gate with witness (1.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at entry with echo (1.3s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with echo (1.4s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at gate with echo (1.4s)
+(node:64509) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at entry with kevin (2.1s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with kevin (1.6s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at gate with kevin (1.3s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at entry with witness (1.5s)
+  ✘  14 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with witness (11.5s)
+(node:64545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at gate with witness (2.1s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at entry with echo (1.6s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with echo (1.6s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at gate with echo (1.7s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with witness
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Milo Wrongturn', exact: true, level: 3 })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Milo Wrongturn', exact: true, level: 3 }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Milo Wrongturn', exact: true, level: 3 })
+
+
+      22 |     // Use the actual centre, so an overlapping invisible target cannot silently select a neighbour.
+      23 |     await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+    > 24 |     await expect(page.getByRole("heading", {name,exact:true,level:3})).toBeVisible();
+         |                                                                        ^
+      25 |   }
+      26 | }
+      27 | for(const room of [0,1,2,3]) test(`all scene targets and all belongings can be inspected in room ${room+1}`, async({page},info)=>{
+        at inspectAll (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-placement.spec.ts:24:72)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-placement.spec.ts:40:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/interactive-placement/group-audit/journey-placement-three-pe-ce607-ether-at-table-with-witness-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/interactive-placement/group-audit/journey-placement-three-pe-ce607-ether-at-table-with-witness-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/interactive-placement/group-audit/journey-placement-three-pe-ce607-ether-at-table-with-witness-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/interactive-placement/group-audit/journey-placement-three-pe-ce607-ether-at-table-with-witness-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with witness
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Milo Wrongturn', exact: true, level: 3 })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Milo Wrongturn', exact: true, level: 3 }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Milo Wrongturn', exact: true, level: 3 })
+
+
+      22 |     // Use the actual centre, so an overlapping invisible target cannot silently select a neighbour.
+      23 |     await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+    > 24 |     await expect(page.getByRole("heading", {name,exact:true,level:3})).toBeVisible();
+         |                                                                        ^
+      25 |   }
+      26 | }
+      27 | for(const room of [0,1,2,3]) test(`all scene targets and all belongings can be inspected in room ${room+1}`, async({page},info)=>{
+        at inspectAll (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-placement.spec.ts:24:72)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-placement.spec.ts:40:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/interactive-placement/group-audit/journey-placement-three-pe-ce607-ether-at-table-with-witness-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/interactive-placement/group-audit/journey-placement-three-pe-ce607-ether-at-table-with-witness-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/interactive-placement/group-audit/journey-placement-three-pe-ce607-ether-at-table-with-witness-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/interactive-placement/group-audit/journey-placement-three-pe-ce607-ether-at-table-with-witness-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with witness
+    [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:37:130 › three people stay selectable together at table with witness
+  16 passed (50.8s)

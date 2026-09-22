@@ -1,0 +1,93 @@
+import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
+import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
+import { here, type Thing, type World } from "./engine";
+import { ROOMS } from "./rooms";
+
+export type Point = { left: number; top: number };
+export const EXIT_POSITION = { left: 88, top: 82 };
+export const CONDUIT_POSITION = { left: 77, top: 62 };
+export const BENCH_POSITION = { left: 56, top: 78 };
+const zones = ["entry", "table", "gate"];
+const preferred: Record<string, Record<string, Point>> = {
+  entry: { player: { left: 22, top: 80 }, milo: { left: 36, top: 84 }, npc: { left: 18, top: 51 } },
+  table: { player: { left: 28, top: 62 }, milo: { left: 80, top: 58 }, npc: { left: 57, top: 56 } },
+  gate: { player: { left: 87, top: 57 }, milo: { left: 76, top: 85 }, npc: { left: 66, top: 53 } },
+};
+type Box = { left: number; right: number; top: number; bottom: number };
+const overlaps = (a: Box, b: Box) => a.left < b.right + 1 && a.right > b.left - 1 && a.top < b.bottom + 1 && a.bottom > b.top - 1;
+const box = (p: Point, width: number, height: number, above = 0, below = 0): Box => ({ left: p.left - width / 2, right: p.left + width / 2, top: p.top - height - above, bottom: p.top + below });
+const inside = (b: Box) => b.left >= 3 && b.right <= 97 && b.top >= 2 && b.bottom <= 88;
+export const hasPaintedProp = (t: Thing) => t.water !== undefined || t.id === "bell";
+export const shortName = (t: Thing) => t.id === "milo" ? "Milo" : t.id === "kevin" ? "Kevin" : t.name;
+
+/** Presentation only: actual locations and the saved simulation are never changed. */
+export function roomLayout(world: World) {
+  const things = here(world), room = ROOMS[world.room];
+  const points = new Map<string, Point>([[room.torch, WALL_TORCH_POSITION], [room.door, EXIT_POSITION], ["conduit", CONDUIT_POSITION]]);
+  const people = things.filter(t => t.kind === "person");
+  const fixtures = [box(EXIT_POSITION, 13, 20, 0, 5)];
+  if (things.some(t => t.id === "conduit")) fixtures.push(box(CONDUIT_POSITION, 11, 24, 0, 5));
+  const occupied: Box[] = [];
+  const bodies: Box[] = [];
+  for (const t of [...people].sort((a, b) => CHARACTER_SCALE[b.id as SceneCharacter].height - CHARACTER_SCALE[a.id as SceneCharacter].height)) {
+    const size = CHARACTER_SCALE[t.id as SceneCharacter];
+    const start = preferred[t.place]?.[t.id === "player" || t.id === "milo" ? t.id : "npc"] ?? preferred.entry.player;
+    const candidates = [start];
+    for (const y of [start.top, 49, 62, 80, 84]) for (const x of [18, 28, 40, 55, 68, 87]) candidates.push({ left: x, top: y });
+    candidates.sort((a, b) => Math.abs(a.left - start.left) + Math.abs(a.top - start.top) - Math.abs(b.left - start.left) - Math.abs(b.top - start.top));
+    const bounds = (p: Point) => box(p, Math.max(size.height * size.aspect / 10, Math.min(30, Math.max(15, shortName(t).length * 1.9))), size.height / 6.67, 8);
+    const point = candidates.find(p => inside(bounds(p)) && !occupied.some(b => overlaps(bounds(p), b))
+      && !fixtures.some(b => overlaps(box(p, size.height * size.aspect / 10, size.height / 6.67), b))) ?? start;
+    points.set(t.id, point); occupied.push(bounds(point));
+    bodies.push(box(point, size.height * size.aspect / 10, size.height / 6.67));
+  }
+  // Small floor props can sit beside a figure without reserving the entire name caption.
+  const floorOccupied = [...bodies, ...fixtures];
+  floorOccupied.push(box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67, 7, 5));
+  const loose = things.filter(t => t.kind === "object" && zones.includes(t.place) && t.id !== room.torch && t.id !== room.door && t.id !== "conduit" && !world.attachments.some(a => a.material === t.id));
+  const bench = loose.filter(onWorkbench);
+  bench.forEach((t, i) => {
+    const x = [26, 60, 86][i];
+    if (x !== undefined) points.set(t.id, { left: BENCH_POSITION.left - WORKBENCH_WIDTH / 20 + x / 100 * WORKBENCH_WIDTH / 10, top: BENCH_POSITION.top - WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67 * (1 - (24 + i * 5) / 100) });
+  });
+  const floor = loose.filter(t => !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
+  const renderedFloor: Thing[] = [];
+  for (const t of floor) {
+    const columns = t.place === "entry" ? [8, 36, 24] : t.place === "gate" ? [76, 90, 65] : [38, 48, 60, 72];
+    const rows = t.place === "entry" ? [80, 62] : t.place === "gate" ? [85, 62, 46] : [48, 34];
+    // Keep each object in its real area; overflow stays inspectable in the list.
+    const candidates = columns.flatMap(left => rows.map(top => ({ left, top })));
+    const size = t.water !== undefined ? PROP_SCALE.jug : t.id === "bell" ? PROP_SCALE.bell : { height: 35, aspect: 1 };
+    const bounds = (p: Point) => box(p, Math.max(t.id.startsWith("made-") ? 12 : 8, size.height * size.aspect / 10), t.id.startsWith("made-") ? 14 : size.height / 6.67, 0, 6);
+    const point = candidates.find(p => inside(bounds(p)) && !floorOccupied.some(b => overlaps(bounds(p), b)));
+    if (point) { points.set(t.id, point); floorOccupied.push(bounds(point)); renderedFloor.push(t); }
+  }
+  const pointFor = (id: string, visited = new Set<string>()): Point => {
+    const known = points.get(id); if (known) return known;
+    if (visited.has(id)) return BENCH_POSITION;
+    visited.add(id);
+    const attachment = world.attachments.find(a => a.material === id);
+    if (attachment) return pointFor(attachment.target, visited);
+    const thing = things.find(t => t.id === id);
+    if (thing && !zones.includes(thing.place)) return pointFor(thing.place, visited);
+    return thing?.place === "entry" ? { left: 12, top: 78 } : thing?.place === "gate" ? EXIT_POSITION : BENCH_POSITION;
+  };
+  const placeFor = (id: string): string | undefined => {
+    const thing = things.find(t => t.id === id);
+    if (!thing) return undefined;
+    return zones.includes(thing.place) ? thing.place : things.find(t => t.id === thing.place)?.place;
+  };
+  // A sound belongs to where it happened, even if the source was moved afterwards.
+  const sound = world.lastSound;
+  const soundPoint = sound ? placeFor(sound.source) === sound.place ? pointFor(sound.source)
+    : sound.place === "entry" ? { left: 10, top: 76 } : sound.place === "gate" ? EXIT_POSITION : BENCH_POSITION : null;
+  return { soundPoint, people, bench: bench.slice(0, 3), floor: renderedFloor, omitted: floor.length - renderedFloor.length + Math.max(0, bench.length - 3), points, pointFor };
+}
+
+export function sceneLocation(world: World, thing: Thing): string {
+  const attached = world.attachments.find(a => a.material === thing.id);
+  if (attached) return `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}`;
+  if (thing.id === ROOMS[world.room].torch) return "Back wall";
+  const locations: Record<string, string> = { entry: "Entrance", table: "Workspace", gate: "Exit", player: "Your satchel" };
+  return locations[thing.place] ?? `Carried by ${world.things.find(t => t.id === thing.place)?.name ?? thing.place}`;
+}
