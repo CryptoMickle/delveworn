@@ -91,3 +91,8 @@ Romfordelingen er publisert på delveworn.app fra `8f179f1` og kontrollert på o
 Etter brukerens navnevalg er den nåværende feen omdøpt til Tilly i hovedspillet, mobilpaneler, læringsmodus, tutorial, tidligere spillmoduser, forsidelenker og sidetekster. AI-instruksjoner bruker Tilly og kjenner igjen Rook som det tidligere navnet i gamle minner og spillerens ord. Diktasjonens navnehjelp er oppdatert. Samme grafikk og personlighet er beholdt.
 
 Lagringsnøkler, versjoner, historiske scenarier og interne figur-ID-er er uendret. Eldre forfattertekst vises med Tilly gjennom presentasjonslaget; siterte spillernavn og selve lagringene skrives ikke om. Kontroller og publisering dokumenteres i `audit/living-dungeon-2026-09-22/tilly/README.md`.
+
+
+### Tilly i bevegelse
+
+Feen har fått rolig sveving, små sidebevegelser og lett rotasjon. Vingene beveger seg uavhengig av kropp og ansikt, med litt ulik rytme. Animasjonen bruker utsnitt av den eksisterende malte figuren; ingen nye bildefiler eller endringer i spillregler og lagringer. Felles figurvisning gir samme bevegelse i hovedrom, tutorial og eldre romvisninger. Enheter med redusert bevegelse viser en rolig, statisk fe. Kontrollbevis: `audit/living-dungeon-2026-09-22/tilly-motion/`.

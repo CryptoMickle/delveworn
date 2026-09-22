@@ -8,6 +8,7 @@ import { MerchantSprite } from "../../dungeon/merchant-art";
 import { entityName, guardianCast, isKevin, isMilo, isMiloEcho, isNell, KEVIN_NAME, MILO } from "./identities";
 import type { Entity, Family, Room, Verb } from "./types";
 import styles from "./mind.module.css";
+import fairyMotion from "./fairy-motion.module.css";
 import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
 
 export const MIND_ATLAS = "/living-dungeon/mind-atlas-v1.webp";
@@ -48,7 +49,27 @@ export function KevinPortrait() {
 }
 
 export function RookSprite({ x = -26, y = -36, size = 52 }: { x?: number; y?: number; size?: number }) {
-  return <image href={ROOK_SPRITE} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMid meet" data-companion="rook" role="img" aria-label="Tilly, your fairy companion" />;
+  const id = useId();
+  // Animate pieces of the same painting. Keep the face, hands and clothing steady
+  // inside the hover; only the exposed wings fold around their roots.
+  const leftWing = "M0 0H505L545 340 507 371 478 409 439 438 407 484 382 540 350 559 325 609 316 657 300 682H0Z";
+  const rightWing = "M1254 0H900V300L874 320 891 362 908 381 910 425 882 483 864 515 813 529 797 557 810 619 839 660 857 706 881 754 903 868H1254Z";
+  return <g transform={`translate(${x} ${y}) scale(${size / 1254})`} pointerEvents="none" data-fairy-motion>
+    <defs>
+      <clipPath id={`${id}-left`}><path d={leftWing} /></clipPath>
+      <clipPath id={`${id}-right`}><path d={rightWing} /></clipPath>
+      <clipPath id={`${id}-body`}><path d={`M0 0H1254V1254H0Z ${leftWing} ${rightWing}`} clipRule="evenodd" /></clipPath>
+    </defs>
+    <g className={fairyMotion.hover}>
+      <g transform="translate(540 430)"><g className={fairyMotion.leftWing}><g transform="translate(-540 -430)">
+        <image href={ROOK_SPRITE} width="1254" height="1254" clipPath={`url(#${id}-left)`} aria-hidden="true" />
+      </g></g></g>
+      <g transform="translate(790 455)"><g className={fairyMotion.rightWing}><g transform="translate(-790 -455)">
+        <image href={ROOK_SPRITE} width="1254" height="1254" clipPath={`url(#${id}-right)`} aria-hidden="true" />
+      </g></g></g>
+      <image href={ROOK_SPRITE} width="1254" height="1254" clipPath={`url(#${id}-body)`} data-companion="rook" role="img" aria-label="Tilly, your fairy companion" />
+    </g>
+  </g>;
 }
 
 /** Shared Delveworn paintings. Presentation never selects or changes a scenario. */

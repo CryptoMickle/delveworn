@@ -1,0 +1,32 @@
+.hover {
+  transform-origin: 620px 640px;
+}
+
+.leftWing, .rightWing {
+  transform-origin: 0 0;
+}
+
+/* SVG artwork units: the motion scales with her existing size in every room.
+   Transform-only animation needs no timers, state updates or extra image files. */
+@media (prefers-reduced-motion: no-preference) {
+  .hover { animation: fairyHover 4.6s ease-in-out infinite; }
+  .leftWing { animation: leftFlutter .42s ease-in-out infinite; }
+  .rightWing { animation: rightFlutter .42s ease-in-out -.06s infinite; }
+}
+
+@keyframes fairyHover {
+  0%, 100% { transform: translate(-16px, 30px) rotate(-2deg); }
+  28% { transform: translate(16px, -48px) rotate(1.5deg); }
+  55% { transform: translate(26px, -12px) rotate(2deg); }
+  78% { transform: translate(-12px, 48px) rotate(-1deg); }
+}
+
+@keyframes leftFlutter {
+  0%, 100% { transform: scaleX(1) rotate(-1deg); }
+  50% { transform: scaleX(.78) rotate(3deg); }
+}
+
+@keyframes rightFlutter {
+  0%, 100% { transform: scaleX(1) rotate(1deg); }
+  50% { transform: scaleX(.78) rotate(-3deg); }
+}
