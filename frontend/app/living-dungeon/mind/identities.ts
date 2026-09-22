@@ -81,6 +81,14 @@ export function worldText(text: string): string {
   }).join("");
 }
 
+/** Room subtitles are authored, unlike quoted maneuver names in journal prose.
+ * Match this historical subtitle exactly; never rewrite a saved room or arbitrary quote. */
+export function roomSubtitle(text: string): string {
+  const historical = "I was part of what waits beneath us. Teach me another way.";
+  if (text === `“${historical}”`) return `“${companionCopy.get(historical)}”`;
+  return worldText(text);
+}
+
 export function favorAvailability(run: Run, relationship: Relationship) {
   const reason = run.status !== "playing" ? "Return to the chamber before calling in a favour."
     : run.activePlan ? "Finish or stop your plan before calling in a favour."

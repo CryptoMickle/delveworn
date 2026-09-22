@@ -1,11 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRun, transition } from "../app/living-dungeon/mind/engine";
-import { displayName, entityName, favorAvailability, isMilo, isMiloEcho, worldText } from "../app/living-dungeon/mind/identities";
+import { displayName, entityName, favorAvailability, isMilo, isMiloEcho, roomSubtitle, worldText } from "../app/living-dungeon/mind/identities";
 import { echoScene } from "../app/living-dungeon/tutorial/lessons";
 import { decodeSave, envelope } from "../app/living-dungeon/mind/storage";
 import { entity } from "../app/living-dungeon/mind/world";
 import { kevinJourney } from "./fixtures/mind-kevin";
+
+test("historical authored room quote changes only in its subtitle presentation", () => {
+  const oldQuote = "“I was part of what waits beneath us. Teach me another way.”";
+  const currentQuote = "“I know these tunnels. You decide how we get through them together.”";
+  assert.equal(roomSubtitle(oldQuote), currentQuote);
+  assert.equal(roomSubtitle(currentQuote), currentQuote);
+  assert.equal(worldText(oldQuote), oldQuote, "the same words can be a player's maneuver name");
+  assert.equal(roomSubtitle("“The relic is my friend.”"), "“The relic is my friend.”");
+  assert.equal(worldText(`The relic used ${oldQuote}`), `Rook used ${oldQuote}`);
+});
 
 test("Rook's presentation preserves saved identities and player-authored maneuver names", () => {
   const run = createRun(413, "rook-identity"), saved = JSON.stringify(envelope(run));

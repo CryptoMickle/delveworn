@@ -22,7 +22,7 @@ import { PlanReview } from "./plan-review";
 import { ReportStatusPanel } from "./report-status-panel";
 import { PublicRescuePrompt } from "./public-rescue-prompt";
 import { ActionArtwork, KevinPortrait, RookPortrait } from "./art";
-import { displayName, entityName, favorAvailability,  KEVIN_NAME, KEVIN_RELATIONSHIP, worldText } from "./identities";
+import { displayName, entityName, favorAvailability, KEVIN_NAME, KEVIN_RELATIONSHIP, roomSubtitle, worldText } from "./identities";
 import { PlayGuide, PlayHelp } from "./play-guide";
 import { createMindAudio } from "./audio";
 import type { Command, Maneuver, Operation, Plan, PrincipleId, Relationship, Run, Scope, Verb } from "./types";
@@ -255,7 +255,7 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
     <div className={styles.layout}>
       <section className={styles.worldColumn} aria-label="The room">
         <div className={styles.roomHeading}><div><p className={styles.eyebrow}>{run.room.index < chapterSize ? run.campaign ? `ROOM ${run.room.index + 1} OF ${chapterSize} · ${acts[run.room.act]}` : `ACT ${run.room.act + 1} · ${acts[run.room.act]}` : "BENEATH THE FIRST CONCLUSION"}</p><h2>{run.room.title}</h2></div><button className={`${styles.lensButton} ${lens ? styles.lensActive : ""}`} aria-pressed={lens} onClick={() => setLens(v => !v)}><span>◈</span>  Possibility Lens <kbd>L</kbd></button></div>
-        <p className={styles.objective}>{nextAction}</p><p className={styles.roomLore}>{worldText(run.room.subtitle)}</p>
+        <p className={styles.objective}>{nextAction}</p><p className={styles.roomLore}>{roomSubtitle(run.room.subtitle)}</p>
         <div ref={boardAnchor} className={styles.boardAnchor}>
 
 
