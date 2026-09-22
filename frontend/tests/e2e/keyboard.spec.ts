@@ -55,6 +55,10 @@ test("arrows and Enter reach Practice from Home and start the local run", async 
   const enter = page.getByRole("button", { name: "PLAY / RESUME LOCAL", exact: true });
   await expect(enter).toBeEnabled();
   await page.keyboard.press("ArrowDown");
+  if (page.viewportSize()!.width <= 800) {
+    await expect(page.getByRole("button", { name: "Somnia Onchain", exact: true })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+  }
   await expect(enter).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/practice$/);

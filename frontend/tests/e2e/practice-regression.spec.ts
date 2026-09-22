@@ -75,11 +75,14 @@ async function zeroLocalRolls(page: Page) {
 }
 
 async function clickAndRead(button: Locator): Promise<PracticeGame> {
-  return button.evaluate((element: HTMLButtonElement, key) => {
-    element.click();
-    // Read in the same call stack: a delayed commit cannot pass this check.
-    return JSON.parse(localStorage.getItem(key)!).game;
-  }, PRACTICE_RUN_STORAGE_KEY);
+  const page = button.page();
+  const read = () => page.evaluate(key => localStorage.getItem(key), PRACTICE_RUN_STORAGE_KEY);
+  const before = await read();
+  await button.click();
+  // Persistence now takes a cross-tab lock. Wait for the committed save,
+  // rather than reading stale storage in the click handler's call stack.
+  await expect.poll(read).not.toBe(before);
+  return savedGame(page);
 }
 
 test("ended local run offers a copyable fallback when clipboard permission is denied", async ({ page }) => {
