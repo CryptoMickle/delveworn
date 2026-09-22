@@ -46,3 +46,7 @@ Endringen gjelder hovedekspedisjonen, læringsmodusen, tidligere frispill og del
 ## Vannflaske med malt grafikk — publisert 22. september
 
 Det enkle flate symbolet er erstattet med egen grafikk av en slitt metallflaske med patina, kork og lærrem. Materialet samsvarer med gjenstandens eksisterende egenskaper. Flasken beholder riktig størrelse i rommet og vises større når den undersøkes. Delt grafikk i hovedekspedisjon, læringsmodus og tidligere frispill. Seks nettleserkontroller, to oppfølgingskontroller av endelig grafikk, typekontroll og kodekontroll bestått. Produksjonsbygg og visuell kontroll på delveworn.app fullført. [Grafikk, prompt og kontroll](audit/living-dungeon-2026-09-22/water-jug/ASSET.md).
+
+## Synlig arbeidsbenk — publisert 22. september
+
+Workspace har fått en malt arbeidsbenk av tre med jernbeslag. Vannbeholdere og klokken plasseres på bordflaten med samme proporsjoner på PC og mobil. Gjenstandene tegnes separat og forsvinner fra benken når de tas med eller festes til noe annet. Rapportkanalen er flyttet visuelt til siden av benken. Delt løsning for hovedekspedisjon, læringsmodus og tidligere frispill; ingen nye spilleregler eller endringer i lagringer. Ti nettleserkontroller, typekontroll, kodekontroll, produksjonsbygg og visuell kontroll lokalt og på delveworn.app bestått. [Grafikk, prompt og kontroll](audit/living-dungeon-2026-09-22/workspace/VERIFICATION.md).

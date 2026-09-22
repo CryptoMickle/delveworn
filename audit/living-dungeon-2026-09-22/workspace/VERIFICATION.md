@@ -20,4 +20,5 @@ Use case: stylized-concept. Asset type: a transparent-background environment pro
 - Ten existing desktop Chromium / small iPhone WebKit checks passed: four-room progression, guide, earlier freeplay rescue, constructed objects and archive report/darkness state.
 - In-app visual check: water jug and bell both selectable on the table; correct inspection information shown.
 - Visually reviewed mobile Watch Room and desktop dark Archive screenshots. The bench is visible, labels remain readable, carried objects leave the surface, and the conduit stands clear of the bench. No actual AI requests or user save resets.
-- Production deployment pending.
+- Production build passed. Source `686dc7d`; deployment `dpl_2hjA68rikwPPbyTC7bBRSCfj6xzG`, https://delveworn-j1h7l1gi3-crypto-mickle.vercel.app, promoted successfully to https://delveworn.app.
+- Public-domain visual check passed: bench and tabletop objects load, both water jug and bell are selectable, and the matching inspection panel opens. No game action or save reset performed.
