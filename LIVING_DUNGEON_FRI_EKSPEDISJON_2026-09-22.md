@@ -24,3 +24,9 @@ Kontrolljournal: [VERIFICATION.md](audit/living-dungeon-2026-09-22/journey/VERIF
 ## Neste prioritering
 
 Utvid friheten med flere konkrete kombinasjoner av gjenstander og tydelige NPC-motiver. Behold kravet om faktiske følger: en ny mekanisme skal vises i verden, kunne kontrolleres før godkjenning og huskes i senere rom. Fortsett å redusere mobilskrolling og gjøre sammenhengen mellom medbrakte ting, ideer og konsekvenser tydelig. Ingen endring av utgitte motorers gamle lagringsregler; bruk ny versjon ved regelendringer.
+
+## Større romvisning — publisert 22. september
+
+Rommet får hovedplassen på PC, med et smalere handlingspanel. På mindre skjermer plasseres rommet over kontrollene; på telefon bruker det hele bredden og får større figurer. Tidligere tutorial og romforhåndsvisning er også utvidet. En breddefeil før valg av figur ble oppdaget ved kontroll på offentlig domene og rettet. Spilleregler og lagringer er uendret.
+
+14 nettleserkontroller samt to oppfølgingsrunder på PC og iPhone bestått; produksjonsbygg og visuell kontroll på delveworn.app fullført. [Kontrolljournal](audit/living-dungeon-2026-09-22/room-size/VERIFICATION.md).

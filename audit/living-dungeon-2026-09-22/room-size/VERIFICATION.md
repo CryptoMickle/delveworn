@@ -14,4 +14,10 @@ Only CSS changed. Room geometry, rules, AI, storage and saved expeditions are un
 
 ## Publication
 
-Pending production build and public-domain check.
+Published to https://delveworn.app/living-dungeon and the earlier tutorial.
+
+- Final source: `87f9d7f`.
+- Final deployment: `dpl_3VQNXtU3GBvuFnzhDDYwvcRmhn3d` (`https://delveworn-igqwm98xu-crypto-mickle.vercel.app`).
+- Production compilation and TypeScript completed successfully; deployment READY and promotion succeeded.
+- Public main page visually checked again with nothing inspected: the room now uses the expanded width from initial load. The earlier tutorial was also visually confirmed with the larger room and separate decision column.
+- No gameplay actions or AI requests were made in the public-domain visual check.
