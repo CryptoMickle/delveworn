@@ -18,3 +18,10 @@
 .compact .card { padding: 9px 11px; margin-bottom: 6px; }
 .compact .effect { font-size: 12px; margin-block: 5px; }
 .compact .changes { margin-block: 5px; }
+
+.totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; border-block: 1px solid #99b48735; padding-block: 10px; margin-bottom: 10px; }
+.totals > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.totals span { font-size: 12px; line-height: 1.4; color: #c7d4b9; }
+.totals b { font-size: 19px; line-height: 1.4; color: #e0e7ce; font-variant-numeric: tabular-nums; }
+.totals small { font-size: 11px; font-weight: normal; color: #b5c5a7; }
+.compact summary { min-height: 44px; padding-block: 10px; }
