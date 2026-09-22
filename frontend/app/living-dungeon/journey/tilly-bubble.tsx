@@ -7,7 +7,7 @@ type Props = {
   open: boolean; hidden: boolean; enabled: boolean; disabled: boolean; busy: boolean;
   recording: "idle" | "permission" | "recording" | "transcribing"; seconds: number;
   audio: "idle" | "loading" | "speaking"; caption: string; error: string; transcript: string;
-  phase: "idea" | "proposal" | "outcome"; canAct: boolean; caution: boolean; risks: string[];
+  phase: "idea" | "proposal" | "outcome"; canAct: boolean; reviewNote: string; risks: string[];
   onOpen: () => void; onClose: () => void; onRecord: () => void; onSend: () => void;
   onCancel: () => void; onListen: () => void; onStopAudio: () => void;
   onAct: () => void; onDetails: () => void; onWrite: () => void;
@@ -24,7 +24,7 @@ export function TillyBubble(p: Props) {
           : p.caption ? <><small className={styles.bubblePhase}>{p.phase === "proposal" ? "Proposed · not yet tried" : p.phase === "outcome" ? "What actually happened" : "Tilly"}</small><p role="status">{p.caption}</p></> : p.enabled && <p>What shall we try?</p>}
         {p.error && <p role="alert" className={styles.bubbleError}>{p.error}</p>}
         {p.phase === "proposal" && p.risks.length > 0 && <details className={styles.heardWords}><summary>If it fails</summary>{p.risks.map((line, i) => <p key={i}>{line}</p>)}</details>}
-        {p.canAct && p.recording === "idle" && !p.busy && <>{p.caution && <p className={styles.bubbleError}>This plan includes a promise or an incoming report. Check the full details before acting.</p>}<button className={styles.primary} disabled={p.disabled} onClick={p.caution ? p.onDetails : p.onAct}>{p.caution ? "Check the details" : "Try it · 1 turn"}</button></>}
+        {p.canAct && p.recording === "idle" && !p.busy && <>{p.reviewNote && <p className={styles.bubbleError}>{p.reviewNote}</p>}<button className={styles.primary} disabled={p.disabled} onClick={p.reviewNote ? p.onDetails : p.onAct}>{p.reviewNote ? "Check the details" : "Try it · 1 turn"}</button></>}
         <div className={styles.bubbleActions}>
           {p.recording === "recording" ? <button className={styles.primary} onClick={p.onSend}>Send to Tilly</button>
             : p.recording === "idle" && !p.busy && <button onClick={p.onRecord} disabled={p.disabled}>{!p.enabled ? "Start talking" : p.phase === "proposal" ? "Change my idea" : "🎙 Talk to Tilly"}</button>}

@@ -144,3 +144,18 @@ test("a typed plan can be heard without granting microphone access", async ({ pa
   expect((await metrics(page)).started).toBe(0);
   expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
 });
+
+test("a combat suggestion explains health risk instead of claiming there is a promise", async ({ page }) => {
+  const { combatProposal } = await import("../../app/living-dungeon/journey/combat");
+  await setup(page);
+  await page.route("**/api/living-dungeon/journey", route => {
+    const b = route.request().postDataJSON(), w = restoreSave(b.save)!;
+    return route.fulfill({ json: { source: "ai", proposal: combatProposal("strike", "gary"), revision: w.turn, runId: w.runId, requestId: b.requestId } });
+  });
+  await open(page); await send(page);
+  await expect(bubble(page).getByText("Someone could be hurt on this turn. Check the health changes before acting.")).toBeVisible();
+  await expect(bubble(page).getByRole("button", { name: "Try it · 1 turn" })).toHaveCount(0);
+  await bubble(page).getByRole("button", { name: "Check the details", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Try it · 1 turn", exact: true })).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
+});

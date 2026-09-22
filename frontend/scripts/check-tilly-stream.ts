@@ -4,6 +4,7 @@ import { resolve as path } from "node:path";
 import { TillyPcmProcessor, VOICE_PITCH_RATE } from "../app/living-dungeon/journey/voice-audio";
 import { spokenPlan, spokenOutcome } from "../app/living-dungeon/journey/voice-copy";
 import { newSave, restoreSave, checkProposal, resolve, type Proposal } from "../app/living-dungeon/journey/engine";
+async function main() {
 const target = new URL(process.argv[2] ?? "https://delveworn.app");
 if (!["https:", "http:"].includes(target.protocol) || target.username || target.password) throw new Error("Use a site URL without credentials.");
 const out = path("../audit/living-dungeon-2026-09-23/tilly-streaming"); await mkdir(out, { recursive: true });
@@ -59,3 +60,6 @@ if (!input) {
   const evidence = { origin: target.origin, syntheticInput: true, browserSavesReadOrWritten: false, text, transcriptionMs, interpretationMs, endToEndFirstPlayableMs, plan, result, changes: outcome.changes };
   await writeFile(path(out, "public-conversation.json"), JSON.stringify(evidence, null, 2)); console.log(JSON.stringify(evidence));
 }
+
+}
+main().catch(error => { console.error(error instanceof Error ? error.message : "Voice probe failed"); process.exitCode = 1; });

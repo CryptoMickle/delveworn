@@ -14,7 +14,7 @@ import { WaterJugArtwork, WallTorchArtwork } from "../item-art";
 import { MobileSheet, useMobileJourney, type MobilePanel } from "./mobile-sheet";
 import { TillyBubble } from "./tilly-bubble";
 import { useTillyVoice } from "./use-tilly-voice";
-import { spokenPlan, spokenOutcome } from "./voice-copy";
+import { spokenPlan, spokenOutcome, voiceReviewNote } from "./voice-copy";
 import { useDictation } from "./use-dictation";
 import { walkRoute, type Point } from "./navigation";
 import { sceneLocation } from "./scene-layout";
@@ -276,7 +276,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
       caption={spokenCaption} error={conversationMic.error || voice.error} transcript={spokenEnabled ? words : ""}
       phase={spokenPhase} canAct={Boolean(review && checked?.ok && review.proposal.status === "ready")}
       risks={checked && checked.chance < 100 ? checked.failureChanges : []}
-      caution={Boolean(review?.proposal.agreements.length || pendingReports.length || review?.proposal.effects.some(isCombatEffect) || (review?.proposal.understanding.length ?? 0) > 155)}
+      reviewNote={review ? voiceReviewNote(world, review.proposal) : ""}
       onOpen={openVoice} onClose={closeVoice} onRecord={startConversation} onSend={conversationMic.stop}
       onCancel={() => { conversationMic.cancel(); voice.stop(); if (busy) stop(""); }}
       onListen={listen} onStopAudio={voice.stop} onAct={act} onDetails={voiceDetails} onWrite={writeInstead} />

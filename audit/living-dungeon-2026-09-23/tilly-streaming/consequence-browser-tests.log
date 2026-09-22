@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:6211) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (2.0s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:148:5 › a combat suggestion explains health risk instead of claiming there is a promise (1.0s)
+(node:6235) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (2.3s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:148:5 › a combat suggestion explains health risk instead of claiming there is a promise (1.4s)
+
+  4 passed (9.4s)

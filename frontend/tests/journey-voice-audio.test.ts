@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { TillyPcmProcessor, VOICE_PITCH_RATE, VOICE_SYNTHESIS_SPEED } from "../app/living-dungeon/journey/voice-audio";
-import { spokenPlan, spokenOutcome } from "../app/living-dungeon/journey/voice-copy";
+import { spokenPlan, spokenOutcome, voiceReviewNote } from "../app/living-dungeon/journey/voice-copy";
 import { initialWorld } from "../app/living-dungeon/journey/engine";
 import { proposal, effect } from "./fixtures/journey";
 const bytes = (samples: number[]) => { const buffer = new Uint8Array(samples.length * 2); const view = new DataView(buffer.buffer); samples.forEach((sample, i) => view.setInt16(i * 2, sample, true)); return buffer; };
@@ -37,4 +37,14 @@ test("outcomes are spoken naturally and never conceal a lost journey", () => {
  assert.match(spokenOutcome(["It worked.", "You hit Gary for 5 damage. Health: 12 → 7/12."]), /Health is now 7 out of 12/);
  assert.equal(spokenOutcome(["It worked.", "You hit Gary.", "You fall. This journey is over."]), "You fall. This journey is over.");
  assert.match(spokenOutcome(["It worked.", "The cloak covers the torch. " + "The flame goes out. ".repeat(20)]), /cloak covers/);
+});
+
+
+test("a non-combat voice idea cannot hide retaliation from an existing fight", () => {
+ const world = initialWorld("voice-fight");
+ world.combat = { health: {}, engaged: ["gary"], disarmed: [], surrendered: [], openingTurn: null };
+ const pick = proposal([effect({ kind: "move", target: "bell", place: "player" })], { understanding: "Pick up the bell." });
+ assert.match(voiceReviewNote(world, pick), /health changes/);
+ assert.match(spokenPlan(world, pick), /check the consequences/);
+ assert.equal(voiceReviewNote(initialWorld("calm"), pick), "");
 });
