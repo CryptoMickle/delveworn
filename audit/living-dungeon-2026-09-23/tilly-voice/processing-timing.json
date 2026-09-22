@@ -1,0 +1,15 @@
+{
+  "description": "Local processing of the existing 9.216-second playful sample: pitch, tempo, pause edits, MP3 encoding and validation. No provider or network calls.",
+  "runsMs": [
+    294.3,
+    227.9,
+    230.1,
+    256.7,
+    260.7
+  ],
+  "medianMs": 256.7,
+  "minMs": 227.9,
+  "maxMs": 294.3,
+  "limitation": "Local machine only; excludes speech generation, game reasoning, transcription, server cold starts, transfers and playback startup. Current algorithm processes the complete clip before output.",
+  "productionChanged": false
+}
