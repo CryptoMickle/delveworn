@@ -1,0 +1,21 @@
+✔ three honest rescue tradeoffs survive different seeds and match actual execution (84.941458ms)
+✔ comparison omits an unaffordable or fatal rescue rather than advertising a partial success (3.917875ms)
+✔ v5 approved rescue retains its cost mid-plan; new guards apply from the following room (23.391958ms)
+✔ migration boundaries and stale plan bindings cannot be forged (1.355875ms)
+✔ Rook recalls an actual rescue, preserves the custom name, and applies a changed boundary (22.09375ms)
+✔ Rook distinguishes a violent rescue from sparing the guard (3.211709ms)
+✔ the report chain separates sight, stopped reports, delivery and an actual defence (1.787958ms)
+✔ public status distinguishes sight, queued reports, delivery and a closed route (5.278333ms)
+✔ private learning does not change public status or invent knowledge (0.737916ms)
+✔ a defeated witness cannot be described as carrying a pending report (1.350792ms)
+✔ extra witnesses in later rooms appear in both status and causal history (1.334875ms)
+✔ repeated reports from one room do not become independent evidence; current Echo stays fixed (1.459417ms)
+✔ public actions by Rook are not attributed to the player in the causal chain (1.591083ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 427.955334

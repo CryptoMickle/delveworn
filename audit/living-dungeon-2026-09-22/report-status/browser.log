@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:90457) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (10.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-decisions.spec.ts:35:5 › direct rescue forecasts and spends health; complete examples stay optional (9.4s)
+  ✓   3 [desktop-chromium] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: empty distinguishes sight from knowledge without spending a turn (983ms)
+  ✓   4 [desktop-chromium] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: seen distinguishes sight from knowledge without spending a turn (1.0s)
+  ✓   5 [desktop-chromium] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: pending distinguishes sight from knowledge without spending a turn (1.0s)
+  ✓   6 [desktop-chromium] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: delivered distinguishes sight from knowledge without spending a turn (1.0s)
+  ✓   7 [desktop-chromium] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: closed distinguishes sight from knowledge without spending a turn (1.1s)
+(node:90507) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/mind-decisions.spec.ts:3:5 › player builds a rescue from an opening and Rook recalls that exact choice (10.6s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/mind-decisions.spec.ts:35:5 › direct rescue forecasts and spends health; complete examples stay optional (8.9s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: empty distinguishes sight from knowledge without spending a turn (1.5s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: seen distinguishes sight from knowledge without spending a turn (1.4s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: pending distinguishes sight from knowledge without spending a turn (1.4s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: delivered distinguishes sight from knowledge without spending a turn (1.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/mind-report-status.spec.ts:7:7 › public reporting: closed distinguishes sight from knowledge without spending a turn (1.5s)
+
+  14 passed (54.0s)

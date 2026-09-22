@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Åtte leveranser er publisert, sist kortere planvisning på mobil (kode 5bddec8) og tekstfrie AI-målinger (14119f1). Neste konkrete produktarbeid: tydelig rapportstatus med faktisk vitne/kilde og hva Echo får vite, før spilleren velger neste handling. Bruk eksisterende ReportTrail/decisions-projeksjoner og motorens fakta; ikke endre publiserte regler/geometri. Deretter målrettet forbedring av AI-rapportplanen: uendret prøve viste 7211 ms første forslag (goal-unmet), så timeout under retting etter 4766 ms. Ikke gjenta uten relevant endring, svekk målkontroll eller øk fristen blindt. Se siste fremdrift og audit/living-dungeon-2026-09-22/{compact-plan,ai-diagnostics}/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
+Ni leveranser er publisert, sist rapportstatus med faktiske vitner og Echo-kilder (kode b73e205). Neste konkrete AI-arbeid: stram inn beviset for «la noen se redningen og sende den videre». Dagens generelle report-delivered-mål og eval-case kan godta en annen levert rapport enn selve redningen. Knytt den spesifikke forespørselen til rapport → observasjon → faktisk RELEASE-handling, uten å endre motor eller anta at fangen fri betyr observert redning. Den vanskelige AI-planen er ellers fortsatt uløst: første forslag 7211 ms (goal-unmet), rettingen timeout etter 4766 ms. Ikke gjenta uten relevant endring, svekk kontrollen eller øk fristen blindt. Se siste fremdrift og audit/living-dungeon-2026-09-22/report-status/verification.md.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -171,3 +171,17 @@ Ti PC/liten-iPhone-scenarier passerer (åtte eksisterende + to nye etter rettet 
 Kode 5bddec8. Ready dpl_128bdJHjgNeAqSEJWx5XnHzkZKzF, https://delveworn-fttggm9ca-crypto-mickle.vercel.app, delveworn.app-alias verifisert. Ti relevante PC/liten-iPhone-kontroller og typekontroll/lint/diff bestått. Visuell PC/mobilkontroll viser lesbare før–etter-tall, ingen horisontal overflow og godkjenning ved kostnadene. Produksjonsrunde uendret (Milo fri, rom 1/tur 13/40 helse/14 energi).
 
 Neste konkrete leveranse: en kort rapportstatus i rapportrommet/aktuelle beslutninger, bygget fra faktiske observasjoner og rapporter. Skill ingen relevante observasjoner fra sett men ikke levert, rapport på vei og faktisk levert; skill lukket conduit fra allerede leverte rapporter. Vis hvem og hvilken handling/signatur Echo kan kjenne til, og hvor mange uavhengige rom som faktisk støtter en tolkning. Eksisterende ReportTrail finnes i decision-panel.tsx/decisions.ts, men er ikke tilstrekkelig synlig før valget. Privat læring må fortsatt ikke bli offentlig. Bevar brukerens produksjonslagring og first-expedition-v1. AI-rapportmålet er fortsatt uløst; målingsresultatet er forklart over og skal ikke skjules av den nye statusvisningen.
+
+
+### Leveranse 9 – rapportstatus og Echo-kilder, under publisering
+
+Kode b73e205. Ny offentlig oversikt under rommet skiller ingen observerte handlinger, sett men ikke sendt, under forberedelse, på vei, levert og lukket rute. Vitner navngis. Åpne detaljer viser faktisk kildegrunnlag og uavhengige rom; flere gjentatte rapporter fra samme rom blir ikke flere kilder. Mulig forsvar hos en fremtidig Echo skilles fra komponentene dagens Echo faktisk ble bygget med. Leverte rapporter forsvinner ikke når conduit lukkes. Privat læring inngår ikke.
+
+Rettet også at ekstra nummererte vitner forsvant fra historikken, at Rooks offentlige handlinger feilaktig stod som spillerens, og at rapport hos slått vitne kunne vises som på vei. 13 enhetstester og 14 PC/liten-iPhone-scenarier passerer; typekontroll/lint/diff passerer. Visuell mobilkontroll bestått. Produksjon publiseres/kontrolleres nå. Ingen motor/scenario/lagring/AI-protokoll endret.
+
+
+### Leveranse 9 ferdig publisert – ca. 03:03
+
+Kode b73e205. Ready dpl_4gigRSihTezxTmRZhgAmVfcoBo29, https://delveworn-a31kpoxue-crypto-mickle.vercel.app, delveworn.app-alias verifisert. Produksjonslagringen er uendret (Milo fri, rom 1/tur 13/40 helse/14 energi). 13 relevante enhetstester og 14 PC/liten-iPhone-scenarier, typekontroll/lint/diff og visuell mobilkontroll bestått.
+
+Neste påviste svakhet: Den generelle AI-måltesten report-delivered og garden-public-report-evalueringen krever bare en levert rapport, ikke at nettopp redningen er blant observasjonene. En offentlig distraksjon og skjult redning kan derfor feiltolkes som «noen så redningen». Innfør et separat spesifikt mål og følg faktisk kildekjede til RELEASE når brukeren ber om at redningen skal rapporteres. Dette strammer riktighet, men løser ikke alene tidligere tidsavbrudd. Ikke fremstill strengere verifikasjon som bedre planlegging før målt.
