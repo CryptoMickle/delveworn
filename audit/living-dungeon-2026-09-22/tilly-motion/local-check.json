@@ -1,0 +1,50 @@
+[
+  {
+    "name": "desktop",
+    "route": "learn",
+    "animations": [
+      "fairy-motion-module__GxC6FG__fairyHover",
+      "fairy-motion-module__GxC6FG__leftFlutter",
+      "fairy-motion-module__GxC6FG__rightFlutter"
+    ],
+    "moving": true,
+    "reducedMotion": "static",
+    "errors": []
+  },
+  {
+    "name": "desktop",
+    "route": "tutorial",
+    "animations": [
+      "fairy-motion-module__GxC6FG__fairyHover",
+      "fairy-motion-module__GxC6FG__leftFlutter",
+      "fairy-motion-module__GxC6FG__rightFlutter"
+    ],
+    "moving": true,
+    "reducedMotion": "static",
+    "errors": []
+  },
+  {
+    "name": "iphone",
+    "route": "learn",
+    "animations": [
+      "fairy-motion-module__GxC6FG__fairyHover",
+      "fairy-motion-module__GxC6FG__leftFlutter",
+      "fairy-motion-module__GxC6FG__rightFlutter"
+    ],
+    "moving": true,
+    "reducedMotion": "static",
+    "errors": []
+  },
+  {
+    "name": "iphone",
+    "route": "tutorial",
+    "animations": [
+      "fairy-motion-module__GxC6FG__fairyHover",
+      "fairy-motion-module__GxC6FG__leftFlutter",
+      "fairy-motion-module__GxC6FG__rightFlutter"
+    ],
+    "moving": true,
+    "reducedMotion": "static",
+    "errors": []
+  }
+]
