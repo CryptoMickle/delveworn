@@ -1,0 +1,25 @@
+{
+  "source": "audit/living-dungeon-2026-09-22/tilly-voice/marin-variants/tilly-marin-playful.mp3",
+  "output": "tilly-marin-playful-higher-faster.mp3",
+  "request": "A little faster, retaining the higher playful pitch",
+  "method": "Single pass from original audition: same one-semitone pitch lift, now eight percent faster",
+  "semitones": 0.9999222014545137,
+  "tempoMultiplier": 1.08,
+  "filter": "asetrate=25427,aresample=24000,atempo=1.0193888386",
+  "audioValidation": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "8.527292"
+    }
+  },
+  "completeDecodePassed": true,
+  "productionChanged": false
+}

@@ -9,3 +9,7 @@ Exact processing settings are recorded in `higher-pitch.json`.
 ## Playful comparison
 
 The user next requested the playful Marin variant with the same slight pitch increase. `tilly-marin-playful-higher.mp3` applies the same approximately one-semitone lift and tempo compensation to the original playful performance. It decodes cleanly, lasting 9.203 seconds versus 9.216 for its source. Exact settings are in `playful-higher-pitch.json`. This remains an audition; no live voice settings changed.
+
+## Slightly faster playful variant
+
+The user requested a slightly quicker delivery. `tilly-marin-playful-higher-faster.mp3` retains the approximately one-semitone lift and increases tempo by 8%. Generated in a single pass from the original playful file to avoid another lossy encoding generation. MP3 format and complete decoding passed; exact settings and duration are in `playful-higher-faster.json`. Live voice settings remain unchanged.
