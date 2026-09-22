@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+(node:7926) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/e2e/mind-keyboard-focus.spec.ts:6:7 › reading controls do not move the player in immediate mode (1.6s)
+
+
+  1) [desktop-chromium] › tests/e2e/mind-keyboard-focus.spec.ts:6:7 › reading controls do not move the player in immediate mode 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "{\"campaign\":\"first-expedition-v1\",\"version\":6,\"rules\":\"mind-beneath-5\",\"runId\":\"public-report-status\",\"seed\":20260922,\"revision\":21,\"journal\":[{\"revision\":0,\"command\":{\"type\":\"teach\",\"principle\":\"no-harm\",\"scope\":\"innocent-at-risk\"}},{\"revision\":1,\"command\":{\"type\":\"commit\",\"plan\":{\"id\":\"plan-8511a7c6\",\"binding\":{\"runId\":\"public-report-status\",\"revision\":1,\"digest\":\"fe1ddecf\",\"requestId\":\"local\",\"generation\":\"local\"},\"name\":\"A Possible Future\",\"boundary\":\"none\",\"steps\":[{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":5}},{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":4}},{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":3}},{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":3,\"y\":2}},{\"verb\":\"EXTINGUISH_LIGHT\",\"target\":\"light\"},{\"verb\":\"DISTRACT\",\"target\":\"distraction\"},{\"verb\":\"MOVE\",\"at\":{\"x\":4,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":5,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":6,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":7,\"y\":2}},{\"verb\":\"RELEASE\",\"target\":\"captive\"},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":3}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":4}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":5}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":6}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":7}}],\"intentions\":[{\"verb\":\"EXTINGUISH_LIGHT\",\"target\":\"light\"},{\"verb\":\"DISTRACT\",\"target\":\"distraction\"},{\"verb\":\"RELEASE\",\"target\":\"captive\"},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":7}}]}}},{\"revision\":2,\"command\":{\"type\":\"step\"}},{\"revision\":3,\"command\":{\"type\":\"step\"}},{\"revision\":4,\"command\":{\"type\":\"step\"}},{\"revision\":5,\"command\":{\"type\":\"step\"}},{\"revision\":6,\"command\":{\"type\":\"step\"}},{\"revision\":7,\"command\":{\"type\":\"step\"}},{\"revision\":8,\"command\":{\"type\":\"step\"}},{\"revision\":9,\"command\":{\"type\":\"step\"}},{\"revision\":10,\"command\":{\"type\":\"step\"}},{\"revision\":11,\"command\":{\"type\":\"step\"}},{\"revision\":12,\"command\":{\"type\":\"step\"}},{\"revision\":13,\"command\":{\"type\":\"step\"}},{\"revision\":14,\"command\":{\"type\":\"step\"}},{\"revision\":15,\"command\":{\"type\":\"step\"}},{\"revision\":16,\"command\":{\"type\":\"step\"}},{\"revision\":17,\"command\":{\"type\":\"step\"}},{\"revision\":18,\"command\":{\"type\":\"step\"}},{\"revision\":19,\"command\":{\"type\":\"step\"}},{\"revision\":20,\"command\":{\"type\":\"descend\"}}],\"checksum\":\"6c185ced\"}"
+    Received: "{\"campaign\":\"first-expedition-v1\",\"version\":6,\"rules\":\"mind-beneath-5\",\"runId\":\"public-report-status\",\"seed\":20260922,\"revision\":22,\"journal\":[{\"revision\":0,\"command\":{\"type\":\"teach\",\"principle\":\"no-harm\",\"scope\":\"innocent-at-risk\"}},{\"revision\":1,\"command\":{\"type\":\"commit\",\"plan\":{\"id\":\"plan-8511a7c6\",\"binding\":{\"runId\":\"public-report-status\",\"revision\":1,\"digest\":\"fe1ddecf\",\"requestId\":\"local\",\"generation\":\"local\"},\"name\":\"A Possible Future\",\"boundary\":\"none\",\"steps\":[{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":5}},{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":4}},{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":3}},{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":3,\"y\":2}},{\"verb\":\"EXTINGUISH_LIGHT\",\"target\":\"light\"},{\"verb\":\"DISTRACT\",\"target\":\"distraction\"},{\"verb\":\"MOVE\",\"at\":{\"x\":4,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":5,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":6,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":7,\"y\":2}},{\"verb\":\"RELEASE\",\"target\":\"captive\"},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":2}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":3}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":4}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":5}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":6}},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":7}}],\"intentions\":[{\"verb\":\"EXTINGUISH_LIGHT\",\"target\":\"light\"},{\"verb\":\"DISTRACT\",\"target\":\"distraction\"},{\"verb\":\"RELEASE\",\"target\":\"captive\"},{\"verb\":\"MOVE\",\"at\":{\"x\":8,\"y\":7}}]}}},{\"revision\":2,\"command\":{\"type\":\"step\"}},{\"revision\":3,\"command\":{\"type\":\"step\"}},{\"revision\":4,\"command\":{\"type\":\"step\"}},{\"revision\":5,\"command\":{\"type\":\"step\"}},{\"revision\":6,\"command\":{\"type\":\"step\"}},{\"revision\":7,\"command\":{\"type\":\"step\"}},{\"revision\":8,\"command\":{\"type\":\"step\"}},{\"revision\":9,\"command\":{\"type\":\"step\"}},{\"revision\":10,\"command\":{\"type\":\"step\"}},{\"revision\":11,\"command\":{\"type\":\"step\"}},{\"revision\":12,\"command\":{\"type\":\"step\"}},{\"revision\":13,\"command\":{\"type\":\"step\"}},{\"revision\":14,\"command\":{\"type\":\"step\"}},{\"revision\":15,\"command\":{\"type\":\"step\"}},{\"revision\":16,\"command\":{\"type\":\"step\"}},{\"revision\":17,\"command\":{\"type\":\"step\"}},{\"revision\":18,\"command\":{\"type\":\"step\"}},{\"revision\":19,\"command\":{\"type\":\"step\"}},{\"revision\":20,\"command\":{\"type\":\"descend\"}},{\"revision\":21,\"command\":{\"type\":\"act\",\"operation\":{\"verb\":\"MOVE\",\"at\":{\"x\":2,\"y\":5}}}}],\"checksum\":\"ed6b89f7\"}"
+
+      11 |     const saved = await page.evaluate(key => localStorage.getItem(key), SAVE_KEY);
+      12 |     const unchanged = async () => {
+    > 13 |       expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe(saved);
+         |                                                                               ^
+      14 |       await expect(page.locator("#mind-current-plan")).toHaveCount(0);
+      15 |     };
+      16 |     for (const tab of ["Rook", "Traces"] as const) {
+        at unchanged (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-keyboard-focus.spec.ts:13:79)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-keyboard-focus.spec.ts:21:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/keyboard-focus/before/mind-keyboard-focus-readin-4a83a-he-player-in-immediate-mode-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/keyboard-focus/before/mind-keyboard-focus-readin-4a83a-he-player-in-immediate-mode-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/keyboard-focus/before/mind-keyboard-focus-readin-4a83a-he-player-in-immediate-mode-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/keyboard-focus/before/mind-keyboard-focus-readin-4a83a-he-player-in-immediate-mode-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/mind-keyboard-focus.spec.ts:6:7 › reading controls do not move the player in immediate mode 
