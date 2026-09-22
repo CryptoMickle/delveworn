@@ -201,3 +201,17 @@ Kode e99e74c. Ready dpl_Dz6Eu7srcztto5FGsBBHLjZKCviY, https://delveworn-59wuk0pk
 Én ekte forespørsel med uendret tekst: timeout, 12821 ms totalt. Måling: første forslag 5679 ms, goal-unmet; retting 6302 ms før samlet 12-sekundersfrist. Strengere kildekontroll er publisert; bedre planlegging er ikke dokumentert. AI velger fortsatt hvilke mål teksten betyr, så dette er ikke en fullstendig naturlig-språk-garanti.
 
 Neste tidsreserve er nå begrunnet i konkrete målinger, ikke blindt økt frist: bevar førsteforsøkets 12-sekunders tak, men la en raskt mottatt og mekanisk avvist plan få ett rettingsforsøk innen omtrent 20 sekunder totalt. Klientens timeout må dekke samlet tak + transport, og alle eksisterende ratebudsjetter/mål/krav gjelder. Unngå at sene svar caches eller får godkjenning etter abort. Ett nytt isolert produksjonskall etter denne endringen kan avgjøre om rettingen er brukbar; ikke gjenta for å få et heldig svar. Dersom den fortsatt ikke lykkes, prioriter eksplisitt oppdeling av komplekse mål fremfor flere blinde forsøk.
+
+
+### Leveranse 11 – avgrenset tid til retting, under publisering
+
+Kode 4f45611. Første generering beholder 12-sekunders grense. Bare når et gyldig semantisk forslag avvises i mekanisk kontroll, utvides samlet frist til 20 sekunder fra opprinnelig start. Fortsatt maksimalt to ratebelastede kall; mål/krav bevares. Kortere konfigurasjonsfrister skaleres proporsjonalt. Klient har 23 sekunder og evaluering 25; ruten 30 for replay/autorisasjon/retur. Sene svar kan ikke godkjennes eller caches etter grensen.
+
+34 relevante tester, typekontroll/lint/diff bestått. Ingen visuell/motor-/lagringsendring. Publisering og én uendret ekte rapportforespørsel gjenstår. Ikke øk fristen videre blindt; mål om faktisk retting gir en lovlig plan med korrekt levert redningsrapport.
+
+
+### Leveranse 11 publisert – tidsreserve løser ikke hele rapportplanen
+
+Kode 4f45611, https://delveworn-1kvuhn1gp-crypto-mickle.vercel.app, Ready/alias verifisert. 34 relevante tester, typekontroll/lint/diff passerte. Én ekte uendret prøve: 21047 ms totalt, første forslag 11492 ms goal-unmet, rettingen timeout etter 8484 ms. Grensen på 20 sekunder fungerer, men planleggingen er fortsatt uløst. Ikke øk grensen videre eller gjenta for å få et heldig svar. Brukerens lagring er uendret.
+
+Neste konkrete leveranse påbegynnes: et eksplisitt totrinnsvalg for offentlig redning i rapportrommet. Først ber spilleren Rook om en redning et overlevende fiendtlig vitne faktisk ser (uten krav om levering ennå), godkjenner planen, og deretter ber spilleren om levering fra den virkelige nye situasjonen. Original forespørsel skal aldri stilltiende forkortes; dette er et eget synlig valg. Begge trinn skal bruke ekte AI, faktiske observasjoner, samme kostnadskontroll/godkjenning og gi ærlig status hvis ingen så redningen.
