@@ -337,3 +337,8 @@ Ti nye kontroller og tolv regresjoner på PC/iPhone passerer, inkludert sent gam
 Alle48integrerte spillforløp passerte på ef72dc2,467enhetstester uten feil. Visuell kontroll av mobilens tutorialplan og PC/mobilavslutningen for seks rom gjennomført. Én konkret tekstuklarhet ble funnet: en usett redning ble omtalt som en ulevert rapport. Kode174b244 skiller nå ingen vitner fra ikke mottatt rapport. Seks målrettede PC/iPhone-kontroller (inkludert hele tutorialen) samt type/lint/diff passerte. Ingen ny fullpakke nødvendig for denne betingede teksten.
 
 Ready dpl_6BL4Z1rovFwaBJm65k9QDbAgRzdr, https://delveworn-1cfho4eeb-crypto-mickle.vercel.app, alias bekreftet. Originalrunde fortsatt Milo fri, DARK TURN13, helse40/40, energi14. Ny samlet rapport skrevet i LIVING_DUNGEON_NATTRAPPORT_2026-09-22.md; status ferdigstilles når automasjonen pauses. Gjenværende arbeid er dokumentkontroll/avslutning, ikke nye funksjoner.
+
+
+### Dokumentkontroll – ca. 07:57
+
+Sluttrapportens lokale kildelenker kontrollert mot faktiske filer. Enhetsloggen bekrefter467 bestått/0feil/0skipped, spillforløpsloggen48bestått, og siste tekstendrings bevis dokumenterer seks ekstra kontroller. Rapporten lenker nå også direkte til variantprøvene med timeout og manglende samlet helsegevinst, siste tekstkontroll og den faste produksjonsutgaven174b244. Lagt inn kort startvei via tutorial til separat seksromsekspedisjon. Ingen kode, ny publisering, AI-kall eller spillhandlinger i denne kontrollen. Automasjonen er fortsatt aktiv; neste avslutningskjøring skal bekrefte klokkeslett og pause den fra08:15, med samlet norsk rapport senest08:35.

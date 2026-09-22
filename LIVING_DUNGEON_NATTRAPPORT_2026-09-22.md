@@ -14,6 +14,10 @@ Status: 22. september 2026. Arbeidet avsluttes senest 08:35 Europe/Oslo. Spillfo
 
 Den malte 2D-romvisningen, figurportrettene og mobilkameraet er beholdt og kontrollert gjennom tutorial og ekspedisjoner. [Tutorialen](https://delveworn.app/living-dungeon/tutorial) viser samme kontrollerte konsekvenser som hovedspillet.
 
+## Slik prøver du resultatet
+
+Start med [tutorialen](https://delveworn.app/living-dungeon/tutorial) hvis du vil lære kontrollene. Prøv deretter [den separate seksromsekspedisjonen](https://delveworn.app/living-dungeon/expedition). Gi Rook et mål, les det kontrollerte utfallet før du godkjenner planen, og bekreft eller korriger lærdommen etter redningen. I neste rom kan du se hvilken erfaring hun bruker. Den opprinnelige runden ligger fortsatt på [hovedspillet](https://delveworn.app/living-dungeon).
+
 ## Kontrollbevis
 
 | Kontroll | Resultat |
@@ -38,7 +42,7 @@ En vanskelig offentlig redning er også prøvd som to uttrykkelige valg: først 
 
 **Dette beviser ikke optimal eller generell pålitelig AI.** En Kevin-plan tok 19 turer mot omtrent 12 i et godt manuelt eksempel. Rapportplaner kunne koste mer helse enn referansen, og en prøve på en annen tilstand fikk timeout. Mer taktisk kontekst forbedret en del av en redning, men dokumenterte ingen samlet helsegevinst. Frister ble ikke økt videre for å skjule problemet, og uendrede forespørsler ble ikke gjentatt for å få et heldig resultat.
 
-En rettelse av en regels omfang gir heller ikke nødvendigvis en annen rute når begge rom oppfyller samme betingelse. Neste scenarioversjon bør gi tydeligere situasjoner der denne forskjellen endrer valget.
+En rettelse av omfanget til en regel gir heller ikke nødvendigvis en annen rute når begge rom oppfyller samme betingelse. Neste scenarioversjon bør gi tydeligere situasjoner der denne forskjellen endrer valget.
 
 ## Det som gjenstår
 
@@ -55,5 +59,9 @@ En rettelse av en regels omfang gir heller ikke nødvendigvis en annen rute når
 - [Ekte AI-oppfølging](audit/living-dungeon-2026-09-22/companion/verification.md)
 - [Seks rom og ekte produksjonsprøver](audit/living-dungeon-2026-09-22/expedition/verification.md)
 - [Offentlig redning i to trinn](audit/living-dungeon-2026-09-22/public-rescue/verification.md)
+- [AI-prøver med ulike romtilstander, kostnader og timeout](audit/living-dungeon-2026-09-22/public-rescue-variants/verification.md)
+- [Siste tekstpresisering og seks oppfølgende kontroller](audit/living-dungeon-2026-09-22/report-wording/verification.md)
+
+Siste kontrollerte produksjonsutgave er kode `174b244`, deploy `dpl_6BL4Z1rovFwaBJm65k9QDbAgRzdr`: [fast adresse for denne utgaven](https://delveworn-1cfho4eeb-crypto-mickle.vercel.app).
 
 Publisert adresse: [delveworn.app](https://delveworn.app/living-dungeon). Kode- og dokumentcommits ligger i den eksisterende grenen codex/mind-beneath. Testbevis beholdes i repoet, men lastes ikke opp som del av produksjonsappen.
