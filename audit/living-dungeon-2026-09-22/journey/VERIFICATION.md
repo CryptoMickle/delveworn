@@ -34,4 +34,10 @@ Rettingen skiller nye og eksisterende avtaler i instruksjonene, og begrenser AI-
 
 ## Publisering
 
-Beskyttet bygg med AI-kontroll: `dpl_8AwLZxqJTSMSmEJCcGUc8ApiJRR8`. Endelig bygg med rettet sluttidspunkt klargjøres; domeneendring og offentlig kontroll føres her når de er bekreftet.
+Publisert på **https://delveworn.app/living-dungeon**, med separat veiledning på **https://delveworn.app/living-dungeon/learn**.
+
+- Kode: `14715a1`. Ferdig produksjonsbygg: `dpl_6Jufk1KVwrqiSHAjZPuMt5i9AgMq`, https://delveworn-hv158imx3-crypto-mickle.vercel.app. Vercel bekrefter READY og vellykket promotering i `deployment-final.log` og `promotion.log`.
+- Hovedside og læringsmodus lest i den integrerte nettleseren på offentlig domene: `public-main.txt` og `public-learn.txt`. Ingen spillhandlinger utført i brukerens lagring.
+- Ny, uavhengig AI-forespørsel på offentlig domene ga et gyldig svar på 4,3 sekunder. Den isolerte verdenen ble ett samtaleforsøk eldre, mens Milo forble fanget og ingen eiendeler ble flyttet (`ai-public.json`). Brukerens nettleserlagring ble ikke brukt.
+- Den fulle AI-runden før publisering tok median 9,1 sekunder per forespørsel (maks 13,5 sekunder, inkludert kontrolltransport), uten automatiske gjentakelser. Ni vellykkede svar er en gjennomspillingskontroll, ikke en generell pålitelighetsmåling.
+- Tidligere beskyttede bygg ble ikke lagt på delveworn.app. Feilbevisene og den senere rettingen er bevart ovenfor.

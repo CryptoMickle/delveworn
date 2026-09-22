@@ -1,0 +1,115 @@
+- alert: Learn by trying · The Living Dungeon
+- main:
+  - navigation:
+    - link "← Delveworn":
+      - /url: /
+    - generic: LEARN BY TRYING · SEPARATE PRACTICE
+    - link "Return to your expedition":
+      - /url: /living-dungeon
+  - paragraph: YOUR IDEAS CHANGE THE JOURNEY
+  - heading "Try something of your own." [level=1]
+  - paragraph: Milo insists his map is right. Gary insists nobody leaves. Rook wants to hear your idea.
+  - img "Rook, your fairy companion"
+  - paragraph: Tell Rook what you want to try. Check what could happen. Make your choice. The things you carry and the promises you make follow you.
+  - list "Your journey":
+    - listitem: 1The Watch Room
+    - listitem: 2Kevin’s Stores
+    - listitem: 3The Listening Archive
+    - listitem: 4Echo’s Threshold
+  - button "Hide guidance"
+  - generic: Separate practice. Your expedition is unchanged.
+  - region "Learn by trying":
+    - paragraph: YOUR IDEA IS THE STARTING POINT
+    - heading "Start by looking around." [level=2]
+    - paragraph: Select Milo, Gary or an object in the room. Read what it is and what condition it is in. Looking is free. The goal is to bring Milo out with you.
+    - list:
+      - listitem: Look for people and useful properties.
+      - listitem: Describe your own attempt.
+      - listitem: Check, correct, then try it.
+      - listitem: Bring what you need into the next room.
+  - region "Room and belongings":
+    - generic "The room as it is now":
+      - generic: The Watch Room
+      - generic: Turn 0 · Suspicion 0/5
+      - button "Inspect You":
+        - generic: You
+      - button "Inspect Gary":
+        - generic: Gary
+        - generic: Watching
+      - button "Inspect Milo Wrongturn":
+        - generic: Milo
+        - generic: bound
+      - generic: ENTRANCE
+      - generic: WORKSPACE
+      - button "Inspect Water jug":
+        - generic: WATER 2
+      - button "Inspect Exit gate":
+        - generic: CLOSED
+      - button "Inspect Brass bell":
+        - generic: BELL
+      - button "Inspect Wall torch":
+        - generic: LIGHT
+      - generic "Room conditions":
+        - generic: Lit
+        - generic: Free Milo and find a way past Gary.
+      - generic: Select a person or object. Looking costs nothing; attempts and travel make time pass.
+    - heading "What you can work with" [level=2]
+    - paragraph: Only carried belongings follow you. Everything else stays here until you return.
+    - button "Water jug Worktable 2 water measures left":
+      - generic: Water jug
+      - generic: Worktable
+      - generic: 2 water measures left
+    - button "Iron key Gary carries":
+      - generic: Iron key
+      - generic: Gary carries
+    - button "Exit gate Exit gate":
+      - generic: Exit gate
+      - generic: Exit gate
+    - button "Coil of rope Worktable":
+      - generic: Coil of rope
+      - generic: Worktable
+    - button "Old cloak Worktable":
+      - generic: Old cloak
+      - generic: Worktable
+    - button "Loose planks Worktable":
+      - generic: Loose planks
+      - generic: Worktable
+    - button "Brass bell Worktable":
+      - generic: Brass bell
+      - generic: Worktable
+    - button "Wrapped cheese Your satchel":
+      - generic: Wrapped cheese
+      - generic: Your satchel
+    - button "Chalk Your satchel":
+      - generic: Chalk
+      - generic: Your satchel
+    - button "Wall torch Worktable · burning":
+      - generic: Wall torch
+      - generic: Worktable · burning
+  - region "Your next attempt":
+    - paragraph: MAKE YOUR OWN OPENING
+    - heading "What do you try?" [level=2]
+    - generic: Describe your action and what you hope it will do.
+    - textbox "Describe your action and what you hope it will do.":
+      - /placeholder: Ask Gary what he wants in exchange for freeing Milo.
+    - paragraph: Your words, current room, carried belongings and earlier outcomes are sent to OpenAI when you ask. The interpretation, outcomes and dialogue are saved on this device. They inform Rook’s next answer.
+    - button "Consider my idea" [disabled]
+    - generic "Need a starting idea?"
+    - region "Travel between rooms":
+      - paragraph: TAKE YOUR CHOICES WITH YOU
+      - heading "Beyond this room" [level=2]
+      - paragraph: Free Milo before travelling together.
+      - button "Review journey to Kevin’s Stores"
+      - paragraph: Travel costs one turn and is always reviewed before it happens.
+  - text: Your own way through four rooms.
+  - paragraph: Dialogue, materials and consequences. Some ideas need abilities this world does not yet have. Rook helps interpret your attempt; you decide whether to take the chance.
+  - paragraph:
+    - link "Continue your original expedition":
+      - /url: /living-dungeon/classic
+    - text: ·
+    - link "Earlier six-room expedition":
+      - /url: /living-dungeon/expedition
+    - text: ·
+    - link "Your single-room free play":
+      - /url: /living-dungeon/freeplay
+  - button "Start another approach"

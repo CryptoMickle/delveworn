@@ -16,6 +16,11 @@ Ingen endringer i frosne motorer. Ingen teleporterende gjenstander, ressursdupli
 
 ## Status
 
-Implementert lokalt: fire sammenhengende rom, reiser begge veier, medbrakte materialer, vedvarende løfter, faktiske rapporter og Echos reaksjon, ny læringsmodus, nye innganger og portretter. 515 enhetstester og 50 nettleserkontroller bestått. Feil med AI som gjentok allerede inngåtte løfter ble funnet i ekte testing og rettet. Avsluttende AI-gjennomspilling pågår før publisering.
+Publisert på https://delveworn.app/living-dungeon: fire sammenhengende rom, reiser begge veier, medbrakte materialer, vedvarende løfter, faktiske rapporter og Echos reaksjon, ny læringsmodus, nye innganger og portretter. 515 enhetstester og 50 nettleserkontroller bestått. Feil med AI som gjentok allerede inngåtte løfter ble funnet i ekte testing og rettet. Ni ekte AI-forsøk og fire godkjente reiser gjennom alle rom er kontrollert. En ekstra isolert AI-samtale samt hovedside og læringsmodus er bekreftet på offentlig domene. Sluttløftenes registreringstidspunkt er også rettet og kontrollert ved eksakt gjenavspilling.
 
 Kontrolljournal: [VERIFICATION.md](audit/living-dungeon-2026-09-22/journey/VERIFICATION.md).
+
+
+## Neste prioritering
+
+Utvid friheten med flere konkrete kombinasjoner av gjenstander og tydelige NPC-motiver. Behold kravet om faktiske følger: en ny mekanisme skal vises i verden, kunne kontrolleres før godkjenning og huskes i senere rom. Fortsett å redusere mobilskrolling og gjøre sammenhengen mellom medbrakte ting, ideer og konsekvenser tydelig. Ingen endring av utgitte motorers gamle lagringsregler; bruk ny versjon ved regelendringer.
