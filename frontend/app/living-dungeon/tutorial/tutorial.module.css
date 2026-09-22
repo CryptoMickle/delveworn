@@ -88,13 +88,13 @@
 .tools { margin-top: 24px; padding-top: 16px; border-top: 1px solid #97ad793d; }
 
 /* The reference room uses the same lesson state with the room as the main surface. */
-.roomPreview { padding-inline: max(16px, calc((100vw - 1420px) / 2)); }
+.roomPreview { padding-inline: max(16px, calc((100vw - 1632px) / 2)); }
 .roomPreview .header { min-height: 44px; }
 .roomPreview .lessonHeading { max-width: none; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0 8px; }
 .roomPreview .lessonHeading h1 { font-size: clamp(28px, 2.7vw, 36px); margin: 4px 0; }
 .roomPreview .lessonHeading p { color: #b4c0a8; }
 .roomPreview .lessonHeading > div:last-child { width: 66px; height: 66px; flex-shrink: 0; }
-.roomPreview .layout { grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 24px; }
+.roomPreview .layout { grid-template-columns: minmax(0, 1fr) minmax(310px, 380px); gap: 24px; }
 .roomPreview .scene { position: sticky; top: 12px; scroll-margin-top: 8px; }
 .roomPreview .goal { font-size: 11px; padding: 8px 0 12px; }
 .viewTools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 0 0 10px; }
@@ -111,7 +111,7 @@
 .roomPreview .controls .eyebrow { margin-bottom: 10px; }
 .roomPreview .notice { font-size: 12px; padding: 12px 0 0; }
 .roomPreview .feedback { margin-block: 12px; padding: 12px; }
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .roomPreview .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .roomPreview .scene { position: static; }
   .roomPreview .controls { margin-top: 0; }
@@ -129,18 +129,18 @@
 }
 
 /* One room and one decision column across all practice scenes. */
-.roomLayout { padding-inline: max(16px, calc((100vw - 1420px) / 2)); }
+.roomLayout { padding-inline: max(16px, calc((100vw - 1632px) / 2)); }
 .roomLayout .intro { padding-block: 14px; }
 .roomLayout .intro h1 { font-size: clamp(25px, 2.7vw, 36px); }
 .roomLayout .intro > div:first-child > p:last-child { font-size: 12px; }
 .roomLayout .lessonHeading { padding-block: 16px 10px; }
-.roomLayout .layout { grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr); }
+.roomLayout .layout { grid-template-columns: minmax(0, 1fr) minmax(310px, 380px); }
 .roomLayout .scene { position: sticky; top: 10px; scroll-margin-top: 8px; }
 .decisionColumn { min-width: 0; margin-top: 37px; display: grid; gap: 14px; }
 .decisionColumn > div[id="mind-object-inspector"] { border: 1px solid #97ad793d; background: #102018; padding: 16px 18px; }
 .roomLayout .controls { margin-top: 0; padding: 18px; }
 .roomLayout .controls h3 { font-size: 24px; }
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .roomLayout .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .roomLayout .scene { position: static; }
   .decisionColumn { margin-top: 0; }
@@ -150,4 +150,9 @@
   .roomLayout .intro h1 { font-size: 25px; }
   .roomLayout .lessonHeading h2 { font-size: 27px; }
   .roomLayout .goal { font-size: 10px; }
+}
+
+@media (max-width: 600px) {
+  .roomLayout .scene { margin-inline: -10px; }
+  .roomLayout .goal, .roomLayout .viewTools, .roomLayout .notice { padding-inline: 10px; }
 }
