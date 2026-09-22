@@ -1,0 +1,34 @@
+import { test, expect } from "@playwright/test";
+import { cases, execute } from "../../scripts/evaluate-rook-plans";
+import { compilePlan } from "../../app/living-dungeon/mind/planning";
+import { entity } from "../../app/living-dungeon/mind/world";
+import { envelope, restore } from "../../app/living-dungeon/mind/storage";
+import { EXPEDITION_SAVE_KEY } from "../../app/living-dungeon/mind/campaign";
+
+test("Nell can still be rescued after recovering the record, with explicit approval", async ({ page }, info) => {
+  const c = cases().find(c => c.id === "nell-record-only")!;
+  const run = execute(c.run, compilePlan(c.run, c.reference));
+  expect(run.room.solved).toBe(true); expect(entity(run.room, "captive")?.freed).toBe(false);
+  await page.addInitScript(({ key, value }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, { key: EXPEDITION_SAVE_KEY, value: JSON.stringify(envelope(run)) });
+  await page.goto("/living-dungeon/expedition");
+  const optional = page.getByRole("region", { name: "Nell’s optional rescue", exact: true });
+  await expect(optional).toContainText("Her rescue is optional");
+  await optional.getByRole("button", { name: /^Plan Nell’s rescue/ }).click();
+  await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", String(run.room.turn));
+  const plan = page.getByTestId("current-plan");
+  await expect(plan).toContainText("Nell");
+  await plan.getByRole("button", { name: "Change", exact: true }).click();
+  await expect(optional).toBeVisible();
+  await optional.screenshot({ path: info.outputPath("nell-still-waiting.png") });
+  await optional.getByRole("button").click();
+  await plan.getByRole("button", { name: "Execute the plan →", exact: true }).click();
+  await expect(page.getByText("PLAN IN MOTION", { exact: true })).not.toBeVisible({ timeout: 30000 });
+  await expect(optional).toHaveCount(0);
+  await expect(page.getByTestId("mind-board").getByText("FREE", { exact: true })).toBeVisible();
+  const saved = await page.evaluate(key => localStorage.getItem(key), EXPEDITION_SAVE_KEY);
+  const after = restore(JSON.parse(saved!))!;
+  expect(after.room.solved).toBe(true); expect(entity(after.room, "captive")?.freed).toBe(true);
+  expect(after.facts.some(f => f.room === after.room.index && f.operation?.verb === "REVEAL_EVIDENCE")).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.reload(); await expect(optional).toHaveCount(0);
+});

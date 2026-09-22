@@ -6,7 +6,17 @@ import type { Operation, Run } from "./types";
 import styles from "./decisions.module.css";
 
 export function ExpeditionChoices({ run, onPlan }: { run: Run; onPlan: (operations: Operation[], name: string) => void }) {
-  if (run.campaign !== FIRST_EXPEDITION || run.room.solved) return null;
+  if (run.campaign !== FIRST_EXPEDITION || run.room.index >= chapterLength(run) || run.room.escaped || run.status !== "playing") return null;
+  if (run.room.goal === "evidence" && run.room.solved) {
+    const captive = entity(run.room, "captive");
+    if (!captive?.active || captive.freed) return null;
+    return <section className={styles.start} aria-label="Nell’s optional rescue">
+      <span className={styles.eyebrow}>THE RECORD IS RECOVERED</span><h3>Nell is still here.</h3>
+      <p>You can leave with the record now, or free Nell before you go. Her rescue is optional; preview its route and cost before deciding.</p>
+      <div className={styles.openings}><button onClick={() => onPlan([{ verb: "RELEASE", target: "captive" }], "Free Nell before leaving")}><b>Plan Nell’s rescue</b><span>The record stays recovered whichever choice you make.</span></button></div>
+    </section>;
+  }
+  if (run.room.solved) return null;
   if (run.room.goal === "evidence") return <section className={styles.start} aria-label="Recover Nell’s record">
     <span className={styles.eyebrow}>THE MISSING RECORD</span><h3>The seal is the goal. Nell is a choice.</h3>
     <p>The seal beside Nell contains the missing record. Read it to complete this room. You can also free Nell, even though the record alone opens your way forward.</p>

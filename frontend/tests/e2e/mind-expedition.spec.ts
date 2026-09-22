@@ -66,6 +66,7 @@ test("six-room expedition plays through distinct goals, an earned favour and Ech
       await objective.getByRole("button", { name: /^Create darkness first/ }).click(); await commit(page);
       await objective.getByRole("button", { name: /^Reach and read the seal/ }).click(); await commit(page);
       await expect(page.getByRole("region", { name: "Next step", exact: true })).toContainText("Room complete");
+      await expect(page.getByRole("region", { name: "Nell’s optional rescue", exact: true })).toContainText("You can leave with the record now");
     } else if (room === 3) {
       const objective = page.getByRole("region", { name: "Choose the report’s fate" });
       await expect(objective.getByRole("button", { name: /^No observed action to report yet/ })).toBeDisabled();
@@ -103,4 +104,7 @@ test("six-room expedition plays through distinct goals, an earned favour and Ech
   await page.reload();
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-room", "6");
   await expect(page.getByTestId("mind-game")).toHaveAttribute("data-campaign", FIRST_EXPEDITION);
+  await expect(page.getByRole("region", { name: "Recover Nell’s record", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Nell’s optional rescue", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Choose the report’s fate", exact: true })).toHaveCount(0);
 });
