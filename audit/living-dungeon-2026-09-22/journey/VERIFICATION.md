@@ -8,12 +8,21 @@ Rommene beholder gjenstander, vannmengder, tilstander og vedlegg ved tilbakegang
 
 ## Kontroller
 
-- Hele enhetstestpakken: **513 bestått** (`unit-final.log`). De 12 nye scenariene dekker gjennomspilling, eksakt gjenavspilling, eiendeler, begrensede ressurser, avtaler, vitner, rekkefølge, reise og avvisning av handlinger i feil rom.
+- Hele enhetstestpakken: **515 bestått** (`unit-release.log`). De 14 nye scenariene dekker gjennomspilling, eksakt gjenavspilling, eiendeler, begrensede ressurser, avtaler, vitner, rekkefølge, reise og avvisning av handlinger i feil rom.
 - Typekontroll og lint: se `types-final.log` og `lint-final.log`.
-- Nettlesertester og reell AI-kontroll: pågår, resultater føres her før publisering.
+- Nettlesertester: **50 bestått**, fordelt på PC/Chromium og liten iPhone/WebKit (`browser-checked.log`). Ny ekspedisjon spilles gjennom alle fire rom; læringsmodus, portretter, rapportforsinkelse/stans, Echos reaksjon, tilbakegang, sen AI-respons, korrupt data, endring fra annen fane og gamle innganger/lagringer kontrolleres. Hele den gamle tutorialen er også gjennomspilt på begge enheter.
+- Visuelt sett gjennom vaktrommet, veiledningen, Kevin, Echo og slukket arkiv med stanset rapport. Eksempler: `desktop-watch-room.png`, `mobile-kevin.png`, `desktop-echo-adapts.png`, `desktop-stopped-report.png`.
+- Reell AI: **9 aksepterte forespørsler, 4 godkjente reiser, alle fire rom og endelig flukt** (`ai-release.json`). Gary inngikk tre løfter, Milo ble frigjort, nøkkelen returnert, skjerm bygget og tatt med, Kevin kommenterte faktiske tidligere valg, og hans endelige forsyninger fulgte med. Vitnet rapporterte en ny konstruksjon; rapporten kom frem på reisen til Echo. En medbrakt bjelle skapte deretter en annen åpning. Alle tre løfter ble holdt.
+- Den endelige lagringskontrollen fant at løfter ved flukt var merket med én tur for sent. Dette er rettet og testet. Alle 13 faktiske steg fra AI-gjennomspillingen er gjenavspilt med identiske konsekvenser etter rettingen; bare sluttløftenes tidspunkt endres til faktisk tur 13 (`ai-release-replay.json`, `final-state-tests.log`). Dette endrer ikke AI-forespørsler eller sjanser.
 - Den første brede nettleserrunden ble avbrutt under det gamle tolvromsspillets lange gjennomspilling, etter 11 beståtte kontroller. Dette var en bevisst avgrensning, ikke et bestått fullspill. Den avsluttende runden tester alle nye funksjoner og innganger, gjenopptakelse og tutorial i de gamle spillene; de uendrede gamle seks-/tolvromsmotorenes lange gjennomspillinger er unntatt.
 
 AI bruker streng struktur og etterfølgende kontroll av spillregler. JSON-format alene er ikke bevis for et gyldig spillutfall; se [OpenAIs dokumentasjon om Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
+
+## Feil funnet under faktisk AI-kontroll
+
+Første test laget en gyldig avtale, men neste svar ble avvist uten at praksisverdenen endret seg (`ai-staging.json`). Mer presis, innholdsfri diagnostikk viste at modellen kopierte tidligere aktive løfter inn i feltet for nye løfter, samtidig som den ikke foreslo noen ny forhandling (`ai-diagnostic.json`, `terms-without-acceptance`). Denne feilrunden er bevart som bevis.
+
+Rettingen skiller nye og eksisterende avtaler i instruksjonene, og begrenser AI-svarformatet til løfter som faktisk kan inngås i dette rommet og denne tilstanden. Fra Kevin og utover kan svar ikke forhandle med en fraværende Gary. Feilkoder inneholder verken brukerens tekst, modellens avviste tekst eller nøkkeldata. Nye tester dekker både dette og ufullstendige leverandørsvar.
 
 ## Praktiske grenser
 
@@ -25,4 +34,4 @@ AI bruker streng struktur og etterfølgende kontroll av spillregler. JSON-format
 
 ## Publisering
 
-Avventer avsluttende kontroller og beskyttet produksjonsbygg. Ingen domeneendring utføres før disse er gjennomført.
+Beskyttet bygg med AI-kontroll: `dpl_8AwLZxqJTSMSmEJCcGUc8ApiJRR8`. Endelig bygg med rettet sluttidspunkt klargjøres; domeneendring og offentlig kontroll føres her når de er bekreftet.

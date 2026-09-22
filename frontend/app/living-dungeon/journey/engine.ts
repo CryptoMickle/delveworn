@@ -56,9 +56,9 @@ const carried = (t: Thing) => t.place === "player" || t.place === "milo";
 const intactLoose = (w: World, t: Thing) => !t.tags.some(tag => tag === "broken" || tag === "burning") && !w.attachments.some(a => a.material === t.id || a.target === t.id);
 const getHere = (w: World, id: string) => { const t = here(w).find(t => t.id === id); if (!t) throw new Error("That person or object is not in this room or travelling with you."); return t; };
 export const echoKnowledge = (w: World) => [...new Set(w.reports.filter(r => r.status === "sent").map(r => r.kind))];
-function settle(world: World, agreement: Agreement, status: "kept" | "broken", changes: string[]) {
+function settle(world: World, agreement: Agreement, status: "kept" | "broken", changes: string[], resolvedAt = world.turn + 1) {
   if (agreement.status !== "active") return;
-  agreement.status = status; agreement.resolvedAt = world.turn + 1;
+  agreement.status = status; agreement.resolvedAt = resolvedAt;
   world.garyTrust = Math.max(-3, Math.min(3, world.garyTrust + (status === "kept" ? 1 : -1)));
   changes.push(`Promise ${status}: ${PROMISES[agreement.condition]}`);
   if (status === "broken") {
@@ -90,7 +90,7 @@ function followPromises(world: World, effect: Effect, changes: string[]) {
 function finishPromises(world: World, changes: string[]) {
   for (const a of world.agreements.filter(a => a.status === "active")) {
     const key = world.things.find(t => t.id === "key");
-    settle(world, a, a.condition === "return-key" && (!key || key.place !== "gary" || key.tags.includes("broken")) ? "broken" : "kept", changes);
+    settle(world, a, a.condition === "return-key" && (!key || key.place !== "gary" || key.tags.includes("broken")) ? "broken" : "kept", changes, world.turn);
   }
 }
 export function roomConditions(world: World) {

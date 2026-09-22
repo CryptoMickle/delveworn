@@ -16,6 +16,6 @@ Ingen endringer i frosne motorer. Ingen teleporterende gjenstander, ressursdupli
 
 ## Status
 
-Implementert lokalt: fire sammenhengende rom, reiser begge veier, medbrakte materialer, vedvarende løfter, faktiske rapporter og Echos reaksjon, ny læringsmodus, nye innganger og portretter. 513 enhetstester bestått. Nettleser- og AI-gjennomgang pågår før publisering.
+Implementert lokalt: fire sammenhengende rom, reiser begge veier, medbrakte materialer, vedvarende løfter, faktiske rapporter og Echos reaksjon, ny læringsmodus, nye innganger og portretter. 515 enhetstester og 50 nettleserkontroller bestått. Feil med AI som gjentok allerede inngåtte løfter ble funnet i ekte testing og rettet. Avsluttende AI-gjennomspilling pågår før publisering.
 
 Kontrolljournal: [VERIFICATION.md](audit/living-dungeon-2026-09-22/journey/VERIFICATION.md).

@@ -1,0 +1,22 @@
+✔ four rooms preserve real possessions, promises and construction through exact save replay and final escape (15.703041ms)
+✔ travel needs a real adjacent open passage and freed Milo; positioning alone never leaves the room (1.852ms)
+✔ left-behind items are inaccessible but survive backtracking; containers do not refill (4.627541ms)
+✔ wrapped possessions travel together and cannot be used twice or detached from another room (2.485666ms)
+✔ Gary's long promise follows the party and a later fire breaches it without erasing earlier kept terms (4.451875ms)
+✔ visible reports arrive after two actual turns; closing the conduit stops pending but never delivered reports (5.764375ms)
+✔ construction reports create a concrete Echo countermeasure only after delivery, including across travel (5.626708ms)
+✔ darkness hides construction from the witness (4.252666ms)
+✔ the witness sees the actual order within one attempt, including earlier darkness and distraction (5.358292ms)
+✔ a failed action cannot create a report or consume a resource, but time still passes (3.491041ms)
+✔ AI gets only present things plus real persistent context and cannot mutate the submitted save (22.236083ms)
+✔ the new API rejects an AI action against an absent person instead of returning a playable proposal (5.708666ms)
+✔ incomplete provider replies remain unplayable and have a safe diagnostic without exposing provider content (2.267292ms)
+✔ AI cannot reoffer existing active terms or negotiate with Gary from a later room (5.299125ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 418.454625

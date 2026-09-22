@@ -14,7 +14,7 @@ test("four rooms preserve real possessions, promises and construction through ex
  assert.equal(here(w).some(t=>t.name==="Cloaked screen"),true); assert.equal(thing(w,"canvas").room,"party"); assert.equal(thing(w,"gary").room,0);
  assert.equal(w.agreements.find(a=>a.condition==="return-key")!.status,"kept"); assert.equal(w.agreements.find(a=>a.condition==="no-fire")!.status,"active");
  for(const p of [open("echo-door"),travelProposal(w,4)]) { w=act(w,p); save.entries.push({proposal:p,roll:0}); }
- assert.equal(w.won,true); assert.equal(w.agreements.every(a=>a.status==="kept"),true); assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(save))),w);
+ assert.equal(w.won,true); assert.equal(w.agreements.every(a=>a.status==="kept"),true); assert.equal(w.agreements.find(a=>a.condition==="no-fire")!.resolvedAt,w.turn); assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(save))),w);
 });
 test("travel needs a real adjacent open passage and freed Milo; positioning alone never leaves the room", () => {
  const w=start(); assert.equal(checkProposal(w,travelProposal(w,1)).ok,false);
