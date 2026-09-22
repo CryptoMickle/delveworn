@@ -55,3 +55,6 @@
 .reportStatus details > p { padding-top: 8px; border-top: 1px solid #b59cbc22; }
 .reportStatus button { min-height: 44px; text-align: left; font-size: 13px; }
 .reportStatus summary:focus-visible, .reportStatus button:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }
+
+button.stopWaiting { display: block; width: 100%; min-height: 44px; margin-top: 10px; padding: 12px; text-align: left; border: 1px solid #c4d0a355; background: #18251e; color: #e7e9d4; cursor: pointer; }
+button.stopWaiting:focus-visible { outline: 2px solid #d1e6ae; outline-offset: 3px; }
