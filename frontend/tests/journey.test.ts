@@ -103,3 +103,16 @@ test("incomplete provider replies remain unplayable and have a safe diagnostic w
  const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async()=>Response.json({status:"incomplete",output_text:"private provider details"})) as typeof fetch});
  const body=await response.json();assert.equal(body.failureCode,"incomplete");assert.equal(body.proposal,null);assert.equal(body.source,"unavailable");assert.equal(JSON.stringify(body).includes("private provider"),false);assert.equal(JSON.stringify(save),raw);
 });
+test("AI cannot reoffer existing active terms or negotiate with Gary from a later room", async () => {
+ const first={version:1 as const,runId:"active-promises-ai-test",entries:[{proposal:{...loan,agreements:["return-key","no-fire","spare-gary"] as const},roll:0}]};
+ for (const save of [first,fixture(1)]) {
+  journeyAiInternals.clearCache();
+  const request=new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save,text:"Carry out our existing plan without new promises",requestId:"journey-agreements-test"})});
+  const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async(_url,init)=>{
+   const body=JSON.parse(String(init?.body)),shape=body.text.format.schema.properties;
+   assert.equal(shape.agreements.maxItems,0);assert.equal(shape.garyDecision.enum.includes("accepts-deal"),false);
+   return Response.json({status:"completed",output_text:JSON.stringify(wait)});
+  }) as typeof fetch});
+  assert.equal((await response.json()).source,"ai");
+ }
+});

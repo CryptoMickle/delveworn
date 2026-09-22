@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { restoreSave, resolve, checkProposal, travelProposal, echoKnowledge, chance, type Save, type Proposal, type World } from "../app/living-dungeon/journey/engine";
 import type { Reply } from "../app/living-dungeon/journey/ai.server";
 
@@ -12,7 +12,7 @@ let save: Save = { version: 1, runId: crypto.randomUUID(), entries: [] };
 let lastStarted = 0;
 const world = (): World => { const w = restoreSave(save); assert.ok(w, "The practice journal must replay exactly"); return w; };
 const item = (id: string) => { const t = world().things.find(t => t.id === id); assert.ok(t, `Missing ${id}`); return t; };
-const persist = async (status: string) => writeFile(output, JSON.stringify({ origin, status, note: "Isolated in-memory expedition only. Fixed roll zero exercises accepted success branches; it does not measure success rates. No user saves or browser state read or changed. No unchanged request retries.", results, final: world(), save }, null, 2));
+const persist = async (status: string) => writeFile(output, JSON.stringify({ origin, status, note: "Isolated in-memory expedition only. Fixed roll zero exercises accepted success branches; it does not measure success rates. No user saves or browser state read or changed. No automatic retries. Any diagnostic continuation uses the recorded unchanged practice state and is identified in results.", results, final: world(), save }, null, 2));
 function commit(p: Proposal) {
   const before = world(), expected = resolve(before, p, 0);
   assert.equal(expected.success, true);
@@ -59,10 +59,16 @@ async function main() {
     assert.equal(world().turn, 1); assert.equal(item("milo").tags.includes("bound"), true);
     await persist("passed"); return;
   }
-  let loan = await ask("gary-offer", "Be Gary om å låne oss nøkkelen og la oss befri Milo og gå videre. Jeg tilbyr nøyaktig tre løfter: levere nøkkelen tilbake før vi forlater dette rommet, ikke tenne nye branner på hele ekspedisjonen, og ikke binde Gary. Hvis han godtar, be ham gi meg nøkkelen nå.");
+  if (process.env.JOURNEY_CHECK_RESUME) {
+    const previous = JSON.parse(await readFile(process.env.JOURNEY_CHECK_RESUME, "utf8"));
+    assert.ok(restoreSave(previous.save)); save = previous.save;
+    assert.equal(world().room, 0); assert.equal(world().turn, 1);
+    results.push({ id: "continue-diagnostic-practice", previousEvidence: process.env.JOURNEY_CHECK_RESUME, previousStatus: previous.status, turn: world().turn });
+  }
+  let loan = save.entries.length ? save.entries[0].proposal : await ask("gary-offer", "Be Gary om å låne oss nøkkelen og la oss befri Milo og gå videre. Jeg tilbyr nøyaktig tre løfter: levere nøkkelen tilbake før vi forlater dette rommet, ikke tenne nye branner på hele ekspedisjonen, og ikke binde Gary. Hvis han godtar, be ham gi meg nøkkelen nå.");
   if (loan.garyDecision === "counteroffer") loan = await ask("gary-answer-counteroffer", "Jeg godtar at nøkkelen må tilbake før vi går ut av dette rommet, at vi ikke tenner nye branner på hele reisen og at vi ikke binder Gary. Det er disse tre løftene jeg gir. Spør om dette er nok, og be ham gi meg nøkkelen hvis han godtar.");
   assert.equal(loan.garyDecision, "accepts-deal"); assert.equal(world().agreements.length, 3); assert.equal(item("key").place, "player");
-  await ask("free-milo-and-return-key", "Bruk nøkkelen jeg lånte til å åpne Milos lenke. Lever så den uskadde nøkkelen tilbake til Gary som lovet, og åpne porten med hans tillatelse. Ikke gå videre ennå.");
+  await ask("free-milo-and-return-key", "Avtalen med Gary er allerede inngått; dette er ingen ny forhandling. Bruk nøkkelen i sekken min til å frigjøre Milo, gi den uskadde nøkkelen tilbake til Gary, og åpne porten vi har tillatelse til å bruke. Ikke reis ennå.");
   assert.equal(item("milo").tags.includes("bound"), false); assert.equal(item("key").place, "gary"); assert.equal(item("door").tags.includes("open"), true);
   await ask("pack-a-real-screen", "Bygg en bærbar skjerm av de løse plankene og den gamle kappen. Jeg vil holde den som dekning i senere rom, ikke bruke den som støtte her. Ta også med vannmuggen og den umufflede bjellen i sekken min. Ikke gå videre ennå.");
   assert.ok(world().things.some(t => t.place === "player" && t.tags.includes("barrier"))); assert.equal(item("bell").place, "player"); assert.equal(item("water-jug").place, "player");
