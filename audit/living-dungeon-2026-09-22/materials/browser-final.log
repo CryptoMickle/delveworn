@@ -1,0 +1,153 @@
+
+Running 34 tests using 1 worker
+
+(node:36982) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:13:5 › a clearly reviewed loan is kept through reload and a complete rescue (2.2s)
+  ✓   2 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:33:5 › broken promise stays visible and Gary refuses his old permission (1.9s)
+  ✓   3 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:44:5 › v1 save remains byte-identical while its continuation saves to v2 (1.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:54:5 › changes by a still-open v1 tab stop a migrating tab from forking stale history (1.0s)
+  ✓   5 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:62:5 › malformed current save never falls back to and overwrites an older valid save (895ms)
+  ✓   6 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:72:5 › a counteroffer is labelled as a conversation and creates no promise (729ms)
+  ✓   7 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:12:5 › water and wet cloth visibly darken the room and improve the next attempt, surviving reload (1.4s)
+  ✓   8 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:27:5 › wrapped bell stays quiet until unwrapped, then its sound draws Gary to the actual zone (1.7s)
+  ✓   9 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:39:5 › a braced gate stays open; removing the real support makes Gary close it (1.2s)
+  ✓  10 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:47:5 › smoke and burning props clear at burnout, including during a failed attempt (1.1s)
+  ✓  11 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:59:5 › v2 loan and previous room survive the upgrade without a surprise new water supply (1.0s)
+  ✓  12 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:70:5 › an empty corrupted v3 save stays untouched (685ms)
+  ✘  13 [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (45.5s)
+(node:37106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [desktop-chromium] › tests/e2e/freeplay.spec.ts:47:5 › a constructed screen exists, can be carried, and survives reload (1.6s)
+  ✓  15 [desktop-chromium] › tests/e2e/freeplay.spec.ts:59:5 › failure does not hand over the key or speak the success dialogue (750ms)
+  ✓  16 [desktop-chromium] › tests/e2e/freeplay.spec.ts:67:5 › stop waiting keeps words and ignores an obsolete answer (764ms)
+  ✓  17 [desktop-chromium] › tests/e2e/freeplay.spec.ts:80:5 › corrupt saves stay untouched and another tab cannot be overwritten (1.2s)
+(node:37123) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:13:5 › a clearly reviewed loan is kept through reload and a complete rescue (2.8s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:33:5 › broken promise stays visible and Gary refuses his old permission (1.7s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:44:5 › v1 save remains byte-identical while its continuation saves to v2 (2.0s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:54:5 › changes by a still-open v1 tab stop a migrating tab from forking stale history (2.1s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:62:5 › malformed current save never falls back to and overwrites an older valid save (1.2s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/freeplay-agreements.spec.ts:72:5 › a counteroffer is labelled as a conversation and creates no promise (1.2s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/freeplay-materials.spec.ts:12:5 › water and wet cloth visibly darken the room and improve the next attempt, surviving reload (1.5s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/freeplay-materials.spec.ts:27:5 › wrapped bell stays quiet until unwrapped, then its sound draws Gary to the actual zone (1.7s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/freeplay-materials.spec.ts:39:5 › a braced gate stays open; removing the real support makes Gary close it (1.2s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/freeplay-materials.spec.ts:47:5 › smoke and burning props clear at burnout, including during a failed attempt (1.3s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/freeplay-materials.spec.ts:59:5 › v2 loan and previous room survive the upgrade without a surprise new water supply (1.3s)
+  ✓  29 [small-iphone-webkit] › tests/e2e/freeplay-materials.spec.ts:70:5 › an empty corrupted v3 save stays untouched (842ms)
+  ✘  30 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (45.5s)
+(node:37230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  31 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:47:5 › a constructed screen exists, can be carried, and survives reload (2.6s)
+  ✓  32 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:59:5 › failure does not hand over the key or speak the success dialogue (992ms)
+  ✓  33 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:67:5 › stop waiting keeps words and ignores an obsolete answer (1.5s)
+  ✓  34 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:80:5 › corrupt saves stay untouched and another tab cannot be overwritten (2.2s)
+
+
+  1) [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Inspect Milo Wrongturn' })
+        - locator resolved to <button aria-pressed="false" aria-label="Inspect Milo Wrongturn" class="freeplay-module__2C1xvG__figure freeplay-module__2C1xvG__entry freeplay-module__2C1xvG__milo">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        85 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <button aria-pressed="false" aria-label="Inspect Water jug" class="freeplay-module__2C1xvG__roomProp">…</button> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      39 |   await ask(page, "Unlock Milo and leave together."); await act(page);
+      40 |   await expect(page.getByRole("heading", { name: "You found your way." })).toBeVisible();
+    > 41 |   await page.getByRole("button", { name: "Inspect Milo Wrongturn" }).click();
+         |                                                                      ^
+      42 |   await expect(page.getByText("Milo is free. Your choices made the opening.")).toBeVisible();
+      43 |   await page.screenshot({ path: info.outputPath("freeplay-escape.png"), fullPage: true });
+      44 |   expect(await page.evaluate(key => localStorage.getItem(key), ORIGINAL_KEY)).toBe(original);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/freeplay.spec.ts:41:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/materials/browser-final/freeplay-conversation-and--077c6--rescue-saved-independently-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/materials/browser-final/freeplay-conversation-and--077c6--rescue-saved-independently-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/materials/browser-final/freeplay-conversation-and--077c6--rescue-saved-independently-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/materials/browser-final/freeplay-conversation-and--077c6--rescue-saved-independently-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Inspect Milo Wrongturn' })
+        - locator resolved to <button aria-pressed="false" aria-label="Inspect Milo Wrongturn" class="freeplay-module__2C1xvG__figure freeplay-module__2C1xvG__entry freeplay-module__2C1xvG__milo">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      84 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <button aria-pressed="false" aria-label="Inspect Water jug" class="freeplay-module__2C1xvG__roomProp">…</button> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      39 |   await ask(page, "Unlock Milo and leave together."); await act(page);
+      40 |   await expect(page.getByRole("heading", { name: "You found your way." })).toBeVisible();
+    > 41 |   await page.getByRole("button", { name: "Inspect Milo Wrongturn" }).click();
+         |                                                                      ^
+      42 |   await expect(page.getByText("Milo is free. Your choices made the opening.")).toBeVisible();
+      43 |   await page.screenshot({ path: info.outputPath("freeplay-escape.png"), fullPage: true });
+      44 |   expect(await page.evaluate(key => localStorage.getItem(key), ORIGINAL_KEY)).toBe(original);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/freeplay.spec.ts:41:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/materials/browser-final/freeplay-conversation-and--077c6--rescue-saved-independently-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/materials/browser-final/freeplay-conversation-and--077c6--rescue-saved-independently-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/materials/browser-final/freeplay-conversation-and--077c6--rescue-saved-independently-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/materials/browser-final/freeplay-conversation-and--077c6--rescue-saved-independently-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently 
+    [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently 
+  32 passed (2.4m)

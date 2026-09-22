@@ -46,3 +46,9 @@ Publisert som kode `eb020dc`: gjennomførbare avtaler om å returnere nøkkelen,
 Kontrollert med 491 enhetstester, 22 PC/iPhone-scenarier og to sammenhengende forløp med ekte AI: forhandling → avtale → oppfylt løfte, og forhandling → avtale → svik → Gary husker sviket. Et ekte funn før publisering var at AI-en blandet et mottilbud med en inngått avtale. Mottilbud er nå en egen kontrollert beslutning som bare kan inneholde dialog. Modellens frie språk kan fremdeles ta feil; testene beviser konkrete forløp, ikke all mulig forhandling.
 
 Neste prioritet er flere kreative bruksmåter for gjenstander og synlige reaksjoner i rommet. Deretter bør ting, avtaler og vitner følge spilleren gjennom flere rom i en ny ekspedisjonsversjon. Behold friheten til å prøve og også til å svikte; konsekvensene skal følge det spilleren faktisk gjorde.
+
+## Neste leveranse: ting påvirker rommet
+
+Versjon 3 er implementert og under sluttkontroll: endelig vannmengde, våt kappe som slukker lys, flyttbar og dempet bjelle, avledning som flytter Gary, fysisk støtte som holder porten åpen, og røyk som gir dekning mens materialet brenner. Lys, røyk, støtte og lyd vises i rommet. Materialer kan ikke brukes to steder samtidig; tid og reaksjoner inngår også i forhåndsvisningen av mislykkede forsøk.
+
+Gamle frispillhistorier beholdes med sine opprinnelige regler og gjenstander. Ingen vannkrukke legges automatisk inn i et rom som allerede finnes. Nytt frispill starter med to mål vann. Publiseringsstatus og bevis føres i [kontrolljournal for materialer](audit/living-dungeon-2026-09-22/materials/verification.md).

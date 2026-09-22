@@ -1,0 +1,126 @@
+
+Running 34 tests using 1 worker
+
+(node:36578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:13:5 › a clearly reviewed loan is kept through reload and a complete rescue (2.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:33:5 › broken promise stays visible and Gary refuses his old permission (1.6s)
+  ✓   3 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:44:5 › v1 save remains byte-identical while its continuation saves to v2 (1.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:54:5 › changes by a still-open v1 tab stop a migrating tab from forking stale history (1.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:62:5 › malformed current save never falls back to and overwrites an older valid save (760ms)
+  ✓   6 [desktop-chromium] › tests/e2e/freeplay-agreements.spec.ts:72:5 › a counteroffer is labelled as a conversation and creates no promise (689ms)
+  ✓   7 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:12:5 › water and wet cloth visibly darken the room and improve the next attempt, surviving reload (1.5s)
+  ✘   8 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:27:5 › wrapped bell stays quiet until unwrapped, then its sound draws Gary to the actual zone (45.4s)
+(node:36724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:39:5 › a braced gate stays open; removing the real support makes Gary close it (1.2s)
+  ✓  10 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:47:5 › smoke and burning props clear at burnout, including during a failed attempt (1.2s)
+  ✓  11 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:59:5 › v2 loan and previous room survive the upgrade without a surprise new water supply (1.1s)
+  ✓  12 [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:70:5 › an empty corrupted v3 save stays untouched (745ms)
+  ✘  13 [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (44.4s)
+
+
+  1) [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:27:5 › wrapped bell stays quiet until unwrapped, then its sound draws Gary to the actual zone 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Inspect Gary', exact: true })
+        - locator resolved to <button aria-pressed="false" aria-label="Inspect Gary" class="freeplay-module__2C1xvG__figure freeplay-module__2C1xvG__entry freeplay-module__2C1xvG__gary">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        86 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <image width="1536" height="1024" filter="url(#_r_2_)" href="/living-dungeon/mind-atlas-v1.webp"></image> from <button aria-pressed="false" aria-label="Inspect Brass bell" class="freeplay-module__2C1xvG__roomProp">…</button> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      31 |   await ask(page, "Unwrap the cloak from the bell."); await act(page); await ask(page, "Ring the bell here."); await act(page);
+      32 |   await expect(page.getByRole("img", { name: "Last sound at the entry", exact: true })).toBeVisible();
+    > 33 |   await page.getByRole("button", { name: "Inspect Gary", exact: true }).click(); await expect(page.getByText("Entrance · distracted", { exact: false })).toBeVisible();
+         |                                                                         ^
+      34 |   await page.screenshot({ path: info.outputPath("sound-draws-gary.png"), fullPage: true });
+      35 |   await ask(page, "Wait for him to return."); await act(page);
+      36 |   await expect(page.getByRole("img", { name: "Last sound at the entry", exact: true })).toHaveCount(0);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/freeplay-materials.spec.ts:33:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/materials/browser/freeplay-materials-wrapped-da77f-aws-Gary-to-the-actual-zone-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/materials/browser/freeplay-materials-wrapped-da77f-aws-Gary-to-the-actual-zone-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/materials/browser/freeplay-materials-wrapped-da77f-aws-Gary-to-the-actual-zone-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/materials/browser/freeplay-materials-wrapped-da77f-aws-Gary-to-the-actual-zone-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently 
+
+    Test was interrupted.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: 'Inspect Milo Wrongturn' })
+        - locator resolved to <button aria-pressed="false" aria-label="Inspect Milo Wrongturn" class="freeplay-module__2C1xvG__figure freeplay-module__2C1xvG__entry freeplay-module__2C1xvG__milo">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+          - waiting 100ms
+        82 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <image width="1536" height="1024" filter="url(#_r_2_)" href="/living-dungeon/mind-atlas-v1.webp"></image> from <button aria-pressed="false" aria-label="Inspect Brass bell" class="freeplay-module__2C1xvG__roomProp">…</button> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      39 |   await ask(page, "Unlock Milo and leave together."); await act(page);
+      40 |   await expect(page.getByRole("heading", { name: "You found your way." })).toBeVisible();
+    > 41 |   await page.getByRole("button", { name: "Inspect Milo Wrongturn" }).click();
+         |                                                                      ^
+      42 |   await expect(page.getByText("Milo is free. Your choices made the opening.")).toBeVisible();
+      43 |   await page.screenshot({ path: info.outputPath("freeplay-escape.png"), fullPage: true });
+      44 |   expect(await page.evaluate(key => localStorage.getItem(key), ORIGINAL_KEY)).toBe(original);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/freeplay.spec.ts:41:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/materials/browser/freeplay-conversation-and--077c6--rescue-saved-independently-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/materials/browser/freeplay-conversation-and--077c6--rescue-saved-independently-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/materials/browser/freeplay-conversation-and--077c6--rescue-saved-independently-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/materials/browser/freeplay-conversation-and--077c6--rescue-saved-independently-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/freeplay-materials.spec.ts:27:5 › wrapped bell stays quiet until unwrapped, then its sound draws Gary to the actual zone 
+  1 interrupted
+    [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently 
+  21 did not run
+  11 passed (1.8m)

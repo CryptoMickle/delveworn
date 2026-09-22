@@ -1,5 +1,6 @@
+import { SAVE_KEY as LEGACY_SAVE_KEY } from "../../app/living-dungeon/freeplay/engine";
 import { test, expect, type Page } from "@playwright/test";
-import { LEGACY_SAVE_KEY, SAVE_KEY, restoreSave, type Proposal } from "../../app/living-dungeon/freeplay/v2/engine";
+import { SAVE_KEY, restoreSave, type Proposal } from "../../app/living-dungeon/freeplay/v3/engine";
 import { effect, fire, honour, loan, proposal } from "../fixtures/freeplay-agreements";
 import { fresh as oldFresh, conversation } from "../fixtures/freeplay";
 const ask = async (page: Page, words: string) => { await page.getByLabel("Describe your action and what you hope it will do.").fill(words); await page.getByRole("button", { name: "Consider my idea", exact: true }).click(); };
@@ -48,7 +49,7 @@ test("v1 save remains byte-identical while its continuation saves to v2", async 
   await expect(page.getByText("Turn 2 · Suspicion 0/5", { exact: true })).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), LEGACY_SAVE_KEY)).toBe(original);
   const current = JSON.parse((await page.evaluate(key => localStorage.getItem(key), SAVE_KEY))!);
-  expect(current.base).toEqual(JSON.parse(original)); expect(restoreSave(current)!.agreements[0].status).toBe("active");
+  expect(current.base.base).toEqual(JSON.parse(original)); expect(restoreSave(current)!.agreements[0].status).toBe("active");
 });
 test("changes by a still-open v1 tab stop a migrating tab from forking stale history", async ({ page, context }) => {
   await setup(page, [loan]); await page.goto("/living-dungeon/freeplay"); await ask(page, "Borrow his key.");

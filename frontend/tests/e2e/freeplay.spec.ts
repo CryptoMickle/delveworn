@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { SAVE_KEY, restoreSave, type Proposal as CurrentProposal } from "../../app/living-dungeon/freeplay/v2/engine";
+import { SAVE_KEY, restoreSave, type Proposal as CurrentProposal } from "../../app/living-dungeon/freeplay/v3/engine";
 import { bargain, conversation, effect, escape, proposal, screen } from "../fixtures/freeplay";
 import { createRun } from "../../app/living-dungeon/mind/engine";
 import { envelope, SAVE_KEY as ORIGINAL_KEY } from "../../app/living-dungeon/mind/storage";

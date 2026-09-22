@@ -1,4 +1,4 @@
-import { handleFreeplay } from "../../../living-dungeon/freeplay/v2/ai.server";
+import { handleFreeplay } from "../../../living-dungeon/freeplay/v3/ai.server";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 export const dynamic = "force-dynamic";

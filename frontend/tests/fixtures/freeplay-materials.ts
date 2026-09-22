@@ -1,0 +1,11 @@
+import type { Effect, Proposal, Save } from "../../app/living-dungeon/freeplay/v3/engine";
+export const effect = (fields: Partial<Effect>): Effect => ({ kind: "say", target: "gary", tag: "quiet", enabled: false, place: "table", materials: [], name: "", traits: [], text: "", ...fields });
+export const proposal = (effects: Effect[], fields: Partial<Proposal> = {}): Proposal => ({ garyDecision: fields.agreements?.length ? "accepts-deal" : "none", status: "ready", understanding: "Try a physical idea in the room.", assumption: "Use the existing objects.", reason: "The room follows its actual properties.", risk: "safe", effects, agreements: [], ...fields });
+export const fresh = (suffix = "base"): Save => ({ version: 3, runId: `materials-test-${suffix}`, base: null, entries: [] });
+export const darken = proposal([effect({ kind: "pour", target: "cloth", materials: ["water-jug"] }), effect({ kind: "smother", target: "torch", materials: ["cloth"] })], { understanding: "Soak the cloak and use it to put out the torch." });
+export const muffle = proposal([effect({ kind: "muffle", target: "bell", materials: ["cloth"] }), effect({ kind: "move", target: "bell", place: "entry" })], { understanding: "Wrap the bell and carry it quietly to the entrance." });
+export const ring = proposal([effect({ kind: "sound", target: "bell" })], { risk: "uncertain", understanding: "Ring the bell to draw Gary away." });
+export const steal = proposal([effect({ kind: "move", target: "key", place: "player" })], { risk: "bold", understanding: "Use the opening to take Gary’s key." });
+export const brace = proposal([effect({ kind: "tag", target: "door", tag: "open", enabled: true }), effect({ kind: "brace", target: "door", materials: ["planks"] })], { risk: "bold", understanding: "Push past Gary, open the gate and wedge it with the planks." });
+export const wait = proposal([effect({ kind: "wait", target: "" })], { understanding: "Wait and watch the room." });
+export const fire = proposal([effect({ kind: "tag", target: "planks", tag: "burning", enabled: true })], { understanding: "Light the loose planks with the torch." });
