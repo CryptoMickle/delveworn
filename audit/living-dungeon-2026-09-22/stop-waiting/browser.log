@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:12663) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for words keeps the journey and ignores late answers (1.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for memory keeps the journey and ignores late answers (1.4s)
+  ✓   3 [desktop-chromium] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for reflection keeps the journey and ignores late answers (1.2s)
+  ✓   4 [desktop-chromium] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for public rescue keeps the journey and ignores late answers (1.4s)
+  ✓   5 [desktop-chromium] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for teaching keeps the journey and ignores late answers (1.6s)
+(node:12709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for words keeps the journey and ignores late answers (2.1s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for memory keeps the journey and ignores late answers (1.4s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for reflection keeps the journey and ignores late answers (1.3s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for public rescue keeps the journey and ignores late answers (1.4s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/mind-stop-waiting.spec.ts:9:7 › stop waiting for teaching keeps the journey and ignores late answers (1.6s)
+
+  10 passed (17.3s)
