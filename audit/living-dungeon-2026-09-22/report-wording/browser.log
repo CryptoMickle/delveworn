@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:14383) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-rescue-preview.spec.ts:8:33 › rescue preview stage 1 shows checked facts beside an untrusted AI sentence (1.5s)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-rescue-preview.spec.ts:8:33 › rescue preview stage 2 shows checked facts beside an untrusted AI sentence (1.0s)
+  ✓  3 [desktop-chromium] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (33.5s)
+(node:14422) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/mind-rescue-preview.spec.ts:8:33 › rescue preview stage 1 shows checked facts beside an untrusted AI sentence (1.8s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/mind-rescue-preview.spec.ts:8:33 › rescue preview stage 2 shows checked facts beside an untrusted AI sentence (1.3s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/mind-tutorial.spec.ts:101:5 › complete tutorial offline, compare reports and attacks, preserve the expedition (33.4s)
+
+  6 passed (1.2m)
