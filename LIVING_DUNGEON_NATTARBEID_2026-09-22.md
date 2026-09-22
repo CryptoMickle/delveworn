@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Seks leveranser er publisert: ekte AI-refleksjon/neste-rom-plan, seksromsekspedisjon, samlet beslutningsflate, kontroll av AI-mål, ruter mot bevegelige mål og kompakt flerturnsventing for AI. Siste appkode 8bfcb85 (ruteendring eaccb95). Offentlig redning + levert rapport treffer fortsatt tidsgrensen; kompakt venting løste ikke dette. Neste konkrete arbeid er å skille tidsbruk i første AI-forslag fra eventuell retting, uten å logge private forespørsler. Deretter målrettet løsning eller deling av denne vanskelige planen, mobilkomprimering og tydeligere rapport-/Echo-konsekvenser. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/compact-wait/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
+Sju leveranser er publisert, sist tekstfrie AI-målinger (kode 14119f1). Isolert uendret rapportprøve: første forslag 7211 ms, avvist fordi mål manglet; rettingen traff samlet 12-sekunders frist etter ytterligere 4766 ms. Ikke svekk målkontrollen eller gjenta uten endring. Rapportplanen er fortsatt uløst; neste AI-forbedring må gjøre første plan riktigere eller dele opp målet tydelig. Mobilkomprimering av plan/kostnader påbegynnes nå; se siste fremdrift og audit/living-dungeon-2026-09-22/ai-diagnostics/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -150,3 +150,10 @@ Kode 8bfcb85. Ready dpl_ADDtKE2YfWtXPAPmMUR4U4aNJq7t, https://delveworn-3m63aei0
 Viktig: uendret offentlig redning + rapport traff fortsatt fristen (13299 ms med transport/validering). Ikke påstå hastighetsforbedring eller løst rapportplanlegging. Neste avgrensede diagnose bør vise antall providerforsøk, varighet per forsøk og kategori for avvist plan, uten rå bruker-/modelltekst, credentials eller identifiserende data. Finn ut om tiden går i første generering eller retting før fristen endres. Bevar ekte målkontroll og ratebegrensning; ikke gjenta uendret for å velge et heldig svar.
 
 Etterpå: planvisningen på liten mobil er fortsatt lang. Komprimer gjentatt overskrift («A possible future»/«A Possible Future»), uendrede ressurser og detaljer, men behold skade/resultat/kostnad og godkjenning tydelig samlet. Rapportrommet trenger klart skille mellom «ingen observerte handlinger», «rapport på vei» og «rapport levert», med faktiske kilder og veien mot Echo. Disse er konkrete neste produktforbedringer etter planen.
+
+
+### Leveranse 7 ferdig publisert – ca. 02:40
+
+Kode 14119f1. Ready dpl_Hhv2To78Tpaz12SjwxK2eJV33GQd, https://delveworn-8b4kvpr5h-crypto-mickle.vercel.app, alias verifisert. 29 AI-/minnetester og typekontroll/lint/diff passerer. Målingen inneholder bare faste kategorier og tid; ingen private tekster, modellutdata, credentials eller identifikatorer. Ingen UI-/motor-/lagringsendring. Produksjonsrunden er uendret.
+
+Én uendret ekte rapportprøve: 13063 ms totalt; første forslag 7211 ms ble avvist med goal-unmet, andre generering timeout etter 4766 ms. Det er rettingsforsøket som ikke rekker frem i denne prøven. Deadline og kontroll beholdt. Ikke påstå hvilken konkret del av målet som manglet ut fra den grove kategorien. Neste produktleveranse: komprimer planvisningen på mobil uten å skjule faktiske kostnader eller forhåndsutføre handlinger. Rapportmål krever fortsatt bedre førstegangsplanlegging/tydelig oppdeling.
