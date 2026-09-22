@@ -1,18 +1,10 @@
 "use client";
-import { EnemySprite, getEnemyArt } from "../../dungeon/scene";
-import { AvatarSprite } from "../../dungeon/avatar-art";
-import { MerchantSprite } from "../../dungeon/merchant-art";
-import { AtlasSprite, MILO_PORTRAIT, MILO_SPRITE, WITNESS_SPRITE, RookSprite } from "../mind/art";
+import { getEnemyArt } from "../../dungeon/scene";
+import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_SPRITE, RookSprite } from "../mind/art";
 import { here, roomConditions, type Thing, type World } from "./engine";
 import { ROOMS } from "./rooms";
+import { CHARACTER_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
 import styles from "./journey.module.css";
-function Character({ person }: { person: Thing }) {
-  if (person.id === "gary") return <EnemySprite type={1} room={1} />;
-  if (person.id === "echo") return <EnemySprite type={3} room={31} />;
-  if (person.id === "kevin") return <MerchantSprite />;
-  if (person.id === "player") return <svg viewBox="0 0 1254 1254" aria-hidden="true"><svg width="1254" height="1254"><AvatarSprite orientation="north" /></svg><RookSprite x={40} y={100} size={370} /></svg>;
-  return <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={person.id === "witness" ? WITNESS_SPRITE : MILO_SPRITE} width="1254" height="1254" /></svg>;
-}
 export function JourneyScene({ world, selected, onSelect }: { world: World; selected: string | null; onSelect: (id: string) => void }) {
   const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
   const gate = things.find(t => t.id === room.door)!;
@@ -23,15 +15,15 @@ export function JourneyScene({ world, selected, onSelect }: { world: World; sele
     <div className={styles.roomTop}><span>{room.name}</span><span>Turn {world.turn} · Suspicion {world.alert}/5</span></div>
     <div className={`${styles.painting} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} style={{ backgroundImage: `url('${room.art}')` }} data-light={conditions.dark ? "dark" : "lit"}>
       <div className={styles.atmosphere} aria-hidden="true" />
-      {things.filter(t => t.kind === "person").map(t => <button key={t.id} className={`${styles.figure} ${styles[t.place]} ${styles[t.id]}`} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
-        <Character person={t} /><b>{t.id === "milo" ? "Milo" : t.id === "kevin" ? "Kevin" : t.name}</b><small>{t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
+      {things.filter(t => t.kind === "person").map(t => <button key={t.id} className={`${styles.figure} ${styles[t.place]} ${styles[t.id]}`} style={sceneSize(CHARACTER_SCALE[t.id as SceneCharacter])} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
+        <CastSprite character={t.id as SceneCharacter} />{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{t.id === "milo" ? "Milo" : t.id === "kevin" ? "Kevin" : t.name}</b><small>{t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
       </button>)}
       <span className={styles.zoneEntry}>ENTRANCE</span><span className={styles.zoneTable}>WORKSPACE</span>
       {props.map(t => {
         const torch = t.id === room.torch, door = t.id === room.door;
         const slot = t.id === "bell" ? 1 : t.id === "stores-water" ? 2 : 0;
-        const spot = torch ? { left: 49, top: 21 } : door ? { left: 88, top: 76 } : t.id === "conduit" ? { left: 48, top: 72 } : t.place === "entry" ? { left: 10 + slot * 14, top: 34 } : t.place === "gate" ? { left: 70 + slot * 14, top: 64 } : { left: 48 + slot * 12, top: 77 };
-        return <button key={t.id} className={`${styles.roomProp} ${torch && !t.tags.includes("burning") ? styles.unlit : ""}`} style={{ left: `${spot.left}%`, top: `${spot.top}%` }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
+        const spot = torch ? { left: 49, top: 34 } : door ? { left: 88, top: 87 } : t.id === "conduit" ? { left: 48, top: 84 } : t.place === "entry" ? { left: 10 + slot * 14, top: 34 } : t.place === "gate" ? { left: 70 + slot * 14, top: 64 } : { left: 48 + slot * 12, top: 86 };
+        return <button key={t.id} className={`${styles.roomProp} ${torch && !t.tags.includes("burning") ? styles.unlit : ""}`} style={{ ...sceneSize(t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.brazier : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : PROP_SCALE.bell), left: `${spot.left}%`, top: `${spot.top}%` }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
           {t.water !== undefined ? <svg viewBox="0 0 80 90" aria-hidden="true"><path d="M24 18H48L53 31Q67 50 58 73Q40 86 19 72Q12 50 24 30Z" fill="#80734e" stroke="#d0b67d" strokeWidth="3"/><path d="M52 33Q79 30 70 56L60 61" fill="none" stroke="#ac945e" strokeWidth="7"/><path d="M25 18V8H46V18" fill="none" stroke="#ccb37c" strokeWidth="3"/>{t.water > 0 && <path d="M34 39Q18 59 35 61Q51 58 34 39" fill="#8cbab8" />}</svg> : torch && !t.tags.includes("burning") ? <svg viewBox="0 0 80 90" aria-hidden="true"><path d="M18 45Q40 70 62 45L56 63H24Z" fill="#675e4b" stroke="#ad9e78" strokeWidth="3"/><path d="M31 64L24 87M49 64L56 87M40 66V88" stroke="#837357" strokeWidth="5"/><path d="M26 45L38 39L47 44L55 40" fill="none" stroke="#414847" strokeWidth="5"/></svg> : <AtlasSprite part={torch ? "brazier" : door ? "exit" : t.id === "conduit" ? "relay" : "bell"} />}
           <small>{torch ? t.tags.includes("burning") ? "LIGHT" : "UNLIT" : door ? gate.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? t.tags.includes("open") && !t.tags.includes("broken") ? "REPORTS OPEN" : "REPORTS STOPPED" : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : `WATER ${t.water}`}</small>
         </button>;

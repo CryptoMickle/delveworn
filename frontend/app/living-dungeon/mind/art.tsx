@@ -8,6 +8,7 @@ import { MerchantSprite } from "../../dungeon/merchant-art";
 import { entityName, guardianCast, isKevin, isMilo, isMiloEcho, isNell, KEVIN_NAME, MILO } from "./identities";
 import type { Entity, Family, Room, Verb } from "./types";
 import styles from "./mind.module.css";
+import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
 
 export const MIND_ATLAS = "/living-dungeon/mind-atlas-v1.webp";
 export const RELIC_ART = "/assets/relics/echo-lens.webp";
@@ -18,6 +19,16 @@ export const NELL_SPRITE = "/characters/nell-quill-v1.png";
 export const MILO_PORTRAIT = "/characters/milo-wrongturn-portrait-v1.png";
 export const WITNESS_SPRITE = "/characters/witness-scribe-v1.png";
 export const LAST_WITNESS_SPRITE = "/characters/last-witness-v1.png";
+
+/** Tight silhouette windows keep padding in the source art out of world scale. */
+export function CastSprite({ character, orientation = "north" }: { character: SceneCharacter; orientation?: "north" | "south" }) {
+  if (character === "gary") return <EnemySprite type={1} room={1} />;
+  if (character === "echo") return <EnemySprite type={3} room={31} />;
+  if (character === "kevin") return <MerchantSprite />;
+  if (character === "player") return <svg viewBox={orientation === "north" ? "140 90 1060 1080" : "175 65 1030 1110"} aria-hidden="true"><svg width="1230" height="1278" style={{ width: 1230, height: 1278 }}><AvatarSprite orientation={orientation} /></svg></svg>;
+  const source = { milo: [MILO_SPRITE, "190 20 850 1210"], nell: [NELL_SPRITE, "275 0 700 1245"], witness: [WITNESS_SPRITE, "315 0 590 1245"], "last-witness": [LAST_WITNESS_SPRITE, "355 0 550 1240"] }[character];
+  return <svg viewBox={source[1]} aria-hidden="true"><image href={source[0]} width="1254" height="1254" data-character={character} /></svg>;
+}
 
 // Face-and-shoulder windows into the original paintings preserve each character's identity.
 const GUARDIAN_FACES: Record<Exclude<Family, "echo">, string> = {
@@ -90,26 +101,27 @@ function Mechanism({ family }: { family: Family }) {
 
 /** Painted silhouettes share the same coordinates and hit targets as the simulation. */
 export function EntityArtwork({ entity: e, room, orientation = "north" }: { entity: Entity; room: Room; orientation?: "north" | "south" }) {
-  const boss = e.role === "echo", actor = ["player", "guardian", "captive", "observer", "echo"].includes(e.role);
-  const size = boss ? { x: -43, y: -68, w: 86, h: 94 } : actor ? { x: -32, y: -49, w: 64, h: 73 } : { x: -29, y: -39, w: 58, h: 65 };
+  const boss = e.role === "echo";
+  const character: SceneCharacter | null = e.role === "player" ? "player" : boss ? "echo" : isKevin(room, e) ? "kevin" : isMilo(room, e) || isMiloEcho(room, e) ? "milo" : isNell(room, e) ? "nell" : e.role === "observer" ? "witness" : e.role === "captive" && room.family === "tribunal" ? "last-witness" : null;
+  const cast = e.role === "guardian" ? guardianCast(room.family) : null;
+  const enemy = cast ? getEnemyArt(cast.type, cast.room) : null;
+  const crop = enemy ? (enemy.sprite?.crop ?? enemy.crop).split(" ").map(Number) : null;
+  const dimensions = character ? CHARACTER_SCALE[character] : cast && crop ? { height: cast.species === "Goblin" ? 112 : cast.species === "Orc" ? 210 : 180, aspect: crop[2] / crop[3] }
+    : e.role === "distraction" ? PROP_SCALE.bell : e.role === "light" ? PROP_SCALE.brazier : e.role === "relay" ? PROP_SCALE.relay : e.role === "cover" ? PROP_SCALE.cover : e.role === "exit" ? PROP_SCALE.exit : e.role === "evidence" ? PROP_SCALE.evidence : { height: 170, aspect: .55 };
+  const h = dimensions.height * 73 / CHARACTER_SCALE.player.height, w = h * dimensions.aspect;
+  const size = { x: -w / 2, y: 19 - h, w, h };
   let artwork;
-  if (e.role === "player") artwork = <AvatarSprite orientation={orientation} />;
-  else if (boss) artwork = <EnemySprite type={3} room={31} />;
-  else if (e.role === "guardian") { const cast = guardianCast(room.family)!; artwork = <EnemySprite type={cast.type} room={cast.room} />; }
-  else if (isKevin(room, e)) artwork = <MerchantSprite />;
-  else if (isMilo(room, e) || isMiloEcho(room, e)) artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true" opacity={isMiloEcho(room, e) ? .72 : 1}><image href={MILO_SPRITE} width="1254" height="1254" data-character="milo" /></svg>;
-  else if (isNell(room, e)) artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={NELL_SPRITE} width="1254" height="1254" data-character="nell" /></svg>;
-  else if (e.role === "observer") artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={WITNESS_SPRITE} width="1254" height="1254" data-character="witness" /></svg>;
-  else if (e.role === "captive" && room.family === "tribunal") artwork = <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={LAST_WITNESS_SPRITE} width="1254" height="1254" data-character="last-witness" /></svg>;
+  if (character) artwork = <CastSprite character={character} orientation={orientation} />;
+  else if (cast) artwork = <EnemySprite type={cast.type} room={cast.room} />;
   else if (e.role === "distraction" && !["bell", "tribunal", "echo"].includes(room.family)) artwork = <Mechanism family={room.family} />;
   else if (e.role === "evidence") artwork = <svg viewBox="-30 -34 60 65" aria-hidden="true"><path d="M-21-26 16-30 24 18 -16 26Z" fill="#d0b788" stroke="#695337" strokeWidth="2" /><path d="M-13-18 10-21M-11-12 12-15M-10-6 5-8" stroke="#725c41" strokeWidth="2" /><circle cx="5" cy="10" r="9" fill="#863b45" stroke="#d39a77" /><path d="M5 4 9 10 5 16 1 10Z" fill="none" stroke="#e7b889" /></svg>;
   else artwork = <AtlasSprite part={e.role === "captive" ? "cartographer" : e.role === "distraction" ? "bell" : e.role === "light" ? "brazier" : e.role as "relay" | "cover" | "exit"} />;
   return <g pointerEvents="none">
-    <ellipse cy="19" rx={boss ? 28 : actor ? 20 : 24} ry="8" fill="#000" opacity=".65" />
+    <ellipse cy="19" rx={Math.max(5, Math.min(34, w * .32))} ry={Math.max(3, Math.min(8, w * .12))} fill="#000" opacity=".65" />
     {e.role === "player" && <ellipse cy="19" rx="24" ry="11" fill="#8ce0c32a" stroke="#9ce9cb" strokeWidth="1.6" />}
     {boss && <ellipse cy="19" rx="34" ry="15" fill="#bb546733" stroke="#e29a9f" />}
-    <svg x={size.x} y={size.y} width={size.w} height={size.h} className={`${styles.spriteFrame} ${boss ? styles.echoSprite : ""}`} data-sprite-role={e.role}>{artwork}</svg>
-    {e.role === "player" && <RookSprite x={-52} y={-61} size={46} />}
+    <svg x={size.x} y={size.y} width={size.w} height={size.h} className={`${styles.spriteFrame} ${boss ? styles.echoSprite : ""}`} data-sprite-role={e.role} opacity={isMiloEcho(room, e) ? .72 : 1}>{artwork}</svg>
+    {e.role === "player" && <RookSprite x={-48} y={-48} size={23} />}
     {e.role === "captive" && !e.freed && <path d="M-16 13Q0 29 16 13M-17 11V18M17 11V18" stroke="#d8bc86" strokeWidth="2" fill="none" />}
     {e.protected > 0 && <ellipse cy="6" rx="26" ry="30" fill="#b4ffdb0a" stroke="#a7f4d2" strokeWidth="1.7" strokeDasharray="5 4" />}
     {e.distracted > 0 && <text y="-53" textAnchor="middle" fill="#ffe0a0" stroke="#241b15" strokeWidth="3" paintOrder="stroke" fontSize="20">?</text>}

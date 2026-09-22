@@ -3,22 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { guardianCast } from "../mind/identities";
-import { EnemySprite } from "../../dungeon/scene";
-import { AvatarSprite } from "../../dungeon/avatar-art";
-import { AtlasSprite, MILO_PORTRAIT, MILO_SPRITE, ROOK_PORTRAIT } from "../mind/art";
-import { SAVE_KEY, LEGACY_SAVE_KEYS, roomConditions, itemCondition, PROMISES, relationship, upgradeLegacy, binding, checkProposal, newSave, preparation, resolve, restoreSave, type Proposal, type Save, type Thing, type World } from "./v3/engine";
+import { AtlasSprite, CastSprite, MILO_PORTRAIT, ROOK_PORTRAIT } from "../mind/art";
+import { SAVE_KEY, LEGACY_SAVE_KEYS, roomConditions, itemCondition, PROMISES, relationship, upgradeLegacy, binding, checkProposal, newSave, preparation, resolve, restoreSave, type Proposal, type Save, type World } from "./v3/engine";
 import type { Reply } from "./v3/ai.server";
+import { CHARACTER_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
 import styles from "./freeplay.module.css";
 
 type Reviewed = { proposal: Proposal; snapshot: string };
 const exampleWords = ["Soak the cloak with water, then use it to smother the torch. Leave Gary alone for now.", "Wrap the bell in the cloak so I can carry it quietly.", "Ask Gary why he is guarding Milo, and listen to his answer.", "Ask Gary to lend me his key. I promise to return it before we leave.", "Build a screen from the planks and cloak, so I can use it to hide what I do next."];
 const placeName = (place: string) => ({ player: "Your satchel", gary: "Gary carries", milo: "Milo carries", entry: "Entrance", table: "Worktable", gate: "Exit gate" }[place] ?? place);
-function Character({ person }: { person: Thing }) {
-  if (person.id === "gary") return <EnemySprite type={guardianCast("bell")!.type} room={guardianCast("bell")!.room} />;
-  if (person.id === "player") return <AvatarSprite orientation="north" />;
-  return <svg viewBox="0 0 1254 1254" aria-hidden="true"><image href={MILO_SPRITE} width="1254" height="1254" /></svg>;
-}
 function Room({ world, selected, onSelect }: { world: World; selected: string | null; onSelect: (id: string) => void }) {
   const conditions = roomConditions(world);
   const burnTime = conditions.fires.length ? Math.min(...world.things.filter(t => conditions.fires.includes(t.id)).map(t => Math.max(0, (t.litAt ?? world.turn) + 2 - world.turn))) : 0;
@@ -28,11 +21,11 @@ function Room({ world, selected, onSelect }: { world: World; selected: string | 
     <div className={styles.roomTop}><span>THE WATCH ROOM</span><span>Turn {world.turn} · Suspicion {world.alert}/5</span></div>
     <div className={`${styles.painting} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} data-light={conditions.dark ? "dark" : "lit"} data-smoke={conditions.smoke ? "present" : "clear"}>
       <div className={styles.atmosphere} aria-hidden="true" />
-      {world.things.filter(t => t.kind === "person").map(t => <button key={t.id} className={`${styles.figure} ${styles[t.place]} ${styles[t.id]}`} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
-        <Character person={t} /><b>{t.name === "Milo Wrongturn" ? "Milo" : t.name}</b><small>{t.tags.join(" · ") || (t.id === "gary" ? world.garyPermission ? "Helping" : world.alert ? "Suspicious" : "Watching" : "")}</small>
+      {world.things.filter(t => t.kind === "person").map(t => <button key={t.id} className={`${styles.figure} ${styles[t.place]} ${styles[t.id]}`} style={sceneSize(CHARACTER_SCALE[t.id as SceneCharacter])} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
+        <CastSprite character={t.id as SceneCharacter} /><b>{t.name === "Milo Wrongturn" ? "Milo" : t.name}</b><small>{t.tags.join(" · ") || (t.id === "gary" ? world.garyPermission ? "Helping" : world.alert ? "Suspicious" : "Watching" : "")}</small>
       </button>)}
       <span className={styles.zoneEntry}>ENTRANCE</span><span className={styles.zoneTable}>WORKTABLE</span><span className={styles.zoneGate}>{world.things.find(t => t.id === "door")?.tags.includes("open") ? "GATE OPEN" : "GATE CLOSED"}</span>
-      {props.map(t => { const slot = t.id === "water-jug" ? 0 : 1; const spot = t.id === "torch" ? { left: 49, top: 21 } : t.place === "entry" ? { left: 10 + slot * 14, top: 34 } : t.place === "gate" ? { left: 70 + slot * 14, top: 64 } : { left: 52 + slot * 14, top: 77 }; return <button key={t.id} className={styles.roomProp} style={{ left: `${spot.left}%`, top: `${spot.top}%` }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
+      {props.map(t => { const slot = t.id === "water-jug" ? 0 : 1; const spot = t.id === "torch" ? { left: 49, top: 34 } : t.place === "entry" ? { left: 10 + slot * 14, top: 34 } : t.place === "gate" ? { left: 70 + slot * 14, top: 64 } : { left: 52 + slot * 14, top: 86 }; return <button key={t.id} className={styles.roomProp} style={{ ...sceneSize(t.id === "water-jug" ? PROP_SCALE.jug : t.id === "torch" ? { height: 104, aspect: 70 / 110 } : PROP_SCALE.bell), left: `${spot.left}%`, top: `${spot.top}%` }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
         {t.id === "bell" ? <AtlasSprite part="bell" /> : t.id === "water-jug" ? <svg viewBox="0 0 80 90" aria-hidden="true"><path d="M24 18H48L53 31Q67 50 58 73Q40 86 19 72Q12 50 24 30Z" fill="#80734e" stroke="#d0b67d" strokeWidth="3"/><path d="M52 33Q79 30 70 56L60 61" fill="none" stroke="#ac945e" strokeWidth="7"/><path d="M25 18V8H46V18M18 60Q38 72 61 57" fill="none" stroke="#ccb37c" strokeWidth="3"/>{(t.water ?? 0) > 0 && <path d="M34 39Q18 59 35 61Q51 58 34 39" fill="#8cbab8" />}</svg> : <svg viewBox="0 0 70 110" aria-hidden="true"><path d="M25 52H43L40 105H28Z" fill="#7b4f2c" stroke="#c6a06b" strokeWidth="3"/><path d="M20 42H48L44 65H24Z" fill="#796d57" stroke="#ceb57b" strokeWidth="3"/>{t.tags.includes("burning") ? <><path d="M33 3Q33 23 48 24Q60 48 34 51Q5 48 23 23Q30 16 33 3" fill="#d47a28"/><path d="M33 20Q47 39 34 48Q19 40 33 20" fill="#ffe099"/></> : <path d="M24 43 43 52M43 43 24 52" stroke="#adb9a1" strokeWidth="4" />}</svg>}
         <small>{t.id === "torch" ? t.tags.includes("burning") ? "LIGHT" : "UNLIT" : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : `WATER ${t.water ?? 0}/2`}</small>
       </button>; })}

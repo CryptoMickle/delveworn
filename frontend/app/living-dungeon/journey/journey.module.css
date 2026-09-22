@@ -25,3 +25,15 @@
   .roomProp small{line-height:1.15}
   .zoneTable{bottom:0}
 }
+
+/* Body height is measured in the room's width, so phones keep the same proportions.
+   Names and generous touch targets do not determine the size of the painted art. */
+.page .figure,.page .roomProp{height:auto;min-height:0;transform:translate(-50%,-100%)}
+.figure.entry{top:82%}.figure.table{top:63%}.figure.gate{top:55%}
+.figure>svg,.roomProp>svg{display:block;aspect-ratio:inherit;width:100%;height:100%}
+.figure>b,.figure>small,.roomProp>small{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+.figure>b{top:calc(100% + 5px)}
+.figure>small{top:calc(100% + 22px);width:140px;line-height:1.15}
+.roomProp>small{top:calc(100% + 4px);line-height:1.15}
+.figure::before,.roomProp::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,44px);height:max(100%,44px)}
+.page .figure .companion{position:absolute;left:-12%;top:8%;width:28%;height:auto;aspect-ratio:1;overflow:visible;pointer-events:none}

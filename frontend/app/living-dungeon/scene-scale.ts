@@ -1,0 +1,24 @@
+/** Painted-world units, independent of viewport and transparent image margins. */
+export const CHARACTER_SCALE = {
+  player: { height: 180, aspect: 1060 / 1080 },
+  gary: { height: 112, aspect: 363 / 390 },
+  milo: { height: 105, aspect: 850 / 1210 },
+  kevin: { height: 174, aspect: 575 / 836 },
+  witness: { height: 180, aspect: 590 / 1245 },
+  nell: { height: 170, aspect: 700 / 1245 },
+  "last-witness": { height: 178, aspect: 550 / 1240 },
+  echo: { height: 270, aspect: 970 / 885 },
+} as const;
+export type SceneCharacter = keyof typeof CHARACTER_SCALE;
+export const PROP_SCALE = {
+  jug: { height: 42, aspect: 80 / 90 },
+  bell: { height: 80, aspect: 359 / 437 },
+  brazier: { height: 104, aspect: 254 / 379 },
+  relay: { height: 155, aspect: 293 / 435 },
+  exit: { height: 130, aspect: 379 / 404 },
+  cover: { height: 98, aspect: 368 / 424 },
+  evidence: { height: 40, aspect: 60 / 65 },
+} as const;
+export function sceneSize(size: { height: number; aspect: number }) {
+  return { width: `${size.height * size.aspect / 10}%`, aspectRatio: String(size.aspect) };
+}

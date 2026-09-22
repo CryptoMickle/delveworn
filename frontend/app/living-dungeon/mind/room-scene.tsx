@@ -103,7 +103,7 @@ export function RoomScene({ run, lens, selected, plan, preview, onSelect, onTile
             <g pointerEvents="none" opacity={!e.active || e.role === "light" && !room.light ? .45 : 1}>
               {chosen && <ellipse rx="38" ry="18" fill="#f9d99618" stroke="#f5d495" strokeWidth="2.5" />}
               {e.role === "player" && run.player.hiddenUntil >= run.tick && <ellipse cy="-22" rx="39" ry="47" fill="#8ec9d51c" stroke="#a7e4e8" strokeDasharray="5 6" />}
-              <g transform={e.role === "echo" ? "translate(0 -32) scale(1.65)" : actor ? "translate(0 -33) scale(1.75)" : "translate(0 -27) scale(1.42)"}><EntityArtwork entity={e} room={room} orientation={orientation} /></g>
+              <g transform="translate(0 -33.25) scale(1.75)"><EntityArtwork entity={e} room={room} orientation={orientation} /></g>
 
             </g>
           </g>;
