@@ -50,3 +50,8 @@ Det enkle flate symbolet er erstattet med egen grafikk av en slitt metallflaske 
 ## Synlig arbeidsbenk — publisert 22. september
 
 Workspace har fått en malt arbeidsbenk av tre med jernbeslag. Vannbeholdere og klokken plasseres på bordflaten med samme proporsjoner på PC og mobil. Gjenstandene tegnes separat og forsvinner fra benken når de tas med eller festes til noe annet. Rapportkanalen er flyttet visuelt til siden av benken. Delt løsning for hovedekspedisjon, læringsmodus og tidligere frispill; ingen nye spilleregler eller endringer i lagringer. Ti nettleserkontroller, typekontroll, kodekontroll, produksjonsbygg og visuell kontroll lokalt og på delveworn.app bestått. [Grafikk, prompt og kontroll](audit/living-dungeon-2026-09-22/workspace/VERIFICATION.md).
+
+
+## Veggmontert fakkel med slukket variant — publisert 22. september
+
+Wall torch bruker nå egen malt grafikk med jernholder på steinveggen. Tent og slukket variant har samme form og plassering; slukket fakkel viser et forkullet hode uten flamme. Inspeksjonen viser riktig variant i større format og oppgir «Back wall» som sted. Delt løsning for fire rom, læringsmodus og tidligere frispill. Ti nettleserkontroller på PC/iPhone, typekontroll, kodekontroll, produksjonsbygg og visuell kontroll på delveworn.app bestått. Slukket grafikk er også kontrollert etter omlasting. [Grafikk, prompter og kontroll](audit/living-dungeon-2026-09-22/wall-torch/VERIFICATION.md).

@@ -28,5 +28,6 @@ Use case: precise-object-edit. Input image 1 is the EDIT TARGET: the extinguishe
 - Ten existing checks passed on desktop Chromium and small iPhone WebKit: main four-room progression, isolated guide, earlier freeplay rescue/construction, and extinguishing the torch while stopping an archive report.
 - State regression checks verify lit artwork before pouring, unlit artwork and matching inspection afterwards, darkness, the back-wall label, and unlit artwork after reload.
 - Visually reviewed the desktop lit archive, mobile unlit archive, Watch Room in the in-app browser and Kevin’s Stores. Both states remain on the wall with matching mounting positions. No real AI request or change to the user’s saved expedition.
-- Deployment pending.
+- Production build passed. Source `53100e5`; deployment `dpl_FA8PT2oM5rMHJFnXaoWPdBypHfZ8`, https://delveworn-75payqirt-crypto-mickle.vercel.app, promoted successfully to https://delveworn.app.
+- Public-domain visual check passed: painted torch is mounted on the wall, inspection opens the matching image and says “Back wall · wooden, burning”. No game action or save reset performed.
 
