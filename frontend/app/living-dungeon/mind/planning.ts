@@ -47,7 +47,18 @@ export function compilePlan(run: Run, desired: Operation[], options: { name?: st
       for (const at of approach(simulated, target, 0)) add({ verb: "MOVE", at });
     }
     if (target && rangeFor(wanted.verb) !== 99) {
-      for (const at of approach(simulated, target, rangeFor(wanted.verb))) add({ verb: "MOVE", at });
+      // A guard, witness or freed captive can move on every inserted walking turn.
+      // Re-read it from the simulated room, rather than chasing its original tile.
+      // The shared step budget also bounds an unreachable or endlessly fleeing target.
+      while (steps.length < 48 && simulated.status === "playing") {
+        const current = entity(simulated.room, target.id);
+        if (!current?.active || current.hp <= 0) break;
+        const next = approach(simulated, current, rangeFor(wanted.verb))[0];
+        if (!next) break; // Already in range, or no route; preview explains failures.
+        const move: Operation = { verb: "MOVE", at: next };
+        if (operationError(simulated, move)) break;
+        add(move);
+      }
     }
     add(wanted);
   }

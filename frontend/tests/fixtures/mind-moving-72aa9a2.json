@@ -1,0 +1,637 @@
+{
+  "sourceCommit": "72aa9a2",
+  "before": {
+    "campaign": "first-expedition-v1",
+    "version": 6,
+    "rules": "mind-beneath-5",
+    "runId": "legacy-moving-plan",
+    "seed": 20260922,
+    "revision": 20,
+    "journal": [
+      {
+        "revision": 0,
+        "command": {
+          "type": "teach",
+          "principle": "protect",
+          "scope": "innocent-at-risk"
+        }
+      },
+      {
+        "revision": 1,
+        "command": {
+          "type": "commit",
+          "plan": {
+            "id": "plan-226a0214",
+            "binding": {
+              "runId": "legacy-moving-plan",
+              "revision": 1,
+              "digest": "6e954a74",
+              "requestId": "local",
+              "generation": "local"
+            },
+            "name": "A Possible Future",
+            "boundary": "none",
+            "steps": [
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 4
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 3
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 3,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "EXTINGUISH_LIGHT",
+                "target": "light"
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 4,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 5,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 6,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 7,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "RELEASE",
+                "target": "captive"
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 3
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 4
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 6
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 7
+                }
+              }
+            ],
+            "intentions": [
+              {
+                "verb": "EXTINGUISH_LIGHT",
+                "target": "light"
+              },
+              {
+                "verb": "RELEASE",
+                "target": "captive"
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 7
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "revision": 2,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 3,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 4,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 5,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 6,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 7,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 8,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 9,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 10,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 11,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 12,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 13,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 14,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 15,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 16,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 17,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 18,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 19,
+        "command": {
+          "type": "descend"
+        }
+      }
+    ],
+    "checksum": "f3839c10"
+  },
+  "midPlan": {
+    "campaign": "first-expedition-v1",
+    "version": 6,
+    "rules": "mind-beneath-5",
+    "runId": "legacy-moving-plan",
+    "seed": 20260922,
+    "revision": 22,
+    "journal": [
+      {
+        "revision": 0,
+        "command": {
+          "type": "teach",
+          "principle": "protect",
+          "scope": "innocent-at-risk"
+        }
+      },
+      {
+        "revision": 1,
+        "command": {
+          "type": "commit",
+          "plan": {
+            "id": "plan-226a0214",
+            "binding": {
+              "runId": "legacy-moving-plan",
+              "revision": 1,
+              "digest": "6e954a74",
+              "requestId": "local",
+              "generation": "local"
+            },
+            "name": "A Possible Future",
+            "boundary": "none",
+            "steps": [
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 4
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 3
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 3,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "EXTINGUISH_LIGHT",
+                "target": "light"
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 4,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 5,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 6,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 7,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "RELEASE",
+                "target": "captive"
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 2
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 3
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 4
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 6
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 7
+                }
+              }
+            ],
+            "intentions": [
+              {
+                "verb": "EXTINGUISH_LIGHT",
+                "target": "light"
+              },
+              {
+                "verb": "RELEASE",
+                "target": "captive"
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 8,
+                  "y": 7
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "revision": 2,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 3,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 4,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 5,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 6,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 7,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 8,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 9,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 10,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 11,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 12,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 13,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 14,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 15,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 16,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 17,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 18,
+        "command": {
+          "type": "step"
+        }
+      },
+      {
+        "revision": 19,
+        "command": {
+          "type": "descend"
+        }
+      },
+      {
+        "revision": 20,
+        "command": {
+          "type": "commit",
+          "plan": {
+            "id": "plan-5a82f6a1",
+            "binding": {
+              "runId": "legacy-moving-plan",
+              "revision": 20,
+              "digest": "ebbab753",
+              "requestId": "local",
+              "generation": "local"
+            },
+            "name": "A Possible Future",
+            "boundary": "none",
+            "steps": [
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 2,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 3,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 4,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 5,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 6,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "MOVE",
+                "at": {
+                  "x": 7,
+                  "y": 5
+                }
+              },
+              {
+                "verb": "ATTACK",
+                "target": "guardian"
+              }
+            ],
+            "intentions": [
+              {
+                "verb": "ATTACK",
+                "target": "guardian"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "revision": 21,
+        "command": {
+          "type": "step"
+        }
+      }
+    ],
+    "checksum": "9a57eda4"
+  },
+  "legacySteps": 7,
+  "finalStateSha256": "0da0a15a645b055b9f7b1c90e97c64ad07ac38e66477767f4f3b6ba0d6ca4bb9"
+}
