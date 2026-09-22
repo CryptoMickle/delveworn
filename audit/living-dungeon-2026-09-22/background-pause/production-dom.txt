@@ -1,0 +1,164 @@
+- main:
+  - link "DELVEWORN":
+    - /url: /
+    - img "DELVEWORN"
+  - generic: THE LIVING DUNGEON
+  - text: CHAPTER I
+  - button "How to play"
+  - button "Enable sound": ♪ Sound off
+  - link "All modes ↗":
+    - /url: /
+  - heading "The Mind Beneath." [level=1]
+  - paragraph:
+    - text: Teach Rook who you are.
+    - emphasis: Convince the dungeon you are someone else.
+  - generic "Your resources":
+    - generic: HEALTH
+    - generic: 40/40
+    - generic: ROOK’S ENERGY
+    - generic: "14"
+    - generic: POTIONS
+    - generic: "3"
+    - generic: ROOK’S TRUST
+    - generic: "5"
+  - generic: First expedition?
+  - link "Play the tutorial →":
+    - /url: /living-dungeon/tutorial
+  - navigation "The expedition's six acts":
+    - generic: "01"
+    - generic: Obedience
+    - generic: "02"
+    - generic: The First Misunderstanding
+    - generic: "03"
+    - generic: Someone Was Watching
+    - generic: "04"
+    - generic: A Useful Misconception
+    - generic: "05"
+    - generic: Rook Chooses
+    - generic: "06"
+    - generic: The Echo
+  - generic: A shorter expedition is ready
+  - text: Six rooms to Echo. Your current journey stays here.
+  - link "Play the six-room expedition →":
+    - /url: /living-dungeon/expedition
+  - generic "How to play"
+  - region "The room":
+    - paragraph: ACT 1 · Obedience
+    - heading "A Voice in the Stone" [level=2]
+    - button "◈ Possibility Lens L":
+      - generic: ◈
+      - text: Possibility Lens
+      - generic: L
+    - paragraph: Decide which story you let travel onward.
+    - paragraph: “I know these tunnels. You decide how we get through them together.”
+    - generic: ▱ CHAMBER 1
+    - generic: DARK · TURN 13
+    - button "Closer view"
+    - group "Dungeon floor. When focused, use WASD or arrow keys to move. Tab to a figure and press Enter to inspect.":
+      - button "The Report Conduit"
+      - button "The Watch Lantern"
+      - button "You"
+      - img "Rook, your fairy companion"
+      - button "Milo Wrongturn · Cartographer, free"
+      - button "The Blind Alcove"
+      - button "Gary · Goblin"
+      - button "The Tithe Bell"
+      - button "An Unused Witness Seal"
+      - button "The Stairs Below"
+      - generic: YOU
+      - generic: GARY
+      - generic: MILO
+      - generic: FREE
+      - generic: EXIT
+    - generic: Select something in the room
+    - generic: Select a figure to inspect
+    - status:
+      - generic: WHAT HAPPENED
+      - paragraph: Examined Milo Wrongturn · Cartographer.
+  - complementary "Your decisions":
+    - text: Inspect a character or object
+    - combobox "Inspect a character or object":
+      - option "Choose something in this room" [disabled] [selected]
+      - option "You"
+      - option "Gary · Goblin"
+      - option "Milo Wrongturn · Cartographer · free"
+      - option "The Tithe Bell"
+      - option "The Watch Lantern"
+      - option "The Report Conduit"
+      - option "The Stairs Below"
+      - option "The Blind Alcove"
+      - option "An Unused Witness Seal"
+    - generic: Hidden · fades after your next turn. A witness one tile away can still see you. · Select the floor to preview movement. Focus the floor for WASD / arrow keys. Tab to a figure, then Enter to inspect.
+    - region "Next step":
+      - paragraph: YOUR FIRST RESCUE · 4 OF 5
+      - heading "The rescue can become your own ability" [level=3]
+      - paragraph: Milo is free. Remember the actions you chose as “Quiet Mercy” so Rook can adapt them later. This costs no turn.
+      - generic: You have time to think. The world advances one turn when you take an action. Examining is free.
+    - img "Rook, your fairy companion"
+    - generic: ROOK · YOUR FAIRY COMPANION
+    - text: A wary new companion
+    - generic: PRIVATE
+    - blockquote: “When someone is in danger, I go to them. Even if you have to wait.”
+    - tablist "Knowledge":
+      - tab "Possibilities" [selected]
+      - tab "Rook"
+      - tab "Traces"
+    - paragraph: Select a person, object or destination in the room to decide your next action.
+    - generic "Need an example? Compare complete plans"
+    - generic "Make your own plan with Rook"
+    - generic "Our rescue in chamber 1"
+    - paragraph: You freed Milo Wrongturn using a distraction. You left Gary unharmed.
+    - paragraph: We can remember the actions you actually used and adapt them in another room.
+    - button "Remember this rescue →"
+    - generic: Private between you and Rook. This does not send a report.
+    - region "What Rook makes of your choices":
+      - text: YOU AND ROOK
+      - heading "What did that mean to you?" [level=3]
+      - paragraph: Rook saw what you did. She still needs to understand why. Let her suggest a lesson, then correct it in your own way.
+      - generic "Rules you have confirmed"
+      - button "Ask Rook what she learned"
+      - generic: Asking sends this expedition’s actions and private lessons to OpenAI. Only the rule you confirm is saved; Rook’s proposed interpretation is not a fact about you.
+    - generic: A WAY FORWARD
+    - heading "Who gets to tell the story?" [level=3]
+    - paragraph: The report route is quiet. What you learned goes with you.
+    - button "Go to the stairs →"
+    - generic: ROOK LEARNED
+    - paragraph: Protect the innocent before me
+    - generic: Private between you
+    - generic: THE DUNGEON SUSPECTS
+    - paragraph: No story has reached it yet.
+    - generic: Only what reaches it
+    - generic "Action controls":
+      - text: Plan first · check and approve before anything happens
+      - paragraph: Map actions and floor movement always preview a plan. Examining is free and pauses your plan.
+      - button "Enable immediate actions"
+    - generic "Direct actions":
+      - button "╱ Plan attack 1 turn":
+        - generic: ╱
+        - text: Plan attack
+        - generic: 1 turn
+      - button "ϟ Plan storm 4 energy":
+        - generic: ϟ
+        - text: Plan storm
+        - generic: 4 energy
+      - button "♧ Plan potion Health full" [disabled]:
+        - generic: ♧
+        - text: Plan potion
+        - generic: Health full
+      - button "◇ Plan protect 2 energy":
+        - generic: ◇
+        - text: Plan protect
+        - generic: 2 energy
+      - button "◐ Plan hide 1 turn":
+        - generic: ◐
+        - text: Plan hide
+        - generic: 1 turn
+      - button "◎ Examine Free action":
+        - generic: ◎
+        - text: Examine
+        - generic: Free action
+  - generic: Saved on this device
+  - generic: No wallet needed · Your memory stays in this browser
+  - generic: Every witness sees only part of you.
+  - generic: After the first Echo, your shared experiences may be sent to OpenAI to prepare the next room. Choose Plan first to preview actions, or enable Act now for immediate buttons and movement keys.
+- alert

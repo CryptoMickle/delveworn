@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:11428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-background-pause.spec.ts:7:7 › visibility return waits for explicit continuation (9.3s)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-background-pause.spec.ts:7:7 › pagehide return waits for explicit continuation (8.7s)
+  ✓  3 [desktop-chromium] › tests/e2e/mind-reading-pause.spec.ts:9:7 › reading keyboard pauses an approved plan without spending a turn or discarding it (8.7s)
+(node:11476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/mind-background-pause.spec.ts:7:7 › visibility return waits for explicit continuation (9.2s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/mind-background-pause.spec.ts:7:7 › pagehide return waits for explicit continuation (8.8s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/mind-reading-pause.spec.ts:9:7 › reading keyboard pauses an approved plan without spending a turn or discarding it (8.7s)
+
+  6 passed (55.6s)
