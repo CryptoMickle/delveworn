@@ -98,3 +98,15 @@ test("old failed requests and fabricated permission cannot become a current vali
   const response = await handleFreeplay(http({ ...fresh(), garyPermission: true }), { env, authorize: async () => { authorized = true; return "allowed"; } });
   assert.equal(response.status, 400); assert.equal(authorized, false);
 });
+
+test("a counteroffer is conversation only: it cannot create terms, transfer the key or manufacture consent", () => {
+  const counter = proposal([effect({ text: "Only if you also promise no fires. Do you agree?" })], { garyDecision: "counteroffer" });
+  const w = checkAndAct(start(), counter);
+  assert.equal(w.agreements.length, 0); assert.equal(w.garyPermission, false); assert.equal(w.things.find(t => t.id === "key")!.place, "gary");
+  for (const changed of [
+    { ...loan, garyDecision: "counteroffer" },
+    { ...counter, effects: [...counter.effects, effect({ kind: "move", target: "key", place: "player" })] },
+    { ...loan, garyDecision: "none" },
+    { ...counter, garyDecision: "accepts-deal" },
+  ]) assert.equal(validProposal(changed), false);
+});

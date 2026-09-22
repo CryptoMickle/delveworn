@@ -9,11 +9,11 @@ const act = async (page: Page) => { await page.getByRole("button", { name: "Try 
 async function fixedRoll(page: Page, n = 0) {
   await page.addInitScript(value => { crypto.getRandomValues = ((array: Uint32Array) => { array.fill(value); return array; }) as typeof crypto.getRandomValues; }, n);
 }
-function replies(page: Page, proposals: Array<Omit<CurrentProposal, "agreements">>) {
+function replies(page: Page, proposals: Array<Omit<CurrentProposal, "agreements" | "garyDecision">>) {
   let index = 0;
   return page.route("**/api/living-dungeon/freeplay", async route => {
     const b = route.request().postDataJSON(); const world = restoreSave(b.save)!;
-    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", proposal: { ...proposals[index++], agreements: [] }, message: "", revision: world.turn, runId: world.runId, requestId: b.requestId }) });
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ source: "ai", proposal: { ...proposals[index++], agreements: [], garyDecision: "none" }, message: "", revision: world.turn, runId: world.runId, requestId: b.requestId }) });
   });
 }
 test("conversation and barter become a visible rescue, saved independently", async ({ page }, info) => {

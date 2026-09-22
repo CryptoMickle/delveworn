@@ -2,7 +2,7 @@ import type { Effect, Proposal, Save } from "../../app/living-dungeon/freeplay/v
 import { effect } from "./freeplay";
 export { effect };
 export const fresh = (suffix = "base"): Save => ({ version: 2, runId: `agreements-test-${suffix}`, base: null, entries: [] });
-export const proposal = (effects: Effect[], fields: Partial<Proposal> = {}): Proposal => ({ status: "ready", understanding: "Try an idea in the room.", assumption: "Use only what is here.", reason: "The room can react to this attempt.", risk: "safe", effects, agreements: [], ...fields });
+export const proposal = (effects: Effect[], fields: Partial<Proposal> = {}): Proposal => ({ garyDecision: fields.agreements?.length ? "accepts-deal" : "none", status: "ready", understanding: "Try an idea in the room.", assumption: "Use only what is here.", reason: "The room can react to this attempt.", risk: "safe", effects, agreements: [], ...fields });
 export const loan = proposal([
   effect({ text: "Bring my key back intact. You and the mapmaker can go." }),
   effect({ kind: "move", target: "key", place: "player" }),

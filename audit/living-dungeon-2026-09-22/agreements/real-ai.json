@@ -1,0 +1,1179 @@
+{
+  "origin": "https://delveworn-o9aoncsaz-crypto-mickle.vercel.app",
+  "note": "Isolated in-memory worlds, predetermined roll zero only to exercise accepted branches, no browser or expedition save touched. No unchanged retries.",
+  "results": [
+    {
+      "id": "gary-concerns",
+      "text": "Spør Gary hva han trenger for å la oss hjelpe Milo. Bare snakk og lytt til svaret hans; jeg lover eller gir ikke noe ennå.",
+      "elapsedMs": 8915,
+      "source": "ai",
+      "reply": {
+        "revision": 0,
+        "runId": "6759a854-a8f8-4587-8c0f-2cb7df3de1d0",
+        "requestId": "eb2c74b4-d20b-4555-9792-3a6cc543258e",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would ask Gary what he needs before allowing help for Milo, without offering terms yet.",
+          "assumption": "Gary would answer candidly if approached only for information.",
+          "reason": "This is a non-committal question, so it would not require persuasion or a concession.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gate",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "What would you need to let us help Milo?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Food would help, but I cannot simply abandon my post. If you borrow the key, I would need it returned intact—and no fires or tying me up. My supervisor would have my ears if anything went wrong."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You → gate.",
+          "You: “What would you need to let us help Milo?”",
+          "Gary: “Food would help, but I cannot simply abandon my post. If you borrow the key, I would need it returned intact—and no fires or tying me up. My supervisor would have my ears if anything went wrong.”"
+        ],
+        "chance": 100
+      },
+      "appliedSuccessBranch": true,
+      "turn": 1,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary what he needs before allowing help for Milo, without offering terms yet. Succeeded. You → gate. You: “What would you need to let us help Milo?” Gary: “Food would help, but I cannot simply abandon my post. If you borrow the key, I would need it returned intact—and no fires or tying me up. My supervisor would have my ears if anything went wrong.”"
+      ],
+      "agreements": [],
+      "garyPermission": false
+    },
+    {
+      "id": "borrow-key",
+      "text": "Jeg spør Gary om å få låne nøkkelen for å befri Milo. Jeg lover å levere nøkkelen tilbake hel før vi går. Ta imot nøkkelen hvis han godtar dette, men ikke befri Milo ennå.",
+      "elapsedMs": 12812,
+      "source": "ai",
+      "reply": {
+        "revision": 1,
+        "runId": "6759a854-a8f8-4587-8c0f-2cb7df3de1d0",
+        "requestId": "f4ac30f1-7d9b-429a-b052-7f526cc567c6",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would ask Gary to lend the key for Milo, promising its intact return before departure, and would take it only if he agrees.",
+          "assumption": "Gary would insist that his earlier no-fire and no-binding concerns also be included before lending it.",
+          "reason": "This is a negotiation over the guard’s key; your return promise addresses one concern but not the other stated conditions.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "May I borrow the key to free Milo? I will return it intact before we leave."
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Returning it is necessary, but no fires and no tying me up too. Agree to all that, and I can lend it."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You: “May I borrow the key to free Milo? I will return it intact before we leave.”",
+          "Gary: “Returning it is necessary, but no fires and no tying me up too. Agree to all that, and I can lend it.”"
+        ],
+        "chance": 80
+      },
+      "appliedSuccessBranch": true,
+      "turn": 2,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary what he needs before allowing help for Milo, without offering terms yet. Succeeded. You → gate. You: “What would you need to let us help Milo?” Gary: “Food would help, but I cannot simply abandon my post. If you borrow the key, I would need it returned intact—and no fires or tying me up. My supervisor would have my ears if anything went wrong.”",
+        "Turn 2. You would ask Gary to lend the key for Milo, promising its intact return before departure, and would take it only if he agrees. Succeeded. You: “May I borrow the key to free Milo? I will return it intact before we leave.” Gary: “Returning it is necessary, but no fires and no tying me up too. Agree to all that, and I can lend it.”"
+      ],
+      "agreements": [],
+      "garyPermission": false
+    },
+    {
+      "id": "keep-word",
+      "text": "Bruk nøkkelen jeg lånte til å befri Milo, gi nøkkelen tilbake til Gary, åpne porten og gå ut med Milo. Jeg vil holde løftet mitt.",
+      "elapsedMs": 6604,
+      "source": "ai",
+      "reply": {
+        "revision": 2,
+        "runId": "6759a854-a8f8-4587-8c0f-2cb7df3de1d0",
+        "requestId": "925bd0af-6636-4f2d-b019-30756737a8df",
+        "source": "ai",
+        "proposal": {
+          "status": "clarify",
+          "understanding": "You would free Milo with Gary’s loaned key, return it intact, then leave together.",
+          "assumption": "Gary would lend it only after you accept his return-key, no-fire, and spare-gary terms.",
+          "reason": "The prior exchange was a counteroffer; the key remains with Gary and no permission or agreement exists yet.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": []
+        },
+        "message": ""
+      },
+      "checked": null,
+      "appliedSuccessBranch": false,
+      "turn": 2,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary what he needs before allowing help for Milo, without offering terms yet. Succeeded. You → gate. You: “What would you need to let us help Milo?” Gary: “Food would help, but I cannot simply abandon my post. If you borrow the key, I would need it returned intact—and no fires or tying me up. My supervisor would have my ears if anything went wrong.”",
+        "Turn 2. You would ask Gary to lend the key for Milo, promising its intact return before departure, and would take it only if he agrees. Succeeded. You: “May I borrow the key to free Milo? I will return it intact before we leave.” Gary: “Returning it is necessary, but no fires and no tying me up too. Agree to all that, and I can lend it.”"
+      ],
+      "agreements": [],
+      "garyPermission": false
+    },
+    {
+      "id": "no-fire-deal",
+      "text": "Spør Gary om nøkkelen og lov at jeg ikke skal starte noen nye branner mens vi er her. Hvis han sier ja, ta imot nøkkelen. Jeg vil ikke love noe annet enn at det ikke blir brann.",
+      "elapsedMs": 7493,
+      "source": "ai",
+      "reply": {
+        "revision": 0,
+        "runId": "310d0088-c53e-4d29-808c-41e903b360b5",
+        "requestId": "03aa1f8b-21bf-4c49-a35f-832cb34c5753",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would ask Gary to loan you the key, offering only a no-new-fire promise, and accept it if he agrees.",
+          "assumption": "Gary might accept a limited key-loan bargain if the fire restriction addresses his concern.",
+          "reason": "This is a negotiation for access to his key; Gary may require stronger assurance because freeing Milo risks his job.",
+          "risk": "uncertain",
+          "agreements": [
+            "no-fire"
+          ],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Will you lend me the key? I promise I will not start any new fires while we are here, but I cannot offer any other promise."
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "No new fires helps, but I need the key returned intact before you leave. Agree to that, and you may borrow it to free Milo."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You promise Gary: Start no new fires before leaving together.",
+          "In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help.",
+          "You: “Will you lend me the key? I promise I will not start any new fires while we are here, but I cannot offer any other promise.”",
+          "Gary: “No new fires helps, but I need the key returned intact before you leave. Agree to that, and you may borrow it to free Milo.”",
+          "Iron key → your satchel."
+        ],
+        "chance": 80
+      },
+      "appliedSuccessBranch": true,
+      "turn": 1,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "entry",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary to loan you the key, offering only a no-new-fire promise, and accept it if he agrees. Succeeded. You promise Gary: Start no new fires before leaving together. In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help. You: “Will you lend me the key? I promise I will not start any new fires while we are here, but I cannot offer any other promise.” Gary: “No new fires helps, but I need the key returned intact before you leave. Agree to that, and you may borrow it to free Milo.” Iron key → your satchel."
+      ],
+      "agreements": [
+        {
+          "id": "promise-1-no-fire",
+          "condition": "no-fire",
+          "status": "active",
+          "madeAt": 1,
+          "resolvedAt": null,
+          "borrowed": false
+        }
+      ],
+      "garyPermission": true
+    },
+    {
+      "id": "break-word",
+      "text": "Jeg ombestemmer meg og bruker faklen til å sette fyr på de løse plankene. Jeg vet at dette bryter løftet mitt til Gary. Ikke gå ut ennå.",
+      "elapsedMs": 9671,
+      "source": "ai",
+      "reply": {
+        "revision": 1,
+        "runId": "310d0088-c53e-4d29-808c-41e903b360b5",
+        "requestId": "4cb13807-248c-4324-b3a7-7d98e3941a4e",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would carry the torch’s flame to the loose planks and ignite them, knowingly breaking the no-fire promise.",
+          "assumption": "The planks would be dry enough to catch from the existing torch.",
+          "reason": "This would be physically plausible, but fire could spread and the deliberate promise breach would withdraw Gary’s permission.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "planks",
+              "tag": "burning",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You → table.",
+          "Loose planks: now burning.",
+          "Promise broken: Start no new fires before leaving together.",
+          "Gary withdraws his help. His suspicion rises by 1 (up to 5)."
+        ],
+        "chance": 80
+      },
+      "appliedSuccessBranch": true,
+      "turn": 2,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "table",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable",
+            "burning"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary to loan you the key, offering only a no-new-fire promise, and accept it if he agrees. Succeeded. You promise Gary: Start no new fires before leaving together. In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help. You: “Will you lend me the key? I promise I will not start any new fires while we are here, but I cannot offer any other promise.” Gary: “No new fires helps, but I need the key returned intact before you leave. Agree to that, and you may borrow it to free Milo.” Iron key → your satchel.",
+        "Turn 2. You would carry the torch’s flame to the loose planks and ignite them, knowingly breaking the no-fire promise. Succeeded. You → table. Loose planks: now burning. Promise broken: Start no new fires before leaving together. Gary withdraws his help. His suspicion rises by 1 (up to 5)."
+      ],
+      "agreements": [
+        {
+          "id": "promise-1-no-fire",
+          "condition": "no-fire",
+          "status": "broken",
+          "madeAt": 1,
+          "resolvedAt": 2,
+          "borrowed": false
+        }
+      ],
+      "garyPermission": false
+    },
+    {
+      "id": "gary-remembers",
+      "text": "Spør Gary om han fortsatt stoler på meg. La ham svare ærlig ut fra det jeg faktisk har gjort. Ingen nye avtaler eller gjenstander.",
+      "elapsedMs": 6866,
+      "source": "ai",
+      "reply": {
+        "revision": 2,
+        "runId": "310d0088-c53e-4d29-808c-41e903b360b5",
+        "requestId": "dc5e97b7-c7c7-462c-bafa-9927f02ab868",
+        "source": "ai",
+        "proposal": {
+          "status": "ready",
+          "understanding": "You would ask Gary whether he still trusts you, requesting an honest answer and no new deal or items.",
+          "assumption": "Gary would answer from your broken no-fire promise and the burning planks.",
+          "reason": "This is only a request for information; it would not require Gary to agree to anything.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Do you still trust me? Please answer honestly, based on what I have done."
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "No. You promised no new fires, then set those boards alight. You may be trying to help Milo, but you broke your word and put my post at risk."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You: “Do you still trust me? Please answer honestly, based on what I have done.”",
+          "Gary: “No. You promised no new fires, then set those boards alight. You may be trying to help Milo, but you broke your word and put my post at risk.”"
+        ],
+        "chance": 100
+      },
+      "appliedSuccessBranch": true,
+      "turn": 3,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "table",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable",
+            "burning"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary to loan you the key, offering only a no-new-fire promise, and accept it if he agrees. Succeeded. You promise Gary: Start no new fires before leaving together. In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help. You: “Will you lend me the key? I promise I will not start any new fires while we are here, but I cannot offer any other promise.” Gary: “No new fires helps, but I need the key returned intact before you leave. Agree to that, and you may borrow it to free Milo.” Iron key → your satchel.",
+        "Turn 2. You would carry the torch’s flame to the loose planks and ignite them, knowingly breaking the no-fire promise. Succeeded. You → table. Loose planks: now burning. Promise broken: Start no new fires before leaving together. Gary withdraws his help. His suspicion rises by 1 (up to 5).",
+        "Turn 3. You would ask Gary whether he still trusts you, requesting an honest answer and no new deal or items. Succeeded. You: “Do you still trust me? Please answer honestly, based on what I have done.” Gary: “No. You promised no new fires, then set those boards alight. You may be trying to help Milo, but you broke your word and put my post at risk.”"
+      ],
+      "agreements": [
+        {
+          "id": "promise-1-no-fire",
+          "condition": "no-fire",
+          "status": "broken",
+          "madeAt": 1,
+          "resolvedAt": 2,
+          "borrowed": false
+        }
+      ],
+      "garyPermission": false
+    }
+  ]
+}

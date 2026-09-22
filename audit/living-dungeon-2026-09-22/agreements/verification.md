@@ -23,3 +23,12 @@ The released v1 engine and interpreter are unchanged. `delveworn:freeplay:v2` st
 Real model and publication evidence to follow before release.
 
 `browser-final.log`: all 20 PC/iPhone cases passed. Final visual wording then made Gary's room label reflect his permission/suspicion and made the post-escape agreement card use past tense. The focused release rerun also waits for Milo's movement before its screenshot, avoiding a capture midway through the animation.
+
+## Real AI discovery before promotion
+
+The first staged deployment (`7315afd`, `dpl_CVWMztthhE4kYB3TAsFFeTQrZQgc`) was not promoted. Six Norwegian requests are recorded in `real-ai.json`.
+
+- Gary offered additional terms in conversation and then counteroffered when the player only promised to return the key. The subsequent escape correctly clarified that no key had actually been lent. This is real negotiation, not a completed honourable-rescue test.
+- The separate no-fire deal exposed a semantic mismatch: the dialogue asked for an additional return-key promise while the proposal granted a no-fire-only agreement and transferred the key. The engine correctly recorded the later fire as a breach, and a subsequent real response explicitly remembered the broken no-fire promise, but the initial negotiation was inconsistent.
+- Correction: add an explicit `garyDecision` discriminator. Counteroffers can contain only dialogue, cannot create agreements or move belongings, and are labelled as such before playing the conversation. Acceptance requires nonempty supported terms; prompt instructions require the dialogue to accept exactly those terms, without silently adding another condition. A dedicated unit and desktop/iPhone case checks this constraint. This reduces a concrete failure mode; it cannot prove all natural-language dialogue consistent.
+- The evaluator now explicitly accepts a genuine counteroffer before testing a promised return; it does not pretend that a conversation was an accepted loan. It also refuses to label a fire a breach when no no-fire promise exists. All model checks use isolated worlds and fixed roll zero solely to exercise success branches, not to estimate win probabilities.

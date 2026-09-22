@@ -16,7 +16,7 @@ export const PROMISES: Record<Condition, string> = {
   "spare-gary": "Do not tie Gary up before leaving together.",
 };
 export type Agreement = { id: string; condition: Condition; status: "active" | "kept" | "broken"; madeAt: number; resolvedAt: number | null; borrowed: boolean };
-export type Proposal = { status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
+export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type Entry = { proposal: Proposal; roll: number };
 export type Save = { version: 2; runId: string; base: LegacySave | null; entries: Entry[] };
 export type World = { runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean };
@@ -43,11 +43,14 @@ const member = <T,>(v: unknown, values: readonly T[]): v is T => values.includes
 export function validProposal(v: unknown): v is Proposal {
   if (!v || typeof v !== "object" || Array.isArray(v)) return false;
   const p = v as Proposal;
-  return keys(p, ["status", "understanding", "assumption", "reason", "risk", "effects", "agreements"]) && member(p.status, ["ready", "clarify"]) && member(p.risk, ["safe", "uncertain", "bold"])
+  return keys(p, ["status", "understanding", "assumption", "reason", "risk", "effects", "agreements", "garyDecision"]) && member(p.status, ["ready", "clarify"]) && member(p.risk, ["safe", "uncertain", "bold"])
     && text(p.understanding, 240) && p.understanding.trim().length > 0 && text(p.assumption, 240) && text(p.reason, 240)
+    && member(p.garyDecision, ["none", "accepts-deal", "counteroffer"])
     && Array.isArray(p.agreements) && p.agreements.length <= 3 && new Set(p.agreements).size === p.agreements.length && p.agreements.every(c => member(c, CONDITIONS))
-    && (p.status !== "clarify" || p.agreements.length === 0)
+    && (p.garyDecision === "accepts-deal" ? p.agreements.length > 0 : p.agreements.length === 0)
+    && (p.status !== "clarify" || (p.agreements.length === 0 && p.garyDecision === "none"))
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
+    && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
       && member(e.kind, ["tag", "move", "craft", "consume", "say"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))

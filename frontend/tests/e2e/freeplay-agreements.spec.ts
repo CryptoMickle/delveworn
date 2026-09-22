@@ -67,3 +67,11 @@ test("malformed current save never falls back to and overwrites an older valid s
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe("bad-new-version");
   expect(await page.evaluate(key => localStorage.getItem(key), LEGACY_SAVE_KEY)).toBe(old);
 });
+
+test("a counteroffer is labelled as a conversation and creates no promise", async ({ page }) => {
+  await setup(page, [proposal([effect({ text: "Return my key and do not light fires. Do you agree?" })], { garyDecision: "counteroffer" })]);
+  await page.goto("/living-dungeon/freeplay"); await ask(page, "Lend me the key.");
+  await expect(page.getByText("Gary has a counteroffer.", { exact: true })).toBeVisible(); await act(page);
+  await expect(page.getByRole("button", { name: "Iron key Gary carries", exact: true })).toHaveCount(1);
+  await expect(page.getByRole("region", { name: "Your promises to Gary" })).toHaveCount(0);
+});
