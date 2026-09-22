@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Første leveranse (ekte AI-refleksjon og neste-rom-plan) er publisert. Andre leveranse (versjonert seksromsekspedisjon) er også publisert. Tredje leveranse (samlet beslutningsflate og trygg planlesing) er publisert. Neste leveranse er en avgrenset evaluering og forbedring av Rooks AI-planer i flere konkrete situasjoner. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/expedition/verification.md for status. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
+Fire leveranser er publisert: ekte AI-refleksjon/neste-rom-plan, versjonert seksromsekspedisjon, samlet beslutningsflate og kontroll av AI-planenes erklærte mål. Siste kode 72aa9a2. Neste konkrete arbeid er rutekompilering mot bevegelige mål, deretter den fortsatt vanskelige AI-planen for offentlig redning + levert rapport. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/ai-quality/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -105,3 +105,22 @@ Plan og mål kommer før tidligere minner. Forventet resultat, konkret plannavn 
 Kontroller: 8 scenario-/save-tester og 3 figurtester; refleksjon/rettelser/redningsvalg på PC og liten iPhone; 10 scenarier med hele seksromsrunden og videre spill; 6 sluttkontroller av fokus/piltaster/Escape/gulv og AI-feil. TypeScript/lint/diff bestått. Visuell mobilkontroll i integrert nettleser, samt publisert UI kontrollert uten gameplayhandlinger. Se audit/living-dungeon-2026-09-22/decisions/verification.md.
 
 Neste konkrete leveranse: lag en liten reproducerbar evalueringsrunde med rundt 5–8 isolerte AI-forespørsler gjennom eksisterende API (autorisert). Dekk skjult redning, tydelig spillerrettelse, Nells dokumentmål/valgfri redning, rapportvalg og eventuelt Echo. Mål faktisk måloppnåelse, lovlighet, helse/energi/turer og om forklaringen stemmer med bekreftede regler. Sammenlign relevante, lovlige manuelle planer uten å kalle enhver dyrere plan feil; ekstra beskyttelse kan være et bevisst krav. Forbedre bare påviste svakheter, og ikke endre first-expedition-v1-regler/geometri uten versjonering. UI kan fortsatt komprimeres senere; eksterne brukertester er fortsatt ikke gjennomført.
+
+### Leveranse 4 – AI-kvalitet under kontroll, ca. 02:06
+
+Sju isolerte referanseoppgaver er laget i `frontend/scripts/evaluate-rook-plans.ts`: Milo, Kevin med minne, endret no-harm-omfang/Storm, Nell med og uten redning, stengt og åpen rapportvei. Førmålingen traff fem av sju. Rettelsen ble feilaktig blokkert av no-harm-planbegrensning; rapportplanen frigjorde fangen, men leverte ingen rapport. Ett innledende kall traff rategrensen og ble kjørt separat etter vinduet; ikke talt som AI-planfeil.
+
+Ny kontroll skiller AI-ens erklærte mål og bevaringskrav fra lovlige handlinger. Planen simuleres; en manglende redning, rapport eller dokument kan rettes én gang med konkret tilbakemelding. Rettingen kan ikke fjerne opprinnelige mål/krav. Begge providerkall bruker eksisterende rategrense og samlet 12-sekunders frist. Innskjerpet scope/boundary-forklaring og faktisk vitne-/rapportkontekst. Ingen motor, lagring eller scenariogeometri endret.
+
+438 enhetstester passerte, inkludert sju nye mål-/rettings-/ratekontroller. Typekontroll/lint passerte. Siste begrensning av kontekststørrelse og evalueringskrav sluttkontrolleres, deretter publisering og samme ekte produksjonsprøver. Resultater i audit/living-dungeon-2026-09-22/ai-quality. Ikke kall dette en fullstendig naturlig-språk-garanti: AI velger fortsatt hvilke erklærte mål teksten betyr.
+
+Funn til senere: kompilering av ATTACK mot en distrahert/vandrende vakt kan bruke et utdatert endepunkt og bli avvist med «Move beside the target first». Rapport fra en fiendtlig vakt kan stå fast fordi den jager spilleren samtidig som den forsøker å nå røret. Motorendringer krever versjonshensyn; håndter dette som neste egen leveranse, ikke ved å endre publiserte journalresultater.
+
+
+### Leveranse 4 ferdig publisert – ca. 02:10
+
+Kode 72aa9a2. Ready deployment dpl_Eh9ivkdrasVPzTCxEeuezv8JzKeC, https://delveworn-de5m7jyr0-crypto-mickle.vercel.app, delveworn.app-alias verifisert. 438 enhetstester og seks PC/liten-iPhone-tester passerte; typekontroll/lint/diff bestått. Visuell produksjonskontroll uten gameplayhandlinger; brukerens gamle runde er uendret.
+
+Samme sju ekte AI-oppgaver: seks oppnår målet, mot fem før endringen. Rettet no-harm-omfang fungerer med ønsket Storm. Dokument alene og dokument + redning skiller riktig. Alle seks utførelser stemmer med forhåndsvisning og replay. Kevin-planen ble kortere og skadefri, men gir to rapporter; dette er en avveining, ikke ubetinget forbedring. Den vanskelige offentlige redningen/rapporten traff 12-sekunders fristen og ble ærlig avvist. Ikke påstå at denne er løst, eller at prøven på ett seed beviser generell pålitelighet.
+
+Neste konkrete leveranse: rett `compilePlan` slik at ruten til en bevegelig vakt bruker simulert målposisjon underveis. En distraksjon → ATTACK i det andre rommet kan nå ende med «Move beside the target first». Kompilatoren kan trolig forbedres uten endret motor/replay fordi journalen lagrer ferdige plansteg; bevis dette med historiske fixtures. Behold trinngrenser og unngå løkker ved uoppnåelige mål. Vurder deretter fortsatt offentlig AI-rapportplan (ikke hardkod eval-seed/rute). Vaktens jaging + rapportering er et separat motorproblem som krever versjonshensyn. Fortsett så mobilkomprimering og begripelige rapport-/Echo-konsekvenser etter arbeidsplanen.

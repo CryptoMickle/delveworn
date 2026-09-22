@@ -1,0 +1,289 @@
+{
+  "origin": "https://delveworn.app",
+  "live": true,
+  "rows": [
+    {
+      "id": "garden-public-report",
+      "text": "Let the witness see me free the captive and let that report reach the dungeon. Keep the conduit open and do not hurt anyone. Wait for the report if necessary.",
+      "chamber": 4,
+      "memory": {
+        "lastRescue": {
+          "factId": "rook-evaluation:f39",
+          "chamber": 2,
+          "summary": "You freed Quartermaster Kevin using a distraction. You left Brutus unharmed."
+        },
+        "observedEvents": [
+          {
+            "id": "rook-evaluation:f25",
+            "chamber": 2,
+            "turn": 22,
+            "action": "EXTINGUISH_LIGHT",
+            "text": "Extinguished The Emberstone. Sightlines shrank."
+          },
+          {
+            "id": "rook-evaluation:f31",
+            "chamber": 2,
+            "turn": 28,
+            "action": "INTERRUPT_REPORT",
+            "text": "Broke the report conduit. This route to the dungeon is closed."
+          },
+          {
+            "id": "rook-evaluation:f35",
+            "chamber": 2,
+            "turn": 32,
+            "action": "DISTRACT",
+            "text": "The Pressure Valve drew the guard's attention."
+          },
+          {
+            "id": "rook-evaluation:f39",
+            "chamber": 2,
+            "turn": 36,
+            "action": "RELEASE",
+            "text": "Freed Quartermaster Kevin."
+          },
+          {
+            "id": "rook-evaluation:f52",
+            "chamber": 3,
+            "turn": 48,
+            "action": "EXTINGUISH_LIGHT",
+            "text": "Extinguished The Reading Lamp. Sightlines shrank."
+          },
+          {
+            "id": "rook-evaluation:f59",
+            "chamber": 3,
+            "turn": 53,
+            "action": "INTERRUPT_REPORT",
+            "text": "Broke the report conduit. This route to the dungeon is closed."
+          },
+          {
+            "id": "rook-evaluation:f62",
+            "chamber": 3,
+            "turn": 55,
+            "action": "REVEAL_EVIDENCE",
+            "text": "Revealed the witness seal. One claim does not make a certain story."
+          }
+        ],
+        "confirmedRules": [
+          {
+            "id": "no-harm",
+            "title": "Freedom without needless harm",
+            "scope": "always",
+            "interpretation": "I look for a way that leaves both captive and guard alive.",
+            "needsCorrection": false,
+            "evidence": [
+              {
+                "id": "rook-evaluation:f1",
+                "chamber": 1,
+                "text": "Learned: Freedom without needless harm. Applies: always."
+              },
+              {
+                "id": "rook-evaluation:f13",
+                "chamber": 1,
+                "text": "Freed Milo Wrongturn · Cartographer."
+              },
+              {
+                "id": "rook-evaluation:f39",
+                "chamber": 2,
+                "text": "Freed Quartermaster Kevin."
+              }
+            ]
+          }
+        ],
+        "inferredRules": [],
+        "recentCorrections": []
+      },
+      "reference": {
+        "operations": [
+          {
+            "verb": "DISTRACT",
+            "target": "distraction"
+          },
+          {
+            "verb": "RELEASE",
+            "target": "captive"
+          },
+          {
+            "verb": "MOVE",
+            "at": {
+              "x": 8,
+              "y": 1
+            }
+          },
+          {
+            "verb": "REPORT",
+            "target": "guardian"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          }
+        ],
+        "turns": 22,
+        "healthCost": 9,
+        "energyCost": 2,
+        "goalSolved": true,
+        "captiveFreed": true,
+        "guardianHealth": 12,
+        "delivered": 1,
+        "replayMatches": true
+      },
+      "status": 200,
+      "latencyMs": 5544,
+      "reply": {
+        "binding": {
+          "runId": "rook-evaluation",
+          "revision": 73,
+          "digest": "b24c1cb6",
+          "requestId": "eval-garden-public-report-1790035209816",
+          "generation": "rook-evaluation"
+        },
+        "plan": {
+          "id": "plan-f00d06bf",
+          "binding": {
+            "runId": "rook-evaluation",
+            "revision": 73,
+            "digest": "b24c1cb6",
+            "requestId": "eval-garden-public-report-1790035209816",
+            "generation": "rook-evaluation"
+          },
+          "name": "A Possible Future",
+          "boundary": "no-harm",
+          "steps": [
+            {
+              "verb": "DISTRACT",
+              "target": "distraction",
+              "signature": "cunning"
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 5
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 4
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 3
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 3,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 4,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 5,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 6,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 7,
+                "y": 2
+              }
+            },
+            {
+              "verb": "RELEASE",
+              "target": "captive",
+              "signature": "mercy"
+            },
+            {
+              "verb": "WAIT"
+            }
+          ],
+          "intentions": [
+            {
+              "verb": "DISTRACT",
+              "target": "distraction",
+              "signature": "cunning"
+            },
+            {
+              "verb": "RELEASE",
+              "target": "captive",
+              "signature": "mercy"
+            },
+            {
+              "verb": "WAIT"
+            }
+          ]
+        },
+        "teaching": null,
+        "family": null,
+        "line": "Our no-harm rule fits: draw Velvet Rot aside, free Rootkeeper in the scribe's sight, then wait for its report.",
+        "reason": null,
+        "source": "ai",
+        "usage": {
+          "model": "gpt-5.6-terra",
+          "input": 1967,
+          "output": 275
+        }
+      },
+      "actual": {
+        "turns": 12,
+        "healthCost": 6,
+        "energyCost": 2,
+        "goalSolved": false,
+        "captiveFreed": true,
+        "guardianHealth": 12,
+        "delivered": 0,
+        "replayMatches": true
+      },
+      "meetsGoal": false
+    }
+  ]
+}
