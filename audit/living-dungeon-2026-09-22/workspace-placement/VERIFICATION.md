@@ -13,4 +13,5 @@ The existing painted asset is reused without raster edits. Changes apply to the 
 - Four follow-up checks passed after correcting labels/depth ordering, covering all journey rooms and the dark archive on both platforms.
 - Visually reviewed the Watch Room, Kevin’s Stores, Echo and dark Archive. The feet clear the front wall/stairs, names remain readable, the tabletop items sit on the surface, and the dark-room bench follows the lighting.
 - In-app browser: bottle remains selectable on the repositioned tabletop. No actual AI request or mutation of the user’s expedition.
-- Deployment pending.
+- Production build passed. Source `924780c`; deployment `dpl_FsivtttTyZEbWTUPJ6hFuqmwN8DG`, https://delveworn-r9e5acc6z-crypto-mickle.vercel.app, promoted successfully to https://delveworn.app.
+- Public-domain visual check passed. The bench sits on the floor clear of the front wall, all labels remain visible, and both bottle and bell open the correct inspection information. No gameplay action performed.

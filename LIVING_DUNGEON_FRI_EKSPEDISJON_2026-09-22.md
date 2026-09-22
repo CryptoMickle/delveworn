@@ -55,3 +55,8 @@ Workspace har fått en malt arbeidsbenk av tre med jernbeslag. Vannbeholdere og 
 ## Veggmontert fakkel med slukket variant — publisert 22. september
 
 Wall torch bruker nå egen malt grafikk med jernholder på steinveggen. Tent og slukket variant har samme form og plassering; slukket fakkel viser et forkullet hode uten flamme. Inspeksjonen viser riktig variant i større format og oppgir «Back wall» som sted. Delt løsning for fire rom, læringsmodus og tidligere frispill. Ti nettleserkontroller på PC/iPhone, typekontroll, kodekontroll, produksjonsbygg og visuell kontroll på delveworn.app bestått. Slukket grafikk er også kontrollert etter omlasting. [Grafikk, prompter og kontroll](audit/living-dungeon-2026-09-22/wall-torch/VERIFICATION.md).
+
+
+## Arbeidsbenken integrert i rommet — publisert 22. september
+
+Benken stod over forkanten/trappen i bakgrunnsbildet. Den er flyttet inn på gulvet, gjort litt mindre og har skygge under beina samt lys som følger rommet. Benken ligger foran bakre figurer og bak figurene ved inngangen. Navn og status er flyttet over hodene så møblet ikke skjuler dem. Gjenstander beholder størrelsen og plasseringen på bordflaten; workspace-teksten følger benken. Ti nettleserkontroller og fire oppfølgingskontroller på PC/iPhone bestått, sammen med typekontroll, kodekontroll, produksjonsbygg og visuell kontroll på delveworn.app. [Kontrolljournal](audit/living-dungeon-2026-09-22/workspace-placement/VERIFICATION.md).
