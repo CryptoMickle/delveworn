@@ -53,3 +53,9 @@ Sources accessed:
 ## Remaining client integration
 
 The speech API is active, but this release does not add automatic spoken replies or the persistent Tilly bubble to the game. Present the real voice auditions first, then connect the chosen voice to the conversation flow with captions, interruption, iPhone playback checks and visible resolved outcomes. No user expedition was loaded, changed or reset during these checks.
+
+## Marin character adjustments
+
+The user selected Marin as the starting voice and requested subtle tweaks. Generated three short auditions of the same English sentence: warmer/relaxed, warm with a mischievous smile, and a lighter curious fairy direction. Each retains Marin and an adult conversational delivery; these are prompted performance directions, not precise pitch controls. The warm variant also uses speed 0.97; the others retain 1.0.
+
+`frontend/scripts/tilly-voice-variants.mjs` records the exact settings and real provider timings in `marin-variants/samples.json`. All three files passed MP3 format validation; production still uses the original Marin instructions while the user compares the adjustments. No player state or deployment changed for this audition.
