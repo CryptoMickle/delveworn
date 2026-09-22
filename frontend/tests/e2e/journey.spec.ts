@@ -18,15 +18,15 @@ test("a free expedition reaches Kevin, Witness and Echo with its actual possessi
  await page.goto("/living-dungeon");await expect(page.getByRole("heading",{name:"The Living Dungeon",exact:true})).toBeVisible();
  await expect(page.getByRole("img",{name:"Portrait of Milo Wrongturn"})).toHaveCount(0);
  await page.getByRole("button",{name:"Inspect Gary",exact:true}).click();await expect(page.getByRole("img",{name:"Portrait of Gary"})).toBeVisible();
- await page.screenshot({path:info.outputPath("watch-room.png"),fullPage:true});
+ await page.screenshot({path:info.outputPath("watch-room.png"),fullPage:true});await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("watch-room-scene.png")});
  for(const text of ["Ask to borrow the key.","Free Milo and return it.","Pack the jug, bell and rope and build a screen."]){await ask(page,text);await act(page);}
  await page.getByRole("button",{name:"Review journey to Kevin’s Stores"}).click();await expect(page.getByText("TRAVEL PLAN · NOTHING HAS HAPPENED",{exact:true})).toBeVisible();await currentRoom(page,"The Watch Room");await act(page);
  await currentRoom(page,"Kevin’s Stores");await page.reload();await currentRoom(page,"Kevin’s Stores");
  await expect(page.getByRole("button",{name:/Cloaked screen Your satchel/})).toBeVisible();await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toHaveCount(0);
- await page.getByRole("button",{name:"Inspect Quartermaster Kevin"}).click();await expect(page.getByRole("img",{name:"Portrait of Quartermaster Kevin"})).toBeVisible();await page.screenshot({path:info.outputPath("kevin.png"),fullPage:true});
+ await page.getByRole("button",{name:"Inspect Quartermaster Kevin"}).click();await expect(page.getByRole("img",{name:"Portrait of Quartermaster Kevin"})).toBeVisible();await page.screenshot({path:info.outputPath("kevin.png"),fullPage:true});await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("kevin-scene.png")});
  await ask(page,"Ask Kevin for the spares.");await act(page);await page.getByRole("button",{name:"Review journey to The Listening Archive"}).click();await act(page);await currentRoom(page,"The Listening Archive");
  await ask(page,"Close the conduit.");await act(page);await ask(page,"Open the archive door behind our screen.");await act(page);await page.getByRole("button",{name:"Review journey to Echo’s Threshold"}).click();await act(page);
- await currentRoom(page,"Echo’s Threshold");await page.getByRole("button",{name:"Inspect Echo",exact:true}).click();await expect(page.getByRole("img",{name:"Portrait of Echo"})).toBeVisible();await page.screenshot({path:info.outputPath("echo.png"),fullPage:true});
+ await currentRoom(page,"Echo’s Threshold");await page.getByRole("button",{name:"Inspect Echo",exact:true}).click();await expect(page.getByRole("img",{name:"Portrait of Echo"})).toBeVisible();await page.screenshot({path:info.outputPath("echo.png"),fullPage:true});await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("echo-scene.png")});
  await ask(page,"Use our screen to reach the final gate.");await expect(page.getByText("70% chance",{exact:true})).toBeVisible();await act(page);await page.getByRole("button",{name:"Review escape",exact:true}).click();await act(page);
  await expect(page.getByRole("heading",{name:"You found your way.",exact:true})).toBeVisible();expect(await page.evaluate(key=>localStorage.getItem(key),ORIGINAL_KEY)).toBe(original);
  expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY))!))!.won).toBe(true);

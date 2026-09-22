@@ -28,11 +28,12 @@ export function JourneyScene({ world, selected, onSelect }: { world: World; sele
       <div className={styles.atmosphere} aria-hidden="true" />
       <div className={styles.workspace} style={{ width: `${WORKBENCH_WIDTH / 10}%`, aspectRatio: String(WORKBENCH_ASPECT) }} role="group" aria-label="Worktable">
         <WorkbenchArtwork />{props.filter(onWorkbench).map(renderProp)}
+        <span className={styles.zoneTable}>WORKSPACE</span>
       </div>
       {things.filter(t => t.kind === "person").map(t => <button key={t.id} className={`${styles.figure} ${styles[t.place]} ${styles[t.id]}`} style={sceneSize(CHARACTER_SCALE[t.id as SceneCharacter])} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
         <CastSprite character={t.id as SceneCharacter} />{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{t.id === "milo" ? "Milo" : t.id === "kevin" ? "Kevin" : t.name}</b><small>{t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
       </button>)}
-      <span className={styles.zoneEntry}>ENTRANCE</span><span className={styles.zoneTable}>WORKSPACE</span>
+      <span className={styles.zoneEntry}>ENTRANCE</span>
       {props.filter(t => !onWorkbench(t)).map(renderProp)}
       {conditions.braced && <div className={styles.gateBrace} aria-label="The gate is held open by a support"><span />GATE BRACED</div>}
       {world.lastSound && <div className={styles.soundMark} style={{ left: `${position(world.lastSound.place).left}%`, top: `${position(world.lastSound.place).top - 12}%` }} role="img" aria-label={`Last sound at the ${world.lastSound.place}`}>◎</div>}

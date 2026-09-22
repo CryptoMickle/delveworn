@@ -15,7 +15,7 @@ export function WallTorchArtwork({ lit, className, label }: { lit: boolean; clas
 /** Bottom of the shaft, on the back wall above the floor seam in each room painting. */
 export const WALL_TORCH_POSITION = { left: 34.5, top: 15.5 };
 
-export const WORKBENCH_WIDTH = 360;
+export const WORKBENCH_WIDTH = 300;
 export const WORKBENCH_ASPECT = 1942 / 809;
 export function WorkbenchArtwork() {
   return <svg viewBox="0 0 1942 809" aria-hidden="true">

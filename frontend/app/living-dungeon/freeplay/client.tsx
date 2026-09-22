@@ -30,11 +30,12 @@ function Room({ world, selected, onSelect }: { world: World; selected: string | 
       <div className={styles.atmosphere} aria-hidden="true" />
       <div className={styles.workspace} style={{ width: `${WORKBENCH_WIDTH / 10}%`, aspectRatio: String(WORKBENCH_ASPECT) }} role="group" aria-label="Worktable">
         <WorkbenchArtwork />{props.filter(onWorkbench).map(renderProp)}
+        <span className={styles.zoneTable}>WORKTABLE</span>
       </div>
       {world.things.filter(t => t.kind === "person").map(t => <button key={t.id} className={`${styles.figure} ${styles[t.place]} ${styles[t.id]}`} style={sceneSize(CHARACTER_SCALE[t.id as SceneCharacter])} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id}>
         <CastSprite character={t.id as SceneCharacter} /><b>{t.name === "Milo Wrongturn" ? "Milo" : t.name}</b><small>{t.tags.join(" · ") || (t.id === "gary" ? world.garyPermission ? "Helping" : world.alert ? "Suspicious" : "Watching" : "")}</small>
       </button>)}
-      <span className={styles.zoneEntry}>ENTRANCE</span><span className={styles.zoneTable}>WORKTABLE</span><span className={styles.zoneGate}>{world.things.find(t => t.id === "door")?.tags.includes("open") ? "GATE OPEN" : "GATE CLOSED"}</span>
+      <span className={styles.zoneEntry}>ENTRANCE</span><span className={styles.zoneGate}>{world.things.find(t => t.id === "door")?.tags.includes("open") ? "GATE OPEN" : "GATE CLOSED"}</span>
       {props.filter(t => !onWorkbench(t)).map(renderProp)}
       {conditions.braced && <div className={styles.gateBrace} aria-label="The gate is held open by a support"><span />GATE BRACED</div>}
       {world.lastSound && <div className={styles.soundMark} style={{ left: `${position(world.lastSound.place).left}%`, top: `${position(world.lastSound.place).top - 12}%` }} role="img" aria-label={`Last sound at the ${world.lastSound.place}`}>◎</div>}

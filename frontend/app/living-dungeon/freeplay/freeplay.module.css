@@ -14,8 +14,8 @@
 .figure.entry{top:82%}.figure.table{top:63%}.figure.gate{top:55%}
 .figure>svg,.roomProp>svg{display:block;aspect-ratio:inherit;width:100%;height:100%}
 .figure>b,.figure>small,.roomProp>small{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
-.figure>b{top:calc(100% + 5px)}
-.figure>small{top:calc(100% + 22px);width:140px;line-height:1.15}
+.figure>b{top:auto;bottom:calc(100% + 18px)}
+.figure>small{top:auto;bottom:calc(100% + 3px);width:140px;line-height:1.15}
 .roomProp>small{top:calc(100% + 4px);line-height:1.15}
 .figure::before,.roomProp::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,44px);height:max(100%,44px)}
 
@@ -23,7 +23,12 @@
 .inspected{display:flow-root}
 
 /* The table and its loose items share one surface on every screen size. */
-.workspace{position:absolute;left:56%;top:94%;transform:translate(-50%,-100%);z-index:1;pointer-events:none}
-.workspace>svg{position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px #0008)}
+.workspace{position:absolute;left:56%;top:78%;transform:translate(-50%,-100%);z-index:3;pointer-events:none}
+.workspace::before{content:"";position:absolute;left:2%;right:2%;bottom:-3%;height:28%;background:radial-gradient(ellipse,#050803b3 10%,#05080366 45%,transparent 72%);filter:blur(2px)}
+.workspace>svg{position:absolute;inset:0;display:block;width:100%;height:100%;filter:brightness(.82) saturate(.8) drop-shadow(0 1px 1px #0009)}
+.darkRoom .workspace>svg{filter:brightness(.5) saturate(.55) drop-shadow(0 1px 1px #0009)}
 .workspace .roomProp{pointer-events:auto}
-.page .zoneTable{left:56%;bottom:1%;transform:translateX(-50%)}
+.page .workspace .zoneTable{left:50%;top:calc(100% + 7px);bottom:auto;transform:translateX(-50%);white-space:nowrap}
+
+/* People at the entrance stand in front of the bench; the back row stands behind it. */
+.figure.entry{z-index:4}
