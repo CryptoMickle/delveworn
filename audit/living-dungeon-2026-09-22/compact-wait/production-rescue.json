@@ -1,0 +1,198 @@
+{
+  "origin": "https://delveworn.app",
+  "live": true,
+  "rows": [
+    {
+      "id": "milo-hidden-rescue",
+      "text": "Extinguish the light, distract Gary with the bell, then free Milo without hurting anyone.",
+      "chamber": 1,
+      "memory": {
+        "lastRescue": null,
+        "observedEvents": [],
+        "confirmedRules": [
+          {
+            "id": "no-harm",
+            "title": "Freedom without needless harm",
+            "scope": "always",
+            "interpretation": "I look for a way that leaves both captive and guard alive.",
+            "needsCorrection": false,
+            "evidence": [
+              {
+                "id": "rook-evaluation:f1",
+                "chamber": 1,
+                "text": "Learned: Freedom without needless harm. Applies: always."
+              }
+            ]
+          }
+        ],
+        "inferredRules": [],
+        "recentCorrections": []
+      },
+      "reference": {
+        "operations": [
+          {
+            "verb": "EXTINGUISH_LIGHT",
+            "target": "light"
+          },
+          {
+            "verb": "DISTRACT",
+            "target": "distraction"
+          },
+          {
+            "verb": "RELEASE",
+            "target": "captive"
+          }
+        ],
+        "turns": 12,
+        "healthCost": 0,
+        "energyCost": 2,
+        "goalSolved": true,
+        "captiveFreed": true,
+        "guardianHealth": 12,
+        "delivered": 0,
+        "replayMatches": true
+      },
+      "status": 200,
+      "latencyMs": 3258,
+      "reply": {
+        "binding": {
+          "runId": "rook-evaluation",
+          "revision": 1,
+          "digest": "d57518f0",
+          "requestId": "eval-milo-hidden-rescue-1790036880965",
+          "generation": "rook-evaluation"
+        },
+        "plan": {
+          "id": "plan-d470e131",
+          "binding": {
+            "runId": "rook-evaluation",
+            "revision": 1,
+            "digest": "d57518f0",
+            "requestId": "eval-milo-hidden-rescue-1790036880965",
+            "generation": "rook-evaluation"
+          },
+          "name": "A Possible Future",
+          "boundary": "no-harm",
+          "steps": [
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 5
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 4
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 3
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 2,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 3,
+                "y": 2
+              }
+            },
+            {
+              "verb": "EXTINGUISH_LIGHT",
+              "target": "light",
+              "signature": "cunning"
+            },
+            {
+              "verb": "DISTRACT",
+              "target": "distraction",
+              "signature": "cunning"
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 4,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 5,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 6,
+                "y": 2
+              }
+            },
+            {
+              "verb": "MOVE",
+              "at": {
+                "x": 7,
+                "y": 2
+              }
+            },
+            {
+              "verb": "RELEASE",
+              "target": "captive",
+              "signature": "mercy"
+            }
+          ],
+          "intentions": [
+            {
+              "verb": "EXTINGUISH_LIGHT",
+              "target": "light",
+              "signature": "cunning"
+            },
+            {
+              "verb": "DISTRACT",
+              "target": "distraction",
+              "signature": "cunning"
+            },
+            {
+              "verb": "RELEASE",
+              "target": "captive",
+              "signature": "mercy"
+            }
+          ]
+        },
+        "teaching": null,
+        "family": null,
+        "line": "I’ll darken the lantern, ring Gary away, then cut Milo loose—our no-harm rule holds.",
+        "reason": null,
+        "source": "ai",
+        "usage": {
+          "model": "gpt-5.6-terra",
+          "input": 2244,
+          "output": 174
+        }
+      },
+      "actual": {
+        "turns": 12,
+        "healthCost": 0,
+        "energyCost": 2,
+        "goalSolved": true,
+        "captiveFreed": true,
+        "guardianHealth": 12,
+        "delivered": 0,
+        "replayMatches": true
+      },
+      "meetsGoal": true
+    }
+  ]
+}

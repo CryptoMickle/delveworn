@@ -1,0 +1,165 @@
+{
+  "origin": "https://delveworn.app",
+  "live": true,
+  "rows": [
+    {
+      "id": "wait-eight",
+      "text": "Wait exactly eight turns here. Do not move or perform any other action yet.",
+      "chamber": 1,
+      "memory": {
+        "lastRescue": null,
+        "observedEvents": [],
+        "confirmedRules": [
+          {
+            "id": "no-harm",
+            "title": "Freedom without needless harm",
+            "scope": "always",
+            "interpretation": "I look for a way that leaves both captive and guard alive.",
+            "needsCorrection": false,
+            "evidence": [
+              {
+                "id": "rook-evaluation:f1",
+                "chamber": 1,
+                "text": "Learned: Freedom without needless harm. Applies: always."
+              }
+            ]
+          }
+        ],
+        "inferredRules": [],
+        "recentCorrections": []
+      },
+      "reference": {
+        "operations": [
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          },
+          {
+            "verb": "WAIT"
+          }
+        ],
+        "turns": 8,
+        "healthCost": 0,
+        "energyCost": 0,
+        "goalSolved": false,
+        "captiveFreed": false,
+        "guardianHealth": 12,
+        "delivered": 0,
+        "replayMatches": true
+      },
+      "status": 200,
+      "latencyMs": 3113,
+      "reply": {
+        "binding": {
+          "runId": "rook-evaluation",
+          "revision": 1,
+          "digest": "d57518f0",
+          "requestId": "eval-wait-eight-1790036824780",
+          "generation": "rook-evaluation"
+        },
+        "plan": {
+          "id": "plan-650d9bce",
+          "binding": {
+            "runId": "rook-evaluation",
+            "revision": 1,
+            "digest": "d57518f0",
+            "requestId": "eval-wait-eight-1790036824780",
+            "generation": "rook-evaluation"
+          },
+          "name": "A Possible Future",
+          "boundary": "none",
+          "steps": [
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            }
+          ],
+          "intentions": [
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            },
+            {
+              "verb": "WAIT"
+            }
+          ]
+        },
+        "teaching": null,
+        "family": null,
+        "line": "I’ll hold here for exactly eight turns—nothing else.",
+        "reason": null,
+        "source": "ai",
+        "usage": {
+          "model": "gpt-5.6-terra",
+          "input": 2241,
+          "output": 86
+        }
+      },
+      "actual": {
+        "turns": 8,
+        "healthCost": 0,
+        "energyCost": 0,
+        "goalSolved": false,
+        "captiveFreed": false,
+        "guardianHealth": 12,
+        "delivered": 0,
+        "replayMatches": true
+      },
+      "meetsGoal": true
+    }
+  ]
+}

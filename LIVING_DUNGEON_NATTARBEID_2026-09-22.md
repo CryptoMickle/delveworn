@@ -4,7 +4,7 @@ Brukeren har gitt fullmakt til å utvikle, teste og publisere gjennom åtte time
 
 ## Fortsett her
 
-Fem leveranser er publisert: ekte AI-refleksjon/neste-rom-plan, seksromsekspedisjon, samlet beslutningsflate, kontroll av AI-mål og ruter mot bevegelige mål. Siste kode eaccb95. Neste konkrete arbeid er den vanskelige AI-planen for offentlig redning + levert rapport, deretter mobilkomprimering og tydeligere rapport-/Echo-konsekvenser. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/moving-targets/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
+Seks leveranser er publisert: ekte AI-refleksjon/neste-rom-plan, seksromsekspedisjon, samlet beslutningsflate, kontroll av AI-mål, ruter mot bevegelige mål og kompakt flerturnsventing for AI. Siste appkode 8bfcb85 (ruteendring eaccb95). Offentlig redning + levert rapport treffer fortsatt tidsgrensen; kompakt venting løste ikke dette. Neste konkrete arbeid er å skille tidsbruk i første AI-forslag fra eventuell retting, uten å logge private forespørsler. Deretter målrettet løsning eller deling av denne vanskelige planen, mobilkomprimering og tydeligere rapport-/Echo-konsekvenser. Se siste fremdriftsseksjon og audit/living-dungeon-2026-09-22/compact-wait/verification.md. Ikke presenter deterministisk gjenbruk som et nytt AI-svar.
 
 Repo: denne mappen. Frontend: frontend/. Branch codex/mind-beneath. Startpunkt 4fbf004 (kode e52d43c), allerede publisert på delveworn.app.
 
@@ -137,3 +137,16 @@ Kode eaccb95. Kompilatoren følger nå simulert målposisjon etter hvert gåsteg
 Kode eaccb95. Ready dpl_hFTfY9jQ5QAzz1RQZkMS94mfGpBg, https://delveworn-1670r8nro-crypto-mickle.vercel.app, delveworn.app-alias verifisert. Den tidligere feilende distraksjon/sverdangrep/redning-planen fungerer nå også som ekte produksjons-AI: 3384 ms, 17 turer, 3 helse, 2 energi, Kevin fri, Brutus truffet én gang. Forhåndsvisning, referanse og replay stemmer. Produksjonslagringen er uendret. Se audit/living-dungeon-2026-09-22/moving-targets/verification.md.
 
 Neste: undersøk om en kompakt, eksplisitt representasjon av flere WAIT-turer kan redusere tiden for lange AI-rapportplaner innen eksisterende deadline. Dagens provider-skjema bruker ett stort objekt per enkel ventetur. Det kan være en medvirkende årsak til tidsbruken, men er ikke bevist som årsak til siste timeout. En eventuell kompakt form må ekspanderes til eksisterende sertifiserte handlinger, fortsatt gjennom forhåndsvisning og godkjenning, bevare opprinnelige mål og ikke omgå begrensninger. Ikke hardkod referanseruten eller anta at redning betyr levert rapport. Motorproblem med vakt som både jager og rapporterer krever fortsatt versjonshensyn.
+
+### Leveranse 6 – kompakt AI-venting, under kontroll
+
+Provider-skjemaet lar bare WAIT angi repeat=1..12; andre operasjoner må angi 1. Serveren ekspanderer dette til vanlige WAIT-handlinger før eksisterende kompilering, mål-/kravkontroll og visning. Hver ventetur er med i kostnad, varsler, godkjenning og journal; ingen automatisk waiting eller nye motorregler. 16-handlings-/48-stegsgrenser står fast. 26 AI-/minnetester passerer, inkludert eksakt ekspansjon, ingen forhåndshandling, numeriske grenser og avvist repetisjon av andre handlinger. Formålet er å redusere lange modellutdata i rapportplaner; faktisk virkning må måles, og tidligere timeout-årsak er ikke bevist.
+
+
+### Leveranse 6 ferdig publisert – ca. 02:29
+
+Kode 8bfcb85. Ready dpl_ADDtKE2YfWtXPAPmMUR4U4aNJq7t, https://delveworn-3m63aei03-crypto-mickle.vercel.app, delveworn.app-alias verifisert. Kompakt WAIT fungerer i ekte AI: nøyaktig åtte turer, ingen andre handlinger, 3113 ms. Ordinær Milo-redning passerer også med 3258 ms, 12 turer, 0 helse og 2 energi. Forhåndsvisning og replay stemmer. 26 relevante AI-/minnetester og typekontroll/lint passerte. Ingen UI-/motor-/lagringsendring. Brukerens lagring er uendret.
+
+Viktig: uendret offentlig redning + rapport traff fortsatt fristen (13299 ms med transport/validering). Ikke påstå hastighetsforbedring eller løst rapportplanlegging. Neste avgrensede diagnose bør vise antall providerforsøk, varighet per forsøk og kategori for avvist plan, uten rå bruker-/modelltekst, credentials eller identifiserende data. Finn ut om tiden går i første generering eller retting før fristen endres. Bevar ekte målkontroll og ratebegrensning; ikke gjenta uendret for å velge et heldig svar.
+
+Etterpå: planvisningen på liten mobil er fortsatt lang. Komprimer gjentatt overskrift («A possible future»/«A Possible Future»), uendrede ressurser og detaljer, men behold skade/resultat/kostnad og godkjenning tydelig samlet. Rapportrommet trenger klart skille mellom «ingen observerte handlinger», «rapport på vei» og «rapport levert», med faktiske kilder og veien mot Echo. Disse er konkrete neste produktforbedringer etter planen.
