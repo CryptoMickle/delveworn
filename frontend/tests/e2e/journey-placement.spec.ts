@@ -1,11 +1,13 @@
 import { test, expect, type Page } from "@playwright/test";
 import { fixture, effect, proposal } from "../fixtures/journey";
-import { SAVE_KEY, newSave, restoreSave, resolve, type Save, type Proposal, type Place } from "../../app/living-dungeon/journey/engine";
+import { here, SAVE_KEY, newSave, restoreSave, resolve, type Save, type Proposal, type Place } from "../../app/living-dungeon/journey/engine";
+
+import { closePanel, openPanel, onPhone } from "./journey-navigation";
 
 async function seed(page: Page, save: Save) {
   await page.addInitScript(({key,value}) => localStorage.setItem(key,value), {key:SAVE_KEY,value:JSON.stringify(save)});
   await page.goto("/living-dungeon");
-  await expect(page.getByLabel("Find a person or object")).toBeVisible();
+  await expect(page.getByLabel("The room as it is now")).toBeVisible();
 }
 function add(save: Save, p: Proposal) {
   const result = resolve(restoreSave(save)!, p, 0);
@@ -17,20 +19,23 @@ async function inspectAll(page: Page) {
   const buttons = room.getByRole("button", {name:/^Inspect /});
   for(let i=0;i<await buttons.count();i++) {
     const button=buttons.nth(i), name=(await button.getAttribute("aria-label"))!.slice(8);
-    await button.scrollIntoViewIfNeeded();
+    await closePanel(page);await button.scrollIntoViewIfNeeded();
     const box=(await button.boundingBox())!;
     // Use the actual centre, so an overlapping invisible target cannot silently select a neighbour.
     await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
     await expect(page.getByRole("heading", {name,exact:true,level:3})).toBeVisible();
   }
+  await closePanel(page);
 }
 for(const room of [0,1,2,3]) test(`all scene targets and all belongings can be inspected in room ${room+1}`, async({page},info)=>{
   await seed(page,room === 0 ? newSave() : fixture(room)); await inspectAll(page);
-  const options=await page.getByLabel("Find a person or object").locator("option").evaluateAll(nodes=>nodes.slice(1).map(n=>({id:(n as HTMLOptionElement).value,name:n.textContent!.split(" — ")[0]})));
+  const options=here(restoreSave(room === 0 ? newSave() : fixture(room))!);
   for(const item of options) {
-    await page.getByLabel("Find a person or object").selectOption(item.id);
+    if(onPhone(page)) { await openPanel(page,"things");await page.getByRole("dialog").getByRole("button",{name:new RegExp(`^${item.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`)}).click(); }
+    else await page.getByLabel("Find a person or object").selectOption(item.id);
     await expect(page.getByRole("heading",{name:item.name,exact:true,level:3})).toBeVisible();
   }
+  await closePanel(page);
   await page.getByLabel("The room as it is now").screenshot({path:info.outputPath(`room-${room+1}.png`)});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
@@ -65,10 +70,10 @@ test("moved belongings, constructions, attached support and sound stay with thei
   const door=page.getByRole("button",{name:"Inspect Onward door",exact:true});
   await expect(door.getByRole("img",{name:"The gate is held open by a support"})).toBeVisible();
   await expect(page.getByRole("button",{name:`Inspect ${screen.name}`,exact:true})).toHaveCount(0);
-  await page.getByLabel("Find a person or object").selectOption(screen.id);
+  if(onPhone(page)) { await openPanel(page,"things");await expect(page.getByRole("dialog").getByRole("button",{name:/^Cloaked screen/})).toContainText("Attached to Onward door");await page.getByRole("dialog").getByRole("button",{name:/^Cloaked screen/}).click(); } else await page.getByLabel("Find a person or object").selectOption(screen.id);
   await expect(page.getByRole("heading",{name:screen.name,exact:true,level:3})).toBeVisible();
-  await expect(page.getByLabel("Find a person or object").locator(`option[value="${screen.id}"]`)).toContainText("Attached to Onward door");
-  await expect(page.getByRole("img",{name:"Last sound: Brass bell"})).toBeVisible();
+  if(!onPhone(page))await expect(page.getByLabel("Find a person or object").locator(`option[value="${screen.id}"]`)).toContainText("Attached to Onward door");
+  await closePanel(page);await expect(page.getByRole("img",{name:"Last sound: Brass bell"})).toBeVisible();
   await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("moved-and-braced.png")});
 });
 

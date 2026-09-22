@@ -25,6 +25,8 @@ Kontrolljournal: [VERIFICATION.md](audit/living-dungeon-2026-09-22/journey/VERIF
 
 Utvid friheten med flere konkrete kombinasjoner av gjenstander og tydelige NPC-motiver. Behold kravet om faktiske følger: en ny mekanisme skal vises i verden, kunne kontrolleres før godkjenning og huskes i senere rom. Fortsett å redusere mobilskrolling og gjøre sammenhengen mellom medbrakte ting, ideer og konsekvenser tydelig. Ingen endring av utgitte motorers gamle lagringsregler; bruk ny versjon ved regelendringer.
 
+Brukeren har nå bedt om en konkret plan for mindre skrolling på iPhone. [Mobilplanen](LIVING_DUNGEON_MOBILPLAN_2026-09-22.md) prioriterer rom på startskjermen, direkte tilgang til Rook og ett panel om gangen for handling, inspeksjon og ting. Etter brukerens forslag inngår også en enkel diktasjonsknapp med redigerbart tekstutkast, slik at tastaturet kan holdes lukket mens spilleren forteller ideen. Planen er ikke implementert.
+
 ## Større romvisning — publisert 22. september
 
 Rommet får hovedplassen på PC, med et smalere handlingspanel. På mindre skjermer plasseres rommet over kontrollene; på telefon bruker det hele bredden og får større figurer. Tidligere tutorial og romforhåndsvisning er også utvidet. En breddefeil før valg av figur ble oppdaget ved kontroll på offentlig domene og rettet. Spilleregler og lagringer er uendret.

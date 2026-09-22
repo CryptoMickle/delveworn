@@ -1,0 +1,71 @@
+
+Running 10 tests using 1 worker
+
+(node:72532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position
+[2/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position
+[3/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position
+[4/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position
+[5/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:56:5 › dictation appends editable text without sending an idea or changing the save
+[6/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:79:5 › closing, denying or abandoning microphone permission preserves the draft and stops tracks
+[7/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:90:5 › microphone denial offers writing, and a failed transcription cannot erase text
+[8/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:99:5 › late transcription after closing is discarded and full drafts are never overwritten
+[9/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:109:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow
+[10/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:117:5 › a real browser encoder records synthetic audio using a supported container
+  1) [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:117:5 › a real browser encoder records synthetic audio using a supported container 
+
+    TypeError: Cannot read properties of null (reading 'length')
+
+      125 |   });
+      126 |   let audioBytes = 0, contentType = "";
+    > 127 |   await page.route("**/api/living-dungeon/transcribe", async route => { audioBytes = route.request().postDataBuffer()!.length; contentType = route.request().headers()["content-type"]; await route.fulfill({ json: { text: "Synthetic audio check." } }); });
+          |                                                                                                                      ^
+      128 |   await page.goto("/living-dungeon"); await startVoice(page);
+      129 |   await expect(page.getByText(/Listening · [2-9]s/)).toBeVisible();
+      130 |   await page.getByRole("button", { name: "Stop and transcribe", exact: true }).click(); await expect(draft(page)).toHaveValue("Synthetic audio check.");
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile.spec.ts:127:118
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel('Describe your action and what you hope it will do.')
+    Expected: "Synthetic audio check."
+    Received: ""
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Describe your action and what you hope it will do.') with timeout 10000ms
+      - waiting for getByLabel('Describe your action and what you hope it will do.')
+        4 × locator resolved to <textarea rows="3" disabled maxlength="1000" id="journey-words" placeholder="Ask Gary what he wants in exchange for freeing Milo."></textarea>
+          - unexpected value ""
+      - Test ended.
+
+
+      128 |   await page.goto("/living-dungeon"); await startVoice(page);
+      129 |   await expect(page.getByText(/Listening · [2-9]s/)).toBeVisible();
+    > 130 |   await page.getByRole("button", { name: "Stop and transcribe", exact: true }).click(); await expect(draft(page)).toHaveValue("Synthetic audio check.");
+          |                                                                                                                   ^
+      131 |   expect(audioBytes).toBeGreaterThan(1000); expect(contentType).toMatch(/audio\/(mp4|webm)/);
+      132 |   await info.attach("encoder", { body: JSON.stringify({ contentType, audioBytes }), contentType: "application/json" });
+      133 | });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile.spec.ts:130:115
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-mobile-a-real-brow-532b0-using-a-supported-container-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-mobile-a-real-brow-532b0-using-a-supported-container-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-mobile-a-real-brow-532b0-using-a-supported-container-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-mobile-a-real-brow-532b0-using-a-supported-container-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:117:5 › a real browser encoder records synthetic audio using a supported container 
+  9 passed (17.5s)

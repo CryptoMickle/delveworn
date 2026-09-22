@@ -1,0 +1,263 @@
+
+Running 70 tests using 1 worker
+
+(node:72718) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position
+  1) [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 320
+    Received: 305
+
+      37 |   await expect(page.getByRole("button", { name: "🎙 Tell Rook" })).toBeInViewport();
+      38 |   await expect(page.getByLabel("The room as it is now")).toBeInViewport({ ratio: 1 });
+    > 39 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+         |                                                                           ^
+      40 |   const metrics = await page.evaluate(() => ({ height: innerHeight, pageHeight: document.documentElement.scrollHeight, scroll: scrollY }));
+      41 |   expect(metrics.pageHeight).toBeLessThanOrEqual(height + 1);
+      42 |   await page.screenshot({ path: info.outputPath(`room-${width}.png`), fullPage: true });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile.spec.ts:39:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-mobile-room-and-ma-b4f85-the-draft-and-room-position-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-mobile-room-and-ma-b4f85-the-draft-and-room-position-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-mobile-room-and-ma-b4f85-the-draft-and-room-position-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-mobile-room-and-ma-b4f85-the-draft-and-room-position-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:72727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[2/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position
+  2) [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 375
+    Received: 360
+
+      37 |   await expect(page.getByRole("button", { name: "🎙 Tell Rook" })).toBeInViewport();
+      38 |   await expect(page.getByLabel("The room as it is now")).toBeInViewport({ ratio: 1 });
+    > 39 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+         |                                                                           ^
+      40 |   const metrics = await page.evaluate(() => ({ height: innerHeight, pageHeight: document.documentElement.scrollHeight, scroll: scrollY }));
+      41 |   expect(metrics.pageHeight).toBeLessThanOrEqual(height + 1);
+      42 |   await page.screenshot({ path: info.outputPath(`room-${width}.png`), fullPage: true });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile.spec.ts:39:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-mobile-room-and-ma-bffe9-the-draft-and-room-position-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-mobile-room-and-ma-bffe9-the-draft-and-room-position-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-mobile-room-and-ma-bffe9-the-draft-and-room-position-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-mobile-room-and-ma-bffe9-the-draft-and-room-position-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:72733) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position
+  3) [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 390
+    Received: 375
+
+      37 |   await expect(page.getByRole("button", { name: "🎙 Tell Rook" })).toBeInViewport();
+      38 |   await expect(page.getByLabel("The room as it is now")).toBeInViewport({ ratio: 1 });
+    > 39 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+         |                                                                           ^
+      40 |   const metrics = await page.evaluate(() => ({ height: innerHeight, pageHeight: document.documentElement.scrollHeight, scroll: scrollY }));
+      41 |   expect(metrics.pageHeight).toBeLessThanOrEqual(height + 1);
+      42 |   await page.screenshot({ path: info.outputPath(`room-${width}.png`), fullPage: true });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile.spec.ts:39:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-mobile-room-and-ma-3ffe9-the-draft-and-room-position-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-mobile-room-and-ma-3ffe9-the-draft-and-room-position-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-mobile-room-and-ma-3ffe9-the-draft-and-room-position-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-mobile-room-and-ma-3ffe9-the-draft-and-room-position-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:72739) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[4/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position
+  4) [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 430
+    Received: 415
+
+      37 |   await expect(page.getByRole("button", { name: "🎙 Tell Rook" })).toBeInViewport();
+      38 |   await expect(page.getByLabel("The room as it is now")).toBeInViewport({ ratio: 1 });
+    > 39 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+         |                                                                           ^
+      40 |   const metrics = await page.evaluate(() => ({ height: innerHeight, pageHeight: document.documentElement.scrollHeight, scroll: scrollY }));
+      41 |   expect(metrics.pageHeight).toBeLessThanOrEqual(height + 1);
+      42 |   await page.screenshot({ path: info.outputPath(`room-${width}.png`), fullPage: true });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile.spec.ts:39:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-mobile-room-and-ma-8a445-the-draft-and-room-position-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-mobile-room-and-ma-8a445-the-draft-and-room-position-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-mobile-room-and-ma-8a445-the-draft-and-room-position-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-mobile-room-and-ma-8a445-the-draft-and-room-position-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:72745) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[5/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:56:5 › dictation appends editable text without sending an idea or changing the save
+[6/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:79:5 › closing, denying or abandoning microphone permission preserves the draft and stops tracks
+[7/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:90:5 › microphone denial offers writing, and a failed transcription cannot erase text
+[8/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:99:5 › late transcription after closing is discarded and full drafts are never overwritten
+[9/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:109:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow
+  5) [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:109:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 667
+    Received: 652
+
+      113 |   await expect(page.getByRole("button", { name: "Consider my idea", exact: true })).toBeEnabled(); await page.getByRole("button", { name: "Consider my idea", exact: true }).scrollIntoViewIfNeeded();
+      114 |   await expect(page.getByRole("button", { name: "Consider my idea", exact: true })).toBeInViewport({ ratio: 1 });
+    > 115 |   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(667); await page.screenshot({ path: info.outputPath("landscape-large-text.png") }); await closePanel(page);
+          |                                                                           ^
+      116 | });
+      117 | test("a real browser encoder records synthetic audio using a supported container", async ({ page }, info) => {
+      118 |   await page.setViewportSize({ width: 390, height: 844 });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile.spec.ts:115:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-mobile-small-lands-3f25a-without-horizontal-overflow-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-mobile-small-lands-3f25a-without-horizontal-overflow-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-mobile-small-lands-3f25a-without-horizontal-overflow-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-mobile-small-lands-3f25a-without-horizontal-overflow-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:72761) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[10/70] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:117:5 › a real browser encoder records synthetic audio using a supported container
+[11/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 1
+[12/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 2
+[13/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3
+[14/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 4
+[15/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with gary
+[16/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with gary
+[17/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with gary
+[18/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with kevin
+[19/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with kevin
+[20/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with kevin
+[21/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness
+[22/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness
+[23/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness
+[24/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with echo
+[25/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with echo
+[26/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with echo
+[27/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:48:5 › moved belongings, constructions, attached support and sound stay with their locations
+[28/70] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:80:5 › sound stays where it happened and carried fire follows its holder
+[29/70] [desktop-chromium] › tests/e2e/journey.spec.ts:14:5 › a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves
+[30/70] [desktop-chromium] › tests/e2e/journey.spec.ts:35:5 › the guide follows an original idea and writes only to its separate practice
+[31/70] [desktop-chromium] › tests/e2e/journey.spec.ts:43:5 › reports have visible pending and delivered outcomes, and Echo uses only delivered information
+[32/70] [desktop-chromium] › tests/e2e/journey.spec.ts:50:5 › backtracking retrieves the same room while an old pending AI response cannot execute after travel preview
+[33/70] [desktop-chromium] › tests/e2e/journey.spec.ts:56:5 › stopping a queued report and extinguishing a flame are reflected in the room
+[34/70] [desktop-chromium] › tests/e2e/journey.spec.ts:79:5 › corrupt and cross-tab saves cannot be overwritten
+[35/70] [desktop-chromium] › tests/e2e/journey.spec.ts:84:5 › asking Gary for terms is a conversation, not a successful rescue or accepted deal
+(node:72921) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[36/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position
+[37/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position
+[38/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position
+[39/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position
+[40/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:56:5 › dictation appends editable text without sending an idea or changing the save
+[41/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:79:5 › closing, denying or abandoning microphone permission preserves the draft and stops tracks
+[42/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:90:5 › microphone denial offers writing, and a failed transcription cannot erase text
+[43/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:99:5 › late transcription after closing is discarded and full drafts are never overwritten
+[44/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:109:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow
+[45/70] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:117:5 › a real browser encoder records synthetic audio using a supported container
+[46/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 1
+[47/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 2
+[48/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3
+[49/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 4
+[50/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with gary
+[51/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with gary
+[52/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with gary
+[53/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with kevin
+[54/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with kevin
+[55/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with kevin
+[56/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness
+[57/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness
+[58/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness
+[59/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with echo
+[60/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with echo
+[61/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with echo
+[62/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:48:5 › moved belongings, constructions, attached support and sound stay with their locations
+[63/70] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:80:5 › sound stays where it happened and carried fire follows its holder
+[64/70] [small-iphone-webkit] › tests/e2e/journey.spec.ts:14:5 › a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves
+[65/70] [small-iphone-webkit] › tests/e2e/journey.spec.ts:35:5 › the guide follows an original idea and writes only to its separate practice
+[66/70] [small-iphone-webkit] › tests/e2e/journey.spec.ts:43:5 › reports have visible pending and delivered outcomes, and Echo uses only delivered information
+[67/70] [small-iphone-webkit] › tests/e2e/journey.spec.ts:50:5 › backtracking retrieves the same room while an old pending AI response cannot execute after travel preview
+[68/70] [small-iphone-webkit] › tests/e2e/journey.spec.ts:56:5 › stopping a queued report and extinguishing a flame are reflected in the room
+[69/70] [small-iphone-webkit] › tests/e2e/journey.spec.ts:79:5 › corrupt and cross-tab saves cannot be overwritten
+[70/70] [small-iphone-webkit] › tests/e2e/journey.spec.ts:84:5 › asking Gary for terms is a conversation, not a successful rescue or accepted deal
+  5 failed
+    [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position 
+    [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position 
+    [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position 
+    [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position 
+    [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:109:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow 
+  65 passed (1.8m)

@@ -7,7 +7,7 @@ import { CHARACTER_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../
 import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
 import { roomLayout, sceneLocation, hasPaintedProp, shortName, BENCH_POSITION } from "./scene-layout";
 import styles from "./journey.module.css";
-export function JourneyScene({ world, selected, onSelect }: { world: World; selected: string | null; onSelect: (id: string) => void }) {
+export function JourneyScene({ world, selected, onSelect, compact = false }: { compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void }) {
   const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
   const layout = roomLayout(world);
   const remaining = Math.min(...things.filter(t => conditions.fires.includes(t.id)).map(t => Math.max(0, (t.litAt ?? world.turn) + 2 - world.turn)));
@@ -41,13 +41,13 @@ export function JourneyScene({ world, selected, onSelect }: { world: World; sele
       {conditions.fires.map(id => { const t = things.find(t => t.id === id)!; const spot = layout.pointFor(t.id); return <div key={id} className={styles.fireMark} style={{ left: `${spot.left}%`, top: `${spot.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`${t.name}: burning`}><span />{t.name}</div>; })}
     </div>
     <div className={styles.conditions} aria-label="Room conditions"><b>{conditions.dark ? "Dark" : "Lit"}{conditions.smoke ? " · Smoke" : ""}{conditions.braced ? " · Gate braced" : ""}</b><span>{room.goal}</span>{conditions.smoke && <span>A loose fire burns out after {remaining} more {remaining === 1 ? "attempt" : "attempts"}.</span>}</div>
-    <label className={styles.scenePicker}>Find a person or object
+    {!compact && <label className={styles.scenePicker}>Find a person or object
       <select value={selected && things.some(t => t.id === selected) ? selected : ""} onChange={event => { if (event.target.value) onSelect(event.target.value); }}>
         <option value="">Choose something to inspect</option>
         {things.map(t => <option key={t.id} value={t.id}>{t.name} — {sceneLocation(world, t)}</option>)}
       </select>
-    </label>
-    <div className={styles.roomBottom}>Looking costs nothing. Small belongings and carried items are also in the list.{layout.omitted > 0 && ` ${layout.omitted} more loose ${layout.omitted === 1 ? "object is" : "objects are"} listed here.`}</div>
+    </label>}
+    {!compact && <div className={styles.roomBottom}>Looking costs nothing. Small belongings and carried items are also in the list.{layout.omitted > 0 && ` ${layout.omitted} more loose ${layout.omitted === 1 ? "object is" : "objects are"} listed here.`}</div>}
   </div>;
 }
 

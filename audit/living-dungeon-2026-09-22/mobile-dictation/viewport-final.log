@@ -1,0 +1,22 @@
+
+Running 10 tests using 1 worker
+
+(node:73255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/10] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position
+[2/10] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position
+[3/10] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position
+[4/10] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position
+[5/10] [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:109:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow
+(node:73287) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[6/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position
+[7/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position
+[8/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position
+[9/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position
+[10/10] [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:109:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow
+  10 passed (14.2s)

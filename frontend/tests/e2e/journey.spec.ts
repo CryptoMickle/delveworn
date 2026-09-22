@@ -3,7 +3,7 @@ import { SAVE_KEY, GUIDE_SAVE_KEY, restoreSave, type Proposal } from "../../app/
 import { fixture, loan, rescue, pack, supplies, effect, proposal, open, wait } from "../fixtures/journey";
 import { createRun } from "../../app/living-dungeon/mind/engine";
 import { envelope, SAVE_KEY as ORIGINAL_KEY } from "../../app/living-dungeon/mind/storage";
-const ask=async(page:Page,words:string)=>{await page.getByLabel("Describe your action and what you hope it will do.").fill(words);await page.getByRole("button",{name:"Consider my idea",exact:true}).click();};
+import { compose as ask, closePanel, openPanel, travelTo, checkJournal, onPhone } from "./journey-navigation";
 const act=async(page:Page)=>page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
 async function setup(page:Page,proposals:Proposal[]) {
  await page.addInitScript(()=>{crypto.getRandomValues=((a:Uint32Array)=>{a.fill(0);return a;}) as typeof crypto.getRandomValues;});let i=0;
@@ -18,16 +18,16 @@ test("a free expedition reaches Kevin, Witness and Echo with its actual possessi
  await page.goto("/living-dungeon");await expect(page.getByRole("heading",{name:"The Living Dungeon",exact:true})).toBeVisible();
  await expect(page.getByRole("img",{name:"Portrait of Milo Wrongturn"})).toHaveCount(0);
  await page.getByRole("button",{name:"Inspect Gary",exact:true}).click();await expect(page.getByRole("img",{name:"Portrait of Gary"})).toBeVisible();
- await page.screenshot({path:info.outputPath("watch-room.png"),fullPage:true});await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("watch-room-scene.png")});
+ await page.screenshot({path:info.outputPath("watch-room.png"),fullPage:true});await closePanel(page);await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("watch-room-scene.png")});
  for(const text of ["Ask to borrow the key.","Free Milo and return it.","Pack the jug, bell and rope and build a screen."]){await ask(page,text);await act(page);}
- await page.getByRole("button",{name:"Review journey to Kevin’s Stores"}).click();await expect(page.getByText("TRAVEL PLAN · NOTHING HAS HAPPENED",{exact:true})).toBeVisible();await currentRoom(page,"The Watch Room");await act(page);
+ await travelTo(page,"Review journey to Kevin’s Stores");await expect(page.getByText("TRAVEL PLAN · NOTHING HAS HAPPENED",{exact:true})).toBeVisible();await currentRoom(page,"The Watch Room");await act(page);
  await currentRoom(page,"Kevin’s Stores");await page.reload();await currentRoom(page,"Kevin’s Stores");
- await expect(page.getByRole("button",{name:/Cloaked screen Your satchel/})).toBeVisible();await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toHaveCount(0);
- await page.getByRole("button",{name:"Inspect Quartermaster Kevin"}).click();await expect(page.getByRole("img",{name:"Portrait of Quartermaster Kevin"})).toBeVisible();await page.screenshot({path:info.outputPath("kevin.png"),fullPage:true});await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("kevin-scene.png")});
- await ask(page,"Ask Kevin for the spares.");await act(page);await page.getByRole("button",{name:"Review journey to The Listening Archive"}).click();await act(page);await currentRoom(page,"The Listening Archive");
- await ask(page,"Close the conduit.");await act(page);await ask(page,"Open the archive door behind our screen.");await act(page);await page.getByRole("button",{name:"Review journey to Echo’s Threshold"}).click();await act(page);
- await currentRoom(page,"Echo’s Threshold");await page.getByRole("button",{name:"Inspect Echo",exact:true}).click();await expect(page.getByRole("img",{name:"Portrait of Echo"})).toBeVisible();await page.screenshot({path:info.outputPath("echo.png"),fullPage:true});await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("echo-scene.png")});
- await ask(page,"Use our screen to reach the final gate.");await expect(page.getByText("70% chance",{exact:true})).toBeVisible();await act(page);await page.getByRole("button",{name:"Review escape",exact:true}).click();await act(page);
+ await openPanel(page,"things");await expect(page.getByRole("button",{name:/Cloaked screen Your satchel/})).toBeVisible();await closePanel(page);await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:"Inspect Quartermaster Kevin"}).click();await expect(page.getByRole("img",{name:"Portrait of Quartermaster Kevin"})).toBeVisible();await page.screenshot({path:info.outputPath("kevin.png"),fullPage:true});await closePanel(page);await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("kevin-scene.png")});
+ await ask(page,"Ask Kevin for the spares.");await act(page);await travelTo(page,"Review journey to The Listening Archive");await act(page);await currentRoom(page,"The Listening Archive");
+ await ask(page,"Close the conduit.");await act(page);await ask(page,"Open the archive door behind our screen.");await act(page);await travelTo(page,"Review journey to Echo’s Threshold");await act(page);
+ await currentRoom(page,"Echo’s Threshold");await closePanel(page);await page.getByRole("button",{name:"Inspect Echo",exact:true}).click();await expect(page.getByRole("img",{name:"Portrait of Echo"})).toBeVisible();await page.screenshot({path:info.outputPath("echo.png"),fullPage:true});await closePanel(page);await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("echo-scene.png")});
+ await ask(page,"Use our screen to reach the final gate.");await expect(page.getByText("70% chance",{exact:true})).toBeVisible();await act(page);await travelTo(page,"Review escape");await act(page);
  await expect(page.getByRole("heading",{name:"You found your way.",exact:true})).toBeVisible();expect(await page.evaluate(key=>localStorage.getItem(key),ORIGINAL_KEY)).toBe(original);
  expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY))!))!.won).toBe(true);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
@@ -43,14 +43,14 @@ test("the guide follows an original idea and writes only to its separate practic
 test("reports have visible pending and delivered outcomes, and Echo uses only delivered information",async({page},info)=>{
  await seed(page,2);await setup(page,[proposal([effect({kind:"craft",materials:["archive-boards","canvas"],name:"Archive screen",traits:["wooden","cloth","portable","barrier"],text:"A second screen.",place:"player"})]),open("archive-door"),open("echo-door")]);
  await page.goto("/living-dungeon");await ask(page,"Build another screen from the boards and canvas.");await act(page);
- await expect(page.getByRole("region",{name:"What Echo knows"})).toContainText("Pending · 2 turns");
- await ask(page,"Open the onward door.");await act(page);await page.getByRole("button",{name:"Review journey to Echo’s Threshold"}).click();await expect(page.getByText(/Echo received a report/)).toBeVisible();await act(page);
- await expect(page.getByRole("region",{name:"What Echo knows"})).toContainText("Delivered");await ask(page,"Try the screen against Echo.");await expect(page.getByText("55% chance",{exact:true})).toBeVisible();await page.screenshot({path:info.outputPath("echo-adapts.png"),fullPage:true});
+ await checkJournal(page,"Pending · 2 turns");
+ await ask(page,"Open the onward door.");await act(page);await travelTo(page,"Review journey to Echo’s Threshold");await expect(page.getByText(/Echo received a report/)).toBeVisible();await act(page);
+ await checkJournal(page,"Delivered");await ask(page,"Try the screen against Echo.");await expect(page.getByText("55% chance",{exact:true})).toBeVisible();await page.screenshot({path:info.outputPath("echo-adapts.png"),fullPage:true});
 });
 test("backtracking retrieves the same room while an old pending AI response cannot execute after travel preview",async({page})=>{
  await seed(page,1);let release!:()=>void;
  await page.route("**/api/living-dungeon/journey",async route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;await new Promise<void>(r=>release=r);await route.fulfill({contentType:"application/json",body:JSON.stringify({source:"ai",proposal:wait,message:"",revision:w.turn,runId:w.runId,requestId:b.requestId})}).catch(()=>{});});
- await page.goto("/living-dungeon");await ask(page,"Wait with Kevin.");await expect(page.getByText("Rook is considering your idea…")).toBeVisible();await page.getByRole("button",{name:"Return to The Watch Room",exact:true}).click();release();await act(page);await currentRoom(page,"The Watch Room");await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toBeVisible();
+ await page.goto("/living-dungeon");await ask(page,"Wait with Kevin.");await expect(page.getByText("Rook is considering your idea…")).toBeVisible();await travelTo(page,"Return to The Watch Room");release();await act(page);await currentRoom(page,"The Watch Room");await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toBeVisible();
  expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY))!))!.room).toBe(0);
 });
 test("stopping a queued report and extinguishing a flame are reflected in the room",async({page},info)=>{
@@ -61,24 +61,24 @@ test("stopping a queued report and extinguishing a flame are reflected in the ro
  await page.goto("/living-dungeon");
  const torch=page.getByRole("button",{name:"Inspect Wall torch",exact:true});
  await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-lit-v1.webp");
- await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","lit");
- await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("lit-archive-room.png")});
+ await closePanel(page);await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","lit");
+ await closePanel(page);await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("lit-archive-room.png")});
  await ask(page,"Build a lever in view of the witness.");await act(page);
- await expect(page.getByRole("region",{name:"What Echo knows"})).toContainText("Pending · 2 turns");
+ await checkJournal(page,"Pending · 2 turns");
  await ask(page,"Close the conduit and pour water on the torch.");await act(page);
- await expect(page.getByRole("region",{name:"What Echo knows"})).toContainText("Stopped");
+ await checkJournal(page,"Stopped");
  await expect(page.getByRole("button",{name:"Inspect Report conduit",exact:true})).toContainText("STOPPED");
  await expect(torch).toContainText("UNLIT");await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-unlit-v1.webp");
- await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","unlit");
+ await closePanel(page);await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","unlit");
  await expect(page.getByText("Now: Back wall · wooden, wet",{exact:true})).toBeVisible();
  await expect(page.getByLabel("Room conditions")).toContainText("Dark");
  await page.screenshot({path:info.outputPath("quiet-archive.png"),fullPage:true});
- await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("unlit-archive-room.png")});
+ await closePanel(page);await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("unlit-archive-room.png")});
  await page.reload();await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-unlit-v1.webp");
 });
 test("corrupt and cross-tab saves cannot be overwritten",async({page})=>{
  await page.addInitScript(key=>localStorage.setItem(key,"broken"),SAVE_KEY);await setup(page,[wait]);await page.goto("/living-dungeon");await expect(page.getByText(/Existing data has been left untouched/)).toBeVisible();await ask(page,"Wait a moment.");await act(page);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("broken");
- await page.evaluate(key=>window.dispatchEvent(new StorageEvent("storage",{key,newValue:"changed"})),SAVE_KEY);await expect(page.getByRole("button",{name:"Reload the updated room"})).toBeVisible();await expect(page.getByRole("button",{name:"Consider my idea",exact:true})).toBeDisabled();
+ await page.evaluate(key=>window.dispatchEvent(new StorageEvent("storage",{key,newValue:"changed"})),SAVE_KEY);await closePanel(page);await expect(page.getByRole("button",{name:"Reload the updated room"})).toBeVisible();if(onPhone(page))await expect(page.getByRole("button",{name:"What happened"})).toBeDisabled();else await expect(page.getByRole("button",{name:"Consider my idea",exact:true})).toBeDisabled();
 });
 
 test("asking Gary for terms is a conversation, not a successful rescue or accepted deal",async({page},info)=>{
