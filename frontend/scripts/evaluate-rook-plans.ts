@@ -7,7 +7,7 @@ import { bind } from "../app/living-dungeon/mind/protocol";
 import { envelope, restore } from "../app/living-dungeon/mind/storage";
 import { hasDeliveredRescueReport } from "../app/living-dungeon/mind/ai-plan-check";
 import { companionMemory } from "../app/living-dungeon/mind/companion-memory";
-import { validReply, type MindReply, type MindRequest } from "../app/living-dungeon/mind/ai-contract";
+import { AI_CLIENT_TIMEOUT_MS, validReply, type MindReply, type MindRequest } from "../app/living-dungeon/mind/ai-contract";
 import { entity } from "../app/living-dungeon/mind/world";
 import type { Operation, Plan, Run } from "../app/living-dungeon/mind/types";
 
@@ -79,7 +79,7 @@ async function main() {
       const request: MindRequest = { task: "plan", text: c.text, binding, save: envelope(c.run) };
       const started = Date.now();
       try {
-        const response = await fetch(origin + "/api/living-dungeon/mind", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(request), signal: AbortSignal.timeout(18000) });
+        const response = await fetch(origin + "/api/living-dungeon/mind", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(request), signal: AbortSignal.timeout(AI_CLIENT_TIMEOUT_MS + 2000) });
         const reply = await response.json() as MindReply;
         row.status = response.status; row.latencyMs = Date.now() - started; row.reply = reply;
         assert.equal(response.status, 200); assert.ok(validReply(c.run, reply, binding));

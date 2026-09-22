@@ -57,7 +57,7 @@ test("preservation requirements survive repair independently of a completion goa
   assert.equal(reply.source, "fallback"); assert.match(reply.line, /leave the captive bound/); assert.equal(calls, 2);
 });
 
-test("a repair obeys the rate limit and shares the original request deadline", async () => {
+test("a repair obeys the rate limit and a bounded total request deadline", async () => {
   mindAiInternals.clearCache(); let calls = 0, authorizations = 0;
   const limited = await interpretMind(request, run, http, { env, authorize: async () => authorizations++ === 0 ? "allowed" : "limited", fetchImpl: async () => { calls++; return provider(incomplete); } });
   assert.equal(limited.reason, "limited"); assert.equal(calls, 1);
@@ -141,4 +141,39 @@ test("successful repair reports both attempts; cached replies do not repeat stal
   assert.deepEqual(first.diagnostics?.attempts.map(a => a.outcome), ["goal-unmet", "accepted"]);
   const cached = await interpretMind(request, run, http, options);
   assert.equal(cached.source, "cache"); assert.equal(cached.diagnostics, undefined);
+});
+
+
+test("only a rejected executable proposal earns the scaled repair time reserve", async () => {
+  mindAiInternals.clearCache(); let calls = 0;
+  const reply = await interpretMind(request, run, http, { env, timeoutMs: 300, authorize: async () => "allowed", fetchImpl: async () => {
+    const first = calls++ === 0;
+    await new Promise(resolve => setTimeout(resolve, first ? 120 : 230));
+    return provider(first ? incomplete : success);
+  } });
+  assert.equal(reply.source, "ai"); assert.equal(calls, 2);
+  assert.ok(reply.diagnostics!.elapsedMs > 300);
+  assert.ok(reply.diagnostics!.elapsedMs < 500);
+  mindAiInternals.clearCache(); calls = 0;
+  const stalled = await interpretMind(request, run, http, { env, timeoutMs: 100, authorize: async () => "allowed", fetchImpl: async () => { calls++; return new Promise<Response>(() => {}); } });
+  assert.equal(stalled.reason, "timeout"); assert.equal(calls, 1);
+  assert.ok(stalled.diagnostics!.elapsedMs < 167, "a stalled first generation does not receive repair time");
+});
+
+test("a late repaired response cannot be cached or accepted after the total ceiling", async () => {
+  mindAiInternals.clearCache(); let calls = 0;
+  let finishLate!: (value: Response) => void;
+  let signal: AbortSignal | undefined;
+  const reply = await interpretMind(request, run, http, { env, timeoutMs: 100, authorize: async () => "allowed", fetchImpl: async (_url, init) => {
+    signal = init?.signal as AbortSignal;
+    return calls++ === 0 ? provider(incomplete) : new Promise<Response>(resolve => { finishLate = resolve; });
+  } });
+  assert.equal(reply.reason, "timeout"); assert.equal(calls, 2); assert.ok(signal!.aborted);
+  assert.ok(reply.diagnostics!.elapsedMs >= 160 && reply.diagnostics!.elapsedMs < 250);
+  const diagnostics = JSON.stringify(reply.diagnostics);
+  finishLate(provider(success));
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(JSON.stringify(reply.diagnostics), diagnostics);
+  const fresh = await interpretMind(request, run, http, { env, authorize: async () => "allowed", fetchImpl: async () => { calls++; return provider(success); } });
+  assert.equal(fresh.source, "ai"); assert.equal(calls, 3);
 });

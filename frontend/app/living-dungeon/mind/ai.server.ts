@@ -8,7 +8,7 @@ import { compilePlan, suggestions } from "./planning";
 import { currentBinding, isOperation } from "./protocol";
 import { restore, MAX_JOURNAL } from "./storage";
 import { OPS, type Operation, type Run } from "./types";
-import { AI_TEXT_LIMIT, AI_SERVER_TIMEOUT_MS, AI_MAX_BODY_BYTES, type AiAttemptDiagnostic, type MindReply, type MindRequest, type SemanticOutput } from "./ai-contract";
+import { AI_TEXT_LIMIT, AI_SERVER_TIMEOUT_MS, AI_REPAIR_TOTAL_TIMEOUT_MS, AI_MAX_BODY_BYTES, type AiAttemptDiagnostic, type MindReply, type MindRequest, type SemanticOutput } from "./ai-contract";
 import { getLivingDungeonAiAuthorizer } from "../ai-rate-limit.server";
 
 const MAX_BODY = AI_MAX_BODY_BYTES;
@@ -35,6 +35,10 @@ function providerTimeout(value: string | number | undefined): number {
   const parsed = Number(value);
   return value === undefined || !Number.isFinite(parsed) || parsed <= 0
     ? AI_SERVER_TIMEOUT_MS : Math.max(100, Math.min(AI_SERVER_TIMEOUT_MS, parsed));
+}
+function repairTotalTimeout(firstMs: number): number {
+  // Scale shorter configured/test budgets too; never grant 20 seconds to a short deadline.
+  return Math.min(AI_REPAIR_TOTAL_TIMEOUT_MS, Math.round(firstMs * AI_REPAIR_TOTAL_TIMEOUT_MS / AI_SERVER_TIMEOUT_MS));
 }
 function schema(run: Run, task: MindRequest["task"] = "plan") {
   return { type: "object", additionalProperties: false, required: ["goals", "constraints", "principle", "scope", "steps", "boundary", "family", "line", "clarification"], properties: {
@@ -113,6 +117,17 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeoutMs = providerTimeout(options.timeoutMs ?? env.LIVING_DUNGEON_AI_TIMEOUT_MS);
   const started = performance.now();
+  let deadlineAt = started + timeoutMs;
+  let rejectDeadline!: (error: Error) => void;
+  const deadline = new Promise<never>((_, reject) => { rejectDeadline = reject; });
+  const armDeadline = (totalMs: number) => {
+    deadlineAt = started + totalMs;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { controller.abort(); rejectDeadline(new Error("timeout")); }, Math.max(0, deadlineAt - performance.now()));
+  };
+  const checkDeadline = () => {
+    if (controller.signal.aborted || performance.now() >= deadlineAt) { controller.abort(); throw new Error("timeout"); }
+  };
   const attempts: AiAttemptDiagnostic[] = [];
   let active: { attempt: number; stage: AiAttemptDiagnostic["stage"]; started: number } | undefined;
   const finishAttempt = (outcome: AiAttemptDiagnostic["outcome"]) => {
@@ -122,6 +137,7 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
   };
   const diagnosed = (reply: MindReply): MindReply => ({ ...reply, diagnostics: { elapsedMs: Math.round(performance.now() - started), attempts: attempts.map(a => ({ ...a })) } });
   try {
+    armDeadline(timeoutMs);
     const provider = (async () => {
       let repair: { previous: SemanticOutput; feedback: ReturnType<typeof checkAiPlan> } | undefined;
       let usageInput = 0, usageOutput = 0;
@@ -130,13 +146,13 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
         if (attempt > 0) {
           const allowed = await (options.authorize ?? getLivingDungeonAiAuthorizer())(http);
           if (allowed !== "allowed") return fallback(request, run, allowed);
-          if (controller.signal.aborted) throw new Error("timeout");
+          checkDeadline();
         }
         active = { attempt: attempt + 1, stage: "generation", started: performance.now() };
         const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ model, store: false, instructions: INSTRUCTIONS, input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ task: request.task, playerText: request.task === "director" ? "" : request.text, ...context, ...(repair ? { repair } : {}) }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "mind_beneath_intent", strict: true, schema: schema(run, request.task) } }, max_output_tokens: 900 }) });
         if (!response.ok) throw new Error("provider");
         const raw = await boundedText(response.body, MAX_PROVIDER_BODY);
-        if (controller.signal.aborted) throw new Error("timeout");
+        checkDeadline();
         const data = JSON.parse(raw);
         if (data.status && data.status !== "completed") throw new Error("incomplete");
         const text = data.output_text ?? data.output?.filter((m: { type: string }) => m.type === "message").flatMap((m: { content: { type: string; text: string }[] }) => m.content.filter(c => c.type === "output_text").map(c => c.text)).join("");
@@ -149,12 +165,13 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
         if (repair) { semantic.goals = repair.previous.goals; semantic.constraints = repair.previous.constraints; }
         if (active) active.stage = "validation";
         const result = materialize(semantic, request, run);
+        checkDeadline();
         if (!result.ok) {
           finishAttempt(result.reason === "clarification" ? "clarification" : result.feedback?.unmet.length ? "goal-unmet" : result.feedback?.violated.length ? "constraint-violated" : result.feedback ? "illegal-plan" : "unusable");
-          if (attempt === 0 && request.task === "plan" && result.feedback) { repair = { previous: semantic, feedback: result.feedback }; continue; }
+          if (attempt === 0 && request.task === "plan" && result.feedback) { armDeadline(repairTotalTimeout(timeoutMs)); repair = { previous: semantic, feedback: result.feedback }; continue; }
           return fallback(request, run, result.reason, result.explanation);
         }
-        if (controller.signal.aborted) throw new Error("timeout");
+        checkDeadline();
         finishAttempt("accepted");
         if (cache.size >= 128) cache.delete(cache.keys().next().value!);
         cache.set(key, { expires: now() + 300_000, result: semantic });
@@ -163,7 +180,7 @@ export async function interpretMind(request: MindRequest, run: Run, http: Reques
       }
       return fallback(request, run, "unusable");
     })();
-    return diagnosed(await Promise.race([provider, new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error("timeout")); }, timeoutMs); })]));
+    return diagnosed(await Promise.race([provider, deadline]));
   } catch (error) {
     const failure = controller.signal.aborted ? "timeout" : error instanceof Error ? error.message : "provider";
     finishAttempt(failure === "timeout" ? "timeout" : failure === "incomplete" ? "incomplete" : failure === "too_large" ? "too-large" : error instanceof SyntaxError || failure === "schema" ? "invalid-output" : "provider-error");
@@ -199,4 +216,4 @@ export async function handleMind(request: Request, options: AiOptions = {}): Pro
   finally { if (timer) clearTimeout(timer); }
 }
 
-export const mindAiInternals = { validSemantic, schema, providerTimeout, clearCache: () => cache.clear() };
+export const mindAiInternals = { validSemantic, schema, providerTimeout, repairTotalTimeout, clearCache: () => cache.clear() };

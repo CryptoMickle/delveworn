@@ -18,8 +18,10 @@ export function aiRequestBlock(run: Run, calls: number): string | null {
   return null;
 }
 export const AI_SERVER_TIMEOUT_MS = 12_000;
+// Only a mechanically rejected first plan earns this total request budget.
+export const AI_REPAIR_TOTAL_TIMEOUT_MS = 20_000;
 // Leave room for request validation, rate authorization and the return journey.
-export const AI_CLIENT_TIMEOUT_MS = AI_SERVER_TIMEOUT_MS + 3_000;
+export const AI_CLIENT_TIMEOUT_MS = AI_REPAIR_TOTAL_TIMEOUT_MS + 3_000;
 /** Explain game-rule rejection separately from provider availability; never render raw provider errors. */
 export function aiFeedback(reply: Pick<MindReply, "source" | "reason" | "line">): string {
   if (reply.source !== "fallback") return reply.line;

@@ -4,7 +4,7 @@ import { createRun, transition } from "../app/living-dungeon/mind/engine";
 import { bind } from "../app/living-dungeon/mind/protocol";
 import { envelope } from "../app/living-dungeon/mind/storage";
 import { handleMind, interpretMind, mindAiInternals, aiContext } from "../app/living-dungeon/mind/ai.server";
-import { validReply, aiFeedback, aiRequestBlock, AI_SERVER_TIMEOUT_MS, AI_CLIENT_TIMEOUT_MS, type MindRequest, type SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
+import { validReply, aiFeedback, aiRequestBlock, AI_SERVER_TIMEOUT_MS, AI_REPAIR_TOTAL_TIMEOUT_MS, AI_CLIENT_TIMEOUT_MS, type MindRequest, type SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
 const run = transition(createRun(8, "ai-tests"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
 const request = (text = "Slukk lyset og få fangen fri."): MindRequest => ({ task: "plan", text, binding: bind(run, "req-1", "gen-1"), save: envelope(run) });
 const http = (body: unknown = request()) => new Request("https://delveworn.app/api/living-dungeon/mind", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -19,7 +19,10 @@ test("server allows a bounded planning deadline and clients wait longer", () => 
   assert.equal(timeout("60000"), 12_000);
   assert.equal(timeout("4000"), 4_000);
   assert.equal(timeout(1), 100);
-  assert.ok(AI_CLIENT_TIMEOUT_MS >= AI_SERVER_TIMEOUT_MS + 3_000);
+  assert.equal(mindAiInternals.repairTotalTimeout(12_000), AI_REPAIR_TOTAL_TIMEOUT_MS);
+  assert.equal(mindAiInternals.repairTotalTimeout(4_000), 6_667);
+  assert.equal(mindAiInternals.repairTotalTimeout(60_000), 20_000);
+  assert.ok(AI_CLIENT_TIMEOUT_MS >= AI_REPAIR_TOTAL_TIMEOUT_MS + 3_000);
 });
 
 test("provider receives strict bounded operations, existing server model and store:false", async () => {

@@ -6,7 +6,7 @@ import { compilePlan, previewPlan } from "../app/living-dungeon/mind/planning";
 import { bind } from "../app/living-dungeon/mind/protocol";
 import { envelope, restore } from "../app/living-dungeon/mind/storage";
 import { companionMemory, REFLECT_PROMPT, REMEMBERED_PLAN_PROMPT } from "../app/living-dungeon/mind/companion-memory";
-import { validReply, type MindReply, type MindRequest } from "../app/living-dungeon/mind/ai-contract";
+import { AI_CLIENT_TIMEOUT_MS, validReply, type MindReply, type MindRequest } from "../app/living-dungeon/mind/ai-contract";
 import type { Operation, Plan, Run } from "../app/living-dungeon/mind/types";
 
 // Isolated in-memory expedition. Never reads or writes a player's browser save.
@@ -27,7 +27,7 @@ async function ask(run: Run, task: MindRequest["task"], text: string) {
   const binding = bind(run, `night-${task}-${Date.now()}`, `night-${task}`);
   const request: MindRequest = { task, text, binding, save: envelope(run) };
   const started = Date.now();
-  const response = await fetch(origin + "/api/living-dungeon/mind", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(request), signal: AbortSignal.timeout(18000) });
+  const response = await fetch(origin + "/api/living-dungeon/mind", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(request), signal: AbortSignal.timeout(AI_CLIENT_TIMEOUT_MS + 2000) });
   const reply = await response.json() as MindReply;
   results.push({ task, chamber: run.room.index + 1, text, status: response.status, source: reply.source, reason: reply.reason, line: reply.line, teaching: reply.teaching, operations: reply.plan?.intentions, latencyMs: Date.now() - started, usage: reply.usage, memory: companionMemory(run) });
   await writeFile(outputPath, JSON.stringify(results, null, 2));
