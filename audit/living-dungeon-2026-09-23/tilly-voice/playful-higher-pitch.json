@@ -1,0 +1,12 @@
+{
+  "source": "audit/living-dungeon-2026-09-22/tilly-voice/marin-variants/tilly-marin-playful.mp3",
+  "output": "tilly-marin-playful-higher.mp3",
+  "request": "Try playful instead, with slightly higher pitch",
+  "method": "Pitch shift of the existing audition with compensating time stretch; no new speech generation",
+  "semitones": 0.9999222014545137,
+  "filter": "asetrate=25427,aresample=24000,atempo=0.9438785543",
+  "originalDurationSeconds": 9.216,
+  "outputDurationSeconds": 9.203417,
+  "validation": "Valid 24 kHz mono MP3; complete decode passed",
+  "productionChanged": false
+}
