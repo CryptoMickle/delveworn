@@ -34,7 +34,7 @@ async function startVoice(page: Page) { await openPanel(page, "rook"); await pag
 
 for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932]]) test(`room and main actions fit ${width}px, panels preserve the draft and room position`, async ({ page }, info) => {
   await page.setViewportSize({ width, height }); await page.goto("/living-dungeon/learn");
-  await expect(page.getByRole("button", { name: "🎙 Tell Tilly" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Write to Tilly" })).toBeInViewport();
   await expect(page.getByLabel("The room as it is now")).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   const metrics = await page.evaluate(() => ({ height: innerHeight, pageHeight: document.documentElement.scrollHeight, scroll: scrollY }));
@@ -83,8 +83,9 @@ test("closing, denying or abandoning microphone permission preserves the draft a
   await closePanel(page);
   await page.evaluate(() => (window as unknown as { testMic: { release: () => void } }).testMic.release());
   await expect.poll(async () => (await micState(page)).stopped).toBeGreaterThan(0);
-  await openPanel(page, "rook"); // A subsequent microphone press asks again; cancel explicitly.
-  if (await page.getByRole("button", { name: "Cancel dictation", exact: true }).isVisible()) await page.getByRole("button", { name: "Cancel dictation", exact: true }).click();
+  await openPanel(page, "rook");
+  await expect(page.getByRole("button", { name: "🎙 Dictate your idea", exact: true })).toBeVisible();
+  expect((await micState(page)).started).toBe(1); // Writing never restarts a previous recording.
   await expect(draft(page)).toHaveValue("My original idea.");
 });
 test("microphone denial offers writing, and a failed transcription cannot erase text", async ({ page }) => {

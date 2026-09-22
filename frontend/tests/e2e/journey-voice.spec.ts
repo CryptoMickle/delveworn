@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { SAVE_KEY, GUIDE_SAVE_KEY, restoreSave } from "../../app/living-dungeon/journey/engine";
 import { proposal, effect } from "../fixtures/journey";
 const bell = proposal([effect({ kind: "move", target: "bell", place: "player" })], { understanding: "Pick up the brass bell." });
-const bubble = (page: Page) => page.getByRole("complementary", { name: "Talk with Tilly" });
+const bubble = (page: Page) => page.getByRole("complementary", { name: "Speak with Tilly" });
 async function setup(page: Page, mode: "normal" | "denied" | "pending" = "normal") {
   await page.addInitScript(({ mode, mainKey }) => {
     localStorage.setItem(mainKey, "untouched-expedition");
@@ -47,7 +47,7 @@ async function setup(page: Page, mode: "normal" | "denied" | "pending" = "normal
   });
 }
 const metrics = (page: Page) => page.evaluate(() => (window as unknown as { voiceTest: { started: number; stopped: number; played: number; stoppedAudio: number; speechRequests: number; speechCancelled: number; release: () => void } }).voiceTest);
-async function open(page: Page) { await page.goto("/living-dungeon/learn"); await page.getByRole("button", { name: "Open Tilly’s speech bubble", exact: true }).click(); }
+async function open(page: Page) { await page.goto("/living-dungeon/learn"); await page.getByRole("button", { name: "Speak with Tilly", exact: true }).click(); }
 async function send(page: Page) { await bubble(page).getByRole("button", { name: "Start talking", exact: true }).click(); await expect(bubble(page).getByText("Listening · 0s / 60s", { exact: true })).toBeVisible(); await bubble(page).getByRole("button", { name: "Send to Tilly", exact: true }).click(); }
 
 test("voice streams before completion, keeps the room visible and only acts after confirmation", async ({ page }, info) => {
@@ -82,8 +82,8 @@ test("closing during a delayed interpretation prevents a late spoken reply", asy
   await open(page); await send(page); await expect(bubble(page).getByText("Tilly is considering your idea…")).toBeVisible();
   await expect.poll(() => Boolean(release)).toBe(true);
   await bubble(page).getByRole("button", { name: "Close Tilly’s speech bubble" }).click(); release();
-  await page.getByRole("button", { name: "Open Tilly’s speech bubble" }).click();
-  await expect(bubble(page).getByRole("button", { name: "🎙 Talk to Tilly", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Speak with Tilly" }).click();
+  await expect(bubble(page).getByRole("button", { name: "Speak again", exact: true })).toBeVisible();
   expect((await metrics(page)).speechRequests).toBe(0);
   expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
 });
@@ -138,7 +138,7 @@ test("a typed plan can be heard without granting microphone access", async ({ pa
   await page.getByRole("button", { name: "Consider my idea", exact: true }).click();
   await expect(page.getByRole("button", { name: "Try it · 1 turn", exact: true })).toBeVisible();
   if (await page.getByRole("button", { name: "Close panel", exact: true }).isVisible()) await page.getByRole("button", { name: "Close panel", exact: true }).click();
-  await page.getByRole("button", { name: "Open Tilly’s speech bubble" }).click();
+  await page.getByRole("button", { name: "Speak with Tilly" }).click();
   await bubble(page).getByRole("button", { name: "Listen", exact: true }).click();
   await expect.poll(async () => (await metrics(page)).played).toBeGreaterThan(0);
   expect((await metrics(page)).started).toBe(0);

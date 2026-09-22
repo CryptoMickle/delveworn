@@ -53,7 +53,7 @@ test("walking cancels an old AI response while keeping the draft, and the next r
   await walk(page,74,85);release();
   await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
   expect(restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(0);
-  if(onPhone(page))await page.getByRole("button",{name:"🎙 Tell Tilly"}).click();
+  if(onPhone(page))await page.getByRole("button",{name:"Write to Tilly"}).click();
   await expect(page.getByLabel("Describe your action and what you hope it will do.")).toHaveValue("Watch Gary for a moment.");
   await page.getByRole("button",{name:"Consider my idea",exact:true}).click();await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toBeVisible();
   await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();

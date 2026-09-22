@@ -26,7 +26,7 @@ const placeName = (place: string) => ({ player: "Your satchel", gary: "Gary carr
 export default function JourneyClient({ learning = false }: { learning?: boolean }) {
   const mobile = useMobileJourney();
   const [activePanel, setActivePanel] = useState<MobilePanel | null>(null);
-  const [voiceReady, setVoiceReady] = useState(false), [extraDictation, setExtraDictation] = useState("");
+  const [extraDictation, setExtraDictation] = useState("");
   const [voiceOpen, setVoiceOpen] = useState(false), [spokenEnabled, setSpokenEnabled] = useState(false);
   const [spokenCaption, setSpokenCaption] = useState(""), [spokenPhase, setSpokenPhase] = useState<"idea" | "proposal" | "outcome">("idea");
   const voiceMode = useRef(false);
@@ -70,10 +70,8 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     closeVoice(); dictation.cancel(); setReview(null); setActivePanel("rook"); setResult([]);
     requestAnimationFrame(() => document.getElementById("journey-words")?.focus());
   }
-  function talk() {
+  function openWriting() {
     closeVoice(); setActivePanel("rook");
-    if (review || busy || result.length || extraDictation || conflict || !world || world.won || journeyLost(world) || world.turn >= MAX_TURNS) return;
-    if (voiceReady) void dictation.start();
   }
   function prepareCombat(kind: "strike" | "disarm" | "defend" | "retreat", target = "player") {
     if (!save || !world || conflict || journeyLost(world)) return;
@@ -82,7 +80,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     if (mobile) setActivePanel("rook");
     else requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
-  function beginDictation() { closeVoice(); setVoiceReady(true); void dictation.start(); }
+  function beginDictation() { closeVoice(); void dictation.start(); }
 
   const cancelDictation = dictation.cancel;
   useEffect(() => { if (conflict) cancelDictation(); }, [conflict, cancelDictation]);
@@ -262,7 +260,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     </div>
     {mobile ? <>
       <nav className={styles.actionDock} aria-label="Room actions">
-        <button className={styles.rookAction} onClick={talk} disabled={conflict}><Image src={ROOK_PORTRAIT} alt="" width={36} height={36} /><span>{busy ? "Tilly is thinking…" : review ? "Review plan" : result.length ? "What happened" : "🎙 Tell Tilly"}</span></button>
+        <button className={styles.rookAction} onClick={openWriting} disabled={conflict}><Image src={ROOK_PORTRAIT} alt="" width={36} height={36} /><span>{busy ? "Tilly is thinking…" : review ? "Review plan" : result.length ? "What happened" : "Write to Tilly"}</span></button>
         <button onClick={() => navigate("things")}>Things</button><button onClick={() => navigate("journal")}>Journal</button>
       </nav>
       <MobileSheet step={`${world.turn}-${review ? "review" : busy ? "waiting" : result.length ? "result" : "draft"}`} active={activePanel} onClose={() => navigate(null)} onNavigate={navigate}>
