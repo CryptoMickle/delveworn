@@ -10,7 +10,7 @@ import { availableVerbs, VERB_COPY } from "./planning";
 import { inspectEntity } from "./inspection";
 import styles from "./mind.module.css";
 
-export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile, onKey, onConnect, onAction, view = "room", inspector = true }: { view?: "board" | "room"; inspector?: boolean; run: Run; lens: boolean; selected: string | null; plan: Plan | null; preview: Preview | null; onSelect: (id: string) => void; onTile: (at: Point) => void; onKey: (event: React.KeyboardEvent) => void; onConnect: (from: string, to: string) => void; onAction?: (operation: Operation) => void }) {
+export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile, onKey, onConnect, onAction, onInspectStart, view = "room", inspector = true }: { view?: "board" | "room"; inspector?: boolean; run: Run; lens: boolean; selected: string | null; plan: Plan | null; preview: Preview | null; onSelect: (id: string) => void; onTile: (at: Point) => void; onKey: (event: React.KeyboardEvent) => void; onConnect: (from: string, to: string) => void; onAction?: (operation: Operation) => void; onInspectStart?: () => void }) {
   const dragFrom = useRef<string | null>(null);
   const room = run.room, player = playerEntity(room), ghosts = preview?.steps ?? [];
   const witnesses = room.entities.filter(e => ["guardian", "observer", "captive", "echo"].includes(e.role) && e.active);
@@ -24,7 +24,7 @@ export function MindBoard({ run, lens, selected, plan, preview, onSelect, onTile
   const toScreen = (p: Point) => `${p.x * 60 + 30},${p.y * 60 + 30}`;
   return <div key={`${room.id}:${room.family}`} className={`${styles.boardFrame} ${room.family === "echo" ? styles.echoFrame : ""}`} data-testid="mind-board" data-room={room.index} data-turn={room.turn} data-art-version={view === "room" ? "painted-room-2" : "painted-1"} data-family={room.family}>
     <div className={styles.boardTop}><span>▱ CHAMBER {room.index + 1}</span><span>{room.light ? "LIGHT" : "DARK"}  · TURN {room.turn}</span></div>
-    {view === "room" ? <RoomScene run={run} lens={lens} selected={selected} plan={plan} preview={preview} onSelect={onSelect} onTile={onTile} onKey={onKey} onConnect={onConnect} /> : <svg className={`${styles.board} ${lens ? styles.lensBoard : ""}`} viewBox="0 0 660 500" role="group" aria-label="Dungeon floor. Use WASD or arrow keys to move. Enter examines the selected object." tabIndex={0} onKeyDown={onKey} onPointerUp={event => {
+    {view === "room" ? <RoomScene onInspectStart={onInspectStart} run={run} lens={lens} selected={selected} plan={plan} preview={preview} onSelect={onSelect} onTile={onTile} onKey={onKey} onConnect={onConnect} /> : <svg className={`${styles.board} ${lens ? styles.lensBoard : ""}`} viewBox="0 0 660 500" role="group" aria-label="Dungeon floor. Use WASD or arrow keys to move. Enter examines the selected object." tabIndex={0} onKeyDown={onKey} onPointerUp={event => {
       const target = (event.target as Element).closest('[data-entity]')?.getAttribute('data-entity');
       if (lens && dragFrom.current && target && dragFrom.current !== target) onConnect(dragFrom.current, target);
       dragFrom.current = null;

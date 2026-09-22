@@ -8,9 +8,9 @@ import { canSee, distance, passable, pathTo, playerEntity } from "./world";
 import { roomCellSize, roomEntityFootpoint, roomFootpoint, wallEdges } from "./room-projection";
 import styles from "./room-scene.module.css";
 
-type Props = { run: Run; lens: boolean; selected: string | null; plan: Plan | null; preview: Preview | null; onSelect: (id: string) => void; onTile: (at: Point) => void; onKey: (event: React.KeyboardEvent) => void; onConnect: (from: string, to: string) => void };
+type Props = { onInspectStart?: () => void; run: Run; lens: boolean; selected: string | null; plan: Plan | null; preview: Preview | null; onSelect: (id: string) => void; onTile: (at: Point) => void; onKey: (event: React.KeyboardEvent) => void; onConnect: (from: string, to: string) => void };
 
-export function RoomScene({ run, lens, selected, plan, preview, onSelect, onTile, onKey, onConnect }: Props) {
+export function RoomScene({ run, lens, selected, plan, preview, onSelect, onTile, onKey, onConnect, onInspectStart }: Props) {
   const id = useId().replaceAll(":", ""), viewport = useRef<HTMLDivElement>(null);
   const dragFrom = useRef<string | null>(null), connected = useRef(false);
   const [close, setClose] = useState(false), [overlap, setOverlap] = useState<string[]>([]);
@@ -36,6 +36,7 @@ export function RoomScene({ run, lens, selected, plan, preview, onSelect, onTile
   const targets = overlap.map(key => entities.find(e => e.id === key)).filter((e): e is Entity => !!e);
   function choose(e: Entity) {
     if (connected.current) { connected.current = false; return; }
+    onInspectStart?.();
     const here = entities.filter(other => other.x === e.x && other.y === e.y);
     if (here.length > 1) setOverlap(here.map(other => other.id));
     else { setOverlap([]); onSelect(e.id); }
