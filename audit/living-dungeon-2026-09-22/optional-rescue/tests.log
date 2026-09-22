@@ -1,0 +1,14 @@
+✔ an unrelated delivered report does not finish the optional rescue follow-up (156.337ms)
+✔ an explicitly chosen witnessed rescue is a real first subgoal, not a delivered report (138.705875ms)
+✔ a captive remembering their own rescue is not a surviving hostile reporter (167.778458ms)
+✔ a free captive and a delivered unrelated report do not prove a witnessed rescue (10.330417ms)
+✔ a queued rescue observation is not delivered; its real source chain proves arrival (4.157875ms)
+✔ another room, another witness, private facts and invented mercy cannot satisfy rescue reporting (2.943042ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 742.444459
