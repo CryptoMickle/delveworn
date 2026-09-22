@@ -132,8 +132,20 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
 
   useEffect(() => {
     if (!auto || !run?.activePlan || run.activePlan.interrupted || run.status !== "playing") return;
-    const timer = setTimeout(() => { if (!document.hidden) void dispatch({ type: "step" }); else setAuto(false); }, 550);
-    return () => clearTimeout(timer);
+    const timer = setTimeout(() => { if (!document.hidden) void dispatch({ type: "step" }); else pause(); }, 550);
+    const pause = () => {
+      clearTimeout(timer);
+      setAuto(false);
+      setNotice("Your plan is paused because you left the game. Choose Continue here when you are ready.");
+    };
+    const onVisibility = () => { if (document.hidden) pause(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", pause);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", pause);
+    };
   }, [auto, run, dispatch]);
 
   const choosePlan = useCallback((operations: Operation[], boundary: Maneuver["boundary"] = "none", name?: string) => {
