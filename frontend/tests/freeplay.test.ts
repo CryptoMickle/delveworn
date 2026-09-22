@@ -104,3 +104,24 @@ test("a crafted carried screen improves a later theft, not just its description"
   assert.equal(resolve(w, theft, 60).success, false);
   assert.equal(resolve(carried, theft, 60).success, true);
 });
+
+test("a real food-for-key exchange differs from stealing or creating a lifelong friendship", () => {
+  const exchange = proposal([
+    effect({ kind: "move", target: "cheese", place: "gary" }),
+    effect({ kind: "move", target: "key", place: "player" }),
+  ], { risk: "uncertain" });
+  const before = initialWorld("test-run");
+  const after = resolve(before, exchange, 0).world;
+  assert.equal(after.things.find(t => t.id === "key")!.place, "player");
+  assert.equal(after.things.find(t => t.id === "cheese")!.place, "gary");
+  assert.ok(!after.things.find(t => t.id === "gary")!.tags.includes("friendly"));
+  assert.equal(checkProposal(before, { ...exchange, risk: "safe" }).ok, false);
+  assert.equal(checkProposal(before, { ...exchange, effects: exchange.effects.toReversed() }).ok, false);
+});
+test("restraints reserve their material and an unwilling NPC cannot be moved for free", () => {
+  const w = initialWorld("test-run");
+  assert.equal(checkProposal(w, proposal([effect({ kind: "move", target: "gary", place: "entry" })])).ok, false);
+  const bound = resolve(w, proposal([effect({ kind: "tag", target: "gary", tag: "bound", enabled: true })], { risk: "bold" }), 0);
+  assert.ok(!bound.world.things.some(t => t.id === "rope"));
+  assert.match(bound.changes.join(), /used as restraints/);
+});
