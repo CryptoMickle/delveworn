@@ -38,6 +38,11 @@ Du kan snakke med Gary, forhandle om nøkkelen, prøve bedrag, kle deg ut, bygge
 
 Dette er første spillbare utprøving av retningen. Den støtter ikke bokstavelig talt alt ennå. Nye konstruksjoner vises foreløpig med navn/markør, og rommet har soner fremfor taktisk rutefinning. Gamle lagringer og brukerens opprinnelige ekspedisjon er bevart. Den avsluttede natt-automasjonen er fortsatt pauset.
 
-## Neste leveranse: Gary husker avtaler
+## Publisert: Gary husker avtaler
 
-Under kontroll: gjennomførbare avtaler om å returnere nøkkelen, unngå nye branner eller la være å binde Gary. Spilleren ser betingelsene før forslaget forsøkes; Gary kan avslå. Avtalebrudd trekker tilbake hans hjelp og øker mistanken. Oppfylte og brutte løfter følger med til senere AI-svar. Gamle frispillhandlinger spilles av med frosne regler før nye handlinger legges til i en separat versjon 2-lagring. Se [kontrolljournal](audit/living-dungeon-2026-09-22/agreements/verification.md).
+Publisert som kode `eb020dc`: gjennomførbare avtaler om å returnere nøkkelen, unngå nye branner eller la være å binde Gary. Spilleren ser betingelsene før forslaget forsøkes; Gary kan avslå. Avtalebrudd trekker tilbake hans hjelp og øker mistanken. Oppfylte og brutte løfter følger med til senere AI-svar. Gamle frispillhandlinger spilles av med frosne regler før nye handlinger legges til i en separat versjon 2-lagring. Se [kontrolljournal](audit/living-dungeon-2026-09-22/agreements/verification.md).
+
+
+Kontrollert med 491 enhetstester, 22 PC/iPhone-scenarier og to sammenhengende forløp med ekte AI: forhandling → avtale → oppfylt løfte, og forhandling → avtale → svik → Gary husker sviket. Et ekte funn før publisering var at AI-en blandet et mottilbud med en inngått avtale. Mottilbud er nå en egen kontrollert beslutning som bare kan inneholde dialog. Modellens frie språk kan fremdeles ta feil; testene beviser konkrete forløp, ikke all mulig forhandling.
+
+Neste prioritet er flere kreative bruksmåter for gjenstander og synlige reaksjoner i rommet. Deretter bør ting, avtaler og vitner følge spilleren gjennom flere rom i en ny ekspedisjonsversjon. Behold friheten til å prøve og også til å svikte; konsekvensene skal følge det spilleren faktisk gjorde.

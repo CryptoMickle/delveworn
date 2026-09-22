@@ -1,0 +1,263 @@
+{
+  "origin": "https://delveworn.app",
+  "note": "Isolated in-memory worlds, predetermined roll zero only to exercise accepted branches, no browser or expedition save touched. No unchanged retries.",
+  "results": [
+    {
+      "id": "gary-concerns",
+      "text": "Spør Gary hva han trenger for å la oss hjelpe Milo. Bare snakk og lytt til svaret hans; jeg lover eller gir ikke noe ennå.",
+      "elapsedMs": 5425,
+      "source": "ai",
+      "reply": {
+        "revision": 0,
+        "runId": "9f820d34-c363-433e-acd2-8ce9c66c7934",
+        "requestId": "2c5e17d0-7e5a-4450-84ac-d0980d94802d",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You would ask Gary what he needs before allowing help for Milo, without offering any promise or trade.",
+          "assumption": "Gary would answer candidly if approached at the gate.",
+          "reason": "This is only a request for information, not persuasion or a demand for the key.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gate",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "What would you need to let us help Milo?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "I need to keep my post and avoid my supervisor's wrath. If Milo goes, I would want my key returned intact—and no new fire started while you are here. I am hungry too, but I will not simply hand over my duty."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You → gate.",
+          "You: “What would you need to let us help Milo?”",
+          "Gary: “I need to keep my post and avoid my supervisor's wrath. If Milo goes, I would want my key returned intact—and no new fire started while you are here. I am hungry too, but I will not simply hand over my duty.”"
+        ],
+        "chance": 100
+      },
+      "appliedSuccessBranch": true,
+      "turn": 1,
+      "won": false,
+      "things": [
+        {
+          "id": "player",
+          "name": "You",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "An adventurer with a satchel. No teleportation or creation magic."
+        },
+        {
+          "id": "gary",
+          "name": "Gary",
+          "kind": "person",
+          "place": "gate",
+          "tags": [],
+          "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes."
+        },
+        {
+          "id": "milo",
+          "name": "Milo Wrongturn",
+          "kind": "person",
+          "place": "gate",
+          "tags": [
+            "bound"
+          ],
+          "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you."
+        },
+        {
+          "id": "key",
+          "name": "Iron key",
+          "kind": "object",
+          "place": "gary",
+          "tags": [
+            "metal",
+            "portable",
+            "tool"
+          ],
+          "description": "Fits Milo's iron chain. Taking it from someone without consent is risky."
+        },
+        {
+          "id": "door",
+          "name": "Exit gate",
+          "kind": "object",
+          "place": "gate",
+          "tags": [
+            "wooden"
+          ],
+          "description": "An unlocked wooden gate. An open gate and a freed Milo let you leave together through the entrance."
+        },
+        {
+          "id": "rope",
+          "name": "Coil of rope",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "flexible",
+            "portable"
+          ],
+          "description": "Strong rope. Can tie, pull or form part of a construction."
+        },
+        {
+          "id": "cloth",
+          "name": "Old cloak",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "cloth",
+            "flexible",
+            "portable"
+          ],
+          "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping."
+        },
+        {
+          "id": "planks",
+          "name": "Loose planks",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "portable"
+          ],
+          "description": "Several rough boards. Can become a ramp, screen, lever or other small construction."
+        },
+        {
+          "id": "bell",
+          "name": "Brass bell",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "metal",
+            "portable"
+          ],
+          "description": "A small handbell with a loud clapper."
+        },
+        {
+          "id": "cheese",
+          "name": "Wrapped cheese",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "edible",
+            "portable"
+          ],
+          "description": "Your lunch. Gary has missed his."
+        },
+        {
+          "id": "chalk",
+          "name": "Chalk",
+          "kind": "object",
+          "place": "player",
+          "tags": [
+            "portable",
+            "tool"
+          ],
+          "description": "Enough chalk to write a message or draw a convincing mark."
+        },
+        {
+          "id": "torch",
+          "name": "Wall torch",
+          "kind": "object",
+          "place": "table",
+          "tags": [
+            "wooden",
+            "burning"
+          ],
+          "description": "An accessible flame. Fire is dangerous, not a source of free magic."
+        }
+      ],
+      "memories": [
+        "Turn 1. You would ask Gary what he needs before allowing help for Milo, without offering any promise or trade. Succeeded. You → gate. You: “What would you need to let us help Milo?” Gary: “I need to keep my post and avoid my supervisor's wrath. If Milo goes, I would want my key returned intact—and no new fire started while you are here. I am hungry too, but I will not simply hand over my duty.”"
+      ],
+      "agreements": [],
+      "garyPermission": false,
+      "save": {
+        "version": 2,
+        "runId": "9f820d34-c363-433e-acd2-8ce9c66c7934",
+        "base": null,
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "You would ask Gary what he needs before allowing help for Milo, without offering any promise or trade.",
+              "assumption": "Gary would answer candidly if approached at the gate.",
+              "reason": "This is only a request for information, not persuasion or a demand for the key.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "gate",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "What would you need to let us help Milo?"
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "I need to keep my post and avoid my supervisor's wrath. If Milo goes, I would want my key returned intact—and no new fire started while you are here. I am hungry too, but I will not simply hand over my duty."
+                }
+              ]
+            },
+            "roll": 0
+          }
+        ]
+      }
+    }
+  ]
+}

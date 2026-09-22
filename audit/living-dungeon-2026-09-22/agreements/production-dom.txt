@@ -1,0 +1,73 @@
+- main:
+  - navigation:
+    - link "← The Living Dungeon":
+      - /url: /living-dungeon
+    - generic: FREE PLAY · FIRST ROOM
+    - link "Six-room expedition":
+      - /url: /living-dungeon/expedition
+  - paragraph: ANOTHER WAY THROUGH
+  - heading "Your idea. Their reaction." [level=1]
+  - paragraph: Milo needs a way out. Tell Rook what you want to try.
+  - img "Rook, your fairy companion"
+  - paragraph: Talk, bargain, bluff, build, or use something in an unexpected way. Rook weighs your idea against what is here. You decide whether to take the chance.
+  - region "Room and belongings":
+    - generic "The room as it is now":
+      - generic: THE WATCH ROOM
+      - generic: Turn 0 · Suspicion 0/5
+      - button "Inspect You":
+        - generic: You
+      - button "Inspect Gary" [active] [pressed]:
+        - generic: Gary
+        - generic: Watching
+      - button "Inspect Milo Wrongturn":
+        - generic: Milo
+        - generic: bound
+      - generic: ENTRANCE
+      - generic: WORKTABLE
+      - generic: GATE CLOSED
+      - generic: Select a person above or an object below. Looking costs nothing.
+    - heading "Gary" [level=3]
+    - paragraph: A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.
+    - paragraph: "Now: Exit gate · No special condition"
+    - paragraph: Gary is still deciding whether to trust you. You have no agreement for his help.
+    - heading "What you can work with" [level=2]
+    - button "Iron key Gary carries":
+      - generic: Iron key
+      - generic: Gary carries
+    - button "Exit gate Exit gate":
+      - generic: Exit gate
+      - generic: Exit gate
+    - button "Coil of rope Worktable":
+      - generic: Coil of rope
+      - generic: Worktable
+    - button "Old cloak Worktable":
+      - generic: Old cloak
+      - generic: Worktable
+    - button "Loose planks Worktable":
+      - generic: Loose planks
+      - generic: Worktable
+    - button "Brass bell Worktable":
+      - generic: Brass bell
+      - generic: Worktable
+    - button "Wrapped cheese Your satchel":
+      - generic: Wrapped cheese
+      - generic: Your satchel
+    - button "Chalk Your satchel":
+      - generic: Chalk
+      - generic: Your satchel
+    - button "Wall torch Worktable · burning":
+      - generic: Wall torch
+      - generic: Worktable · burning
+  - region "Your next attempt":
+    - paragraph: MAKE YOUR OWN OPENING
+    - heading "What do you try?" [level=2]
+    - generic: Describe your action and what you hope it will do.
+    - textbox "Describe your action and what you hope it will do.":
+      - /placeholder: I put on the old cloak and tell Gary I’m here to inspect the prison…
+    - paragraph: Your words and this room are sent to OpenAI when you ask. The interpretation, outcomes and dialogue are saved on this device. They inform Rook’s next answer.
+    - button "Consider my idea" [disabled]
+    - generic "Need a starting idea?"
+  - text: A first experiment in freedom.
+  - paragraph: One room, physical objects and social consequences. Some ideas need abilities or materials this room does not have yet. AI judges plausibility; the displayed changes define what the game can actually do. No wallet needed.
+  - button "Start another approach"
+- alert

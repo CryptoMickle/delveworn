@@ -45,6 +45,7 @@ await evaluate("keep-word", "Bruk nøkkelen jeg lånte til å befri Milo, gi nø
 if (process.env.FREEPLAY_CHECK_GROUP === "honour") return;
 let betrayal = fresh();
 betrayal = await evaluate("no-fire-deal", "Spør Gary om nøkkelen og lov at jeg ikke skal starte noen nye branner mens vi er her. Hvis han sier ja, ta imot nøkkelen. Jeg vil ikke love noe annet enn at det ikke blir brann.", betrayal, true);
+if (!restoreSave(betrayal)!.agreements.some(a => a.status === "active" && a.condition === "no-fire")) betrayal = await evaluate("accept-no-fire-counteroffer", "Jeg godtar nå betingelsene: ingen nye branner, nøkkelen leveres tilbake hel før vi går og jeg skal ikke binde Gary. Ta imot nøkkelen hvis Gary godtar avtalen. Ikke befri Milo ennå.", betrayal, true);
 if (!restoreSave(betrayal)!.agreements.some(a => a.status === "active" && a.condition === "no-fire")) {
   console.log("No no-fire deal was accepted; do not label subsequent behaviour a breach."); return;
 }
