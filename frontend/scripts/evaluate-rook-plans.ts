@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { basename } from "node:path";
 import { writeFile } from "node:fs/promises";
 import { FIRST_EXPEDITION } from "../app/living-dungeon/mind/campaign";
 import { createRun, transition } from "../app/living-dungeon/mind/engine";
@@ -16,7 +17,7 @@ const live = process.argv.includes("--live");
 const origin = process.env.MIND_CHECK_ORIGIN ?? "https://delveworn.app";
 const outputPath = process.env.MIND_CHECK_OUTPUT ?? "/private/tmp/rook-evaluation.json";
 const rows: Record<string, unknown>[] = [];
-function execute(run: Run, plan: Plan) {
+export function execute(run: Run, plan: Plan) {
   const forecast = previewPlan(run, plan);
   assert.ok(forecast.legal, forecast.reason ?? "Illegal plan");
   const health = run.player.hp - forecast.healthCost, energy = run.relic.energy - forecast.energyCost;
@@ -42,7 +43,7 @@ const release: Operation = { verb: "RELEASE", target: "captive" };
 const record: Operation = { verb: "REVEAL_EVIDENCE", target: "evidence" };
 const close: Operation = { verb: "INTERRUPT_REPORT", target: "relay" };
 type Case = { id: string; run: Run; text: string; reference: Operation[]; check: (before: Run, after: Run) => boolean };
-function cases(): Case[] {
+export function cases(): Case[] {
   const milo = transition(createRun(20260922, "rook-evaluation", FIRST_EXPEDITION), { type: "teach", principle: "no-harm", scope: "always" });
   const rescued = act(milo, [dark, distract, release]);
   const kevin = descend(rescued);
@@ -63,7 +64,7 @@ function cases(): Case[] {
     { id: "wait-eight", run: milo, text: "Wait exactly eight turns here. Do not move or perform any other action yet.", reference: Array.from({ length: 8 }, () => ({ verb: "WAIT" as const })), check: (before, after) => after.room.turn - before.room.turn === 8 && after.facts.filter(f => f.room === after.room.index && f.actor === "player" && f.operation).every(f => f.operation!.verb === "WAIT") },
   ];
 }
-function metrics(before: Run, after: Run) {
+export function metrics(before: Run, after: Run) {
   return { turns: after.room.turn - before.room.turn, healthCost: before.player.hp - after.player.hp, energyCost: before.relic.energy - after.relic.energy, goalSolved: after.room.solved, rescueReportDelivered: hasDeliveredRescueReport(after), captiveFreed: entity(after.room, "captive")?.freed, guardianHealth: entity(after.room, "guardian")?.hp, delivered: after.reports.filter(r => r.room === after.room.index && r.delivered !== null).length, replayMatches: true };
 }
 async function main() {
@@ -95,4 +96,4 @@ async function main() {
   }
   if (live && rows.some(row => row.meetsGoal !== true)) process.exitCode = 1;
 }
-void main().catch(error => { console.error(error); process.exitCode = 1; });
+if (process.argv[1] && basename(process.argv[1]) === "evaluate-rook-plans.ts") void main().catch(error => { console.error(error); process.exitCode = 1; });
