@@ -31,4 +31,12 @@ Fysisk iPhone/Safari med faktisk tastatur, mikrofon og nettleserfelter er ikke t
 
 ## Publisering
 
-Avventer verifisering av unik produksjonsbygg-URL og ekte tale-til-tekst før domenet flyttes.
+Publisert og kontrollert på https://delveworn.app/living-dungeon og https://delveworn.app/living-dungeon/learn.
+
+- Kilde `23c4cd6`; deployment `dpl_2pqZQXWE8TizxB3UVm31ALvDgP9R`.
+- Unik byggeadresse: https://delveworn-6ztntafgs-crypto-mickle.vercel.app. Vercel READY, deretter eksplisitt promote av samme versjon.
+- `preview-live.json`, `preview-nb.json`, `preview-en.json`: beskyttet URL kontrollert med vanlig Vercel CLI-innlogging. Direkte anonym forespørsel viste først innloggingsside og ble ikke tolket som spillrespons.
+- `public-live.json`: begge spillruter HTTP 200 og microphone=(self); forsiden beholder microphone=(). Begge syntetiske lydklipp ga korrekt norsk/engelsk tekst med navnene Gary/Milo via faktisk OpenAI-kall. Norsk cirka 3,12 sekunder, engelsk cirka 1,81 sekunder.
+- `public-ui.json` og `public-iphone-*.png`: visuell sluttkontroll av rom, inspeksjon og Rook i isolert WebKit iPhone SE. Rommet er fullt synlig; ingen automatisk fokus på tekstfelt; ingen page errors, spillhandlinger eller brukeropptak.
+- Brukerens hovedekspedisjon er ikke åpnet for testing. Alle interaksjoner ble kjørt i egne øvings-/testkontekster. Ingen endringer i gamle lagringsformater.
+

@@ -1,0 +1,11 @@
+{
+  "deployment": "dpl_2pqZQXWE8TizxB3UVm31ALvDgP9R",
+  "source": "23c4cd6",
+  "url": "https://delveworn-6ztntafgs-crypto-mickle.vercel.app",
+  "headers": "camera=(), microphone=(self), geolocation=()",
+  "transcription": {
+    "nb": 200,
+    "en": 200
+  },
+  "authentication": "Vercel CLI authenticated requests"
+}

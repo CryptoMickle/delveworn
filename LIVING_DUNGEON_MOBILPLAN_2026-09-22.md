@@ -1,6 +1,6 @@
 # Living Dungeon – mindre skrolling på iPhone
 
-Status: implementert og lokalt kontrollert 22. september 2026; publiseringskontroll pågår. Bestilt og godkjent av brukeren.
+Status: implementert, kontrollert og publisert på delveworn.app 22. september 2026. Bestilt og godkjent av brukeren.
 
 ## Mål
 
@@ -119,3 +119,5 @@ Kontroll: 70 unike nettlesertilfeller i Chromium/WebKit består etter korrigerin
 Bevis og publisering: `audit/living-dungeon-2026-09-22/mobile-dictation/`.
 
 Gjenstår som separat oppfølging: overføre samme betjening til den eldre femdelte `/living-dungeon/tutorial`; fysisk iPhone-kontroll; eventuelt flere visuelle forbedringer basert på faktisk bruk.
+
+Publisert kilde: `23c4cd6`, deployment `dpl_2pqZQXWE8TizxB3UVm31ALvDgP9R`. Offentlig kontroll: startrom og paneler på emulert iPhone, ingen nettleserfeil, riktig mikrofontillatelse og ekte OpenAI-transkripsjon av syntetiske norske og engelske setninger (200, cirka 3,1 og 1,8 sekunder). Se `public-live.json` og `public-ui.json`.

@@ -1,0 +1,16 @@
+{
+  "url": "https://delveworn.app/living-dungeon/learn",
+  "device": "Emulated iPhone SE / WebKit",
+  "room": {
+    "x": 0,
+    "y": 70,
+    "width": 320,
+    "height": 309.296875
+  },
+  "automaticallyFocusedTextField": false,
+  "pageErrors": [],
+  "inspection": true,
+  "dictationEntry": true,
+  "recordedUserMicrophone": false,
+  "executedGameActions": false
+}

@@ -1,0 +1,37 @@
+{
+  "base": "https://delveworn.app",
+  "source": "23c4cd6",
+  "checks": [
+    {
+      "path": "/living-dungeon",
+      "status": 200,
+      "permissionsPolicy": "camera=(), microphone=(self), geolocation=()"
+    },
+    {
+      "path": "/living-dungeon/learn",
+      "status": 200,
+      "permissionsPolicy": "camera=(), microphone=(self), geolocation=()"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "permissionsPolicy": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+      "kind": "generated speech transcription",
+      "language": "nb",
+      "audioBytes": 125858,
+      "status": 200,
+      "text": "Spør Gary om vi kan låne nøkkelen og hjelpe Milo ut av rommet.",
+      "seconds": 3.12
+    },
+    {
+      "kind": "generated speech transcription",
+      "language": "en",
+      "audioBytes": 141518,
+      "status": 200,
+      "text": "Ask Gary what he wants in exchange for freeing Milo. Keep the bell quiet.",
+      "seconds": 1.81
+    }
+  ]
+}
