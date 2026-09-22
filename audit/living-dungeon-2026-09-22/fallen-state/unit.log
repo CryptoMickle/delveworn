@@ -1,0 +1,21 @@
+✔ Rook's tactical context follows actual visibility, distraction and legacy guard behaviour (2.173667ms)
+✔ server allows a bounded planning deadline and clients wait longer (0.180167ms)
+✔ provider receives strict bounded operations, existing server model and store:false (26.2395ms)
+✔ semantic cache rebinds a response to a new request without reusing its generation (8.073667ms)
+✔ timeout, unavailable rate store, malformed output and excessive output fall back without changing the run (145.021167ms)
+✔ server replay validates bindings, origin, type, arbitrary resource writes and malformed saves (8.119292ms)
+✔ a valid reply becomes unusable after movement or superseding generation (5.806084ms)
+✔ AI clarification explains the conflicting goal without claiming a service outage (6.328208ms)
+✔ a rejected plan returns the engine's reason and never caches it as executable (13.410208ms)
+✔ rate limiting and timeout explain retry while provider errors remain generic (0.138042ms)
+✔ the director's entire provider input is independent of private teaching and actor state (0.734042ms)
+✔ AI session and save limits explain the restriction; long valid journals are not cut off at 2000 (1.701167ms)
+✔ fallen requests explain recovery without authorization, cache or provider work (33.747959ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 477.540541

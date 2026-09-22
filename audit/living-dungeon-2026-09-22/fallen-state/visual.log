@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:3515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-fallen.spec.ts:5:5 › a fallen player can read and inspect, then return without resuming the fatal plan (2.6s)
+(node:3521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/mind-fallen.spec.ts:5:5 › a fallen player can read and inspect, then return without resuming the fatal plan (2.5s)
+
+  2 passed (6.5s)
