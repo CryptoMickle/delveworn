@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:57599) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (2.4s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey.spec.ts:14:5 › a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves (3.4s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey.spec.ts:35:5 › the guide follows an original idea and writes only to its separate practice (1.0s)
+(node:57628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/freeplay.spec.ts:19:5 › conversation and barter become a visible rescue, saved independently (4.0s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey.spec.ts:14:5 › a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves (3.0s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey.spec.ts:35:5 › the guide follows an original idea and writes only to its separate practice (1.4s)
+
+  6 passed (17.6s)

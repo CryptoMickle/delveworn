@@ -9,6 +9,7 @@ import { isConversation } from "./dialogue";
 import type { Reply } from "./ai.server";
 import { ROOMS } from "./rooms";
 import { JourneyScene, JourneyPortrait } from "./scene";
+import { WaterJugArtwork } from "../item-art";
 import styles from "./journey.module.css";
 
 type Reviewed = { proposal: Proposal; snapshot: string };
@@ -110,7 +111,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     {conflict && <div role="alert" className={styles.notice}><p>This journey changed in another tab.</p><button onClick={() => window.location.reload()}>Reload the updated room</button></div>}
     <div className={styles.layout}>
       <section className={styles.world} aria-label="Room and belongings"><JourneyScene world={world} selected={selected} onSelect={setSelected} />
-                  {inspected && <div className={styles.inspected} aria-live="polite">{inspected.kind === "person" && <JourneyPortrait person={inspected} />}<h3>{inspected.name}</h3><p>{inspected.description}</p><p><b>Now:</b> {placeName(inspected.place)} · {inspected.tags.join(", ") || "No special condition"}</p>{itemCondition(world, inspected) && <p>{itemCondition(world, inspected)}</p>}{inspected.id === "gary" && <p>{relationship(world)} {world.garyPermission ? "He is letting you borrow the key and use the gate." : "You have no agreement for his help."}</p>}</div>}
+                  {inspected && <div className={styles.inspected} aria-live="polite">{inspected.kind === "person" && <JourneyPortrait person={inspected} />}{inspected.water !== undefined && <WaterJugArtwork className={styles.itemPortrait} label={inspected.name} />}<h3>{inspected.name}</h3><p>{inspected.description}</p><p><b>Now:</b> {placeName(inspected.place)} · {inspected.tags.join(", ") || "No special condition"}</p>{itemCondition(world, inspected) && <p>{itemCondition(world, inspected)}</p>}{inspected.id === "gary" && <p>{relationship(world)} {world.garyPermission ? "He is letting you borrow the key and use the gate." : "You have no agreement for his help."}</p>}</div>}
         <div className={styles.objects}><h2>What you can work with</h2><p className={styles.small}>Only carried belongings follow you. Everything else stays here until you return.</p><div className={styles.objectButtons}>{available.filter(t => t.kind === "object").map(t => <button key={t.id} onClick={() => setSelected(t.id)} aria-pressed={selected === t.id}><b>{t.name}</b><small>{placeName(t.place)}{t.tags.filter(tag => ["open", "burning", "wet", "broken", "quiet"].includes(tag)).map(tag => ` · ${tag}`)}</small>{itemCondition(world, t) && <small>{itemCondition(world, t)}</small>}</button>)}</div>
 
         </div>

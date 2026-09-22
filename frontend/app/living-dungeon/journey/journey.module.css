@@ -37,3 +37,6 @@
 .roomProp>small{top:calc(100% + 4px);line-height:1.15}
 .figure::before,.roomProp::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,44px);height:max(100%,44px)}
 .page .figure .companion{position:absolute;left:-12%;top:8%;width:28%;height:auto;aspect-ratio:1;overflow:visible;pointer-events:none}
+
+.itemPortrait{float:left;width:72px;height:88px;margin:12px 16px 12px 0;filter:drop-shadow(0 3px 3px #0008)}
+.inspected{display:flow-root}

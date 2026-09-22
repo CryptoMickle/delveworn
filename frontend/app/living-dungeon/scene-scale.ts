@@ -11,7 +11,7 @@ export const CHARACTER_SCALE = {
 } as const;
 export type SceneCharacter = keyof typeof CHARACTER_SCALE;
 export const PROP_SCALE = {
-  jug: { height: 42, aspect: 80 / 90 },
+  jug: { height: 42, aspect: 965 / 1187 },
   bell: { height: 80, aspect: 359 / 437 },
   brazier: { height: 104, aspect: 254 / 379 },
   relay: { height: 155, aspect: 293 / 435 },
