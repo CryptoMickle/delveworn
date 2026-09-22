@@ -9,7 +9,7 @@ import { compilePlan, suggestions } from "./planning";
 import { currentBinding, isOperation } from "./protocol";
 import { restore, MAX_JOURNAL } from "./storage";
 import { OPS, type Operation, type Run } from "./types";
-import { AI_TEXT_LIMIT, AI_SERVER_TIMEOUT_MS, AI_REPAIR_TOTAL_TIMEOUT_MS, AI_MAX_BODY_BYTES, type AiAttemptDiagnostic, type MindReply, type MindRequest, type SemanticOutput } from "./ai-contract";
+import { FALLEN_GUIDANCE, AI_TEXT_LIMIT, AI_SERVER_TIMEOUT_MS, AI_REPAIR_TOTAL_TIMEOUT_MS, AI_MAX_BODY_BYTES, type AiAttemptDiagnostic, type MindReply, type MindRequest, type SemanticOutput } from "./ai-contract";
 import { getLivingDungeonAiAuthorizer } from "../ai-rate-limit.server";
 
 const MAX_BODY = AI_MAX_BODY_BYTES;
@@ -102,6 +102,7 @@ export function aiContext(run: Run, task: MindRequest["task"]) {
   };
 }
 export async function interpretMind(request: MindRequest, run: Run, http: Request, options: AiOptions = {}): Promise<MindReply> {
+  if (run.status === "fallen") return { source: "fallback", binding: request.binding, plan: null, teaching: null, family: null, line: FALLEN_GUIDANCE, reason: "fallen", usage: null };
   if (request.task === "reflect" && !companionMemory(run).lastRescue) return fallback(request, run, "clarification", "Let us finish a rescue before deciding what it taught us.");
   const env = options.env ?? process.env;
   if (env.LIVING_DUNGEON_AI_ENABLED !== "true" || !env.OPENAI_API_KEY) return fallback(request, run, "unavailable");
