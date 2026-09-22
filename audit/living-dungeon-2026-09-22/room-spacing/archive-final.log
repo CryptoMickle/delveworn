@@ -1,0 +1,20 @@
+
+Running 8 tests using 1 worker
+
+(node:75843) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/8] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3
+[2/8] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness
+[3/8] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness
+[4/8] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness
+(node:75873) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[5/8] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3
+[6/8] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness
+[7/8] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness
+[8/8] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness
+  8 passed (17.1s)

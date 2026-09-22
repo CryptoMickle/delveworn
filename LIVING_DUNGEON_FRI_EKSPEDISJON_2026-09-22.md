@@ -78,3 +78,7 @@ Gjennomgang av alle fire hovedrom og den delte læringsmodusen. Figurer får egn
 ### Mobil og diktasjon publisert 22. september
 
 Kompakt mobilvisning og diktasjon er nå aktivt i hovedekspedisjonen og læringsmodusen. Rommet, Rook, inspeksjon, ting, journal og reise bruker ett panel om gangen. Diktat blir et redigerbart utkast uten automatisk handling. Kilde `23c4cd6`; 70 unike nettlesertilfeller og 23 motor/dialog/lydtester kontrollert, samt ekte norsk/engelsk tale-til-tekst og offentlig WebKit-kontroll. Se mobilplanen og `audit/living-dungeon-2026-09-22/mobile-dictation/README.md`. Fysisk iPhone og overføring til den eldre tutorialen gjenstår som separat oppfølging.
+
+### Luftigere romplassering
+
+Etter iPhone-tilbakemelding er bord, utgang, rapportmonument og figurer fordelt over mer av rommet. Bordet står sentralt, portalen lenger bak, og figurene finner ledig gulv uten å bli tegnet gjennom bordet. Bord-/utgangstekst er plassert slik at den ikke treffer figurnavn. Alle fire rom er kontrollert på mobil og desktop. Bevis: `audit/living-dungeon-2026-09-22/room-spacing/`.

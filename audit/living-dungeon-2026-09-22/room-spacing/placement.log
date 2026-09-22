@@ -1,0 +1,48 @@
+
+Running 36 tests using 1 worker
+
+(node:75354) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 1
+[2/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 2
+[3/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3
+[4/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 4
+[5/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with gary
+[6/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with gary
+[7/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with gary
+[8/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with kevin
+[9/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with kevin
+[10/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with kevin
+[11/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness
+[12/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness
+[13/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness
+[14/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with echo
+[15/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with echo
+[16/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with echo
+[17/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:48:5 › moved belongings, constructions, attached support and sound stay with their locations
+[18/36] [desktop-chromium] › tests/e2e/journey-placement.spec.ts:80:5 › sound stays where it happened and carried fire follows its holder
+(node:75440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[19/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 1
+[20/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 2
+[21/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3
+[22/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 4
+[23/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with gary
+[24/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with gary
+[25/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with gary
+[26/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with kevin
+[27/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with kevin
+[28/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with kevin
+[29/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness
+[30/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness
+[31/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness
+[32/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with echo
+[33/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with echo
+[34/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with echo
+[35/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:48:5 › moved belongings, constructions, attached support and sound stay with their locations
+[36/36] [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:80:5 › sound stays where it happened and carried fire follows its holder
+  36 passed (54.9s)

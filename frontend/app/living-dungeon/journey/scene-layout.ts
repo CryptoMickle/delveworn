@@ -4,14 +4,14 @@ import { here, type Thing, type World } from "./engine";
 import { ROOMS } from "./rooms";
 
 export type Point = { left: number; top: number };
-export const EXIT_POSITION = { left: 88, top: 82 };
-export const CONDUIT_POSITION = { left: 77, top: 62 };
-export const BENCH_POSITION = { left: 56, top: 78 };
+export const EXIT_POSITION = { left: 88, top: 39 };
+export const CONDUIT_POSITION = { left: 12, top: 32 };
+export const BENCH_POSITION = { left: 44, top: 54 };
 const zones = ["entry", "table", "gate"];
 const preferred: Record<string, Record<string, Point>> = {
-  entry: { player: { left: 22, top: 80 }, milo: { left: 36, top: 84 }, npc: { left: 18, top: 51 } },
-  table: { player: { left: 28, top: 62 }, milo: { left: 80, top: 58 }, npc: { left: 57, top: 56 } },
-  gate: { player: { left: 87, top: 57 }, milo: { left: 76, top: 85 }, npc: { left: 66, top: 53 } },
+  entry: { player: { left: 20, top: 82 }, milo: { left: 38, top: 84 }, npc: { left: 18, top: 51 } },
+  table: { player: { left: 20, top: 56 }, milo: { left: 68, top: 63 }, npc: { left: 52, top: 40 } },
+  gate: { player: { left: 87, top: 77 }, milo: { left: 64, top: 79 }, npc: { left: 70, top: 52 } },
 };
 type Box = { left: number; right: number; top: number; bottom: number };
 const overlaps = (a: Box, b: Box) => a.left < b.right + 1 && a.right > b.left - 1 && a.top < b.bottom + 1 && a.bottom > b.top - 1;
@@ -29,14 +29,17 @@ export function roomLayout(world: World) {
   if (things.some(t => t.id === "conduit")) fixtures.push(box(CONDUIT_POSITION, 11, 24, 0, 5));
   const occupied: Box[] = [];
   const bodies: Box[] = [];
+  const workbench = box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67);
   for (const t of [...people].sort((a, b) => CHARACTER_SCALE[b.id as SceneCharacter].height - CHARACTER_SCALE[a.id as SceneCharacter].height)) {
     const size = CHARACTER_SCALE[t.id as SceneCharacter];
     const start = preferred[t.place]?.[t.id === "player" || t.id === "milo" ? t.id : "npc"] ?? preferred.entry.player;
     const candidates = [start];
-    for (const y of [start.top, 49, 62, 80, 84]) for (const x of [18, 28, 40, 55, 68, 87]) candidates.push({ left: x, top: y });
+    for (const y of [start.top, 40, 49, 62, 77, 84, 87]) for (const x of [18, 28, 40, 55, 68, 80, 87]) candidates.push({ left: x, top: y });
     candidates.sort((a, b) => Math.abs(a.left - start.left) + Math.abs(a.top - start.top) - Math.abs(b.left - start.left) - Math.abs(b.top - start.top));
     const bounds = (p: Point) => box(p, Math.max(size.height * size.aspect / 10, Math.min(30, Math.max(15, shortName(t).length * 1.9))), size.height / 6.67, 8);
     const point = candidates.find(p => inside(bounds(p)) && !occupied.some(b => overlaps(bounds(p), b))
+      // A person can stand behind the worktable, but not through its front or surface.
+      && (p.top <= BENCH_POSITION.top - 14 || !overlaps(box(p, size.height * size.aspect / 10, size.height / 6.67), workbench))
       && !fixtures.some(b => overlaps(box(p, size.height * size.aspect / 10, size.height / 6.67), b))) ?? start;
     points.set(t.id, point); occupied.push(bounds(point));
     bodies.push(box(point, size.height * size.aspect / 10, size.height / 6.67));
@@ -53,8 +56,8 @@ export function roomLayout(world: World) {
   const floor = loose.filter(t => !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
   const renderedFloor: Thing[] = [];
   for (const t of floor) {
-    const columns = t.place === "entry" ? [8, 36, 24] : t.place === "gate" ? [76, 90, 65] : [38, 48, 60, 72];
-    const rows = t.place === "entry" ? [80, 62] : t.place === "gate" ? [85, 62, 46] : [48, 34];
+    const columns = t.place === "entry" ? [8, 36, 24] : t.place === "gate" ? [90, 76, 65] : [38, 48, 60, 72];
+    const rows = t.place === "entry" ? [80, 62] : t.place === "gate" ? [54, 68, 85] : [68, 34];
     // Keep each object in its real area; overflow stays inspectable in the list.
     const candidates = columns.flatMap(left => rows.map(top => ({ left, top })));
     const size = t.water !== undefined ? PROP_SCALE.jug : t.id === "bell" ? PROP_SCALE.bell : { height: 35, aspect: 1 };
