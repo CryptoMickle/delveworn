@@ -19,7 +19,7 @@ for (const stage of [1, 2]) test(`rescue preview stage ${stage} shows checked fa
   await page.getByRole("region", { name: "Plan a public rescue in two steps" }).getByRole("button").click();
   const plan = page.getByTestId("current-plan"), facts = plan.getByRole("region", { name: "Rescue evidence in this preview" });
   await expect(facts).toContainText(stage === 1 ? "Will see the rescue: Velvet Rot" : "Already saw the rescue: Velvet Rot");
-  await expect(facts).toContainText(stage === 1 ? "still be undelivered" : "will arrive if you execute");
+  await expect(facts).toContainText(stage === 1 ? "will not have received a report" : "will arrive if you execute");
   await expect(facts).not.toContainText("scribe");
   await expect(page.getByTestId("mind-board")).toHaveAttribute("data-turn", String(run.room.turn));
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

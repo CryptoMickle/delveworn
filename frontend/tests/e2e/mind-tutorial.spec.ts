@@ -120,7 +120,7 @@ test("complete tutorial offline, compare reports and attacks, preserve the exped
   await expect(page.getByTestId("plan-energy")).toContainText("Spend 2 · 14 left");
   const rescueEvidence = page.getByRole("region", { name: "Rescue evidence in this preview" });
   await expect(rescueEvidence).toContainText("No guard or scribe witnesses this rescue");
-  await expect(rescueEvidence).toContainText("still be undelivered");
+  await expect(rescueEvidence).toContainText("There is no witnessed rescue to report.");
   await page.getByText("Why these costs? Health, energy and reactions", { exact: true }).click();
   await expect(page.getByLabel("Energy changes by action")).toContainText("Distract");
   await expect(page.getByLabel("Energy changes by action")).toContainText("−2 energy");
