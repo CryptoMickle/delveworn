@@ -14,6 +14,15 @@ import styles from "./home.module.css";
 
 type DungeonMode = "weekly" | "practice" | "living-dungeon" | "onchain";
 
+function ModeSigil({ mode }: { mode: DungeonMode }) {
+  return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {mode === "weekly" ? <><path d="M19 4h9v9L13 28l-9-9L19 4Z" /><path d="m7 16 9 9M11 21l-7 7M19 13l5-5" /></>
+      : mode === "practice" ? <><path d="M16 16c-4-8-12-8-12 0s8 8 12 0 12-8 12 0-8 8-12 0Z" /><path d="m14 3 2 3 2-3M14 29l2-3 2 3" /></>
+      : mode === "living-dungeon" ? <><path d="M16 8c-3-3-7-4-12-3v21c5-1 9 0 12 3 3-3 7-4 12-3V5c-5-1-9 0-12 3Z" /><path d="M16 8v21M8 11l4 1M8 16l4 1M20 12l4-1M20 17l4-1" /></>
+      : <><path d="m16 3 12 7v13l-12 7-12-7V10L16 3Z" /><path d="m4 10 12 7 12-7M16 17v13M10 6l12 7" /></>}
+  </svg>;
+}
+
 export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string }) {
   const [mode, setMode] = useState<DungeonMode>("weekly");
   const [weeklyResumable, setWeeklyResumable] = useState(false);
@@ -77,7 +86,8 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
   };
 
   return (
-    <main className={styles.home}>
+    <main className={styles.home} data-home-mode={mode}>
+      <div className={styles.atmosphere} aria-hidden="true" />
       <DesktopNavigation />
       <button type="button" className={styles.sound} onClick={audio.toggleSound} aria-label={soundLabel} aria-pressed={audio.enabled} disabled={!audio.available} data-keyboard-exclude>
         <span aria-hidden="true">{audio.enabled ? "🔊" : "🔇"}</span>
@@ -85,15 +95,16 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
       </button>
       <div className={styles.frame}>
         <header className={styles.header} data-keyboard-exclude>
-          <GameLogo onHome={() => { setMode("weekly"); window.scrollTo({ top: 0, behavior: "instant" }); }} />
-          <h1>Your call. Your way in.</h1>
-          <p>Fight the monsters. Face the boss. Live with your choices.</p>
+          <GameLogo className={styles.logo} onHome={() => { setMode("weekly"); window.scrollTo({ top: 0, behavior: "instant" }); }} />
+          <div className={styles.headerText}><h1>Your call. Your way in.</h1>
+          <p>Fight the monsters. Face the boss. Live with your choices.</p></div>
         </header>
         <div data-keyboard-actions>
           <p className={styles.chapter}><span>THE DUNGEON REGISTER</span><span>Choose your way down</span></p>
           <div className={styles.modes} role="group" aria-label="Choose your dungeon">
             {(["weekly", "practice", "living-dungeon", "onchain"] as const).map((value, index) => (
               <button key={value} type="button" className={styles.mode} aria-label={value === "weekly" ? "Weekly Challenge: The First Descent" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon · Experimental" : `${networkBrand} Onchain`} aria-pressed={mode === value} aria-controls="dungeon-details" data-keyboard-default={value === "weekly" ? "true" : undefined} onClick={() => setMode(value)}>
+                <span className={styles.sigil}><ModeSigil mode={value} /></span>
                 <span className={styles.modeNumber} aria-hidden="true">{["I", "II", "III", "IV"][index]}</span>
                 <span className={styles.modeLabel}><strong>{value === "weekly" ? "Weekly Challenge" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon" : `${networkBrand} Onchain`}</strong><small>{value === "weekly" ? "10 rooms · start here" : value === "practice" ? "Keep going · collect relics" : value === "living-dungeon" ? "Experimental" : "Wallet · testnet"}</small></span>
               </button>
@@ -101,8 +112,9 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
           </div>
           <section id="dungeon-details" className={styles.details} aria-label="Selected dungeon">
             <div className={styles.art} data-home-art>
-              <Image src="/assets/delveworn-tier2-party-hero.webp" alt="Grave Belle, Gary and Meatwall waiting in the dungeon" fill priority unoptimized sizes="(max-width: 800px) 100vw, 560px" />
-              <div><span>WELCOME TO DELVEWORN</span><strong>The dungeon has opinions.<br />Now you get one too.</strong></div>
+              <Image src="/assets/delveworn-tier2-party-hero.webp" alt="Grave Belle, Gary and Meatwall waiting in the dungeon" fill priority unoptimized sizes="(max-width: 800px) 100vw, 1180px" />
+              <div className={styles.embers} aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
+              <div className={styles.artCaption}><span>WELCOME TO DELVEWORN</span><strong>The dungeon has opinions.<br />Now you get one too.</strong></div>
             </div>
             <div className={styles.copy} data-home-copy>
               <div className={styles.explanation} aria-live="polite" aria-atomic="true">
@@ -117,7 +129,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
               <div className={styles.entry}>
                 <p className={styles.resume}>{content.resume}</p>
                 <button type="button" className={styles.enter} onClick={enterDungeon}>
-                  {content.cta}<span aria-hidden="true">→</span>
+                  <span className={styles.enterLabel}><span className={styles.enterIcon} aria-hidden="true">◆</span>{content.cta}</span><span className={styles.enterArrow} aria-hidden="true">↗</span>
                 </button>
                 <p className={styles.note}>{content.note}</p>
               </div>
