@@ -1,0 +1,47 @@
+
+Running 4 tests using 1 worker
+
+(node:9839) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a paused approved plan in Act now (3.3s)
+(node:9877) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a running approved plan in Act now (9.1s)
+(node:9913) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a paused approved plan in Act now (3.1s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a running approved plan in Act now (8.5s)
+
+
+  1) [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a paused approved plan in Act now 
+
+    Error: expect(received).toBeNull()
+
+    Received: {"cursor": 0, "facts": [], "interrupted": null, "plan": {"binding": {"digest": "5e0ddbeb", "generation": "local", "requestId": "local", "revision": 5, "runId": "approved-plan"}, "boundary": "none", "id": "plan-fd193596", "intentions": [{"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}], "name": "A Possible Future", "steps": [{"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}, {"verb": "WAIT"}]}, "startedAt": 3}
+
+      45 |       await page.getByRole("button", { name: "Stop and improvise", exact: true }).click();
+      46 |       const cancelled = decodeSave((await page.evaluate(key => localStorage.getItem(key), SAVE_KEY))!)!;
+    > 47 |       expect(cancelled.activePlan).toBeNull();
+         |                                    ^
+      48 |       expect(cancelled.room.turn).toBe(inspected.room.turn);
+      49 |       await tryAction();
+      50 |       await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(cancelled.revision + 1));
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-approved-plan.spec.ts:47:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/approved-plan/quick-action/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/approved-plan/quick-action/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/approved-plan/quick-action/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/approved-plan/quick-action/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a paused approved plan in Act now 
+  3 passed (26.3s)

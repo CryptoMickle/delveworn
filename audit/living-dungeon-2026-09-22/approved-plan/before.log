@@ -1,0 +1,47 @@
+
+Running 1 test using 1 worker
+
+(node:9368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › keyboard preserves a paused approved plan in Act now (11.5s)
+
+
+  1) [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › keyboard preserves a paused approved plan in Act now 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('status').filter({ hasText: 'Stop and improvise' })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('status').filter({ hasText: 'Stop and improvise' }) with timeout 10000ms
+      - waiting for getByRole('status').filter({ hasText: 'Stop and improvise' })
+
+
+      19 |     await tryAction();
+      20 |     await expect(page.getByText("PLAN PAUSED", { exact: true })).toBeVisible();
+    > 21 |     await expect(page.getByRole("status").filter({ hasText: "Stop and improvise" })).toBeVisible();
+         |                                                                                      ^
+      22 |     const paused = await page.evaluate(key => localStorage.getItem(key), SAVE_KEY);
+      23 |     const afterAttempt = decodeSave(paused!)!;
+      24 |     expect(afterAttempt.activePlan?.plan.id).toBe(plan.id);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-approved-plan.spec.ts:21:86
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/approved-plan/before/mind-approved-plan-keyboar-2627f-ed-approved-plan-in-Act-now-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/approved-plan/before/mind-approved-plan-keyboar-2627f-ed-approved-plan-in-Act-now-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/approved-plan/before/mind-approved-plan-keyboar-2627f-ed-approved-plan-in-Act-now-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/approved-plan/before/mind-approved-plan-keyboar-2627f-ed-approved-plan-in-Act-now-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › keyboard preserves a paused approved plan in Act now 

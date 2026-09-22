@@ -1,0 +1,107 @@
+
+Running 12 tests using 1 worker
+
+(node:9525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › keyboard preserves a paused approved plan in Act now (3.0s)
+  ✓   2 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › keyboard preserves a running approved plan in Act now (9.0s)
+  ✘   3 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › quick action preserves a paused approved plan in Act now (12.8s)
+(node:9582) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › quick action preserves a running approved plan in Act now (9.0s)
+  ✓   5 [desktop-chromium] › tests/e2e/mind-keyboard-focus.spec.ts:6:7 › reading controls do not move the player in immediate mode (2.0s)
+  ✓   6 [desktop-chromium] › tests/e2e/mind-keyboard-focus.spec.ts:6:7 › reading controls do not move the player in preview mode (1.7s)
+(node:9637) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:7:7 › keyboard preserves a paused approved plan in Act now (3.3s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:7:7 › keyboard preserves a running approved plan in Act now (9.1s)
+  ✘   9 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:7:7 › quick action preserves a paused approved plan in Act now (12.8s)
+(node:9700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:7:7 › quick action preserves a running approved plan in Act now (8.7s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/mind-keyboard-focus.spec.ts:6:7 › reading controls do not move the player in immediate mode (1.7s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/mind-keyboard-focus.spec.ts:6:7 › reading controls do not move the player in preview mode (1.6s)
+
+
+  1) [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › quick action preserves a paused approved plan in Act now 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('mind-game')
+    Expected: "5"
+    Received: "4"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('mind-game') with timeout 10000ms
+      - waiting for getByTestId('mind-game')
+        23 × locator resolved to <main lang="en" data-hp="40" data-room="0" data-revision="4" data-status="playing" data-testid="mind-game" data-campaign="original-chapter" class="mind-module__BM_rbW__root ">…</main>
+           - unexpected value "4"
+
+
+      46 |       expect(cancelled.room.turn).toBe(inspected.room.turn);
+      47 |       await tryAction();
+    > 48 |       await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(cancelled.revision + 1));
+         |                                                   ^
+      49 |       const acted = decodeSave((await page.evaluate(key => localStorage.getItem(key), SAVE_KEY))!)!;
+      50 |       expect(acted.room.turn).toBe(cancelled.room.turn + 1);
+      51 |       expect(acted.journal.at(-1)?.command.type).toBe("act");
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-approved-plan.spec.ts:48:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/approved-plan/verified/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/approved-plan/verified/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/approved-plan/verified/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/approved-plan/verified/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:7:7 › quick action preserves a paused approved plan in Act now 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('mind-game')
+    Expected: "5"
+    Received: "4"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('mind-game') with timeout 10000ms
+      - waiting for getByTestId('mind-game')
+        23 × locator resolved to <main lang="en" data-hp="40" data-room="0" data-revision="4" data-status="playing" data-testid="mind-game" data-campaign="original-chapter" class="mind-module__BM_rbW__root ">…</main>
+           - unexpected value "4"
+
+
+      46 |       expect(cancelled.room.turn).toBe(inspected.room.turn);
+      47 |       await tryAction();
+    > 48 |       await expect(page.getByTestId("mind-game")).toHaveAttribute("data-revision", String(cancelled.revision + 1));
+         |                                                   ^
+      49 |       const acted = decodeSave((await page.evaluate(key => localStorage.getItem(key), SAVE_KEY))!)!;
+      50 |       expect(acted.room.turn).toBe(cancelled.room.turn + 1);
+      51 |       expect(acted.journal.at(-1)?.command.type).toBe("act");
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/mind-approved-plan.spec.ts:48:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/approved-plan/verified/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-22/approved-plan/verified/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-22/approved-plan/verified/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-22/approved-plan/verified/mind-approved-plan-quick-a-a173b-ed-approved-plan-in-Act-now-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:7:7 › quick action preserves a paused approved plan in Act now 
+    [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:7:7 › quick action preserves a paused approved plan in Act now 
+  10 passed (1.3m)

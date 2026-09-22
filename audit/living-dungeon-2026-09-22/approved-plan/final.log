@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:10043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:8:7 › keyboard preserves a paused approved plan in Act now (2.9s)
+  ✓  2 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:8:7 › keyboard preserves a running approved plan in Act now (9.0s)
+  ✓  3 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a paused approved plan in Act now (2.7s)
+  ✓  4 [desktop-chromium] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a running approved plan in Act now (8.9s)
+(node:10098) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:8:7 › keyboard preserves a paused approved plan in Act now (3.2s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:8:7 › keyboard preserves a running approved plan in Act now (9.1s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a paused approved plan in Act now (2.6s)
+  ✓  8 [small-iphone-webkit] › tests/e2e/mind-approved-plan.spec.ts:8:7 › quick action preserves a running approved plan in Act now (8.4s)
+
+  8 passed (48.3s)
