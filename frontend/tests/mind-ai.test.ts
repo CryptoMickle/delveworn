@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createRun, transition } from "../app/living-dungeon/mind/engine";
 import { bind } from "../app/living-dungeon/mind/protocol";
 import { envelope } from "../app/living-dungeon/mind/storage";
+import { entity } from "../app/living-dungeon/mind/world";
 import { handleMind, interpretMind, mindAiInternals, aiContext } from "../app/living-dungeon/mind/ai.server";
 import { validReply, aiFeedback, aiRequestBlock, AI_SERVER_TIMEOUT_MS, AI_REPAIR_TOTAL_TIMEOUT_MS, AI_CLIENT_TIMEOUT_MS, type MindRequest, type SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
 const run = transition(createRun(8, "ai-tests"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
@@ -11,6 +12,30 @@ const http = (body: unknown = request()) => new Request("https://delveworn.app/a
 const semantic: SemanticOutput = { goals: [], constraints: [], principle: "none", scope: "always", steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none", repeat: 1 }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none", repeat: 1 }], boundary: "no-harm", family: "archive", line: "I can hide the opening. Who should see you afterwards?", clarification: false };
 const env = { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-key", LIVING_DUNGEON_AI_MODEL: "configured-model" };
 const authorize = async () => "allowed" as const;
+
+test("Rook's tactical context follows actual visibility, distraction and legacy guard behaviour", () => {
+  const state = structuredClone(run);
+  Object.assign(entity(state.room, "guardian")!, { x: 4, y: 6, distracted: 0, active: true });
+  state.player.hiddenUntil = -1;
+  state.room.hazards = [{ x: 8, y: 4 }];
+  state.room.alert = 2;
+  const before = JSON.stringify(state);
+  const visible = aiContext(state, "plan").tacticalSituation!;
+  assert.equal(visible.guardSeesPlayerNow, true);
+  assert.equal(visible.playerHiddenNow, false);
+  assert.equal(visible.alert, 2);
+  assert.deepEqual(visible.hazards, [{ x: 8, y: 4 }]);
+  assert.equal(JSON.stringify(state), before, "context cannot advance or alter the game");
+  state.player.hiddenUntil = state.tick + 6;
+  assert.equal(aiContext(state, "plan").tacticalSituation!.guardSeesPlayerNow, false);
+  entity(state.room, "guardian")!.x = 3;
+  assert.equal(aiContext(state, "plan").tacticalSituation!.guardSeesPlayerNow, true, "adjacent guard still sees a hidden player");
+  entity(state.room, "guardian")!.distracted = 3;
+  assert.equal(aiContext(state, "plan").tacticalSituation!.guardSeesPlayerNow, false);
+  state.balanceFromRoom = state.room.index + 1;
+  assert.equal(aiContext(state, "plan").tacticalSituation!.guardReactsOnSight, false);
+  assert.equal(Object.hasOwn(aiContext(state, "director"), "tacticalSituation"), false);
+});
 
 test("server allows a bounded planning deadline and clients wait longer", () => {
   const timeout = mindAiInternals.providerTimeout;

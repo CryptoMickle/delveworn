@@ -43,8 +43,8 @@ const release: Operation = { verb: "RELEASE", target: "captive" };
 const record: Operation = { verb: "REVEAL_EVIDENCE", target: "evidence" };
 const close: Operation = { verb: "INTERRUPT_REPORT", target: "relay" };
 type Case = { id: string; run: Run; text: string; reference: Operation[]; check: (before: Run, after: Run) => boolean };
-export function cases(): Case[] {
-  const milo = transition(createRun(20260922, "rook-evaluation", FIRST_EXPEDITION), { type: "teach", principle: "no-harm", scope: "always" });
+export function cases(seed = 20260922): Case[] {
+  const milo = transition(createRun(seed, "rook-evaluation", FIRST_EXPEDITION), { type: "teach", principle: "no-harm", scope: "always" });
   const rescued = act(milo, [dark, distract, release]);
   const kevin = descend(rescued);
   const corrected = transition(kevin, { type: "correct", principle: "no-harm", scope: "innocent-at-risk" });
