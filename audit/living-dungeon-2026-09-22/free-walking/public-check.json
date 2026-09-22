@@ -1,0 +1,26 @@
+[
+  {
+    "name": "desktop",
+    "point": {
+      "left": 74,
+      "top": 84.89
+    },
+    "turn": 0,
+    "reloadPreserved": true,
+    "mainSaveUntouched": true,
+    "aiRequests": 0,
+    "errors": []
+  },
+  {
+    "name": "iphone",
+    "point": {
+      "left": 73.97,
+      "top": 84.92
+    },
+    "turn": 0,
+    "reloadPreserved": true,
+    "mainSaveUntouched": true,
+    "aiRequests": 0,
+    "errors": []
+  }
+]

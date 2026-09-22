@@ -1,0 +1,36 @@
+✔ writing directions are caught without banning real dialogue or altering historical replay (4.612125ms)
+✔ dialogue repair cannot change mechanics, consent or the player's speech (0.323709ms)
+✔ one bounded AI rewrite turns the reported bug into speech before preview, with no game mutation (16.589917ms)
+✔ bad or mechanically different rewrites remain unplayable and are not cached (3.398042ms)
+✔ the AI endpoint accepts a walking journal and sees the actual floor position without advancing time (3.991792ms)
+✔ walking preserves old saves and all timers, records the real position and coalesces repeated steps (39.659875ms)
+✔ paths go around the workbench, reject walls and furniture, and exist in every room (17.939875ms)
+✔ free movement cannot release Milo, open a gate, leave a room or move a bound player (0.424333ms)
+✔ later attempts retain or reset position correctly and the old sound stays at its origin (18.71625ms)
+✔ dictation forwards bounded audio with server credentials and returns only editable text (20.439958ms)
+✔ cross-origin, disabled, unsupported, oversized and invalid recordings never call OpenAI (5.034208ms)
+✔ Safari MP4 and WebM recordings preserve the correct upload filename and type (2.4875ms)
+✔ provider limits and errors expose no credentials or raw provider response (4.596459ms)
+✔ stalled upload and stalled provider body both stop within their time budget (24.23225ms)
+✔ four rooms preserve real possessions, promises and construction through exact save replay and final escape (19.268375ms)
+✔ travel needs a real adjacent open passage and freed Milo; positioning alone never leaves the room (3.185625ms)
+✔ left-behind items are inaccessible but survive backtracking; containers do not refill (8.975583ms)
+✔ wrapped possessions travel together and cannot be used twice or detached from another room (5.0265ms)
+✔ Gary's long promise follows the party and a later fire breaches it without erasing earlier kept terms (9.433292ms)
+✔ visible reports arrive after two actual turns; closing the conduit stops pending but never delivered reports (12.29675ms)
+✔ construction reports create a concrete Echo countermeasure only after delivery, including across travel (9.4935ms)
+✔ darkness hides construction from the witness (5.317125ms)
+✔ the witness sees the actual order within one attempt, including earlier darkness and distraction (5.652167ms)
+✔ a failed action cannot create a report or consume a resource, but time still passes (4.180417ms)
+✔ AI gets only present things plus real persistent context and cannot mutate the submitted save (23.101584ms)
+✔ the new API rejects an AI action against an absent person instead of returning a playable proposal (6.382042ms)
+✔ incomplete provider replies remain unplayable and have a safe diagnostic without exposing provider content (3.293292ms)
+✔ AI cannot reoffer existing active terms or negotiate with Gary from a later room (5.653ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 352.845667
