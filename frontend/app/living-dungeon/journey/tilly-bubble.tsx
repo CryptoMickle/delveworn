@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ROOK_PORTRAIT } from "../mind/art";
 import styles from "./journey.module.css";
@@ -12,30 +13,71 @@ type Props = {
   onCancel: () => void; onListen: () => void; onStopAudio: () => void;
   onAct: () => void; onDetails: () => void; onWrite: () => void;
 };
+function VoiceGlyph({ kind }: { kind: "mic" | "send" | "stop" }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {kind === "mic" ? <><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6" /></> : kind === "send" ? <path d="m5 12 7-7 7 7M12 5v15" /> : <rect x="6" y="6" width="12" height="12" rx="2" />}
+  </svg>;
+}
 export function TillyBubble(p: Props) {
+  const portrait = useRef<HTMLButtonElement>(null), launcher = useRef<HTMLButtonElement>(null);
+  const { open, hidden, onClose } = p;
+  useEffect(() => { if (p.open && !p.hidden) portrait.current?.focus({ preventScroll: true }); }, [p.open, p.hidden]);
+  useEffect(() => {
+    if (!open || hidden) return;
+    // Touch browsers may blur a button after tapping it; Escape must still stop recording.
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault(); onClose();
+      requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open, hidden, onClose]);
   if (p.hidden) return null;
+  const working = p.recording === "permission" || p.recording === "transcribing" || p.busy;
+  const recording = p.recording === "recording", audio = p.audio !== "idle";
+  const state = recording ? "listening" : p.recording === "permission" ? "permission" : working ? "thinking" : p.audio === "loading" ? "preparing" : p.audio === "speaking" ? "speaking" : p.error ? "error" : "ready";
+  const status = recording ? "Listening" : p.recording === "permission" ? "Allow microphone access to begin…" : p.recording === "transcribing" ? "Hearing your words…" : p.busy ? "Tilly is considering your idea…" : p.audio === "loading" ? "Tilly is about to answer…" : p.audio === "speaking" ? "Tilly is speaking" : p.error ? "Let’s try another way" : p.caption ? "Your choice" : "Ready when you are";
+  const recordLabel = !p.enabled ? "Start talking" : p.phase === "proposal" ? "Change my idea" : "Speak again";
+  const actionLabel = recording ? "Send to Tilly" : working ? "Cancel" : audio ? p.audio === "loading" ? "Cancel voice" : "Stop voice" : recordLabel;
+  const portraitAction = recording ? p.onSend : working ? p.onCancel : audio ? p.onStopAudio : p.onRecord;
+  const close = () => { p.onClose(); requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true })); };
+  const reviewing = !working && !recording && Boolean(p.caption);
   return <aside className={styles.tillyConversation} aria-label="Speak with Tilly">
-    {p.open ? <section className={styles.tillyBubble} aria-labelledby="tilly-bubble-title">
-      <div className={styles.bubbleHeading}><Image src={ROOK_PORTRAIT} alt="" width={42} height={42} /><div><b id="tilly-bubble-title">Speak with Tilly</b><small>AI-generated voice</small></div><button onClick={p.onClose} aria-label="Close Tilly’s speech bubble">✕</button></div>
-      <div className={styles.bubbleContent}>
-        {!p.enabled && <p>Speak your idea, then tap Send. Tilly will suggest a way. You choose whether to try it.</p>}
-        {p.recording !== "idle" ? <p role="status">{p.recording === "permission" ? "Allow microphone access to begin…" : p.recording === "recording" ? `Listening · ${p.seconds}s / 60s` : "Hearing your words…"}</p>
-          : p.busy ? <p role="status">Tilly is considering your idea…</p>
-          : p.caption ? <><small className={styles.bubblePhase}>{p.phase === "proposal" ? "Proposed · not yet tried" : p.phase === "outcome" ? "What actually happened" : "Tilly"}</small><p role="status">{p.caption}</p></> : p.enabled && <p>What shall we try?</p>}
-        {p.error && <p role="alert" className={styles.bubbleError}>{p.error}</p>}
-        {p.phase === "proposal" && p.risks.length > 0 && <details className={styles.heardWords}><summary>If it fails</summary>{p.risks.map((line, i) => <p key={i}>{line}</p>)}</details>}
-        {p.canAct && p.recording === "idle" && !p.busy && <>{p.reviewNote && <p className={styles.bubbleError}>{p.reviewNote}</p>}<button className={styles.primary} disabled={p.disabled} onClick={p.reviewNote ? p.onDetails : p.onAct}>{p.reviewNote ? "Check the details" : "Try it · 1 turn"}</button></>}
-        <div className={styles.bubbleActions}>
-          {p.recording === "recording" ? <button className={styles.primary} onClick={p.onSend}>Send to Tilly</button>
-            : p.recording === "idle" && !p.busy && <button onClick={p.onRecord} disabled={p.disabled}>{!p.enabled ? "Start talking" : p.phase === "proposal" ? "Change my idea" : "Speak again"}</button>}
-          {(p.recording !== "idle" || p.busy) && <button onClick={p.onCancel}>Cancel</button>}
-          {p.audio !== "idle" ? <button onClick={p.onStopAudio}>{p.audio === "loading" ? "Cancel voice" : "Stop voice"}</button> : p.caption && !p.busy && p.recording === "idle" && <button onClick={p.onListen}>Listen</button>}
-          {p.enabled && p.phase !== "idea" && p.recording === "idle" && !p.busy && <button onClick={p.onDetails}>Full details</button>}
-          {(p.phase === "idea" || p.error) && <button onClick={p.onWrite}>Write instead</button>}
+    {p.open ? <section className={styles.voicePresence} aria-label="Tilly voice conversation" data-voice-state={state}>
+      <button className={styles.voiceDismiss} onClick={close} aria-label="Close Tilly’s voice conversation">✕</button>
+      <div className={styles.voiceBody}>
+        <div className={styles.voiceOrbit}>
+          <span className={styles.voiceHalo} aria-hidden="true" />
+          <span className={styles.voiceHaloEcho} aria-hidden="true" />
+          <button ref={portrait} className={styles.voicePortrait} aria-label={actionLabel} onClick={portraitAction} disabled={p.disabled && !recording && !working && !audio}>
+            <span className={styles.voiceCrop}><Image src={ROOK_PORTRAIT} alt="Tilly" width={192} height={192} sizes="160px" priority /></span>
+            <span className={styles.voiceGlyph}><VoiceGlyph kind={recording ? "send" : working || audio ? "stop" : "mic"} /></span>
+          </button>
+          <span className={styles.voiceWaves} aria-hidden="true"><i /><i /><i /><i /><i /></span>
         </div>
-        {p.transcript && <details className={styles.heardWords}><summary>Your words</summary><p>{p.transcript}</p></details>}
-        {!p.enabled && <p className={styles.bubblePrivacy}>Sending shares your audio, words and game context with OpenAI. Replies use an AI voice. The game keeps no raw recording.</p>}
+        <p className={styles.voiceStatus} role="status">{status}</p>
+        <p className={styles.voiceHint}>{recording ? <><span>{p.seconds}s / 60s · </span>Tap Tilly to send</> : working ? "Tap Tilly to cancel" : audio ? "Tap Tilly to stop" : "Tap Tilly to speak"}</p>
+        {reviewing && <small className={styles.voicePhase}>{p.phase === "proposal" ? "Proposed · not yet tried" : p.phase === "outcome" ? "What actually happened" : "Tilly’s reply"}</small>}
+        {p.error && <p role="alert" className={styles.voiceNotice}>{p.error}</p>}
+        {p.canAct && !working && !recording && <>
+          {p.reviewNote && <p className={styles.voiceNotice}>{p.reviewNote}</p>}
+          <button className={styles.voiceConfirm} disabled={p.disabled} onClick={p.reviewNote ? p.onDetails : p.onAct}>{p.reviewNote ? "Check the details" : "Try it · 1 turn"}</button>
+        </>}
+        <div className={styles.voiceActions}>
+          {recording && <button onClick={p.onCancel}>Cancel</button>}
+          {reviewing && !audio && <button onClick={p.onListen}>Listen</button>}
+          {reviewing && p.phase !== "idea" && <button onClick={p.onDetails}>Full details</button>}
+          {!working && !recording && (p.phase === "idea" || p.error) && <button onClick={p.onWrite}>Write instead</button>}
+        </div>
+        {reviewing && <details key={p.caption} className={styles.voiceTranscript} open={p.error ? true : undefined}>
+          <summary>Read reply{p.risks.length > 0 ? " & risks" : ""}</summary>
+          <p>{p.caption}</p>
+          {p.phase === "proposal" && p.risks.length > 0 && <><b>If it fails</b>{p.risks.map((line, i) => <p key={i}>{line}</p>)}</>}
+          {p.transcript && <><b>Your words</b><p>{p.transcript}</p></>}
+        </details>}
+        {!p.enabled && <details className={styles.voicePrivacy}><summary>AI voice · Audio shared with OpenAI</summary><p>Sending shares your audio, words and game context with OpenAI. Replies use an AI voice. The game keeps no raw recording. Tilly suggests a way; you choose whether to try it.</p></details>}
       </div>
-    </section> : <button className={styles.tillyBubbleButton} onClick={p.onOpen}><Image src={ROOK_PORTRAIT} alt="" width={38} height={38} /><span>Speak with Tilly <span aria-hidden="true">✧</span></span></button>}
+    </section> : <button ref={launcher} className={styles.tillyBubbleButton} onClick={p.onOpen}><Image src={ROOK_PORTRAIT} alt="" width={38} height={38} /><span>Speak with Tilly <span aria-hidden="true">✧</span></span></button>}
   </aside>;
 }
