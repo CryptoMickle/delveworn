@@ -60,3 +60,8 @@ Wall torch bruker nå egen malt grafikk med jernholder på steinveggen. Tent og 
 ## Arbeidsbenken integrert i rommet — publisert 22. september
 
 Benken stod over forkanten/trappen i bakgrunnsbildet. Den er flyttet inn på gulvet, gjort litt mindre og har skygge under beina samt lys som følger rommet. Benken ligger foran bakre figurer og bak figurene ved inngangen. Navn og status er flyttet over hodene så møblet ikke skjuler dem. Gjenstander beholder størrelsen og plasseringen på bordflaten; workspace-teksten følger benken. Ti nettleserkontroller og fire oppfølgingskontroller på PC/iPhone bestått, sammen med typekontroll, kodekontroll, produksjonsbygg og visuell kontroll på delveworn.app. [Kontrolljournal](audit/living-dungeon-2026-09-22/workspace-placement/VERIFICATION.md).
+
+
+## Bakgrunnsfakler fjernet fra Kevins rom — publisert 22. september
+
+De to grønne veggfaklene og de to ildstedene ved trappen var malt inn i bakgrunnen og kunne ikke brukes eller slukkes. De er fjernet sammen med lysskjæret, og erstattet av sammenhengende steinverk. Bare den faktiske, interaktive fakkelen vises i rommet. Egen Living Dungeon-bakgrunn bevarer originalgrafikken som brukes andre steder. Full gjennomspilling på PC/iPhone, visuell romkontroll, kodekontroll og produksjonsbygg bestått; nytt bilde kontrollert på offentlig domene. [Grafikk, prompt og kontroll](audit/living-dungeon-2026-09-22/kevin-background/VERIFICATION.md).

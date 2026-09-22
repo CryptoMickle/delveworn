@@ -22,5 +22,6 @@ Use case: precise-object-edit. Input image 1 is the EDIT TARGET: the existing em
 - Focused ESLint passed.
 - Existing full four-room progression passed on desktop Chromium and small iPhone WebKit.
 - Visually reviewed Kevin’s room on both platforms: no decorative green fires remain, the interactive orange wall torch is still visible, and all characters and the bench remain aligned.
-- Deployment pending.
+- Production build passed. Source `6ab9815`; deployment `dpl_BWHue6ongj9iZ2ek9yPKcXW2EoKN`, https://delveworn-6nbvu1bzs-crypto-mickle.vercel.app, promoted to https://delveworn.app.
+- Opened the actual public-domain WebP in the in-app browser and visually verified that all four decorative fires are absent. The complete room composition was checked in isolated desktop/mobile progression tests; no production gameplay or save changes.
 
