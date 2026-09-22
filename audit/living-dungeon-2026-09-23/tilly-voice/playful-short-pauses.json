@@ -1,0 +1,45 @@
+{
+  "source": "audit/living-dungeon-2026-09-22/tilly-voice/marin-variants/tilly-marin-playful.mp3",
+  "output": "tilly-marin-playful-short-pauses.mp3",
+  "request": "Shorter pauses mid-sentence and between sentences",
+  "pitchAndTempoFilter": "asetrate=25427,aresample=24000,atempo=1.0193888386",
+  "speechTempoMultiplier": 1.08,
+  "pitchSemitonesApprox": 1,
+  "silenceThresholdDb": -42,
+  "edits": [
+    {
+      "start": 0.586375,
+      "end": 1.273625,
+      "keptSeconds": 0.18
+    },
+    {
+      "start": 2.408125,
+      "end": 2.912208,
+      "keptSeconds": 0.18
+    },
+    {
+      "start": 3.843417,
+      "end": 3.982208,
+      "keptSeconds": 0.08
+    },
+    {
+      "start": 4.911333,
+      "end": 5.393042,
+      "keptSeconds": 0.18
+    },
+    {
+      "start": 7.241125,
+      "end": 7.747083,
+      "keptSeconds": 0.18
+    },
+    {
+      "start": 8.307083,
+      "end": 8.527458,
+      "keptSeconds": 0.1
+    }
+  ],
+  "beforeSeconds": 8.527458333333334,
+  "afterSeconds": 6.889291666666667,
+  "completeDecodePassed": true,
+  "productionChanged": false
+}
