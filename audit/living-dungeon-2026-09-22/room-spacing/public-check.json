@@ -1,0 +1,21 @@
+{
+  "url": "https://delveworn.app/living-dungeon/learn",
+  "source": "8f179f1",
+  "device": "Emulated iPhone SE / WebKit",
+  "layout": {
+    "bench": {
+      "left": 43.978478773584904,
+      "top": 54.094601677148844
+    },
+    "exit": {
+      "left": 87.96187106918238,
+      "top": 38.92164570230608
+    }
+  },
+  "errors": [],
+  "inspection": [
+    "Gary",
+    "Milo Wrongturn"
+  ],
+  "gameActionsExecuted": false
+}

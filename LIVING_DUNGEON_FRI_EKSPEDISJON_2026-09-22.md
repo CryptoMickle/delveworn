@@ -82,3 +82,5 @@ Kompakt mobilvisning og diktasjon er nå aktivt i hovedekspedisjonen og lærings
 ### Luftigere romplassering
 
 Etter iPhone-tilbakemelding er bord, utgang, rapportmonument og figurer fordelt over mer av rommet. Bordet står sentralt, portalen lenger bak, og figurene finner ledig gulv uten å bli tegnet gjennom bordet. Bord-/utgangstekst er plassert slik at den ikke treffer figurnavn. Alle fire rom er kontrollert på mobil og desktop. Bevis: `audit/living-dungeon-2026-09-22/room-spacing/`.
+
+Romfordelingen er publisert på delveworn.app fra `8f179f1` og kontrollert på offentlig øvingsside i isolert WebKit.

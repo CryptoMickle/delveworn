@@ -16,4 +16,6 @@ Kun visuell presentasjon er endret; spillmotor, eierskap, turnummer og lagringsf
 - `archive-final.log`: 8 beståtte kontroller av arkivet og vitnet etter monumentets finjustering.
 - `final-rooms.log`: alle 4 rom og deres inspeksjonsmål kontrollert på begge størrelser etter siste tekstplassering.
 - TypeScript og ESLint for berørte moduler bestått. Mobil- og desktopbilder fra de fire rommene ligger i denne mappen.
-- Publiseringsstatus føres inn etter kontroll av ferdig bygg.
+- Publisert kilde: `8f179f1`. Vercel `dpl_Dk35dqdYHN9rogeQddfvfPQwBL1y`, unik adresse `https://delveworn-g3fo8ms7w-crypto-mickle.vercel.app`.
+- Produksjonsbygget fullførte og ble kontrollert med innlogget HTTP 200 og visning i den integrerte nettleseren før samme bygg ble aktivert på delveworn.app.
+- `public-check.json`: isolert offentlig iPhone/WebKit-kontroll bekrefter arbeidsbordets midtpunkt (44 %, 54 %), utgangen lenger bak (88 %, 39 %), feilfri side og fungerende inspeksjon av Gary og Milo. Ingen spillhandlinger utført og ingen brukerlagringer berørt.
