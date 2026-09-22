@@ -48,6 +48,7 @@ export type DeploymentConfig = {
   rpcUrl: string;
   wsUrl?: string;
   explorerUrl: string;
+  faucet?: "native-stt";
   wallet: WalletCapabilities;
   realtime: RealtimeCapabilities;
   randomness: RandomnessCapabilities;
@@ -240,6 +241,7 @@ export const deployments = {
     explorerUrl:
       process.env.NEXT_PUBLIC_SOMNIA_SHANNON_EXPLORER_URL ??
       "https://shannon-explorer.somnia.network/",
+    faucet: "native-stt",
     wallet: {
       riseWallet: false,
       metaMask: true,

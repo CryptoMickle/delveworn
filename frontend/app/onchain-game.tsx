@@ -8,6 +8,7 @@ import { RunResultShare } from "./run-result-share";
 import { siteUrl } from "./site-origin";
 import { somniaTimingCopy } from "./deployment-copy";
 import { OnchainWalletControls } from "./onchain-wallet-controls";
+import { OnchainFaucet } from "./onchain-faucet";
 import { GameAutoScroll } from "./game-auto-scroll";
 import { createWalletViewGuard, type WalletView } from "./wallet-view-guard";
 import { DungeonRecovery } from "./between-rooms";
@@ -8951,6 +8952,7 @@ function DelvewornGame() {
                   <p className="mt-4 text-[10px] text-zinc-600">Wallet connection happens after you enter.</p>
                 </>
               )}
+              <OnchainFaucet address={connectedAddress} onConnect={() => void connectWallet("metamask")} busy={walletControlsBusy} />
               {walletMessage && <p role="status" className="mt-4 text-sm text-red-400">{walletMessage}</p>}
             </DungeonEntry>
           </section>
@@ -10731,6 +10733,7 @@ function DelvewornGame() {
                   : "⚔️ START ONCHAIN RUN"}
               </button>
               <p className="mt-4 text-[10px] text-zinc-600">Gameplay actions use your selected wallet mode.</p>
+              {!hasSomniaSession && <OnchainFaucet address={connectedAddress} busy={busy} />}
             </DungeonEntry>
 
           ) : endedActive ? (

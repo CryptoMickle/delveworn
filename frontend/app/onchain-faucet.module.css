@@ -1,0 +1,39 @@
+.faucet {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid #8d693a66;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #3b2b1938, #18151b);
+  text-align: left;
+}
+
+.heading { display: flex; align-items: center; gap: 10px; color: #e9c58b; }
+.heading svg { width: 26px; height: 26px; flex-shrink: 0; }
+.heading h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.faucet p { margin: 10px 0 0; color: #c1b6c3; font-size: 12px; line-height: 1.65; }
+.claim {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #ae874e;
+  border-radius: 5px;
+  background: #5f43263b;
+  color: #f5dbaa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.claim:hover:not(:disabled) { background: #77543266; border-color: #e5bd7e; }
+.claim:disabled { cursor: default; opacity: .6; }
+.claim span { font-size: 18px; }
+.faucet .note { color: #a99cab; font-size: 10px; }
+.faucet .address { color: #e9c58b; font-size: 11px; }
+.claim:focus-visible { outline: 3px solid #87e0e7; outline-offset: 4px; }
