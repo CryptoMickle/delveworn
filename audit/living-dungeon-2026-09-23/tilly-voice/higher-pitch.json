@@ -1,0 +1,12 @@
+{
+  "source": "audit/living-dungeon-2026-09-22/tilly-voice/marin-variants/tilly-marin-fairy.mp3",
+  "output": "tilly-marin-fairy-higher.mp3",
+  "request": "Slightly higher pitch on Tilly Marin fairy",
+  "method": "Pitch shift of the existing audition with compensating time stretch; no new speech generation",
+  "semitones": 0.9999222014545137,
+  "filter": "asetrate=25427,aresample=24000,atempo=0.9438785543",
+  "originalDurationSeconds": 11.064,
+  "outputDurationSeconds": 11.053708,
+  "validation": "Valid 24 kHz mono MP3; complete decode passed",
+  "productionChanged": false
+}
