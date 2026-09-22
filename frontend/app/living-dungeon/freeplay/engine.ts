@@ -67,10 +67,10 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
       changes.push(`${t.name}: “${e.text}”`);
     } else if (e.kind === "move") {
       if (t.kind === "person" && !["entry", "table", "gate"].includes(e.place)) throw new Error("A person cannot go into someone's inventory.");
+      if (t.place === e.place) continue;
       if (t.tags.includes("bound")) throw new Error(`${t.name} must be freed before moving.`);
       if (t.kind === "object" && !t.tags.includes("portable")) throw new Error(`${t.name} is fixed in place.`);
       if (t.place === "gary" && e.place !== "gary" && !consent() && !(foodOffered && proposal.risk === "uncertain") && proposal.risk !== "bold") throw new Error("Taking an item from an unwilling, attentive Gary is a bold attempt.");
-      if (t.place === e.place) throw new Error(`${t.name} is already there.`);
       if (t.id === "gary" && !consent() && proposal.risk === "safe") throw new Error("An unwilling Gary will not move on command without a chance to refuse.");
       if (t.kind === "object" && t.tags.includes("edible") && e.place === "gary") foodOffered = true;
       t.place = e.place;
@@ -83,7 +83,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
       const physical: Tag[] = ["open", "burning", "wet", "broken", "quiet"];
       const personal: Tag[] = ["bound", "distracted", "friendly", "disguised", "wet", "quiet"];
       if (!(t.kind === "person" ? personal : physical).includes(e.tag)) throw new Error("That change does not fit this person or object.");
-      if (t.tags.includes(e.tag) === e.enabled) throw new Error(`${t.name} is already ${e.enabled ? "" : "not "}${e.tag}.`);
+      if (t.tags.includes(e.tag) === e.enabled) continue;
       if (t.id === "milo" && e.tag === "bound" && !e.enabled && !next.things.some(o => (o.id === "key" && !o.tags.includes("broken") && ["player", "milo"].includes(o.place)) || (proposal.risk === "bold" && !o.tags.includes("broken") && o.tags.includes("metal") && o.tags.includes("tool") && !["gary", "milo"].includes(o.place)))) throw new Error("Milo's iron chain needs the key, or a bold attempt with a suitable metal tool.");
       if (t.id === "door" && e.tag === "open" && e.enabled && !consent() && proposal.risk !== "bold") throw new Error("Opening the gate under Gary's watch is a bold attempt; earn his help or divert him first.");
       if (e.tag === "burning" && e.enabled && (!t.tags.some(tag => ["wooden", "cloth"].includes(tag)) || t.tags.includes("wet") || !next.things.some(o => o.tags.includes("burning")))) throw new Error("Fire needs a dry combustible object and a flame.");
@@ -118,6 +118,7 @@ export function checkProposal(world: World, p: Proposal): { ok: boolean; reason:
     if (world.won) throw new Error("Milo is already out. Start another separate attempt to try a different approach.");
     if (world.turn >= MAX_TURNS) throw new Error("This practice has reached 60 attempts. Start a new practice to continue.");
     const { changes } = applyEffects(world, p);
+    if (!changes.length) throw new Error("That is already true. Describe what you want to change or ask someone a question.");
     return { ok: true, reason: "", changes, chance: chance(world, p) };
   } catch (error) { return { ok: false, reason: error instanceof Error ? error.message : "That attempt is unavailable.", changes: [], chance: 0 }; }
 }

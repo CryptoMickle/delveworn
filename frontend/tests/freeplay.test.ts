@@ -125,3 +125,10 @@ test("restraints reserve their material and an unwilling NPC cannot be moved for
   assert.ok(!bound.world.things.some(t => t.id === "rope"));
   assert.match(bound.changes.join(), /used as restraints/);
 });
+
+test("redundant movement in a real rescue is harmless, but an all-no-op attempt costs nothing", () => {
+  const first = resolve(initialWorld("test-run"), bargain, 0).world;
+  const exit = { ...escape, effects: [...escape.effects, effect({ kind: "move", target: "player", place: "entry" })] };
+  assert.equal(resolve(first, exit, 0).world.won, true);
+  assert.equal(checkProposal(initialWorld("test-run"), proposal([effect({ kind: "move", target: "player", place: "entry" })])).ok, false);
+});
