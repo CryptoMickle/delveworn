@@ -27,3 +27,4 @@ docs/
 broadcast/
 *.code-workspace
 .vercel
+.env*
