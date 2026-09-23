@@ -19,10 +19,9 @@ import { loosePropSize } from "./prop-shape";
 import type { RoomTurn } from "./room-events";
 import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments";
 import { useActorMotion } from "./use-actor-motion";
-export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, onPlaybackFinished, onPlaybackPause }: { onPlaybackFinished?: (id:string)=>void; onPlaybackPause?: ()=>void; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
+export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null }: { moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
   const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment);
-  useEffect(()=>{if(visibleMoment&&!playback.beat)onPlaybackFinished?.(visibleMoment.id);},[visibleMoment,playback.beat,onPlaybackFinished]);
   const world = playback.beat?.frame ?? resolvedWorld;
   const figures = useRef(new Map<string,HTMLButtonElement>());
   const acting = useActorMotion(playback.beat,playback.key,playback.paused,figures,playback.speed);
@@ -144,7 +143,7 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
       {conditions.fires.map(id => { const t = things.find(t => t.id === id)!; const spot = layout.pointFor(t.id); return <div key={id} className={styles.fireMark} style={{ left: `${spot.left}%`, top: `${spot.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`${t.name}: burning`}><span />{t.name}</div>; })}
       {playback.beat && <RoomMoment key={playback.key} beat={playback.beat} />}
     </div>
-    {visibleMoment && <RoomMomentControls moment={visibleMoment} playback={playback} onPause={onPlaybackPause} />}
+    {visibleMoment && <RoomMomentControls moment={visibleMoment} playback={playback} />}
     {onWalk && !visibleMoment && <div className={styles.walkStatus} aria-live="polite">{walkingDisabled ? world.won ? "Your journey is complete." : "Walking is unavailable right now." : walkHint || "Tap clear floor to walk · no turn spent."}</div>}
     <div className={styles.conditions} aria-label="Room conditions"><b>{conditions.dark ? "Dark" : "Lit"}{conditions.smoke ? " · Smoke" : ""}{conditions.braced ? " · Gate braced" : ""}</b><span>{currentGoal(world)}</span>{conditions.smoke && <span>A loose fire burns out after {remaining} more {remaining === 1 ? "attempt" : "attempts"}.</span>}</div>
     {!compact && <label className={styles.scenePicker}>Find a person or object

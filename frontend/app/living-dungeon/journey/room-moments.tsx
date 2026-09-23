@@ -37,9 +37,9 @@ export function RoomMoment({ beat }: { beat: RoomBeat }) {
       </>}
   </div>;
 }
-export function RoomMomentControls({ moment, playback, onPause }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback>; onPause?:()=>void }) {
+export function RoomMomentControls({ moment, playback }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback> }) {
   return <div className={styles.momentControls} aria-label="Room playback">
     <span>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${playback.beat.name} speaks` : playback.beat.text}` : `Turn ${moment.turn} · Finished`}</span>
-    <div><button aria-label="Playback speed" onClick={()=>playback.setSpeed(playback.speed===1?2:1)}>{playback.speed}×</button>{playback.beat ? <><button onClick={()=>{onPause?.();playback.pause();}}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
+    <div><button aria-label="Playback speed" onClick={()=>playback.setSpeed(playback.speed===1?2:1)}>{playback.speed}×</button>{playback.beat ? <><button onClick={playback.pause}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
   </div>;
 }

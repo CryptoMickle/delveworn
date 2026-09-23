@@ -43,7 +43,6 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   const [showLastOutcome,setShowLastOutcome]=useState(false);
   const [memoryDraft,setMemoryDraft]=useState("");
   const [editingNote,setEditingNote]=useState<string|null>(null);
-  const pendingNarration=useRef<{id:string;text:string}|null>(null);
   const [conversation, setConversation] = useState<ConversationContext>(emptyConversation);
   const [guideOpen, setGuideOpen] = useState(learning);
   const [save, setSave] = useState<Save | null>(null), [words, setWords] = useState("");
@@ -64,13 +63,13 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   function stop(message = "Stopped waiting. Your words and room are unchanged.") {
     request.current.generation++; request.current.controller?.abort(); request.current.controller = null; setBusy(false); setMessage(message);
   }
-  function edit(value: string) { pendingNarration.current = null; cancelConversationRef.current(); voice.stop(); voiceMode.current = false; setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
+  function edit(value: string) { cancelConversationRef.current(); voice.stop(); voiceMode.current = false; setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
   const dictation = useDictation(text => {
     const combined = [words.trim(), text].filter(Boolean).join(" ");
     if (combined.length > 1000) { setExtraDictation(text); return; }
     edit(combined);
   });
-  function closeVoice() { pendingNarration.current=null; conversationMic.cancel(); voice.stop(); if (voiceMode.current && busy) stop(""); voiceMode.current = false; setVoiceOpen(false); }
+  function closeVoice() { conversationMic.cancel(); voice.stop(); if (voiceMode.current && busy) stop(""); voiceMode.current = false; setVoiceOpen(false); }
   // Browsing the room hides the portrait, but does not withdraw a spoken reply.
   // Only an explicit close, a new request or leaving the page cancels readback.
   function dismissVoice() {
@@ -80,10 +79,10 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   }
   function navigate(next: MobilePanel | null) { dictation.cancel(); dismissVoice(); setActivePanel(next); }
   function startConversation() {
-    pendingNarration.current = null; dictation.cancel(); voice.stop(); voice.unlock(); voiceMode.current = true;
+    dictation.cancel(); voice.stop(); voice.unlock(); voiceMode.current = true;
     setSpokenEnabled(true); setVoiceOpen(true); setActivePanel(null); void conversationMic.start();
   }
-  function listen() { pendingNarration.current = null; voice.unlock(); void voice.say(spokenCaption); }
+  function listen() { voice.unlock(); void voice.say(spokenCaption); }
   function voiceDetails() { setShowLastOutcome(true); dismissVoice(); setActivePanel("rook"); if (!mobile) requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }
   function openVoice() {
     dictation.cancel(); setActivePanel(null); setVoiceOpen(true); voiceMode.current = true;
@@ -139,7 +138,6 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     }
     current.current = next; setSave(next); return true;
   }
-  function playbackFinished(id:string) { const pending=pendingNarration.current; if(pending?.id===id){pendingNarration.current=null;void voice.say(pending.text);} }
   function act(action: Reviewed) {
     // Consume the matching snapshot once, including for async AI replies. A late
     // reply, double tap or another tab cannot repeat an already committed turn.
@@ -159,7 +157,9 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
       setMoment({...staged,id:stagedId});
       setActivePanel(null); setVoiceOpen(false);
       voice.stop();
-      if (voiceMode.current) { voice.unlock(); const caption = spokenOutcome(lines); setSpokenCaption(caption); setSpokenPhase("outcome"); pendingNarration.current={id:stagedId,text:caption}; }
+      // Stream the resolved reply while the room shows it, rather than waiting
+      // for every movement and dialogue beat before requesting the audio.
+      if (voiceMode.current) { voice.unlock(); const caption = spokenOutcome(lines); setSpokenCaption(caption); setSpokenPhase("outcome"); void voice.say(caption); }
       setReview(null); setWords(""); setMessage(""); setConversation(emptyConversation());
     } catch (error) { setMessage(error instanceof Error ? error.message : "That attempt is no longer possible."); setReview(null); }
   }
@@ -171,7 +171,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   async function ask(text = words, spoken = false) {
     if (!save || !world || request.current.controller || dictation.active || conflict || !text.trim() || world.won || journeyLost(world) || world.turn >= turnLimit(world)) return;
     if (!spoken) { cancelConversationRef.current(); voiceMode.current = false; setVoiceOpen(false); }
-    voice.stop(); pendingNarration.current=null;
+    voice.stop();
     if (spoken) { setSpokenCaption(""); setSpokenPhase("idea"); }
 
     const snapshot = actionBinding(save), generation = ++request.current.generation, requestId = crypto.randomUUID();
@@ -206,10 +206,10 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   const cancelConversation = conversationMic.cancel, stopVoice = voice.stop;
   useEffect(() => { cancelConversationRef.current = cancelConversation; }, [cancelConversation]);
   useEffect(() => {
-    if (conflict) { pendingNarration.current = null; voiceMode.current = false; cancelConversation(); stopVoice(); }
+    if (conflict) { voiceMode.current = false; cancelConversation(); stopVoice(); }
   }, [conflict, cancelConversation, stopVoice]);
   useEffect(() => {
-    const hide = () => { if (document.hidden && voiceMode.current) { pendingNarration.current = null; voiceMode.current = false; stop(""); } };
+    const hide = () => { if (document.hidden && voiceMode.current) { voiceMode.current = false; stop(""); } };
     document.addEventListener("visibilitychange", hide);
     return () => document.removeEventListener("visibilitychange", hide);
   }, []);
@@ -227,9 +227,6 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
       const next = walkingSave(latest, target, from);
       if (!persist(next)) return null;
       if (!busy) dismissVoice(); else setVoiceOpen(false);
-      // Walking ends the visual replay, not the already committed spoken reply.
-      // Consume it before removing the scene's completion callback.
-      if (moment) playbackFinished(moment.id);
       setMoment(null);
       return route;
     } catch { return null; }
@@ -289,7 +286,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     {conflict && <div role="alert" className={styles.notice}><p>This journey changed in another tab.</p><button onClick={() => window.location.reload()}>Reload the updated room</button></div>}
     <section data-finished={world.won||undefined} className={styles.arrival} aria-live="polite"><b>{world.won ? "You found your way." : currentGoal(world)}</b>{world.won ? <p>{epilogue(world)[0]}</p> : <p>{room.story}</p>}{livingAdvice(world).map(line=><p key={line}>{line}</p>)}</section>
     <div className={styles.layout}>
-      <section className={styles.world} aria-label="Room and belongings"><JourneyScene onPlaybackFinished={playbackFinished} onPlaybackPause={voice.stop} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile} />
+      <section className={styles.world} aria-label="Room and belongings"><JourneyScene moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile} />
         <section className={styles.combatHud} aria-label="Your health and combat">
           <div><b>You: {vitality(world, "player").health}/{vitality(world, "player").max} health</b><span>{journeyLost(world) ? "Journey ended" : opponents(world).length ? `Fighting ${opponents(world).map(t => t.name).join(", ")}` : "Sword equipped"}</span></div>
           {!mobile && opponents(world).length > 0 && !journeyLost(world) && <><p>Enemies respond when you act. Walking is free but does not end the fight.</p>{battleActions}</>}
