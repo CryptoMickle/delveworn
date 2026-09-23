@@ -1,0 +1,213 @@
+# The Living Dungeon – arbeidsplan etter ny gjennomgang
+
+Dato: 23. september 2026. Vurdert kildekode: `2db9e13`, med siste spillendring `10db935`. Offentlig spill og separate øvingsrunder er kontrollert samme dag. Dette dokumentet prioriterer videre arbeid etter den tidligere leverte 20-punktslisten; det er ikke en ny liste over de samme, allerede rettede feilene.
+
+## Gjennomføring – første pakke, 23. september
+
+Første utviklingspakke er implementert i `46cb999`: samtaleråd hentes fra journalen etter reload, minneadministrasjon bevarer utkast, inspeksjon avbryter ikke sendte stemmehandlinger, journalen valideres før overskriving, og avbrudd omfatter autorisering og provider. Pause/fartsbytte og synlig nytt lydforsøk er også rettet. Publiseringsstatus og kontrollbevis står i [leveranserapporten](audit/living-dungeon-continuity-2026-09-23/REPORT.md).
+
+Dette dekker F01, F02, F04, F05, F10 og F11 innenfor avgrensningene i rapporten. Hele A er **ikke** ferdig: et robust skille mellom varige hendelser og NPC-utsagn (F06), lengre samtalehistorikk og en fortsettelsesmekanisme utover journalgrensen gjenstår. Neste pakke bør ta regelversjonering og F03/F07/F08 før mer innhold, og deretter avtaler og faktaminne. Funnene under beskriver den opprinnelige gjennomgangen, før denne rettelsen.
+
+## Anbefaling
+
+Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
+
+AI er sentral, men blir foreløpig svekket av brudd i sammenhengen. Et konkret eksempel fra denne gjennomgangen: Tilly foreslo å bruke tauet som fjernutløser for bjellen. På oppfølgingen «Yes, do that.» svarte hun at ingen tidligere plan var registrert. Her trengs bedre samtalehukommelse, ikke en mer detaljert knappemeny.
+
+Behold de malte 2D-rommene og fri gange. Et synlig sjakkbrett eller en overgang til 3D vil ikke løse funnene. Vi trenger et bedre underliggende system for rekkevidde, hindringer, materiell og hendelser, med tydelig visning i den eksisterende kunststilen. Vis avstand og mulige plasseringer bare når det hjelper en handling.
+
+## Hva som allerede virker og skal videreføres
+
+- Fire sammenhengende rom med reise, eierskap, samtaler, kamp og forskjellige utfall.
+- Direkte utførelse av sendte handlinger, uten ny bekreftelse bare fordi en tur går.
+- Fri bevegelse, tilnærming til samtalepartnere og synlige overleveringer.
+- Tillys separate stemmeinngang, redigerbar diktasjon og manuell skriving.
+- Opplesning starter parallelt med romanimasjonen. Den skal ikke tilbake til å vente på «Finished».
+- v4 har byggverk, materialkoblinger, preferanser, avtaler, rampe og rapportbaserte Echo-forberedelser.
+- Gamle lagringer beholder sine tidligere regler. Det er viktig, men må forklares bedre i spillet.
+- Mobilens normale startvisning passer i stående format på 320, 375, 390 og 430 px i de kjørte testene.
+
+## Kontrollgrunnlag og grenser
+
+Denne gjennomgangen omfatter motor og lagring, AI-kontrakt og hukommelse, tale og avbrudd, rom og bevegelse, mobil, opplæring og avslutning. De tre detaljerte delrapportene er [verden](audit/living-dungeon-review-2026-09-23/world.md), [samtale og tale](audit/living-dungeon-review-2026-09-23/conversation.md) og [brukeropplevelse](audit/living-dungeon-review-2026-09-23/experience.md).
+
+| Kontroll | Resultat | Hva det dokumenterer |
+| --- | --- | --- |
+| Ekte AI på `/learn`: råd → «Yes, do that.» | Samtalebrudd gjenskapt | Tilly får ikke sitt eget forrige råd med i neste oppfølging |
+| Eksisterende motor-, kamp-, bevegelses- og tilnærmingstester | 52/52 bestått | Grunnfunksjoner fungerer; nye kombinasjonsfeil kan likevel eksistere |
+| Offentlig mobilkontroll, fire stående bredder + 667×320 | 5/5 bestått | Startrom, vanlige paneler, utkast ved inspeksjon og sendeknapp |
+| Offentlig v4-helreise, desktop + iPhone WebKit | 2/2 bestått | Rampe, minne, fire rom, slutt, reload og isolert lagring; AI-svarene er simulerte |
+| Ny utkast-/rotasjonsprobe | 3/3 observasjoner bekreftet | Utkast forsvinner ved minneendring; 844×390 faller ut av mobiloppsettet; lastet 390-visning kontrollert |
+| Pause → 2× under tilnærming, desktop + WebKit | Feil gjenskapt begge steder | Figuren hopper bakover og går videre selv om kontrollen fortsatt viser pause |
+| Ventende tale + tre navigasjonsveier, og lydfeil etter utføring | 4/4 observasjoner bekreftet på offentlig WebKit | Things, Journal og inspeksjon avbryter stille; lydfeil vises først ved gjenåpning av boblen |
+| Nye isolerte motor-/API-prober | Flere feil gjenskapt | Risiko, materialer, lån, NPC-status, minnefakta, avbrudd og journalgrense |
+
+Grønne **observasjonsprober** betyr at den beskrevne feilen ble gjenskapt, ikke at den er rettet. Alle produksjonslagringer er urørt. Ingen spillrettelser eller ny publisering inngår i denne gjennomgangen. Ekte stemmeklang er ikke vurdert på nytt, og WebKit-emulering er ikke en fysisk iPhone-test. Tidligere kontroll av ekte Marin-avspilling finnes i `audit/tilly-concurrent-2026-09-23/REPORT.md`.
+
+## Funn som må styre neste utviklingsrunde
+
+Prioritet beskriver anbefalt arbeidsrekkefølge. «Offentlig» betyr gjenskapt på nettsiden i isolert øving/test. «Probe» betyr faktiske kodebaner med syntetiske data. «Kode» betyr identifisert kontrollflyt som fortsatt trenger egen spillerreproduksjon. Det er ikke dokumentert hvor ofte alle kombinasjonene oppstår i vanlig spilling.
+
+| ID | Prioritet | Funn og konsekvens | Bevis | Leveranse |
+| --- | --- | --- | --- | --- |
+| F01 | P1 | Tilly glemmer eget gratis råd før «gjør det»/«hvorfor». Samtalen bryter sammen. | Offentlig ekte AI + C1 | A |
+| F02 | P1 | En lovlig hendelse nr. 10 001 produserer en journal som spillet selv avviser. Siste gyldige lagring mangler vern før overskriving. | Probe W2; UI-følge fra kode | A |
+| F03 | P1 | Frigjøring med bygget brekkstang og flytting av brennende ting godkjennes, men nødvendig risiko nullstilles ved utførelse. Forsøket stopper uten handling. | Probe W1 | B |
+| F04 | P1 | Minneendring tømmer usendt handlingsutkast. Mobil panelnavigasjon kansellerer også en ventende muntlig handling via samme lukkelogikk. | Begge offentlig gjenskapt; UX01/02 | A |
+| F05 | P1 | Pause → 2× starter vandring på nytt fra rutens begynnelse mens UI fortsatt viser pause. | Offentlig på to nettlesere; UX03 | C |
+| F06 | P1 | «Viktige hendelser» blander replikker og faktiske utfall. Mange små flytt kan skyve en viktig redningshendelse ut av Tillys tilgjengelige minne. | Probe C2 | A/D |
+| F07 | P2 | Tau kan brukes til bjelle og binding samtidig; en forkledning kan bestå etter at det benyttede plagget er borte. | Probe W3 | B |
+| F08 | P2 | Fjernbjelle flytter Gary med 0 helse og sier at han følger lyden. Motor og animasjon er uenige. | Probe W4 | B |
+| F09 | P2 | Returnert og gjenlånt utstyr beholder «kept». 40 avsluttede avtaler sperrer nye. Slutten utelater nye avtaler med Kevin/Witness. | Probe W5; kode UX11 | B/D |
+| F10 | P2 | Autorisering ligger utenfor deler av tidsfristen. Avbrudd under autorisering kan likevel starte et senere provider-kall. | Probe C3 | A |
+| F11 | P2 | Lydfeil etter en utført handling blir skjult i den automatisk lukkede Tilly-boblen. | Offentlig med simulert lyd503; C4 | C |
+| F12 | P2 | Navneskilt følger ikke samme animasjon som kroppen. Materielle forbindelser mangler varig synlig representasjon. | Kode UX04/08 | C |
+| F13 | P2 | Plankene er utelatt fra et nytt rombilde; mobilen opplyser ikke at flere løse ting finnes i Things. | Layoutprobe UX07 | C |
+| F14 | P2 | 844×390 får desktopintro og mister fast mobilmeny. Sidehøyden er over tre skjermhøyder før spilling. | Offentlig WebKit; UX10 | C |
+| F15 | P2 | Hjemmeside/metadata lover vurdering før handling, og gammel `/tutorial` lærer et annet spill. Gamle aktive reiser forklares ikke. | Kode UX05/06 | C |
+| F16 | P2 | Tilgjengelige figurnavn mangler oppdatert tilstand; helse, frigjøring og åpen port krever nye oppslag. | Kode UX09; skjermlesertest gjenstår | C |
+
+Detaljrapportene har fil- og linjehenvisninger, reproduksjon og avgrensning. F01 er en annen feil enn den tidligere rettede konteksten for **uavklarte spørsmål**. F04 gjelder før AI-svaret kommer, mens den tidligere opplesningsrettelsen gjaldt etter at handlingen var utført.
+
+## Leveranse A – samtaler og handlinger man kan stole på
+
+**Omfang: middels. Første utviklingspakke.** F01, F02, F04, F06 og F10 deles i små, uavhengig kontrollerbare rettelser.
+
+1. Bevar en egen samtalehistorikk med spillerens spørsmål, Tillys faktisk viste svar, referenter og skillet mellom råd, avklaring og utført handling. Gratis spørsmål skal ikke drive turklokken. «Ja», «nei, den andre», «hvorfor?» og «gjør det» skal tolkes ut fra riktig svar. Ved flere foreslåtte alternativer må Tilly spørre hvilket.
+2. Skill minneadministrasjon fra utførelse av en spillhandling. Remember/Correct/Forget beholder utkast, valgt figur og panelposisjon. En endring under en ventende handling må ha en uttrykkelig regel; ingen stille kansellering eller skjult blanding av gammel og ny preferanse.
+3. Skill skjuling av Tilly-boblen fra kansellering av en sendt handling. Inspeksjon og lesing skal være mulig mens Tilly tenker. Eksplisitt Cancel/Stop beholder sin funksjon.
+4. Beskytt lagring før commit: valider neste representasjon, behold siste gyldige save, og gi en faktisk fortsettelses-/eksportvei ved grensen. Test også strengtabell, bytegrense, lagerfeil og annen fane. Ikke løs dette bare ved å øke én konstant.
+5. Bruk ett avbrudd og ett samlet tidsbudsjett gjennom autorisering, AI og eventuell reparasjon. Et allerede avbrutt kall skal ikke starte nytt arbeid senere.
+6. Innfør skillet mellom **hendelse**, **utsagn**, **råd** og **spillerpreferanse** som grunnlag for neste minnearbeid. En replikk om en gave er ikke bevis for overføring.
+
+**Ferdig når:** Ekte tekst og tale kan føre en sammenhengende femleddet samtale, også med gange og inspeksjon mellom svarene. Ingen minneendring mister utkast. Et avbrudd gir ingen senere handling. Grensetestene kan aldri erstatte en lesbar save med en ulesbar.
+
+**Viktig avhengighet:** Fysiske regelrettelser i neste pakke kan endre replay. Avklar regelversjon og ta vare på historiske lagringsfixtures før B publiseres. A skal ikke kreve at spilleren starter på nytt.
+
+## Leveranse B – én sammenhengende fysisk og sosial regelmodell
+
+**Omfang: middels til stort.** F03 og F07–F09. Dette er nødvendig for at friheten skal være reell.
+
+Samle kontrollene som i dag er spredt mellom validering, prognose og utførelse. En godkjent risikohandling skal bruke samme risiko i motoren. Tau, duk, planker og redskaper må ha ett eier-/materialforløp. Effekter som binding og forkledning må peke på årsaken som opprettholder dem.
+
+Lag felles regler for om en NPC kan høre, observere, bevege seg, svare og slå tilbake. Bundet, beseiret, overgitt, vennlig og distrahert er forskjellige tilstander. Fjernlyd og direkte lyd skal bruke samme grunnregler.
+
+Avtaler trenger samme livsløp på tvers av Gary, Kevin og Witness: tilbud → samtykke → utlån/gave → oppfyllelse/brudd → eventuell ny avtale. Tilbakelevert og tatt igjen skal ikke forbli oppfylt automatisk. Historiske avtaler skal ikke fylle opp kapasiteten for aktive avtaler.
+
+**Ferdig når:** Kombinasjonsprøver består for bygge → feste → bruke → løsne → brenne; låne → returnere → låne igjen → avslutte; angripe → beseire → snakke/lokke. Ikke bare én test per enkeltfunksjon. Gamle reiser skal gi samme historiske utfall, enten via tidligere regelversjon eller en kontrollert migrasjon.
+
+## Leveranse C – rommet blir den tydelige hovedopplevelsen
+
+**Omfang: middels.** F05 og F11–F16. Kan delvis gå parallelt med A/B.
+
+- **Bevegelse:** Bytt hastighet uten å rekonstruere vandringen fra start. Pause gjelder både klokke og figur. Navn forankres i figurens synlige posisjon; kollisjonsjustering må ikke skille navn fra riktig person.
+- **Synlige forbindelser:** Tegn tauet til bjellen, vis bundet materiale og utløserpunkt, og fjern dem når forbindelsen brytes. Inspeksjon fra begge ender gir samme forklaring. Gjør rampen klikkbar der den faktisk er tegnet.
+- **Romobjekter:** Alle viktige ting skal kunne oppdages fra rommet. En klikkbar materialhaug kan romme småting som ellers utelates. Things er et supplement, ikke eneste tegn på at en planke finnes.
+- **Mobil:** Definer kompakt oppsett også for lav skjermhøyde/liggende telefon. Kontroller 844×390, 932×430, skjermtastatur, Safari-verktøylinjer, zoom og rotering med utkast/lyd i gang. Bruk en kompakt linje for ferdig romsekvens; lange resultater og historikk skal ikke gradvis skyve spillet nedover igjen.
+- **Visuell prioritet:** Behold riktige proporsjoner og malt stil. På stående 390-visning finnes mye ledig flate under rommet; bruk den til en kort aktuell hendelse eller relevant tilstand når det trengs. Ikke strekk bakgrunnen eller figurene for å fylle flaten. Kevin-rampen trenger etter hvert kunst som passer bedre til steinrommet. Bord og rekvisitter skal ha en funksjon i hvert rom.
+- **Tale:** Behold Marin-oppsettet og parallell tale/handling. Vis en liten «Lyd avbrutt – hør igjen» også når portrettet er lukket. Gjenavspilling skal bruke samme utfall, uten ny spillhandling eller tur. Start med god rekkefølge mellom tale og handling; presis leppesynk er lavere prioritet.
+- **Tilgjengelighet:** Gi figurene korte, oppdaterte tilstandsbeskrivelser og en tekstlig romoversikt. Kontroller VoiceOver, fokusretur, redusert bevegelse og at statusmeldinger ikke snakker over hverandre.
+- **Én inngang til dagens spill:** Oppdater hjemmeside og læringstekst. Merk eldre tutorial/klassiske moduser tydelig, med lenke til dagens øving. Forklar eldre aktiv lagring uten å flytte eller slette den.
+
+**Ferdig når:** Spilleren kan forstå siste viktige hendelse fra rommet, finne neste handling og fortsette uten å åpne journalen. Ingen synlig figur hopper bakover ved fart/pause. Stående og liggende fysisk iPhone har tilgjengelige hovedkontroller, og tekstutkast overlever rotasjon og oppslag.
+
+## Leveranse D – Tilly og NPC-ene husker det som betyr noe
+
+**Omfang: middels til stort. Avhenger av A/B.** Videreutvikling, i tillegg til de konkrete minnefeilene.
+
+Gi sentrale hendelser varig identitet: hvem frigjorde Milo, hvordan, hvem eier verktøyet, hvilket løfte ble brutt, og hvilken rapport kom frem. Detaljminner kan begrenses, men milepæler skal ikke forsvinne fordi en kappe flyttes mange ganger. Hent relevante hendelser etter person, ting og samtale; send ikke to kopier av hele faktalisten til AI.
+
+Skill NPC-ens kunnskap fra allvitende verdensstatus. Gary kan tro på en løgn; Tilly og journalen må likevel kjenne forskjellen mellom påstanden og faktisk overføring. La sentrale påstander om gave, åpning, redning og skade referere til motorhendelser. Frie replikker og personlighet beholdes, mens mekaniske resultater er forankret i hendelser.
+
+Gi figurene få, tydelige motiver med spillkonsekvens: Garys sult og frykt for sjefen, Kevins ansvar for utstyret, Witness' forhold til rapportering, Echos vurdering av konkrete spor. Generell tillit bør påvirke om personen tilbyr hjelp eller inngår avtale; mer vennlig ordlyd alene er ikke nok.
+
+**Ferdig når:** En løgn kan huskes som løgn, en avtale kan påvirke et senere valg, og Tilly kan forklare en viktig tidligere hendelse etter 100 små handlinger. Slutten og journalen teller de samme avtalene og gir minst én konkret konsekvens av spillerens metode.
+
+## Leveranse E – større frihet gjennom gjenbrukbare handlinger
+
+**Omfang: stort, bygg én funksjon av gangen. Avhenger av B/D.**
+
+Dagens fire byggfunksjoner er et godt første steg. Neste utvidelse bør gi spilleren flere muligheter av de samme materialene. Prioriter **feste, trekke, støtte, skjerme, blokkere, dempe lyd, utløse og hjelpe en annen figur**. En funksjon bør virke i minst to situasjoner, gjerne i forskjellige rom. Unngå å lage én ny spesialregel for hver formulering.
+
+Eksempler på målbare muligheter:
+
+| Idé | Hva verden må forstå | Synlig og varig konsekvens |
+| --- | --- | --- |
+| Knytt bjellen til tauet og trekk fra skjul | Festepunkt, rekkevidde, lydkilde, hvem som hører | Snor i rommet; vakten går til lydkilden; tauet er opptatt |
+| Bruk planke og stoff som bevegelig skjerm | Størrelse, stabilitet, plassering, sikt | Skjermen dekker en faktisk synslinje og følger den som flytter den |
+| Be Milo holde en snor mens jeg går rundt | Samtykke, evne, felles mål, separate posisjoner | Milo flytter seg og holder oppgaven inntil noe konkret avbryter |
+| Bruk redskapet til lås, rampe eller sperre | Materialstyrke, verktøyfunksjon og risiko | Samme redskap har flere bruksmåter og kan skades |
+| Snakk ned en kamp eller overgi deg | Motiver, trussel, tillit, aktive angrep | Motstanderen stanser/flytter seg; avtalen og tilstanden endres |
+
+**Ferdig når:** Samme hinder kan løses med minst tre vesentlig forskjellige metoder. «Sosial», «listig» og «fysisk/kamp» må skape ulike hendelser og konsekvenser, ikke bare forskjellig fortellertekst foran samme portåpning. Kreative mislykkede forsøk kan gi en forståelig delvis effekt eller ny åpning.
+
+## Leveranse F – avstand, kamp og NPC-initiativ betyr noe
+
+**Omfang: stort. Avhenger av B/E og en eksplisitt ny regelversjon.**
+
+Tilnærming fungerer i dag hovedsakelig som presentasjon etter at utfallet er avgjort. Neste steg er at motoren avgjør nødvendig bane, kontakt og rekkevidde før overlevering, håndtrykk og nærkamp. Hvis en person er innestengt eller ingen rute finnes, må verden reagere på det før handlingen hevdes utført. Vanlig prat kan foregå på samtaleavstand, roping lenger unna og overlevering ved fysisk kontakt.
+
+Gi NPC-er små, målrettede reaksjoner: Gary undersøker en lyd, Milo følger eller hjelper etter avtale, Kevin henter et redskap, Witness går for å sende rapport. Bevegelse bør vise et formål og slutte når målet er nådd. Dekorativ patruljering som endrer sikt tilfeldig gjør ikke nødvendigvis spillet bedre.
+
+Definer forholdet mellom fri gange og fare: utforsking kan fortsatt være gratis; forpliktende bevegelser under kamp eller mens en rapport sendes må bruke den samme, forståelige tidsmodellen som resten. Ingen ekstra turbekreftelser. Varsle en konkret fare, og vis hva som forbruker tid.
+
+**Ferdig når:** Kontakt på tvers av utilgjengelig rom er umulig; figuren går riktig vei før gjenstanden overføres; en hindring som stopper spilleren stopper også relevante motangrep. NPC-er handler ut fra synlig tilstand, og spilleren kan avbryte en vandring uten å få dobbelt effekt.
+
+## Leveranse G – rom med forskjellige problemer og flere veier
+
+**Omfang: stort. Først etter at A–F har en sammenhengende, stabil kjerne.** Start med å forbedre de fire rommene, deretter én valgfri forgrening. Det er ingen grunn til å erstatte dem med en stor, uprøvd verden med én gang.
+
+| Rom | Behold | Utvidelse | Tegn på at rommet fungerer |
+| --- | --- | --- | --- |
+| The Watch Room | Milo, Gary og tydelig redningsmål | Tre løsninger uten fasitprompt; Gary kan bli en senere kontakt | Ny spiller prøver en egen idé og forstår hvorfor den virket eller feilet |
+| Kevin’s Stores | Pusterom, utstyr, personlighet og rampe | Meningsfullt valg mellom lån, hjelp, reparasjon og risikabel vei; en valgfri tjeneste | Spilleren forbereder en plan som faktisk hjelper senere |
+| The Listening Archive | Vitner og konkrete rapporter | Fysisk rute for rapporten; mulighet til å stoppe, skjule eller villede med observerbare handlinger | Spilleren kan forklare hva Echo vet og hvorfor |
+| Echo’s Threshold | Tilpasning til leverte rapporter | Synlige mottiltak, forhandling, omgåelse eller kamp med ulike avslutninger | Tidligere metode gir et forståelig hinder og et nytt strategisk valg |
+| Ny sidegren | Ingen nødvendig ny hovedport | F.eks. et verksted/sidestykke med fanget skapning, ressursvalg eller alternativ rute | En selvvalgt omvei gir hjelp eller kostnad som huskes i hovedløpet |
+
+Mål for første utvidede ekspedisjon: rundt 10–20 minutter som et **testmål**, ikke en påstand om målt spilletid. Ha minst én overraskende, men regelmessig forståelig interaksjon, én varig relasjon og et avslutningsvalg. Merkevare/konkurransefortelling bør bygge på en faktisk demonstrerbar kjede fra fri idé til konsekvens.
+
+## Leveranse H – testere, ytelse og stabil drift
+
+**Omfang: middels; instrumentering starter tidlig og blir en port før bredere invitasjon.**
+
+- Mål hele stemmekjeden: send opptak → transkripsjon → tolket handling → første romrespons → første hørbare ord. Tidligere servermålinger er ikke denne brukeropplevde tiden.
+- Foreløpige produktmål å validere: tekst p95 under 8 sekunder til forståelig respons, tale p95 under 12 sekunder fra sendt opptak til første oppleste ord. Mål kald/varm start, lang lagring, svakt nett og ekstra AI-reparasjon separat; juster mål med faktiske data.
+- Velg eksplisitt testerkapasitet og kostnadsramme før kvoter endres. Koden har standard 300 idéforespørsler/time globalt; fem aktive spillere med én idé/minutt bruker hele dette budsjettet. Faktisk produksjonskonfigurasjon og trafikk er ikke undersøkt her.
+- Gi de tre kanalene felles forståelige feil og faktisk retry-tid. Behold opptak/tekst når det er mulig, og sørg for at et lydforsøk aldri utfører handlingen en gang til.
+- Innfør versjonerte checkpoints for lang journal etter at historisk replay og eksport er spesifisert. Komprimering alene løser ikke kostnaden ved full gjenavspilling.
+- Lag et representativt evalueringssett for sammenhengende samtaler. Mål faktisk måloppnåelse, feilaktige påstander, unødvendige avklaringer og ubrukelige avslag, ikke bare gyldig JSON.
+- Prøv på fysisk iPhone med ekte mikrofon, tastatur, avbrudd, skjermlås, rotering og VoiceOver. Dette arbeidet kan ikke erstattes med flere skjermbilder fra emulator.
+
+**Ferdig når:** Vi vet hvor mange aktive testere systemet tåler innen valgt ramme, kan se hvor ventetiden oppstår, og kan gjenskape en rapportert feil med anonymisert testdata uten å lagre rå stemmeopptak som standard.
+
+## Anbefalt gjennomføringsrekkefølge
+
+| Runde | Leveranse | Konkret resultat før neste runde |
+| --- | --- | --- |
+| 1 | A, pluss isolert pause-/hastighetsrettelse fra C | «Hva foreslår du?» → «Gjør det» virker; utkast og save er trygge; pause oppfører seg riktig |
+| 2 | B og hendelsesgrunnlag fra D | Ingen dobbeltbruk av materialer, umulig bold-handling, feil gjenlån eller beseiret vakt som går |
+| 3 | Resten av C | Samme tydelige spill i portrett/landskap, synlige koblinger, riktige navn og én forståelig introduksjon |
+| 4 | D + første sammenhengende del av E/F | En kreativ flerleddet plan virker på tvers av to rom og endrer en NPCs senere reaksjon |
+| 5 | G, med H som kontrollport | Fire mer forskjellige rom og én god sidegren, dokumentert gjennomspilling og begrenset testinvitasjon |
+
+Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontrollerte pakker; ikke vent på en samlet omskriving. Dokumenter hvilke forbedringer gjelder gamle reiser, og hvilke krever en ny regelversjon. Tilby ny øving uten å erstatte hovedekspedisjonen.
+
+## Scenarier som må følge hver relevant publisering
+
+1. **Samtale:** Tilly gir to råd → «det andre» → «hvorfor?» → inspeksjon → «gjør det». Riktig referanse og bare tilsiktede turer.
+2. **Materialer:** Tau til bjelle → forsøk å binde Gary med samme tau → frigjør materialet → bind → løsne. Visning og regler er enige.
+3. **Delvis handling:** Ta verktøy → gå til Milo → forsøk frigjøring → senere steg. Ved feil beholdes bare det som faktisk ble utført.
+4. **Sosialt:** Kevin-lån → retur → nytt lån → flukt. Avtale, eierskap, tillit og slutt er enige.
+5. **Kamp:** Beseiret/overgitt/bundet vakt → lyd → samtale → ferdsel. Tilstander gir konsistente reaksjoner.
+6. **Rapport:** Observerbar handling → rapport underveis → steng før/etter levering → Echo. Bare leverte fakta gir mottiltak.
+7. **Stemme:** Send → inspiser mens Tilly tenker → handling og parallell lyd → lydfeil → hør igjen. Nøyaktig én verdensendring.
+8. **Mobil:** 320/390 stående, 844/932 liggende, større tekst, tastatur og rotering midt i utkast. Viktige kontroller er synlige.
+9. **Lagring:** Gamle v1–v3-fixtures, eksisterende v4, ny versjon, korrupt data, lange journaler og alle kapasitetsgrenser. Ingen ugyldig save overskriver en gyldig.
+10. **Spillforståelse:** Minst fem førstegangstestere forsøker egne ideer uten muntlig hjelp. Registrer hvor de stopper og hva de tror skjedde. Målet er at minst fire kan forklare første utfall og velge neste handling; et lite utvalg er veiledende, ikke statistisk bevis.
+
+## Første konkrete oppgave
+
+Bygg og publiser pakken **«Tilly husker samtalen, og ingenting forsvinner mens du tenker»**: F01, utkastdelen av F04, trygg håndtering av ventende tale og den avgrensede lagringsbeskyttelsen i F02. Ta pause-/hastighetsrettelsen som separat liten endring. Bruk det faktiske bjelle/tau-eksempelet fra denne gjennomgangen som akseptansetest.
+
+Arbeidsdokumentet er ferdig. Punktene over er planlagt arbeid; ingen av de nye feilene er merket rettet bare fordi de nå har en reproduksjonsprobe.

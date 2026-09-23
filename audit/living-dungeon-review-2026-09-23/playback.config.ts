@@ -1,0 +1,2 @@
+import { defineConfig, devices } from '../../frontend/node_modules/@playwright/test';
+export default defineConfig({testDir:'.',testMatch:'playback-probe.spec.ts',outputDir:'./playback-results',workers:1,timeout:45000,reporter:'list',use:{baseURL:'https://delveworn.app',trace:'retain-on-failure',screenshot:'only-on-failure'},projects:[{name:'desktop-chromium',use:{...devices['Desktop Chrome'],viewport:{width:1365,height:900}}},{name:'small-iphone-webkit',use:{...devices['iPhone SE']}}]});

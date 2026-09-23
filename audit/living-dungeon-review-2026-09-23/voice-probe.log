@@ -1,0 +1,55 @@
+
+Running 4 tests using 1 worker
+
+(node:96466) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"target":"Things","inViewport":true,"clickable":true,"requestCount":1,"speechRequests":0,"saveUnchanged":true,"turn":0,"playbackCount":0,"panelOpen":true}
+  ✓  1 [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:22:61 › audit: pending voice then physical Things click (3.5s)
+{"target":"Journal","inViewport":true,"clickable":true,"requestCount":1,"speechRequests":0,"saveUnchanged":true,"turn":0,"playbackCount":0,"panelOpen":true}
+  ✓  2 [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:22:61 › audit: pending voice then physical Journal click (2.8s)
+{"target":"Inspect Gary","inViewport":true,"clickable":true,"requestCount":1,"speechRequests":0,"saveUnchanged":true,"turn":0,"playbackCount":0,"panelOpen":true}
+  ✓  3 [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:22:61 › audit: pending voice then physical Inspect Gary click (2.9s)
+{"before":{"turn":1,"bubbleOpen":0,"visibleError":0,"alerts":1},"after":{"errorVisible":true,"saveUnchanged":true},"requestCount":1,"speechRequests":1}
+  ✘  4 [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:42:5 › audit: committed voice action hides a readback failure until bubble reopened (2.6s)
+
+
+  1) [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:42:5 › audit: committed voice action hides a readback failure until bubble reopened 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "alerts": 0,
+    +   "alerts": 1,
+        "bubbleOpen": 0,
+        "turn": 1,
+        "visibleError": 0,
+      }
+
+      50 |   const finding={before,after:{errorVisible:await bubble(page).getByRole('alert').isVisible(),saveUnchanged:saved===await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)},requestCount,speechRequests:speech()};
+      51 |   console.log(JSON.stringify(finding));await info.attach('readback-error-observation',{body:JSON.stringify(finding,null,2),contentType:'application/json'});await page.screenshot({path:info.outputPath('readback-failure-reopened.png')});
+    > 52 |   expect(before).toEqual({turn:1,bubbleOpen:0,visibleError:0,alerts:0});expect(finding.after.saveUnchanged).toBe(true);expect(requestCount).toBe(1);expect(speech()).toBe(1);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe('audit-main-sentinel');
+         |                  ^
+      53 | });
+      54 |
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:52:18
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    audit/living-dungeon-review-2026-09-23/voice-probe-results/voice-navigation-probe-aud-80bb0-ilure-until-bubble-reopened-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: audit/living-dungeon-review-2026-09-23/voice-probe-results/voice-navigation-probe-aud-80bb0-ilure-until-bubble-reopened-iphone-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    audit/living-dungeon-review-2026-09-23/voice-probe-results/voice-navigation-probe-aud-80bb0-ilure-until-bubble-reopened-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace audit/living-dungeon-review-2026-09-23/voice-probe-results/voice-navigation-probe-aud-80bb0-ilure-until-bubble-reopened-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:42:5 › audit: committed voice action hides a readback failure until bubble reopened 
+  3 passed (12.8s)

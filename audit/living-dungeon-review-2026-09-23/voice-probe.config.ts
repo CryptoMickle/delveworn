@@ -1,0 +1,2 @@
+import {defineConfig,devices} from '../../frontend/node_modules/@playwright/test';
+export default defineConfig({testDir:'.',testMatch:'voice-navigation-probe.spec.ts',outputDir:'./voice-probe-results',workers:1,timeout:45000,reporter:'list',use:{baseURL:'https://delveworn.app',trace:'retain-on-failure',screenshot:'only-on-failure'},projects:[{name:'iphone-webkit',use:{...devices['iPhone SE']}}]});

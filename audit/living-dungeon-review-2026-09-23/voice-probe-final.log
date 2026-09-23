@@ -1,0 +1,15 @@
+
+Running 4 tests using 1 worker
+
+(node:96594) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"target":"Things","inViewport":true,"clickable":true,"requestCount":1,"speechRequests":0,"saveUnchanged":true,"turn":0,"playbackCount":0,"panelOpen":true}
+  ✓  1 [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:22:61 › audit: pending voice then physical Things click (3.4s)
+{"target":"Journal","inViewport":true,"clickable":true,"requestCount":1,"speechRequests":0,"saveUnchanged":true,"turn":0,"playbackCount":0,"panelOpen":true}
+  ✓  2 [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:22:61 › audit: pending voice then physical Journal click (2.8s)
+{"target":"Inspect Gary","inViewport":true,"clickable":true,"requestCount":1,"speechRequests":0,"saveUnchanged":true,"turn":0,"playbackCount":0,"panelOpen":true}
+  ✓  3 [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:22:61 › audit: pending voice then physical Inspect Gary click (2.9s)
+{"before":{"turn":1,"bubbleOpen":0,"visibleError":0,"alertText":[""]},"after":{"errorVisible":true,"saveUnchanged":true},"requestCount":1,"speechRequests":1}
+  ✓  4 [iphone-webkit] › audit/living-dungeon-review-2026-09-23/voice-navigation-probe.spec.ts:42:5 › audit: committed voice action hides a readback failure until bubble reopened (2.5s)
+
+  4 passed (12.4s)

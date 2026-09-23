@@ -1,0 +1,13 @@
+
+Running 2 tests using 1 worker
+
+(node:95766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"project":"desktop-chromium","before":{"left":34.19672330097087,"top":72.91185534770001,"animations":[{"state":"paused","time":370.4909672616649,"duration":740.9819345233298}]},"immediate":{"left":19.999635922330096,"top":81.99802126570762,"animations":[{"state":"running","time":0,"duration":370.4909672616649}]},"later":{"left":48.393932038834954,"top":63.82277818843465,"animations":[{"state":"finished","time":370.4909672616649,"duration":370.4909672616649}]},"uiStillPaused":true,"movedWhilePaused":true,"saveUnchanged":true}
+  ✓  1 [desktop-chromium] › audit/living-dungeon-review-2026-09-23/playback-probe.spec.ts:6:5 › audit: speed change while an approach is paused (2.2s)
+(node:95772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"project":"small-iphone-webkit","before":{"left":34.193199685534594,"top":72.91011530398322,"animations":[{"state":"paused","time":370.491,"duration":740.982}]},"immediate":{"left":21.37873427672956,"top":81.1124213836478,"animations":[{"state":"running","time":18,"duration":370.491}]},"later":{"left":48.393278301886795,"top":63.823375262054505,"animations":[{"state":"finished","time":370.491,"duration":370.491}]},"uiStillPaused":true,"movedWhilePaused":true,"saveUnchanged":true}
+  ✓  2 [small-iphone-webkit] › audit/living-dungeon-review-2026-09-23/playback-probe.spec.ts:6:5 › audit: speed change while an approach is paused (2.7s)
+
+  2 passed (5.9s)

@@ -1,0 +1,29 @@
+
+Running 18 tests using 1 worker
+
+(node:364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-continuity.spec.ts:10:5 › remember, correct and forget preserve the unsent idea, selected figure and journal panel (1.9s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-continuity.spec.ts:32:5 › a pending interpretation prevents preference mutation without discarding either request or draft (813ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-continuity.spec.ts:42:5 › journal overflow preserves the last valid save and offers a downloadable copy (12.1s)
+{"project":"desktop-chromium","before":{"left":34.19672330097087,"top":72.91185534770001,"animations":[{"state":"paused","time":370.4909672616649,"duration":740.9819345233298}]},"immediate":{"left":34.19672330097087,"top":72.91185534770001,"animations":[{"state":"paused","time":370.4909672616649,"duration":740.9819345233298}]},"later":{"left":34.19672330097087,"top":72.91185534770001,"animations":[{"state":"paused","time":370.4909672616649,"duration":740.9819345233298}]},"uiStillPaused":true,"movedWhilePaused":false,"saveUnchanged":true}
+  ✓   4 [desktop-chromium] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › speed changes preserve paused actor position and never restart its route (2.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Things and executes exactly once (1.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Journal and executes exactly once (1.4s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Inspect Gary and executes exactly once (1.5s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action (1.5s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:156:5 › real Marin readback begins during the room action and continues while walking (10.8s)
+(node:451) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-continuity.spec.ts:10:5 › remember, correct and forget preserve the unsent idea, selected figure and journal panel (2.6s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-continuity.spec.ts:32:5 › a pending interpretation prevents preference mutation without discarding either request or draft (1.6s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-continuity.spec.ts:42:5 › journal overflow preserves the last valid save and offers a downloadable copy (15.0s)
+{"project":"small-iphone-webkit","before":{"left":34.193199685534594,"top":72.91011530398322,"animations":[{"state":"paused","time":370.491,"duration":740.982}]},"immediate":{"left":34.193199685534594,"top":72.91011530398322,"animations":[{"state":"paused","time":370.491,"duration":740.982}]},"later":{"left":34.193199685534594,"top":72.91011530398322,"animations":[{"state":"paused","time":370.491,"duration":740.982}]},"uiStillPaused":true,"movedWhilePaused":false,"saveUnchanged":true}
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › speed changes preserve paused actor position and never restart its route (2.8s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Things and executes exactly once (1.9s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Journal and executes exactly once (2.0s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Inspect Gary and executes exactly once (2.2s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action (1.9s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:156:5 › real Marin readback begins during the room action and continues while walking (9.4s)
+
+  18 passed (1.2m)

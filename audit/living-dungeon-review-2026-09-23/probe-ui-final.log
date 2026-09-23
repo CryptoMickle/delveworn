@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:96230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [small-iphone-webkit] › tests/e2e/journey-review-probe.spec.ts:6:57 › loaded room and orientation audit 390 (2.3s)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-review-probe.spec.ts:6:57 › loaded room and orientation audit 844 (1.6s)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-review-probe.spec.ts:19:5 › audit reproduction: editing memory discards unsent action draft (2.2s)
+
+  3 passed (6.9s)
