@@ -3229,6 +3229,9 @@ function DelvewornGame() {
   }
 
   const somniaModeIntentRef = useRef<boolean | null>(null);
+  // Connecting for test tokens must not open an existing run or restore a session.
+  const faucetEntryIntentRef = useRef(false);
+  const [faucetEntryOpen, setFaucetEntryOpen] = useState(false);
   const walletTransitionLockRef = useRef(false);
   const [walletTransitionPending, setWalletTransitionPending] = useState(false);
 
@@ -5373,11 +5376,14 @@ function DelvewornGame() {
     wallet:
       "rise" |
       "metamask" |
-      "somnia-session"
+      "somnia-session",
+    purpose: "play" | "faucet" = "play"
   ) {
     if (walletControlsBusy || walletTransitionLockRef.current) return;
     walletTransitionLockRef.current = true;
     setWalletTransitionPending(true);
+    faucetEntryIntentRef.current = purpose === "faucet";
+    setFaucetEntryOpen(purpose === "faucet");
     const label =
       wallet ===
         "rise"
@@ -5388,7 +5394,7 @@ function DelvewornGame() {
       wallet ===
         "somnia-session";
 
-    somniaModeIntentRef.current = wantsSomniaSession;
+    if (purpose === "play") somniaModeIntentRef.current = wantsSomniaSession;
 
     try {
       if (
@@ -5409,7 +5415,7 @@ function DelvewornGame() {
       );
 
       setLoading(
-        true
+        purpose === "play"
       );
 
       const connectorToUse = wallet === "rise"
@@ -5429,6 +5435,7 @@ function DelvewornGame() {
         wagmiAddress &&
         connector?.uid === connectorToUse.uid
       ) {
+        if (purpose === "faucet") return;
         const ownerAddress =
           getAddress(
             wagmiAddress
@@ -8716,6 +8723,16 @@ function DelvewornGame() {
         wagmiAddress
       );
 
+    if (faucetEntryIntentRef.current) {
+      clearWalletView();
+      connectedAddressRef.current = null;
+      setConnectedAddress(null);
+      setPlayer(null);
+      setSomniaSessionHandle(null);
+      setLoading(false);
+      return;
+    }
+
     const shouldRestoreSomniaSession =
       isMetaMaskConnector(
         connector
@@ -8840,7 +8857,7 @@ function DelvewornGame() {
     });
 
   if (
-    loading
+    loading && !faucetEntryOpen
   ) {
     return (
       <main className="delveworn-onchain-mode min-h-screen bg-[#090909] text-white flex items-center justify-center">
@@ -8850,11 +8867,8 @@ function DelvewornGame() {
   }
 
   if (
-    (
-      !connectedAddress ||
-      !player
-    ) &&
-    !needsInstantPlayApproval
+    faucetEntryOpen ||
+    ((!connectedAddress || !player) && !needsInstantPlayApproval)
   ) {
     return (
       <main className="practice-shell delveworn-onchain-mode min-h-screen bg-[#090909] px-4 py-6 text-white lg:px-8 lg:py-8">
@@ -8893,6 +8907,7 @@ function DelvewornGame() {
                   {supportsInstantPlay() && (
                     <button
                       type="button"
+                      disabled={walletControlsBusy}
                       onClick={() =>
                         connectWallet(
                           activeInstantPlayProvider() === "rise-wallet"
@@ -8910,6 +8925,7 @@ function DelvewornGame() {
                   <button
                     type="button"
                     onClick={() => connectWallet("metamask")}
+                    disabled={walletControlsBusy}
                     className={`${supportsInstantPlay() ? "mt-3 " : ""}w-full rounded-xl border border-zinc-700 bg-zinc-800 py-4 text-lg font-black text-white transition hover:bg-zinc-700`}
                   >
                     {ACTIVE_ECOSYSTEM_NAME === "Somnia"
@@ -8942,14 +8958,21 @@ function DelvewornGame() {
                   <button
                     type="button"
                     onClick={() => setWalletChoiceOpen(true)}
+                    disabled={walletControlsBusy}
                     className="delveworn-primary-cta mt-7 w-full rounded-xl py-4 text-lg font-black transition"
                   >
-                    ⚔️ CONNECT WALLET TO ENTER
+                    {isConnected ? "⚔️ CHOOSE HOW TO PLAY" : "⚔️ CONNECT WALLET TO ENTER"}
                   </button>
-                  <p className="mt-4 text-[10px] text-zinc-600">Wallet connection happens after you enter.</p>
+                  <p className="mt-4 text-[10px] text-zinc-600">{isConnected
+                    ? "Wallet connected. You can claim test STT below, then choose how to play."
+                    : "Wallet connection happens after you enter."}</p>
                 </>
               )}
-              <OnchainFaucet address={connectedAddress} onConnect={() => void connectWallet("metamask")} busy={walletControlsBusy} />
+              <OnchainFaucet
+                address={isConnected && isMetaMask ? wagmiAddress : null}
+                onConnect={() => void connectWallet("metamask", "faucet")}
+                busy={walletControlsBusy}
+              />
               {walletMessage && <p role="status" className="mt-4 text-sm text-red-400">{walletMessage}</p>}
             </DungeonEntry>
           </section>

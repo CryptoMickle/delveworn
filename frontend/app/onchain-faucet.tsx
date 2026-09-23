@@ -78,10 +78,13 @@ function FaucetPanel({ address, onConnect, busy = false }: Props) {
       <p>Get {FAUCET_AMOUNT} STT here for your Somnia testnet fees. No need to leave the dungeon.</p>
       {address && <p className={styles.address}>To your wallet: {address.slice(0, 6)}…{address.slice(-4)}</p>}
       <button type="button" className={styles.claim} disabled={disabled} onClick={address || unavailable ? claim : onConnect}>
-        {requesting ? "CHECKING YOUR REQUEST…" : !reply ? "CHECKING FAUCET…" : unavailable ? "CHECK FAUCET" : !address ? "CONNECT WALLET FOR TEST STT" : complete ? "READY TO PLAY" : reply.status === "pending" ? "CHECK TRANSFER" : coolingDown ? "AVAILABLE AFTER COOLDOWN" : `GET ${FAUCET_AMOUNT} TEST STT`}
+        {requesting ? "CHECKING YOUR REQUEST…" : !reply ? "CHECKING FAUCET…" : unavailable ? "CHECK FAUCET" : !address ? "CONNECT WALLET FOR TEST STT" : reply.status === "confirmed" ? "STT RECEIVED" : reply.status === "funded" ? "WALLET ALREADY HAS STT" : reply.status === "pending" ? "CHECK TRANSFER" : coolingDown ? "AVAILABLE AFTER COOLDOWN" : `GET ${FAUCET_AMOUNT} TEST STT`}
         <span aria-hidden="true">{complete ? "✓" : "↓"}</span>
       </button>
-      <p className={styles.note} role="status">{!address && !unavailable && reply ? "Connect MetaMask to receive tokens in the wallet you will play with." : reply?.message || "Checking availability…"}</p>
+      <p className={styles.note} role="status">{!address && !unavailable && reply
+        ? `First connect MetaMask, then select GET ${FAUCET_AMOUNT} TEST STT. Connecting does not start the game.`
+        : reply?.message || "Checking availability…"}</p>
+      {reply?.hash && <p className={styles.note}><a href={`${activeDeployment.explorerUrl.replace(/\/$/, "")}/tx/${reply.hash}`} target="_blank" rel="noreferrer" className="underline underline-offset-2">View faucet transfer ↗</a></p>}
       {coolingDown && <p className={styles.note}>Next request: {new Date(reply!.retryAt!).toLocaleString()}</p>}
       <p className={styles.note}>One refill per wallet every 24 hours, while supplies last. Test tokens have no real-world value.</p>
     </aside>

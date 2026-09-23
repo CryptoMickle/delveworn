@@ -60,3 +60,13 @@ The 11:55 screenshot shows `MetaMask connection failed.` This message comes from
 The user's installed MetaMask and full popup-free setup still require verification. Do not describe the isolated-provider tests as proof that their Chrome issue is resolved.
 
 Connection source `c505b21` built successfully as `dpl_CKqvYbS3hUDLrww8WwR8ccCoqZU9`, https://delveworn-95d9qd9ro-crypto-mickle.vercel.app, and was promoted to delveworn.app. Preflight verified exactly six changed wallet code/test files relative to the previous live source and a clean frontend; Living Dungeon files are identical. Candidate `/onchain` returned 200 and `/api/faucet` returned `ready`. After promotion the public domain served the new connection-feedback code and the faucet still returned `ready`. Browser inspection confirmed the entrance and mobile/QR fallback dialog still open. Stopped before any authentication/signing/session approval/transaction and returned to the entrance.
+
+## Follow-up: faucet connection opened gameplay
+
+The user confirmed wallet connection now succeeds, but the faucet connection button opened the game without a payout. The entrance passed the normal `connectWallet("metamask")` callback to the faucet. Wagmi's connection effect then loaded the player and unmounted the faucet before the second, explicit claim action.
+
+- Added a separate faucet connection intent. Its wallet notification keeps the entrance open, does not load a player or restore a remembered session, and exposes the connected owner address to the faucet. The player chooses a play mode explicitly after using the faucet.
+- Faucet copy explains the two steps: connect, then `GET 0.2 TEST STT`. Labels distinguish `STT RECEIVED` from `WALLET ALREADY HAS STT`; actual transfers expose an explorer link.
+- A read-only production status request for the address the user previously supplied returned `funded`. Existing faucet policy declines an additional payout when the wallet already has at least 0.05 STT. No balance limits, claims, keys or backend policy were changed.
+- 41 targeted tests passed, including execution of the production connection handler and wallet effect with connection notifications arriving before connect resolves; remembered sessions, account changes, cancellation, explicit play selection, the actual panel's claim request, and funded/confirmed presentation. TypeScript passed; scoped lint has no errors and 12 existing warnings. These tests use isolated wallet/API boundaries and do not constitute testing the user's actual MetaMask.
+- Before publication, production remained `dpl_CKqvYbS3hUDLrww8WwR8ccCoqZU9` with source `c505b21`.
