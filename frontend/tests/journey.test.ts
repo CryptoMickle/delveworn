@@ -85,7 +85,7 @@ test("AI gets only present things plus real persistent context and cannot mutate
  journeyAiInternals.clearCache();const save=fixture(1),raw=JSON.stringify(save);let calls=0;
  const request=()=>new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save,text:"Ask Kevin about our earlier choices",requestId:"journey-request-test"})});
  const response=await handleJourney(request(),{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async(_url,init)=>{calls++;const body=JSON.parse(String(init?.body)),ctx=JSON.parse(body.input[0].content[0].text).world;
- assert.equal(ctx.currentRoom.index,1);assert.equal(ctx.things.some((t:{id:string})=>t.id==="gary"||t.id==="echo"),false);assert.ok(ctx.memories.some((m:string)=>m.includes("Watch Room")));assert.ok(ctx.agreements.length);
+ assert.equal(ctx.currentRoom.index,1);assert.equal(ctx.things.some((t:{id:string})=>t.id==="gary"||t.id==="echo"),false);assert.ok(ctx.history.events.some((event:{kind:string;room:number})=>event.kind==="rescue"&&event.room===0));assert.ok(ctx.agreements.length);
  return Response.json({status:"completed",output_text:JSON.stringify(proposal([effect({target:"kevin",text:"You returned the key and brought your screen."})]))});}) as typeof fetch});
  assert.equal((await response.json()).source,"ai");assert.equal(calls,1);assert.equal(JSON.stringify(save),raw);
  assert.equal(aiContext(restoreSave(save)!).things.some(t=>t.id==="echo"),false);

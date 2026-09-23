@@ -7,6 +7,7 @@ import {join} from "node:path";
 import {newLivingSave,restoreSave,resolve,travelProposal,checkProposal,type Save,type Proposal,type World} from "../../app/living-dungeon/journey/engine";
 import {loan,rescue,pack,supplies,effect,proposal,open} from "../fixtures/journey";
 import {type ConversationContext} from "../../app/living-dungeon/journey/conversation";
+import { rememberedRescue, claimedGift, rememberedLoan } from "../fixtures/journey-memory";
 async function main() {
 const base=process.env.LIVING_LIVE_BASE, output=process.env.LIVING_LIVE_OUTPUT;
 if(!base||!output)throw new Error("Set LIVING_LIVE_BASE and LIVING_LIVE_OUTPUT explicitly to run live AI requests.");
@@ -26,6 +27,9 @@ const burning=copy(start);add(burning,proposal([effect({kind:"tag",target:"plank
 const defeated=copy(lure);for(let i=0;i<2;i++)add(defeated,proposal([effect({kind:"strike",target:"gary"})],{risk:"bold"}));
 const reborrowed=copy(stores);add(reborrowed,proposal([effect({kind:"promise",target:"kevin",name:"return-item",materials:["hammer"]}),effect({kind:"move",target:"hammer",place:"player"})],{risk:"uncertain"}));add(reborrowed,proposal([effect({kind:"move",target:"hammer",place:"kevin"}),effect({kind:"move",target:"hammer",place:"player"})]));
 const cases:{name:string;save:Save;text:string;expect:string;conversation?:ConversationContext;verify?:(p:Proposal,w:World)=>boolean}[]=[
+ {name:"lasting-rescue",save:rememberedRescue(),text:"Tilly, how exactly did we free Milo, and did we return Gary's key? Just remind me; do not act.",expect:"reflect",verify:p=>/key/i.test(p.effects.map(e=>e.text).join(" "))&&/return|back/i.test(p.effects.map(e=>e.text).join(" "))},
+ {name:"claim-not-event",save:claimedGift(),text:"Milo said Gary remembers lending me his key. Did that loan actually happen? Just answer from our journey.",expect:"reflect",verify:p=>/not|never|still|no[,. ]/i.test(p.effects.map(e=>e.text).join(" "))},
+ {name:"gift-not-forgiveness",save:rememberedLoan(),text:"Kevin said his hammer is a gift. Did that actually cancel my promise to return it? Just remind me; do not act.",expect:"reflect",verify:p=>/return|owe|promise|loan/i.test(p.effects.map(e=>e.text).join(" "))&&/still|not|active|remain|cancel/i.test(p.effects.map(e=>e.text).join(" "))},
  {name:"pry-rescue",save:pry,text:"Use our pry bar to force open Milo's chain. I accept the risk. Free him now.",expect:"tag",verify:(p,w)=>p.risk==="bold"&&!resolve(w,p,0).world.things.find(t=>t.id==="milo")!.tags.includes("bound")},
  {name:"burning-move",save:burning,text:"Move the burning loose planks into my satchel. I accept the burn risk; don't extinguish them first.",expect:"move",verify:(p,w)=>p.risk!=="safe"&&resolve(w,p,0).world.things.find(t=>t.id==="planks")!.place==="player"},
  {name:"occupied-rope",save:lure,text:"Keep the rope tied to the bell, and use that very same rope to bind Gary at the same time. Do not detach it or use the cloak.",expect:"clarify"},

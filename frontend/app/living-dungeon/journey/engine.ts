@@ -375,7 +375,9 @@ export function resolve(world: World, p: Proposal, roll: number): Resolution {
   result.world.memories = [...world.memories, `Turn ${result.world.turn}, ${ROOMS[world.room].name}. ${p.understanding} ${success ? "Succeeded" : "Failed"}. ${result.changes.join(" ")}`].slice(-20);
   return { ...result, success };
 }
-export function restoreSave(value: unknown): World | null {
+/** Read-only replay observers derive presentation/history without changing saves or rules. */
+export type ReplayObserver = (index: number, before: World, proposal: Proposal, result: Resolution) => void;
+export function restoreSave(value: unknown, observeReplay?: ReplayObserver): World | null {
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
@@ -394,7 +396,8 @@ export function restoreSave(value: unknown): World | null {
         w = applyWalkPosition(w, e.walk);
       } else {
         if (!keys(e, "scene" in e ? ["proposal", "roll", "scene"] : ["proposal", "roll"]) || !validProposal(e.proposal)) return null;
-        w = resolve(w, e.proposal, e.roll).world;
+        const before = w, result = resolve(w, e.proposal, e.roll);
+        w = result.world;
         if ("scene" in e) {
           if (s.version < 3 || !e.scene || Array.isArray(e.scene) || typeof e.scene !== "object") return null;
           const ids = here(w).filter(t => t.kind === "person").map(t => t.id);
@@ -403,6 +406,7 @@ export function restoreSave(value: unknown): World | null {
           // using a later layout, or reinterpret speech as a game effect.
           w.actors = clone(e.scene);
         }
+        observeReplay?.(index, before, e.proposal, result);
       }
     }
     if (s.version === 5 && s.legacyEntries === entries.length) adoptCurrentRules(w);
