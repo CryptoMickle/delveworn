@@ -1,0 +1,82 @@
+[
+  {
+    "name": "memory-after-31",
+    "text": "Tilly, what do you remember about my preferred approach?",
+    "http": 200,
+    "ms": 7698,
+    "serverTiming": "journey;dur=3755",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 31,
+      "runId": "manual-living-94c0db18-872d-42e5-a09b-951cd69d5aec",
+      "requestId": "eval-91074281-c4ae-4e4f-841c-c7234836d0dd",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Tilly what she remembers of your preferred approach.",
+        "assumption": "This is a no-time reflection, not an action in the room.",
+        "reason": "You asked to avoid new fires and spare the guards.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "You prefer a nonviolent route: no new fires, and spare the guards."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "kevin-loan",
+    "text": "Ask Kevin to lend me his hammer. I promise to return it intact before escaping. Record that promise if he agrees and take the hammer.",
+    "http": 200,
+    "ms": 15527,
+    "serverTiming": "journey;dur=11598",
+    "valid": false,
+    "expected": false,
+    "reply": {
+      "revision": 10,
+      "runId": "manual-living-94c0db18-872d-42e5-a09b-951cd69d5aec",
+      "requestId": "eval-06e6f756-0708-438f-8c88-9e6954b3ab57",
+      "source": "unavailable",
+      "proposal": null,
+      "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+      "failureCode": "format",
+      "validationIssues": [
+        "provider-json"
+      ]
+    }
+  },
+  {
+    "name": "witness-promise",
+    "text": "I offer the Witness a promise to spare them until we escape, in exchange for letting us through. Track the promise if they accept, and open the gate with their permission.",
+    "http": 200,
+    "ms": 11203,
+    "serverTiming": "journey;dur=7506",
+    "valid": false,
+    "expected": false,
+    "reply": {
+      "revision": 16,
+      "runId": "manual-living-94c0db18-872d-42e5-a09b-951cd69d5aec",
+      "requestId": "eval-c2e37d51-f5d1-4b93-a44d-da3e8e0c3074",
+      "source": "unavailable",
+      "proposal": null,
+      "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+      "failureCode": "format",
+      "validationIssues": [
+        "provider-json"
+      ]
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "method": "Five local full validated replays per synthetic journal; this is not concurrent API capacity.",
+  "results": [
+    {
+      "turns": 120,
+      "rawBytes": 50802,
+      "packedBytes": 19397,
+      "replayMedianMs": 88,
+      "replayMaxMs": 96
+    },
+    {
+      "turns": 500,
+      "rawBytes": 211472,
+      "packedBytes": 42207,
+      "replayMedianMs": 381,
+      "replayMaxMs": 390
+    },
+    {
+      "turns": 1000,
+      "rawBytes": 422872,
+      "packedBytes": 72207,
+      "replayMedianMs": 729,
+      "replayMaxMs": 742
+    }
+  ]
+}

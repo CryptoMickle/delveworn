@@ -1,0 +1,27 @@
+
+Running 18 tests using 1 worker
+
+(node:89529) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:12:5 › sending an action attempts it immediately once, including a risky failure (1.7s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:29:5 › clarifications and invalid ready replies leave the room unchanged until a valid action is sent (923ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:41:70 › cancel prevents a pending interpretation from spending a turn (723ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:41:70 › other-tab prevents a pending interpretation from spending a turn (812ms)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:41:70 › stale-reply prevents a pending interpretation from spending a turn (674ms)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:61:5 › sending twice while waiting still commits once and a failed request spends no turn (809ms)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-living-world.spec.ts:12:5 › a new journey uses the repaired ramp, keeps a preference and visibly completes all four rooms (3.2s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-living-world.spec.ts:28:5 › selection and unresolved questions follow a short answer, with no turn until it is clear (836ms)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-living-world.spec.ts:35:5 › walking while Tilly thinks retains and executes the pending idea exactly once (692ms)
+(node:89592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:12:5 › sending an action attempts it immediately once, including a risky failure (2.0s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:29:5 › clarifications and invalid ready replies leave the room unchanged until a valid action is sent (1.6s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:41:70 › cancel prevents a pending interpretation from spending a turn (1.2s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:41:70 › other-tab prevents a pending interpretation from spending a turn (1.1s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:41:70 › stale-reply prevents a pending interpretation from spending a turn (1.2s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:61:5 › sending twice while waiting still commits once and a failed request spends no turn (1.2s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-living-world.spec.ts:12:5 › a new journey uses the repaired ramp, keeps a preference and visibly completes all four rooms (4.7s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-living-world.spec.ts:28:5 › selection and unresolved questions follow a short answer, with no turn until it is clear (1.7s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-living-world.spec.ts:35:5 › walking while Tilly thinks retains and executes the pending idea exactly once (1.3s)
+
+  18 passed (27.8s)

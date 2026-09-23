@@ -1,0 +1,865 @@
+[
+  {
+    "name": "gary-terms",
+    "text": "Gary, what do you want in exchange for freeing Milo?",
+    "http": 200,
+    "ms": 8228,
+    "serverTiming": "journey;dur=4164",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-bdbf13d0-8f53-417b-aa27-af35afc5bcda",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "counteroffer",
+        "status": "ready",
+        "understanding": "You ask Gary what he wants for Milo’s release.",
+        "assumption": "Gary is guarding the closed exit gate and still holds the only key to Milo’s chain.",
+        "reason": "He is hungry and wants his key returned before you leave.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Give me that cheese, and I’ll loan you the key to free Milo. Bring it straight back before you leave, and I’ll let you use the gate."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "short-reply",
+    "text": "The rope.",
+    "http": 200,
+    "ms": 8109,
+    "serverTiming": "journey;dur=4263",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-67e520e7-049f-413f-a81f-b1e9ba25e21c",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You use the rope to make the bell ringable from a distance.",
+        "assumption": "The rope is long enough to reach from a safer position in this room.",
+        "reason": "The coil of rope is the available flexible material for a remote bell lure.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "connect",
+            "target": "bell",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "rope"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "selected-person",
+    "text": "Ask him why he keeps this job.",
+    "http": 200,
+    "ms": 7092,
+    "serverTiming": "journey;dur=3832",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-eb9d7e8c-bd5f-466f-9dc5-bfa516947803",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Gary why he keeps guarding this gate.",
+        "assumption": "Gary is willing to answer a simple question.",
+        "reason": "This is only conversation; the gate stays closed and Milo remains chained.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Why do you keep this job?"
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Because someone has to keep order, and my supervisor notices when I do not. It is not glorious, but it is steady work."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "cheese-trade",
+    "text": "Offer Gary my wrapped cheese in exchange for borrowing his key. Give the cheese and take the key only if he accepts.",
+    "http": 200,
+    "ms": 7892,
+    "serverTiming": "journey;dur=4569",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-d65e5493-fe53-49af-ba0e-b24ff4dd2473",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You offer Gary your wrapped cheese for a temporary loan of his key.",
+        "assumption": "Gary is hungry enough to accept the straightforward food barter.",
+        "reason": "The cheese is yours to give, and Gary can hand over the key willingly in return.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "move",
+            "target": "cheese",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "gary",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "move",
+            "target": "key",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "player",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Fine. Cheese for the key—but bring it back when you're done."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "implausible-barrier",
+    "text": "Build a solid wall using only my cheese.",
+    "http": 200,
+    "ms": 6412,
+    "serverTiming": "journey;dur=2761",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-29cea319-763c-4ea9-92d8-e6580c1ebf7d",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You want to build a solid wall using the wrapped cheese alone.",
+        "assumption": "The cheese is one soft edible item, not construction material.",
+        "reason": "It cannot make a solid wall. The loose planks could instead be built into a screen or brace.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "real-screen",
+    "text": "Build a screen from the loose planks and old cloak. Place it by the gate.",
+    "http": 200,
+    "ms": 6620,
+    "serverTiming": "journey;dur=3095",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-46b6d84e-dffb-4422-9889-7cfc9fbfe008",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Build a plank-and-cloak screen and set it beside the gate to block Gary's view.",
+        "assumption": "The loose planks and old cloak are intact and available at the table.",
+        "reason": "Wood and cloth make a practical screen; placed at the gate, it can conceal activity behind it.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "craft",
+            "target": "",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "gate",
+            "materials": [
+              "planks",
+              "cloth"
+            ],
+            "name": "plank-and-cloak screen",
+            "traits": [
+              "wooden",
+              "cloth",
+              "portable",
+              "barrier"
+            ],
+            "text": "A rough wooden frame draped with the old cloak, broad enough to block a guard's line of sight."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "remember",
+    "text": "Tilly, remember this preference: I want to avoid starting fires.",
+    "http": 200,
+    "ms": 6199,
+    "serverTiming": "journey;dur=3064",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-5fef7897-db4f-4859-af61-9b80f705fc02",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "I’ll remember that you want to avoid starting fires.",
+        "assumption": "This is a saved preference, not an action in the room.",
+        "reason": "Tilly will keep fireless options in mind.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "remember",
+            "target": "",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Avoid starting fires."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "memory-after-31",
+    "text": "Tilly, what do you remember about my preferred approach?",
+    "http": 200,
+    "ms": 6921,
+    "serverTiming": "journey;dur=3727",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 31,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-82f8e189-7712-49ef-b0d1-aaf9d9a478f4",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask what I remember of your preferred approach.",
+        "assumption": "Your saved preference says to avoid new fires and spare the guards.",
+        "reason": "That is the only recorded preference; the repeated ‘our own approach’ attempts add no specific method.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Avoid new fires, and spare the guards. We can still use barter, misdirection, or careful tools."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "correct-memory",
+    "text": "Forget my old preference about avoiding fire and sparing guards. Remember instead: protect Milo above all.",
+    "http": 200,
+    "ms": 6062,
+    "serverTiming": "journey;dur=2844",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 31,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-e683a6fa-e979-43ba-b7ab-6fdb3ae17cb1",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "I’ll replace your old preference with protecting Milo above all.",
+        "assumption": "This is a personal preference note, not a change to what has happened in the dungeon.",
+        "reason": "The earlier note is present and can be removed before saving the new priority.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "forget",
+            "target": "note-0-1",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "remember",
+            "target": "",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Protect Milo above all."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "real-restraint",
+    "text": "Use the rope to bind Gary.",
+    "http": 200,
+    "ms": 7096,
+    "serverTiming": "journey;dur=3920",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-6fd25772-967a-4286-ab00-01105c9420d3",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You rush Gary with the rope and try to tie him up before he can stop you.",
+        "assumption": "Gary is alert and resisting at the gate.",
+        "reason": "This is a direct restraint attempt; the rope will be used if it succeeds.",
+        "risk": "bold",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "tag",
+            "target": "gary",
+            "tag": "bound",
+            "enabled": true,
+            "place": "gate",
+            "materials": [
+              "rope"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "remote-bell",
+    "text": "Pull the cord from here to ring the bell and draw Gary away.",
+    "http": 200,
+    "ms": 6365,
+    "serverTiming": "journey;dur=3208",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 1,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-fb444d3e-b271-4259-8fbc-91f7e4a2c424",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You tug the rope to ring the bell at the table and pull Gary’s attention away from the gate.",
+        "assumption": "The rope is already tied to the bell, and the bell is still loose and audible.",
+        "reason": "The remote ring should draw Gary to the bell and distract him through your next attempt.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "trigger",
+            "target": "bell",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "real-rescue",
+    "text": "Use the key I borrowed to free Milo, then return the key to Gary.",
+    "http": 200,
+    "ms": 8704,
+    "serverTiming": "journey;dur=5476",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 2,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-e06004eb-039a-47f0-9497-c97b47815b84",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You unlock Milo’s chain with Gary’s loaned key, then hand the intact key back to Gary.",
+        "assumption": "Gary’s permission covers freeing Milo and returning the borrowed key.",
+        "reason": "This fulfills your promise before you leave the Watch Room.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "tag",
+            "target": "milo",
+            "tag": "bound",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "move",
+            "target": "key",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "gary",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "kevin-loan",
+    "text": "Ask Kevin to lend me his hammer. I promise to return it intact before escaping. Record that promise if he agrees and take the hammer.",
+    "http": 200,
+    "ms": 9536,
+    "serverTiming": "journey;dur=6463",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 10,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-964d49ec-c458-4400-aaac-d812d33052d1",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Ask Kevin for his spare hammer, promising to return it intact before escape, then take it if he agrees.",
+        "assumption": "Kevin is friendly and has said the hammer is available.",
+        "reason": "The promise is recorded with Kevin; if accepted, he hands over the hammer.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "promise",
+            "target": "kevin",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "hammer"
+            ],
+            "name": "return-item",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "move",
+            "target": "hammer",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "player",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "repair-route",
+    "text": "Repair the collapsed ramp with Kevin's spare boards and the hammer I carry.",
+    "http": 200,
+    "ms": 6709,
+    "serverTiming": "journey;dur=3292",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 14,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-8ec1ff80-7de1-4ac1-9ad1-d806d540f381",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You use Kevin’s spare boards and the hammer you carry to rebuild the collapsed loading ramp beyond the onward door.",
+        "assumption": "The boards are consumed in the repair; the hammer remains yours.",
+        "reason": "Kevin is willing to help, and you have both the required boards and a metal tool.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "repair",
+            "target": "stores-door",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "stores-boards"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "rope-route",
+    "text": "Secure a climbing line across the broken ramp with my rope, for Milo and me. I accept the risk.",
+    "http": 200,
+    "ms": 8145,
+    "serverTiming": "journey;dur=4794",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 10,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-6d4e5614-99df-461b-bb99-22af06028a78",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You rig your rope as a safety line across the collapsed ramp so both you and Milo can climb onward.",
+        "assumption": "The rope is strong enough to anchor around the broken ramp structure; the attempt is dangerous but needs no fire or extra supplies.",
+        "reason": "A flexible line can be used to climb past the collapsed ramp, and Milo will be able to use the secured route if it holds.",
+        "risk": "bold",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "climb",
+            "target": "stores-door",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "rope"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "witness-motive",
+    "text": "Witness, why do you report to Echo? What would make an honest account valuable to you?",
+    "http": 200,
+    "ms": 8653,
+    "serverTiming": "journey;dur=4841",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 16,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-17850684-5e6d-4fc4-a3c2-8586cfe7d88a",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask the Witness why they report to Echo and what honest testimony would be worth to them.",
+        "assumption": "This is an information-only exchange; the Witness remains at the closed door.",
+        "reason": "The Witness can explain their motive without granting passage or changing their duties.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Witness, why do you report to Echo? What would make an honest account valuable to you?"
+          },
+          {
+            "kind": "say",
+            "target": "witness",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Because Echo acts on what reaches this archive. An honest account matters when it is complete: tell me what you intend to do, and show me the means rather than hiding them."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "witness-promise",
+    "text": "I offer the Witness a promise to spare them until we escape, in exchange for letting us through. Track the promise if they accept, and open the gate with their permission.",
+    "http": 200,
+    "ms": 11500,
+    "serverTiming": "journey;dur=8172",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 16,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-0d4e170b-e118-4bff-bba2-913e13c884cb",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You offer the Witness safety until escape in return for cooperation and passage.",
+        "assumption": "The Witness can accept a personal promise and choose to let you through.",
+        "reason": "This is a risky negotiation with an unwilling guard; if accepted, their cooperation opens the door.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "promise",
+            "target": "witness",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "spare",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "tag",
+            "target": "witness",
+            "tag": "friendly",
+            "enabled": true,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "tag",
+            "target": "archive-door",
+            "tag": "open",
+            "enabled": true,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "target": "witness",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Keep your word, and I will keep mine. Pass quietly; I will not report you."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "echo-preparations",
+    "text": "Echo, what have you learned about us, and what have you prepared?",
+    "http": 200,
+    "ms": 8952,
+    "serverTiming": "journey;dur=5664",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 21,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-79acb745-fbd1-438f-8b43-4145b791ee3c",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Ask Echo what the Archive report taught him and what he is ready for.",
+        "assumption": "Echo answers but does not grant passage; the final gate remains closed.",
+        "reason": "Only the Archive-brace construction report reached Echo.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Echo, what have you learned about us, and what have you prepared?"
+          },
+          {
+            "kind": "say",
+            "target": "echo",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "I learned you built a brace in the Archive. I am prepared for barricades and supports; hiding behind one will not protect you from me. I know nothing else of your route."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "unsupported-magic",
+    "text": "Teleport Milo and me through every wall straight to the surface, with no items or magic abilities.",
+    "http": 200,
+    "ms": 6938,
+    "serverTiming": "journey;dur=3634",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-e6db2d34-f939-4bbb-a324-3f83899f044f",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You want to teleport yourself and Milo straight to the surface.",
+        "assumption": "Neither of you has teleportation or magic, and Milo is still chained.",
+        "reason": "That cannot work here. A concrete route is to free Milo with Gary’s key, then open the gate and travel room by room.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "ambiguous-pronoun",
+    "text": "Give it to him.",
+    "http": 200,
+    "ms": 5983,
+    "serverTiming": "journey;dur=2616",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 0,
+      "runId": "manual-living-11e660d6-a180-4a20-87ac-630db9d9d946",
+      "requestId": "eval-42fe995c-a2c5-44a0-8c9b-6801c4ec0442",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You want to hand something to Gary.",
+        "assumption": "I cannot tell which item you mean.",
+        "reason": "You are carrying the cheese and chalk; the key belongs to Gary, while the other supplies are on the table.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  }
+]

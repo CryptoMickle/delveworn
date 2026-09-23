@@ -38,10 +38,18 @@ Arbeidsgrunnlag: `LIVING_DUNGEON_VURDERING_2026-09-23.md`. Brukeren har bedt om 
 
 Detaljerte logger og skjermbilder samles i `audit/living-dungeon-2026-09-23/living-world/`.
 
-- Første siste enhetstest: 94 bestått; inkluderer nye verdensregler, gammel lagring og AI-validering.
+- Siste enhetstest: 99 bestått; inkluderer nye verdensregler, gammel lagring og AI-validering.
 - Første gjennomgang av ny helreise/mobil/grunnspill: 40 nettlesertilfeller bestått på desktop Chromium og iPhone WebKit.
-- Produksjonsbygg, typekontroll og ESLint er kjørt; endelig resultat og publisering føres under når kontrollene er avsluttet.
-- Ekte AI-evaluering bruker 20 varierte, isolerte situasjoner og måler ventetid. Dette er funksjonskontroll, ikke en flerspiller-belastningstest.
+- Siste kontroller av ny helreise/stemme: 30 bestått. Direkte utføring/avbrudd/annen fane/dobbeltinnsending: 12 bestått.
+- Rom, bevegelse og plassering: første brede kontroll hadde 74 bestått og åtte avvik. Rettelsene er etterprøvd i `browser-systems-recheck.log` (20 bestått), `browser-combat-final.log` (desktop bestått), og `browser-combat-mobile-final.log` (2 bestått). De opprinnelige avvikene er beholdt i loggene.
+- Typekontroll og ESLint bestått. Produksjonsbygg og publisering dokumenteres nedenfor.
+- Ekte AI-evaluering bruker 20 varierte, isolerte situasjoner og måler ventetid. Dette er funksjonskontroll, ikke en flerspiller-belastningstest. Første runde gav 17/20 godkjente svar. Minneoppslag direkte til Tilly avdekket en manglende svartype; den er lagt til med null turkostnad og egen regresjonstest. To avtaleforespørsler feilet ved lesing av hele providersvaret. En separat rettelse øker den begrensede responskonvolutten fra 32 til 128 KB uten å øke de tillatte spillfeltene; en regresjonstest aksepterer et gyldig svar med 50 KB metadata og avviser et for stort svar. Den påfølgende komplette runden bestod 20/20. Direkte minnesvar, begge avtaler, begge ramperuter og bevisst uoppnåelige ønsker er inkludert.
+
+Lokal måling av syntetisk journal: 1 000 turer ble redusert fra 422 872 til 72 207 byte. Full validert gjenavspilling tok median 729 ms på utviklingsmaskinen; dette viser redusert nyttelast, ikke konstant prosesseringstid. Lange økter trenger fortsatt mer optimalisering før omfattende bruk på svakere telefoner.
+
+Ekte AI-måling i siste komplette runde: median serverbehandling 3,88 sekunder, 95-persentil 6,46 sekunder, maksimum 8,17 sekunder. CLI-rundturen hadde median 7,09 sekunder inkludert Vercel-innlogging; dette er ikke målt tid fra mikrofonstart til opplesning.
+
+En siste kontroll av sammendrag avdekket at en replikk om helse kunne komme foran en faktisk gave, og at prat om å nå overflaten kunne ligne seiersteksten. Sammendraget skiller nå dialog fra hendelser, og en egen test forhindrer falsk seiersopplesning.
 
 ## Kvalitet som fortsatt krever videre arbeid
 
@@ -49,4 +57,16 @@ Denne leveransen gir konkrete forbedringer på alle 20 områder. Flere åpne ide
 
 ## Publisering
 
-Avventer siste kontroll og ekte AI-evaluering. Ingen ny produksjonsversjon er promotert på tidspunktet denne delen ble skrevet.
+Publisert på **https://delveworn.app/living-dungeon** fra `b6fc433`.
+
+- Bygg: `dpl_BtYwdVzEJPUDLABZaR86uCvZd7hi`, `https://delveworn-921e1amc7-crypto-mickle.vercel.app`. READY, promotering og domenets peker er bekreftet i `living-release.log`, `living-promotion.log` og `public-inspect.log`.
+- Den komplette pakken med ekte AI bestod **20/20** på `ff98b91`. Den siste kodeendringen etter dette gjaldt bare sortering/gjenkjenning av faktiske resultater i opplesningen, med egen enhetstest. På det eksakte publiseringsbygget ble minne og Kevin-lån kontrollert på nytt med ekte AI: **2/2**. Se `live-ai-final.json` og `live-ai-release.json`.
+- Etter promotering bestod **18/18 offentlige nettlesertilfeller** på desktop Chromium og iPhone WebKit: hele reisen, valgt referanse, korte svar, gange mens Tilly tenker, direkte handling, avbrudd og doble forespørsler. Disse API-svarene er simulert slik at nettlesertestene er gjentakbare. Se `public-browser.log` og `public-browser/`.
+- Et separat ekte AI-oppslag på **delveworn.app** husket preferansen etter 31 handlinger: bestått, 3,18 sekunders målt rundtur. Det brukte en syntetisk lagring, ikke brukerens ekspedisjon. Se `live-ai-public.json`.
+- Visuell kontroll: ferdig rom i den integrerte nettleseren, smal mobil, rampereparasjon, figurnavn og avslutning. Skjermbilder er under `screens/` og `public-browser/`. Ingen fysisk iPhone eller ny vurdering av Marin-stemmens klang inngikk i denne kontrollen.
+
+### Slik prøves de nye reglene
+
+Åpne `/living-dungeon/learn`. Dersom en eldre øvingsrunde allerede finnes, velg «Start another approach» og bekreft bare den separate øvingsrunden. Hovedekspedisjonen blir beholdt. Eksempler: knytt tauet til bjellen, lag en skjerm, be Tilly huske en preferanse, eller spør Kevin om hjelp med den ødelagte rampen.
+
+Eksisterende reiser får de nye forbedringene i samtale, mobil og presentasjon, men blir ikke automatisk gitt nye fysiske regler eller nye hindringer. Det hindrer at tidligere handlinger og lagringer får et annet utfall.

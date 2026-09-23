@@ -1,0 +1,40 @@
+[
+  {
+    "name": "memory-after-31",
+    "text": "Tilly, what do you remember about my preferred approach?",
+    "http": 200,
+    "ms": 3175,
+    "serverTiming": "journey;dur=2778",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 31,
+      "runId": "manual-living-5d14ebe3-9e4c-4196-832e-13515cda8441",
+      "requestId": "eval-6e67cd39-b6d6-4aee-a177-b89041424842",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Tilly what she remembers of your preferred approach.",
+        "assumption": "Your saved preference is the only stated one.",
+        "reason": "You prefer avoiding new fires and sparing the guards.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "You prefer avoiding new fires and sparing the guards."
+          }
+        ]
+      },
+      "message": ""
+    }
+  }
+]

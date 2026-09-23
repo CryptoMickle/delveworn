@@ -1,0 +1,14 @@
+{
+  "cases": 20,
+  "passed": 20,
+  "serverMs": {
+    "median": 3876,
+    "p95": 6463,
+    "max": 8172
+  },
+  "cliRoundTripMs": {
+    "median": 7094,
+    "p95": 9536
+  },
+  "method": "20 serial synthetic situations on ff98b91; CLI timing includes authorization overhead. No concurrent load or microphone/speech generation benchmark."
+}

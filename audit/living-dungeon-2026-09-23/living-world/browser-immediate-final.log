@@ -1,0 +1,21 @@
+
+Running 12 tests using 1 worker
+
+(node:87681) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:12:5 › sending an action attempts it immediately once, including a risky failure (1.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:29:5 › clarifications and invalid ready replies leave the room unchanged until a valid action is sent (1.1s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:41:70 › cancel prevents a pending interpretation from spending a turn (761ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:41:70 › other-tab prevents a pending interpretation from spending a turn (734ms)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:41:70 › stale-reply prevents a pending interpretation from spending a turn (679ms)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-immediate.spec.ts:61:5 › sending twice while waiting still commits once and a failed request spends no turn (901ms)
+(node:87747) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:12:5 › sending an action attempts it immediately once, including a risky failure (2.1s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:29:5 › clarifications and invalid ready replies leave the room unchanged until a valid action is sent (1.6s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:41:70 › cancel prevents a pending interpretation from spending a turn (1.1s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:41:70 › other-tab prevents a pending interpretation from spending a turn (1.1s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:41:70 › stale-reply prevents a pending interpretation from spending a turn (1.1s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-immediate.spec.ts:61:5 › sending twice while waiting still commits once and a failed request spends no turn (1.4s)
+
+  12 passed (15.6s)

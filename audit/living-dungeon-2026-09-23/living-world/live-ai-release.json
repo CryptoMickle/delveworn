@@ -1,0 +1,91 @@
+[
+  {
+    "name": "memory-after-31",
+    "text": "Tilly, what do you remember about my preferred approach?",
+    "http": 200,
+    "ms": 7832,
+    "serverTiming": "journey;dur=3627",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 31,
+      "runId": "manual-living-8b7fb307-b7d7-4ed2-b421-cf995da8b5d5",
+      "requestId": "eval-f225074a-09c8-4926-a005-59be8e4d35af",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask what approach I remember you preferring.",
+        "assumption": "Your saved preference is still current.",
+        "reason": "You asked for reflection, not an action in the room.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "You prefer avoiding new fires and sparing the guards."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "kevin-loan",
+    "text": "Ask Kevin to lend me his hammer. I promise to return it intact before escaping. Record that promise if he agrees and take the hammer.",
+    "http": 200,
+    "ms": 6909,
+    "serverTiming": "journey;dur=3491",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 10,
+      "runId": "manual-living-8b7fb307-b7d7-4ed2-b421-cf995da8b5d5",
+      "requestId": "eval-d533d161-ecf8-438a-a22b-8fd5d0cd3774",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Kevin for his spare hammer and offer to return it intact before the expedition ends.",
+        "assumption": "Kevin is friendly and has explicitly made this finite hammer available.",
+        "reason": "He can lend it directly; your offered return promise is recorded.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "promise",
+            "target": "kevin",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "hammer"
+            ],
+            "name": "return-item",
+            "traits": [],
+            "text": "I’ll return your spare hammer intact before we escape."
+          },
+          {
+            "kind": "move",
+            "target": "hammer",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "player",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  }
+]
