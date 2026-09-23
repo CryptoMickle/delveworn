@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useGameAudio } from "./use-game-audio";
 import { transactionFailureMessage } from "./transaction-feedback";
+import { somniaSessionFailureMessage } from "./somnia-session-feedback";
 import { GameLogo } from "./game-logo";
 import { RunResultShare } from "./run-result-share";
 import { siteUrl } from "./site-origin";
@@ -22,6 +23,7 @@ import {
   getAddress,
   toHex,
   type Address,
+  type EIP1193Provider,
 } from "viem";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -5545,7 +5547,8 @@ function DelvewornGame() {
 
       const handle =
         await createSomniaSession(
-          ownerAddress
+          ownerAddress,
+          await connector.getProvider() as EIP1193Provider
         );
 
       if (!walletViewRef.current.isCurrent(view)) return;
@@ -5583,7 +5586,7 @@ function DelvewornGame() {
       );
 
       setWalletMessage(
-        "Could not enable Somnia popup-free play. The MetaMask approval, smart-account deployment or sponsored session request failed."
+        somniaSessionFailureMessage(error)
       );
     } finally {
       walletTransitionLockRef.current = false;
@@ -5857,7 +5860,8 @@ function DelvewornGame() {
 
         const result =
           await revokeSomniaSession(
-            somniaSessionHandle.record
+            somniaSessionHandle.record,
+            await connector.getProvider() as EIP1193Provider
           );
 
         const receipt =

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getAddress, type Address } from "viem";
+import { getAddress, type Address, type EIP1193Provider } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import type * as SessionModule from "../app/somnia-session-keys";
 import type * as StorageModule from "../app/somnia-session-storage";
@@ -44,8 +44,14 @@ function fixture() {
     signer: signerAddress, approvedTargets: [dungeon], nativeTokenLimitPerTransaction: BigInt(0),
     startTimestamp: BigInt(NOW / 1_000 - 30), endTimestamp: BigInt(record.expiresAt / 1_000),
   };
-  const state = { ownerIsAdmin: true, signerIsAdmin: false, connectedOwner: owner, failAt: "" };
+  const state = { ownerIsAdmin: true, signerIsAdmin: false, connectedOwner: owner, failAt: "", chainId: 50312, allowSwitch: true };
   const events: string[] = [];
+  const providerRequests: string[] = [];
+  const provider = { request: async ({ method }: { method: string }) => {
+    providerRequests.push(method);
+    assert.equal(method, "eth_chainId", "session setup must not start another wallet connection");
+    return `0x${state.chainId.toString(16)}`;
+  } } as unknown as EIP1193Provider;
   const smartCalls: { options: SmartOptions; personalAccount: Account }[] = [];
   let prepared: Transaction | undefined;
   let submitted: { transactions: Transaction[]; adminAccount: Account; smartWalletOptions: SmartOptions } | undefined;
@@ -62,15 +68,21 @@ function fixture() {
   const runtime = loadClientModule<typeof SessionModule>("somnia-session-keys", {
     "./chain-config": { activeDeployment: deployment },
     "./session-provider-policy": { SESSION_DURATION_SECONDS: DURATION },
+    "./wallet-network": { ensureActiveChain: async (connected: EIP1193Provider) => {
+      assert.equal(connected, provider);
+      events.push("switch-chain");
+      if (state.allowSwitch) state.chainId = 50312;
+    } },
     "./somnia-session-storage": storage,
     "thirdweb/chains": { defineChain: (chain: unknown) => chain },
     "thirdweb/contract": { getContract: (contract: unknown) => contract },
     "viem/accounts": { generatePrivateKey: () => privateKey },
     "thirdweb/wallets/private-key": { privateKeyToAccount: ({ privateKey: key }: { privateKey: typeof privateKey }) => privateKeyToAccount(key) },
-    "thirdweb/wallets": { createWallet: (id: string) => {
-      assert.equal(id, "io.metamask");
-      return { connect: async () => { events.push("owner-connect"); failAt("owner"); return { address: state.connectedOwner }; } };
-    } },
+    "thirdweb/wallets": { EIP1193: { fromProvider: (options: { provider: EIP1193Provider; walletId: string }) => {
+      assert.equal(options.provider, provider, "reuse the already connected MetaMask transport");
+      assert.equal(options.walletId, "io.metamask");
+      return { autoConnect: async () => { events.push("owner-connect"); failAt("owner"); return { address: state.connectedOwner }; } };
+    } } },
     "thirdweb/extensions/erc4337": {
       getPermissionsForSigner: async ({ signer }: { signer: Address }) => {
         events.push("verify"); assert.equal(signer, signerAddress); return permissions;
@@ -104,13 +116,13 @@ function fixture() {
     Date: FixedDate, process: { env: { NEXT_PUBLIC_THIRDWEB_CLIENT_ID: "synthetic-public-test-client" } },
     fetch: originalFetch, performance: { now: () => clock },
   });
-  return { api: runtime.module, context: runtime.context, record, permissions, state, events, smartCalls, originalFetch,
+  return { api: runtime.module, context: runtime.context, record, permissions, state, events, provider, providerRequests, smartCalls, originalFetch,
     captured: () => ({ prepared, submitted, revoked, revocationSender, receiptInterval }) };
 }
 
 test("session creation approves only the dungeon for eight hours, then verifies before using the temporary signer", async () => {
   const f = fixture();
-  const result = await f.api.createSomniaSession(owner);
+  const result = await f.api.createSomniaSession(owner, f.provider);
   assert.equal(result.account.address, smartAddress);
   assert.equal(result.record.sessionKeyAddress, signerAddress);
   assert.equal(result.record.expiresAt, NOW + DURATION * 1_000);
@@ -135,7 +147,7 @@ test("changed owners, rejected approvals and unsafe granted permissions never pr
     if (reason === "changed-owner") f.state.connectedOwner = smartAddress;
     if (reason === "owner-rejected") f.state.failAt = "owner";
     if (reason === "broad-permission") f.permissions.approvedTargets.push(owner);
-    await assert.rejects(f.api.createSomniaSession(owner), /account changed|owner failure|broader than expected/);
+    await assert.rejects(f.api.createSomniaSession(owner, f.provider), /account changed|owner failure|broader than expected/);
     assert.equal(f.events.includes("session-connect"), false);
   }
 });
@@ -202,7 +214,7 @@ test("preparation, bundler and reverted-operation failures propagate and restore
 
 test("revocation reconnects the matching owner and removes only the recorded signer from its smart account", async () => {
   const f = fixture();
-  const result = await f.api.revokeSomniaSession(f.record);
+  const result = await f.api.revokeSomniaSession(f.record, f.provider);
   const revoked = f.captured();
   assert.equal(result.transactionHash, transactionHash);
   assert.equal(revoked.revoked?.account.address, owner);
@@ -213,8 +225,29 @@ test("revocation reconnects the matching owner and removes only the recorded sig
   assert.equal(f.smartCalls[0].options.overrides?.accountAddress, smartAddress);
   assert.equal(f.smartCalls[0].options.sessionKey, undefined);
   const changed = fixture(); changed.state.connectedOwner = smartAddress;
-  await assert.rejects(changed.api.revokeSomniaSession(changed.record), /account changed/);
+  await assert.rejects(changed.api.revokeSomniaSession(changed.record, changed.provider), /account changed/);
   assert.equal(changed.captured().revoked, undefined);
   const rejected = fixture(); rejected.state.failAt = "revoke";
-  await assert.rejects(rejected.api.revokeSomniaSession(rejected.record), /synthetic revoke failure/);
+  await assert.rejects(rejected.api.revokeSomniaSession(rejected.record, rejected.provider), /synthetic revoke failure/);
+});
+
+
+test("session setup requires the connected provider and checks the network before permission approval", async () => {
+  const missing = fixture();
+  await assert.rejects(missing.api.createSomniaSession(owner, undefined as unknown as EIP1193Provider), /provider is unavailable/);
+  assert.deepEqual(missing.events, []);
+
+  const switched = fixture();
+  switched.state.chainId = 1;
+  await switched.api.createSomniaSession(owner, switched.provider);
+  assert.equal(switched.state.chainId, 50312);
+  assert.deepEqual(switched.events.slice(0, 3), ["switch-chain", "owner-connect", "admin-connect"]);
+  assert.deepEqual(switched.providerRequests, ["eth_chainId", "eth_chainId"]);
+
+  const wrongChain = fixture();
+  wrongChain.state.chainId = 1;
+  wrongChain.state.allowSwitch = false;
+  await assert.rejects(wrongChain.api.createSomniaSession(owner, wrongChain.provider), /Switch MetaMask/);
+  assert.deepEqual(wrongChain.events, ["switch-chain"]);
+  assert.equal(wrongChain.smartCalls.length, 0);
 });

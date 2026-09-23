@@ -8,7 +8,7 @@ import {
   isAdmin,
   removeSessionKey,
 } from "thirdweb/extensions/erc4337";
-import { createWallet, type Account } from "thirdweb/wallets";
+import { EIP1193, type Account } from "thirdweb/wallets";
 import { privateKeyToAccount } from "thirdweb/wallets/private-key";
 import {
   bundleUserOp,
@@ -24,10 +24,12 @@ import {
   getAddress,
   type Address,
   type Hex,
+  type EIP1193Provider,
 } from "viem";
 import { generatePrivateKey } from "viem/accounts";
 import { activeDeployment } from "./chain-config";
 import { SESSION_DURATION_SECONDS } from "./session-provider-policy";
+import { ensureActiveChain } from "./wallet-network";
 import {
   normalizeSomniaSessionRecord,
   type SomniaSessionRecord,
@@ -126,9 +128,24 @@ function sessionPermissions(expiresAt: number) {
   };
 }
 
-async function connectMetaMaskOwner(ownerAddress: Address) {
-  const wallet = createWallet("io.metamask");
-  const account = await wallet.connect({
+async function connectMetaMaskOwner(ownerAddress: Address, provider: EIP1193Provider) {
+  if (!provider || typeof provider.request !== "function") {
+    throw new Error("The connected MetaMask provider is unavailable. Reconnect MetaMask and try again.");
+  }
+
+  if (Number(await provider.request({ method: "eth_chainId" })) !== somniaChain.id) {
+    await ensureActiveChain(provider);
+    if (Number(await provider.request({ method: "eth_chainId" })) !== somniaChain.id) {
+      throw new Error("Switch MetaMask to Somnia Shannon Testnet before enabling popup-free play.");
+    }
+  }
+
+  // Reuse the exact provider that wagmi connected. Starting a second MetaMask
+  // connection here can lose the existing SDK/mobile transport or select a
+  // different injected wallet. autoConnect only reads the authorised account;
+  // the explicit session-key approval still happens below.
+  const wallet = EIP1193.fromProvider({ provider, walletId: "io.metamask" });
+  const account = await wallet.autoConnect({
     client: thirdwebClient(),
     chain: somniaChain,
   });
@@ -230,10 +247,11 @@ export async function restoreSomniaSession(
 }
 
 export async function createSomniaSession(
-  ownerAddress: Address
+  ownerAddress: Address,
+  provider: EIP1193Provider
 ): Promise<SomniaSessionHandle> {
   const client = thirdwebClient();
-  const adminAccount = await connectMetaMaskOwner(ownerAddress);
+  const adminAccount = await connectMetaMaskOwner(ownerAddress, provider);
 
   const sessionPrivateKey = generatePrivateKey();
   const sessionSigner = privateKeyToAccount({
@@ -418,10 +436,11 @@ export async function sendSomniaSessionTransaction(
 }
 
 export async function revokeSomniaSession(
-  record: SomniaSessionRecord
+  record: SomniaSessionRecord,
+  provider: EIP1193Provider
 ) {
   const client = thirdwebClient();
-  const adminAccount = await connectMetaMaskOwner(record.ownerAddress);
+  const adminAccount = await connectMetaMaskOwner(record.ownerAddress, provider);
 
   const wallet = smartWallet({
     chain: somniaChain,
