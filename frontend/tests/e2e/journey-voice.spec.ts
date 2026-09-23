@@ -4,11 +4,11 @@ import { SAVE_KEY, GUIDE_SAVE_KEY, restoreSave } from "../../app/living-dungeon/
 import { proposal, effect } from "../fixtures/journey";
 const bell = proposal([effect({ kind: "move", target: "bell", place: "player" })], { understanding: "Pick up the brass bell." });
 const bubble = (page: Page) => page.getByRole("complementary", { name: "Speak with Tilly" });
-async function setup(page: Page, mode: "normal" | "denied" | "pending" = "normal") {
-  await page.addInitScript(({ mode, mainKey }) => {
+async function setup(page: Page, mode: "normal" | "denied" | "pending" = "normal", realSpeech = false) {
+  await page.addInitScript(({ mode, mainKey, realSpeech }) => {
     localStorage.setItem(mainKey, "untouched-expedition");
     crypto.getRandomValues=((a:Uint32Array)=>{a.fill(0);return a;}) as typeof crypto.getRandomValues;
-    const state = { started: 0, stopped: 0, played: 0, stoppedAudio: 0, speechRequests: 0, speechCancelled: 0, release: () => {} };
+    const state = { started: 0, stopped: 0, played: 0, ended: 0, peak: 0, audioState: "", stoppedAudio: 0, speechRequests: 0, speechCancelled: 0, release: () => {} };
     Object.assign(window, { voiceTest: state });
     Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: async () => {
       state.started++;
@@ -25,12 +25,20 @@ async function setup(page: Page, mode: "normal" | "denied" | "pending" = "normal
     }
     Object.defineProperty(window, "MediaRecorder", { configurable: true, value: Recorder });
     const start = AudioBufferSourceNode.prototype.start, stop = AudioBufferSourceNode.prototype.stop;
-    AudioBufferSourceNode.prototype.start = function(...args) { if ((this.buffer?.length ?? 0) > 1) state.played++; return start.apply(this, args); };
+    AudioBufferSourceNode.prototype.start = function(...args) {
+      if ((this.buffer?.length ?? 0) > 1) {
+        state.played++; state.audioState = this.context.state;
+        for (const sample of this.buffer!.getChannelData(0)) state.peak = Math.max(state.peak, Math.abs(sample));
+        this.addEventListener("ended", () => { state.ended++; }, { once: true });
+      }
+      return start.apply(this, args);
+    };
     AudioBufferSourceNode.prototype.stop = function(...args) { state.stoppedAudio++; return stop.apply(this, args); };
     const original = window.fetch.bind(window);
     window.fetch = async (url, init) => {
       if (String(url) !== "/api/living-dungeon/speak") return original(url, init);
       state.speechRequests++;
+      if (realSpeech) return original(url, init);
       const pcm = new Uint8Array(48000); const view = new DataView(pcm.buffer);
       for (let i = 0; i < 24000; i++) view.setInt16(i * 2, Math.sin(i / 20) * 2000, true);
       return new Response(new ReadableStream<Uint8Array>({
@@ -41,14 +49,14 @@ async function setup(page: Page, mode: "normal" | "denied" | "pending" = "normal
         },
       }), { headers: { "content-type": "audio/pcm" } });
     };
-  }, { mode, mainKey: SAVE_KEY });
+  }, { mode, mainKey: SAVE_KEY, realSpeech });
   await page.route("**/api/living-dungeon/transcribe", route => route.fulfill({ json: { text: "Pick up the brass bell." } }));
   await page.route("**/api/living-dungeon/journey", route => {
     const body = route.request().postDataJSON(), world = restoreSave(body.save)!;
     return route.fulfill({ json: { source: "ai", proposal: bell, message: "", runId: world.runId, revision: world.turn, requestId: body.requestId } });
   });
 }
-const metrics = (page: Page) => page.evaluate(() => (window as unknown as { voiceTest: { started: number; stopped: number; played: number; stoppedAudio: number; speechRequests: number; speechCancelled: number; release: () => void } }).voiceTest);
+const metrics = (page: Page) => page.evaluate(() => (window as unknown as { voiceTest: { started: number; stopped: number; played: number; ended: number; peak: number; audioState: string; stoppedAudio: number; speechRequests: number; speechCancelled: number; release: () => void } }).voiceTest);
 async function open(page: Page) { await page.goto("/living-dungeon/learn", { waitUntil: "networkidle" }); await page.getByRole("button", { name: "Speak with Tilly", exact: true }).click(); }
 async function send(page: Page) { await bubble(page).getByRole("button", { name: "Start talking", exact: true }).click(); await expect(bubble(page).getByText("Listening", { exact: true })).toBeVisible(); await expect(bubble(page).getByRole("region", { name: "Tilly voice conversation" })).toHaveAttribute("data-voice-state", "listening"); await bubble(page).getByRole("button", { name: "Send to Tilly", exact: true }).click(); }
 
@@ -89,6 +97,74 @@ test("closing during a delayed interpretation prevents a late spoken reply", asy
   await expect(bubble(page).getByRole("button", { name: "Speak again", exact: true })).toBeVisible();
   expect((await metrics(page)).speechRequests).toBe(0);
   expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
+});
+
+test("readback starts after natural room playback without pressing Done", async ({ page }) => {
+  await setup(page); await open(page); await send(page); await actionStarted(page);
+  await expect(page.getByLabel("Room playback")).toContainText("Finished", { timeout: 20_000 });
+  await expect.poll(async () => (await metrics(page)).played).toBeGreaterThan(0);
+  expect((await metrics(page)).speechRequests).toBe(1);
+});
+
+test("walking past the room animation still reads the committed outcome", async ({ page }) => {
+  await setup(page); await open(page); await send(page); await actionStarted(page);
+  const floor = page.getByRole("group", { name: /^Room floor\./ });
+  await floor.focus(); await page.keyboard.press("ArrowLeft");
+  await expect(page.getByLabel("Room playback")).toHaveCount(0);
+  await expect.poll(async () => (await metrics(page)).played).toBeGreaterThan(0);
+  expect((await metrics(page)).speechRequests).toBe(1);
+});
+
+test("inspecting a character while waiting for readback does not discard it", async ({ page }) => {
+  await setup(page); await open(page); await send(page); await actionStarted(page);
+  await page.getByRole("button", { name: "Inspect Gary", exact: true }).click();
+  await expect.poll(async () => (await metrics(page)).played, { timeout: 20_000 }).toBeGreaterThan(0);
+  expect((await metrics(page)).speechRequests).toBe(1);
+});
+
+test("Listen consumes the queued readback so finishing the animation cannot restart it", async ({ page }) => {
+  await setup(page); await open(page); await send(page); await actionStarted(page);
+  await page.getByLabel("Room playback").getByRole("button", { name: "Pause", exact: true }).click();
+  await page.getByRole("button", { name: "Speak with Tilly", exact: true }).click();
+  await bubble(page).getByRole("button", { name: "Listen", exact: true }).click();
+  await expect.poll(async () => (await metrics(page)).played).toBeGreaterThan(0);
+  await bubble(page).getByRole("button", { name: "Full details", exact: true }).click();
+  const close = page.getByRole("button", { name: "Close panel", exact: true });
+  if (await close.isVisible()) await close.click();
+  await finishAction(page);
+  await expect(page.getByLabel("Room playback")).toContainText("Finished");
+  expect((await metrics(page)).speechRequests).toBe(1);
+  expect((await metrics(page)).speechCancelled).toBe(0);
+});
+
+test("starting a new recording discards the previous queued readback", async ({ page }) => {
+  await setup(page); await open(page); await send(page); await actionStarted(page);
+  await page.getByLabel("Room playback").getByRole("button", { name: "Pause", exact: true }).click();
+  await page.getByRole("button", { name: "Speak with Tilly", exact: true }).click();
+  await bubble(page).getByRole("button", { name: "Speak again", exact: true }).click();
+  await bubble(page).getByRole("button", { name: "Cancel", exact: true }).click();
+  await bubble(page).getByRole("button", { name: "Full details", exact: true }).click();
+  const close = page.getByRole("button", { name: "Close panel", exact: true });
+  if (await close.isVisible()) await close.click();
+  await finishAction(page);
+  await expect(page.getByLabel("Room playback")).toContainText("Finished");
+  expect((await metrics(page)).speechRequests).toBe(0);
+});
+
+test("real Marin readback plays through the browser after walking", async ({ page }, info) => {
+  test.skip(process.env.LIVING_REAL_SPEECH !== "true", "Opt-in real speech request on an authorized deployment.");
+  await setup(page, "normal", true); await open(page); await send(page); await actionStarted(page);
+  const response = page.waitForResponse(r => r.url().endsWith("/api/living-dungeon/speak"));
+  await page.getByRole("group", { name: /^Room floor\./ }).focus(); await page.keyboard.press("ArrowLeft");
+  const audio = await response;
+  expect(audio.status()).toBe(200); expect(audio.headers()["content-type"]).toBe("audio/pcm");
+  expect(await audio.finished()).toBeNull();
+  await expect.poll(async () => { const m = await metrics(page); return m.played > 0 && m.ended === m.played; }, { timeout: 30_000 }).toBe(true);
+  const result = await metrics(page);
+  expect(result.peak).toBeGreaterThan(.01); expect(result.audioState).toBe("running"); expect(result.speechRequests).toBe(1);
+  expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe("untouched-expedition");
+  await info.attach("real-readback-metrics", { body: JSON.stringify(result), contentType: "application/json" });
+  await page.screenshot({ path: info.outputPath("real-marin-readback.png") });
 });
 
 test("denied microphone offers typing, and closing pending permission stops a late stream", async ({ page }) => {

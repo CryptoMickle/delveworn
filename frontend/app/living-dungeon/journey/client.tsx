@@ -64,20 +64,27 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   function stop(message = "Stopped waiting. Your words and room are unchanged.") {
     request.current.generation++; request.current.controller?.abort(); request.current.controller = null; setBusy(false); setMessage(message);
   }
-  function edit(value: string) { cancelConversationRef.current(); voice.stop(); voiceMode.current = false; setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
+  function edit(value: string) { pendingNarration.current = null; cancelConversationRef.current(); voice.stop(); voiceMode.current = false; setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
   const dictation = useDictation(text => {
     const combined = [words.trim(), text].filter(Boolean).join(" ");
     if (combined.length > 1000) { setExtraDictation(text); return; }
     edit(combined);
   });
   function closeVoice() { pendingNarration.current=null; conversationMic.cancel(); voice.stop(); if (voiceMode.current && busy) stop(""); voiceMode.current = false; setVoiceOpen(false); }
-  function navigate(next: MobilePanel | null) { dictation.cancel(); closeVoice(); setActivePanel(next); }
+  // Browsing the room hides the portrait, but does not withdraw a spoken reply.
+  // Only an explicit close, a new request or leaving the page cancels readback.
+  function dismissVoice() {
+    conversationMic.cancel();
+    if (voiceMode.current && busy) stop("");
+    setVoiceOpen(false);
+  }
+  function navigate(next: MobilePanel | null) { dictation.cancel(); dismissVoice(); setActivePanel(next); }
   function startConversation() {
-    dictation.cancel(); voice.stop(); voice.unlock(); voiceMode.current = true;
+    pendingNarration.current = null; dictation.cancel(); voice.stop(); voice.unlock(); voiceMode.current = true;
     setSpokenEnabled(true); setVoiceOpen(true); setActivePanel(null); void conversationMic.start();
   }
-  function listen() { voice.unlock(); void voice.say(spokenCaption); }
-  function voiceDetails() { setShowLastOutcome(true); closeVoice(); setActivePanel("rook"); if (!mobile) requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }
+  function listen() { pendingNarration.current = null; voice.unlock(); void voice.say(spokenCaption); }
+  function voiceDetails() { setShowLastOutcome(true); dismissVoice(); setActivePanel("rook"); if (!mobile) requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }
   function openVoice() {
     dictation.cancel(); setActivePanel(null); setVoiceOpen(true); voiceMode.current = true;
     if (review && world) { setSpokenCaption(spokenClarification(world, review.proposal)); setSpokenPhase("proposal"); }
@@ -199,10 +206,10 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   const cancelConversation = conversationMic.cancel, stopVoice = voice.stop;
   useEffect(() => { cancelConversationRef.current = cancelConversation; }, [cancelConversation]);
   useEffect(() => {
-    if (conflict) { cancelConversation(); stopVoice(); }
+    if (conflict) { pendingNarration.current = null; voiceMode.current = false; cancelConversation(); stopVoice(); }
   }, [conflict, cancelConversation, stopVoice]);
   useEffect(() => {
-    const hide = () => { if (document.hidden && voiceMode.current) { voiceMode.current = false; stop(""); } };
+    const hide = () => { if (document.hidden && voiceMode.current) { pendingNarration.current = null; voiceMode.current = false; stop(""); } };
     document.addEventListener("visibilitychange", hide);
     return () => document.removeEventListener("visibilitychange", hide);
   }, []);
@@ -219,7 +226,10 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     try {
       const next = walkingSave(latest, target, from);
       if (!persist(next)) return null;
-      if (!busy) closeVoice(); else setVoiceOpen(false);
+      if (!busy) dismissVoice(); else setVoiceOpen(false);
+      // Walking ends the visual replay, not the already committed spoken reply.
+      // Consume it before removing the scene's completion callback.
+      if (moment) playbackFinished(moment.id);
       setMoment(null);
       return route;
     } catch { return null; }
