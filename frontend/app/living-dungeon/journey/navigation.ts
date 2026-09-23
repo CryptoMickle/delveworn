@@ -28,7 +28,7 @@ export function walkRoute(world: World, target: Point, from?: Point): Point[] | 
     const p = layout.pointFor(person.id), radius = person.id === "echo" ? 8 : 5;
     obstacles.push({ left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 3 });
   }
-  for (const id of [ROOMS[world.room].door, ...(world.room === 2 ? ["conduit"] : []), ...layout.floor.map(t => t.id)]) {
+  for (const id of [ROOMS[world.room].door, ...(world.room === 2 ? ["conduit"] : []), ...layout.navigationFloor.map(t => t.id)]) {
     const p = layout.pointFor(id);
     obstacles.push({ left: p.left - 4, right: p.left + 4, top: p.top - 3, bottom: p.top + 2 });
   }

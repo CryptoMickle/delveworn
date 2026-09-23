@@ -1,0 +1,43 @@
+"use client";
+import { useEffect, useState, type CSSProperties } from "react";
+import { beatDuration, type RoomBeat, type RoomTurn } from "./room-events";
+import { LoosePropArt } from "./prop-art";
+import styles from "./journey.module.css";
+
+export function useRoomPlayback(moment: RoomTurn | null) {
+  const [playback, setPlayback] = useState({ id: "", index: 0, paused: false, replay: 0 });
+  const same = playback.id === moment?.id;
+  const index = same ? playback.index : 0, paused = same && playback.paused, replay = same ? playback.replay : 0;
+  const beat = moment?.beats[index] ?? null;
+  const update = (next: number, pause = paused) => { if (moment) setPlayback({ id: moment.id, index: next, paused: pause, replay }); };
+  useEffect(() => {
+    if (!moment || !beat || paused) return;
+    const timer = setTimeout(() => setPlayback({ id: moment.id, index: index + 1, paused: false, replay }), beatDuration(beat));
+    return () => clearTimeout(timer);
+  }, [moment, beat, index, paused, replay]);
+  return { beat, index, paused, key: `${moment?.id}:${index}:${replay}`, next: () => update(index + 1),
+    skip: () => update(moment?.beats.length ?? 0), pause: () => update(index, !paused),
+    replay: () => { if (moment) setPlayback({ id: moment.id, index: 0, paused: false, replay: replay + 1 }); } };
+}
+const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
+export function RoomMoment({ beat }: { beat: RoomBeat }) {
+  const { point } = beat;
+  const textPoint = { left: `${clamp(point.left, 35, 65)}%`, top: `${clamp(point.top - (beat.kind === "speech" ? 48 : 30), 4, 28)}%` };
+  const motion = { left: `${point.left}%`, top: `${point.top - 5}%`, "--from-left": `${beat.from?.left ?? point.left}%`, "--from-top": `${(beat.from?.top ?? point.top) - 5}%` } as CSSProperties;
+  return <div className={styles.roomMoment} aria-label="Room action" data-room-event={beat.kind}>
+    {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{beat.name}</b><q>{beat.text}</q></div>
+      : <>
+        {beat.item && ["transfer", "craft"].includes(beat.kind) && <div className={styles.momentItem} style={motion}><LoosePropArt thing={beat.item} /></div>}
+        <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />
+        <div className={styles.momentLabel} style={textPoint}><b>{beat.name}</b><span>{beat.text}</span></div>
+        {beat.kind === "wet" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m50 60-25-20m25 20 28-28m-28 28 7-41m-7 41-30 2m30-2 29 9" fill="none" stroke="#bbdce3" strokeWidth="4" strokeLinecap="round" /></svg>}
+        {beat.kind === "damage" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m20 75 60-60M35 88 58 32" fill="none" stroke="#f0b392" strokeWidth="5" /></svg>}
+      </>}
+  </div>;
+}
+export function RoomMomentControls({ moment, playback }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback> }) {
+  return <div className={styles.momentControls} aria-label="Room playback">
+    <span>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? `${playback.beat.name} speaks` : playback.beat.text}` : `Turn ${moment.turn} · Finished`}</span>
+    <div>{playback.beat ? <><button onClick={playback.pause}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
+  </div>;
+}

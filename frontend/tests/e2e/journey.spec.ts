@@ -10,6 +10,11 @@ async function setup(page:Page,proposals:Proposal[]) {
  await page.route("**/api/living-dungeon/journey",async route=>{const b=route.request().postDataJSON();const w=restoreSave(b.save)!;await route.fulfill({contentType:"application/json",body:JSON.stringify({source:"ai",proposal:proposals[i++],message:"",revision:w.turn,runId:w.runId,requestId:b.requestId})});});
 }
 async function seed(page:Page,room:number) { await page.addInitScript(({key,value})=>{if(!localStorage.getItem(key))localStorage.setItem(key,value);},{key:SAVE_KEY,value:JSON.stringify(fixture(room))}); }
+async function guideHeading(page: Page, name: string) {
+ if(onPhone(page)){await closePanel(page);await page.getByRole("button",{name:"Help and options",exact:true}).click();}
+ await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
+ if(onPhone(page))await closePanel(page);
+}
 const currentRoom=async(page:Page,name:string)=>expect(page.getByLabel("The room as it is now").getByText(name,{exact:true})).toBeVisible();
 test("a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves",async({page},info)=>{
  const original=JSON.stringify(envelope(createRun(20260922,"original-journey-test")));
@@ -28,6 +33,7 @@ test("a free expedition reaches Kevin, Witness and Echo with its actual possessi
  await ask(page,"Close the conduit.");await act(page);await ask(page,"Open the archive door behind our screen.");await act(page);await travelTo(page,"Review journey to Echo’s Threshold");await act(page);
  await currentRoom(page,"Echo’s Threshold");await closePanel(page);await page.getByRole("button",{name:"Inspect Echo",exact:true}).click();await expect(page.getByRole("img",{name:"Portrait of Echo"})).toBeVisible();await page.screenshot({path:info.outputPath("echo.png"),fullPage:true});await closePanel(page);await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("echo-scene.png")});
  await ask(page,"Use our screen to reach the final gate.");await expect(page.getByText("70% chance",{exact:true})).toBeVisible();await act(page);await travelTo(page,"Review escape");await act(page);
+ if(onPhone(page))await openPanel(page,"rook");
  await expect(page.getByRole("heading",{name:"You found your way.",exact:true})).toBeVisible();expect(await page.evaluate(key=>localStorage.getItem(key),ORIGINAL_KEY)).toBe(original);
  expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY))!))!.won).toBe(true);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
@@ -35,9 +41,9 @@ test("a free expedition reaches Kevin, Witness and Echo with its actual possessi
 test("the guide follows an original idea and writes only to its separate practice",async({page},info)=>{
  const main=JSON.stringify(fixture(1));await page.addInitScript(({key,value})=>localStorage.setItem(key,value),{key:SAVE_KEY,value:main});
  await setup(page,[proposal([effect({target:"milo",text:"Gary has missed lunch. I measured the exit, he measured the chain."})])]);await page.goto("/living-dungeon/learn");
- await expect(page.getByRole("heading",{name:"Start by looking around."})).toBeVisible();await page.getByRole("button",{name:"Inspect Milo Wrongturn"}).click();await expect(page.getByRole("heading",{name:"Tell Tilly what you want to try."})).toBeVisible();
- await ask(page,"Ask Milo what he noticed about Gary.");await expect(page.getByRole("heading",{name:"Read the possible consequences."})).toBeVisible();await page.screenshot({path:info.outputPath("learning.png"),fullPage:true});
- expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBeNull();await act(page);await expect(page.getByRole("heading",{name:"Build on what actually happened."})).toBeVisible();
+ await guideHeading(page,"Start by looking around.");await page.getByRole("button",{name:"Inspect Milo Wrongturn"}).click();await guideHeading(page,"Tell Tilly what you want to try.");
+ await ask(page,"Ask Milo what he noticed about Gary.");await guideHeading(page,"Read the possible consequences.");await page.screenshot({path:info.outputPath("learning.png"),fullPage:true});
+ expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBeNull();await openPanel(page,"rook");await act(page);await guideHeading(page,"Build on what actually happened.");
  expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe(main);expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY))!))!.turn).toBe(1);
 });
 test("reports have visible pending and delivered outcomes, and Echo uses only delivered information",async({page},info)=>{
@@ -88,6 +94,7 @@ test("asking Gary for terms is a conversation, not a successful rescue or accept
  await expect(page.getByRole("heading",{name:"What you would say",exact:true})).toBeVisible();
  await expect(page.getByText("100% chance",{exact:true})).toHaveCount(0);
  await act(page);
+ if(onPhone(page))await openPanel(page,"rook");
  await expect(page.getByRole("status")).toContainText("You talked.");
  await expect(page.getByRole("status")).toContainText("Promise to bring my key back");
  await expect(page.getByRole("status")).not.toContainText("It worked.");

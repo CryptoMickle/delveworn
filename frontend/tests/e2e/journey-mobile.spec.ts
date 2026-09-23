@@ -72,7 +72,8 @@ test("dictation appends editable text without sending an idea or changing the sa
   await expect(page.getByRole("button", { name: "Try it · 1 turn", exact: true })).toBeVisible();
   expect(ideas).toBe(1); expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBeNull();
   await page.getByRole("button", { name: "Try it · 1 turn", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Back to the room", exact: true })).toBeVisible();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(page.getByLabel("Room action", { exact: true })).toBeVisible();
   expect(restoreSave(JSON.parse((await page.evaluate(key => localStorage.getItem(key), SAVE_KEY))!))!.turn).toBe(1);
   await page.screenshot({ path: info.outputPath("outcome.png") });
 });

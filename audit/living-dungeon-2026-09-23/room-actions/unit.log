@@ -1,0 +1,47 @@
+✔ strike and miss show exact injury branches; preview never changes the room (4.600084ms)
+✔ guard blocks Gary and opens one subsequent attack; disarm reduces persistent retaliation (9.384792ms)
+✔ walking cannot end a fight; retreat does, retaining wounds, gate and captive (10.782792ms)
+✔ yielded guards stop attacking and permit the key and gate, but do not free Milo automatically (12.239292ms)
+✔ creative distraction, restraints and persuasion remain effective during a fight (9.393959ms)
+✔ an attack breaks Gary's permission even on a miss; existing loan still has to be honoured (1.78725ms)
+✔ defeat ends attempts, movement and travel without clearing or rewriting the journal (30.81575ms)
+✔ unphysical combat batches, guaranteed attacks and absent targets are rejected; claims cannot set damage (0.947ms)
+✔ a missed visible attack is reportable; only delivered combat reports teach Echo (17.778792ms)
+✔ subduing a witness stops undelivered reports; Echo does not yield and defending still carries risk (51.787292ms)
+✔ pre-combat saves retain their original structure, and AI sees accurate combat facts without mutation (19.016708ms)
+✔ walking preserves old saves and all timers, records the real position and coalesces repeated steps (47.745125ms)
+✔ paths go around the workbench, reject walls and furniture, and exist in every room (17.708916ms)
+✔ free movement cannot release Milo, open a gate, leave a room or move a bound player (0.484958ms)
+✔ the open floor extends to the back and sides in every room without invalidating old saves (144.611708ms)
+✔ a changed destination routes from the visible position and keeps only the newest destination (1.255792ms)
+✔ later attempts retain or reset position correctly and the old sound stays at its origin (13.309792ms)
+✔ only committed dialogue appears; failed deals cannot speak or hand over the key (5.301584ms)
+✔ freeing Milo and opening the gate produce different visual events (2.7935ms)
+✔ a construction uses the real created object and remains at its actual location (2.724959ms)
+✔ failed attacks show real retaliation, never invented damage to the target (2.765ms)
+✔ the room explains a gate that the guard closes again within the same turn (0.884208ms)
+✔ reports reflect actual queued and stopped states (5.849458ms)
+✔ water and extinguishing show only actual changes to the target (0.859167ms)
+✔ a person keeping quiet is not described as physically wrapped (0.454458ms)
+✔ four rooms preserve real possessions, promises and construction through exact save replay and final escape (18.567333ms)
+✔ travel needs a real adjacent open passage and freed Milo; positioning alone never leaves the room (2.219041ms)
+✔ left-behind items are inaccessible but survive backtracking; containers do not refill (6.469625ms)
+✔ wrapped possessions travel together and cannot be used twice or detached from another room (4.302375ms)
+✔ Gary's long promise follows the party and a later fire breaches it without erasing earlier kept terms (5.294208ms)
+✔ visible reports arrive after two actual turns; closing the conduit stops pending but never delivered reports (9.437417ms)
+✔ construction reports create a concrete Echo countermeasure only after delivery, including across travel (4.914083ms)
+✔ darkness hides construction from the witness (5.158625ms)
+✔ the witness sees the actual order within one attempt, including earlier darkness and distraction (8.807417ms)
+✔ a failed action cannot create a report or consume a resource, but time still passes (7.895ms)
+✔ AI gets only present things plus real persistent context and cannot mutate the submitted save (24.431958ms)
+✔ the new API rejects an AI action against an absent person instead of returning a playable proposal (4.688458ms)
+✔ incomplete provider replies remain unplayable and have a safe diagnostic without exposing provider content (2.184667ms)
+✔ AI cannot reoffer existing active terms or negotiate with Gary from a later room (8.19475ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 433.434458

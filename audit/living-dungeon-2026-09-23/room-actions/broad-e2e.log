@@ -1,0 +1,292 @@
+
+Running 110 tests using 1 worker
+
+(node:14247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    1 [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat previews health, reacts, offers alternatives and replays without changing the main expedition (6.9s)
+  ✓    2 [desktop-chromium] › tests/e2e/journey-combat.spec.ts:46:5 › defeat survives reload and only an explicit confirmed restart replaces practice (1.1s)
+  ✓    3 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position (1.1s)
+  ✓    4 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position (1.1s)
+  ✓    5 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position (1.2s)
+  ✓    6 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position (1.1s)
+  ✓    7 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:56:5 › dictation appends editable text without sending an idea or changing the save (1.3s)
+  ✓    8 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:80:5 › closing, denying or abandoning microphone permission preserves the draft and stops tracks (736ms)
+  ✓    9 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:92:5 › microphone denial offers writing, and a failed transcription cannot erase text (1.1s)
+  ✓   10 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:101:5 › late transcription after closing is discarded and full drafts are never overwritten (1.0s)
+  ✓   11 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:111:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow (807ms)
+  ✓   12 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:119:5 › a real browser encoder records synthetic audio using a supported container (3.3s)
+  ✓   13 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 1 (1.9s)
+  ✓   14 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 2 (1.6s)
+  ✓   15 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3 (1.9s)
+  ✓   16 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 4 (1.6s)
+  ✓   17 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with gary (1.1s)
+  ✓   18 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with gary (1.2s)
+  ✓   19 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with gary (1.1s)
+  ✓   20 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with kevin (1.2s)
+  ✓   21 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with kevin (1.2s)
+  ✓   22 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with kevin (1.2s)
+  ✓   23 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness (1.3s)
+  ✓   24 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness (1.3s)
+  ✓   25 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness (1.3s)
+  ✓   26 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with echo (1.2s)
+  ✓   27 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with echo (1.2s)
+  ✓   28 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with echo (1.2s)
+  ✓   29 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:48:5 › moved belongings, constructions, attached support and sound stay with their locations (1.3s)
+  ✓   30 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:80:5 › sound stays where it happened and carried fire follows its holder (680ms)
+  ✓   31 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (3.1s)
+  ✓   32 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:55:5 › a missed attack shows the counterattack and persistent health without fake success (1.1s)
+  ✘   33 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (45.2s)
+(node:14564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   34 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (3.0s)
+  ✓   35 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:82:5 › closing during a delayed interpretation prevents a late spoken reply (1.7s)
+  ✓   36 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:98:5 › denied microphone offers typing, and closing pending permission stops a late stream (1.4s)
+  ✓   37 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:106:5 › abandoned microphone permission cannot start recording later (1.3s)
+  ✓   38 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:115:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (1.7s)
+  ✓   39 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:132:5 › voice failure keeps the proposal readable and a clarification cannot be executed (1.5s)
+  ✓   40 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:149:5 › a typed plan can be heard without granting microphone access (1.6s)
+  ✓   41 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:162:5 › a combat suggestion explains health risk instead of claiming there is a promise (1.5s)
+  ✓   42 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:178:5 › the portrait stops on Escape, restores focus and respects reduced motion (1.4s)
+  ✓   43 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:14:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.9s)
+  ✓   44 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:32:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (784ms)
+  ✓   45 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:43:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position (2.8s)
+  ✓   46 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:63:5 › walking does not consume a pending report or travel through the gate (2.5s)
+  ✓   47 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.3s)
+  ✓   48 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:96:5 › visible floor near the back, sides and front can be reached and reloaded (1.2s)
+  ✓   49 [desktop-chromium] › tests/e2e/journey.spec.ts:19:5 › a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves (5.7s)
+  ✓   50 [desktop-chromium] › tests/e2e/journey.spec.ts:41:5 › the guide follows an original idea and writes only to its separate practice (1.3s)
+  ✓   51 [desktop-chromium] › tests/e2e/journey.spec.ts:49:5 › reports have visible pending and delivered outcomes, and Echo uses only delivered information (4.7s)
+  ✓   52 [desktop-chromium] › tests/e2e/journey.spec.ts:56:5 › backtracking retrieves the same room while an old pending AI response cannot execute after travel preview (834ms)
+  ✓   53 [desktop-chromium] › tests/e2e/journey.spec.ts:62:5 › stopping a queued report and extinguishing a flame are reflected in the room (2.5s)
+  ✓   54 [desktop-chromium] › tests/e2e/journey.spec.ts:85:5 › corrupt and cross-tab saves cannot be overwritten (908ms)
+  ✓   55 [desktop-chromium] › tests/e2e/journey.spec.ts:90:5 › asking Gary for terms is a conversation, not a successful rescue or accepted deal (1.1s)
+(node:14729) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   56 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat previews health, reacts, offers alternatives and replays without changing the main expedition (3.3s)
+  ✓   57 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:46:5 › defeat survives reload and only an explicit confirmed restart replaces practice (1.2s)
+  ✓   58 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position (1.7s)
+  ✓   59 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position (1.8s)
+  ✓   60 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position (1.8s)
+  ✓   61 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position (1.9s)
+  ✓   62 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:56:5 › dictation appends editable text without sending an idea or changing the save (1.9s)
+  ✓   63 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:80:5 › closing, denying or abandoning microphone permission preserves the draft and stops tracks (1.2s)
+  ✓   64 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:92:5 › microphone denial offers writing, and a failed transcription cannot erase text (1.6s)
+  ✓   65 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:101:5 › late transcription after closing is discarded and full drafts are never overwritten (1.5s)
+  ✓   66 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:111:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow (1.4s)
+  ✓   67 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:119:5 › a real browser encoder records synthetic audio using a supported container (3.7s)
+  ✓   68 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 1 (4.9s)
+  ✓   69 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 2 (4.0s)
+  ✓   70 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3 (5.9s)
+  ✓   71 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 4 (4.3s)
+  ✓   72 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with gary (1.7s)
+  ✓   73 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with gary (1.7s)
+  ✓   74 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with gary (1.6s)
+  ✓   75 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with kevin (1.8s)
+  ✓   76 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with kevin (1.8s)
+  ✓   77 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with kevin (1.8s)
+  ✓   78 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness (2.3s)
+  ✓   79 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness (2.3s)
+  ✓   80 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness (2.3s)
+  ✓   81 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with echo (1.7s)
+  ✓   82 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with echo (1.7s)
+  ✓   83 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with echo (1.8s)
+  ✓   84 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:48:5 › moved belongings, constructions, attached support and sound stay with their locations (1.9s)
+  ✓   85 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:80:5 › sound stays where it happened and carried fire follows its holder (965ms)
+  ✓   86 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (3.1s)
+  ✓   87 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:55:5 › a missed attack shows the counterattack and persistent health without fake success (1.4s)
+  ✘   88 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (45.3s)
+(node:15048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   89 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (2.6s)
+  ✓   90 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:82:5 › closing during a delayed interpretation prevents a late spoken reply (1.8s)
+  ✓   91 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:98:5 › denied microphone offers typing, and closing pending permission stops a late stream (1.8s)
+  ✓   92 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:106:5 › abandoned microphone permission cannot start recording later (1.7s)
+  ✓   93 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:115:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (2.2s)
+  ✓   94 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:132:5 › voice failure keeps the proposal readable and a clarification cannot be executed (1.7s)
+  ✓   95 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:149:5 › a typed plan can be heard without granting microphone access (2.0s)
+  ✓   96 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:162:5 › a combat suggestion explains health risk instead of claiming there is a promise (1.7s)
+  ✓   97 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:178:5 › the portrait stops on Escape, restores focus and respects reduced motion (1.9s)
+  ✓   98 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:14:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.9s)
+  ✓   99 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:32:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (1.1s)
+  ✓  100 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:43:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position (3.2s)
+  ✓  101 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:63:5 › walking does not consume a pending report or travel through the gate (2.3s)
+  ✘  102 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.3s)
+(node:15145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  103 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:96:5 › visible floor near the back, sides and front can be reached and reloaded (1.6s)
+  ✓  104 [small-iphone-webkit] › tests/e2e/journey.spec.ts:19:5 › a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves (5.4s)
+  ✘  105 [small-iphone-webkit] › tests/e2e/journey.spec.ts:41:5 › the guide follows an original idea and writes only to its separate practice (45.8s)
+(node:15249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  106 [small-iphone-webkit] › tests/e2e/journey.spec.ts:49:5 › reports have visible pending and delivered outcomes, and Echo uses only delivered information (2.4s)
+  ✓  107 [small-iphone-webkit] › tests/e2e/journey.spec.ts:56:5 › backtracking retrieves the same room while an old pending AI response cannot execute after travel preview (1.3s)
+  ✓  108 [small-iphone-webkit] › tests/e2e/journey.spec.ts:62:5 › stopping a queued report and extinguishing a flame are reflected in the room (2.8s)
+  ✓  109 [small-iphone-webkit] › tests/e2e/journey.spec.ts:85:5 › corrupt and cross-tab saves cannot be overwritten (1.3s)
+  ✓  110 [small-iphone-webkit] › tests/e2e/journey.spec.ts:90:5 › asking Gary for terms is a conversation, not a successful rescue or accepted deal (1.3s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Try it · 1 turn', exact: true })
+        - locator resolved to <button disabled class="journey-module__3VJEeW__primary">Try it · 1 turn</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        86 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      74 |     return route.fulfill({json:{source:"ai",proposal:proposal([effect({target:"player",text:words})]),runId:w.runId,revision:w.turn,requestId:b.requestId}});
+      75 |   });
+    > 76 |   await page.goto("/living-dungeon/learn"); await compose(page,"Explain my idea."); await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+         |                                                                                                                                                        ^
+      77 |   await nextUntil(page,"speech");
+      78 |   const speech=scene(page).getByLabel("Room action").locator("q"); await expect(speech).toHaveText(words);
+      79 |   const room=(await scene(page).locator("[data-light]").boundingBox())!,text=(await speech.boundingBox())!;
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:76:152
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Try it · 1 turn', exact: true })
+        - locator resolved to <button disabled class="journey-module__3VJEeW__primary">Try it · 1 turn</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        86 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      74 |     return route.fulfill({json:{source:"ai",proposal:proposal([effect({target:"player",text:words})]),runId:w.runId,revision:w.turn,requestId:b.requestId}});
+      75 |   });
+    > 76 |   await page.goto("/living-dungeon/learn"); await compose(page,"Explain my idea."); await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+         |                                                                                                                                                        ^
+      77 |   await nextUntil(page,"speech");
+      78 |   const speech=scene(page).getByLabel("Room action").locator("q"); await expect(speech).toHaveText(words);
+      79 |   const room=(await scene(page).locator("[data-light]").boundingBox())!,text=(await speech.boundingBox())!;
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:76:152
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 72.95335429769392
+    Received: 84.74
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   11.786645702306075
+
+      80 |   // The moving sprite must not swallow floor taps and open its inspector.
+      81 |   await tap(underSprite.left,underSprite.top-10);
+    > 82 |   expect(restoreSave(JSON.parse((await saved(page))!))!.navigation!.point.top).toBeCloseTo(underSprite.top-10,0);
+         |                                                                                ^
+      83 |   const visible=await pause();
+      84 |   await tap(12,85);await expect(player.locator("[data-avatar-facing]")).toHaveAttribute("data-avatar-facing","left");
+      85 |   const first=await player.evaluate(el=>(el.getAnimations()[0].effect as KeyframeEffect).getKeyframes()[0]);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-walking.spec.ts:82:80
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-walking-a-new-floo-4c296-le-position-without-jumping-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-walking-a-new-floo-4c296-le-position-without-jumping-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-walking-a-new-floo-4c296-le-position-without-jumping-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-walking-a-new-floo-4c296-le-position-without-jumping-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [small-iphone-webkit] › tests/e2e/journey.spec.ts:41:5 › the guide follows an original idea and writes only to its separate practice 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Try it · 1 turn', exact: true })
+
+
+       5 | import { envelope, SAVE_KEY as ORIGINAL_KEY } from "../../app/living-dungeon/mind/storage";
+       6 | import { compose as ask, closePanel, openPanel, travelTo, checkJournal, onPhone } from "./journey-navigation";
+    >  7 | const act=async(page:Page)=>page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+         |                                                                                          ^
+       8 | async function setup(page:Page,proposals:Proposal[]) {
+       9 |  await page.addInitScript(()=>{crypto.getRandomValues=((a:Uint32Array)=>{a.fill(0);return a;}) as typeof crypto.getRandomValues;});let i=0;
+      10 |  await page.route("**/api/living-dungeon/journey",async route=>{const b=route.request().postDataJSON();const w=restoreSave(b.save)!;await route.fulfill({contentType:"application/json",body:JSON.stringify({source:"ai",proposal:proposals[i++],message:"",revision:w.turn,runId:w.runId,requestId:b.requestId})});});
+        at act (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey.spec.ts:7:90)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey.spec.ts:46:94
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-the-guide-follows--16310-ly-to-its-separate-practice-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-the-guide-follows--16310-ly-to-its-separate-practice-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-the-guide-follows--16310-ly-to-its-separate-practice-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-the-guide-follows--16310-ly-to-its-separate-practice-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences 
+    [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences 
+    [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping 
+    [small-iphone-webkit] › tests/e2e/journey.spec.ts:41:5 › the guide follows an original idea and writes only to its separate practice 
+  106 passed (6.0m)

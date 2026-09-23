@@ -19,6 +19,8 @@ test("combat previews health, reacts, offers alternatives and replays without ch
  await page.screenshot({path:info.outputPath("combat-preview.png"),fullPage:true});
  await act(page);
  if (onPhone(page)) {
+   await expect(page.getByRole("dialog")).not.toBeVisible();
+   await openPanel(page, "rook");
    const moves=page.getByRole("region",{name:"Combat moves"});
    await expect(moves.getByRole("button",{name:"Strike",exact:true})).toBeInViewport();
    await expect(moves.getByRole("button",{name:"Retreat",exact:true})).toBeInViewport();

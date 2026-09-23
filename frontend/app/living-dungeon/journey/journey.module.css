@@ -179,3 +179,52 @@
 .page button.roomOutcome{width:100%;text-align:left;background:#243b2c}.roomOutcome>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.4}.roomOutcome>small{display:block;font-size:.7rem;color:#c6d5b4;margin-top:3px}
 @media(max-width:700px) and (max-height:650px){.mobilePage .contextTip{display:none}}
 @media(max-width:700px) and (max-height:650px){.mobilePage{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+
+/* Committed actions are visible where they happened; all artwork is non-interactive. */
+.page .figure>svg[data-condition-art],.page .roomProp>svg[data-condition-art],.page .roomProp>.closedGate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.figureHealth{position:absolute;bottom:-7px;left:22%;width:56%;height:5px;background:#1a1815;border:1px solid #211c16;border-radius:4px;overflow:hidden;pointer-events:none}
+.figureHealth i{display:block;height:100%;background:#d8957f}.figure[data-reaction=free]{filter:drop-shadow(0 0 7px #b3d994)}
+.figure[data-reaction=speech]{filter:drop-shadow(0 0 5px #c9daa3)}
+.roomProp[data-object-condition~=broken]>svg:first-child{filter:grayscale(.7) brightness(.7)}
+.roomProp[data-object-condition~=wet]>svg:first-child{filter:brightness(.8) saturate(.85)}
+.roomProp>small{width:max-content;max-width:110px;white-space:normal;overflow-wrap:normal}
+.roomMoment{position:absolute;inset:0;z-index:1700;pointer-events:none}
+.sceneSpeech,.momentLabel{position:absolute;transform:translateX(-50%);max-width:260px;width:54%;padding:10px 12px;border:1px solid #beaa79;background:#15251af2;box-shadow:0 3px 12px #0008;border-radius:12px;color:#f0e8cc;font-size:clamp(11px,1.2vw,15px);line-height:1.45;text-align:left}
+.sceneSpeech::after{content:"";position:absolute;top:100%;left:50%;border:7px solid transparent;border-top-color:#beaa79}
+.sceneSpeech b,.momentLabel b{display:block;font-size:.78em;letter-spacing:.04em;color:#d4cb99;margin-bottom:3px}
+.sceneSpeech q{display:block}.momentLabel{width:auto;min-width:100px;max-width:52%;font-size:clamp(10px,1vw,13px);border-radius:6px;padding:6px 10px;text-align:center}
+.momentRing{position:absolute;width:11%;aspect-ratio:1.5;border:2px solid #d1e3a8;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 14px #d5e7a740}
+.momentRing[data-kind=damage],.momentRing[data-kind=miss]{border-color:#ecad8f}.momentRing[data-kind=wet]{border-color:#a7dce8}.momentRing[data-kind=report]{border-color:#cbb3e9}
+.momentItem{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-100%);filter:drop-shadow(0 0 5px #e1d99c);z-index:2}.momentItem svg{width:100%;height:100%}
+.momentSplash{position:absolute;width:16%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.momentControls{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 10px;background:#273725;border-top:1px solid #8b926b66;font-size:.75rem;line-height:1.3}
+.momentControls>span{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.momentControls>div{display:flex;gap:3px;flex-shrink:0}.page .momentControls button{padding:6px 8px;min-height:40px;font-size:.7rem}
+.page .tillyBubbleButton.tillyReplying{width:64px;height:64px;border-radius:50%;padding:4px;justify-content:center;background:#203b2a;box-shadow:0 0 0 5px #b4d78c30,0 3px 14px #0008}
+.page .tillyReplying img{width:54px;height:54px}.tillyReplying span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference){
+ .roomMoment .momentItem{animation:itemHandoff 1.1s ease-in-out both}
+ .roomMoment .momentRing{animation:roomRipple 1.2s ease-out both}
+ .roomMoment .momentSplash{animation:roomSplash .8s ease-out both}
+ .figure[data-reaction=damage]>svg:first-child{animation:roomHit .55s ease-in-out 2}
+ .roomProp[data-reaction=craft],.roomProp[data-reaction=open],.roomProp[data-reaction=dark]{animation:roomReveal 1s ease-out}
+ .figure[data-reaction=friendly],.figure[data-reaction=free]{animation:roomReveal 1s ease-out}
+ .tillyReplying[data-speaking=true] img{animation:tillyAnswer 1.4s ease-in-out infinite}
+ .atmosphere{transition:background .7s}
+}
+@keyframes itemHandoff{from{left:var(--from-left);top:var(--from-top);opacity:.5}50%{opacity:1}to{opacity:1}}
+@keyframes roomRipple{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+@keyframes roomSplash{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+@keyframes roomHit{0%,100%{filter:none}35%{filter:brightness(1.8) sepia(.8) saturate(2)}}
+@keyframes roomReveal{from{filter:brightness(1.8) drop-shadow(0 0 10px #dccd86)}to{filter:brightness(1)}}
+@media(max-width:700px){.sceneSpeech{width:65%;padding:7px 9px;font-size:11px}.momentControls{gap:5px;padding:5px 7px}.page .momentControls button{padding:5px 7px}.momentControls>span{font-size:.67rem}.page .roomProp>small{font-size:8px;max-width:85px}}
+
+/* Loose material art has a precise hit area; large targets are available in Things.
+   An invisible halo must not swallow nearby floor taps while walking. */
+.roomProp[data-loose-material=true]::before{width:100%;height:100%}
+@media(max-width:700px){
+ .page .roomProp[data-loose-material=true]>small{display:none}
+ .page .roomProp[data-loose-material=true][aria-pressed=true]>small,.page .roomProp[data-loose-material=true]:focus-visible>small{display:block;background:#13251ced;padding:3px 5px;border-radius:3px}
+}
+
+/* Safari otherwise promotes nearby tiny material buttons above a moving-floor tap. */
+.painting[data-walking=true] .roomProp[data-loose-material=true]{pointer-events:none}

@@ -1,0 +1,66 @@
+/** Visual receipts of a resolved turn. Never used for previews or to change the simulation. */
+import { vitality } from "./combat";
+import { here, type Proposal, type Thing, type World } from "./engine";
+import { roomLayout, sceneLocation, shortName, type Point } from "./scene-layout";
+import { ROOMS } from "./rooms";
+
+export type RoomBeat = {
+  kind: "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice";
+  target: string; name: string; text: string; point: Point; from?: Point; item?: Thing;
+};
+export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[] };
+export function roomTurn(before: World, proposal: Proposal, outcome: { world: World; changes: string[]; success: boolean }): RoomTurn {
+  const after = outcome.world, oldLayout = roomLayout(before), layout = roomLayout(after), room = ROOMS[after.room];
+  const beats: RoomBeat[] = [], visible = here(after), earlier = here(before);
+  const add = (kind: RoomBeat["kind"], id: string, text: string, item?: Thing, from?: Point) => {
+    const thing = visible.find(t => t.id === id) ?? earlier.find(t => t.id === id);
+    const target = visible.some(t => t.id === id) ? id : before.room === after.room && thing ? id : "player";
+    beats.push({ kind, target, name: thing ? shortName(thing) : "The room", text, item, from,
+      point: visible.some(t => t.id === id) ? layout.pointFor(id) : before.room === after.room && thing ? oldLayout.pointFor(id) : layout.pointFor("player") });
+  };
+  if (before.room !== after.room || after.won) {
+    add("notice", "player", after.won ? "You and Milo reach the surface." : `You and Milo enter ${room.name}.`);
+  } else {
+    // Only dialogue accepted by the engine can appear above a speaker.
+    if (outcome.success) for (const e of proposal.effects) {
+      const t = earlier.find(t => t.id === e.target);
+      if (e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);
+    }
+    if (!outcome.success) add("miss", proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", "The attempt failed. Time still passed.");
+    const targetOrder = [...new Set(proposal.effects.filter(e => e.kind !== "say").map(e => e.target))];
+    const order = (t: Thing) => targetOrder.includes(t.id) ? targetOrder.indexOf(t.id) : targetOrder.length;
+    for (const t of [...visible].sort((a, b) => order(a) - order(b))) {
+      const old = earlier.find(o => o.id === t.id);
+      if (!old) { if (t.id.startsWith("made-")) add("craft", t.id, `${t.name} made · ${sceneLocation(after, t)}`, t); continue; }
+      if (t.kind === "person") {
+        const lost = vitality(before, t.id).health - vitality(after, t.id).health;
+        if (lost > 0) add("damage", t.id, `−${lost} health · ${vitality(after, t.id).health}/${vitality(after, t.id).max} left`);
+        if (!before.combat?.disarmed.includes(t.id) && after.combat?.disarmed.includes(t.id)) add("notice", t.id, "Disarmed");
+        if (!before.combat?.surrendered.includes(t.id) && after.combat?.surrendered.includes(t.id)) add("notice", t.id, "Yields the fight");
+      }
+      if (old.place !== t.place) add(t.kind === "person" ? "move" : "transfer", t.id, `${t.name} · ${sceneLocation(after, t)}`, t.kind === "object" ? t : undefined, oldLayout.pointFor(t.id));
+      const changes: Array<["bound" | "wet" | "open" | "burning" | "quiet" | "friendly" | "distracted" | "broken" | "disguised", RoomBeat["kind"], string, RoomBeat["kind"], string]> = [
+        ["bound", "bound", "Bound", "free", "Freed"], ["wet", "wet", "Soaked", "notice", "No longer wet"],
+        ["open", "open", "Opened", "closed", "Closed"], ["burning", "fire", "Alight", "dark", "Flame out"],
+        ["quiet", "quiet", t.kind === "person" ? "Keeping quiet" : "Muffled", "notice", t.kind === "person" ? "Can be heard" : "Unwrapped"], ["friendly", "friendly", "Willing to help", "notice", "No longer helping"],
+        ["distracted", "distracted", "Distracted", "notice", "Watching again"], ["broken", "broken", "Broken", "notice", "Repaired"],
+        ["disguised", "disguised", "Disguised", "notice", "Disguise removed"],
+      ];
+      for (const [tag, gained, label, removed, undo] of changes) if (old.tags.includes(tag) !== t.tags.includes(tag) && !(tag === "open" && t.id === room.door && outcome.changes.some(line => line.includes("shuts the unbraced gate.")))) add(t.tags.includes(tag) ? gained : removed, t.id, t.tags.includes(tag) ? label : undo);
+    }
+    for (const old of earlier.filter(t => t.kind === "object" && !visible.some(next => next.id === t.id))) {
+      if (!proposal.effects.some(e => e.kind === "craft" && e.materials.includes(old.id))) add("notice", old.id, `${old.name} used up`, old);
+    }
+    if (!before.garyPermission && after.garyPermission) add("friendly", "gary", "Gary agrees to help");
+    if (before.garyPermission && !after.garyPermission) add("notice", "gary", "Gary withdraws his help");
+    if (outcome.changes.some(line => line.includes("shuts the unbraced gate."))) add("closed", room.door, "The guard shuts the gate again");
+  }
+  for (const report of after.reports) {
+    const previous = before.reports.find(r => r.id === report.id);
+    if (previous?.status === report.status) continue;
+    add("report", "conduit", report.status === "sent" ? "Report reached Echo" : report.status === "stopped" ? "Report stopped" : "Witness report queued · 2 turns");
+  }
+  if (!beats.length) add("notice", "player", outcome.changes[0] ?? "One turn passes.");
+  return { id: `${after.runId}:${after.turn}`, room: after.room, turn: after.turn, beats };
+}
+export const beatDuration = (beat: RoomBeat) => beat.kind === "speech" ? Math.min(9000, Math.max(3500, beat.text.length * 38)) : 1800;

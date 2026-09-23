@@ -127,3 +127,12 @@ Helse og kampstatus vises i rom og inspeksjon. Inspeksjon har en knapp for å vu
 Kampdata oppstår først når en kamp begynner. Lagringsnøkler og eksisterende v1/v2-journaler er bevart; åtte gamle journaler gjennom alle fire rom er sammenlignet direkte med forrige publiserte motor og gir identisk tilstand. Alle kontroller bruker egne øvingsrunder. Kontrollbevis og publiseringsstatus: `audit/living-dungeon-2026-09-22/combat/README.md`.
 
 Mobilkontrollen flyttet de fire kampvalgene øverst i Tilly-panelet, slik at de er synlige uten å rulle ned bak bunnmenyen. Ekte AI er kontrollert gjennom angrep → avvæpning → retrett i én øvingsjournal, samt et faktisk angrep via iPhone-visningen på delveworn.app.
+
+
+### Konsekvenser vises i rommet — 23. september
+
+Replikker vises ved den som snakker, og faktiske overleveringer, konstruksjoner, vann, frigjøring, binding, skade, porter og rapporter får reaksjoner på riktig sted. Helse, bindinger, innpakkede objekter, porter og byggverk beholder den nye tilstanden etter visningen. Små materialer og konstruksjoner har gjenkjennelige former basert på egenskapene sine. Dette er visning av motorens faktiske resultat; et mislykket forsøk kan ikke vise et oppdiktet vellykket utfall.
+
+På mobil lukkes handlingspanelet etter godkjenning, og rommet kommer frem. Ved stemmesamtale fortsetter Tilly å lese resultatet med et lite animert portrett. Visningen kan pauses og spilles om igjen uten nye turer eller lagringsendringer. Gamle lagringer og gangruter beholdes. Safari-kontroll fanget og rettet både feilrulling og små gjenstander som kunne stjele gulvtrykk under vandring.
+
+Kontroll og publiseringsstatus: [romhandlinger](audit/living-dungeon-2026-09-23/room-actions/README.md).

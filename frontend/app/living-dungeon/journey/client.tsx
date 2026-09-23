@@ -19,6 +19,7 @@ import { useDictation } from "./use-dictation";
 import { walkRoute, type Point } from "./navigation";
 import { sceneLocation } from "./scene-layout";
 import styles from "./journey.module.css";
+import { roomTurn, type RoomTurn } from "./room-events";
 
 type Reviewed = { proposal: Proposal; snapshot: string };
 const exampleWords = ["Fight Gary with my sword. Show me the risk before I commit.", "Disarm Gary so his attacks are less dangerous.", "Soak the cloak with water, then use it to smother the torch. Leave Gary alone for now.", "Wrap the bell in the cloak so I can carry it quietly.", "Ask Gary why he is guarding Milo, and listen to his answer.", "Ask Gary to lend me his key. I promise to return it before we leave.", "Build a screen from the planks and cloak, so I can use it to hide what I do next."];
@@ -36,6 +37,14 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   const [guideOpen, setGuideOpen] = useState(learning);
   const [save, setSave] = useState<Save | null>(null), [words, setWords] = useState("");
   const [review, setReview] = useState<Reviewed | null>(null), [busy, setBusy] = useState(false), [message, setMessage] = useState("");
+  const [moment, setMoment] = useState<RoomTurn | null>(null);
+  useEffect(() => {
+    if (!moment) return;
+    // Wait for the mobile sheet to close before bringing the committed action into view.
+    // An instant move avoids Safari racing a smooth scroll against the next control tap.
+    const frame = requestAnimationFrame(() => document.getElementById("journey-room")?.scrollIntoView({ behavior: "instant", block: "start" }));
+    return () => cancelAnimationFrame(frame);
+  }, [moment]);
   const [selected, setSelected] = useState<string | null>(null), [result, setResult] = useState<string[]>([]), [storageNotice, setStorageNotice] = useState("");
   const [conflict, setConflict] = useState(false), [confirmReset, setConfirmReset] = useState(false);
   const current = useRef<Save | null>(null), storedRaw = useRef<string | null>(null), canSave = useRef(true);
@@ -168,10 +177,11 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
       if (!persist(next)) return;
       const lines = [outcome.success ? (isConversation(review.proposal) ? "You talked." : "It worked.") : "It did not work this time.", ...outcome.changes];
       setResult(lines);
+      setMoment(roomTurn(world, review.proposal, outcome));
+      setActivePanel(null); setVoiceOpen(false);
       voice.stop();
       if (voiceMode.current) { voice.unlock(); const caption = spokenOutcome(lines); setSpokenCaption(caption); setSpokenPhase("outcome"); void voice.say(caption); }
       setReview(null); setWords(""); setMessage("");
-      if (!voiceMode.current) requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
     } catch (error) { setMessage(error instanceof Error ? error.message : "That attempt is no longer possible."); setReview(null); }
   }
   function prepareTravel(destination: number) {
@@ -188,11 +198,11 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     try {
       const next = walkingSave(latest, target, from);
       if (!persist(next)) return null;
-      closeVoice(); setSpokenCaption(""); dictation.cancel(); stop(""); setReview(null); setResult([]); setSelected(null);
+      closeVoice(); setSpokenCaption(""); dictation.cancel(); stop(""); setReview(null); setResult([]); setSelected(null); setMoment(null);
       return route;
     } catch { return null; }
   }
-  function restart() { closeVoice(); setSpokenCaption(""); dictation.cancel(); setActivePanel(null); stop(""); if (persist(newSave())) { setReview(null); setWords(""); setResult([]); setSelected(null); setConfirmReset(false); setExtraDictation(""); } }
+  function restart() { closeVoice(); setSpokenCaption(""); dictation.cancel(); setActivePanel(null); stop(""); if (persist(newSave())) { setMoment(null); setReview(null); setWords(""); setResult([]); setSelected(null); setConfirmReset(false); setExtraDictation(""); } }
   if (!world) return <main className={styles.page}><p>Opening your expedition…</p></main>;
   const room = ROOMS[world.room];
   const available = here(world);
@@ -244,7 +254,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     {storageNotice && <p role="status" className={styles.notice}>{storageNotice}</p>}
     {conflict && <div role="alert" className={styles.notice}><p>This journey changed in another tab.</p><button onClick={() => window.location.reload()}>Reload the updated room</button></div>}
     <div className={styles.layout}>
-      <section className={styles.world} aria-label="Room and belongings"><JourneyScene world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile} />
+      <section className={styles.world} aria-label="Room and belongings"><JourneyScene moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile} />
         <section className={styles.combatHud} aria-label="Your health and combat">
           <div><b>You: {vitality(world, "player").health}/{vitality(world, "player").max} health</b><span>{journeyLost(world) ? "Journey ended" : opponents(world).length ? `Fighting ${opponents(world).map(t => t.name).join(", ")}` : "Sword equipped"}</span></div>
           {!mobile && opponents(world).length > 0 && !journeyLost(world) && <><p>Enemies respond when you act. Walking is free but does not end the fight.</p>{battleActions}</>}

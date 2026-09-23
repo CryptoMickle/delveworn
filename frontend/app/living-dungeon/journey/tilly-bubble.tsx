@@ -78,6 +78,6 @@ export function TillyBubble(p: Props) {
         </details>}
         {!p.enabled && <details className={styles.voicePrivacy}><summary>AI voice · Audio shared with OpenAI</summary><p>Sending shares your audio, words and game context with OpenAI. Replies use an AI voice. The game keeps no raw recording. Tilly suggests a way; you choose whether to try it.</p></details>}
       </div>
-    </section> : <button ref={launcher} className={styles.tillyBubbleButton} onClick={p.onOpen}><Image src={ROOK_PORTRAIT} alt="" width={38} height={38} /><span>Speak with Tilly <span aria-hidden="true">✧</span></span></button>}
+    </section> : <button ref={launcher} className={`${styles.tillyBubbleButton} ${p.audio !== "idle" ? styles.tillyReplying : ""}`} data-speaking={p.audio === "speaking"} title={p.audio !== "idle" ? "Tilly is replying · open voice controls" : undefined} onClick={p.onOpen}><Image src={ROOK_PORTRAIT} alt="" width={38} height={38} /><span>Speak with Tilly <span aria-hidden="true">✧</span></span></button>}
   </aside>;
 }

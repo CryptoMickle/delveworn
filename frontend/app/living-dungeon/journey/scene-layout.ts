@@ -2,6 +2,7 @@ import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale
 import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-layout";
 import type { Thing, World } from "./engine";
 import { ROOMS } from "./rooms";
+import { loosePropSize } from "./prop-shape";
 
 export type Point = { left: number; top: number };
 export const EXIT_POSITION = { left: 88, top: 39 };
@@ -53,14 +54,16 @@ export function roomLayout(world: World) {
     const x = [26, 60, 86][i];
     if (x !== undefined) points.set(t.id, { left: BENCH_POSITION.left - WORKBENCH_WIDTH / 20 + x / 100 * WORKBENCH_WIDTH / 10, top: BENCH_POSITION.top - WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67 * (1 - (24 + i * 5) / 100) });
   });
-  const floor = loose.filter(t => !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
+  // Existing placements also validate saved walks. Keep them identical, then fill gaps with small materials.
+  const legacyFloor = loose.filter(t => !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
+  const floor = [...legacyFloor, ...loose.filter(t => !onWorkbench(t) && !legacyFloor.includes(t))];
   const renderedFloor: Thing[] = [];
   for (const t of floor) {
     const columns = t.place === "entry" ? [8, 36, 24] : t.place === "gate" ? [90, 76, 65] : [38, 48, 60, 72];
     const rows = t.place === "entry" ? [80, 62] : t.place === "gate" ? [54, 68, 85] : [68, 34];
     // Keep each object in its real area; overflow stays inspectable in the list.
     const candidates = columns.flatMap(left => rows.map(top => ({ left, top })));
-    const size = t.water !== undefined ? PROP_SCALE.jug : t.id === "bell" ? PROP_SCALE.bell : { height: 35, aspect: 1 };
+    const size = t.water !== undefined ? PROP_SCALE.jug : t.id === "bell" ? PROP_SCALE.bell : t.id.startsWith("made-") ? { height: 35, aspect: 1 } : loosePropSize(t);
     const bounds = (p: Point) => box(p, Math.max(t.id.startsWith("made-") ? 12 : 8, size.height * size.aspect / 10), t.id.startsWith("made-") ? 14 : size.height / 6.67, 0, 6);
     const point = candidates.find(p => inside(bounds(p)) && !floorOccupied.some(b => overlaps(bounds(p), b)));
     if (point) { points.set(t.id, point); floorOccupied.push(bounds(point)); renderedFloor.push(t); }
@@ -85,7 +88,7 @@ export function roomLayout(world: World) {
   const sound = world.lastSound;
   const soundPoint = sound?.point ?? (sound ? placeFor(sound.source) === sound.place ? pointFor(sound.source)
     : sound.place === "entry" ? { left: 10, top: 76 } : sound.place === "gate" ? EXIT_POSITION : BENCH_POSITION : null);
-  return { soundPoint, people, bench: bench.slice(0, 3), floor: renderedFloor, omitted: floor.length - renderedFloor.length + Math.max(0, bench.length - 3), points, pointFor };
+  return { navigationFloor: renderedFloor.filter(t => legacyFloor.includes(t)), soundPoint, people, bench: bench.slice(0, 3), floor: renderedFloor, omitted: floor.length - renderedFloor.length + Math.max(0, bench.length - 3), points, pointFor };
 }
 
 export function sceneLocation(world: World, thing: Thing): string {

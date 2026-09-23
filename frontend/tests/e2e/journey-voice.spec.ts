@@ -62,6 +62,11 @@ test("voice streams before completion, keeps the room visible and only acts afte
   expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
   await page.screenshot({ path: info.outputPath("voice-proposal.png") });
   await bubble(page).getByRole("button", { name: "Try it · 1 turn", exact: true }).click();
+  await expect(bubble(page).getByRole("region", { name: "Tilly voice conversation" })).toHaveCount(0);
+  await expect(page.getByLabel("Room action", { exact: true })).toBeVisible();
+  await expect.poll(async () => (await metrics(page)).speechRequests).toBe(2);
+  await page.screenshot({ path: info.outputPath("voice-room-action.png") });
+  await page.getByRole("button", { name: "Speak with Tilly", exact: true }).click();
   await expect(bubble(page).getByText("What actually happened", { exact: true })).toBeVisible();
   await expect(page.getByLabel("Room outcome")).toContainText("bell");
   expect(restoreSave(JSON.parse((await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY))!))!.turn).toBe(1);
