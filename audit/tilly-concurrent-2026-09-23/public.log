@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:93564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:63:5 › sending a voice action starts readback alongside the room playback and commits once (3.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:101:5 › natural room playback finishes without repeating the spoken reply (4.2s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:108:5 › walking past the room animation still reads the committed outcome (1.4s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:117:5 › inspecting a character while waiting for readback does not discard it (1.5s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:124:5 › manual Listen is not restarted by finishing the room animation (1.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:141:5 › starting a new recording cannot revive the previous readback (1.6s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:156:5 › real Marin readback begins during the room action and continues while walking (9.7s)
+(node:93636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:63:5 › sending a voice action starts readback alongside the room playback and commits once (2.6s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:101:5 › natural room playback finishes without repeating the spoken reply (4.6s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:108:5 › walking past the room animation still reads the committed outcome (1.9s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:117:5 › inspecting a character while waiting for readback does not discard it (1.8s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:124:5 › manual Listen is not restarted by finishing the room animation (2.0s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:141:5 › starting a new recording cannot revive the previous readback (2.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:156:5 › real Marin readback begins during the room action and continues while walking (9.9s)
+
+  14 passed (50.3s)

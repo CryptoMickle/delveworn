@@ -1,0 +1,47 @@
+
+Running 1 test using 1 worker
+
+(node:92692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:63:5 › sending a voice action starts readback alongside the room playback and commits once (15.7s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:63:5 › sending a voice action starts readback alongside the room playback and commits once 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('Room playback').getByRole('button', { name: 'Done', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('Room playback').getByRole('button', { name: 'Done', exact: true }) with timeout 10000ms
+      - waiting for getByLabel('Room playback').getByRole('button', { name: 'Done', exact: true })
+
+
+      68 |   await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
+      69 |   await expect.poll(async()=>(await metrics(page)).played).toBeGreaterThan(0);
+    > 70 |   await expect(page.getByLabel("Room playback").getByRole("button", { name: "Done", exact: true })).toBeVisible();
+         |                                                                                                     ^
+      71 |   expect((await metrics(page)).speechRequests).toBe(1);
+      72 |   await page.screenshot({path:info.outputPath("voice-room-action.png")});
+      73 |   await page.getByRole("button",{name:"Speak with Tilly",exact:true}).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice.spec.ts:70:101
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/tilly-concurrent-2026-09-23/before/journey-voice-sending-a-vo-44445-m-playback-and-commits-once-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/tilly-concurrent-2026-09-23/before/journey-voice-sending-a-vo-44445-m-playback-and-commits-once-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/tilly-concurrent-2026-09-23/before/journey-voice-sending-a-vo-44445-m-playback-and-commits-once-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/tilly-concurrent-2026-09-23/before/journey-voice-sending-a-vo-44445-m-playback-and-commits-once-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:63:5 › sending a voice action starts readback alongside the room playback and commits once 

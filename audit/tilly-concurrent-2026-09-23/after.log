@@ -1,0 +1,46 @@
+
+Running 36 tests using 1 worker
+
+(node:92864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:63:5 › sending a voice action starts readback alongside the room playback and commits once (2.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:85:5 › closing during a delayed interpretation prevents a late spoken reply (1.6s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:101:5 › natural room playback finishes without repeating the spoken reply (4.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:108:5 › walking past the room animation still reads the committed outcome (1.5s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:117:5 › inspecting a character while waiting for readback does not discard it (1.5s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:124:5 › manual Listen is not restarted by finishing the room animation (1.9s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:141:5 › starting a new recording cannot revive the previous readback (1.9s)
+  -   8 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:156:5 › real Marin readback begins during the room action and continues while walking
+  ✓   9 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:186:5 › denied microphone offers typing, and closing pending permission stops a late stream (1.4s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:194:5 › abandoned microphone permission cannot start recording later (1.6s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:203:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (1.7s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:219:5 › voice failure keeps the clarification readable and a clarification cannot be executed (1.5s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:236:5 › a typed action’s result can be heard without granting microphone access (1.7s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:249:5 › a spoken combat action executes without a second confirmation and reads its actual outcome (1.6s)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:264:5 › the portrait stops on Escape, restores focus and respects reduced motion (1.5s)
+  ✓  16 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:281:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture (4.4s)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:327:5 › closing a failed voice input discards its recording and stale error (1.5s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:340:5 › speaking an idea never includes an abandoned typed attack draft (1.7s)
+(node:93029) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:63:5 › sending a voice action starts readback alongside the room playback and commits once (2.6s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:85:5 › closing during a delayed interpretation prevents a late spoken reply (1.8s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:101:5 › natural room playback finishes without repeating the spoken reply (4.5s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:108:5 › walking past the room animation still reads the committed outcome (1.7s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:117:5 › inspecting a character while waiting for readback does not discard it (1.8s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:124:5 › manual Listen is not restarted by finishing the room animation (2.1s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:141:5 › starting a new recording cannot revive the previous readback (2.1s)
+  -  26 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:156:5 › real Marin readback begins during the room action and continues while walking
+  ✓  27 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:186:5 › denied microphone offers typing, and closing pending permission stops a late stream (1.7s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:194:5 › abandoned microphone permission cannot start recording later (1.6s)
+  ✓  29 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:203:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (2.2s)
+  ✓  30 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:219:5 › voice failure keeps the clarification readable and a clarification cannot be executed (1.7s)
+  ✓  31 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:236:5 › a typed action’s result can be heard without granting microphone access (1.9s)
+  ✓  32 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:249:5 › a spoken combat action executes without a second confirmation and reads its actual outcome (1.7s)
+  ✓  33 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:264:5 › the portrait stops on Escape, restores focus and respects reduced motion (1.8s)
+  ✓  34 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:281:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture (4.3s)
+  ✓  35 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:327:5 › closing a failed voice input discards its recording and stale error (1.9s)
+  ✓  36 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:340:5 › speaking an idea never includes an abandoned typed attack draft (2.1s)
+
+  2 skipped
+  34 passed (1.2m)
