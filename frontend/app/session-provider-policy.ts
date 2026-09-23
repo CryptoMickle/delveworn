@@ -1,5 +1,6 @@
 import type { Address } from "viem";
 import { activeDeployment } from "./chain-config";
+import { isKnownMetaMaskConnector } from "./metamask-connection";
 
 export const SESSION_DURATION_SECONDS = 8 * 60 * 60;
 export const SESSION_PERMISSION_VERSION = "4";
@@ -43,8 +44,7 @@ export function isMetaMaskConnector(connector?: {
 } | null) {
   return (
     activeDeployment.wallet.metaMask &&
-    (connector?.id === METAMASK_CONNECTOR_ID ||
-      connector?.name === METAMASK_CONNECTOR_NAME)
+    isKnownMetaMaskConnector(connector)
   );
 }
 

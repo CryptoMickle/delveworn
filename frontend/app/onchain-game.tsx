@@ -99,6 +99,7 @@ import {
   SmallStat,
 } from "./game-ui";
 import { createRiseShredsClient } from "./rise-shreds-client";
+import { metaMaskConnectionFailureMessage, selectMetaMaskConnector } from "./metamask-connection";
 import {
   ACTION_READY_POLL_MS,
   ACTION_READY_TIMEOUT_MS,
@@ -108,8 +109,6 @@ import {
   ACTIVE_NETWORK_LABEL,
   DUNGEON_ADDRESS,
   DUNGEON_EXPLORER_URL,
-  METAMASK_CONNECTOR_ID,
-  METAMASK_CONNECTOR_NAME,
   MIN_VRF_DISPLAY_MS,
   RISE_WALLET_CONNECTOR_ID,
   SESSION_DURATION_SECONDS,
@@ -5413,20 +5412,9 @@ function DelvewornGame() {
         true
       );
 
-      const connectorToUse =
-        connectors.find(
-          (
-            candidate
-          ) =>
-            wallet ===
-              "rise"
-              ? candidate.id ===
-                  RISE_WALLET_CONNECTOR_ID
-              : candidate.id ===
-                  METAMASK_CONNECTOR_ID ||
-                candidate.name ===
-                  METAMASK_CONNECTOR_NAME
-        );
+      const connectorToUse = wallet === "rise"
+        ? connectors.find(candidate => candidate.id === RISE_WALLET_CONNECTOR_ID)
+        : await selectMetaMaskConnector(connectors, isConnected ? connector : undefined);
 
       if (
         !connectorToUse
@@ -5439,8 +5427,7 @@ function DelvewornGame() {
       if (
         isConnected &&
         wagmiAddress &&
-        connector?.id ===
-          connectorToUse.id
+        connector?.uid === connectorToUse.uid
       ) {
         const ownerAddress =
           getAddress(
@@ -5501,7 +5488,7 @@ function DelvewornGame() {
       );
 
       setWalletMessage(
-        label + " connection failed."
+        wallet === "rise" ? label + " connection failed." : metaMaskConnectionFailureMessage(error)
       );
     } finally {
       walletTransitionLockRef.current = false;

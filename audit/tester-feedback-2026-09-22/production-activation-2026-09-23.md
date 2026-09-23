@@ -44,3 +44,17 @@ Source commit `e04047c` changes only the onchain page, Somnia session module, a 
 Session source `e04047c` built successfully on Vercel as `dpl_ArCnXozLNmE45SVDXbc52XivZ7Hv`, https://delveworn-1utwpkmle-crypto-mickle.vercel.app. Before promotion, `/onchain` returned HTTP 200 and the faucet retained the earlier confirmed transfer and cooldown. This deployment was promoted to https://delveworn.app. The public faucet returns `ready`; a repeated claim for the same test recipient returns the original confirmed transfer, without another payout.
 
 The final publication used the canonical main checkout after verifying an allowlist of exactly five changed Somnia session files relative to the previous source. No Living Dungeon files changed in this release. The Market Dungeon project was not accessed or changed.
+
+## Follow-up: initial MetaMask connection
+
+The 11:55 screenshot shows `MetaMask connection failed.` This message comes from the initial wallet connection catch, before the session approval code addressed above. The screenshot does not contain the underlying provider error, so the exact Chrome failure is not established.
+
+- The user explicitly authorized testing only the connection button, stopping before signing, session approval or transactions.
+- The production button opened MetaMask's mobile/extension-install dialog in the controllable browser. That browser has no MetaMask extension; Chrome control is unavailable. Returned to the entrance without authentication, signing, approval or transactions. This does not reproduce the user's Chrome failure.
+- The existing selector always picked `metaMaskSDK`. Its installed `connect()` implementation initializes MetaMask Connect even when an EIP-6963 extension provider is available. Added a direct injected connector that uses Wagmi's MetaMask-filtered EIP-6963 provider, with legacy MetaMask detection as a fallback. Selection prefers that connector when an extension exists and preserves an already-connected MetaMask transport when changing play modes. Mobile/QR SDK connection remains available when no extension exists.
+- Provider identity uses known connector IDs, not a wallet's display name. Legacy detection excludes other compatible extensions. Declined/pending requests do not trigger a second connection path.
+- Connection errors now explain declined, pending, missing-provider and network failures; unknown provider errors can show a numeric connection code without exposing request payloads.
+- 33 targeted tests passed, including real Wagmi/injected-connector integration against an isolated provider, multiple-wallet selection, network switching, pending/declined requests, session permission constraints and faucet regressions. Test provider rejects every signing, transaction and session request. TypeScript passed; scoped ESLint has no errors and the same 12 existing onchain-page warnings.
+- Before publication, live deployment is still `dpl_ArCnXozLNmE45SVDXbc52XivZ7Hv`. The canonical frontend is identical to its source `e04047c`.
+
+The user's installed MetaMask and full popup-free setup still require verification. Do not describe the isolated-provider tests as proof that their Chrome issue is resolved.

@@ -3,6 +3,7 @@ import { createConfig } from "wagmi";
 import { activeDeployment } from "./chain-config";
 import {
   createActiveMetaMaskConnector,
+  createActiveMetaMaskExtensionConnector,
   createActiveRiseWalletConnector,
 } from "./wallet-connectors";
 
@@ -13,12 +14,15 @@ export function createActiveWagmiConfig() {
     createActiveRiseWalletConnector();
   const metaMaskConnector =
     createActiveMetaMaskConnector();
+  const metaMaskExtensionConnector = createActiveMetaMaskExtensionConnector();
 
   if (riseWalletConnector) {
     connectors.push(
       riseWalletConnector
     );
   }
+
+  if (metaMaskExtensionConnector) connectors.push(metaMaskExtensionConnector);
 
   if (metaMaskConnector) {
     connectors.push(
