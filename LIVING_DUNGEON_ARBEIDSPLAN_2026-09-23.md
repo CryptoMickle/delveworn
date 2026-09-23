@@ -32,6 +32,14 @@ Ingen endring i motor, ruteberegning eller lagringsversjon. 176 enhetstester, 58
 
 Dette avslutter ikke hele C: liggende mobilvisning (F14), én tydelig inngang/opplæring (F15), videre visuell prioritering og fysisk iPhone/VoiceOver-kontroll gjenstår. Den synlige snorenden er presentasjon av eksisterende forbindelse, ikke ny fysikk. Enkelte materialer vises gjennom listen fremfor som separate rekvisitter på gulvet.
 
+## Gjennomføring – mobil og inngang, femte pakke
+
+Publisert på delveworn.app med `c2e4bea`: F14/F15. Liggende telefon beholder mobilkontrollene, med rommet til venstre og status/utfall til høyre. Utkast, opptak og opplesning beholdes under rotasjon. Stående 320-visning er tilpasset den nye hjelpen. Forsiden, metadata og veiledningen beskriver direkte forsøk; dagens separate øving er lett å finne, og eldre moduser er tydelig merket med egne regler og lagringer.
+
+176 enhetstester og 41 scenarioer i to nettlesere (82 kombinasjoner) er bestått. Produksjonsbygg er godkjent. 16 offentlige etterkontroller er bestått, og Vercel bekrefter den publiserte utgaven som Ready. Kontrollbevis finnes i [mobilrapporten](audit/living-dungeon-mobile-entry-2026-09-23/REPORT.md).
+
+Dette dekker den konkrete layout- og tekstfeilen i F14/F15. Fysisk iPhone/VoiceOver, brukertest av opplæringen og full F16-kontroll gjenstår. Ingen verdensregler eller lagringsformat er endret.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -232,6 +240,8 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Fortsett med **liggende mobilvisning og én tydelig inngang til dagens frie spill**, resten av C. F12/F13 er implementert i pakke 4. Start med F14: kompakt layout ved 844×390 og 932×430, tilgjengelig rom og handlingsmeny, samt bevart utkast gjennom rotasjon og inspeksjon. Test også utvidet tekst og at avsluttede romsekvenser ikke skyver rommet bort.
+Fortsett med **kontakt og framkommelighet før handling**, en avgrenset del av F som bygger på D/E. Start med overlevering, håndkontakt og nærkamp: motoren må avgjøre om målpersonen kan nås før et resultat registreres. Ved lovlig tilnærming må synlig rute ende nær riktig person; ved fysisk hindring må handlingen gi en konkret forklaring og ikke hevde at overleveringen skjedde. Vanlig samtale og fri utforsking skal fortsatt være enkle.
 
-Deretter oppdateres opplæring og inngangstekst til dagens frie spill (F15), og D/E/F kan utvides med konkrete NPC-motiver og avstand før handling. F06 er levert som faktaminne; full NPC-kunnskap, semantisk kontroll av replikker og alle senere pakker er fortsatt videre arbeid. Funnlisten over beskriver opprinnelig gjennomgang; gjennomføringsavsnittene øverst angir hva som faktisk er levert.
+Innfør dette med eksplisitt regelversjonering og historiske replay-tester. Bevis det med minst to rom, stengt/åpen rute, tilgjengelig/utilgjengelig mål og en avbrutt vandring uten dobbelt effekt. Ikke erstatt gamle lagringer eller gjør presentasjonsanimasjonen til eneste autoritet for verdensstatus.
+
+F12/F13 er levert i pakke 4 og F14/F15 i pakke 5. F06 er levert som faktaminne. Full NPC-kunnskap, motiver med mekaniske følger, semantisk kontroll av replikker og senere utvidelser er fortsatt arbeid i D–H. Fysisk iPhone/VoiceOver og førstegangstestere følger som egne kontrollporter. Funnlisten over beskriver opprinnelig gjennomgang; gjennomføringsavsnittene øverst angir hva som faktisk er levert.
