@@ -76,7 +76,7 @@
 .sheetContent{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px max(20px,env(safe-area-inset-bottom));scroll-padding:12px;-webkit-overflow-scrolling:touch}
 .sheetContent .panel{padding:0;border:0;background:transparent}.sheetContent .inspected{margin:0;padding:0;border:0;background:transparent}.sheetContent .inspected>button{display:block;width:100%;margin-top:12px}.sheetContent .result{margin-top:0;padding-top:0;border:0}.sheetContent .travel,.sheetContent .reports,.sheetContent .promises,.sheetContent .history{margin-top:12px;padding:12px}.sheetContent .footer{margin-top:16px;padding-top:16px}.sheetContent .footer>div{max-width:100%}
 .thingList{display:flex;flex-direction:column;gap:8px}.thingList button{width:100%}.thingList b,.thingList small{display:block}.thingList small{font-size:.8rem;color:#bfccb4}
-@media(max-width:700px){
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){
  .mobilePage{padding:0 12px calc(90px + env(safe-area-inset-bottom));min-height:100dvh}
  .mobileHeader{display:flex;align-items:center;gap:8px;min-height:70px;padding:8px 0}.mobileHeader>div{flex:1;min-width:0}.mobileHeader a{font-size:.75rem;text-decoration:none;display:inline-flex;min-height:24px;align-items:center}.mobileHeader h1{font-size:1.2rem;margin:1px 0 3px}.mobileHeader button{min-width:44px;text-align:center;padding:8px}
  .mobilePage .layout{display:block}.mobilePage .world{display:block}.mobilePage .world .room{margin-inline:-12px}
@@ -110,7 +110,7 @@
 
 
 .combatPanel { padding-bottom:16px; border-bottom:1px solid #475b42; margin-bottom:16px; }
-@media (max-width:700px) { .combatPanel .combatChoices { display:grid; grid-template-columns:1fr 1fr; } }
+@media (max-width:700px), (max-width:1000px) and (max-height:500px) { .combatPanel .combatChoices { display:grid; grid-template-columns:1fr 1fr; } }
 
 /* Tilly is a floating portrait, not another writing panel. */
 .tillyConversation{position:fixed;right:20px;bottom:20px;z-index:21;width:min(340px,calc(100% - 24px));pointer-events:none}
@@ -170,7 +170,7 @@
 @keyframes tillyThink{to{transform:rotate(360deg)}}
 @keyframes tillyWave{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
 .roomOutcome{padding:9px 12px;background:#243b2c;border-left:3px solid #bdd6a0;font-size:.82rem;margin:8px 0}.roomOutcome b{display:block;color:#d3deb6;font-size:.68rem;letter-spacing:.06em}.roomOutcome p{margin:4px 0}.roomOutcome button{padding:5px 10px;min-height:36px;font-size:.75rem}
-@media(max-width:700px){
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){
  .tillyConversation{right:12px;bottom:calc(82px + env(safe-area-inset-bottom));width:min(340px,calc(100% - 24px))}
  .voiceBody{max-height:calc(100dvh - 110px - env(safe-area-inset-bottom));padding-top:16px}
  .voiceOrbit{width:116px;height:116px;margin-bottom:16px}
@@ -219,12 +219,12 @@
 @keyframes roomSplash{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
 
 @keyframes roomReveal{from{filter:brightness(1.8) drop-shadow(0 0 10px #dccd86)}to{filter:brightness(1)}}
-@media(max-width:700px){.sceneSpeech{width:65%;padding:7px 9px;font-size:11px}.momentControls{gap:5px;padding:5px 7px}.page .momentControls button{padding:5px 7px}.momentControls>span{font-size:.67rem}.page .roomProp>small{font-size:8px;max-width:85px}}
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){.sceneSpeech{width:65%;padding:7px 9px;font-size:11px}.momentControls{gap:5px;padding:5px 7px}.page .momentControls button{padding:5px 7px}.momentControls>span{font-size:.67rem}.page .roomProp>small{font-size:8px;max-width:85px}}
 
 /* Loose material art has a precise hit area; large targets are available in Things.
    An invisible halo must not swallow nearby floor taps while walking. */
 .roomProp[data-loose-material=true]::before{width:100%;height:100%}
-@media(max-width:700px){
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){
  .page .roomProp[data-loose-material=true]>small{display:none}
  .page .roomProp[data-loose-material=true][aria-pressed=true]>small,.page .roomProp[data-loose-material=true]:focus-visible>small{display:block;background:#13251ced;padding:3px 5px;border-radius:3px}
 }
@@ -235,7 +235,7 @@
 /* Keep the room, next action and consequence legible without repeated panels. */
 .arrival{padding:10px 14px;margin:8px 0;border-left:3px solid #b8cf9e;background:#192c21}.arrival b{color:#e1e7cd}.arrival p{margin:4px 0;font-size:.85rem;color:#c5cfb8}
 .contextActions{display:flex;gap:6px;flex-wrap:wrap}.reference{padding:4px 10px;border:1px solid #64794e;border-radius:16px;font-size:.85rem;width:fit-content}.page .reference button{padding:1px 7px;min-height:28px}
-@media(max-width:700px){
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){
  .arrival{margin:4px 8px;padding:7px 10px;font-size:.85rem}.arrival p{font-size:.78rem}
 
  .panel .voiceControls{padding:0;border:0;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.panel .voiceControls button{margin:0;min-height:44px}.panel>h2{font-size:1.3rem;margin:5px 0}
@@ -267,9 +267,9 @@
 .echoPreparations{position:absolute;top:3%;left:2%;max-width:67%;display:flex;flex-wrap:wrap;gap:3px;z-index:1000;pointer-events:none}
 .echoPreparations span{background:#14221de6;border:1px solid #8c795966;color:#e0d1aa;font-size:10px;padding:3px 5px;display:flex;align-items:center;gap:4px;border-radius:3px}
 .echoPreparations svg{width:20px;height:20px}
-@media(max-width:700px){.momentControls{flex-wrap:wrap}.momentControls>span{flex:1 1 100%}.momentControls>div{margin-left:auto}.actorLabel{font-size:11px}.echoPreparations svg{width:14px;height:14px}.echoPreparations span{font-size:9px}}
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){.momentControls{flex-wrap:wrap}.momentControls>span{flex:1 1 100%}.momentControls>div{margin-left:auto}.actorLabel{font-size:11px}.echoPreparations svg{width:14px;height:14px}.echoPreparations span{font-size:9px}}
 
-@media(max-width:700px){
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){
  .arrival:not([data-finished]){display:none}
  .page .actionDock{padding-right:72px;grid-template-columns:1.1fr 1fr 1fr}
  .actionDock .rookAction img{display:none}
@@ -297,3 +297,34 @@
 .sceneDescription{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .painting[data-walking=true] .tetherEnd{pointer-events:none}
+
+/* The canvas keeps its world proportions; short landscape screens use the
+   adjoining column for status instead of stacking it below the room. */
+.roomCanvas,.sceneInfo{min-width:0}
+@media (min-width:560px) and (max-width:1000px) and (max-height:500px){
+ .page.mobilePage{--room-width:min(62vw,calc((100dvh - 94px) * 1.5));padding:0 max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));min-height:100dvh}
+ .mobilePage .mobileHeader{min-height:48px;padding:3px 0;gap:6px}.mobileHeader>div{display:flex;align-items:center;gap:16px}.mobileHeader h1{font-size:1rem}.mobileHeader a{font-size:.7rem}.mobileHeader button{min-height:40px;padding:4px 10px}
+ .mobilePage .world .room{display:grid;grid-template-columns:var(--room-width) minmax(0,1fr);gap:12px;margin:0;border:0;background:transparent;align-items:start}
+ .roomCanvas{border:1px solid #8a7550;background:#16241c}.mobilePage .painting{aspect-ratio:1000/667}
+ .mobilePage .roomTop{padding:5px 8px;min-height:28px;font-size:.65rem}
+ .sceneInfo{max-height:calc(100dvh - 132px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+ .sceneInfo .conditions{border:1px solid #66765066;background:#16241c}.sceneInfo .conditions b{float:none;display:block;margin:0 0 3px}.sceneInfo .conditions span{font-size:.82rem}
+ .sceneInfo .roomTools{flex-wrap:wrap;gap:0}.sceneInfo .walkStatus{padding:4px 6px;font-size:.7rem}.sceneInfo .roomMaterials{margin:0 0 4px auto}.roomMaterials summary{padding:9px 7px}
+ .sceneInfo .roomMaterials>div{bottom:auto;top:100%;width:min(280px,calc(100vw - var(--room-width) - 32px));max-height:140px}
+ .mobilePage .combatHud{padding:6px 8px;margin:6px 0;font-size:.75rem}.combatHud>div{flex-wrap:wrap;gap:3px}
+ .mobilePage .contextTip{display:block;font-size:.75rem;margin:6px 0}.mobilePage .roomHint{font-size:.7rem}
+ .page .roomOutcome{margin:6px 0;padding:7px 9px;font-size:.75rem}.page .roomOutcome>span{-webkit-line-clamp:2}
+ .page .actionDock{left:calc(var(--room-width) + max(8px,env(safe-area-inset-left)) + 6px);right:max(0px,env(safe-area-inset-right));padding:6px 64px max(6px,env(safe-area-inset-bottom)) 6px;gap:4px;border-radius:8px 0 0 0}
+ .actionDock button{font-size:.75rem;min-height:48px;padding:6px 3px}
+ .tillyConversation:not([data-open]){right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:48px}.page .tillyBubbleButton{width:48px;height:48px;padding:3px}.page .tillyBubbleButton img{width:40px;height:40px}
+ .tillyConversation[data-open]{right:max(8px,env(safe-area-inset-right));bottom:72px;width:calc(100vw - var(--room-width) - 32px)}.voiceBody{max-height:calc(100dvh - 88px);padding:12px 10px 6px}.voiceOrbit{width:76px;height:76px;margin-bottom:12px}
+ .sheet{left:auto;right:max(8px,env(safe-area-inset-right));width:min(440px,calc(100% - 16px));max-width:none;height:calc(var(--visible-height,100dvh) - 12px);border-radius:12px}.sheetHeader{padding:4px 8px}.sheetHeader h2{font-size:1rem}.sheetTabs{padding:0 8px}.sheetTabs button{padding:5px;min-height:40px}.sheetContent{padding:12px 14px}.sheetContent .panel textarea{min-height:76px}
+}
+
+.page .practiceHint{display:block;width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;font-size:.8rem;line-height:1.4}.practiceHint small{display:block;color:#cfdbb7;font-size:.7rem;margin-top:3px}
+@media (max-width:559px) and (max-height:650px){
+ .mobilePage .painting{aspect-ratio:1000/667}
+ .mobilePage .combatHud{padding:6px 10px}
+ .page .practiceHint{padding:6px 10px;font-size:.75rem;line-height:1.3}
+ .practiceHint small{margin-top:1px}
+}

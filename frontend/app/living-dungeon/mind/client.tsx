@@ -272,10 +272,10 @@ export default function MindBeneathClient({ separateExpedition = false }: { sepa
       <div><p className={styles.eyebrow}>AN INTELLIGENCE WAITS BENEATH YOU</p><h1>The Mind Beneath<span>.</span></h1><p className={styles.tagline}>Teach Tilly who you are. <em>Convince the dungeon you are someone else.</em></p></div>
       <div className={styles.resources} aria-label="Your resources"><Resource label="HEALTH" value={`${run.player.hp}/${run.player.maxHp}`} ratio={run.player.hp / run.player.maxHp} /><Resource label="TILLY’S ENERGY" value={`${run.relic.energy}`} ratio={run.relic.energy / 20} /><Resource label="POTIONS" value={`${run.player.potions}`} /><Resource label="TILLY’S TRUST" value={`${run.relic.trust}`} /></div>
     </section>
-    <div className={styles.tutorialInvite}><div><b>First expedition?</b></div><Link href="/living-dungeon/tutorial">Play the tutorial →</Link></div>
+    <div className={styles.tutorialInvite}><div><b>Learn these tactical rules</b></div><Link href="/living-dungeon/tutorial">Tactical tutorial →</Link></div>
     <nav className={styles.acts} aria-label={run.campaign ? "Your six-room expedition" : "The expedition's six acts"}>{acts.map((act, i) => <div key={act} className={Math.min(run.room.act, 5) === i ? styles.currentAct : run.room.act > i ? styles.pastAct : ""}><span>{String(i + 1).padStart(2, "0")}</span><b>{worldText(act)}</b></div>)}</nav>
     {!run.campaign && <div className={styles.tutorialInvite}><div><b>A shorter expedition is ready</b><small>Six rooms to Echo. Your current journey stays here.</small></div><Link href="/living-dungeon/expedition">Play the six-room expedition →</Link></div>}
-    <div className={styles.tutorialInvite}><div><b>Want to try your own ideas?</b><small>Talk, bargain and build with Tilly in a separate practice room.</small></div><Link href="/living-dungeon/freeplay">Try free play →</Link></div>
+    <div className={styles.tutorialInvite}><div><b>Want to try your own ideas?</b><small>Talk, bargain and build with Tilly in the current game’s separate practice expedition.</small></div><Link href="/living-dungeon/learn">Learn by trying →</Link></div>
     {separateExpedition && <p className={styles.muted}><Link href="/living-dungeon/classic">← Your original journey</Link> · This expedition has its own save.</p>}
     <PlayHelp open={helpOpen} onToggle={open => { setHelpOpen(open); if (open) setAuto(false); }} />
     <div className={styles.layout}>

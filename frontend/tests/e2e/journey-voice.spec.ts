@@ -60,6 +60,25 @@ const metrics = (page: Page) => page.evaluate(() => (window as unknown as { voic
 async function open(page: Page) { await page.goto("/living-dungeon/learn", { waitUntil: "networkidle" }); await page.getByRole("button", { name: "Speak with Tilly", exact: true }).click(); }
 async function send(page: Page) { await bubble(page).getByRole("button", { name: "Start talking", exact: true }).click(); await expect(bubble(page).getByText("Listening", { exact: true })).toBeVisible(); await expect(bubble(page).getByRole("region", { name: "Tilly voice conversation" })).toHaveAttribute("data-voice-state", "listening"); await bubble(page).getByRole("button", { name: "Send to Tilly", exact: true }).click(); }
 
+test("rotation preserves recording and readback without sending the action twice", async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await setup(page); await open(page);
+  await bubble(page).getByRole("button", { name: "Start talking", exact: true }).click();
+  await expect(bubble(page).getByText("Listening", { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(bubble(page).getByRole("button", { name: "Send to Tilly", exact: true })).toBeInViewport({ ratio: 1 });
+  expect((await metrics(page)).started).toBe(1); expect((await metrics(page)).stopped).toBe(0);
+  await page.screenshot({ path: info.outputPath("landscape-recording.png") });
+  await bubble(page).getByRole("button", { name: "Send to Tilly", exact: true }).click();
+  await actionStarted(page);
+  await expect.poll(async () => (await metrics(page)).played).toBeGreaterThan(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole("button", { name: "Speak with Tilly", exact: true })).toHaveAttribute("data-speaking", "true");
+  expect((await metrics(page)).speechCancelled).toBe(0);
+  expect((await metrics(page)).speechRequests).toBe(1);
+  expect(restoreSave(JSON.parse((await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY))!))!.turn).toBe(1);
+  expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe("untouched-expedition");
+});
+
 test("sending a voice action starts readback alongside the room playback and commits once", async ({ page }, info) => {
   await setup(page); await open(page);
   expect((await metrics(page)).started).toBe(0);

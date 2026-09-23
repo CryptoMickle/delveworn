@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-export const onPhone = (page: Page) => (page.viewportSize()?.width ?? 1000) <= 700;
+export const onPhone = (page: Page) => (page.viewportSize()?.width ?? 1365) <= 700 || ((page.viewportSize()?.width ?? 1365) <= 1000 && (page.viewportSize()?.height ?? 900) <= 500);
 export async function closePanel(page: Page) {
   if (await page.getByRole("button", { name: "Close panel", exact: true }).isVisible()) await page.getByRole("button", { name: "Close panel", exact: true }).click();
 }

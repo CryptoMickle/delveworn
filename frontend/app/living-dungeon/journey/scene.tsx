@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { getEnemyArt } from "../../dungeon/scene";
 import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
 import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_ART, WITNESS_FACE, RookSprite } from "../mind/art";
@@ -21,7 +21,7 @@ import { loosePropSize } from "./prop-shape";
 import type { RoomTurn } from "./room-events";
 import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments";
 import { useActorMotion } from "./use-actor-motion";
-export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null }: { moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
+export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children }: { children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
   const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment);
   const world = playback.beat?.frame ?? resolvedWorld;
@@ -113,6 +113,7 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
   const sound = world.lastSound && things.find(t => t.id === world.lastSound!.source);
   const soundPoint = layout.soundPoint;
   return <div id="journey-room" className={styles.room} aria-label="The room as it is now">
+    <div className={styles.roomCanvas}>
     <div className={styles.roomTop}><span>{room.name}</span><span>Turn {world.turn} · Suspicion {world.alert}/5</span></div>
     <div ref={painting} className={`${styles.painting} ${onWalk ? styles.walkable : ""} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} style={{ backgroundImage: `url('${room.art}')` }} data-light={conditions.dark ? "dark" : "lit"} data-walking={!!destination || undefined}
       role={onWalk ? "group" : undefined} aria-label={onWalk ? "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused." : undefined} tabIndex={onWalk ? 0 : undefined}
@@ -147,6 +148,8 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
       {conditions.fires.map(id => { const t = things.find(t => t.id === id)!; const spot = layout.pointFor(t.id); return <div key={id} className={styles.fireMark} style={{ left: `${spot.left}%`, top: `${spot.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`${t.name}: burning`}><span />{t.name}</div>; })}
       {playback.beat && <RoomMoment key={playback.key} beat={playback.beat} />}
     </div>
+    </div>
+    <div className={styles.sceneInfo}>
     {visibleMoment && <RoomMomentControls moment={visibleMoment} playback={playback} />}
     <div className={styles.roomTools}>
     {onWalk && !visibleMoment && <div className={styles.walkStatus} aria-live="polite">{walkingDisabled ? world.won ? "Your journey is complete." : "Walking is unavailable right now." : walkHint || "Tap clear floor to walk · no turn spent."}</div>}
@@ -161,6 +164,8 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
       </select>
     </label>}
     {!compact && <div className={styles.roomBottom}>Looking costs nothing. Carried belongings are also in the list.{materials.overflow.length > 0 && " Open Materials in the room to see the remaining loose items."}</div>}
+    {children}
+    </div>
   </div>;
 }
 

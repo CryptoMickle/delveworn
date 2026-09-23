@@ -1,3 +1,4 @@
+import { LegacyNotice } from "../legacy-notice";
 import type { Metadata } from "next";
 import MindBeneathClient from "../mind/client";
 
@@ -19,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function LivingDungeonPage() {
-  return <MindBeneathClient key="main-journey" />;
+  return <><LegacyNotice mode="Original tactical expedition" /><MindBeneathClient key="main-journey" /></>;
 }

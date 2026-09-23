@@ -17,6 +17,7 @@ import type { Command, Operation, Plan, Run } from "../mind/types";
 import { LESSONS, startTutorial, correctionScene, correctLesson, witnessScene, witnessPlan, echoScene, echoPlan, roomStormReports } from "./lessons";
 import game from "../mind/mind.module.css";
 import styles from "./tutorial.module.css";
+import { LegacyNotice } from "../legacy-notice";
 
 export default function TutorialClient({ roomPreview = false }: { roomPreview?: boolean }) {
   const [roomView, setRoomView] = useState<"room" | "board">("room"), [sightlines, setSightlines] = useState(false);
@@ -150,8 +151,8 @@ export default function TutorialClient({ roomPreview = false }: { roomPreview?: 
   ];
 
   return <main className={`${game.root} ${styles.root} ${styles.roomLayout} ${roomPreview ? styles.roomPreview : ""}`} lang="en" data-testid="mind-tutorial" data-lesson={lesson} data-revision={run.revision} data-finished={finished}>
-    <header className={styles.header}><Link href="/living-dungeon/classic">← Original expedition</Link><span>{roomPreview ? "A ROOM TO EXPLORE" : "PLAYABLE TUTORIAL"}</span><Link href={roomPreview ? "/living-dungeon/tutorial" : "/living-dungeon/classic"}>{roomPreview ? "Full tutorial →" : "Skip tutorial"}</Link></header>
-    <p className={styles.small}>This guide belongs to the earlier expedition. <Link href="/living-dungeon/learn">Learn the new free expedition →</Link></p>
+    <header className={styles.header}><Link href="/living-dungeon/classic">← Original expedition</Link><span>{roomPreview ? "A ROOM TO EXPLORE" : "EARLIER TACTICAL TUTORIAL"}</span><Link href={roomPreview ? "/living-dungeon/tutorial" : "/living-dungeon/classic"}>{roomPreview ? "Full tutorial →" : "Skip tutorial"}</Link></header>
+    <LegacyNotice mode="Tactical tutorial" practice />
     {!roomPreview && <div className={styles.intro}><div><p className={styles.eyebrow}>LEARN BY TRYING</p><h1>Your companion. Your decisions.</h1><p>Meet Tilly, your fairy companion. Practise making plans together, then return to your expedition.</p></div><div className={styles.relic}><RookPortrait /><p><b>You choose the goal.</b><br />Tilly proposes a way.<br />The room follows its rules.</p></div></div>}
     {!roomPreview && <ol className={styles.progress} aria-label="Tutorial lessons">{LESSONS.map((label, index) => <li key={label} aria-current={index === lesson && !finished ? "step" : undefined} className={index < lesson || finished ? styles.done : ""}><span>{index < lesson || finished ? "✓" : index + 1}</span>{label}</li>)}</ol>}
 

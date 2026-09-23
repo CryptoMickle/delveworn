@@ -121,3 +121,5 @@
 }
 @media(max-width: 360px) { .header h1 { font-size: 27px; } .modeLabel strong { font-size: 15px; } .modeLabel small { font-size: 7px; } .mode { gap: 5px; padding-inline: 8px; } .sigil { width: 24px; } .details { padding-top: 244px; } .art { height: 352px; } .art img { height: 342px !important; } .copy { padding-inline: 19px; } .explanation h2 { font-size: 34px; } }
 @media(prefers-reduced-motion: reduce) { .embers i { animation: none; opacity: .35; } .mode,.enter,.enterArrow { transition: none; } .enter:active,.enter:hover .enterArrow { transform: none; } }
+
+.practiceLink{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:#d5e6ba;text-underline-offset:4px;font-size:.85rem}

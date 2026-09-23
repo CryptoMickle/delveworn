@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { trackChallenge } from "./challenge/analytics";
@@ -58,7 +59,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
     eyebrow: "THE LIVING DUNGEON · EXPERIMENTAL",
     title: "Your idea. A dungeon that answers.",
     intro: "Tell Tilly what you want to try. Talk your way past a guard, build with what you find and bring Milo home. Your choices follow you from Gary’s watch room to Echo.",
-    points: ["Describe your attempt in your own words. Review the possible consequences before choosing to act.", "Carry your constructions, keep or break your promises, and decide what the dungeon learns about you."],
+    points: ["Write or speak your own attempt. Sending starts the action; Tilly asks if she needs a detail. Watch the result in the room.", "Carry your constructions, keep or break your promises, and decide what the dungeon learns about you."],
     facts: ["Four connected rooms", "Tilly remembers", "No wallet"],
     resume: "Your free expedition resumes on this device. Earlier expeditions remain available inside.",
     cta: "ENTER THE LIVING DUNGEON",
@@ -132,6 +133,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
                   <span className={styles.enterLabel}><span className={styles.enterIcon} aria-hidden="true">◆</span>{content.cta}</span><span className={styles.enterArrow} aria-hidden="true">↗</span>
                 </button>
                 <p className={styles.note}>{content.note}</p>
+                {mode === "living-dungeon" && <Link className={styles.practiceLink} href="/living-dungeon/learn">Learn by trying · separate practice →</Link>}
               </div>
             </div>
           </section>

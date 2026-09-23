@@ -3,13 +3,16 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import styles from "./journey.module.css";
 
 export type MobilePanel = "rook" | "inspect" | "things" | "journal" | "travel" | "menu";
+// Keep the same interaction tree when a phone rotates. A narrow keyboard or
+// short landscape viewport must not turn the game into the desktop page.
+export const COMPACT_JOURNEY_QUERY = "(max-width: 700px), (max-width: 1000px) and (max-height: 500px)";
 const subscribe = (notify: () => void) => {
-  const query = window.matchMedia("(max-width: 700px)");
+  const query = window.matchMedia(COMPACT_JOURNEY_QUERY);
   query.addEventListener("change", notify);
   return () => query.removeEventListener("change", notify);
 };
 export function useMobileJourney() {
-  return useSyncExternalStore(subscribe, () => window.matchMedia("(max-width: 700px)").matches, () => false);
+  return useSyncExternalStore(subscribe, () => window.matchMedia(COMPACT_JOURNEY_QUERY).matches, () => false);
 }
 
 export function MobileSheet({ active, step, onClose, onNavigate, children }: { step: string; active: MobilePanel | null; onClose: () => void; onNavigate: (panel: MobilePanel) => void; children: ReactNode }) {
