@@ -45,3 +45,26 @@ test("activating Shannon does not change the separate RISE provider or its walle
   assert.equal(policy.isRiseWalletConnector({ id: "com.risechain.wallet" }), true);
   assert.equal(config.activeDeployment.wallet.gaslessTransactions, false);
 });
+
+test("a remembered instant-play choice never traps a disconnected wallet on reconnect", () => {
+  const { policy } = deployment({
+    NEXT_PUBLIC_SOMNIA_SESSION_KEYS_ENABLED: "true", NEXT_PUBLIC_THIRDWEB_CLIENT_ID: "synthetic-public-test-client",
+  });
+  const rememberedChoice = {
+    isRiseWallet: false,
+    hasSession: false,
+    isMetaMask: true,
+    somniaSessionMode: true,
+    hasSomniaSession: false,
+  };
+
+  assert.equal(policy.shouldRequestInstantPlayApproval({
+    ...rememberedChoice, isConnected: false, connectedAddress: null,
+  }), false);
+  assert.equal(policy.shouldRequestInstantPlayApproval({
+    ...rememberedChoice, isConnected: true, connectedAddress: null,
+  }), false);
+  assert.equal(policy.shouldRequestInstantPlayApproval({
+    ...rememberedChoice, isConnected: true, connectedAddress: "0x1111111111111111111111111111111111111111",
+  }), true);
+});

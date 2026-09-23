@@ -48,6 +48,31 @@ export function isMetaMaskConnector(connector?: {
   );
 }
 
+export function shouldRequestInstantPlayApproval({
+  isConnected,
+  connectedAddress,
+  isRiseWallet,
+  hasSession,
+  isMetaMask,
+  somniaSessionMode,
+  hasSomniaSession,
+}: {
+  isConnected: boolean;
+  connectedAddress?: Address | null;
+  isRiseWallet: boolean;
+  hasSession: boolean;
+  isMetaMask: boolean;
+  somniaSessionMode: boolean;
+  hasSomniaSession: boolean;
+}) {
+  if (!isConnected || !connectedAddress) return false;
+
+  return (
+    (isRiseWallet && !hasSession) ||
+    (isMetaMask && somniaSessionMode && !hasSomniaSession)
+  );
+}
+
 export function sessionStorageKey(address: Address) {
   return `rise_dungeon_${activeDeployment.key}_${activeDeployment.dungeonAddress.toLowerCase()}_${address.toLowerCase()}_session_v${SESSION_PERMISSION_VERSION}_key`;
 }

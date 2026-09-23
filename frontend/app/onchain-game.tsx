@@ -126,6 +126,7 @@ import {
   publicClient,
   runtimeFooterLabel,
   sessionStorageKey,
+  shouldRequestInstantPlayApproval,
   supportsInstantPlay,
   supportsRandomnessRetry,
   supportsThirdwebSessionKeys,
@@ -5488,6 +5489,11 @@ function DelvewornGame() {
         error
       );
 
+      if (wantsSomniaSession) {
+        somniaModeIntentRef.current = false;
+        setSomniaSessionModeEnabled(false);
+      }
+
       setLoading(
         false
       );
@@ -8832,15 +8838,15 @@ function DelvewornGame() {
   */
 
   const needsInstantPlayApproval =
-    (
-      isRiseWallet &&
-      !hasSession
-    ) ||
-    (
-      isMetaMask &&
-      somniaSessionMode &&
-      !hasSomniaSession
-    );
+    shouldRequestInstantPlayApproval({
+      isConnected,
+      connectedAddress,
+      isRiseWallet,
+      hasSession,
+      isMetaMask,
+      somniaSessionMode,
+      hasSomniaSession,
+    });
 
   if (
     loading
@@ -9091,7 +9097,19 @@ function DelvewornGame() {
   ) {
     return (
       <main className="delveworn-onchain-mode min-h-screen bg-[#090909] text-white flex items-center justify-center">
-        <div className="max-w-md px-6 text-center"><GameLogo /><p role="status" className="mt-6">Reconnecting to {ACTIVE_NETWORK_LABEL}…</p><p className="mt-3 text-sm text-zinc-400">Your onchain player will appear after the next successful read.</p></div>
+        <div className="max-w-md px-6 text-center">
+          <GameLogo />
+          <p role="status" className="mt-6">The wallet connection needs a refresh.</p>
+          <p className="mt-3 text-sm text-zinc-400">Return to the entrance, then choose your wallet mode again.</p>
+          <button
+            type="button"
+            onClick={resetWalletConnection}
+            disabled={walletControlsBusy}
+            className="mt-6 min-h-11 rounded-xl border border-zinc-600 bg-zinc-800 px-6 py-3 text-sm font-bold text-white transition hover:bg-zinc-700 disabled:opacity-50"
+          >
+            RETURN TO ENTRANCE
+          </button>
+        </div>
       </main>
     );
   }
