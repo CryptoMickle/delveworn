@@ -158,10 +158,15 @@ test("real Marin readback plays through the browser after walking", async ({ pag
   await page.getByRole("group", { name: /^Room floor\./ }).focus(); await page.keyboard.press("ArrowLeft");
   const audio = await response;
   expect(audio.status()).toBe(200); expect(audio.headers()["content-type"]).toBe("audio/pcm");
-  expect(await audio.finished()).toBeNull();
+  // Chromium's network-finished event can remain pending for streamed fetches.
+  // Verify the audible sources and the app's playback completion instead.
+  await expect.poll(async () => (await metrics(page)).played, { timeout: 30_000 }).toBeGreaterThan(0);
+  await expect(page.getByRole("button", { name: "Speak with Tilly", exact: true })).toHaveAttribute("data-speaking", "false", { timeout: 30_000 });
   await expect.poll(async () => { const m = await metrics(page); return m.played > 0 && m.ended === m.played; }, { timeout: 30_000 }).toBe(true);
   const result = await metrics(page);
   expect(result.peak).toBeGreaterThan(.01); expect(result.audioState).toBe("running"); expect(result.speechRequests).toBe(1);
+  await page.getByRole("button", { name: "Speak with Tilly", exact: true }).click();
+  await expect(bubble(page).getByRole("alert")).toHaveCount(0);
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe("untouched-expedition");
   await info.attach("real-readback-metrics", { body: JSON.stringify(result), contentType: "application/json" });
   await page.screenshot({ path: info.outputPath("real-marin-readback.png") });

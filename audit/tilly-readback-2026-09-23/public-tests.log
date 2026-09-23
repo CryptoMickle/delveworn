@@ -1,0 +1,53 @@
+
+Running 12 tests using 1 worker
+
+(node:91759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:102:5 › readback starts after natural room playback without pressing Done (6.2s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:109:5 › walking past the room animation still reads the committed outcome (1.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:118:5 › inspecting a character while waiting for readback does not discard it (4.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:125:5 › Listen consumes the queued readback so finishing the animation cannot restart it (1.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:140:5 › starting a new recording discards the previous queued readback (1.7s)
+  ✘   6 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:154:5 › real Marin readback plays through the browser after walking (45.9s)
+(node:91864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:102:5 › readback starts after natural room playback without pressing Done (5.2s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:109:5 › walking past the room animation still reads the committed outcome (1.9s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:118:5 › inspecting a character while waiting for readback does not discard it (4.6s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:125:5 › Listen consumes the queued readback so finishing the animation cannot restart it (2.0s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:140:5 › starting a new recording discards the previous queued readback (2.1s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:154:5 › real Marin readback plays through the browser after walking (6.8s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-voice.spec.ts:154:5 › real Marin readback plays through the browser after walking 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: Test timeout of 45000ms exceeded.
+
+      159 |   const audio = await response;
+      160 |   expect(audio.status()).toBe(200); expect(audio.headers()["content-type"]).toBe("audio/pcm");
+    > 161 |   expect(await audio.finished()).toBeNull();
+          |                      ^
+      162 |   await expect.poll(async () => { const m = await metrics(page); return m.played > 0 && m.ended === m.played; }, { timeout: 30_000 }).toBe(true);
+      163 |   const result = await metrics(page);
+      164 |   expect(result.peak).toBeGreaterThan(.01); expect(result.audioState).toBe("running"); expect(result.speechRequests).toBe(1);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice.spec.ts:161:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/tilly-readback-2026-09-23/public/journey-voice-real-Marin-r-50e75-h-the-browser-after-walking-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/tilly-readback-2026-09-23/public/journey-voice-real-Marin-r-50e75-h-the-browser-after-walking-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/tilly-readback-2026-09-23/public/journey-voice-real-Marin-r-50e75-h-the-browser-after-walking-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/tilly-readback-2026-09-23/public/journey-voice-real-Marin-r-50e75-h-the-browser-after-walking-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/journey-voice.spec.ts:154:5 › real Marin readback plays through the browser after walking 
+  11 passed (1.4m)

@@ -69,4 +69,8 @@ Publisert på **https://delveworn.app/living-dungeon** fra `b6fc433`.
 
 Åpne `/living-dungeon/learn`. Dersom en eldre øvingsrunde allerede finnes, velg «Start another approach» og bekreft bare den separate øvingsrunden. Hovedekspedisjonen blir beholdt. Eksempler: knytt tauet til bjellen, lag en skjerm, be Tilly huske en preferanse, eller spør Kevin om hjelp med den ødelagte rampen.
 
+## Etterrettelse: Tillys opplesning
+
+Publisert fra `8d6a1eb`: gange, inspeksjon og resultatdetaljer sletter ikke lenger et ventende eller pågående lydsvar. Ny innspilling og eksplisitt lukking stopper fortsatt gammel opplesning; manuell «Listen» gir ikke dobbelt avspilling. Marin-innstillinger og eksisterende lagringer er beholdt. 34 lokale nettlesertester, 13 stemmeenhetstester, ti offentlige regresjonstilfeller og to offentlige tester med ekte Marin-avspilling bestått. Detaljer og avgrensninger: `audit/tilly-readback-2026-09-23/REPORT.md`.
+
 Eksisterende reiser får de nye forbedringene i samtale, mobil og presentasjon, men blir ikke automatisk gitt nye fysiske regler eller nye hindringer. Det hindrer at tidligere handlinger og lagringer får et annet utfall.
