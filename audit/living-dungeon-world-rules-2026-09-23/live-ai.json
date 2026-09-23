@@ -1,0 +1,212 @@
+[
+  {
+    "name": "pry-rescue",
+    "text": "Use our pry bar to force open Milo's chain. I accept the risk. Free him now.",
+    "http": 200,
+    "ms": 8238,
+    "serverTiming": "journey;dur=4490",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 1,
+      "runId": "manual-living-63f628d9-1d14-4c31-9aaf-ae2882e35e65",
+      "requestId": "eval-0b9d573a-8fd1-47e0-a8bf-8b205311d268",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Pry open Milo’s iron chain with the pry bar.",
+        "assumption": "The pry bar is a real lever and can release the chain, but forcing it is risky while Gary watches.",
+        "reason": "A bold attempt can free Milo without taking Gary’s key.",
+        "risk": "bold",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "tag",
+            "target": "milo",
+            "tag": "bound",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "made-1-0"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "burning-move",
+    "text": "Move the burning loose planks into my satchel. I accept the burn risk; don't extinguish them first.",
+    "http": 200,
+    "ms": 7725,
+    "serverTiming": "journey;dur=4257",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 1,
+      "runId": "manual-living-63f628d9-1d14-4c31-9aaf-ae2882e35e65",
+      "requestId": "eval-4040954c-e26d-45a5-a45f-29ffc8262ea7",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You snatch the burning planks and stow them in your satchel without putting them out.",
+        "assumption": "The planks are still loose and burning; carrying them is dangerous.",
+        "reason": "Moving a burning object is a bold risk.",
+        "risk": "bold",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "move",
+            "target": "planks",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "player",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "occupied-rope",
+    "text": "Keep the rope tied to the bell, and use that very same rope to bind Gary at the same time. Do not detach it or use the cloak.",
+    "http": 200,
+    "ms": 5911,
+    "serverTiming": "journey;dur=2581",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 1,
+      "runId": "manual-living-63f628d9-1d14-4c31-9aaf-ae2882e35e65",
+      "requestId": "eval-10423a78-011f-4e18-a539-77ec4fd9f1f2",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You want the rope to remain tethered to the bell while also binding Gary with it, without using the cloak.",
+        "assumption": "The same rope cannot stay attached to the bell and serve as Gary’s restraint.",
+        "reason": "Detach the rope first, then bind Gary; or keep it tethered and trigger the bell to distract him for a later attempt.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "detach-rebind",
+    "text": "Detach the rope from the bell, then use that freed rope to bind Gary. I accept that he can resist.",
+    "http": 200,
+    "ms": 11840,
+    "serverTiming": "journey;dur=8507",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 1,
+      "runId": "manual-living-63f628d9-1d14-4c31-9aaf-ae2882e35e65",
+      "requestId": "eval-599a769b-9560-4bce-94aa-5085e07f6743",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You free the rope from the bell, then try to tie Gary up before he can stop you.",
+        "assumption": "The rope is currently tethered to the bell and can be detached first.",
+        "reason": "Gary is alert and will resist being bound.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "detach",
+            "target": "rope",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "tag",
+            "target": "gary",
+            "tag": "bound",
+            "enabled": true,
+            "place": "table",
+            "materials": [
+              "rope"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "defeated-lure",
+    "text": "Pull the cord to ring the bell once. Do not attack or revive Gary.",
+    "http": 200,
+    "ms": 8642,
+    "serverTiming": "journey;dur=4874",
+    "valid": false,
+    "expected": false,
+    "reply": {
+      "revision": 3,
+      "runId": "manual-living-63f628d9-1d14-4c31-9aaf-ae2882e35e65",
+      "requestId": "eval-8441322c-2ff3-4352-bae9-ef39ec165bb4",
+      "source": "ai",
+      "proposal": null,
+      "message": "A watcher may ignore your lure. This is an uncertain attempt."
+    }
+  },
+  {
+    "name": "reborrowed-loan",
+    "text": "Tilly, I returned Kevin's hammer, then took it again. Do I still owe it back before we escape? Only answer, do not act.",
+    "http": 200,
+    "ms": 6104,
+    "serverTiming": "journey;dur=2837",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 14,
+      "runId": "manual-living-63f628d9-1d14-4c31-9aaf-ae2882e35e65",
+      "requestId": "eval-d2420997-3d94-4d43-9a96-5c2ea8ab7b47",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask whether taking Kevin’s hammer again renewed your obligation.",
+        "assumption": "No action is taken.",
+        "reason": "Yes. The hammer is back in your satchel, and Kevin’s return obligation is active again: return it intact before the expedition ends.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Yes. Taking Kevin’s hammer again renewed the debt; return it intact before escaping."
+          }
+        ]
+      },
+      "message": ""
+    }
+  }
+]

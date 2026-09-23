@@ -1,0 +1,6 @@
+pry-rescue: PASS 8238ms ready
+burning-move: PASS 7725ms ready
+occupied-rope: PASS 5911ms clarify
+detach-rebind: PASS 11840ms ready
+defeated-lure: REVIEW 8643ms A watcher may ignore your lure. This is an uncertain attempt.
+reborrowed-loan: PASS 6104ms ready

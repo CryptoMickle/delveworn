@@ -6,7 +6,15 @@ Dato: 23. september 2026. Vurdert kildekode: `2db9e13`, med siste spillendring `
 
 Første utviklingspakke er implementert i `46cb999`: samtaleråd hentes fra journalen etter reload, minneadministrasjon bevarer utkast, inspeksjon avbryter ikke sendte stemmehandlinger, journalen valideres før overskriving, og avbrudd omfatter autorisering og provider. Pause/fartsbytte og synlig nytt lydforsøk er også rettet. Publiseringsstatus og kontrollbevis står i [leveranserapporten](audit/living-dungeon-continuity-2026-09-23/REPORT.md).
 
-Dette dekker F01, F02, F04, F05, F10 og F11 innenfor avgrensningene i rapporten. Hele A er **ikke** ferdig: et robust skille mellom varige hendelser og NPC-utsagn (F06), lengre samtalehistorikk og en fortsettelsesmekanisme utover journalgrensen gjenstår. Neste pakke bør ta regelversjonering og F03/F07/F08 før mer innhold, og deretter avtaler og faktaminne. Funnene under beskriver den opprinnelige gjennomgangen, før denne rettelsen.
+Dette dekker F01, F02, F04, F05, F10 og F11 innenfor avgrensningene i rapporten. Hele A er **ikke** ferdig: et robust skille mellom varige hendelser og NPC-utsagn (F06), lengre samtalehistorikk og en fortsettelsesmekanisme utover journalgrensen gjenstår. Regelversjonering og de konkrete funnene i F03/F07/F08/F09 er nå fulgt opp i pakke 2 under; faktaminne gjenstår. Funnene under beskriver den opprinnelige gjennomgangen, før denne rettelsen.
+
+## Gjennomføring – verdensregler, andre pakke
+
+Publisert på delveworn.app med `0c68cd9` + `81f5131`: F03 (verktøyfrigjøring og flytting av ild beholder risiko), F07 (materialreservasjon og faktisk årsak til binding/forkledning), F08 (samme reaksjon på direkte og fjernstyrt lyd) og de konkrete gjenlåns-/kapasitets-/sluttfeilene i F09. Inspeksjon viser begge ender av materialkoblinger. Rapport og publiseringskontroll: [verdensregler](audit/living-dungeon-world-rules-2026-09-23/REPORT.md).
+
+Nye reiser bruker v5. En aktiv v4-reise får et lagret skille etter sine eksisterende hendelser; historien gjenspilles med v4 og kun fortsettelsen får v5. Innlasting alene skriver ikke til lagringen. Ni historiske journaler fra v1–v4 har identiske verdensresultater som før endringen. Eldre avsluttede reiser oppgraderes ikke. Eventuell opprydding i en allerede dobbeltbrukt snor, forkledning uten klær eller et gjenlånt verktøy forklares i journalen.
+
+Dette er en konkret feilrettingspakke fra B, ikke hele den videre sosiale/fysiske modellen. Avstandsbasert mekanikk, eksplisitt ettergivelse av lån/gaveavtaler og varig hendelsesminne er fortsatt planlagt. Marin og direkte utførelse uten ekstra turbekreftelser er videreført.
 
 ## Anbefaling
 
@@ -206,8 +214,8 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 9. **Lagring:** Gamle v1–v3-fixtures, eksisterende v4, ny versjon, korrupt data, lange journaler og alle kapasitetsgrenser. Ingen ugyldig save overskriver en gyldig.
 10. **Spillforståelse:** Minst fem førstegangstestere forsøker egne ideer uten muntlig hjelp. Registrer hvor de stopper og hva de tror skjedde. Målet er at minst fire kan forklare første utfall og velge neste handling; et lite utvalg er veiledende, ikke statistisk bevis.
 
-## Første konkrete oppgave
+## Neste konkrete oppgave
 
-Bygg og publiser pakken **«Tilly husker samtalen, og ingenting forsvinner mens du tenker»**: F01, utkastdelen av F04, trygg håndtering av ventende tale og den avgrensede lagringsbeskyttelsen i F02. Ta pause-/hastighetsrettelsen som separat liten endring. Bruk det faktiske bjelle/tau-eksempelet fra denne gjennomgangen som akseptansetest.
+Bygg **«Tilly husker hva som faktisk skjedde»**: F06 og hendelsesgrunnlaget i D. Redningen av Milo, utførte overleveringer og avtalebrudd skal huskes som hendelser, mens en NPC-replikk lagres som et utsagn. Viktige hendelser skal overleve 100 mindre handlinger. Knytt minnet til journalens faktiske utfall og kontroller at dette ikke endrer tidligere reiser.
 
-Arbeidsdokumentet er ferdig. Punktene over er planlagt arbeid; ingen av de nye feilene er merket rettet bare fordi de nå har en reproduksjonsprobe.
+Ta deretter resten av C: navn som følger figurene, synlige snorer og materialbruk, liggende mobilvisning, og opplæring som viser dagens frie spill. Funnlisten over beskriver opprinnelig gjennomgang; gjennomføringsavsnittene øverst angir hva som faktisk er levert.
