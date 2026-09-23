@@ -19,9 +19,10 @@ export function spokenOutcome(changes: string[]): string {
   // Never hide a lost journey behind a successful individual action.
   const ended = changes.find(line => /^(You fall\.|Milo has fallen\.)/.test(line));
   if (ended) return short(ended, 280);
-  const victory = changes.find(line => /reach the surface together/.test(line));
+  const victory = changes.find(line => /^You and Milo pass Echo and reach the surface together\./.test(line));
   if (victory) return "You and Milo reached the surface. You found your way home together.";
-  const priority = (line: string) => /no longer bound|Milo is free/.test(line) ? 100
+  const priority = (line: string) => /^You: “/.test(line) ? -20 : /: “/.test(line) ? 10
+    : /no longer bound|Milo is free/.test(line) ? 100
     : /hits back|health|defeated|yields/i.test(line) ? 95
     : /→ your satchel|→ player/.test(line) ? 90
     : /now open|shuts |Report stopped|Echo received|queues a report/.test(line) ? 85

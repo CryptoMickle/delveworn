@@ -219,3 +219,9 @@ test("a bounded provider envelope can include metadata beyond 32KB without disca
   const body=await response.json();assert.equal(Boolean(body.proposal),bytes===50000);
  }
 });
+
+test("dialogue about health or escape cannot hide a gift or announce a false victory",()=>{
+ const words='Gary: “'+('Consider your health carefully. '.repeat(8))+'”';
+ assert.match(spokenOutcome(['It worked.',words,'Hammer → your satchel.']),/^It worked. Hammer/);
+ assert.doesNotMatch(spokenOutcome(['You talked.','Milo: “We might reach the surface together.”']),/^You and Milo reached/);
+});
