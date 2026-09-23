@@ -1,0 +1,30 @@
+✔ walk close before either side speaks, in all four rooms, without changing the resolved rules (40.9015ms)
+✔ Kevin's handover happens closer than conversation, from his hands to the receiver (7.860084ms)
+✔ holding the Witness's hand brings the player into contact distance; shouting can stay distant (8.051833ms)
+✔ a bound captive stays still; rescue approaches them before showing release (7.11175ms)
+✔ a failed bargain never delivers a gift, but a failed attack still has approach and retaliation (7.404041ms)
+✔ watchers walk to a sound and back; the actual sound does not jump to follow them (6.983ms)
+✔ Milo receives a gift in person and travels to the exit with the player (11.663958ms)
+✔ recorded positions preserve v1/v2 history, reload, and subsequent free walking (35.613542ms)
+✔ walking preserves old saves and all timers, records the real position and coalesces repeated steps (40.847625ms)
+✔ paths go around the workbench, reject walls and furniture, and exist in every room (14.070375ms)
+✔ free movement cannot release Milo, open a gate, leave a room or move a bound player (0.487333ms)
+✔ the open floor extends to the back and sides in every room without invalidating old saves (137.753541ms)
+✔ a changed destination routes from the visible position and keeps only the newest destination (1.379375ms)
+✔ later attempts retain or reset position correctly and the old sound stays at its origin (13.687708ms)
+✔ only committed dialogue appears; failed deals cannot speak or hand over the key (7.336667ms)
+✔ freeing Milo and opening the gate produce different visual events (1.258667ms)
+✔ a construction uses the real created object and remains at its actual location (1.812375ms)
+✔ failed attacks show real retaliation, never invented damage to the target (1.328583ms)
+✔ the room explains a gate that the guard closes again within the same turn (0.924416ms)
+✔ reports reflect actual queued and stopped states (6.776917ms)
+✔ water and extinguishing show only actual changes to the target (0.971833ms)
+✔ a person keeping quiet is not described as physically wrapped (0.678208ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.672875

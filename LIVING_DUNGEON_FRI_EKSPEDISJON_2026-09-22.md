@@ -153,3 +153,13 @@ Taleopptak, opplesning og nye ideer har nå egne begrensede timekvoter, slik at 
 AI-en får konkret informasjon om porten og vaktens samarbeidsvilje. Et vellykket forsøk på å bli sluppet gjennom skal foreslå faktiske endringer som åpner porten. En avgrenset kontroll fanger tydelige løfter om passasje som motsies av utfallet, og kan be om én korrigert replikk uten å snike inn nye handlinger. Gamle replikker og lagringer spilles fortsatt av som før; et tidligere løfte gir ikke tillatelse med tilbakevirkende kraft.
 
 Kontrollert med 28 enhetstester, 42 ulike lokale nettlesersjekker, produksjonsbygg og 6 offentlige nettlesersjekker på desktop/iPhone WebKit. To ekte AI-forsøk i en syntetisk Witness-runde på tur 64 med mistanke 5/5 bekreftet forskjellen mellom informasjonsprat og faktisk åpning, samt korrekt mislykket utfall og gjenoppretting av journalen. Brukerens ekspedisjon er ikke brukt. Bevis og publiseringsadresse: [stemmegjenoppretting og passasje](audit/living-dungeon-2026-09-23/voice-recovery/README.md).
+
+### Fysisk nærhet før samhandling — publisert 23. september
+
+Spilleren går nå bort før en godkjent samtale, og enda nærmere ved overlevering og forespørsler om nærkontakt. Kevin gir ting når mottakeren er fremme; Milo kan også motta. Figurer går rundt arbeidsbenken, følger rutens retning og beholder sluttposisjonen. Et gulvtrykk kan omdirigere en automatisk tilnærming fra den synlige posisjonen.
+
+Vakter går til lydkilder og tilbake, frigjøring skjer først etter tilnærming, og kamp, avvæpning, fakler, vann, porter, materialhenting, bygging og romreise har synlig bevegelse. Milo går ikke mens han fortsatt er bundet. Hver del av utfallet vises i riktig rekkefølge; avspillingen kan pauses, hoppes over og gjentas uten flere turer. Inspeksjon følger synlig plassering.
+
+V1/V2-lagringer beholdes. Nye handlinger registrerer visuelle sluttposisjoner i V3, slik at videreutvikling av ruter ikke flytter figurer i gamle oppføringer. Dette endrer ikke historiske spillutfall. NPC-gange bruker eksisterende figurgrafikk med lett bevegelse; egne grep-/håndanimasjoner inngår ikke ennå.
+
+81 enhetstester, 64 unike lokale nettlesertilfeller på desktop/iPhone WebKit, typekontroll, ESLint og produksjonsbygg bestått. Ekte AI med V3-journal kontrollert i en syntetisk Kevin-runde. Publisert fra `6ea8c14` og kontrollert med 12 offentlige samhandlingstilfeller. Bevis: [samhandling og nærhet](audit/living-dungeon-2026-09-23/interaction-staging/README.md).

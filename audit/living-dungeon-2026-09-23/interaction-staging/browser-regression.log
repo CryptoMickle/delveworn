@@ -1,0 +1,129 @@
+[WebServer] (node:63502) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63523) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 40 tests using 1 worker
+
+(node:63526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 1: figures act without moving targets, spending turns or changing saves (1.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 2: figures act without moving targets, spending turns or changing saves (1.2s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 3: figures act without moving targets, spending turns or changing saves (1.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 4: figures act without moving targets, spending turns or changing saves (1.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:62:5 › Milo's restrained acting and ropes change together only when he is actually freed (1.9s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:81:5 › a defeated character stays still while living characters continue acting (771ms)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (2.1s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.2s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply (1.6s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:65:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.1s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:77:5 › reduced motion and skipping preserve the same end positions without walking animation (1.5s)
+  ✘  12 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (46.2s)
+(node:63699) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:55:5 › a missed attack shows the counterattack and persistent health without fake success (1.3s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (882ms)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:14:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.4s)
+  ✓  16 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:32:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (828ms)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:43:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position (2.4s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:63:5 › walking does not consume a pending report or travel through the gate (2.5s)
+  ✓  19 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.4s)
+  ✓  20 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:96:5 › visible floor near the back, sides and front can be reached and reloaded (1.2s)
+(node:63765) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 1: figures act without moving targets, spending turns or changing saves (2.2s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 2: figures act without moving targets, spending turns or changing saves (1.5s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 3: figures act without moving targets, spending turns or changing saves (1.7s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 4: figures act without moving targets, spending turns or changing saves (1.5s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:62:5 › Milo's restrained acting and ropes change together only when he is actually freed (2.4s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:81:5 › a defeated character stays still while living characters continue acting (1.2s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (2.4s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.5s)
+  ✓  29 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply (2.1s)
+  ✓  30 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:65:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.5s)
+  ✓  31 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:77:5 › reduced motion and skipping preserve the same end positions without walking animation (2.3s)
+  ✘  32 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (45.7s)
+(node:63901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  33 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:55:5 › a missed attack shows the counterattack and persistent health without fake success (1.8s)
+  ✓  34 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (1.2s)
+  ✓  35 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:14:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.6s)
+  ✓  36 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:32:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (1.2s)
+  ✓  37 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:43:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position (2.7s)
+  ✓  38 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:63:5 › walking does not consume a pending report or travel through the gate (2.8s)
+  ✓  39 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.6s)
+  ✓  40 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:96:5 › visible floor near the back, sides and front can be reached and reloaded (1.4s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Room playback').getByRole('button', { name: 'Next', exact: true })
+
+
+      10 |   for (let i = 0; i < 20; i++) {
+      11 |     if (await scene(page).locator(`[data-room-event="${kind}"]`).count()) return;
+    > 12 |     await controls.getByRole("button", { name: "Next", exact: true }).click();
+         |                                                                       ^
+      13 |   }
+      14 |   throw new Error(`No ${kind} in the confirmed turn`);
+      15 | }
+        at nextUntil (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:12:71)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:46:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Room playback').getByRole('button', { name: 'Next', exact: true })
+
+
+      10 |   for (let i = 0; i < 20; i++) {
+      11 |     if (await scene(page).locator(`[data-room-event="${kind}"]`).count()) return;
+    > 12 |     await controls.getByRole("button", { name: "Next", exact: true }).click();
+         |                                                                       ^
+      13 |   }
+      14 |   throw new Error(`No ${kind} in the confirmed turn`);
+      15 | }
+        at nextUntil (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:12:71)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:46:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+    [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+  38 passed (3.0m)

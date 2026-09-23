@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:65993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (2.5s)
+(node:65999) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (2.8s)
+
+  2 passed (6.6s)

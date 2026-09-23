@@ -1,0 +1,63 @@
+
+Running 12 tests using 1 worker
+
+(node:65793) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (4.2s)
+(node:65799) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply (1.8s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:65:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:77:5 › reduced motion and skipping preserve the same end positions without walking animation (1.5s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:87:5 › a floor tap redirects an automatic approach from the visible position without another action (2.4s)
+(node:65827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (3.0s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.3s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply (1.9s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:65:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.4s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:77:5 › reduced motion and skipping preserve the same end positions without walking animation (1.9s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:87:5 › a floor tap redirects an automatic approach from the visible position without another action (2.7s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "left": 32.35033482142857,
+    -   "top": 79.09692532942898,
+    +   "left": 33.03392857142857,
+    +   "top": 78.93746078226313,
+      }
+
+      40 |   await page.waitForTimeout(220);expect(await position(page,"player")).not.toEqual(start);
+      41 |   await page.getByLabel("Room playback").getByRole("button",{name:"Pause",exact:true}).click();
+    > 42 |   const stopped=await position(page,"player");await page.waitForTimeout(200);expect(await position(page,"player")).toEqual(stopped);
+         |                                                                                                                    ^
+      43 |   await beat(page,"speech");expect(await gap(page,"player","kevin")).toBeLessThanOrEqual(23.2);
+      44 |   await page.screenshot({path:info.outputPath("kevin-conversation.png")});
+      45 |   expect(await page.evaluate(k=>localStorage.getItem(k),SAVE_KEY)).toBe("untouched-expedition");
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-interactions.spec.ts:42:116
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-23/interaction-staging/public-results/journey-interactions-conve-f5066-and-faces-the-other-speaker-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-2026-09-23/interaction-staging/public-results/journey-interactions-conve-f5066-and-faces-the-other-speaker-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-2026-09-23/interaction-staging/public-results/journey-interactions-conve-f5066-and-faces-the-other-speaker-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-2026-09-23/interaction-staging/public-results/journey-interactions-conve-f5066-and-faces-the-other-speaker-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker 
+  11 passed (30.9s)

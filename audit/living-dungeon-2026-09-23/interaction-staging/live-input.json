@@ -1,0 +1,226 @@
+{
+  "text": "Kevin, may I have your spare hammer? I will come closer so you can put it into my satchel.",
+  "save": {
+    "version": 3,
+    "runId": "staging-live-kevin-20260923",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before leaving here. No fires on your journey, either."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": [
+            "return-key",
+            "no-fire"
+          ]
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "move",
+              "target": "water-jug",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "bell",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "rope",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "craft",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [
+                "planks",
+                "cloth"
+              ],
+              "name": "Cloaked screen",
+              "traits": [
+                "wooden",
+                "cloth",
+                "portable",
+                "barrier"
+              ],
+              "text": "A portable wooden screen with a cloth cover."
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to Kevin’s Stores.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "What do you need?"
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 52,
+            "top": 74.48275862068965
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      }
+    ]
+  },
+  "requestId": "staging-live-hammer-20260923"
+}

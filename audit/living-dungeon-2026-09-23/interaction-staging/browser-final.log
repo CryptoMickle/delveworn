@@ -1,0 +1,33 @@
+[WebServer] (node:64461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:64464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+(node:64481) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (2.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply (1.8s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:65:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.3s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:77:5 › reduced motion and skipping preserve the same end positions without walking animation (1.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:87:5 › a floor tap redirects an automatic approach from the visible position without another action (3.0s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (3.9s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success (1.3s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (946ms)
+(node:64618) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (3.5s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.9s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply (2.0s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:65:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.5s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:77:5 › reduced motion and skipping preserve the same end positions without walking animation (2.0s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:87:5 › a floor tap redirects an automatic approach from the visible position without another action (3.0s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (3.8s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success (1.6s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (1.3s)
+
+  18 passed (49.4s)

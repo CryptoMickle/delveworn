@@ -1,0 +1,128 @@
+[WebServer] (node:62971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:63008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:63009) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (3.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.9s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply (2.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:65:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:77:5 › reduced motion and skipping preserve the same end positions without walking animation (1.5s)
+(node:63061) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   6 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (4.1s)
+(node:63093) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   7 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.3s)
+(node:63108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   8 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply (2.3s)
+(node:63124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:65:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (3.0s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:77:5 › reduced motion and skipping preserve the same end positions without walking animation (2.2s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 23.2
+    Received:    40.73179075255316
+
+      41 |   await page.getByLabel("Room playback").getByRole("button",{name:"Pause",exact:true}).click();
+      42 |   const stopped=await position(page,"player");await page.waitForTimeout(200);expect(await position(page,"player")).toEqual(stopped);
+    > 43 |   await beat(page,"speech");expect(await gap(page,"player","kevin")).toBeLessThanOrEqual(23.2);
+         |                                                                      ^
+      44 |   await page.screenshot({path:info.outputPath("kevin-conversation.png")});
+      45 |   expect(await page.evaluate(k=>localStorage.getItem(k),SAVE_KEY)).toBe("untouched-expedition");
+      46 | });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-interactions.spec.ts:43:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-interactions-conve-f5066-and-faces-the-other-speaker-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-interactions-conve-f5066-and-faces-the-other-speaker-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-interactions-conve-f5066-and-faces-the-other-speaker-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-interactions-conve-f5066-and-faces-the-other-speaker-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14.2
+    Received:    25.178100469418297
+
+      49 |   await seed(page,kevinSave(),p);await compose(page,"Ask Kevin for his hammer.");await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+      50 |   await beat(page,"speech");const talking=await gap(page,"player","kevin");
+    > 51 |   await beat(page,"transfer");const handing=await gap(page,"player","kevin");expect(handing).toBeLessThanOrEqual(14.2);expect(handing).toBeLessThan(talking);
+         |                                                                                              ^
+      52 |   await expect(scene(page).getByLabel("Room action")).toContainText("satchel");
+      53 |   await page.screenshot({path:info.outputPath("kevin-handover.png")});
+      54 |   await page.getByLabel("Room playback").getByRole("button",{name:"Done",exact:true}).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-interactions.spec.ts:51:94
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-interactions-a-gif-b8fb2-nd-positions-survive-reload-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-interactions-a-gif-b8fb2-nd-positions-survive-reload-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-interactions-a-gif-b8fb2-nd-positions-survive-reload-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-interactions-a-gif-b8fb2-nd-positions-survive-reload-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14.2
+    Received:    49.43752255049418
+
+      60 |   const p=proposal([effect({target:"player",text:"May I hold your hand?"}),effect({target:"witness",text:"You may."})],{understanding:"Hold the Witness's hand."});
+      61 |   await seed(page,fixture(2),p);await compose(page,"Hold the Witness's hand.");await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+    > 62 |   await beat(page,"speech");expect(await gap(page,"player","witness")).toBeLessThanOrEqual(14.2);
+         |                                                                        ^
+      63 |   await page.screenshot({path:info.outputPath("witness-contact.png")});
+      64 | });
+      65 | test("the guard really walks towards a sound instead of teleporting; replay spends no turn",async({page},info)=>{
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-interactions.spec.ts:62:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-interactions-holdi-1c357-m-together-before-the-reply-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-interactions-holdi-1c357-m-together-before-the-reply-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-interactions-holdi-1c357-m-together-before-the-reply-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-interactions-holdi-1c357-m-together-before-the-reply-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:33:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker 
+    [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:47:5 › a gift reaches the satchel only after a closer handover, and positions survive reload 
+    [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:59:5 › holding the Witness's hand brings them together before the reply 
+  7 passed (40.6s)

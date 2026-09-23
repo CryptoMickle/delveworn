@@ -39,6 +39,8 @@ test("conversation walks around the bench first, pauses mid-walk, and faces the 
   await expect(scene(page).locator('[data-room-event="speech"]')).toHaveCount(0);
   await page.waitForTimeout(220);expect(await position(page,"player")).not.toEqual(start);
   await page.getByLabel("Room playback").getByRole("button",{name:"Pause",exact:true}).click();
+  // Web Animations commits a pending pause on the next frame.
+  await figure(page,"player").evaluate(el=>Promise.all(el.getAnimations().map(a=>a.ready)));
   const stopped=await position(page,"player");await page.waitForTimeout(200);expect(await position(page,"player")).toEqual(stopped);
   await beat(page,"speech");expect(await gap(page,"player","kevin")).toBeLessThanOrEqual(23.2);
   await page.screenshot({path:info.outputPath("kevin-conversation.png")});

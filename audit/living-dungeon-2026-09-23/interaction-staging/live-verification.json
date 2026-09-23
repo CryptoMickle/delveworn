@@ -1,0 +1,41 @@
+{
+  "source": "ai",
+  "validSaveVersion": 3,
+  "validProposal": true,
+  "restoredAfterGift": true,
+  "contactDistance": 10,
+  "beats": [
+    {
+      "kind": "speech",
+      "target": "player",
+      "point": {
+        "left": 52,
+        "top": 74.48275862068965
+      }
+    },
+    {
+      "kind": "speech",
+      "target": "kevin",
+      "point": {
+        "left": 52,
+        "top": 40
+      }
+    },
+    {
+      "kind": "approach",
+      "target": "player",
+      "point": {
+        "left": 62,
+        "top": 40
+      }
+    },
+    {
+      "kind": "transfer",
+      "target": "hammer",
+      "point": {
+        "left": 62,
+        "top": 40
+      }
+    }
+  ]
+}
