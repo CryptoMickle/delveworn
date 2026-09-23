@@ -58,3 +58,12 @@ test("stalled upload and stalled provider body both stop within their time budge
   const response = await transcribe(request(), { env, authorize: allowed, timeoutMs: 10, fetchImpl: async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{"text":"')); } })) });
   assert.equal(response.status, 502);
 });
+
+
+test("minute throttling and shared capacity have different recovery messages", async () => {
+  const personal = await transcribe(request(),{env,authorize:async()=>({status:"limited",limit:"address"})});
+  const personalBody = await personal.json(); assert.equal(personal.status,429); assert.equal(personalBody.retryAfterSeconds,60);
+  const shared = await transcribe(request(),{env,authorize:async()=>({status:"limited",limit:"capacity"})});
+  const sharedBody = await shared.json(); assert.equal(shared.status,429); assert.equal(sharedBody.retryAfterSeconds,0);
+  assert.ok(!/minute/.test(sharedBody.message)); assert.match(sharedBody.message,/capacity/);
+});

@@ -47,7 +47,10 @@ export function useTillyVoice() {
       if (audio.state !== "running") await Promise.race([audio.resume(), new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Tap Listen to enable audio, or read the reply.")), 2000))]);
       if (playing.current !== session || session.controller.signal.aborted) return;
       const response = await fetch("/api/living-dungeon/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, voice: "marin", format: "pcm" }), signal: session.controller.signal });
-      if (!response.ok) throw new Error(response.status === 429 ? "Tilly needs a short voice break. You can still read her reply." : "Tilly’s voice is unavailable. You can still read her reply.");
+      if (!response.ok) {
+        const failure = await response.json().catch(() => null);
+        throw new Error(typeof failure?.message === "string" && failure.message.length <= 300 ? failure.message : "Tilly’s voice is unavailable. You can still read her reply.");
+      }
       if (response.headers.get("content-type")?.split(";")[0] !== "audio/pcm" || !response.body) throw new Error("The voice reply could not be played. You can still read it.");
       reader = response.body.getReader();
       const processor = new TillyPcmProcessor();

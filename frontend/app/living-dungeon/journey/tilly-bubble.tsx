@@ -8,6 +8,7 @@ type Props = {
   open: boolean; hidden: boolean; enabled: boolean; disabled: boolean; busy: boolean;
   recording: "idle" | "permission" | "recording" | "transcribing"; seconds: number;
   audio: "idle" | "loading" | "speaking"; caption: string; error: string; transcript: string;
+  inputError: boolean; canRetry: boolean; retryIn: number; onRetry: () => void;
   phase: "idea" | "proposal" | "outcome"; canAct: boolean; reviewNote: string; risks: string[];
   onOpen: () => void; onClose: () => void; onRecord: () => void; onSend: () => void;
   onCancel: () => void; onListen: () => void; onStopAudio: () => void;
@@ -37,10 +38,10 @@ export function TillyBubble(p: Props) {
   const working = p.recording === "permission" || p.recording === "transcribing" || p.busy;
   const recording = p.recording === "recording", audio = p.audio !== "idle";
   const state = recording ? "listening" : p.recording === "permission" ? "permission" : working ? "thinking" : p.audio === "loading" ? "preparing" : p.audio === "speaking" ? "speaking" : p.error ? "error" : "ready";
-  const status = recording ? "Listening" : p.recording === "permission" ? "Allow microphone access to begin…" : p.recording === "transcribing" ? "Hearing your words…" : p.busy ? "Tilly is considering your idea…" : p.audio === "loading" ? "Tilly is about to answer…" : p.audio === "speaking" ? "Tilly is speaking" : p.error ? "Let’s try another way" : p.caption ? "Your choice" : "Ready when you are";
+  const status = recording ? "Listening" : p.recording === "permission" ? "Allow microphone access to begin…" : p.recording === "transcribing" ? "Hearing your words…" : p.busy ? "Tilly is considering your idea…" : p.audio === "loading" ? "Tilly is about to answer…" : p.audio === "speaking" ? "Tilly is speaking" : p.error ? p.inputError ? "Your words haven’t been sent" : "Voice playback is unavailable" : p.caption ? "Your choice" : "Ready when you are";
   const recordLabel = !p.enabled ? "Start talking" : p.phase === "proposal" ? "Change my idea" : "Speak again";
-  const actionLabel = recording ? "Send to Tilly" : working ? "Cancel" : audio ? p.audio === "loading" ? "Cancel voice" : "Stop voice" : recordLabel;
-  const portraitAction = recording ? p.onSend : working ? p.onCancel : audio ? p.onStopAudio : p.onRecord;
+  const actionLabel = recording ? "Send to Tilly" : working ? "Cancel" : audio ? p.audio === "loading" ? "Cancel voice" : "Stop voice" : p.canRetry ? "Retry sending" : recordLabel;
+  const portraitAction = recording ? p.onSend : working ? p.onCancel : audio ? p.onStopAudio : p.canRetry ? p.onRetry : p.onRecord;
   const close = () => { p.onClose(); requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true })); };
   const reviewing = !working && !recording && Boolean(p.caption);
   return <aside className={styles.tillyConversation} aria-label="Speak with Tilly">
@@ -50,29 +51,31 @@ export function TillyBubble(p: Props) {
         <div className={styles.voiceOrbit}>
           <span className={styles.voiceHalo} aria-hidden="true" />
           <span className={styles.voiceHaloEcho} aria-hidden="true" />
-          <button ref={portrait} className={styles.voicePortrait} aria-label={actionLabel} onClick={portraitAction} disabled={p.disabled && !recording && !working && !audio}>
+          <button ref={portrait} className={styles.voicePortrait} aria-label={actionLabel} onClick={portraitAction} disabled={(p.disabled || p.retryIn > 0) && !recording && !working && !audio}>
             <span className={styles.voiceCrop}><Image src={ROOK_PORTRAIT} alt="Tilly" width={192} height={192} sizes="160px" priority /></span>
             <span className={styles.voiceGlyph}><VoiceGlyph kind={recording ? "send" : working || audio ? "stop" : "mic"} /></span>
           </button>
           <span className={styles.voiceWaves} aria-hidden="true"><i /><i /><i /><i /><i /></span>
         </div>
         <p className={styles.voiceStatus} role="status">{status}</p>
-        <p className={styles.voiceHint}>{recording ? <><span>{p.seconds}s / 60s · </span>Tap Tilly to send</> : working ? "Tap Tilly to cancel" : audio ? "Tap Tilly to stop" : "Tap Tilly to speak"}</p>
-        {reviewing && <small className={styles.voicePhase}>{p.phase === "proposal" ? "Proposed · not yet tried" : p.phase === "outcome" ? "What actually happened" : "Tilly’s reply"}</small>}
-        {p.error && <p role="alert" className={styles.voiceNotice}>{p.error}</p>}
-        {p.canAct && !working && !recording && <>
+        <p className={styles.voiceHint}>{recording ? <><span>{p.seconds}s / 60s · </span>Tap Tilly to send</> : working ? "Tap Tilly to cancel" : audio ? "Tap Tilly to stop" : p.canRetry ? p.retryIn > 0 ? `Retry in ${p.retryIn}s` : "Tap Tilly to resend your recording" : "Tap Tilly to speak"}</p>
+        {reviewing && !p.error && <small className={styles.voicePhase}>{p.phase === "proposal" ? "Proposed · not yet tried" : p.phase === "outcome" ? "What actually happened" : "Tilly’s reply"}</small>}
+        {p.error && <div className={styles.voiceNotice} role="alert"><b>{p.inputError ? "Voice input" : "Voice playback"}</b><p>{p.error}</p>{p.canRetry && <small>Your recording stays here only until you retry or close. Nothing happened in the room.</small>}</div>}
+        {p.canAct && !p.inputError && !working && !recording && <>
           {p.reviewNote && <p className={styles.voiceNotice}>{p.reviewNote}</p>}
           <button className={styles.voiceConfirm} disabled={p.disabled} onClick={p.reviewNote ? p.onDetails : p.onAct}>{p.reviewNote ? "Check the details" : "Try it · 1 turn"}</button>
         </>}
         <div className={styles.voiceActions}>
           {recording && <button onClick={p.onCancel}>Cancel</button>}
-          {reviewing && !audio && <button onClick={p.onListen}>Listen</button>}
-          {reviewing && p.phase !== "idea" && <button onClick={p.onDetails}>Full details</button>}
+          {reviewing && !p.inputError && !audio && <button onClick={p.onListen}>Listen</button>}
+          {reviewing && !p.inputError && p.phase !== "idea" && <button onClick={p.onDetails}>Full details</button>}
           {!working && !recording && (p.phase === "idea" || p.error) && <button onClick={p.onWrite}>Write instead</button>}
         </div>
-        {reviewing && <details key={p.caption} className={styles.voiceTranscript} open={p.error ? true : undefined}>
-          <summary>Read reply{p.risks.length > 0 ? " & risks" : ""}</summary>
+        {reviewing && <details key={p.caption} className={styles.voiceTranscript} open={p.error && !p.inputError ? true : undefined}>
+          <summary>{p.inputError ? "Previous reply" : "Read reply"}{p.risks.length > 0 ? " & risks" : ""}</summary>
+          {p.error && <small className={styles.voicePhase}>{p.phase === "proposal" ? "Proposed · not yet tried" : p.phase === "outcome" ? "What actually happened" : "Tilly’s reply"}</small>}
           <p>{p.caption}</p>
+          {p.inputError && <div className={styles.voiceActions}>{!audio && <button onClick={p.onListen}>Listen to previous reply</button>}{p.phase !== "idea" && <button onClick={p.onDetails}>Previous details</button>}</div>}
           {p.phase === "proposal" && p.risks.length > 0 && <><b>If it fails</b>{p.risks.map((line, i) => <p key={i}>{line}</p>)}</>}
           {p.transcript && <><b>Your words</b><p>{p.transcript}</p></>}
         </details>}

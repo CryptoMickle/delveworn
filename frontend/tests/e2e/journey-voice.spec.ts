@@ -191,3 +191,62 @@ test("the portrait stops on Escape, restores focus and respects reduced motion",
   expect((await metrics(page)).speechRequests).toBe(0);
   expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
 });
+
+test("a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture", async ({page}, info) => {
+  await setup(page); await open(page); await send(page);
+  await bubble(page).getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+  await page.getByRole("button",{name:"Speak with Tilly",exact:true}).click();
+  await expect(bubble(page).getByRole("button",{name:"Stop voice",exact:true})).toBeVisible();
+  await bubble(page).getByRole("button",{name:"Stop voice",exact:true}).click();
+  const saved = await page.evaluate(key=>localStorage.getItem(key), GUIDE_SAVE_KEY);
+  let attempts=0;
+  await page.evaluate(() => {
+    const original = window.fetch.bind(window), recordings: Blob[] = [];
+    Object.assign(window, { retryRecordings: recordings });
+    window.fetch = (url, init) => {
+      if (String(url) === "/api/living-dungeon/transcribe") recordings.push(init?.body as Blob);
+      return original(url, init);
+    };
+  });
+  await page.route("**/api/living-dungeon/transcribe",route=>{
+    attempts++;
+    return route.fulfill(attempts === 1 ? {status:429,json:{code:"rate_limited",retryAfterSeconds:2,message:"Voice input needs a short pause. Retry this recording, or write your idea."}} : {json:{text:"Ask Gary how he is doing."}});
+  });
+  await page.route("**/api/living-dungeon/journey",route=>{
+    const b=route.request().postDataJSON(),w=restoreSave(b.save)!;
+    return route.fulfill({json:{source:"ai",proposal:proposal([effect({target:"gary",text:"Still guarding. Still hungry."})]),message:"",runId:w.runId,revision:w.turn,requestId:b.requestId}});
+  });
+  await bubble(page).getByRole("button",{name:"Speak again",exact:true}).click();
+  await bubble(page).getByRole("button",{name:"Send to Tilly",exact:true}).click();
+  await expect(bubble(page).getByRole("alert")).toContainText("Voice input");
+  await expect(bubble(page).getByText("What actually happened",{exact:true})).not.toBeVisible();
+  await expect(bubble(page).getByText("Previous reply",{exact:true})).toBeVisible();
+  await expect(bubble(page).getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
+  await page.screenshot({path:info.outputPath("recover-recording.png")});
+  const starts=(await metrics(page)).started;
+  await expect(bubble(page).getByRole("button",{name:"Retry sending",exact:true})).toBeEnabled();
+  await bubble(page).getByRole("button",{name:"Retry sending",exact:true}).click();
+  await expect(bubble(page).getByText("Proposed · not yet tried",{exact:true})).toBeVisible();
+  await expect(bubble(page).getByRole("alert")).toHaveCount(0);
+  expect(attempts).toBe(2);
+  expect(await page.evaluate(() => {
+    const recordings = (window as unknown as {retryRecordings: Blob[]}).retryRecordings;
+    return recordings.length === 2 && recordings[0].size > 0 && recordings[0] === recordings[1];
+  })).toBe(true);
+  expect((await metrics(page)).started).toBe(starts);
+  expect(await page.evaluate(key=>localStorage.getItem(key), GUIDE_SAVE_KEY)).toBe(saved);
+  expect(await page.evaluate(key=>localStorage.getItem(key), SAVE_KEY)).toBe("untouched-expedition");
+});
+
+test("closing a failed voice input discards its recording and stale error", async ({page}) => {
+  await setup(page);
+  await page.route("**/api/living-dungeon/transcribe",route=>route.fulfill({status:503,json:{message:"Voice input is unavailable. Retry this recording or write your idea."}}));
+  await open(page);await send(page);
+  await expect(bubble(page).getByRole("button",{name:"Retry sending",exact:true})).toBeVisible();
+  await bubble(page).getByRole("button",{name:"Close Tilly’s voice conversation",exact:true}).click();
+  await page.getByRole("button",{name:"Speak with Tilly",exact:true}).click();
+  await expect(bubble(page).getByRole("alert")).toHaveCount(0);
+  await expect(bubble(page).getByRole("button",{name:"Retry sending",exact:true})).toHaveCount(0);
+  await expect(bubble(page).getByRole("button",{name:"Speak again",exact:true})).toBeVisible();
+  expect(await page.evaluate(key=>localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
+});

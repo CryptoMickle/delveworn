@@ -1,4 +1,31 @@
-import type { Proposal } from "./engine";
+import { checkProposal, resolve, type Proposal, type World } from "./engine";
+import { ROOMS } from "./rooms";
+
+/** Facts for new AI replies only. Never reinterpret a historical saved line as
+ * permission, or silently turn prose into an action. */
+export function passageFacts(world: World) {
+  const room = ROOMS[world.room], guard = world.things.find(t => t.id === room.watcher);
+  return { door: room.door, open: world.things.find(t => t.id === room.door)?.tags.includes("open") ?? false,
+    watcher: room.watcher, willing: !guard || guard.tags.includes("friendly") || guard.id === "gary" && world.garyPermission };
+}
+
+/** Catch explicit claims of permission/open gates that contradict the checked
+ * success branch. This is deliberately narrow, not a natural-language rules engine. */
+export function hasUnsupportedPassageClaim(world: World, proposal: Proposal): boolean {
+  if (proposal.status !== "ready" || !checkProposal(world, proposal).ok) return false;
+  const facts = passageFacts(resolve(world, proposal, 0).world);
+  return proposal.effects.some(e => {
+    if (e.kind !== "say" || e.target !== facts.watcher) return false;
+    return (e.text.match(/[^.!?;]+[.!?;]?/g) ?? []).some(line => {
+      // A question or conditional offer is not an assertion of current consent.
+      if (line.trim().endsWith("?") || /\b(?:if|whether|unless|until)\b/i.test(line)) return false;
+      const permission = /\b(?:i|we)\s+(?:(?:will|can|shall)\s+)?(?:let|allow|permit)\s+you\b[^.!?]*\b(?:pass|through|leave)\b/i.test(line)
+        || /\byou(?:\s+and\s+milo)?\s+(?:may|can|are free to|have (?:my )?permission to)\s+(?:pass|go through|leave|use the gate)\b/i.test(line);
+      const opened = /\b(?:gate|door|way|path)\s+(?:is|stands|remains)\s+(?:now\s+)?(?:open|clear)\b/i.test(line);
+      return permission && !facts.willing || opened && !facts.open;
+    });
+  });
+}
 
 export const isConversation = (proposal: Proposal) => proposal.effects.length > 0
   && proposal.agreements.length === 0 && proposal.effects.every(effect => effect.kind === "say");

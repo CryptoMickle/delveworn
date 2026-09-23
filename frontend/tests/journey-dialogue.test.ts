@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
-import { hasDialogueDirection, isConversation, repairDialogue } from "../app/living-dungeon/journey/dialogue";
+import { hasDialogueDirection, hasUnsupportedPassageClaim, isConversation, repairDialogue } from "../app/living-dungeon/journey/dialogue";
 import { newSave, restoreSave, resolve, walkingSave, type Proposal } from "../app/living-dungeon/journey/engine";
-import { effect, proposal, loan } from "./fixtures/journey";
+import { effect, proposal, loan, fixture } from "./fixtures/journey";
 
 const question = effect({ target: "player", text: "What do you want in exchange for freeing Milo?" });
 const bad = proposal([question, effect({ text: "State his terms for Milo's release." })]);
@@ -86,4 +86,26 @@ test("the AI endpoint accepts a walking journal and sees the actual floor positi
   assert.equal(response.status, 200);
   const reply = await response.json(); assert.equal(reply.source, "ai"); assert.equal(reply.revision, 0);
   assert.equal(JSON.stringify(save), original);
+});
+
+
+test("Witness permission in dialogue cannot contradict the actual success branch or change saved history", async () => {
+  const save = fixture(2), world = restoreSave(save)!;
+  const misleading = proposal([effect({target:"player",text:"Witness, why are you still guarding the door?"}), effect({target:"witness",text:"Your word is sufficient for passage; I will permit you and Milo through while you keep it."})]);
+  assert.equal(hasUnsupportedPassageClaim(world, misleading), true);
+  const honest = {...misleading, effects:[misleading.effects[0],effect({target:"witness",text:"The gate is still closed. Ask me to open it, and we can settle whether I let you pass."})]};
+  assert.equal(hasUnsupportedPassageClaim(world, honest), false);
+  const actual = proposal([effect({kind:"tag",target:"witness",tag:"friendly",enabled:true}),effect({kind:"tag",target:"archive-door",tag:"open",enabled:true}),misleading.effects[1]],{risk:"uncertain"});
+  assert.equal(hasUnsupportedPassageClaim(world, actual), false);
+  assert.equal(resolve(world, actual,0).world.things.find(t=>t.id==="archive-door")!.tags.includes("open"),true);
+  assert.equal(hasUnsupportedPassageClaim(world,proposal([effect({target:"witness",text:"If you bring me something interesting, I will let you pass."})])), false);
+  journeyAiInternals.clearCache(); let calls=0;
+  const reply=await (await handleJourney(request(save),{...options,fetchImpl:(async()=>provider(++calls===1?misleading:honest)) as typeof fetch})).json();
+  assert.equal(calls,2); assert.deepEqual(reply.proposal,honest);
+  assert.equal(resolve(world,reply.proposal,0).world.things.find(t=>t.id==="archive-door")!.tags.includes("open"),false);
+  const historical={...save,entries:[...save.entries,{proposal:misleading,roll:0}]};
+  assert.equal(restoreSave(historical)!.turn,world.turn+1,"old dialogue continues to replay without gaining permission");
+  journeyAiInternals.clearCache();
+  const rejected=await (await handleJourney(request(save),{...options,fetchImpl:(async()=>provider(misleading)) as typeof fetch})).json();
+  assert.equal(rejected.proposal,null); assert.deepEqual(rejected.validationIssues,["unsupported-passage"]);
 });

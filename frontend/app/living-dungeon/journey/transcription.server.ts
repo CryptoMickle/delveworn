@@ -1,8 +1,8 @@
 import { improvisationHttpInternals } from "../../api/living-dungeon/shape/http.server";
-import { getLivingDungeonAiAuthorizer, type AiProviderAuthorizer } from "../ai-rate-limit.server";
+import { authorizeLivingDungeonAi, type AiProviderCheck } from "../ai-rate-limit.server";
 
 export const MAX_AUDIO_BYTES = 2_000_000;
-type Options = { env?: Record<string, string | undefined>; authorize?: AiProviderAuthorizer; fetchImpl?: typeof fetch; timeoutMs?: number; bodyTimeoutMs?: number };
+type Options = { env?: Record<string, string | undefined>; authorize?: AiProviderCheck; fetchImpl?: typeof fetch; timeoutMs?: number; bodyTimeoutMs?: number };
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 const error = (message: string, status: number) => json({ message }, status);
 export async function transcribe(request: Request, options: Options = {}): Promise<Response> {
@@ -13,8 +13,10 @@ export async function transcribe(request: Request, options: Options = {}): Promi
   if (Number(request.headers.get("content-length")) > MAX_AUDIO_BYTES) return error("That recording is too large. Try a shorter idea.", 413);
   const env = options.env ?? process.env;
   if (env.LIVING_DUNGEON_AI_ENABLED !== "true" || !env.OPENAI_API_KEY) return error("Dictation is unavailable. Your draft is safe; you can type instead.", 503);
-  const allowed = await (options.authorize ?? getLivingDungeonAiAuthorizer("transcription"))(request);
-  if (allowed !== "allowed") return error(allowed === "limited" ? "Please wait a minute before dictating again. You can still type." : "Dictation is unavailable. You can type instead.", allowed === "limited" ? 429 : 503);
+  const allowed = await authorizeLivingDungeonAi(request, "transcription", options.authorize);
+  if (allowed.status === "limited") return json({ code: "rate_limited", retryAfterSeconds: allowed.limit === "address" ? 60 : 0,
+    message: allowed.limit === "address" ? "Voice input needs a short pause. Retry this recording in a minute, or write your idea." : "Voice input has reached its current capacity. Retry this recording later, or write your idea." }, 429);
+  if (allowed.status !== "allowed") return error("Voice input is unavailable. Retry this recording or write your idea.", 503);
   const reader = request.body?.getReader();
   if (!reader) return error("No recording received.", 400);
   const controller = new AbortController();

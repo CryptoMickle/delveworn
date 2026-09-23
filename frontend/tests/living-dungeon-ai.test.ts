@@ -12,6 +12,7 @@ import {
 } from "../app/living-dungeon/ai-interpreter.server";
 import {
   createLivingDungeonAiAuthorizer,
+  createLivingDungeonAiDecisionAuthorizer, LIVING_DUNGEON_CHANNEL_LIMITS,
   livingDungeonAiRateLimitInternals,
 } from "../app/living-dungeon/ai-rate-limit.server";
 import { handleLivingDungeonInterpret } from "../app/api/living-dungeon/interpret/handler.server";
@@ -382,4 +383,27 @@ test("voice and transcription have separate address allowances but retain the sh
   assert.equal(await ideas(req), "allowed"); assert.equal(await speech(req), "allowed"); assert.equal(await transcription(req), "allowed");
   assert.equal(await speech(req), "limited");
   assert.equal(await speech(routeRequest(REQUEST, { "x-vercel-forwarded-for": "203.0.113.8" })), "limited");
+});
+
+
+test("one hundred spoken turns fit separate channel budgets and saturation reports its real scope", async () => {
+  let now = 0;
+  const store = new MemoryLeaderboardStore({ now: () => now });
+  const make = (scope?: "speech" | "transcription") => createLivingDungeonAiDecisionAuthorizer({ NODE_ENV: "test" }, {
+    store, secret: "t".repeat(32), addressScope: scope, globalScope: scope ?? "ideas", ...LIVING_DUNGEON_CHANNEL_LIMITS[scope ?? "ideas"],
+  });
+  const ideas = make(), speech = make("speech"), transcription = make("transcription");
+  const req = routeRequest(REQUEST, { "x-vercel-forwarded-for": "203.0.113.70" });
+  for (let turn = 0; turn < 100; turn++) {
+    now += 15000;
+    assert.equal((await transcription(req)).status, "allowed");
+    assert.equal((await ideas(req)).status, "allowed");
+    assert.equal((await speech(req)).status, "allowed");
+    assert.equal((await speech(req)).status, "allowed");
+  }
+  const capped = createLivingDungeonAiDecisionAuthorizer({ NODE_ENV: "test" }, {store, secret:"x".repeat(32), addressScope:"speech",globalScope:"speech",addressLimit:2,globalLimit:201});
+  assert.equal((await capped(req)).status,"allowed");
+  assert.deepEqual(await capped(req),{status:"limited",limit:"capacity"});
+  assert.deepEqual(await capped(req),{status:"limited",limit:"address"});
+  assert.equal((await ideas(req)).status,"allowed", "reading replies must not exhaust the idea quota");
 });

@@ -149,6 +149,7 @@
 .voicePresence[data-voice-state=speaking] .voiceWaves{opacity:1}
 .voicePresence[data-voice-state=thinking] .voiceHalo,.voicePresence[data-voice-state=preparing] .voiceHalo{border-style:dashed;opacity:.7}
 .voicePresence[data-voice-state=error] .voicePortrait{border-color:#d8b680}
+.voicePresence[data-voice-state=error]::before{background:radial-gradient(ellipse at 50% 62%,#071610 35%,#071610f5 65%,#07161000 90%)}
 @media(prefers-reduced-motion:no-preference){
  .voicePresence[data-voice-state=ready] .voiceCrop img{animation:tillyBreathe 5s ease-in-out infinite}
  .voicePresence[data-voice-state=listening] .voiceHalo{animation:tillyListen 2.4s ease-out infinite}

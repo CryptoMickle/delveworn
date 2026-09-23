@@ -1,6 +1,6 @@
 import { improvisationHttpInternals } from "../../api/living-dungeon/shape/http.server";
 import { VOICE_SYNTHESIS_SPEED } from "./voice-audio";
-import { getLivingDungeonAiAuthorizer, type AiProviderAuthorizer } from "../ai-rate-limit.server";
+import { authorizeLivingDungeonAi, type AiProviderCheck } from "../ai-rate-limit.server";
 
 export const MAX_SPEECH_CHARACTERS = 600;
 export const MAX_SPEECH_BYTES = 1_000_000;
@@ -10,7 +10,7 @@ const STYLE = "You are Tilly, an adult female fairy companion speaking privately
 
 type Options = {
   env?: Record<string, string | undefined>;
-  authorize?: AiProviderAuthorizer;
+  authorize?: AiProviderCheck;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
   bodyTimeoutMs?: number;
@@ -82,8 +82,9 @@ export async function speak(request: Request, options: Options = {}): Promise<Re
 
     clearTimeout(timer); phase = "speech";
     timer = setTimeout(abort, options.timeoutMs ?? 20_000);
-    const allowed = await waitFor((options.authorize ?? getLivingDungeonAiAuthorizer("speech"))(request), controller.signal);
-    if (allowed !== "allowed") return failed(allowed === "limited" ? "rate_limited" : "voice_unavailable", allowed === "limited" ? 429 : 503, allowed === "limited" ? "Please wait a minute before using voice again. You can still read the reply." : "Tilly’s voice is unavailable. You can still read her reply.");
+    const allowed = await waitFor(authorizeLivingDungeonAi(request, "speech", options.authorize), controller.signal);
+    if (allowed.status === "limited") return failed("rate_limited", 429, allowed.limit === "address" ? "Please wait a minute before using voice again. You can still read the reply." : "Tilly’s voice has reached its current capacity. You can still read the reply and write your next idea.");
+    if (allowed.status !== "allowed") return failed("voice_unavailable", 503, "Tilly’s voice is unavailable. You can still read her reply.");
     const response = await waitFor((options.fetchImpl ?? fetch)("https://api.openai.com/v1/audio/speech", {
       method: "POST", signal: controller.signal,
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
