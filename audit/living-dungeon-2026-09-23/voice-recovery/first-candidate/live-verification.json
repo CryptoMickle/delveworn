@@ -1,0 +1,76 @@
+[
+  {
+    "name": "prior-assurance",
+    "source": "ai",
+    "turn": 64,
+    "suspicion": 5,
+    "before": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "chance": 100,
+    "understanding": "Ask the Witness why the earlier assurance has not resulted in passage.",
+    "dialogue": [
+      {
+        "speaker": "player",
+        "text": "Witness, why are you still guarding the door after recording my assurance?"
+      },
+      {
+        "speaker": "witness",
+        "text": "An assurance is recorded, not accepted as passage. The door remains closed until I am convinced you will not conceal a reportable act."
+      }
+    ],
+    "success": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "failure": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "savedReplayMatches": true
+  },
+  {
+    "name": "ask-to-open",
+    "source": "ai",
+    "turn": 64,
+    "suspicion": 5,
+    "before": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "chance": 70,
+    "understanding": "Ask the Witness to honor their earlier assurance and permit both you and Milo through.",
+    "dialogue": [
+      {
+        "speaker": "player",
+        "text": "You said our word was sufficient. We have kept it; please let Milo and me pass."
+      },
+      {
+        "speaker": "witness",
+        "text": "You have kept your word. I will permit you and Milo through."
+      }
+    ],
+    "success": {
+      "door": "archive-door",
+      "open": true,
+      "watcher": "witness",
+      "willing": true
+    },
+    "failure": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "savedReplayMatches": true
+  }
+]

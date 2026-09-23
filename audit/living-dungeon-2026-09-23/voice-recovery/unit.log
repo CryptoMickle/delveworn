@@ -1,0 +1,36 @@
+✔ writing directions are caught without banning real dialogue or altering historical replay (4.676917ms)
+✔ dialogue repair cannot change mechanics, consent or the player's speech (0.259625ms)
+✔ one bounded AI rewrite turns the reported bug into speech before preview, with no game mutation (18.696667ms)
+✔ bad or mechanically different rewrites remain unplayable and are not cached (6.899958ms)
+✔ the AI endpoint accepts a walking journal and sees the actual floor position without advancing time (3.031291ms)
+✔ Witness permission in dialogue cannot contradict the actual success branch or change saved history (23.344333ms)
+✔ Tilly speech uses the server credential and fixed character instructions, returning only private MP3 audio (26.951209ms)
+✔ a dedicated speech key takes precedence without changing the game AI key (1.175542ms)
+✔ bad requests, disabled voice and limits never reach the speech provider (3.274542ms)
+✔ provider errors, non-audio bodies and oversized audio expose no secrets or provider text (3.938875ms)
+✔ stalled upload, authorization and speech streams are bounded; cancellation stops reading (33.928417ms)
+✔ PCM reaches the caller before synthesis finishes, with no content-length or cache (1.253917ms)
+✔ cancelling streamed PCM aborts synthesis and stalled streams error instead of completing silently (32.343792ms)
+✔ dictation forwards bounded audio with server credentials and returns only editable text (21.225875ms)
+✔ cross-origin, disabled, unsupported, oversized and invalid recordings never call OpenAI (4.252291ms)
+✔ Safari MP4 and WebM recordings preserve the correct upload filename and type (1.786083ms)
+✔ provider limits and errors expose no credentials or raw provider response (8.012ms)
+✔ stalled upload and stalled provider body both stop within their time budget (23.387292ms)
+✔ minute throttling and shared capacity have different recovery messages (0.608458ms)
+✔ the request contract normalizes prose and rejects unsupported or excessive input (2.151375ms)
+✔ the OpenAI request is stateless, tool-free, and constrained to eligible enum values (22.779708ms)
+✔ disabled or unconfigured AI returns the deterministic menu fallback without calling a provider (0.216125ms)
+✔ provider authorization fails closed before any paid model call (7.458917ms)
+✔ AI rate limits are isolated per address, globally capped, and unavailable without production storage (4.684917ms)
+✔ timeouts, provider limits, and malformed model output each produce a stable fallback (12.361292ms)
+✔ the route enforces same-origin JSON and never echoes raw player prose (10.1345ms)
+✔ voice and transcription have separate address allowances but retain the shared global cap (0.898041ms)
+✔ one hundred spoken turns fit separate channel budgets and saturation reports its real scope (5.636666ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 377.122458

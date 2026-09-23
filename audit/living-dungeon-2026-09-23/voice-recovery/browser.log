@@ -1,0 +1,104 @@
+
+Running 42 tests using 1 worker
+
+(node:45300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position (1.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position (1.2s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position (1.2s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position (1.3s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:56:5 › dictation appends editable text without sending an idea or changing the save (1.4s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:80:5 › closing, denying or abandoning microphone permission preserves the draft and stops tracks (867ms)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:92:5 › microphone denial offers writing, and a failed transcription cannot erase text (1.4s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:101:5 › late transcription after closing is discarded and full drafts are never overwritten (1.3s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:111:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow (918ms)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-mobile.spec.ts:119:5 › a real browser encoder records synthetic audio using a supported container (3.5s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (2.6s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:82:5 › closing during a delayed interpretation prevents a late spoken reply (1.8s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:98:5 › denied microphone offers typing, and closing pending permission stops a late stream (1.5s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:106:5 › abandoned microphone permission cannot start recording later (1.5s)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:115:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (1.9s)
+  ✓  16 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:132:5 › voice failure keeps the proposal readable and a clarification cannot be executed (1.6s)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:149:5 › a typed plan can be heard without granting microphone access (1.8s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:162:5 › a combat suggestion explains health risk instead of claiming there is a promise (1.7s)
+  ✓  19 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:178:5 › the portrait stops on Escape, restores focus and respects reduced motion (1.7s)
+  ✓  20 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:195:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture (5.1s)
+  ✓  21 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:229:5 › closing a failed voice input discards its recording and stale error (2.3s)
+(node:45439) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 320px, panels preserve the draft and room position (4.8s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 375px, panels preserve the draft and room position (2.8s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 390px, panels preserve the draft and room position (4.0s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:35:85 › room and main actions fit 430px, panels preserve the draft and room position (5.2s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:56:5 › dictation appends editable text without sending an idea or changing the save (3.3s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:80:5 › closing, denying or abandoning microphone permission preserves the draft and stops tracks (1.6s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:92:5 › microphone denial offers writing, and a failed transcription cannot erase text (2.2s)
+  ✓  29 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:101:5 › late transcription after closing is discarded and full drafts are never overwritten (2.2s)
+  ✓  30 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:111:5 › small landscape and enlarged text keep panel controls reachable without horizontal overflow (1.8s)
+  ✓  31 [small-iphone-webkit] › tests/e2e/journey-mobile.spec.ts:119:5 › a real browser encoder records synthetic audio using a supported container (4.5s)
+  ✓  32 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (3.2s)
+  ✓  33 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:82:5 › closing during a delayed interpretation prevents a late spoken reply (2.4s)
+  ✓  34 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:98:5 › denied microphone offers typing, and closing pending permission stops a late stream (2.0s)
+  ✓  35 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:106:5 › abandoned microphone permission cannot start recording later (2.4s)
+  ✓  36 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:115:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (3.5s)
+  ✓  37 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:132:5 › voice failure keeps the proposal readable and a clarification cannot be executed (2.6s)
+  ✓  38 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:149:5 › a typed plan can be heard without granting microphone access (2.1s)
+  ✓  39 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:162:5 › a combat suggestion explains health risk instead of claiming there is a promise (2.1s)
+  ✓  40 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:178:5 › the portrait stops on Escape, restores focus and respects reduced motion (2.2s)
+  ✘  41 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:195:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture (3.2s)
+(node:45877) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  42 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:229:5 › closing a failed voice input discards its recording and stale error (2.4s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:195:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture 
+
+    TypeError: Cannot read properties of null (reading 'toString')
+
+      203 |   const recordings: string[]=[];
+      204 |   await page.route("**/api/living-dungeon/transcribe",route=>{
+    > 205 |     attempts++; recordings.push(route.request().postDataBuffer()!.toString("base64"));
+          |                                                                 ^
+      206 |     return route.fulfill(attempts === 1 ? {status:429,json:{code:"rate_limited",retryAfterSeconds:2,message:"Voice input needs a short pause. Retry this recording, or write your idea."}} : {json:{text:"Ask Gary how he is doing."}});
+      207 |   });
+      208 |   await page.route("**/api/living-dungeon/journey",route=>{
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice.spec.ts:205:65
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('complementary', { name: 'Speak with Tilly' }).getByRole('alert')
+    Expected substring: "Voice input"
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('complementary', { name: 'Speak with Tilly' }).getByRole('alert') with timeout 10000ms
+      - waiting for getByRole('complementary', { name: 'Speak with Tilly' }).getByRole('alert')
+      - Test ended.
+
+
+      212 |   await bubble(page).getByRole("button",{name:"Speak again",exact:true}).click();
+      213 |   await bubble(page).getByRole("button",{name:"Send to Tilly",exact:true}).click();
+    > 214 |   await expect(bubble(page).getByRole("alert")).toContainText("Voice input");
+          |                                                 ^
+      215 |   await expect(bubble(page).getByText("What actually happened",{exact:true})).not.toBeVisible();
+      216 |   await expect(bubble(page).getByText("Previous reply",{exact:true})).toBeVisible();
+      217 |   await expect(bubble(page).getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice.spec.ts:214:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-voice-a-throttled--50f8b--another-microphone-capture-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-voice-a-throttled--50f8b--another-microphone-capture-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-voice-a-throttled--50f8b--another-microphone-capture-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-voice-a-throttled--50f8b--another-microphone-capture-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:195:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture 
+  41 passed (1.7m)

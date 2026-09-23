@@ -1,0 +1,1720 @@
+{
+  "save": {
+    "version": 1,
+    "runId": "passage-review-isolated-20260923",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before leaving here. No fires on your journey, either."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": [
+            "return-key",
+            "no-fire"
+          ]
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "move",
+              "target": "water-jug",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "bell",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "rope",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "craft",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [
+                "planks",
+                "cloth"
+              ],
+              "name": "Cloaked screen",
+              "traits": [
+                "wooden",
+                "cloth",
+                "portable",
+                "barrier"
+              ],
+              "text": "A portable wooden screen with a cloth cover."
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to Kevin’s Stores.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "move",
+              "target": "hammer",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "canvas",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "stores-water",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Take the spares. Try to return with the same number of limbs."
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to The Listening Archive.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "2",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try to distract the Witness.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "witness",
+              "tag": "distracted",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 99
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try to distract the Witness.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "witness",
+              "tag": "distracted",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 99
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try to distract the Witness.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "witness",
+              "tag": "distracted",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 99
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try to distract the Witness.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "witness",
+              "tag": "distracted",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 99
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try to distract the Witness.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "witness",
+              "tag": "distracted",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 99
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "witness",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Your word is sufficient for passage; I will permit you and Milo through while you keep it."
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0
+      }
+    ]
+  },
+  "text": "Convince the Witness to let Milo and me through, and ask them to open the gate for us.",
+  "requestId": "passage-live-ask-to-open-20260923"
+}

@@ -145,3 +145,11 @@ Witness bruker nå Miss Morgue fra det originale monstergalleriet, med samme fig
 Bevegelsene skjer på figurens nåværende plass; de innfører ikke selvstyrt vandring, nye turer eller AI-kall. Trykkflater, navn og helse ligger rolig. Spillerens eksisterende gåanimasjon, retning og omdirigering er bevart. Redusert bevegelse respekteres. Witness får proporsjoner etter originalgrafikken, mens tidligere plassering og ganghindringer beholdes for gamle lagringer.
 
 Kontroll og publiseringsstatus: [Witness og figurbevegelse](audit/living-dungeon-2026-09-23/character-motion/README.md).
+
+### Stemmegjenoppretting og troverdige løfter om passasje — publisert 23. september
+
+Taleopptak, opplesning og nye ideer har nå egne begrensede timekvoter, slik at lyddelen ikke bruker opp idékvoten. Feilmeldinger skiller en kort personlig pause fra full kapasitet. Et mislykket opptak kan sendes på nytt uten ny innspilling; det beholdes bare midlertidig i minnet og slettes når samtalen lukkes. Ingen automatiske forsøk. Stemmefeilen vises for seg, med tydelig kontrast på mobil; gammelt svar og tilhørende knapper ligger under «Previous reply».
+
+AI-en får konkret informasjon om porten og vaktens samarbeidsvilje. Et vellykket forsøk på å bli sluppet gjennom skal foreslå faktiske endringer som åpner porten. En avgrenset kontroll fanger tydelige løfter om passasje som motsies av utfallet, og kan be om én korrigert replikk uten å snike inn nye handlinger. Gamle replikker og lagringer spilles fortsatt av som før; et tidligere løfte gir ikke tillatelse med tilbakevirkende kraft.
+
+Kontrollert med 28 enhetstester, 42 ulike lokale nettlesersjekker, produksjonsbygg og 6 offentlige nettlesersjekker på desktop/iPhone WebKit. To ekte AI-forsøk i en syntetisk Witness-runde på tur 64 med mistanke 5/5 bekreftet forskjellen mellom informasjonsprat og faktisk åpning, samt korrekt mislykket utfall og gjenoppretting av journalen. Brukerens ekspedisjon er ikke brukt. Bevis og publiseringsadresse: [stemmegjenoppretting og passasje](audit/living-dungeon-2026-09-23/voice-recovery/README.md).

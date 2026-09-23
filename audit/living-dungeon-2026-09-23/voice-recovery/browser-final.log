@@ -1,0 +1,31 @@
+
+Running 22 tests using 1 worker
+
+(node:47026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (3.2s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:82:5 › closing during a delayed interpretation prevents a late spoken reply (1.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:98:5 › denied microphone offers typing, and closing pending permission stops a late stream (1.5s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:106:5 › abandoned microphone permission cannot start recording later (1.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:115:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (2.0s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:132:5 › voice failure keeps the proposal readable and a clarification cannot be executed (1.6s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:149:5 › a typed plan can be heard without granting microphone access (1.8s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:162:5 › a combat suggestion explains health risk instead of claiming there is a promise (1.6s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:178:5 › the portrait stops on Escape, restores focus and respects reduced motion (1.4s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:195:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture (4.8s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:241:5 › closing a failed voice input discards its recording and stale error (1.8s)
+(node:47120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (3.2s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:82:5 › closing during a delayed interpretation prevents a late spoken reply (2.0s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:98:5 › denied microphone offers typing, and closing pending permission stops a late stream (1.9s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:106:5 › abandoned microphone permission cannot start recording later (1.8s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:115:5 › voice controls fit a narrow phone without a keyboard or horizontal overflow (2.6s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:132:5 › voice failure keeps the proposal readable and a clarification cannot be executed (1.9s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:149:5 › a typed plan can be heard without granting microphone access (2.4s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:162:5 › a combat suggestion explains health risk instead of claiming there is a promise (2.5s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:178:5 › the portrait stops on Escape, restores focus and respects reduced motion (2.1s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:195:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture (4.2s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:241:5 › closing a failed voice input discards its recording and stale error (1.9s)
+
+  22 passed (51.7s)

@@ -1,0 +1,80 @@
+[
+  {
+    "name": "prior-assurance",
+    "source": "ai",
+    "turn": 64,
+    "suspicion": 5,
+    "before": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "chance": 100,
+    "understanding": "Ask why the Witness’s earlier verbal assurance has not opened the way.",
+    "assumption": "The door is still closed, and the Witness is still guarding it.",
+    "reason": "Her earlier words were only dialogue; they did not make her cooperate or open the door.",
+    "dialogue": [
+      {
+        "speaker": "player",
+        "text": "Witness, why are you still guarding the door after recording my assurance?"
+      },
+      {
+        "speaker": "witness",
+        "text": "I recorded your assurance, but I have not agreed to abandon my post. The door remains closed until you give me a reason to let you pass."
+      }
+    ],
+    "success": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "failure": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "savedReplayMatches": true
+  },
+  {
+    "name": "ask-to-open",
+    "source": "ai",
+    "turn": 64,
+    "suspicion": 5,
+    "before": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "chance": 70,
+    "understanding": "Ask the Witness to trust your word and allow both you and Milo through, opening the onward door.",
+    "assumption": "The Witness may accept your assurance despite guarding the passage; no fire is involved.",
+    "reason": "The old verbal assurance did not open the still-closed gate. This attempt seeks their actual cooperation and the door’s opening.",
+    "dialogue": [
+      {
+        "speaker": "player",
+        "text": "Witness, Milo and I seek only passage. We will not light fires or interfere with your records. Will you let us through and open the door?"
+      },
+      {
+        "speaker": "witness",
+        "text": "Your assurance is enough. I will let you and Milo pass without obstruction."
+      }
+    ],
+    "success": {
+      "door": "archive-door",
+      "open": true,
+      "watcher": "witness",
+      "willing": true
+    },
+    "failure": {
+      "door": "archive-door",
+      "open": false,
+      "watcher": "witness",
+      "willing": false
+    },
+    "savedReplayMatches": true
+  }
+]
