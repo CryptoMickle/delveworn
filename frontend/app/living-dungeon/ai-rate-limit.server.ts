@@ -115,12 +115,14 @@ export function createLivingDungeonAiDecisionAuthorizer(
 
   return async (request: Request): Promise<AiProviderDecision> => {
     try {
+      if (request.signal.aborted) return { status: "unavailable" };
       const addressAllowed = await store.consumeRateLimit(
         `address:${options.addressScope ? `${options.addressScope}:` : ""}${requesterKey(request, secret)}`,
         addressLimit,
         addressWindowSeconds,
       );
       // Do not let one already-blocked address exhaust the shared allowance.
+      if (request.signal.aborted) return { status: "unavailable" };
       if (!addressAllowed) return { status: "limited", limit: "address" };
       const globalAllowed = await store.consumeRateLimit(options.globalScope ? `global:${options.globalScope}` : "global", globalLimit, globalWindowSeconds);
       return globalAllowed ? { status: "allowed" } : { status: "limited", limit: "capacity" };

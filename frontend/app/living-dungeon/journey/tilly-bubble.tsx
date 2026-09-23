@@ -76,6 +76,6 @@ export function TillyBubble(p: Props) {
         </details>}
         {!p.enabled && <details className={styles.voicePrivacy}><summary>AI voice · Audio shared with OpenAI</summary><p>Sending shares your audio, words and game context with OpenAI. Replies use an AI voice. The game keeps no raw recording. Sending an action carries it out. Tilly asks if something is unclear.</p></details>}
       </div>
-    </section> : <button ref={launcher} aria-label="Speak with Tilly" className={`${styles.tillyBubbleButton} ${p.audio !== "idle" ? styles.tillyReplying : ""}`} data-speaking={p.audio === "speaking"} title={p.audio !== "idle" ? "Tilly is replying · open voice controls" : undefined} onClick={p.onOpen}><Image src={ROOK_PORTRAIT} alt="" width={38} height={38} /><span>Speak with Tilly <span aria-hidden="true">✧</span></span></button>}
+    </section> : <>{p.error && !p.inputError && p.caption && <div className={styles.voiceRetryNotice} role="alert"><span>Voice interrupted. Your action is unchanged.</span><button onClick={p.onListen}>Hear reply again</button></div>}<button ref={launcher} aria-label="Speak with Tilly" className={`${styles.tillyBubbleButton} ${p.audio !== "idle" ? styles.tillyReplying : ""}`} data-speaking={p.audio === "speaking"} title={p.audio !== "idle" ? "Tilly is replying · open voice controls" : undefined} onClick={p.onOpen}><Image src={ROOK_PORTRAIT} alt="" width={38} height={38} /><span>Speak with Tilly <span aria-hidden="true">✧</span></span></button></>}
   </aside>;
 }

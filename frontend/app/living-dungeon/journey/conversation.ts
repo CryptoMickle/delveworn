@@ -10,8 +10,22 @@ export function validConversation(value: unknown): value is ConversationContext 
   return Object.keys(c).sort().join() === "selected,turns" && (c.selected === null || clean(c.selected, 48))
     && Array.isArray(c.turns) && c.turns.length <= 4 && c.turns.every(t => t && Object.keys(t).sort().join() === "attempt,question" && clean(t.attempt, 1000) && clean(t.question, 480));
 }
-export function conversationFor(world: World, c: ConversationContext) {
-  return { ...c, selected: world.things.some(t => t.id === c.selected && (t.room === world.room || t.room === "party")) ? c.selected : null };
+/** Recover advice from the validated journal, including after a reload. Advice
+ * is deliberately separate from executed outcomes and editable preferences. */
+export function recentConversation(save: Save) {
+  return [...(save.archive ? expandArchive(save.archive) : []), ...save.entries]
+    .filter(e => "proposal" in e && !e.proposal.effects.every(x => x.kind === "remember" || x.kind === "forget"))
+    .slice(-6).flatMap(e => {
+      if (!("proposal" in e)) return [];
+      const advice = e.proposal.effects.filter(x => x.kind === "reflect");
+      return [{ kind: advice.length ? "advice" as const : "attempt" as const,
+        understoodIntent: e.proposal.understanding,
+        reply: advice.map(x => x.text).join(" ") }];
+    });
+}
+export function conversationFor(world: World, c: ConversationContext, save?: Save) {
+  return { ...c, selected: world.things.some(t => t.id === c.selected && (t.room === world.room || t.room === "party")) ? c.selected : null,
+    recent: save ? recentConversation(save) : [] };
 }
 /** A harmless floor walk may happen while an idea is interpreted. Revalidate it
  * against the latest position before committing, never against an old snapshot. */

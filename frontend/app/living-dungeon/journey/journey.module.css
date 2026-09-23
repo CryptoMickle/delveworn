@@ -274,3 +274,6 @@
 }
 
 .actorLabel small{display:block;font-size:.78em;font-weight:400;text-align:center;color:#d5d8bf}
+
+.page .voiceRetryNotice{position:absolute;right:0;bottom:calc(100% + 10px);width:min(240px,calc(100vw - 24px));padding:12px;border:1px solid #70815c;border-radius:12px;background:#14281f;box-shadow:0 4px 18px #0007;font-size:.8rem;line-height:1.4}
+.page .voiceRetryNotice button{display:block;margin-top:8px;padding:8px 12px}

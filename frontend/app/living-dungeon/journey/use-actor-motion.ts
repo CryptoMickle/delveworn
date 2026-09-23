@@ -17,14 +17,15 @@ export function useActorMotion(beat: RoomBeat | null, key: string, paused: boole
   const [step,setStep]=useState<{key:string;heading:Heading;done:boolean}>({key:"",heading:initial,done:false});
   const route=beat?.route, actor=route ? beat!.target : null;
   useLayoutEffect(()=>{
-    if(!route || !actor) return;
+    if(!route || route.length<2 || !actor) return;
     const node=figures.current.get(actor);if(!node)return;
     const lengths=[0];route.slice(1).forEach((p,i)=>lengths.push(lengths[i]+floorDistance(route[i],p)));
     let heading=headings.current[actor] ?? initial;
     const directions=route.slice(1).map((p,i)=>(heading=towards(route[i],p,heading)));
-    const offsets=lengths.map(n=>n/lengths.at(-1)!),duration=walkDuration(route)/speed,size=CHARACTER_ART_SCALE[actor as SceneCharacter];
+    const offsets=lengths.map(n=>n/lengths.at(-1)!),size=CHARACTER_ART_SCALE[actor as SceneCharacter];
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const animation=node.animate(route.map((p,i)=>({left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...size,height:size.height*floorScale(p)}).width,zIndex:String(Math.round(p.top*10)),offset:offsets[i]})),{duration:reduced?1:duration,fill:"forwards",easing:"linear"});
+    const duration=reduced?1:walkDuration(route);
+    const animation=node.animate(route.map((p,i)=>({left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...size,height:size.height*floorScale(p)}).width,zIndex:String(Math.round(p.top*10)),offset:offsets[i]})),{duration,fill:"forwards",easing:"linear"});
     motion.current=animation;
     let raf=0,segment=-1;
     const tick=()=>{
@@ -36,8 +37,8 @@ export function useActorMotion(beat: RoomBeat | null, key: string, paused: boole
     raf=requestAnimationFrame(tick);
     animation.onfinish=()=>{cancelAnimationFrame(raf);headings.current[actor]=directions.at(-1)!;setStep({key,heading:directions.at(-1)!,done:true});};
     return()=>{cancelAnimationFrame(raf);animation.onfinish=null;animation.cancel();if(motion.current===animation)motion.current=null;};
-  },[actor,route,key,figures,speed]);
-  useLayoutEffect(()=>{if(motion.current && motion.current.playState!=="finished") {if(paused)motion.current.pause();else motion.current.play();}},[paused,key]);
+  },[actor,route,key,figures]);
+  useLayoutEffect(()=>{if(motion.current && motion.current.playState!=="finished") {motion.current.updatePlaybackRate(speed);if(paused)motion.current.pause();else motion.current.play();}},[paused,key,speed,actor,route]);
   const moving=actor && !(step.key===key && step.done) && !paused ? actor : null;
   const headingFor=(id:string,point:Point): Heading => {
     const previous=headings.current[id] ?? initial;

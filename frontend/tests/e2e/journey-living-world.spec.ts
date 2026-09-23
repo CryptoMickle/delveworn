@@ -12,7 +12,7 @@ const friendly=(id:string,door:string)=>proposal([effect({kind:"tag",target:id,t
 test("a new journey uses the repaired ramp, keeps a preference and visibly completes all four rooms",async({page},info)=>{
  await mock(page,[loan,rescue,pack,supplies,proposal([effect({kind:"repair",target:"stores-door",materials:["stores-boards"]})]),friendly("witness","archive-door"),friendly("echo","echo-door")]);
  await page.goto("/living-dungeon/learn");
- await openPanel(page,"journal");await page.getByLabel("A preference or correction").fill("Keep Milo safe and avoid new fires.");await page.getByRole("button",{name:"Remember this · no turn"}).click();await finishAction(page);expect((await world(page)).turn).toBe(0);
+ await openPanel(page,"journal");await page.getByLabel("A preference or correction").fill("Keep Milo safe and avoid new fires.");await page.getByRole("button",{name:"Remember this · no turn"}).click();await expect.poll(async()=>(await world(page)).living!.notes.length).toBe(1);expect((await world(page)).turn).toBe(0);
  for(const text of ["Borrow Gary's key.","Free Milo, return the key and open the gate.","Pack our materials."]){await compose(page,text);await finishAction(page);}
  await expect(page.getByLabel("Room conditions")).toContainText("gate is open");
  await travelTo(page,"Go to Kevin’s Stores");await finishAction(page);

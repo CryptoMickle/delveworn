@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { beatDuration, type RoomBeat, type RoomTurn } from "./room-events";
 import { LoosePropArt } from "./prop-art";
 import styles from "./journey.module.css";
@@ -10,14 +10,18 @@ export function useRoomPlayback(moment: RoomTurn | null) {
   const same = playback.id === moment?.id;
   const index = same ? playback.index : 0, paused = same && playback.paused, replay = same ? playback.replay : 0;
   const beat = moment?.beats[index] ?? null;
+  const key = `${moment?.id}:${index}:${replay}`;
+  const clock = useRef({ key: "", elapsed: 0 });
   const update = (next: number, pause = paused) => { if (moment) setPlayback({ id: moment.id, index: next, paused: pause, replay }); };
   useEffect(() => {
+    if (clock.current.key !== key) clock.current = { key, elapsed: 0 };
     if (!moment || !beat || paused) return;
-    const duration = (beat.route && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : beatDuration(beat)) / speed;
-    const timer = setTimeout(() => setPlayback({ id: moment.id, index: index + 1, paused: false, replay }), duration);
-    return () => clearTimeout(timer);
-  }, [moment, beat, index, paused, replay, speed]);
-  return { beat, index, paused, speed, setSpeed, key: `${moment?.id}:${index}:${replay}`, next: () => update(index + 1),
+    const duration = beat.route && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : beatDuration(beat);
+    const started = performance.now();
+    const timer = setTimeout(() => setPlayback({ id: moment.id, index: index + 1, paused: false, replay }), Math.max(0, duration-clock.current.elapsed)/speed);
+    return () => { clearTimeout(timer); clock.current.elapsed += (performance.now()-started)*speed; };
+  }, [moment, beat, index, paused, replay, speed, key]);
+  return { beat, index, paused, speed, setSpeed, key, next: () => update(index + 1),
     skip: () => update(moment?.beats.length ?? 0), pause: () => update(index, !paused),
     replay: () => { if (moment) setPlayback({ id: moment.id, index: 0, paused: false, replay: replay + 1 }); } };
 }
