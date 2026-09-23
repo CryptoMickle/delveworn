@@ -20,3 +20,9 @@ User request: use an original Delveworn monster for Witness, and make the charac
 - Production build and diff checks passed (`build.log`). Deployment verification follows below.
 
 All browser checks use isolated storage. Live provider calls and the user's production expedition are not used.
+
+## Published and checked
+
+Source: `24403b3`. Ready deployment: `dpl_32wbVWt7bCzkzQX8zY9dEbWF9qdM`, https://delveworn-k0l518mxg-crypto-mickle.vercel.app. Staged practice returned HTTP 200, then this deployment was promoted to https://delveworn.app.
+
+14/14 public checks passed on desktop Chromium and iPhone WebKit (`public.log`), covering all four casts, original Witness art and matching portrait, fixed hit targets, unchanged saves, reduced motion, release only after confirmation, defeat and redirection during walking. Public phone screenshots retained in `public/`; the Witness room and portrait were visually inspected. No physical iPhone test was performed.

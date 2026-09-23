@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:19319) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 1: figures act without moving targets, spending turns or changing saves (2.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 2: figures act without moving targets, spending turns or changing saves (1.1s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 3: figures act without moving targets, spending turns or changing saves (1.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 4: figures act without moving targets, spending turns or changing saves (1.1s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:62:5 › Milo's restrained acting and ropes change together only when he is actually freed (1.0s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:81:5 › a defeated character stays still while living characters continue acting (757ms)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.1s)
+(node:19340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 1: figures act without moving targets, spending turns or changing saves (2.4s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 2: figures act without moving targets, spending turns or changing saves (1.5s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 3: figures act without moving targets, spending turns or changing saves (1.7s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:28:7 › room 4: figures act without moving targets, spending turns or changing saves (1.5s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:62:5 › Milo's restrained acting and ropes change together only when he is actually freed (1.5s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:81:5 › a defeated character stays still while living characters continue acting (975ms)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.5s)
+
+  14 passed (21.6s)

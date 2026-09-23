@@ -138,7 +138,7 @@ På mobil lukkes handlingspanelet etter godkjenning, og rommet kommer frem. Ved 
 Kontroll og publiseringsstatus: [romhandlinger](audit/living-dungeon-2026-09-23/room-actions/README.md).
 
 
-### Original Witness-grafikk og levende figurer — 23. september
+### Original Witness-grafikk og levende figurer — publisert 23. september
 
 Witness bruker nå Miss Morgue fra det originale monstergalleriet, med samme figur i rommet og nærbilde i inspeksjonen. Den gamle Last Witness-fangen beholder sin egen identitet. Hovedekspedisjonen og læringsmodusen har ulike bevegelser for spiller, Gary, Milo, Kevin, Witness og Echo: pust, vektskifte, forsiktig vridning og vaktsomme positurer. Bundne figurer beveger seg forsiktig på stedet, beseirede figurer ligger stille, og den som snakker får en egen reaksjon. Tau følger kroppen. Tilly beholder vingebevegelsene sine.
 
