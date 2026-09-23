@@ -58,3 +58,5 @@ The 11:55 screenshot shows `MetaMask connection failed.` This message comes from
 - Before publication, live deployment is still `dpl_ArCnXozLNmE45SVDXbc52XivZ7Hv`. The canonical frontend is identical to its source `e04047c`.
 
 The user's installed MetaMask and full popup-free setup still require verification. Do not describe the isolated-provider tests as proof that their Chrome issue is resolved.
+
+Connection source `c505b21` built successfully as `dpl_CKqvYbS3hUDLrww8WwR8ccCoqZU9`, https://delveworn-95d9qd9ro-crypto-mickle.vercel.app, and was promoted to delveworn.app. Preflight verified exactly six changed wallet code/test files relative to the previous live source and a clean frontend; Living Dungeon files are identical. Candidate `/onchain` returned 200 and `/api/faucet` returned `ready`. After promotion the public domain served the new connection-feedback code and the faucet still returned `ready`. Browser inspection confirmed the entrance and mobile/QR fallback dialog still open. Stopped before any authentication/signing/session approval/transaction and returned to the entrance.
