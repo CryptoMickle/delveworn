@@ -1,3 +1,4 @@
+import { actionStarted } from "./journey-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { GUIDE_SAVE_KEY, SAVE_KEY, restoreSave } from "../../app/living-dungeon/journey/engine";
 import { fixture, wait, proposal, effect } from "../fixtures/journey";
@@ -55,8 +56,8 @@ test("walking cancels an old AI response while keeping the draft, and the next r
   expect(restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(0);
   if(onPhone(page))await page.getByRole("button",{name:"Write to Tilly"}).click();
   await expect(page.getByLabel("Describe your action and what you hope it will do.")).toHaveValue("Watch Gary for a moment.");
-  await page.getByRole("button",{name:"Consider my idea",exact:true}).click();await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toBeVisible();
-  await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+  await page.getByRole("button",{name:"Try this",exact:true}).click();
+  await actionStarted(page);
   expect(restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(1);
 });
 

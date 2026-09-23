@@ -2,7 +2,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve as path } from "node:path";
 import { TillyPcmProcessor, VOICE_PITCH_RATE } from "../app/living-dungeon/journey/voice-audio";
-import { spokenPlan, spokenOutcome } from "../app/living-dungeon/journey/voice-copy";
+import { spokenOutcome } from "../app/living-dungeon/journey/voice-copy";
 import { newSave, restoreSave, checkProposal, resolve, type Proposal } from "../app/living-dungeon/journey/engine";
 async function main() {
 const target = new URL(process.argv[2] ?? "https://delveworn.app");
@@ -42,7 +42,7 @@ async function speech(text: string, name: string) {
 }
 const input = process.argv[3];
 if (!input) {
-  const evidence = await speech("Gary is watching the door. We could ring the bell, then slip past while he looks away. Shall we try?", "public-sample");
+  const evidence = await speech("The bell rang. Gary has gone to investigate, leaving you an opening by the gate.", "public-sample");
   await writeFile(path(out, "public-stream.json"), JSON.stringify({ origin: target.origin, ...evidence, playerDataSent: false }, null, 2)); console.log(JSON.stringify(evidence));
 } else {
   const audio = new Uint8Array(await readFile(input));
@@ -53,11 +53,10 @@ if (!input) {
   const reply = await (await post("/api/living-dungeon/journey", JSON.stringify({ text, save, requestId }))).json() as { source: string; proposal: Proposal; requestId: string; runId: string; revision: number };
   const interpretationMs = mark() - ideaStart;
   if (reply.source !== "ai" || reply.requestId !== requestId || reply.runId !== save.runId || reply.revision !== world.turn || !checkProposal(world, reply.proposal).ok) throw new Error("No valid isolated plan");
-  const plan = await speech(spokenPlan(world, reply.proposal), "public-plan");
-  const endToEndFirstPlayableMs = transcriptionMs + interpretationMs + plan.firstPlayableSamplesMs;
   const outcome = resolve(world, reply.proposal, 0); // Isolated deterministic attempt, never a browser save.
   const result = await speech(spokenOutcome([outcome.success ? "It worked." : "It did not work this time.", ...outcome.changes]), "public-outcome");
-  const evidence = { origin: target.origin, syntheticInput: true, browserSavesReadOrWritten: false, text, transcriptionMs, interpretationMs, endToEndFirstPlayableMs, plan, result, changes: outcome.changes };
+  const endToEndFirstPlayableMs = transcriptionMs + interpretationMs + result.firstPlayableSamplesMs;
+  const evidence = { origin: target.origin, syntheticInput: true, browserSavesReadOrWritten: false, text, transcriptionMs, interpretationMs, endToEndFirstPlayableMs, result, changes: outcome.changes };
   await writeFile(path(out, "public-conversation.json"), JSON.stringify(evidence, null, 2)); console.log(JSON.stringify(evidence));
 }
 

@@ -1,26 +1,10 @@
-import { isCombatEffect, opponents } from "./combat";
 import { checkProposal, type Proposal, type World } from "./engine";
 
 const short = (value: string, limit: number) => value.length <= limit ? value : `${value.slice(0, limit - 1).replace(/\s+\S*$/, "")}…`;
-/** Short summaries never turn a proposed effect into an accomplished fact. */
-export function spokenPlan(world: World, proposal: Proposal): string {
-  if (proposal.status === "clarify") return short(`One thing to work out. ${proposal.reason || proposal.understanding}`, 280);
-  const checked = checkProposal(world, proposal);
-  if (!checked.ok) return short(`We need to change that plan. ${checked.reason}`, 280);
-  const risk = checked.chance < 100 ? `${checked.chance} percent chance; failure has consequences.` : "It costs one turn.";
-  const review = voiceReviewNote(world, proposal);
-  return `Here’s the idea. ${short(proposal.understanding, review ? 110 : 155)} ${risk} ${review ? "Let’s check the consequences before we try." : "Shall we try?"}`;
-}
-
-/** A short spoken summary must not hide retaliation or obligations. */
-export function voiceReviewNote(world: World, proposal: Proposal): string {
-  const checked = checkProposal(world, proposal);
-  if (opponents(world).length || proposal.effects.some(isCombatEffect)) return "Someone could be hurt on this turn. Check the health changes before acting.";
-  if (checked.changes.some(line => line.startsWith("Promise broken:"))) return "This attempt would break a promise. Check the consequences before acting.";
-  if (proposal.agreements.length) return "This plan makes a promise. Check its terms before acting.";
-  if (world.reports.some(report => report.status === "pending")) return "A report may advance on this turn. Check the possible consequences before acting.";
-  if (proposal.understanding.length > 155) return "There is more to this plan than the short spoken reply. Check the full details before acting.";
-  return "";
+/** Only unresolved requests need an intermediate spoken answer. */
+export function spokenClarification(world: World, proposal: Proposal): string {
+  const reason = proposal.status === "clarify" ? proposal.reason || proposal.understanding : checkProposal(world, proposal).reason;
+  return short(`One thing to work out. ${reason || "Tell me more about what you want to do."}`, 280);
 }
 
 function naturalOutcome(line: string): string {

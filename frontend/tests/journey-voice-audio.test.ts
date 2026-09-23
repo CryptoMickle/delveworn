@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { TillyPcmProcessor, VOICE_PITCH_RATE, VOICE_SYNTHESIS_SPEED } from "../app/living-dungeon/journey/voice-audio";
-import { spokenPlan, spokenOutcome, voiceReviewNote } from "../app/living-dungeon/journey/voice-copy";
+import { spokenClarification, spokenOutcome } from "../app/living-dungeon/journey/voice-copy";
 import { initialWorld } from "../app/living-dungeon/journey/engine";
 import { proposal, effect } from "./fixtures/journey";
 const bytes = (samples: number[]) => { const buffer = new Uint8Array(samples.length * 2); const view = new DataView(buffer.buffer); samples.forEach((sample, i) => view.setInt16(i * 2, sample, true)); return buffer; };
@@ -22,13 +22,11 @@ test("long pauses shorten to 180ms and short pauses to 80ms, regardless of netwo
  assert.deepEqual(output, process(input, input.length));
  const p = new TillyPcmProcessor(); assert.ok(p.push(bytes(word)).length > 0, "speech is available before end of stream");
 });
-test("spoken plans remain conditional and outcomes only describe supplied engine changes", () => {
- const p = proposal([effect({ kind: "sound", target: "bell" })], { understanding: "Ring the bell to distract Gary.", risk: "uncertain" });
- const plan = spokenPlan(initialWorld("voice-test"), p);
- assert.match(plan, /Here’s the idea/); assert.match(plan, /Shall we try/); assert.ok(!plan.includes("It worked"));
- assert.equal(spokenOutcome(["It worked.", "Milo is free."]), "It worked. Milo is free.");
- const clarification = spokenPlan(initialWorld("voice-test"), { ...p, status: "clarify", effects: [], reason: "Which object do you want to use?" });
- assert.match(clarification, /Which object/); assert.ok(!clarification.includes("Shall we try"));
+test("clarifications ask for missing details without a turn-cost confirmation", () => {
+ const p = proposal([], {status:"clarify", understanding:"Use something to help Milo.", reason:"Which object do you want to use?"});
+ const clarification=spokenClarification(initialWorld("voice-test"),p);
+ assert.match(clarification,/Which object/);assert.doesNotMatch(clarification,/Shall we try|one turn|It worked/);
+ assert.equal(spokenOutcome(["It worked.","Milo is free."]),"It worked. Milo is free.");
 });
 
 
@@ -40,11 +38,7 @@ test("outcomes are spoken naturally and never conceal a lost journey", () => {
 });
 
 
-test("a non-combat voice idea cannot hide retaliation from an existing fight", () => {
- const world = initialWorld("voice-fight");
- world.combat = { health: {}, engaged: ["gary"], disarmed: [], surrendered: [], openingTurn: null };
- const pick = proposal([effect({ kind: "move", target: "bell", place: "player" })], { understanding: "Pick up the bell." });
- assert.match(voiceReviewNote(world, pick), /health changes/);
- assert.match(spokenPlan(world, pick), /check the consequences/);
- assert.equal(voiceReviewNote(initialWorld("calm"), pick), "");
+test("a blocked action explains the obstacle rather than claiming success",()=>{
+ const p=proposal([effect({kind:"move",target:"milo",place:"entry"})]);
+ assert.match(spokenClarification(initialWorld("voice-bound"),p),/must be freed/i);
 });

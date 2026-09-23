@@ -1,3 +1,4 @@
+import { actionStarted } from "./journey-navigation";
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { GUIDE_SAVE_KEY, SAVE_KEY, newSave, restoreSave, type Save } from "../../app/living-dungeon/journey/engine";
 import { combatProposal } from "../../app/living-dungeon/journey/combat";
@@ -70,10 +71,10 @@ test("Milo's restrained acting and ropes change together only when he is actuall
   const milo = actor(page, "Milo Wrongturn");
   await expect(motion(milo)).toHaveAttribute("data-character-motion", "bound");
   await expect(body(milo).locator('[data-condition-art~="bound"]')).toBeVisible();
-  await compose(page, "Ask Gary to lend his key."); await page.getByRole("button", {name:"Try it · 1 turn", exact:true}).click();
+  await compose(page, "Ask Gary to lend his key."); await actionStarted(page);
   await compose(page, "Free Milo and return the key.");
   await expect(motion(milo)).toHaveAttribute("data-character-motion", "bound");
-  await page.getByRole("button", {name:"Try it · 1 turn", exact:true}).click();
+  await actionStarted(page);
   await expect(motion(milo)).toHaveAttribute("data-character-motion", "idle");
   await expect(milo.locator('[data-condition-art~="bound"]')).toHaveCount(0);
 });

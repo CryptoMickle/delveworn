@@ -1,23 +1,20 @@
+import {finishAction as act} from "./journey-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { SAVE_KEY, GUIDE_SAVE_KEY, newSave, restoreSave } from "../../app/living-dungeon/journey/engine";
 import { combatProposal } from "../../app/living-dungeon/journey/combat";
 import { fixture, wait } from "../fixtures/journey";
 import { closePanel, openPanel, onPhone } from "./journey-navigation";
 const move = async (page: Page, name: string) => { if (onPhone(page)) await openPanel(page, "rook"); await page.getByRole("button", {name,exact:true}).click(); };
-const act = (page: Page) => page.getByRole("button", { name: "Try it · 1 turn", exact: true }).click();
-test("combat previews health, reacts, offers alternatives and replays without changing the main expedition", async ({page}, info) => {
+test("combat acts once, reacts, offers alternatives and replays without changing the main expedition", async ({page}, info) => {
  const main = JSON.stringify(fixture(1));
  await page.addInitScript(({key,main}) => { if (!localStorage.getItem(key)) localStorage.setItem(key, main); crypto.getRandomValues = ((a:Uint32Array)=>{a.fill(0);return a;}) as typeof crypto.getRandomValues; }, {key:SAVE_KEY,main});
  await page.goto("/living-dungeon/learn"); await expect(page.getByLabel("Your health and combat")).toContainText("24/24 health");
  await page.getByRole("button",{name:"Inspect Gary",exact:true}).click();
  await expect(page.getByText("12/12 health",{exact:true})).toBeVisible();
- await page.getByRole("button",{name:"Review attack on Gary",exact:true}).click();
- await expect(page.getByText("COMBAT PLAN · NOTHING HAS HAPPENED",{exact:true})).toBeVisible();
- await expect(page.getByText(/You hit Gary for 5 damage/)).toBeVisible();
- await expect(page.getByText(/Gary hits back for 3 damage/).first()).toBeVisible();
- expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBeNull();
- await page.screenshot({path:info.outputPath("combat-preview.png"),fullPage:true});
+ await page.getByRole("button",{name:"Attack Gary",exact:true}).click();
  await act(page);
+ expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY))!))!.turn).toBe(1);
+ await page.screenshot({path:info.outputPath("combat-result.png"),fullPage:true});
  if (onPhone(page)) {
    await expect(page.getByRole("dialog")).not.toBeVisible();
    await openPanel(page, "rook");
@@ -29,8 +26,8 @@ test("combat previews health, reacts, offers alternatives and replays without ch
  await closePanel(page);
  await expect(page.getByLabel("Your health and combat")).toContainText("21/24 health");
  await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toContainText("Fighting · 7/12");
- await move(page,"Guard"); await expect(page.getByText(/You block Gary’s blow/)).toBeVisible(); await act(page); await closePanel(page);
- await move(page,"Disarm"); await expect(page.getByText("95% chance",{exact:true})).toBeVisible(); await act(page); await closePanel(page);
+ await move(page,"Guard"); await act(page); await closePanel(page);
+ await move(page,"Disarm"); await act(page); await closePanel(page);
  await expect(page.getByLabel("Your health and combat")).toContainText("20/24 health");
  await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("disarmed-gary.png")});
  await move(page,"Retreat"); await act(page); await closePanel(page);
@@ -50,7 +47,7 @@ test("defeat survives reload and only an explicit confirmed restart replaces pra
  await page.addInitScript(({key,value})=>{if(!localStorage.getItem(key))localStorage.setItem(key,value);},{key:GUIDE_SAVE_KEY,value:serialized});
  await page.goto("/living-dungeon/learn"); await expect(page.getByLabel("Your health and combat")).toContainText("0/24 health"); await openPanel(page,"rook");
  await expect(page.getByRole("heading",{name:"You fell in the dungeon.",exact:true})).toBeVisible();
- await expect(page.getByRole("button",{name:"Consider my idea",exact:true})).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Try this",exact:true})).toHaveCount(0);
  expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBe(serialized);
  await page.screenshot({path:info.outputPath("defeat.png"),fullPage:true});
  await page.getByRole("button",{name:"Start another approach",exact:true}).first().click();

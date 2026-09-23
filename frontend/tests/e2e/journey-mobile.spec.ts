@@ -1,3 +1,4 @@
+import {actionStarted} from "./journey-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { SAVE_KEY, GUIDE_SAVE_KEY, restoreSave } from "../../app/living-dungeon/journey/engine";
 import { wait } from "../fixtures/journey";
@@ -66,12 +67,10 @@ test("dictation appends editable text without sending an idea or changing the sa
   await expect(draft(page)).toHaveValue("Keep the bell quiet. Ask Gary about Milo.");
   expect(transcriptions).toBe(1); expect(ideas).toBe(0); expect((await micState(page)).stopped).toBeGreaterThan(0);
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBeNull();
-  await page.getByRole("button", { name: "Consider my idea", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Try it · 1 turn", exact: true })).toBeVisible();
-  await closePanel(page); await page.getByRole("button", { name: "Inspect Gary", exact: true }).click(); await closePanel(page); await openPanel(page, "rook");
-  await expect(page.getByRole("button", { name: "Try it · 1 turn", exact: true })).toBeVisible();
-  expect(ideas).toBe(1); expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBeNull();
-  await page.getByRole("button", { name: "Try it · 1 turn", exact: true }).click();
+  await page.getByRole("button", { name: "Try this", exact: true }).click();
+  await actionStarted(page);
+  expect(ideas).toBe(1);
+  await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await expect(page.getByLabel("Room action", { exact: true })).toBeVisible();
   expect(restoreSave(JSON.parse((await page.evaluate(key => localStorage.getItem(key), SAVE_KEY))!))!.turn).toBe(1);
@@ -112,8 +111,8 @@ test("small landscape and enlarged text keep panel controls reachable without ho
   await page.setViewportSize({ width: 667, height: 320 }); await page.goto("/living-dungeon");
   await page.addStyleTag({ content: "html,main{font-size:24px !important}" }); await openPanel(page, "rook");
   await page.getByRole("button", { name: "Expand panel", exact: true }).click(); await page.getByRole("button", { name: "Write instead", exact: true }).click(); await draft(page).fill("Ask Gary a question.");
-  await expect(page.getByRole("button", { name: "Consider my idea", exact: true })).toBeEnabled(); await page.getByRole("button", { name: "Consider my idea", exact: true }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole("button", { name: "Consider my idea", exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("button", { name: "Try this", exact: true })).toBeEnabled(); await page.getByRole("button", { name: "Try this", exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "Try this", exact: true })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(667); await page.screenshot({ path: info.outputPath("landscape-large-text.png") }); await closePanel(page);
 });
 test("a real browser encoder records synthetic audio using a supported container", async ({ page }, info) => {
