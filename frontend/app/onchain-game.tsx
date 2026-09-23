@@ -100,6 +100,8 @@ import {
 } from "./game-ui";
 import { createRiseShredsClient } from "./rise-shreds-client";
 import { metaMaskConnectionFailureMessage, selectMetaMaskConnector } from "./metamask-connection";
+import { getConnection } from "wagmi/actions";
+import { connectOrReuseWallet } from "./wallet-connection";
 import {
   ACTION_READY_POLL_MS,
   ACTION_READY_TIMEOUT_MS,
@@ -5420,7 +5422,7 @@ function DelvewornGame() {
 
       const connectorToUse = wallet === "rise"
         ? connectors.find(candidate => candidate.id === RISE_WALLET_CONNECTOR_ID)
-        : await selectMetaMaskConnector(connectors, isConnected ? connector : undefined);
+        : await selectMetaMaskConnector(connectors, getConnection(wagmiConfig).connector);
 
       if (
         !connectorToUse
@@ -5430,16 +5432,16 @@ function DelvewornGame() {
         );
       }
 
-      if (
-        isConnected &&
-        wagmiAddress &&
-        connector?.uid === connectorToUse.uid
-      ) {
+      const connection = await connectOrReuseWallet({
+        config: wagmiConfig,
+        connector: connectorToUse,
+        chainId: ACTIVE_CHAIN_ID,
+        connect: parameters => connectMutation.mutateAsync(parameters),
+      });
+
+      if (connection.reused) {
         if (purpose === "faucet") return;
-        const ownerAddress =
-          getAddress(
-            wagmiAddress
-          );
+        const ownerAddress = connection.address;
 
         if (
           wantsSomniaSession
@@ -5470,14 +5472,6 @@ function DelvewornGame() {
 
         return;
       }
-
-      await connectMutation
-        .mutateAsync({
-          connector:
-            connectorToUse,
-          chainId:
-            ACTIVE_CHAIN_ID,
-        });
     } catch (
       error
     ) {

@@ -7,6 +7,9 @@ import { Children, isValidElement, type ReactElement, type ReactNode } from "rea
 import * as jsx from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getAddress } from "viem";
+import { createConfig, createConnector, http } from "wagmi";
+import { connect, getConnection } from "wagmi/actions";
+import { connectOrReuseWallet } from "../app/wallet-connection";
 
 const owner = getAddress("0x1111111111111111111111111111111111111111");
 const otherOwner = getAddress("0x2222222222222222222222222222222222222222");
@@ -26,11 +29,23 @@ function pageFlow() {
   visit(file);
   assert.ok(handler && walletEffect);
   const events: string[] = [];
-  const connector = { id: "metaMask", uid: "fixture-metamask" };
+  const config = createConfig({
+    chains: [{ id: 50312, name: "Test", nativeCurrency: { name: "STT", symbol: "STT", decimals: 18 }, rpcUrls: { default: { http: ["https://rpc.invalid"] } } }],
+    storage: null, multiInjectedProviderDiscovery: false, transports: { 50312: http() },
+    connectors: [createConnector(() => ({
+      id: "metaMask", name: "MetaMask", type: "injected",
+      async connect({ chainId = 50312 }: { chainId?: number } = {}) { return { accounts: [owner] as never, chainId }; },
+      async getAccounts() { return [owner]; }, async getChainId() { return 50312; },
+      async getProvider() { return {}; }, async isAuthorized() { return true; },
+      async disconnect() {}, onAccountsChanged() {}, onChainChanged() {}, onDisconnect() {},
+    }))],
+  });
+  const connector = config.connectors[0];
   const state = { entrance: false, loading: false, connectedAddress: null as string | null, message: "", pending: false };
   let reject = false;
   const context = createContext({
     console: { error() {} }, getAddress, isConnected: false, wagmiAddress: undefined, connector,
+    wagmiConfig: config, getConnection, connectOrReuseWallet,
     connectors: [connector], ACTIVE_CHAIN_ID: 50312, RISE_WALLET_CONNECTOR_ID: "com.risechain.wallet",
     walletControlsBusy: false, walletTransitionLockRef: { current: false }, faucetEntryIntentRef: { current: false },
     somniaModeIntentRef: { current: null }, connectedAddressRef: { current: null },
@@ -53,6 +68,7 @@ function pageFlow() {
     connectMutation: { mutateAsync: async () => {
       events.push("connect");
       if (reject) throw new Error("cancelled");
+      await connect(config, { connector, chainId: 50312 });
       context.isConnected = true;
       context.wagmiAddress = owner;
       context.onWalletChange();
@@ -89,6 +105,17 @@ test("after faucet connection an explicit play choice reuses the wallet and open
     assert.ok(flow.events.includes(mode === "metamask" ? "load-game" : "restore-session"));
     assert.equal(flow.events.includes(mode === "metamask" ? "restore-session" : "load-game"), false);
   }
+});
+
+test("a stale disconnected render does not reconnect an already connected faucet wallet", async () => {
+  const flow = pageFlow();
+  await flow.connect("metamask", "faucet");
+  flow.context.isConnected = false;
+  flow.context.wagmiAddress = undefined;
+  await flow.connect("metamask", "faucet");
+  assert.deepEqual(flow.events, ["connect"]);
+  assert.equal(flow.state.message, "");
+  assert.equal(flow.state.entrance, true);
 });
 
 test("declined faucet connection leaves the entrance available for retry and never loads gameplay", async () => {

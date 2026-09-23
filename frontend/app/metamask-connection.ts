@@ -29,7 +29,7 @@ export async function selectMetaMaskConnector<T extends Pick<Connector, "id" | "
   current?: T | null,
 ): Promise<T | undefined> {
   // Keep an established transport when changing between the two play modes.
-  if (current && isKnownMetaMaskConnector(current)) return current;
+  if (current && isKnownMetaMaskConnector(current) && typeof current.getProvider === "function") return current;
   for (const connector of connectors) {
     if (connector.type === "injected" && isKnownMetaMaskConnector(connector) && await connector.getProvider()) {
       return connector;
@@ -57,6 +57,12 @@ export function metaMaskConnectionFailureMessage(error: unknown): string {
   }
   if (codes.includes(-32002) || /already pending|request pending/i.test(details)) {
     return "MetaMask already has a pending request. Open the MetaMask extension and finish or dismiss that request, then try again.";
+  }
+  if (/ConnectorAlreadyConnectedError|wallet connection changed/i.test(details)) {
+    return "MetaMask's connection changed while reconnecting. Try connecting again to refresh the wallet status.";
+  }
+  if (/No authorized wallet account/i.test(details)) {
+    return "MetaMask has no unlocked, connected account. Unlock MetaMask and allow this site to connect, then try again.";
   }
   if (/ProviderNotFound|provider.*unavailable/i.test(details)) {
     return "MetaMask was not detected. Enable and unlock the extension, or open this page in MetaMask's mobile browser.";
