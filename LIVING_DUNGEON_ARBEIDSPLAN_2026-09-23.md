@@ -24,6 +24,14 @@ Viktige milepæler beholdes selv etter over 100 små handlinger; relevante eldre
 
 Dette er ikke hele D. NPC-ene har ikke fått en komplett individuell kunnskapsmodell, replikker er fortsatt fri AI-tekst, og semantisk uthenting er foreløpig avgrenset søk etter ord/person/ting. Varige fakta gir grunnlag for bedre samtaler, men full forståelse av alle parafraser er ikke garantert.
 
+## Gjennomføring – romvisning, fjerde pakke
+
+Publisert på delveworn.app med `478e470`: F12/F13 og inspeksjon av rampen fra UX08. Navnene følger faktisk animert posisjon, og forskjøvede navn får en linje til figuren. Festede snorer vises ved gjenstanden; materialer som brukes til binding, forkledning eller forbindelse vises ikke samtidig som løse. Inspeksjon kan følge koblingen i begge retninger. En kompakt materialliste ved rommet gjør også utelatte småting oppdagbare på mobil, uten å blokkere gulvtrykk.
+
+Ingen endring i motor, ruteberegning eller lagringsversjon. 176 enhetstester, 58 ulike lokale nettleserscenarier og 10 offentlige kontroller er bestått. Produksjonsbygg er godkjent; publiseringsstatus og kontrollbevis står i [romrapporten](audit/living-dungeon-room-details-2026-09-23/REPORT.md).
+
+Dette avslutter ikke hele C: liggende mobilvisning (F14), én tydelig inngang/opplæring (F15), videre visuell prioritering og fysisk iPhone/VoiceOver-kontroll gjenstår. Den synlige snorenden er presentasjon av eksisterende forbindelse, ikke ny fysikk. Enkelte materialer vises gjennom listen fremfor som separate rekvisitter på gulvet.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -224,6 +232,6 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Fortsett med **rommet som tydelig hovedopplevelse**, resten av C: navn som følger figurene, synlige snorer og materialbruk, oppdagbare løse ting og liggende mobilvisning. Start med F12/F13: tauet til bjellen og bindinger skal synes der tingene faktisk befinner seg, navnet skal følge riktig figur, og løse materialer må kunne oppdages fra rommet.
+Fortsett med **liggende mobilvisning og én tydelig inngang til dagens frie spill**, resten av C. F12/F13 er implementert i pakke 4. Start med F14: kompakt layout ved 844×390 og 932×430, tilgjengelig rom og handlingsmeny, samt bevart utkast gjennom rotasjon og inspeksjon. Test også utvidet tekst og at avsluttede romsekvenser ikke skyver rommet bort.
 
 Deretter oppdateres opplæring og inngangstekst til dagens frie spill (F15), og D/E/F kan utvides med konkrete NPC-motiver og avstand før handling. F06 er levert som faktaminne; full NPC-kunnskap, semantisk kontroll av replikker og alle senere pakker er fortsatt videre arbeid. Funnlisten over beskriver opprinnelig gjennomgang; gjennomføringsavsnittene øverst angir hva som faktisk er levert.
