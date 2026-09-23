@@ -131,7 +131,7 @@ export function applyLivingEffect(w:World,e:Effect,p:Proposal,changes:string[]):
   if(e.kind==="trigger") {
     const tether=l.links.find(a=>a.kind==="tether"&&a.target===target.id),lure=l.functions[target.id]?.includes("lure");
     if(!intact(target)||target.tags.includes("quiet")||!tether&&!lure)throw new Error("A remote sound needs a connected cord or a constructed metal-and-cord lure.");
-    if(p.risk==="safe")throw new Error("A watcher may ignore your lure. This is an uncertain attempt.");
+    if(p.risk==="safe" && (!currentRules(w) || ROOMS[w.room].watcher && characterCapabilities(w,ROOMS[w.room].watcher!).canWatch))throw new Error("A watcher may ignore your lure. This is an uncertain attempt.");
     const guard=local(w).find(t=>t.id===ROOMS[w.room].watcher&&!t.tags.includes("bound"));
     const point=roomLayout(w).pointFor(target.id), place=["entry","table","gate"].includes(target.place)?target.place:get(w,target.place).place;
     w.lastSound={source:target.id,place,point,turn:w.turn+1};

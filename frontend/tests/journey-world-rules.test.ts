@@ -101,7 +101,8 @@ for(const state of ["alive","bound","yielded","defeated"] as const)for(const kin
   if(state==="bound")w=step(w,[e({...tag("gary","bound"),materials:["cloth"]})],"uncertain").world;
   if(state==="yielded"){w.combat={health:{gary:2},surrendered:["gary"],engaged:[],disarmed:[],openingTurn:null};}
   if(state==="defeated"){for(let i=0;i<2;i++)w=step(w,[e({kind:"strike",target:"gary"})],"bold").world;}
-  const q=p([e({kind,target:"bell"})],{risk:"uncertain"}),before=thing(w,"gary").place,result=resolve(w,q,0);
+  if(state==="alive"||state==="bound")assert.equal(checkProposal(w,p([e({kind,target:"bell"})])).ok,false);
+  const q=p([e({kind,target:"bell"})],{risk:state==="yielded"||state==="defeated"?"safe":"uncertain"}),before=thing(w,"gary").place,result=resolve(w,q,0);
   assert.equal(thing(result.world,"gary").place,state==="alive"?"table":before);
   assert.equal(thing(result.world,"gary").tags.includes("distracted"),state==="alive");
   assert.equal(characterCapabilities(result.world,"gary").canInvestigate,state==="alive");
