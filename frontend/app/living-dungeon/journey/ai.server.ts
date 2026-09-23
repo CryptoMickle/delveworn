@@ -67,7 +67,9 @@ const cache = new Map<string, { until: number; proposal: Proposal }>();
 async function providerText(response: Response): Promise<string> {
   if (!response.body) throw new Error("empty");
   const reader = response.body.getReader(); let size = 0; const chunks: Uint8Array[] = [];
-  try { while (true) { const r = await reader.read(); if (r.done) break; size += r.value.length; if (size > 32000) throw new Error("size"); chunks.push(r.value); } }
+  // Responses can include instructions/schema metadata as well as the short
+  // structured answer. Bound the envelope separately from proposal field limits.
+  try { while (true) { const r = await reader.read(); if (r.done) break; size += r.value.length; if (size > 128000) throw new Error("provider-response-size"); chunks.push(r.value); } }
   finally { void reader.cancel().catch(() => undefined); }
   const buffer = new Uint8Array(size); let offset = 0; for (const chunk of chunks) { buffer.set(chunk, offset); offset += chunk.length; }
   return new TextDecoder().decode(buffer);
