@@ -20,11 +20,12 @@ export const PROMISES: Record<Condition, string> = {
 };
 export type Agreement = { id: string; condition: Condition; status: "active" | "kept" | "broken"; madeAt: number; resolvedAt: number | null; borrowed: boolean };
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
-export type Entry = { proposal: Proposal; roll: number } | { walk: Point };
-export type Save = { version: 1 | 2; runId: string; entries: Entry[] };
+export type ActorPositions = Record<string, Point>;
+export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point };
+export type Save = { version: 1 | 2 | 3; runId: string; entries: Entry[] };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped" };
-export type World = { combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
+export type World = { actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -345,6 +346,10 @@ export function resolve(world: World, p: Proposal, roll: number): { world: World
   const checked = checkProposal(world, p);
   if (!checked.ok || !Number.isInteger(roll) || roll < 0 || roll > 99) throw new Error(checked.reason || "Invalid roll.");
   const success = roll < checked.chance, result = outcome(world, p, success);
+  if (world.actors) {
+    if (world.room !== result.world.room) delete result.world.actors;
+    else result.world.actors = Object.fromEntries(Object.entries(world.actors).filter(([id]) => world.things.find(t => t.id === id)?.place === result.world.things.find(t => t.id === id)?.place));
+  }
   result.world.memories = [...world.memories, `Turn ${result.world.turn}, ${ROOMS[world.room].name}. ${p.understanding} ${success ? "Succeeded" : "Failed"}. ${result.changes.join(" ")}`].slice(-20);
   return { ...result, success };
 }
@@ -352,16 +357,24 @@ export function restoreSave(value: unknown): World | null {
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    if (!keys(s, ["version", "runId", "entries"]) || ![1, 2].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
+    if (!keys(s, ["version", "runId", "entries"]) || ![1, 2, 3].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
     let w = initialWorld(s.runId);
     for (const e of s.entries) {
       if (!e || typeof e !== "object") return null;
       if ("walk" in e) {
-        if (s.version !== 2 || !keys(e, ["walk"]) || !validPoint(e.walk)) return null;
+        if (s.version === 1 || !keys(e, ["walk"]) || !validPoint(e.walk)) return null;
         w = applyWalkPosition(w, e.walk);
       } else {
-        if (!keys(e, ["proposal", "roll"]) || !validProposal(e.proposal)) return null;
+        if (!keys(e, "scene" in e ? ["proposal", "roll", "scene"] : ["proposal", "roll"]) || !validProposal(e.proposal)) return null;
         w = resolve(w, e.proposal, e.roll).world;
+        if ("scene" in e) {
+          if (s.version !== 3 || !e.scene || Array.isArray(e.scene) || typeof e.scene !== "object") return null;
+          const ids = here(w).filter(t => t.kind === "person").map(t => t.id);
+          if (Object.keys(e.scene).length > ids.length || !Object.entries(e.scene).every(([id,point]) => ids.includes(id) && validPoint(point))) return null;
+          // Visual positions, recorded once. Never recalculate old choreography
+          // using a later layout, or reinterpret speech as a game effect.
+          w.actors = clone(e.scene);
+        }
       }
     }
     return w;
@@ -380,6 +393,7 @@ function applyWalkPosition(world: World, target: Point): World {
   const soundPoint = roomLayout(world).soundPoint;
   if (next.lastSound && !next.lastSound.point && soundPoint) next.lastSound.point = soundPoint;
   next.navigation = { point: { ...target }, anchorPlace: world.navigation?.anchorPlace ?? player.place };
+  if (next.actors) next.actors.player = { ...target };
   player.place = floorPlace(target);
   return next;
 }
@@ -390,10 +404,11 @@ export function walkingSave(save: Save, target: Point, from?: Point): Save {
   // Only the final position matters between attempts; repeated taps cannot grow the journal.
   const entries = save.entries.slice();
   if (entries.length && "walk" in entries[entries.length - 1]) entries.pop();
-  const base = restoreSave({ ...save, version: 2, entries });
+  const version = save.version === 3 ? 3 : 2;
+  const base = restoreSave({ ...save, version, entries });
   const origin = base && roomLayout(base).pointFor("player");
   if (!origin || Math.hypot(origin.left - target.left, origin.top - target.top) >= 1) entries.push({ walk: { ...target } });
-  const next: Save = { ...save, version: 2, entries };
+  const next: Save = { ...save, version, entries };
   if (!restoreSave(next)) throw new Error("That spot is no longer reachable.");
   return next;
 }

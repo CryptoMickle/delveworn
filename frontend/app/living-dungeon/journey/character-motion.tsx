@@ -7,8 +7,8 @@ import styles from "./character-motion.module.css";
 
 /** Idle acting stays inside the fixed, selectable world position. No timers,
  * turns, patrol destinations or save mutations are driven by this layer. */
-export function CharacterMotion({ thing, world, walking, reaction, children }: {
-  thing: Thing; world: World; walking: boolean; reaction?: string; children: ReactNode;
+export function CharacterMotion({ thing, world, walking, reaction, facing = "right", children }: {
+  thing: Thing; world: World; walking: boolean; reaction?: string; facing?: "left" | "right"; children: ReactNode;
 }) {
   const status = combatStatus(world, thing.id);
   const state = vitality(world, thing.id).health === 0 ? "defeated"
@@ -17,6 +17,6 @@ export function CharacterMotion({ thing, world, walking, reaction, children }: {
     : status === "Fighting" ? "fighting" : "idle";
   return <span className={styles.actor} data-character={thing.id} data-character-motion={state} data-acting={reaction} aria-hidden="true">
     <span className={styles.shadow} />
-    <span className={styles.body}>{children}</span>
+    <span className={styles.body}><span className={styles.facing} style={{transform:thing.id!=="player" && facing==="left" ? "scaleX(-1)" : undefined}}>{children}</span></span>
   </span>;
 }

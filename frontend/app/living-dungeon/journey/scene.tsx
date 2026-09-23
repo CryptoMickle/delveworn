@@ -16,9 +16,13 @@ import { LoosePropArt, ConditionArt } from "./prop-art";
 import { loosePropSize } from "./prop-shape";
 import type { RoomTurn } from "./room-events";
 import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments";
-export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null }: { moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
-  const visibleMoment = moment?.room === world.room ? moment : null;
+import { useActorMotion } from "./use-actor-motion";
+export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null }: { moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
+  const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment);
+  const world = playback.beat?.frame ?? resolvedWorld;
+  const figures = useRef(new Map<string,HTMLButtonElement>());
+  const acting = useActorMotion(playback.beat,playback.key,playback.paused,figures);
   const player = useRef<HTMLButtonElement>(null), animation = useRef<Animation | null>(null);
   const directionFrame = useRef<number | null>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
@@ -32,7 +36,7 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
   const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
   const layout = roomLayout(world);
   function currentPosition(): Point {
-    if (animation.current && player.current) {
+    if (player.current) {
       const bounds = player.current.parentElement!.getBoundingClientRect(), style = getComputedStyle(player.current);
       return { left: parseFloat(style.left) / bounds.width * 100, top: parseFloat(style.top) / bounds.height * 100 };
     }
@@ -40,6 +44,7 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
   }
   function go(point: Point) {
     if (!onWalk || walkingDisabled) return;
+    if (world.room !== resolvedWorld.room) { playback.skip(); return; }
     const target = { left: Math.round(point.left * 100) / 100, top: Math.round(point.top * 100) / 100 };
     const startingWidth = player.current ? `${parseFloat(getComputedStyle(player.current).width) / player.current.parentElement!.getBoundingClientRect().width * 100}%` : undefined;
     const route = onWalk(target, currentPosition());
@@ -52,7 +57,7 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
     directionFrame.current = null;
     // Face each leg of the actual route, including detours and horizontal walks.
     // Reuse Delveworn's direction rules: a stationary axis keeps its last facing.
-    let previous = heading;
+    let previous = visibleMoment ? acting.headingFor("player", currentPosition()) : heading;
     const headings = route.slice(1).map((p, i) => {
       const from = { x: route[i].left, y: route[i].top }, to = { x: p.left, y: p.top };
       previous = { facing: movementFacing(from, to, previous.facing), orientation: movementOrientation(from, to, previous.orientation) };
@@ -123,8 +128,8 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
         <WorkbenchArtwork />{layout.bench.map((t, i) => renderProp(t, i))}
         <span className={styles.zoneTable}>WORKSPACE</span>
       </div>
-      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter]; return <button key={t.id} ref={t.id === "player" ? player : undefined} data-walking={t.id === "player" && !!destination || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : undefined}>
-        <CharacterMotion thing={t} world={world} walking={t.id === "player" && !!destination} reaction={playback.beat?.target === t.id ? playback.beat.kind : undefined}><CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? heading.orientation : "north"} facing={t.id === "player" ? heading.facing : "right"} walking={t.id === "player" && !!destination} /><ConditionArt thing={t} /></CharacterMotion>{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${t.name}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{shortName(t)}</b><small>{combatStatus(world, t.id) ? `${combatStatus(world, t.id)} · ${vitality(world, t.id).health}/${vitality(world, t.id).max}` : t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
+      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter], walking=t.id === "player" && !!destination || acting.moving===t.id, direction=t.id === "player" && (!visibleMoment || destination) ? heading : acting.headingFor(t.id,spot); return <button key={t.id} ref={node=>{if(node)figures.current.set(t.id,node);else figures.current.delete(t.id);if(t.id==="player")player.current=node;}} data-person-id={t.id} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : undefined}>
+        <CharacterMotion thing={t} world={world} walking={walking} facing={direction.facing} reaction={playback.beat?.target === t.id ? playback.beat.kind : undefined}><CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} /><ConditionArt thing={t} /></CharacterMotion>{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${t.name}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{shortName(t)}</b><small>{combatStatus(world, t.id) ? `${combatStatus(world, t.id)} · ${vitality(world, t.id).health}/${vitality(world, t.id).max}` : t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
       </button>; })}
       <span className={styles.zoneEntry}>ENTRANCE</span>
       {destination && <span className={styles.walkMarker} style={{ left: `${destination.left}%`, top: `${destination.top}%` }} aria-hidden="true" />}

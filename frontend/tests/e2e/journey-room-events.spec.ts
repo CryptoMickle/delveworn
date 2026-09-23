@@ -41,10 +41,15 @@ test("confirmed conversation, rescue and construction play in the room and repla
   await page.getByRole("button",{name:"Replay room action",exact:true}).click();
   expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBe(saved);
   await compose(page,"Free Milo and open the gate."); await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
-  await expect(scene(page).getByRole("img",{name:"Closed wooden gate"})).toHaveCount(0);
+  await expect(scene(page).getByRole("img",{name:"Closed wooden gate"})).toBeVisible();
+  await nextUntil(page,"free");
   await expect(scene(page).getByRole("button",{name:"Inspect Milo Wrongturn",exact:true}).locator('[data-condition-art~="bound"]')).toHaveCount(0);
-  await nextUntil(page,"free"); await page.screenshot({path:info.outputPath("milo-freed.png")});
+  await page.screenshot({path:info.outputPath("milo-freed.png")});
+  await nextUntil(page,"open");
+  await expect(scene(page).getByRole("img",{name:"Closed wooden gate"})).toHaveCount(0);
   await compose(page,"Build and place a cloaked screen at the entrance."); await page.getByRole("button",{name:"Try it · 1 turn",exact:true}).click();
+  await nextUntil(page,"craft");
+  await page.getByLabel("Room playback").getByRole("button",{name:"Done",exact:true}).click();
   await expect(scene(page).getByRole("button",{name:"Inspect Cloaked screen",exact:true}).locator('[data-prop-shape="screen"]')).toBeVisible();
   await expect(scene(page).getByRole("button",{name:"Inspect Old cloak",exact:true})).toHaveCount(0);
   await page.screenshot({path:info.outputPath("built-screen.png")});

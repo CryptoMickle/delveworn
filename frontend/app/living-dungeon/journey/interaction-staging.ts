@@ -1,0 +1,176 @@
+/** Choreography for a committed turn. Rules resolve once; these frames only
+ * explain that result. Recorded end positions survive reloads without rerouting. */
+import { here, type ActorPositions, type Proposal, type Thing, type World } from "./engine";
+import { vitality } from "./combat";
+import { floorDistance, validPoint, walkRoute } from "./navigation";
+import { roomLayout, shortName, BENCH_POSITION, type Point } from "./scene-layout";
+import { roomTurn, type RoomBeat, type RoomTurn } from "./room-events";
+import { ROOMS } from "./rooms";
+
+const copy = <T,>(value: T): T => value === undefined ? value : JSON.parse(JSON.stringify(value));
+export const interactionDistance = { conversation: 21, contact: 12, object: 9 } as const;
+type Distance = keyof typeof interactionDistance;
+const positions = (w: World): ActorPositions => Object.fromEntries(here(w).filter(t => t.kind === "person").map(t => [t.id, roomLayout(w).pointFor(t.id)]));
+const pathLength = (route: Point[]) => route.slice(1).reduce((sum,p,i) => sum + floorDistance(p,route[i]),0);
+const clearReach = (a:Point,b:Point) => Array.from({length:20},(_,i)=>{
+  const x=a.left+(b.left-a.left)*i/20,y=a.top+(b.top-a.top)*i/20;
+  return !(x>BENCH_POSITION.left-18 && x<BENCH_POSITION.left+18 && y>BENCH_POSITION.top-11 && y<BENCH_POSITION.top);
+}).every(Boolean);
+
+/** Choose a reachable side of a person/object, not their occupied footprint.
+ * Front/back candidates let actors use a workbench without walking through it. */
+export function approachRoute(world: World, actor: string, focus: Point, distance: Distance): Point[] | null {
+  const start = roomLayout(world).pointFor(actor), wanted = interactionDistance[distance];
+  const person = here(world).find(t => t.id === actor);
+  if (!person || person.tags.includes("bound") || vitality(world, actor).health === 0) return null;
+  if (floorDistance(start,focus) <= wanted + 2.1 && (distance!=="contact" || clearReach(start,focus))) return null;
+  const candidates: Point[] = [];
+  for (const radius of [wanted, wanted + 2, Math.max(7,wanted - 2)]) {
+    // Prefer side-by-side feet: stacked portraits obscure the exchange.
+    for (const angle of [0, Math.PI, .35, -.35, Math.PI-.35, Math.PI+.35, Math.PI/2, -Math.PI/2]) {
+      candidates.push({left:focus.left+Math.cos(angle)*radius,top:focus.top+Math.sin(angle)*radius/.667});
+    }
+  }
+  return candidates.filter(p=>validPoint(p) && (distance!=="contact" || clearReach(p,focus))).map(p => walkRoute(world,p,start,actor)).filter((route): route is Point[] => !!route)
+    .sort((a,b) => pathLength(a)-pathLength(b))[0] ?? null;
+}
+
+export function stageRoomTurn(before: World, proposal: Proposal, outcome: {world: World; changes: string[]; success: boolean}): RoomTurn {
+  const raw = roomTurn(before,proposal,outcome), after = outcome.world;
+  let frame = copy(before);
+  frame.turn = after.turn; frame.alert = after.alert;
+  frame.actors = positions(before);
+  const beats: RoomBeat[] = [];
+  const face: Record<string,Point> = {};
+  const find = (id: string) => here(frame).find(t => t.id === id);
+  const point = (id: string) => roomLayout(frame).pointFor(id);
+  const emit = (beat: RoomBeat) => beats.push({...beat, frame:copy(frame),face:copy(face)});
+  const move = (actor: string, route: Point[] | null, text: string) => {
+    if (!route?.length) return;
+    const t=find(actor); if(!t || t.tags.includes("bound") || vitality(frame,actor).health===0) return;
+    emit({kind:"approach",target:actor,name:shortName(t),text,point:route.at(-1)!,from:route[0],route});
+    frame.actors![actor]=route.at(-1)!;
+  };
+  const approach = (actor: string, focus: string | Point, distance: Distance) => {
+    const target = typeof focus === "string" ? point(focus) : focus;
+    const name = typeof focus === "string" ? find(focus)?.name ?? "the worktable" : "the worktable";
+    move(actor,approachRoute(frame,actor,target,distance),`${actor === "player" ? "You approach" : `${find(actor)?.name} approaches`} ${name}.`);
+    face[actor]=target;
+    if (typeof focus === "string" && find(focus)?.kind === "person") face[focus]=point(actor);
+  };
+  const contactWords = [proposal.understanding,...proposal.effects.filter(e=>e.kind==="say" && e.target==="player").map(e=>e.text)].join(" ");
+  const closeConversation = /\b(?:hands?|handshake|hug|embrace|whisper|hånd|hånden|klem|hvisk)\b/i.test(contactWords);
+  const calling = /\b(?:shout|yell|call out|call across|from across|rop|roper)\b/i.test(contactWords);
+  const partner = proposal.effects.find(e=>e.kind==="say" && e.target!=="player" && find(e.target)?.kind==="person")?.target;
+
+  if (before.room !== after.room || after.won) {
+    const exit=proposal.effects[0]?.kind==="travel" && Number(proposal.effects[0].target)<before.room ? {left:15,top:86} : point(ROOMS[before.room].door);
+    approach("player",exit,"object"); approach("milo",point("player"),"contact");
+    frame=copy(after); frame.actors=positions(after);
+    for (const beat of raw.beats) emit({...beat,point:roomLayout(frame).pointFor(beat.target)});
+    return {...raw,beats,positions:frame.actors};
+  }
+
+  // Keep unchanged figures at their actual spots even if a later object change
+  // would make the automatic layout choose different positions for them.
+  const destinationLayout=roomLayout(after);
+  if(outcome.success && proposal.effects.some(e=>e.kind==="retreat")) move("player",walkRoute(frame,{left:15,top:83},point("player")),"You fall back towards the entrance.");
+  if(outcome.success) for(const e of proposal.effects.filter(e=>["brace","detach","consume"].includes(e.kind))) {
+    if(find(e.target)) approach("player",e.target,"object");
+    frame.attachments=copy(after.attachments);
+  }
+  const tagKinds: Partial<Record<RoomBeat["kind"], Thing["tags"][number]>> = {free:"bound",bound:"bound",wet:"wet",open:"open",closed:"open",dark:"burning",fire:"burning",quiet:"quiet",friendly:"friendly",distracted:"distracted",broken:"broken",disguised:"disguised"};
+  const ordered=[...raw.beats];
+  for (const free of ordered.filter(b=>b.kind==="free")) {
+    const movement=ordered.findIndex(b=>b.kind==="move" && b.target===free.target), release=ordered.indexOf(free);
+    if(movement>=0 && release>movement) { ordered.splice(release,1);ordered.splice(movement,0,free); }
+  }
+  for (const original of ordered) {
+    const beat={...original}, old=find(beat.target), next=here(after).find(t=>t.id===beat.target);
+    const source=old ? point(old.id) : beat.from;
+    if (beat.kind==="speech") {
+      const listener=beat.target==="player" ? partner : beat.target;
+      if (listener && !calling) approach("player",listener,closeConversation ? "contact" : "conversation");
+      if (listener) { face.player=point(listener);face[listener]=point("player"); }
+    } else if (beat.kind==="transfer" && old && next) {
+      // A carried gift comes from its holder; a loose thing is collected where
+      // it actually lies. Never animate an item flying across the whole room.
+      const holder=find(old.place), recipient=find(next.place);
+      if(holder?.kind==="person" && recipient?.kind==="person") {
+        const receiverCanWalk=!recipient.tags.includes("bound") && vitality(frame,recipient.id).health>0;
+        approach(receiverCanWalk ? recipient.id : holder.id,receiverCanWalk ? holder.id : recipient.id,"contact");
+        beat.from=point(holder.id);
+      } else if(recipient?.kind==="person") {
+        approach(recipient.id,old.id,"object");beat.from=point(old.id);
+      } else {
+        const carrier=holder?.kind==="person" ? holder.id : "player";
+        if(!holder) {
+          approach(carrier,old.id,"object");const pickup=point(old.id);
+          old.place="player";old.room="party";
+          emit({kind:"transfer",target:old.id,name:old.name,text:`${old.name} picked up.`,item:copy(old),from:pickup,point:point(carrier)});
+        }
+        approach(carrier,destinationLayout.pointFor(next.id),"object");beat.from=point(carrier);
+      }
+    } else if(beat.kind==="sound") {
+      approach("player",beat.target,"object");frame.lastSound=copy(after.lastSound);
+      if(frame.lastSound)frame.lastSound.point=point(beat.target);
+    } else if (beat.kind==="move" && old && next) {
+      if(next.tags.includes("distracted") && after.lastSound && proposal.effects.some(e=>e.kind==="sound")) approach(old.id,after.lastSound.point ?? destinationLayout.pointFor(after.lastSound.source),"object");
+      else move(old.id,walkRoute(frame,destinationLayout.pointFor(old.id),point(old.id),old.id) ?? approachRoute(frame,old.id,destinationLayout.pointFor(old.id),"object"),`${shortName(old)} moves to the ${next.place}.`);
+    } else if (beat.kind==="craft") {
+      // Use the worktable, and approach loose materials first when necessary.
+      for (const e of proposal.effects.filter(e=>e.kind==="craft")) for (const id of e.materials) if(find(id) && !["player","milo"].includes(find(id)!.place)) approach("player",id,"object");
+      approach("player",BENCH_POSITION,"object");
+    } else if (beat.kind==="damage") {
+      const attacker=beat.target==="player" ? proposal.effects.find(e=>["strike","disarm"].includes(e.kind))?.target ?? ROOMS[frame.room].watcher : "player";
+      if (attacker && beat.target!=="player") approach("player",beat.target,"contact");
+      else if(attacker) approach(attacker,"player","contact");
+    } else if (beat.kind==="miss") {
+      const attempt=proposal.effects.find(e=>e.kind!=="say" && e.target);
+      if (attempt && find(attempt.target) && !["wait","travel","defend","retreat"].includes(attempt.kind)) {
+        const target=find(attempt.target)!,holder=find(target.place),focus=holder?.kind==="person" ? holder : target;
+        approach("player",focus.id,focus.kind!=="person" ? "object" : attempt.kind==="tag" && ["friendly","distracted"].includes(attempt.tag) && !closeConversation ? "conversation" : "contact");
+      }
+    } else if (["friendly","distracted"].includes(beat.kind) && !calling && proposal.effects.some(e=>e.target===beat.target && e.kind==="tag")) {
+      approach("player",beat.target,closeConversation ? "contact" : "conversation");
+    } else if (["free","bound","wet","open","dark","fire","broken","quiet"].includes(beat.kind)) {
+      // Expiring fire and automatic reactions are not player interactions.
+      if (beat.target!=="player" && proposal.effects.some(e=>e.target===beat.target && e.kind!=="say")) approach("player",beat.target,old?.kind==="person" ? "contact" : "object");
+    } else if (beat.kind==="closed") {
+      if (outcome.changes.some(line=>line.includes("shuts the unbraced gate.")) && ROOMS[frame.room].watcher) approach(ROOMS[frame.room].watcher!,beat.target,"object");
+      else approach("player",beat.target,"object");
+    } else if(beat.kind==="notice" && proposal.effects.some(e=>e.target===beat.target && e.kind==="disarm")) {
+      approach("player",beat.target,"contact");
+    }
+
+    // Reveal only the change belonging to this beat. In particular, the gate,
+    // captivity and ownership must not change on screen before the approach.
+    if (old && next) {
+      if (beat.kind==="move" || beat.kind==="transfer") { old.place=next.place;old.room=next.room; }
+      const tag=tagKinds[beat.kind];
+      if(tag) old.tags=next.tags.includes(tag) ? [...new Set([...old.tags,tag])] : old.tags.filter(t=>t!==tag);
+      if(tag && ["wet","open","burning","quiet"].includes(tag)) frame.attachments=copy(after.attachments);
+      if(beat.kind==="friendly" && beat.target==="gary")frame.garyPermission=after.garyPermission;
+      if(beat.kind==="wet") { old.water=next.water; for(const t of frame.things) if(t.water!==undefined) t.water=after.things.find(n=>n.id===t.id)?.water; }
+      if(beat.kind==="damage" || beat.kind==="notice") frame.combat=copy(after.combat ?? frame.combat ?? undefined);
+    }
+    if(beat.kind==="craft" && next) {
+      const materials=proposal.effects.filter(e=>e.kind==="craft").flatMap(e=>e.materials);
+      const made=copy(next);made.place="player";made.room="party";
+      frame.things=frame.things.filter(t=>!materials.includes(t.id));frame.things.push(made);
+      emit({...beat,point:point("player"),text:`${made.name} made.`});
+      if(next.place!=="player") {
+        const recipient=find(next.place);
+        approach("player",recipient?.kind==="person" ? recipient.id : destinationLayout.pointFor(next.id),recipient?.kind==="person" ? "contact" : "object");
+        const from=point("player");made.place=next.place;made.room=next.room;
+        emit({kind:"transfer",target:made.id,name:made.name,text:beat.text,item:copy(made),from,point:point(made.id)});
+      }
+      continue;
+    }
+    if(!next && old && beat.kind==="notice") frame.things=frame.things.filter(t=>t.id!==old.id);
+    if(beat.kind==="report") frame.reports=copy(after.reports);
+    beat.point=find(beat.target) ? point(beat.target) : source ?? point("player");
+    emit(beat);
+  }
+  return {...raw,beats,positions:copy(frame.actors!)};
+}

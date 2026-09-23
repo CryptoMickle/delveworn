@@ -1,10 +1,11 @@
 /* Keep the hit target, name, health and fairy outside the acting transform.
    Feet are the pivot: ground characters lean and breathe instead of floating. */
-.actor,.body{display:block;width:100%;height:100%;aspect-ratio:inherit;pointer-events:none}
+.actor,.body,.facing{display:block;width:100%;height:100%;aspect-ratio:inherit;pointer-events:none}
 .actor{position:relative}
 .body{position:relative;transform-origin:50% 98%}
-.body>svg{display:block;width:100%;height:100%;overflow:visible}
-.body>svg[data-condition-art]{position:absolute;inset:0}
+.facing{position:relative}
+.facing>svg{display:block;width:100%;height:100%;overflow:visible}
+.facing>svg[data-condition-art]{position:absolute;inset:0}
 .shadow{position:absolute;left:18%;right:18%;bottom:-1%;height:6%;border-radius:50%;background:#05090575;filter:blur(2px)}
 .actor[data-character-motion=defeated] .body{opacity:.5;filter:grayscale(.8);transform:rotate(-12deg) scale(.85)}
 
@@ -20,7 +21,8 @@
   .actor[data-character-motion=distracted] .body{animation:listen 4.2s ease-in-out infinite}
   .actor[data-character-motion=fighting] .body{animation:guard 2.4s ease-in-out infinite}
   .actor[data-acting=speech]:not([data-character-motion=defeated]):not([data-character-motion=bound]):not([data-character-motion=walking]) .body{animation:speaking 1.6s ease-in-out infinite}
-  .actor[data-acting=damage] .body>svg:first-child{animation:hit .55s ease-in-out 2}
+  .actor[data-character-motion=walking]:not([data-character=player]) .body{animation:step .38s ease-in-out infinite}
+  .actor[data-acting=damage] .facing>svg:first-child{animation:hit .55s ease-in-out 2}
 }
 @keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025) rotate(.6deg)}}
 @keyframes guard{0%,100%{transform:rotate(-1deg)}25%{transform:rotate(2.5deg) scaleY(.96)}45%{transform:rotate(2.5deg)}65%{transform:rotate(-2deg) scaleY(.98)}80%{transform:rotate(-2deg)}}
@@ -32,3 +34,4 @@
 @keyframes listen{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(-4deg) scaleY(1.025)}}
 @keyframes speaking{0%,100%{transform:rotate(0)}35%{transform:rotate(1.4deg) scaleY(.98)}65%{transform:rotate(-.7deg) scaleY(1.015)}}
 @keyframes hit{0%,100%{filter:none}35%{filter:brightness(1.8) sepia(.8) saturate(2)}}
+@keyframes step{0%,100%{transform:rotate(-1.5deg) scaleY(.98)}50%{transform:rotate(1.5deg) translateY(-1.5%)}}

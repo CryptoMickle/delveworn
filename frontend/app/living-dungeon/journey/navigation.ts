@@ -13,18 +13,19 @@ export const validPoint = (p: unknown): p is Point => !!p && typeof p === "objec
 /** Modest perspective at the far wall keeps the full character inside the room. */
 export const floorScale = (p: Point) => Math.min(1, .6 + .4 * Math.max(0, p.top - FLOOR_BOUNDS.top) / 15);
 
-const distance = (a: Point, b: Point) => Math.hypot(a.left - b.left, (a.top - b.top) * .667);
+export const floorDistance = (a: Point, b: Point) => Math.hypot(a.left - b.left, (a.top - b.top) * .667);
+const distance = floorDistance;
 type Obstacle = { left: number; right: number; top: number; bottom: number };
 const contains = (b: Obstacle, p: Point) => p.left > b.left && p.left < b.right && p.top > b.top && p.top < b.bottom;
 
 /** Footprints on the floor, not the tall paintings above them. No visible grid. */
-export function walkRoute(world: World, target: Point, from?: Point): Point[] | null {
-  if (!validPoint(target) || world.won || world.things.find(t => t.id === "player")?.tags.includes("bound")) return null;
+export function walkRoute(world: World, target: Point, from?: Point, actor = "player"): Point[] | null {
+  if (!validPoint(target) || world.won || world.things.find(t => t.id === actor)?.tags.includes("bound")) return null;
   if (from && !validPoint(from)) return null;
-  const layout = roomLayout(world), start = from ?? layout.pointFor("player");
+  const layout = roomLayout(world), start = from ?? layout.pointFor(actor);
   if (distance(start, target) < 1) return null;
   const obstacles: Obstacle[] = [{ left: BENCH_POSITION.left - 18, right: BENCH_POSITION.left + 18, top: BENCH_POSITION.top - 15, bottom: BENCH_POSITION.top + 3 }];
-  for (const person of layout.people.filter(t => t.id !== "player")) {
+  for (const person of layout.people.filter(t => t.id !== actor)) {
     const p = layout.pointFor(person.id), radius = person.id === "echo" ? 8 : 5;
     obstacles.push({ left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 3 });
   }

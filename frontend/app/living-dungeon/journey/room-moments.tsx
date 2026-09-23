@@ -12,7 +12,8 @@ export function useRoomPlayback(moment: RoomTurn | null) {
   const update = (next: number, pause = paused) => { if (moment) setPlayback({ id: moment.id, index: next, paused: pause, replay }); };
   useEffect(() => {
     if (!moment || !beat || paused) return;
-    const timer = setTimeout(() => setPlayback({ id: moment.id, index: index + 1, paused: false, replay }), beatDuration(beat));
+    const duration = beat.route && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : beatDuration(beat);
+    const timer = setTimeout(() => setPlayback({ id: moment.id, index: index + 1, paused: false, replay }), duration);
     return () => clearTimeout(timer);
   }, [moment, beat, index, paused, replay]);
   return { beat, index, paused, key: `${moment?.id}:${index}:${replay}`, next: () => update(index + 1),
@@ -22,14 +23,14 @@ export function useRoomPlayback(moment: RoomTurn | null) {
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
 export function RoomMoment({ beat }: { beat: RoomBeat }) {
   const { point } = beat;
-  const textPoint = { left: `${clamp(point.left, 35, 65)}%`, top: `${clamp(point.top - (beat.kind === "speech" ? 48 : 30), 4, 28)}%` };
+  const textPoint = { left: `${clamp(point.left, 35, 65)}%`, top: `${beat.kind === "speech" ? clamp(point.top - 55, 4, 22) : clamp(point.top + 7, 10, 70)}%` };
   const motion = { left: `${point.left}%`, top: `${point.top - 5}%`, "--from-left": `${beat.from?.left ?? point.left}%`, "--from-top": `${(beat.from?.top ?? point.top) - 5}%` } as CSSProperties;
   return <div className={styles.roomMoment} aria-label="Room action" data-room-event={beat.kind}>
     {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{beat.name}</b><q>{beat.text}</q></div>
       : <>
         {beat.item && ["transfer", "craft"].includes(beat.kind) && <div className={styles.momentItem} style={motion}><LoosePropArt thing={beat.item} /></div>}
-        <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />
-        <div className={styles.momentLabel} style={textPoint}><b>{beat.name}</b><span>{beat.text}</span></div>
+        {beat.kind !== "approach" && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
+        <div className={styles.momentLabel} data-moving={beat.kind === "approach" || undefined} style={textPoint}><span>{beat.text}</span></div>
         {beat.kind === "wet" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m50 60-25-20m25 20 28-28m-28 28 7-41m-7 41-30 2m30-2 29 9" fill="none" stroke="#bbdce3" strokeWidth="4" strokeLinecap="round" /></svg>}
         {beat.kind === "damage" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m20 75 60-60M35 88 58 32" fill="none" stroke="#f0b392" strokeWidth="5" /></svg>}
       </>}
@@ -37,7 +38,7 @@ export function RoomMoment({ beat }: { beat: RoomBeat }) {
 }
 export function RoomMomentControls({ moment, playback }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback> }) {
   return <div className={styles.momentControls} aria-label="Room playback">
-    <span>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? `${playback.beat.name} speaks` : playback.beat.text}` : `Turn ${moment.turn} · Finished`}</span>
+    <span>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${playback.beat.name} speaks` : playback.beat.text}` : `Turn ${moment.turn} · Finished`}</span>
     <div>{playback.beat ? <><button onClick={playback.pause}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
   </div>;
 }

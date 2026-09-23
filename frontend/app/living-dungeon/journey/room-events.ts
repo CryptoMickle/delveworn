@@ -3,12 +3,14 @@ import { vitality } from "./combat";
 import { here, type Proposal, type Thing, type World } from "./engine";
 import { roomLayout, sceneLocation, shortName, type Point } from "./scene-layout";
 import { ROOMS } from "./rooms";
+import { walkDuration } from "./navigation";
 
 export type RoomBeat = {
-  kind: "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice";
+  kind: "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice";
   target: string; name: string; text: string; point: Point; from?: Point; item?: Thing;
+  route?: Point[]; frame?: World; face?: Record<string, Point>;
 };
-export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[] };
+export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[]; positions?: Record<string, Point> };
 export function roomTurn(before: World, proposal: Proposal, outcome: { world: World; changes: string[]; success: boolean }): RoomTurn {
   const after = outcome.world, oldLayout = roomLayout(before), layout = roomLayout(after), room = ROOMS[after.room];
   const beats: RoomBeat[] = [], visible = here(after), earlier = here(before);
@@ -25,6 +27,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     if (outcome.success) for (const e of proposal.effects) {
       const t = earlier.find(t => t.id === e.target);
       if (e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);
+      if (e.kind === "sound" && t && after.lastSound?.source === t.id && after.lastSound.turn === after.turn) add("sound",t.id,`${t.name} rings.`);
     }
     if (!outcome.success) add("miss", proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", "The attempt failed. Time still passed.");
     const targetOrder = [...new Set(proposal.effects.filter(e => e.kind !== "say").map(e => e.target))];
@@ -63,4 +66,4 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
   if (!beats.length) add("notice", "player", outcome.changes[0] ?? "One turn passes.");
   return { id: `${after.runId}:${after.turn}`, room: after.room, turn: after.turn, beats };
 }
-export const beatDuration = (beat: RoomBeat) => beat.kind === "speech" ? Math.min(9000, Math.max(3500, beat.text.length * 38)) : 1800;
+export const beatDuration = (beat: RoomBeat) => beat.route ? walkDuration(beat.route)+160 : beat.kind === "speech" ? Math.min(9000, Math.max(3500, beat.text.length * 38)) : 1800;

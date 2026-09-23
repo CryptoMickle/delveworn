@@ -1,0 +1,48 @@
+"use client";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
+import { CHARACTER_ART_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
+import { floorDistance, floorScale, walkDuration } from "./navigation";
+import type { Point } from "./scene-layout";
+import type { RoomBeat } from "./room-events";
+
+type Heading = {facing: Facing; orientation: Orientation};
+const initial: Heading = {facing:"right",orientation:"north"};
+function towards(from:Point,to:Point,previous:Heading): Heading {
+  const a={x:from.left,y:from.top},b={x:to.left,y:to.top};
+  return {facing:movementFacing(a,b,previous.facing),orientation:movementOrientation(a,b,previous.orientation)};
+}
+export function useActorMotion(beat: RoomBeat | null, key: string, paused: boolean, figures: RefObject<Map<string,HTMLButtonElement>>) {
+  const motion=useRef<Animation|null>(null), headings=useRef<Record<string,Heading>>({});
+  const [step,setStep]=useState<{key:string;heading:Heading;done:boolean}>({key:"",heading:initial,done:false});
+  const route=beat?.route, actor=route ? beat!.target : null;
+  useLayoutEffect(()=>{
+    if(!route || !actor) return;
+    const node=figures.current.get(actor);if(!node)return;
+    const lengths=[0];route.slice(1).forEach((p,i)=>lengths.push(lengths[i]+floorDistance(route[i],p)));
+    let heading=headings.current[actor] ?? initial;
+    const directions=route.slice(1).map((p,i)=>(heading=towards(route[i],p,heading)));
+    const offsets=lengths.map(n=>n/lengths.at(-1)!),duration=walkDuration(route),size=CHARACTER_ART_SCALE[actor as SceneCharacter];
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animation=node.animate(route.map((p,i)=>({left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...size,height:size.height*floorScale(p)}).width,zIndex:String(Math.round(p.top*10)),offset:offsets[i]})),{duration:reduced?1:duration,fill:"forwards",easing:"linear"});
+    motion.current=animation;
+    let raf=0,segment=-1;
+    const tick=()=>{
+      let next=0;const progress=Number(animation.currentTime ?? 0)/duration;
+      while(next<directions.length-1 && progress>=offsets[next+1])next++;
+      if(next!==segment){segment=next;headings.current[actor]=directions[next];setStep({key,heading:directions[next],done:false});}
+      raf=requestAnimationFrame(tick);
+    };
+    raf=requestAnimationFrame(tick);
+    animation.onfinish=()=>{cancelAnimationFrame(raf);headings.current[actor]=directions.at(-1)!;setStep({key,heading:directions.at(-1)!,done:true});};
+    return()=>{cancelAnimationFrame(raf);animation.onfinish=null;animation.cancel();if(motion.current===animation)motion.current=null;};
+  },[actor,route,key,figures]);
+  useLayoutEffect(()=>{if(motion.current && motion.current.playState!=="finished") {if(paused)motion.current.pause();else motion.current.play();}},[paused,key]);
+  const moving=actor && !(step.key===key && step.done) && !paused ? actor : null;
+  const headingFor=(id:string,point:Point): Heading => {
+    const previous=headings.current[id] ?? initial;
+    if(id===actor && route) return step.key===key ? step.heading : towards(route[0],route[1],previous);
+    return beat?.face?.[id] ? towards(point,beat.face[id],previous) : previous;
+  };
+  return {moving,headingFor};
+}

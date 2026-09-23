@@ -69,6 +69,7 @@ export function roomLayout(world: World) {
     if (point) { points.set(t.id, point); floorOccupied.push(bounds(point)); renderedFloor.push(t); }
   }
   if (world.navigation) points.set("player", world.navigation.point);
+  for (const person of people) if (world.actors?.[person.id]) points.set(person.id, world.actors[person.id]);
   const pointFor = (id: string, visited = new Set<string>()): Point => {
     const known = points.get(id); if (known) return known;
     if (visited.has(id)) return BENCH_POSITION;
@@ -95,6 +96,13 @@ export function sceneLocation(world: World, thing: Thing): string {
   const attached = world.attachments.find(a => a.material === thing.id);
   if (attached) return `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}`;
   if (thing.id === ROOMS[world.room].torch) return "Back wall";
+  const actual = world.actors?.[thing.id] ?? (thing.id === "player" ? world.navigation?.point : undefined);
+  if (thing.kind === "person" && actual) {
+    const layout = roomLayout(world);
+    const near = layout.people.filter(t => t.id !== thing.id).map(t => ({ person: t, gap: Math.hypot(actual.left-layout.pointFor(t.id).left,(actual.top-layout.pointFor(t.id).top)*.667) })).sort((a,b) => a.gap-b.gap)[0];
+    if (near?.gap <= 24) return near.person.id === "player" ? "Near you" : `Near ${shortName(near.person)}`;
+    return actual.top < 40 ? "Back of the room" : actual.top > 76 ? "Front of the room" : actual.left < 30 ? "Left side of the room" : actual.left > 70 ? "Right side of the room" : "Middle of the room";
+  }
   const locations: Record<string, string> = { entry: "Entrance", table: "Workspace", gate: "Exit", player: "Your satchel" };
   return locations[thing.place] ?? `Carried by ${world.things.find(t => t.id === thing.place)?.name ?? thing.place}`;
 }
