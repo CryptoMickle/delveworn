@@ -1,0 +1,112 @@
+✔ strike and miss show exact injury branches; preview never changes the room (4.249042ms)
+✔ guard blocks Gary and opens one subsequent attack; disarm reduces persistent retaliation (18.028ms)
+✔ walking cannot end a fight; retreat does, retaining wounds, gate and captive (23.644542ms)
+✔ yielded guards stop attacking and permit the key and gate, but do not free Milo automatically (24.682458ms)
+✔ creative distraction, restraints and persuasion remain effective during a fight (111.266708ms)
+✔ an attack breaks Gary's permission even on a miss; existing loan still has to be honoured (21.488792ms)
+✔ defeat ends attempts, movement and travel without clearing or rewriting the journal (32.459875ms)
+✔ unphysical combat batches, guaranteed attacks and absent targets are rejected; claims cannot set damage (5.057458ms)
+✔ a missed visible attack is reportable; only delivered combat reports teach Echo (31.821083ms)
+✔ subduing a witness stops undelivered reports; Echo does not yield and defending still carries risk (69.683083ms)
+✔ pre-combat saves retain their original structure, and AI sees accurate combat facts without mutation (28.863875ms)
+✔ writing directions are caught without banning real dialogue or altering historical replay (4.507416ms)
+✔ dialogue repair cannot change mechanics, consent or the player's speech (0.309042ms)
+✔ one bounded AI rewrite turns the reported bug into speech before preview, with no game mutation (39.856834ms)
+✔ bad or mechanically different rewrites remain unplayable and are not cached (15.41625ms)
+✔ the AI endpoint accepts a walking journal and sees the actual floor position without advancing time (5.630458ms)
+✔ Witness permission in dialogue cannot contradict the actual success branch or change saved history (34.198125ms)
+✔ walk close before either side speaks, in all four rooms, without changing the resolved rules (128.12375ms)
+✔ Kevin's handover happens closer than conversation, from his hands to the receiver (53.75375ms)
+✔ holding the Witness's hand brings the player into contact distance; shouting can stay distant (20.6065ms)
+✔ a bound captive stays still; rescue approaches them before showing release (19.5115ms)
+✔ a failed bargain never delivers a gift, but a failed attack still has approach and retaliation (15.212083ms)
+✔ watchers walk to a sound and back; the actual sound does not jump to follow them (10.680291ms)
+✔ Milo receives a gift in person and travels to the exit with the player (17.115416ms)
+✔ recorded positions preserve v1/v2 history, reload, and subsequent free walking (64.126583ms)
+✔ walking preserves old saves and all timers, records the real position and coalesces repeated steps (112.4425ms)
+✔ paths go around the workbench, reject walls and furniture, and exist in every room (64.967542ms)
+✔ free movement cannot release Milo, open a gate, leave a room or move a bound player (0.481333ms)
+✔ the open floor extends to the back and sides in every room without invalidating old saves (236.204583ms)
+✔ a changed destination routes from the visible position and keeps only the newest destination (1.955583ms)
+✔ later attempts retain or reset position correctly and the old sound stays at its origin (23.77375ms)
+✔ only committed dialogue appears; failed deals cannot speak or hand over the key (32.344083ms)
+✔ freeing Milo and opening the gate produce different visual events (2.852958ms)
+✔ a construction uses the real created object and remains at its actual location (2.27175ms)
+✔ failed attacks show real retaliation, never invented damage to the target (3.704583ms)
+✔ the room explains a gate that the guard closes again within the same turn (2.795417ms)
+✔ reports reflect actual queued and stopped states (10.656833ms)
+✔ water and extinguishing show only actual changes to the target (1.197708ms)
+✔ a person keeping quiet is not described as physically wrapped (0.743833ms)
+✔ Tilly speech uses the server credential and fixed character instructions, returning only private MP3 audio (39.340875ms)
+✔ a dedicated speech key takes precedence without changing the game AI key (1.5615ms)
+✔ bad requests, disabled voice and limits never reach the speech provider (5.646958ms)
+✔ provider errors, non-audio bodies and oversized audio expose no secrets or provider text (1.732125ms)
+✔ stalled upload, authorization and speech streams are bounded; cancellation stops reading (32.967333ms)
+✔ PCM reaches the caller before synthesis finishes, with no content-length or cache (1.720291ms)
+✔ cancelling streamed PCM aborts synthesis and stalled streams error instead of completing silently (33.046084ms)
+✔ dictation forwards bounded audio with server credentials and returns only editable text (77.44125ms)
+✔ cross-origin, disabled, unsupported, oversized and invalid recordings never call OpenAI (19.732917ms)
+✔ Safari MP4 and WebM recordings preserve the correct upload filename and type (17.993209ms)
+✔ provider limits and errors expose no credentials or raw provider response (8.942ms)
+✔ stalled upload and stalled provider body both stop within their time budget (24.641041ms)
+✔ minute throttling and shared capacity have different recovery messages (0.500541ms)
+✔ pitch and synthesis rate together match the selected nominal tempo (1.438042ms)
+✔ PCM handles arbitrary byte boundaries without changing voiced samples (25.30275ms)
+✔ long pauses shorten to 180ms and short pauses to 80ms, regardless of network chunking (7.533875ms)
+✔ clarifications ask for missing details without a turn-cost confirmation (1.454042ms)
+✔ outcomes are spoken naturally and never conceal a lost journey (0.6735ms)
+✖ a blocked action explains the obstacle rather than claiming success (9.366ms)
+✔ four rooms preserve real possessions, promises and construction through exact save replay and final escape (23.206584ms)
+✔ travel needs a real adjacent open passage and freed Milo; positioning alone never leaves the room (4.099708ms)
+✔ left-behind items are inaccessible but survive backtracking; containers do not refill (6.187083ms)
+✔ wrapped possessions travel together and cannot be used twice or detached from another room (4.908458ms)
+✔ Gary's long promise follows the party and a later fire breaches it without erasing earlier kept terms (8.951792ms)
+✔ visible reports arrive after two actual turns; closing the conduit stops pending but never delivered reports (8.715792ms)
+✔ construction reports create a concrete Echo countermeasure only after delivery, including across travel (6.572167ms)
+✔ darkness hides construction from the witness (6.1445ms)
+✔ the witness sees the actual order within one attempt, including earlier darkness and distraction (8.186667ms)
+✔ a failed action cannot create a report or consume a resource, but time still passes (6.961292ms)
+✔ AI gets only present things plus real persistent context and cannot mutate the submitted save (30.30175ms)
+✔ the new API rejects an AI action against an absent person instead of returning a playable proposal (4.082041ms)
+✔ incomplete provider replies remain unplayable and have a safe diagnostic without exposing provider content (2.874209ms)
+✔ AI cannot reoffer existing active terms or negotiate with Gary from a later room (9.073208ms)
+✔ the request contract normalizes prose and rejects unsupported or excessive input (2.611792ms)
+✔ the OpenAI request is stateless, tool-free, and constrained to eligible enum values (21.424583ms)
+✔ disabled or unconfigured AI returns the deterministic menu fallback without calling a provider (0.241583ms)
+✔ provider authorization fails closed before any paid model call (7.945333ms)
+✔ AI rate limits are isolated per address, globally capped, and unavailable without production storage (3.128292ms)
+✔ timeouts, provider limits, and malformed model output each produce a stable fallback (12.613833ms)
+✔ the route enforces same-origin JSON and never echoes raw player prose (9.312791ms)
+✔ voice and transcription have separate address allowances but retain the shared global cap (0.991167ms)
+✔ one hundred spoken turns fit separate channel budgets and saturation reports its real scope (7.637208ms)
+ℹ tests 81
+ℹ suites 0
+ℹ pass 80
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 792.009417
+
+✖ failing tests:
+
+test at tests/journey-voice-audio.test.ts:2:4586
+✖ a blocked action explains the obstacle rather than claiming success (9.366ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /bound|chain/i. Input:
+  
+  'One thing to work out. Milo Wrongturn must be freed before moving.'
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-voice-audio.test.ts:43:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'One thing to work out. Milo Wrongturn must be freed before moving.',
+    expected: /bound|chain/i,
+    operator: 'match',
+    diff: 'simple'
+  }

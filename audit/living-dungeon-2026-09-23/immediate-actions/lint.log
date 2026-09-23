@@ -1,0 +1,35 @@
+
+/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/app/living-dungeon/journey/client.tsx
+  89:5  error  Error: Cannot access variable before it is declared
+
+`act` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/app/living-dungeon/journey/client.tsx:89:5
+  87 |     if (!save || !world || conflict || journeyLost(world)) return;
+  88 |     closeVoice(); dictation.cancel(); stop(""); setResult([]);
+> 89 |     act({ proposal: combatProposal(kind, target), snapshot: binding(save) });
+     |     ^^^ `act` accessed before it is declared
+  90 |   }
+  91 |   function beginDictation() { closeVoice(); void dictation.start(); }
+  92 |
+
+/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/app/living-dungeon/journey/client.tsx:171:3
+  169 |     return () => document.removeEventListener("visibilitychange", hide);
+  170 |   }, []);
+> 171 |   function act(action: Reviewed) {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 172 |     // Consume the matching snapshot once, including for async AI replies. A late
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 173 |     // reply, double tap or another tab cannot repeat an already committed turn.
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 191 |     } catch (error) { setMessage(error instanceof Error ? error.message : "That attempt is no longer possible."); setReview(null); }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 192 |   }
+      | ^^^^ `act` is declared here
+  193 |   function prepareTravel(destination: number) {
+  194 |     if (!world || !save || conflict) return;
+  195 |     closeVoice(); dictation.cancel(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); act({ proposal: travelProposal(world, destination), snapshot: binding(save) });  react-hooks/immutability
+
+✖ 1 problem (1 error, 0 warnings)
+

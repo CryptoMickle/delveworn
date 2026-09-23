@@ -163,3 +163,11 @@ Vakter går til lydkilder og tilbake, frigjøring skjer først etter tilnærming
 V1/V2-lagringer beholdes. Nye handlinger registrerer visuelle sluttposisjoner i V3, slik at videreutvikling av ruter ikke flytter figurer i gamle oppføringer. Dette endrer ikke historiske spillutfall. NPC-gange bruker eksisterende figurgrafikk med lett bevegelse; egne grep-/håndanimasjoner inngår ikke ennå.
 
 81 enhetstester, 64 unike lokale nettlesertilfeller på desktop/iPhone WebKit, typekontroll, ESLint og produksjonsbygg bestått. Ekte AI med V3-journal kontrollert i en syntetisk Kevin-runde. Publisert fra `6ea8c14` og kontrollert med 12 offentlige samhandlingstilfeller. Bevis: [samhandling og nærhet](audit/living-dungeon-2026-09-23/interaction-staging/README.md).
+
+### Send handlingen, se resultatet — publisert 23. september
+
+Den aktive ekspedisjonen og læringsmodusen utfører nå et gyldig forslag direkte når spilleren sender handlingen. Den ekstra «Try it · 1 turn»-bekreftelsen er fjernet. «Try this» sender skrevet tekst; «Send to Tilly» sender tale. Tilly leser det faktiske utfallet og rommet reagerer, mens turtelleren øker. Direkte kampvalg og reise mellom rom følger samme flyt.
+
+Vanlig diktasjon er fortsatt et redigerbart utkast. Avklaringer, ugyldige forslag og mislykkede API-forespørsler bruker ingen tur. Doble innsendinger og avbrutte eller utdaterte svar kan ikke gjenta handlingen. Eksisterende spillregler, lagringsversjoner og historikk er beholdt; vanlige risikable forsøk bruker fortsatt én tur også ved nederlag.
+
+81 enhetstester, 114 lokale nettlesertilfeller på desktop/iPhone WebKit, typekontroll, ESLint og produksjonsbygg bestått. Kilde `c95da1c`. Publisering og offentlige kontrollbevis: [direkte handlinger](audit/living-dungeon-2026-09-23/immediate-actions/README.md).
