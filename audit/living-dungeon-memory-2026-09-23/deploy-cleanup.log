@@ -1,0 +1,5 @@
+Vercel CLI 59.23.2 (Node.js 24.19.0)
+The project frontend will be removed permanently.
+It will also delete everything under the project including deployments.
+? Are you sure? (y/N)[23G[2K[G? Are you sure? (y/N) y[24G[2K[G? Are you sure? yes[20G
+[?25h> Success! Project frontend removed [783ms]

@@ -6,7 +6,7 @@ Dato: 23. september 2026. Vurdert kildekode: `2db9e13`, med siste spillendring `
 
 Første utviklingspakke er implementert i `46cb999`: samtaleråd hentes fra journalen etter reload, minneadministrasjon bevarer utkast, inspeksjon avbryter ikke sendte stemmehandlinger, journalen valideres før overskriving, og avbrudd omfatter autorisering og provider. Pause/fartsbytte og synlig nytt lydforsøk er også rettet. Publiseringsstatus og kontrollbevis står i [leveranserapporten](audit/living-dungeon-continuity-2026-09-23/REPORT.md).
 
-Dette dekker F01, F02, F04, F05, F10 og F11 innenfor avgrensningene i rapporten. Hele A er **ikke** ferdig: et robust skille mellom varige hendelser og NPC-utsagn (F06), lengre samtalehistorikk og en fortsettelsesmekanisme utover journalgrensen gjenstår. Regelversjonering og de konkrete funnene i F03/F07/F08/F09 er nå fulgt opp i pakke 2 under; faktaminne gjenstår. Funnene under beskriver den opprinnelige gjennomgangen, før denne rettelsen.
+Dette dekker F01, F02, F04, F05, F10 og F11 innenfor avgrensningene i rapporten. Hele A er **ikke** ferdig: en mer omfattende samtalehistorikk og en fortsettelsesmekanisme utover journalgrensen gjenstår. Regelversjonering og F03/F07/F08/F09 er fulgt opp i pakke 2; skillet mellom faktiske hendelser og utsagn (F06) er fulgt opp i pakke 3. Funnene under beskriver den opprinnelige gjennomgangen, før denne rettelsen.
 
 ## Gjennomføring – verdensregler, andre pakke
 
@@ -14,7 +14,15 @@ Publisert på delveworn.app med `0c68cd9` + `81f5131`: F03 (verktøyfrigjøring 
 
 Nye reiser bruker v5. En aktiv v4-reise får et lagret skille etter sine eksisterende hendelser; historien gjenspilles med v4 og kun fortsettelsen får v5. Innlasting alene skriver ikke til lagringen. Ni historiske journaler fra v1–v4 har identiske verdensresultater som før endringen. Eldre avsluttede reiser oppgraderes ikke. Eventuell opprydding i en allerede dobbeltbrukt snor, forkledning uten klær eller et gjenlånt verktøy forklares i journalen.
 
-Dette er en konkret feilrettingspakke fra B, ikke hele den videre sosiale/fysiske modellen. Avstandsbasert mekanikk, eksplisitt ettergivelse av lån/gaveavtaler og varig hendelsesminne er fortsatt planlagt. Marin og direkte utførelse uten ekstra turbekreftelser er videreført.
+Dette er en konkret feilrettingspakke fra B, ikke hele den videre sosiale/fysiske modellen. Avstandsbasert mekanikk og eksplisitt ettergivelse av lån/gaveavtaler er fortsatt planlagt. Varig hendelsesminne er fulgt opp i pakke 3. Marin og direkte utførelse uten ekstra turbekreftelser er videreført.
+
+## Gjennomføring – Tillys faktaminne, tredje pakke
+
+Publisert på delveworn.app med `011a99c`: F06 og det første hendelsesgrunnlaget i D. Tillys minner rekonstrueres fra faktisk utførte steg og tilstandsendringer i den validerte journalen. Redning, overlevering, bygging, løfter, rapporter og kamp holdes adskilt fra NPC-utsagn, Tillys råd og spillerens redigerbare preferanser. Et avbrutt forløp får bare minnene for stegene som faktisk skjedde. En senere retur sletter ikke et tidligere avtalebrudd.
+
+Viktige milepæler beholdes selv etter over 100 små handlinger; relevante eldre utsagn kan hentes frem separat. Journalen har egne seksjoner for viktige hendelser, siste utfall og ord/råd. Samme grunnlag brukes av AI, uten den gamle blandede «facts»-listen og uten dobbeltkopi av verdensdata. Ingen ny lagringsversjon eller endrede spillregler kreves; ni historiske verdener har identiske hasher. Kontrollbevis og endelig publiseringsstatus står i [minnerapporten](audit/living-dungeon-memory-2026-09-23/REPORT.md).
+
+Dette er ikke hele D. NPC-ene har ikke fått en komplett individuell kunnskapsmodell, replikker er fortsatt fri AI-tekst, og semantisk uthenting er foreløpig avgrenset søk etter ord/person/ting. Varige fakta gir grunnlag for bedre samtaler, men full forståelse av alle parafraser er ikke garantert.
 
 ## Anbefaling
 
@@ -216,6 +224,6 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Bygg **«Tilly husker hva som faktisk skjedde»**: F06 og hendelsesgrunnlaget i D. Redningen av Milo, utførte overleveringer og avtalebrudd skal huskes som hendelser, mens en NPC-replikk lagres som et utsagn. Viktige hendelser skal overleve 100 mindre handlinger. Knytt minnet til journalens faktiske utfall og kontroller at dette ikke endrer tidligere reiser.
+Fortsett med **rommet som tydelig hovedopplevelse**, resten av C: navn som følger figurene, synlige snorer og materialbruk, oppdagbare løse ting og liggende mobilvisning. Start med F12/F13: tauet til bjellen og bindinger skal synes der tingene faktisk befinner seg, navnet skal følge riktig figur, og løse materialer må kunne oppdages fra rommet.
 
-Ta deretter resten av C: navn som følger figurene, synlige snorer og materialbruk, liggende mobilvisning, og opplæring som viser dagens frie spill. Funnlisten over beskriver opprinnelig gjennomgang; gjennomføringsavsnittene øverst angir hva som faktisk er levert.
+Deretter oppdateres opplæring og inngangstekst til dagens frie spill (F15), og D/E/F kan utvides med konkrete NPC-motiver og avstand før handling. F06 er levert som faktaminne; full NPC-kunnskap, semantisk kontroll av replikker og alle senere pakker er fortsatt videre arbeid. Funnlisten over beskriver opprinnelig gjennomgang; gjennomføringsavsnittene øverst angir hva som faktisk er levert.

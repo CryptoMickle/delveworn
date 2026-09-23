@@ -1,0 +1,26 @@
+[
+  {
+    "case": "rememberedRescue",
+    "entries": 114,
+    "replayMs": 113,
+    "beforeBytes": 10629,
+    "afterBytes": 8116,
+    "events": 119
+  },
+  {
+    "case": "claimedGift",
+    "entries": 113,
+    "replayMs": 112,
+    "beforeBytes": 10395,
+    "afterBytes": 6440,
+    "events": 112
+  },
+  {
+    "case": "rememberedLoan",
+    "entries": 117,
+    "replayMs": 122,
+    "beforeBytes": 11454,
+    "afterBytes": 9476,
+    "events": 122
+  }
+]

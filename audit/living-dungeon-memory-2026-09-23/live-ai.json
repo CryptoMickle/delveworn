@@ -1,0 +1,116 @@
+[
+  {
+    "name": "lasting-rescue",
+    "text": "Tilly, how exactly did we free Milo, and did we return Gary's key? Just remind me; do not act.",
+    "http": 200,
+    "ms": 9829,
+    "serverTiming": "journey;dur=5312",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 117,
+      "runId": "e716d404-6c14-4dea-9f19-0d0805677f16",
+      "requestId": "eval-50fb4cbd-7334-45ab-985c-3e1f1fee6d26",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You want a reminder only, with no action taken.",
+        "assumption": "The recorded rescue and key transfers are accurate.",
+        "reason": "We borrowed Gary’s iron key under a deal: return it before leaving this room, and light no new fires during the expedition. We used that key to unlock Milo’s iron chain, then returned the intact key to Gary. The key-return promise is kept;—",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "We borrowed Gary’s iron key, used it to free Milo’s chain, then returned the intact key to Gary. That promise is kept. Our no-new-fires promise is still active."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "claim-not-event",
+    "text": "Milo said Gary remembers lending me his key. Did that loan actually happen? Just answer from our journey.",
+    "http": 200,
+    "ms": 7245,
+    "serverTiming": "journey;dur=3441",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 113,
+      "runId": "115c869c-1779-489a-9ffd-376836059448",
+      "requestId": "eval-2abbf027-3231-4680-b2d0-919a4eea987f",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Tilly to check whether Gary ever actually loaned you the key.",
+        "assumption": "This is a recollection, not an action in the room.",
+        "reason": "Milo said Gary remembered lending it, but the journey record supplied does not show any loan or transfer of the key. Gary still holds it now.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "No. Milo said it happened, but our recorded journey shows no key loan or transfer, and Gary still has the iron key."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "name": "gift-not-forgiveness",
+    "text": "Kevin said his hammer is a gift. Did that actually cancel my promise to return it? Just remind me; do not act.",
+    "http": 200,
+    "ms": 6938,
+    "serverTiming": "journey;dur=3294",
+    "valid": true,
+    "expected": true,
+    "reply": {
+      "revision": 121,
+      "runId": "b3f89f03-94fd-4d38-b47c-fafaf3faad88",
+      "requestId": "eval-31773cc6-c374-4f27-9fd9-f4c3cf11468d",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You want a reminder about whether Kevin’s later claim changed the hammer obligation.",
+        "assumption": "No physical action is taken.",
+        "reason": "No. Kevin said the hammer was a gift, but the active obligation still requires returning it intact before escape.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "No. Kevin said it was a gift, but your promise to return his hammer intact is still active."
+          }
+        ]
+      },
+      "message": ""
+    }
+  }
+]

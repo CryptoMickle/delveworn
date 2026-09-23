@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:10287) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-living-world.spec.ts:12:5 › a new journey uses the repaired ramp, keeps a preference and visibly completes all four rooms (4.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-living-world.spec.ts:28:5 › selection and unresolved questions follow a short answer, with no turn until it is clear (813ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-living-world.spec.ts:35:5 › walking while Tilly thinks retains and executes the pending idea exactly once (716ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-memory.spec.ts:18:5 › the journal retains the rescue after many moves and a preference correction, then recalls it after reload (2.4s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-memory.spec.ts:44:5 › an unsupported old claim appears under words, never under important events (1.1s)
+(node:10313) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-living-world.spec.ts:12:5 › a new journey uses the repaired ramp, keeps a preference and visibly completes all four rooms (4.9s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-living-world.spec.ts:28:5 › selection and unresolved questions follow a short answer, with no turn until it is clear (1.5s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-living-world.spec.ts:35:5 › walking while Tilly thinks retains and executes the pending idea exactly once (1.2s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-memory.spec.ts:18:5 › the journal retains the rescue after many moves and a preference correction, then recalls it after reload (3.0s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-memory.spec.ts:44:5 › an unsupported old claim appears under words, never under important events (1.4s)
+
+  10 passed (23.0s)
