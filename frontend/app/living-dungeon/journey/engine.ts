@@ -12,7 +12,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number };
-export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -46,7 +46,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -207,7 +207,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
   const get = (id: string) => getHere(next, id);
   const gary = next.things.find(t => t.id === "gary")!;
   validateCombat(world, proposal);
-  if (world.living && proposal.effects.some(e=>e.kind==="remember"||e.kind==="forget") && (proposal.risk!=="safe" || proposal.agreements.length || !proposal.effects.every(e=>e.kind==="remember"||e.kind==="forget"))) throw new Error("Keep a preference update separate from actions in the room. Remembering costs no turn.");
+  if (world.living && proposal.effects.some(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect") && (proposal.risk!=="safe" || proposal.agreements.length || !proposal.effects.every(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect"))) throw new Error("Keep a preference update separate from actions in the room. Remembering costs no turn.");
   if (proposal.effects.some(e => e.kind === "travel")) return travel(world, proposal);
   provoke(next, proposal, changes);
   if (proposal.garyDecision !== "none" && world.room !== 0) throw new Error("Gary is in the Watch Room. You cannot negotiate with him from here.");
@@ -507,7 +507,7 @@ export function aiContext(world: World) {
 /** Each physical step takes time. One conversational exchange is one step.
  * Successful earlier steps persist when a later step encounters a complication. */
 function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolution {
-  const notesOnly=p.effects.every(e=>e.kind==="remember"||e.kind==="forget");
+  const notesOnly=p.effects.every(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect");
   if(notesOnly){const r=applyEffects(world,p);return {...r,success:true};}
   const units: Effect[][]=[];
   const ordered=[...p.effects.filter(e=>e.kind!=="say"),...p.effects.filter(e=>e.kind==="say")];

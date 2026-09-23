@@ -13,7 +13,7 @@ export type LivingState = {
   debts: { id: string; person: string; condition: "return-item" | "bring-item" | "no-fire" | "spare"; item: string; status: "active" | "kept" | "broken"; text: string }[];
   trust: Record<string, number>; rested: boolean; opening: string | null;
 };
-export const livingKinds = ["connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest"] as const;
+export const livingKinds = ["connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect"] as const;
 export const newLiving = (): LivingState => ({ suspicion:[0,0,0,0],notes:[],facts:[],links:[],functions:{},debts:[],trust:{},rested:false,opening:null });
 export function beginLiving(w: World): World {
   w.living = newLiving();
@@ -74,6 +74,10 @@ export function afterLivingEffect(before:World,next:World,e:Effect,changes:strin
 export function applyLivingEffect(w:World,e:Effect,p:Proposal,changes:string[]):boolean {
   if(!(livingKinds as readonly string[]).includes(e.kind))return false;
   const l=w.living;if(!l)throw new Error("This action is available in a new Living Dungeon journey.");
+  if(e.kind==="reflect") {
+    if(!e.text.trim()||e.text.length>240)throw new Error("Tilly needs one short, grounded reply.");
+    changes.push(`Tilly: “${e.text.trim()}”`);return true;
+  }
   if(e.kind==="remember") {
     if(!e.text.trim()||e.text.length>240)throw new Error("Tell Tilly one short preference or correction to remember.");
     if(l.notes.length>=40)throw new Error("Tilly has 40 notes. Forget or correct an old note first.");
@@ -109,7 +113,8 @@ export function applyLivingEffect(w:World,e:Effect,p:Proposal,changes:string[]):
       changes.push(`${material.name} forms a repaired ramp. The onward route is open.`);
     } else {
       if(!material.tags.includes("flexible")||p.risk!=="bold")throw new Error("A climb needs a flexible safety line and is a bold attempt. Repairing the ramp is safer.");
-      l.links.push({material:material.id,target:target.id,kind:"tether"});changes.push(`${material.name} secures a climbing route for you and Milo.`);
+      material.place="gate";material.room=w.room;
+      l.links.push({material:material.id,target:target.id,kind:"tether"});changes.push(`${material.name} secures a climbing route for you and Milo. The line stays fastened here.`);
     }
     target.tags=target.tags.filter(t=>t!=="broken");target.tags.push("open");return true;
   }

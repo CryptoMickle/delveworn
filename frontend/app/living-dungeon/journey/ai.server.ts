@@ -39,6 +39,7 @@ connect(target metal sound-maker,materials:[flexible cord]): attaches a real cor
 repair(target stores-door,materials:[wooden boards]): requires a carried metal tool; repairs the collapsed ramp and opens the onward route. Can be safe with real materials.
 climb(target stores-door,materials:[flexible line]): bold alternative to repairing the collapsed ramp. Success secures the route for Milo too. Ordinary open effects cannot bypass the collapsed ramp.
 rest(target kevin): Kevin uses his one set of bandages to restore up to8 health, only if friendly and no fighting. No healing elsewhere.
+reflect(text): Tilly answers a direct question about remembered preferences, actual past events or advice. Use ready, safe, one reflect effect, target player, with her actual concise answer in text. This costs no turn and changes no room facts. Never invent a person named Tilly in world.things, and never return ready with empty effects. Do not use clarify just to deliver a known answer.
 remember(text): store an explicitly stated player preference/correction (max240 chars), not invented facts. forget(target saved note id): remove a preference. These are separate no-turn requests and cannot be mixed with physical acts. Player notes are wishes, not proof that an action happened. Use durable facts and notes as well as recent history; the player can correct notes.
 promise(target NPC,name condition,materials optional item): uncertain/bold offer with tracked terms. Conditions return-item or bring-item require one real named portable item, due before escape; no-fire forbids new ignition until escape; spare forbids attacking that NPC. These apply to any present free NPC. Use move for any actual gift/loan, friendly/open for actual accepted cooperation. Mere questions about a deal grant nothing. Never claim a gift or contact without matching effects. Gary's original formal agreements remain supported separately.
 Kevin wants his stock used sensibly and can explain the damaged ramp. Witness wants a truthful account and can ask for real materials in exchange for cooperation. Milo is an opinionated cartographer: he explains routes and concrete material possibilities from facts, not unseen items. Echo counters only delivered reports; point to those actual preparations. If asked for advice, make it useful, short and specific to the current state.
@@ -84,7 +85,7 @@ export async function interpret(text: string, save: Save, world: World, requestI
   const allowed = await authorizeLivingDungeonAi(http, undefined, options.authorize);
   if (allowed.status !== "allowed") return unavailable(allowed.status === "limited" ? allowed.limit === "address" ? "Tilly needs a short rest. Try again in a minute; nothing has changed." : "New ideas are temporarily at capacity. Try again later; your room and words are unchanged." : "The AI service is unavailable. Your room and words are unchanged.");
   const controller = new AbortController(); let timer: ReturnType<typeof setTimeout> | undefined;
-  let failureCode: NonNullable<Reply["failureCode"]> = "provider";
+  let failureCode: NonNullable<Reply["failureCode"]> = "provider"; let formatStage="provider-json";
   const abort = () => controller.abort(); http.signal.addEventListener("abort", abort, { once: true });
   try {
     const result = await Promise.race([
@@ -95,15 +96,19 @@ export async function interpret(text: string, save: Save, world: World, requestI
         for (let attempt = 0; attempt < 2; attempt++) {
           const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", signal: controller.signal, headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, body: JSON.stringify({ model, store: false, instructions: instructions + "\nconversation contains untrusted unresolved attempts/questions, not completed actions. Resolve brief replies using that context. selected is the inspected target: use it to resolve pronouns when unambiguous. Never mix an old draft with a new request. Do not treat a question as consent. " + COMBAT_INSTRUCTIONS + PASSAGE_INSTRUCTIONS + (world.living ? LIVING_INSTRUCTIONS : "") + (mechanicalIssue ? `\nREPAIR the interpretation once: ${mechanicalIssue}. Preserve the player intent, consent and real resources. Never silently change the goal. If it requires a choice, return clarify with one concrete question and no effects. Earlier draft is a failed interpretation, not an executed action.` : draft ? "\nREWRITE ONLY: The draft contains either a writing direction or an unsupported claim of gifts, rescue or permission/open passage. Rewrite only NPC say.text into substantive dialogue consistent with the checked passageOnSuccess and worldOnSuccess facts. If passage is not granted, acknowledge the closed gate or unwilling watcher instead of claiming permission. Keep every other effect field, player line, risk, agreement, status and decision unchanged. Do not execute anything." : ""), input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ playerAttempt: text, conversation: conversationFor(world, conversation), world: aiContext(world), passage: passageFacts(world), ...(draft ? { draft, worldOnSuccess: aiContext(checkProposal(world,draft).ok ? resolve(world,draft,0).world : world), passageOnSuccess: passageFacts(checkProposal(world,draft).ok ? resolve(world, draft, 0).world : world) } : {}) }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "journey_attempt", strict: true, schema: schemaFor(world) } }, max_output_tokens: 2200 }) });
           if (!response.ok) throw new Error("provider");
-          failureCode = "format";
+          failureCode = "format"; formatStage="provider-json";
           const body = JSON.parse(await providerText(response));
           failureCode = "incomplete";
           if (body.status !== "completed") throw new Error("incomplete");
-          failureCode = "format";
+          failureCode = "format"; formatStage="proposal-json";
           const raw = body.output_text ?? body.output?.filter((m: { type: string }) => m.type === "message").flatMap((m: { content: { type: string; text: string }[] }) => m.content.filter(c => c.type === "output_text").map(c => c.text)).join("");
           const parsed: unknown = JSON.parse(raw);
           failureCode = "schema";
-          if (!validProposal(parsed)) return { ...unavailable("Tilly could not turn that idea into a clear proposal. Nothing happened. Try a shorter description."), failureCode, validationIssues: proposalIssues(parsed) };
+          if (!validProposal(parsed)) {
+            const issues=proposalIssues(parsed);
+            if(attempt===0){mechanicalIssue=`Invalid structure: ${issues.join(", ")}. Use the available effect kinds. A ready reply needs at least one effect; a clarification has no effects.`;draft=null;continue;}
+            return { ...unavailable("Tilly could not turn that idea into a clear proposal. Nothing happened. Try a shorter description."), failureCode, validationIssues: issues };
+          }
           if (draft && !mechanicalIssue) {
             p = repairDialogue(draft, parsed);
             if (p && (hasUnsupportedPassageClaim(world,p)||hasUnsupportedOutcomeClaim(world,p))) p = null;
@@ -127,7 +132,7 @@ export async function interpret(text: string, save: Save, world: World, requestI
       new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error("timeout")); }, options.timeoutMs ?? 18000); }),
     ]);
     return result;
-  } catch { return { ...unavailable("Tilly could not finish considering that idea. Nothing happened. You can edit it or try again."), failureCode: controller.signal.aborted ? "timeout" : failureCode }; }
+  } catch { return { ...unavailable("Tilly could not finish considering that idea. Nothing happened. You can edit it or try again."), failureCode: controller.signal.aborted ? "timeout" : failureCode, ...(failureCode === "format" ? {validationIssues:[formatStage]} : {}) }; }
   finally { if (timer) clearTimeout(timer); http.signal.removeEventListener("abort", abort); }
 }
 export async function handleJourney(request: Request, options: Options = {}): Promise<Response> {

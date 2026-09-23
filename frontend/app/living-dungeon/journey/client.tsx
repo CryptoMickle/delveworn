@@ -146,7 +146,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
       const staged = stageRoomTurn(now, action.proposal, outcome);
       const next: Save = { ...latest, version: latest.version === 4 ? 4 : 3, entries: [...latest.entries, { proposal: action.proposal, roll, scene: staged.positions! }] };
       if (!persist(next)) return;
-      const lines = [outcome.success ? (isConversation(action.proposal) ? "You talked." : "It worked.") : now.living ? "The plan was interrupted." : "It did not work this time.", ...outcome.changes];
+      const lines = [outcome.success ? (action.proposal.effects.every(e=>e.kind==="reflect") ? "Tilly replies." : isConversation(action.proposal) ? "You talked." : "It worked.") : now.living ? "The plan was interrupted." : "It did not work this time.", ...outcome.changes];
       setResult(lines);
       const stagedId = `${staged.id}:${latest.entries.length}`;
       setMoment({...staged,id:stagedId});

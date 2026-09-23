@@ -64,6 +64,7 @@ test("Kevin’s room has two mechanically different crossing solutions",()=>{
  let climb=stores();climb.things.find(t=>t.id==="rope")!.room="party";climb.things.find(t=>t.id==="rope")!.place="player";
  climb=step(climb,[effect({kind:"climb",target:"stores-door",materials:["rope"]})],"bold").world;
  assert.ok(climb.living!.links.some(a=>a.material==="rope"));assert.ok(checkProposal(climb,travelProposal(climb,2)).ok);
+ assert.equal(climb.things.find(t=>t.id==="rope")!.place,"gate");assert.equal(climb.things.find(t=>t.id==="rope")!.room,1);
 });
 test("Kevin can heal wounds once, and promises with NPCs have actual consequences",()=>{
  let w=stores();w.combat={health:{player:10},engaged:[],disarmed:[],surrendered:[],openingTurn:null};
@@ -162,4 +163,49 @@ test("long journals compress without losing an action, location, preference or o
  assert.equal(restoreSave(save)!.turn,220);assert.equal(restoreSave(save)!.living!.notes[0].text,"Avoid fire.");
  const corrupt=JSON.parse(JSON.stringify(save));corrupt.archive.events[0][2][0]=999999;assert.equal(restoreSave(corrupt),null);
  assert.equal(restoreSave({...save,version:3}),null,"historical rules never accept a new archive");
+});
+
+test("an aggressive four-room route can win using disarm and Kevin's limited help",()=>{
+ let w=fresh();
+ const attack=(target:string)=>{w=step(w,[effect({kind:"strike",target})],"bold").world;};
+ attack("gary");attack("gary");
+ w=step(w,[move("key","player"),tag("milo","bound",false),tag("door","open")]).world;
+ w=resolve(w,travelProposal(w,1),0).world;
+ w=step(w,[effect({kind:"rest",target:"kevin"}),move("hammer","player"),effect({kind:"repair",target:"stores-door",materials:["stores-boards"]})]).world;
+ w=resolve(w,travelProposal(w,2),0).world;
+ attack("witness");attack("witness");w=step(w,[tag("archive-door","open")]).world;
+ w=resolve(w,travelProposal(w,3),0).world;
+ w=step(w,[effect({kind:"disarm",target:"echo"})],"uncertain").world;
+ for(let i=0;i<4;i++)attack("echo");
+ w=step(w,[tag("echo-door","open")]).world;
+ w=resolve(w,travelProposal(w,4),0).world;
+ assert.equal(w.won,true);assert.ok(w.combat!.health.player>0);assert.equal(w.living!.rested,true);
+});
+
+test("a resourceful route can rescue Milo, climb the ramp and stop reports without combat",()=>{
+ let w=fresh();
+ w=step(w,[effect({kind:"connect",target:"bell",materials:["rope"]})]).world;
+ w=step(w,[effect({kind:"trigger",target:"bell"})],"uncertain").world;
+ w=step(w,[move("key","player"),tag("milo","bound",false)],"bold").world;
+ w=step(w,[effect({kind:"detach",target:"rope"}),move("rope","player")]).world;
+ w=step(w,[tag("door","open")],"bold").world;
+ w=resolve(w,travelProposal(w,1),0).world;
+ w=step(w,[effect({kind:"climb",target:"stores-door",materials:["rope"]})],"bold").world;
+ w=resolve(w,travelProposal(w,2),0).world;
+ w=step(w,[tag("conduit","open",false)]).world;
+ w=step(w,[tag("archive-door","open")],"bold").world;
+ w=resolve(w,travelProposal(w,3),0).world;
+ w=step(w,[tag("echo-door","open")],"bold").world;
+ w=resolve(w,travelProposal(w,4),0).world;
+ assert.equal(w.won,true);assert.equal(w.combat,undefined);assert.ok(w.reports.every(r=>r.status!=="sent"));
+});
+
+test("Tilly can recall a lasting preference without speaking through an NPC or spending a turn",async()=>{
+ const {roomTurn}=await import('../app/living-dungeon/journey/room-events');
+ let w=step(fresh(),[effect({kind:'remember',text:'Avoid fire. Spare guards.'})]).world;
+ for(let i=0;i<31;i++)w=step(w,[effect({target:'milo',text:'Check the map.'})]).world;
+ const p=proposal([effect({kind:'reflect',target:'player',text:'You prefer avoiding fire and sparing guards.'})]);
+ const r=resolve(w,p,0);assert.equal(r.world.turn,31);assert.deepEqual(r.world,w);
+ const beat=roomTurn(w,p,r).beats[0];assert.equal(beat.kind,'speech');assert.equal(beat.name,'Tilly');
+ assert.equal(checkProposal(w,proposal([p.effects[0],move('cheese','gary')])).ok,false);
 });

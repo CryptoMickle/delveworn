@@ -1,9 +1,13 @@
 /** Explicit manual evaluation against a supplied deployment. No saved browser
  * expedition is read or written. Requests run serially below the 6/minute cap. */
-import {writeFileSync} from "node:fs";
+import {writeFileSync,readFileSync,mkdtempSync,rmSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {newLivingSave,restoreSave,resolve,travelProposal,checkProposal,type Save,type Proposal} from "../../app/living-dungeon/journey/engine";
 import {loan,rescue,pack,supplies,effect,proposal,open} from "../fixtures/journey";
 import {type ConversationContext} from "../../app/living-dungeon/journey/conversation";
+async function main() {
 const base=process.env.LIVING_LIVE_BASE, output=process.env.LIVING_LIVE_OUTPUT;
 if(!base||!output)throw new Error("Set LIVING_LIVE_BASE and LIVING_LIVE_OUTPUT explicitly to run live AI requests.");
 const add=(s:Save,p:Proposal)=>{resolve(restoreSave(s)!,p,0);s.entries.push({proposal:p,roll:0});};
@@ -43,10 +47,23 @@ const selected=process.env.LIVING_LIVE_CASES?cases.filter(c=>process.env.LIVING_
 const results:unknown[]=[];let last=0;
 for(const c of selected){
  const delay=12000-(Date.now()-last);if(delay>0)await new Promise(r=>setTimeout(r,delay));last=Date.now();
- const response=await fetch(new URL("/api/living-dungeon/journey",base),{method:"POST",headers:{origin:new URL(base).origin,"content-type":"application/json"},body:JSON.stringify({save:c.save,text:c.text,conversation:c.conversation??{selected:null,turns:[]},requestId:`eval-${crypto.randomUUID()}`}),signal:AbortSignal.timeout(30000)});
+ const body=JSON.stringify({save:c.save,text:c.text,conversation:c.conversation??{selected:null,turns:[]},requestId:`eval-${crypto.randomUUID()}`});
+ let response:Response;
+ if(process.env.LIVING_USE_VERCEL_CLI==="true") {
+   const directory=mkdtempSync(join(tmpdir(),"living-eval-"));
+   try {
+     const payload=join(directory,"body.json"),headers=join(directory,"headers.txt");writeFileSync(payload,body);
+     const raw=execFileSync("npx",["--yes","vercel@59.23.2","curl","/api/living-dungeon/journey","--deployment",base,"--scope","crypto-mickle","--","--silent","--show-error","--max-time","30","--request","POST","--header",`Origin: ${new URL(base).origin}`,"--header","Content-Type: application/json","--data-binary",`@${payload}`,"--dump-header",headers],{encoding:"utf8",timeout:40000,maxBuffer:2000000,stdio:["ignore","pipe","pipe"]});
+     const h=readFileSync(headers,"utf8"),status=Number([...h.matchAll(/^HTTP\/[^ ]+ (\d+)/gm)].at(-1)?.[1]??200);
+     response=new Response(raw,{status,headers:{"server-timing":h.match(/^server-timing:\s*(.+)$/im)?.[1]?.trim()??""}});
+   } finally {rmSync(directory,{recursive:true,force:true});}
+ } else response=await fetch(new URL("/api/living-dungeon/journey",base),{method:"POST",headers:{origin:new URL(base).origin,"content-type":"application/json"},body,signal:AbortSignal.timeout(30000)});
  const reply=await response.json(),p=reply.proposal as Proposal|null;
  const valid=!!p&&(p.status==="clarify"||checkProposal(restoreSave(c.save)!,p).ok);
  const expected=!!p&&(c.expect==="ready"?p.status==="ready":c.expect==="clarify"?p.status==="clarify":c.expect==="conversation"?p.effects.length>0&&p.effects.every(e=>e.kind==="say"):c.expect==="memory-recall"?/fire/i.test(JSON.stringify(p))&&/guard|spare/i.test(JSON.stringify(p)):p.effects.some(e=>e.kind===c.expect));
  results.push({name:c.name,text:c.text,http:response.status,ms:Date.now()-last,serverTiming:response.headers.get("server-timing"),valid,expected,reply});
  writeFileSync(output,JSON.stringify(results,null,2));console.log(`${c.name}: ${valid&&expected?"PASS":"REVIEW"} ${Date.now()-last}ms ${p?.status??reply.message}`);
 }
+
+}
+void main().catch(error=>{console.error(error instanceof Error ? error.message : "Live check failed");process.exitCode=1;});
