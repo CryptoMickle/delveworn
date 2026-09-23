@@ -33,7 +33,7 @@ Running 22 tests using 1 worker
   ✓  22 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:95:5 › visible floor near the back, sides and front can be reached and reloaded (1.5s)
 
 
-  1) [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+  1) [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
 
     Error: expect(locator).toContainText(expected) failed
 
@@ -72,7 +72,7 @@ Running 22 tests using 1 worker
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  2) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+  2) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
 
     Error: expect(locator).toBeInViewport() failed
 
@@ -112,6 +112,6 @@ Running 22 tests using 1 worker
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
   2 failed
-    [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
-    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+    [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
+    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
   20 passed (1.2m)

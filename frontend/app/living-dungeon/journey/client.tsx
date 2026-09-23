@@ -93,7 +93,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
   }
   function openWriting() {
     closeVoice(); setShowLastOutcome(false); setActivePanel("rook");
-    requestAnimationFrame(()=>document.getElementById("journey-words")?.focus());
+    if (!world || !opponents(world).length || review) requestAnimationFrame(()=>document.getElementById("journey-words")?.focus());
   }
   function beginDictation() { closeVoice(); void dictation.start(); }
 
@@ -295,7 +295,7 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
     </div>
     {mobile ? <>
       <nav className={styles.actionDock} aria-label="Room actions">
-        <button className={styles.rookAction} onClick={openWriting} disabled={conflict}><Image src={ROOK_PORTRAIT} alt="" width={36} height={36} /><span>{busy ? "Tilly is thinking…" : review ? "Clarify with Tilly" : "Write to Tilly"}</span></button>
+        <button className={styles.rookAction} onClick={openWriting} disabled={conflict}><Image src={ROOK_PORTRAIT} alt="" width={36} height={36} /><span>{busy ? "Tilly is thinking…" : review ? "Clarify with Tilly" : opponents(world).length ? "Fight or write" : "Write to Tilly"}</span></button>
         <button onClick={() => navigate("things")}>Things</button><button onClick={() => navigate("journal")}>Journal</button>
       </nav>
       <MobileSheet step={`${world.turn}-${review ? "review" : busy ? "waiting" : result.length ? "result" : "draft"}`} active={activePanel} onClose={() => navigate(null)} onNavigate={navigate}>

@@ -105,7 +105,7 @@ Running 82 tests using 1 worker
   ✓  82 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:97:5 › visible floor near the back, sides and front can be reached and reloaded (1.5s)
 
 
-  1) [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+  1) [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
 
     Error: expect(locator).toContainText(expected) failed
 
@@ -144,7 +144,7 @@ Running 82 tests using 1 worker
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  2) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+  2) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice
 
     Test timeout of 45000ms exceeded.
 
@@ -177,7 +177,7 @@ Running 82 tests using 1 worker
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  3) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success 
+  3) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success
 
     Error: expect(locator).toContainText(expected) failed
 
@@ -216,7 +216,7 @@ Running 82 tests using 1 worker
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  4) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences 
+  4) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences
 
     Error: expect(received).toBeGreaterThanOrEqual(expected)
 
@@ -246,7 +246,7 @@ Running 82 tests using 1 worker
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  5) [desktop-chromium] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position 
+  5) [desktop-chromium] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position
 
     Error: expect(received).toBe(expected) // Object.is equality
 
@@ -276,7 +276,7 @@ Running 82 tests using 1 worker
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  6) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+  6) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
 
     Error: expect(locator).toBeInViewport() failed
 
@@ -315,7 +315,7 @@ Running 82 tests using 1 worker
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  7) [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+  7) [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice
 
     Test timeout of 45000ms exceeded.
 
@@ -348,7 +348,7 @@ Running 82 tests using 1 worker
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  8) [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position 
+  8) [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position
 
     Error: expect(received).toBe(expected) // Object.is equality
 
@@ -379,12 +379,12 @@ Running 82 tests using 1 worker
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
   8 failed
-    [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
-    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
-    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success 
-    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences 
-    [desktop-chromium] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position 
-    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
-    [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
-    [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position 
+    [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
+    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice
+    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success
+    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences
+    [desktop-chromium] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position
+    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
+    [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice
+    [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position
   74 passed (4.9m)

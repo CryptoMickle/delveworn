@@ -13,7 +13,7 @@ Running 4 tests using 1 worker
   ✓  4 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:43:5 › defeat survives reload and only an explicit confirmed restart replaces practice (2.0s)
 
 
-  1) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+  1) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
 
     Error: expect(locator).toBeInViewport() failed
 
@@ -53,5 +53,5 @@ Running 4 tests using 1 worker
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
   1 failed
-    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition
   3 passed (20.7s)
