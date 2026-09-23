@@ -9,6 +9,12 @@ export const CHARACTER_SCALE = {
   "last-witness": { height: 178, aspect: 550 / 1240 },
   echo: { height: 270, aspect: 970 / 885 },
 } as const;
+// Keep CHARACTER_SCALE's historic placement footprint for saved walking routes.
+// Artwork can have a different silhouette without rearranging the room or its obstacles.
+export const CHARACTER_ART_SCALE = {
+  ...CHARACTER_SCALE,
+  witness: { height: 180, aspect: 605 / 887 },
+} as const;
 export type SceneCharacter = keyof typeof CHARACTER_SCALE;
 export const PROP_SCALE = {
   jug: { height: 42, aspect: 965 / 1187 },

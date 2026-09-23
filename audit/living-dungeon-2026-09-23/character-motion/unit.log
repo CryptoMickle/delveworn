@@ -1,0 +1,33 @@
+✔ strike and miss show exact injury branches; preview never changes the room (8.063166ms)
+✔ guard blocks Gary and opens one subsequent attack; disarm reduces persistent retaliation (13.2135ms)
+✔ walking cannot end a fight; retreat does, retaining wounds, gate and captive (21.832167ms)
+✔ yielded guards stop attacking and permit the key and gate, but do not free Milo automatically (21.002458ms)
+✔ creative distraction, restraints and persuasion remain effective during a fight (14.335542ms)
+✔ an attack breaks Gary's permission even on a miss; existing loan still has to be honoured (4.038166ms)
+✔ defeat ends attempts, movement and travel without clearing or rewriting the journal (28.726166ms)
+✔ unphysical combat batches, guaranteed attacks and absent targets are rejected; claims cannot set damage (2.095333ms)
+✔ a missed visible attack is reportable; only delivered combat reports teach Echo (26.734083ms)
+✔ subduing a witness stops undelivered reports; Echo does not yield and defending still carries risk (90.183834ms)
+✔ pre-combat saves retain their original structure, and AI sees accurate combat facts without mutation (41.431375ms)
+✔ walking preserves old saves and all timers, records the real position and coalesces repeated steps (89.501042ms)
+✔ paths go around the workbench, reject walls and furniture, and exist in every room (28.675458ms)
+✔ free movement cannot release Milo, open a gate, leave a room or move a bound player (0.632833ms)
+✔ the open floor extends to the back and sides in every room without invalidating old saves (220.95175ms)
+✔ a changed destination routes from the visible position and keeps only the newest destination (1.506542ms)
+✔ later attempts retain or reset position correctly and the old sound stays at its origin (23.269166ms)
+✔ only committed dialogue appears; failed deals cannot speak or hand over the key (13.530125ms)
+✔ freeing Milo and opening the gate produce different visual events (3.099ms)
+✔ a construction uses the real created object and remains at its actual location (2.7125ms)
+✔ failed attacks show real retaliation, never invented damage to the target (4.849917ms)
+✔ the room explains a gate that the guard closes again within the same turn (2.589625ms)
+✔ reports reflect actual queued and stopped states (13.198042ms)
+✔ water and extinguishing show only actual changes to the target (1.38175ms)
+✔ a person keeping quiet is not described as physically wrapped (0.529ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 864.0975

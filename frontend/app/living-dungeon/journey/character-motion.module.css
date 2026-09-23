@@ -1,0 +1,34 @@
+/* Keep the hit target, name, health and fairy outside the acting transform.
+   Feet are the pivot: ground characters lean and breathe instead of floating. */
+.actor,.body{display:block;width:100%;height:100%;aspect-ratio:inherit;pointer-events:none}
+.actor{position:relative}
+.body{position:relative;transform-origin:50% 98%}
+.body>svg{display:block;width:100%;height:100%;overflow:visible}
+.body>svg[data-condition-art]{position:absolute;inset:0}
+.shadow{position:absolute;left:18%;right:18%;bottom:-1%;height:6%;border-radius:50%;background:#05090575;filter:blur(2px)}
+.actor[data-character-motion=defeated] .body{opacity:.5;filter:grayscale(.8);transform:rotate(-12deg) scale(.85)}
+
+@media(prefers-reduced-motion:no-preference){
+  .actor[data-character-motion=idle] .body{animation:breathe 4.6s ease-in-out infinite}
+  .actor[data-character=gary][data-character-motion=idle] .body{animation:guard 6.8s ease-in-out infinite;animation-delay:-1.4s}
+  .actor[data-character=milo][data-character-motion=idle] .body{animation:curious 5.8s ease-in-out infinite;animation-delay:-2.2s}
+  .actor[data-character=kevin][data-character-motion=idle] .body{animation:welcome 7.2s ease-in-out infinite;animation-delay:-.8s}
+  .actor[data-character=witness][data-character-motion=idle] .body{animation:watch 8s ease-in-out infinite;animation-delay:-2.6s}
+  .actor[data-character=echo][data-character-motion=idle] .body{animation:loom 6.2s ease-in-out infinite;animation-delay:-1.8s}
+  .actor[data-character-motion=bound] .body{animation:bound 5.2s ease-in-out infinite;animation-delay:-.6s}
+  .actor[data-character-motion=yielded] .body{animation:breathe 6s ease-in-out infinite}
+  .actor[data-character-motion=distracted] .body{animation:listen 4.2s ease-in-out infinite}
+  .actor[data-character-motion=fighting] .body{animation:guard 2.4s ease-in-out infinite}
+  .actor[data-acting=speech]:not([data-character-motion=defeated]):not([data-character-motion=bound]):not([data-character-motion=walking]) .body{animation:speaking 1.6s ease-in-out infinite}
+  .actor[data-acting=damage] .body>svg:first-child{animation:hit .55s ease-in-out 2}
+}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025) rotate(.6deg)}}
+@keyframes guard{0%,100%{transform:rotate(-1deg)}25%{transform:rotate(2.5deg) scaleY(.96)}45%{transform:rotate(2.5deg)}65%{transform:rotate(-2deg) scaleY(.98)}80%{transform:rotate(-2deg)}}
+@keyframes curious{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg) scaleY(1.015)}65%{transform:rotate(1.5deg) scaleY(.985)}}
+@keyframes welcome{0%,100%{transform:rotate(0)}20%{transform:rotate(2deg) scaleY(1.015)}34%{transform:rotate(1deg) scaleY(.98)}46%{transform:rotate(2deg) scaleY(1.015)}75%{transform:rotate(-1deg)}}
+@keyframes watch{0%,100%{transform:skewX(0) rotate(-1deg)}28%,42%{transform:skewX(-2deg) rotate(2deg) scaleY(1.015)}68%,80%{transform:skewX(1.5deg) rotate(-2deg)}}
+@keyframes loom{0%,100%{transform:scaleY(1) rotate(-.5deg)}50%{transform:scaleY(1.022) rotate(1deg)}}
+@keyframes bound{0%,20%,65%,100%{transform:rotate(0) scaleY(1)}30%{transform:rotate(-1.5deg) scaleY(.985)}38%{transform:rotate(1.5deg)}46%{transform:rotate(-1deg)}55%{transform:rotate(.6deg) scaleY(1.01)}}
+@keyframes listen{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(-4deg) scaleY(1.025)}}
+@keyframes speaking{0%,100%{transform:rotate(0)}35%{transform:rotate(1.4deg) scaleY(.98)}65%{transform:rotate(-.7deg) scaleY(1.015)}}
+@keyframes hit{0%,100%{filter:none}35%{filter:brightness(1.8) sepia(.8) saturate(2)}}

@@ -10,7 +10,7 @@ import { entityName, guardianCast, isKevin, isMilo, isMiloEcho, isNell, KEVIN_NA
 import type { Entity, Family, Room, Verb } from "./types";
 import styles from "./mind.module.css";
 import fairyMotion from "./fairy-motion.module.css";
-import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
+import { CHARACTER_SCALE, CHARACTER_ART_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
 
 export const MIND_ATLAS = "/living-dungeon/mind-atlas-v1.webp";
 export const RELIC_ART = "/assets/relics/echo-lens.webp";
@@ -19,16 +19,19 @@ export const ROOK_PORTRAIT = "/characters/rook-fairy-portrait-v1.png";
 export const MILO_SPRITE = "/characters/milo-wrongturn-v1.png";
 export const NELL_SPRITE = "/characters/nell-quill-v1.png";
 export const MILO_PORTRAIT = "/characters/milo-wrongturn-portrait-v1.png";
-export const WITNESS_SPRITE = "/characters/witness-scribe-v1.png";
+// Reuse Miss Morgue's original monster painting and its existing cutout.
+export const WITNESS_ART = getEnemyArt(0, 11);
+export const WITNESS_FACE = "635 50 280 280";
 export const LAST_WITNESS_SPRITE = "/characters/last-witness-v1.png";
 
 /** Tight silhouette windows keep padding in the source art out of world scale. */
 export function CastSprite({ character, orientation = "north", walking = false, facing = "right" }: { character: SceneCharacter; orientation?: "north" | "south"; walking?: boolean; facing?: "left" | "right" }) {
   if (character === "gary") return <EnemySprite type={1} room={1} />;
+  if (character === "witness") return <EnemySprite type={0} room={11} />;
   if (character === "echo") return <EnemySprite type={3} room={31} />;
   if (character === "kevin") return <MerchantSprite />;
   if (character === "player") return <svg viewBox={orientation === "north" ? "140 90 1060 1080" : "175 65 1030 1110"} style={{ transform: facing === "left" ? "scaleX(-1)" : undefined, transformOrigin: "50% 50%" }} data-avatar-facing={facing} aria-hidden="true"><svg width="1230" height="1278" style={{ width: 1230, height: 1278 }}><AvatarSprite orientation={orientation} walking={walking} /></svg></svg>;
-  const source = { milo: [MILO_SPRITE, "190 20 850 1210"], nell: [NELL_SPRITE, "275 0 700 1245"], witness: [WITNESS_SPRITE, "315 0 590 1245"], "last-witness": [LAST_WITNESS_SPRITE, "355 0 550 1240"] }[character];
+  const source = { milo: [MILO_SPRITE, "190 20 850 1210"], nell: [NELL_SPRITE, "275 0 700 1245"], "last-witness": [LAST_WITNESS_SPRITE, "355 0 550 1240"] }[character];
   return <svg viewBox={source[1]} aria-hidden="true"><image href={source[0]} width="1254" height="1254" data-character={character} /></svg>;
 }
 
@@ -128,7 +131,7 @@ export function EntityArtwork({ entity: e, room, orientation = "north" }: { enti
   const cast = e.role === "guardian" ? guardianCast(room.family) : null;
   const enemy = cast ? getEnemyArt(cast.type, cast.room) : null;
   const crop = enemy ? (enemy.sprite?.crop ?? enemy.crop).split(" ").map(Number) : null;
-  const dimensions = character ? CHARACTER_SCALE[character] : cast && crop ? { height: cast.species === "Goblin" ? 112 : cast.species === "Orc" ? 210 : 180, aspect: crop[2] / crop[3] }
+  const dimensions = character ? CHARACTER_ART_SCALE[character] : cast && crop ? { height: cast.species === "Goblin" ? 112 : cast.species === "Orc" ? 210 : 180, aspect: crop[2] / crop[3] }
     : e.role === "distraction" ? PROP_SCALE.bell : e.role === "light" ? PROP_SCALE.brazier : e.role === "relay" ? PROP_SCALE.relay : e.role === "cover" ? PROP_SCALE.cover : e.role === "exit" ? PROP_SCALE.exit : e.role === "evidence" ? PROP_SCALE.evidence : { height: 170, aspect: .55 };
   const h = dimensions.height * 73 / CHARACTER_SCALE.player.height, w = h * dimensions.aspect;
   const size = { x: -w / 2, y: 19 - h, w, h };
@@ -157,7 +160,7 @@ export function EntityPortrait({ entity, room }: { entity: Entity; room: Room })
   if (isMiloEcho(room, entity)) return <div className={styles.echoPortrait}><FacePortrait src={MILO_PORTRAIT} viewBox="0 0 1254 1254" label={label} /></div>;
   if (isKevin(room, entity)) return <KevinPortrait />;
   if (isNell(room, entity)) return <FacePortrait src={NELL_SPRITE} viewBox="330 0 500 500" label={label} />;
-  if (entity.role === "observer") return <FacePortrait src={WITNESS_SPRITE} viewBox="440 0 450 450" label={label} />;
+  if (entity.role === "observer") return <FacePortrait src={WITNESS_ART.src} width={WITNESS_ART.width} height={WITNESS_ART.height} viewBox={WITNESS_FACE} label={label} />;
   if (entity.role === "captive") return room.family === "tribunal"
     ? <FacePortrait src={LAST_WITNESS_SPRITE} viewBox="400 0 450 450" label={label} />
     : <FacePortrait src={MIND_ATLAS} width={1536} height={1024} viewBox="505 55 190 190" label={label} />;

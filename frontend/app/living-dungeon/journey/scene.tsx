@@ -2,15 +2,16 @@
 import { useEffect, useRef, useState } from "react";
 import { getEnemyArt } from "../../dungeon/scene";
 import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
-import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_SPRITE, RookSprite } from "../mind/art";
+import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_ART, WITNESS_FACE, RookSprite } from "../mind/art";
 import { combatStatus, vitality } from "./combat";
 import { here, roomConditions, type Thing, type World } from "./engine";
 import { ROOMS } from "./rooms";
-import { CHARACTER_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
+import { CHARACTER_SCALE, CHARACTER_ART_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
 import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
 import { roomLayout, sceneLocation, shortName, BENCH_POSITION } from "./scene-layout";
 import styles from "./journey.module.css";
 import { floorScale, walkDuration, type Point } from "./navigation";
+import { CharacterMotion } from "./character-motion";
 import { LoosePropArt, ConditionArt } from "./prop-art";
 import { loosePropSize } from "./prop-shape";
 import type { RoomTurn } from "./room-events";
@@ -122,8 +123,8 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
         <WorkbenchArtwork />{layout.bench.map((t, i) => renderProp(t, i))}
         <span className={styles.zoneTable}>WORKSPACE</span>
       </div>
-      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_SCALE[t.id as SceneCharacter]; return <button key={t.id} ref={t.id === "player" ? player : undefined} data-walking={t.id === "player" && !!destination || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : undefined}>
-        <CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? heading.orientation : "north"} facing={t.id === "player" ? heading.facing : "right"} walking={t.id === "player" && !!destination} /><ConditionArt thing={t} />{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${t.name}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{shortName(t)}</b><small>{combatStatus(world, t.id) ? `${combatStatus(world, t.id)} · ${vitality(world, t.id).health}/${vitality(world, t.id).max}` : t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
+      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter]; return <button key={t.id} ref={t.id === "player" ? player : undefined} data-walking={t.id === "player" && !!destination || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : undefined}>
+        <CharacterMotion thing={t} world={world} walking={t.id === "player" && !!destination} reaction={playback.beat?.target === t.id ? playback.beat.kind : undefined}><CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? heading.orientation : "north"} facing={t.id === "player" ? heading.facing : "right"} walking={t.id === "player" && !!destination} /><ConditionArt thing={t} /></CharacterMotion>{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${t.name}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}<b>{shortName(t)}</b><small>{combatStatus(world, t.id) ? `${combatStatus(world, t.id)} · ${vitality(world, t.id).health}/${vitality(world, t.id).max}` : t.tags.join(" · ") || (t.id === room.watcher ? t.id === "gary" && world.garyPermission ? "Helping" : "Watching" : "")}</small>
       </button>; })}
       <span className={styles.zoneEntry}>ENTRANCE</span>
       {destination && <span className={styles.walkMarker} style={{ left: `${destination.left}%`, top: `${destination.top}%` }} aria-hidden="true" />}
@@ -147,8 +148,8 @@ export function JourneyScene({ world, selected, onSelect, onWalk, walkingDisable
 }
 
 export function JourneyPortrait({ person }: { person: Thing }) {
-  const art = person.id === "gary" ? getEnemyArt(1,1) : person.id === "echo" ? getEnemyArt(3,31) : null;
-  const src = art?.src ?? (person.id === "kevin" ? "/characters/merchant-quartermaster-kevin.webp" : person.id === "witness" ? WITNESS_SPRITE : person.id === "milo" ? MILO_PORTRAIT : "/dungeon/adventurer-south.webp");
-  const box = person.id === "gary" ? "205 25 330 330" : person.id === "echo" ? "650 45 400 400" : person.id === "kevin" ? "585 85 280 280" : person.id === "witness" ? "440 0 450 450" : person.id === "milo" ? "0 0 1254 1254" : "155 15 195 195";
+  const art = person.id === "gary" ? getEnemyArt(1,1) : person.id === "echo" ? getEnemyArt(3,31) : person.id === "witness" ? WITNESS_ART : null;
+  const src = art?.src ?? (person.id === "kevin" ? "/characters/merchant-quartermaster-kevin.webp" : person.id === "milo" ? MILO_PORTRAIT : "/dungeon/adventurer-south.webp");
+  const box = person.id === "gary" ? "205 25 330 330" : person.id === "echo" ? "650 45 400 400" : person.id === "kevin" ? "585 85 280 280" : person.id === "witness" ? WITNESS_FACE : person.id === "milo" ? "0 0 1254 1254" : "155 15 195 195";
   return <svg className={styles.portrait} viewBox={box} role="img" aria-label={`Portrait of ${person.name}`}><image href={src} width={art?.width ?? (person.id === "kevin" ? 1672 : person.id === "player" ? 480 : 1254)} height={art?.height ?? (person.id === "kevin" ? 941 : person.id === "player" ? 499 : 1254)} /></svg>;
 }
