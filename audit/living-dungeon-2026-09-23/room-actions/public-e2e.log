@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:16518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (4.5s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:55:5 › a missed attack shows the counterattack and persistent health without fake success (962ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (797ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (2.4s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.3s)
+(node:16534) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:16:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (3.5s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:55:5 › a missed attack shows the counterattack and persistent health without fake success (1.5s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:69:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (2.0s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:53:5 › voice streams before completion, keeps the room visible and only acts after confirmation (2.3s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:74:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.5s)
+
+  10 passed (22.7s)

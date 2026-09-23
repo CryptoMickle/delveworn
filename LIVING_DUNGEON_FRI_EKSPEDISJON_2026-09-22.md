@@ -129,7 +129,7 @@ Kampdata oppstår først når en kamp begynner. Lagringsnøkler og eksisterende 
 Mobilkontrollen flyttet de fire kampvalgene øverst i Tilly-panelet, slik at de er synlige uten å rulle ned bak bunnmenyen. Ekte AI er kontrollert gjennom angrep → avvæpning → retrett i én øvingsjournal, samt et faktisk angrep via iPhone-visningen på delveworn.app.
 
 
-### Konsekvenser vises i rommet — 23. september
+### Konsekvenser vises i rommet — publisert 23. september
 
 Replikker vises ved den som snakker, og faktiske overleveringer, konstruksjoner, vann, frigjøring, binding, skade, porter og rapporter får reaksjoner på riktig sted. Helse, bindinger, innpakkede objekter, porter og byggverk beholder den nye tilstanden etter visningen. Små materialer og konstruksjoner har gjenkjennelige former basert på egenskapene sine. Dette er visning av motorens faktiske resultat; et mislykket forsøk kan ikke vise et oppdiktet vellykket utfall.
 

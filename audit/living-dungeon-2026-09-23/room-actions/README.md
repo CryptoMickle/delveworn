@@ -22,3 +22,12 @@ The authoritative engine resolves once before presentation. This is a visual pla
 - Retained local screenshots were visually checked for NPC speech, release, construction, combat and minimized streamed voice.
 
 Browser scenarios use isolated saves and simulated AI/audio responses; no additional live provider request is required for this renderer change. No physical iPhone test was performed. Deployment verification follows below.
+
+
+## Published
+
+Production build and diff checks passed. Published source: `39d3b14`.
+
+Ready deployment: `dpl_2RT6QpBDq2nKaPtpNZSr6mRbUunv`, https://delveworn-cw4tfrkvt-crypto-mickle.vercel.app. The staged learning page returned HTTP 200 before promotion to https://delveworn.app.
+
+**10/10 public checks passed** in desktop Chromium and iPhone WebKit: committed dialogue/key transfer/Milo rescue/construction, replay without mutation, persistence after reload, failed attack and real retaliation, long speech on a 320px screen with reduced motion, streaming voice continuing with the room exposed, and changing walking direction under the moving sprite. Public screenshots retained and visually inspected. These checks use isolated practice data and mocked interpretation/audio endpoints; they do not alter the user's expedition or exercise a new model/provider.
