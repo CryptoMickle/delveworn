@@ -21,15 +21,15 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       point: visible.some(t => t.id === id) ? layout.pointFor(id) : before.room === after.room && thing ? oldLayout.pointFor(id) : layout.pointFor("player") });
   };
   if (before.room !== after.room || after.won) {
-    add("notice", "player", after.won ? "You and Milo reach the surface." : `You and Milo enter ${room.name}.`);
+    add("notice", "player", after.won ? "You and Milo reach the surface." : `You and Milo enter ${room.name}. ${room.story}`);
   } else {
     // Only dialogue accepted by the engine can appear above a speaker.
-    if (outcome.success) for (const e of proposal.effects) {
+    for (const e of proposal.effects) {
       const t = earlier.find(t => t.id === e.target);
       if (e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);
-      if (e.kind === "sound" && t && after.lastSound?.source === t.id && after.lastSound.turn === after.turn) add("sound",t.id,`${t.name} rings.`);
+      if ((e.kind === "sound" || e.kind === "trigger") && t && after.lastSound?.source === t.id && after.lastSound.turn === after.turn) add("sound",t.id,`${t.name} rings.`);
     }
-    if (!outcome.success) add("miss", proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", "The attempt failed. Time still passed.");
+    if (!outcome.success) add("miss", proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", "This step failed. Time still passed.");
     const targetOrder = [...new Set(proposal.effects.filter(e => e.kind !== "say").map(e => e.target))];
     const order = (t: Thing) => targetOrder.includes(t.id) ? targetOrder.indexOf(t.id) : targetOrder.length;
     for (const t of [...visible].sort((a, b) => order(a) - order(b))) {

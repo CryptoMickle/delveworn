@@ -1,3 +1,4 @@
+import { combatStatus } from "./combat";
 import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
 import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-layout";
 import type { Thing, World } from "./engine";
@@ -105,4 +106,28 @@ export function sceneLocation(world: World, thing: Thing): string {
   }
   const locations: Record<string, string> = { entry: "Entrance", table: "Workspace", gate: "Exit", player: "Your satchel" };
   return locations[thing.place] ?? `Carried by ${world.things.find(t => t.id === thing.place)?.name ?? thing.place}`;
+}
+
+/** Name labels have their own collision layout; saved feet never move to make
+ * room for text. Coordinates use the painting, not each actor's small box. */
+export function characterLabels(world: World, focus: string | null = null) {
+  const layout = roomLayout(world), occupied: Box[] = [], labels = new Map<string, Point>();
+  const people = [...layout.people].sort((a,b) => Number(b.id === focus) - Number(a.id === focus));
+  for (const person of people) {
+    const feet = layout.pointFor(person.id), height = CHARACTER_SCALE[person.id as SceneCharacter].height / 6.67;
+    const status = combatStatus(world, person.id);
+    const extraLine = Boolean(status || person.tags.includes("bound"));
+    const width = Math.min(34, Math.max(status ? 31 : 13, shortName(person).length * 1.65 + 5));
+    const preferredTop = Math.max(6, feet.top - height - 6);
+    const candidates: Point[] = [];
+    for (const dy of [0,-7,7,-14,14,21]) for (const dx of [0,-14,14,-25,25]) {
+      const point = { left: Math.max(width/2+1,Math.min(99-width/2,feet.left+dx)), top: Math.max(4,Math.min(87,preferredTop+dy)) };
+      if (!candidates.some(p=>p.left===point.left&&p.top===point.top)) candidates.push(point);
+    }
+    candidates.sort((a,b)=>Math.abs(a.left-feet.left)+Math.abs(a.top-preferredTop)*1.2-Math.abs(b.left-feet.left)-Math.abs(b.top-preferredTop)*1.2);
+    const bounds=(p:Point)=>({left:p.left-width/2,right:p.left+width/2,top:p.top-(extraLine ? 6 : 3),bottom:p.top+(extraLine ? 6 : 3)});
+    const position=candidates.find(p=>!occupied.some(b=>overlaps(bounds(p),b)))??candidates[0];
+    labels.set(person.id,position);occupied.push(bounds(position));
+  }
+  return labels;
 }

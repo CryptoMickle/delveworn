@@ -44,7 +44,7 @@ export function TillyBubble(p: Props) {
   const portraitAction = recording ? p.onSend : working ? p.onCancel : audio ? p.onStopAudio : p.canRetry ? p.onRetry : p.onRecord;
   const close = () => { p.onClose(); requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true })); };
   const reviewing = !working && !recording && Boolean(p.caption);
-  return <aside className={styles.tillyConversation} aria-label="Speak with Tilly">
+  return <aside data-open={p.open||undefined} className={styles.tillyConversation} aria-label="Speak with Tilly">
     {p.open ? <section className={styles.voicePresence} aria-label="Tilly voice conversation" data-voice-state={state}>
       <button className={styles.voiceDismiss} onClick={close} aria-label="Close Tilly’s voice conversation">✕</button>
       <div className={styles.voiceBody}>
@@ -76,6 +76,6 @@ export function TillyBubble(p: Props) {
         </details>}
         {!p.enabled && <details className={styles.voicePrivacy}><summary>AI voice · Audio shared with OpenAI</summary><p>Sending shares your audio, words and game context with OpenAI. Replies use an AI voice. The game keeps no raw recording. Sending an action carries it out. Tilly asks if something is unclear.</p></details>}
       </div>
-    </section> : <button ref={launcher} className={`${styles.tillyBubbleButton} ${p.audio !== "idle" ? styles.tillyReplying : ""}`} data-speaking={p.audio === "speaking"} title={p.audio !== "idle" ? "Tilly is replying · open voice controls" : undefined} onClick={p.onOpen}><Image src={ROOK_PORTRAIT} alt="" width={38} height={38} /><span>Speak with Tilly <span aria-hidden="true">✧</span></span></button>}
+    </section> : <button ref={launcher} aria-label="Speak with Tilly" className={`${styles.tillyBubbleButton} ${p.audio !== "idle" ? styles.tillyReplying : ""}`} data-speaking={p.audio === "speaking"} title={p.audio !== "idle" ? "Tilly is replying · open voice controls" : undefined} onClick={p.onOpen}><Image src={ROOK_PORTRAIT} alt="" width={38} height={38} /><span>Speak with Tilly <span aria-hidden="true">✧</span></span></button>}
   </aside>;
 }

@@ -1,0 +1,390 @@
+
+Running 82 tests using 1 worker
+
+(node:83298) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:29:7 › room 1: figures act without moving targets, spending turns or changing saves (1.5s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:29:7 › room 2: figures act without moving targets, spending turns or changing saves (1.1s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:29:7 › room 3: figures act without moving targets, spending turns or changing saves (1.2s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:29:7 › room 4: figures act without moving targets, spending turns or changing saves (1.1s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:63:5 › Milo's restrained acting and ropes change together only when he is actually freed (1.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-character-motion.spec.ts:82:5 › a defeated character stays still while living characters continue acting (728ms)
+  ✘   7 [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition (11.6s)
+(node:83368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-combat.spec.ts:43:5 › defeat survives reload and only an explicit confirmed restart replaces practice (1.1s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:34:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (2.0s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:50:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.0s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:62:5 › holding the Witness's hand brings them together before the reply (1.5s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:68:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.0s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:80:5 › reduced motion and skipping preserve the same end positions without walking animation (1.5s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-interactions.spec.ts:90:5 › a floor tap redirects an automatic approach from the visible position without another action (2.8s)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 1 (1.9s)
+  ✓  16 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 2 (1.6s)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3 (2.0s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 4 (1.8s)
+  ✓  19 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with gary (1.2s)
+  ✓  20 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with gary (1.2s)
+  ✓  21 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with gary (1.1s)
+  ✓  22 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with kevin (1.2s)
+  ✓  23 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with kevin (1.1s)
+  ✓  24 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with kevin (1.2s)
+  ✓  25 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness (1.5s)
+  ✓  26 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness (1.4s)
+  ✓  27 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness (1.4s)
+  ✓  28 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with echo (1.2s)
+  ✓  29 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with echo (1.2s)
+  ✓  30 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with echo (1.2s)
+  ✓  31 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:48:5 › moved belongings, constructions, attached support and sound stay with their locations (1.3s)
+  ✓  32 [desktop-chromium] › tests/e2e/journey-placement.spec.ts:80:5 › sound stays where it happened and carried fire follows its holder (707ms)
+  ✘  33 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (46.7s)
+(node:83695) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  34 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success (11.7s)
+(node:83731) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  35 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (1.0s)
+(node:83755) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  36 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:15:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.9s)
+  ✓  37 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:33:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (765ms)
+  ✘  38 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position (2.9s)
+(node:83798) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  39 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:64:5 › walking does not consume a pending report or travel through the gate (2.1s)
+  ✓  40 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:75:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.3s)
+  ✓  41 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:97:5 › visible floor near the back, sides and front can be reached and reloaded (1.3s)
+(node:83859) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  42 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:29:7 › room 1: figures act without moving targets, spending turns or changing saves (2.0s)
+  ✓  43 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:29:7 › room 2: figures act without moving targets, spending turns or changing saves (1.5s)
+  ✓  44 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:29:7 › room 3: figures act without moving targets, spending turns or changing saves (1.6s)
+  ✓  45 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:29:7 › room 4: figures act without moving targets, spending turns or changing saves (1.4s)
+  ✓  46 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:63:5 › Milo's restrained acting and ropes change together only when he is actually freed (2.3s)
+  ✓  47 [small-iphone-webkit] › tests/e2e/journey-character-motion.spec.ts:82:5 › a defeated character stays still while living characters continue acting (1.2s)
+  ✘  48 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition (11.7s)
+(node:83974) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  49 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:43:5 › defeat survives reload and only an explicit confirmed restart replaces practice (1.6s)
+  ✓  50 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:34:5 › conversation walks around the bench first, pauses mid-walk, and faces the other speaker (2.6s)
+  ✓  51 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:50:5 › a gift reaches the satchel only after a closer handover, and positions survive reload (2.6s)
+  ✓  52 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:62:5 › holding the Witness's hand brings them together before the reply (2.1s)
+  ✓  53 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:68:5 › the guard really walks towards a sound instead of teleporting; replay spends no turn (2.5s)
+  ✓  54 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:80:5 › reduced motion and skipping preserve the same end positions without walking animation (1.9s)
+  ✓  55 [small-iphone-webkit] › tests/e2e/journey-interactions.spec.ts:90:5 › a floor tap redirects an automatic approach from the visible position without another action (2.9s)
+  ✓  56 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 1 (5.0s)
+  ✓  57 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 2 (3.9s)
+  ✓  58 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 3 (5.6s)
+  ✓  59 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:30:34 › all scene targets and all belongings can be inspected in room 4 (4.2s)
+  ✓  60 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with gary (1.9s)
+  ✓  61 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with gary (1.8s)
+  ✓  62 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with gary (1.8s)
+  ✓  63 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with kevin (2.0s)
+  ✓  64 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with kevin (1.9s)
+  ✓  65 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with kevin (1.9s)
+  ✓  66 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with witness (2.5s)
+  ✓  67 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with witness (2.4s)
+  ✓  68 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with witness (2.4s)
+  ✓  69 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at entry with echo (2.1s)
+  ✓  70 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at table with echo (1.9s)
+  ✓  71 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:42:130 › three people stay selectable together at gate with echo (2.0s)
+  ✓  72 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:48:5 › moved belongings, constructions, attached support and sound stay with their locations (2.1s)
+  ✓  73 [small-iphone-webkit] › tests/e2e/journey-placement.spec.ts:80:5 › sound stays where it happened and carried fire follows its holder (973ms)
+  ✘  74 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (45.7s)
+(node:84199) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  75 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success (1.9s)
+  ✓  76 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (1.2s)
+  ✓  77 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:15:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.6s)
+  ✓  78 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:33:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (1.2s)
+  ✘  79 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position (3.3s)
+(node:84285) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  80 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:64:5 › walking does not consume a pending report or travel through the gate (2.8s)
+  ✓  81 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:75:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.7s)
+  ✓  82 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:97:5 › visible floor near the back, sides and front can be reached and reloaded (1.5s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('button', { name: 'Inspect Gary', exact: true })
+    Expected substring: "Fighting · 7/12"
+    Received string:    ""
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('button', { name: 'Inspect Gary', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Inspect Gary', exact: true })
+        24 × locator resolved to <button aria-pressed="true" data-person-id="gary" aria-label="Inspect Gary" class="journey-module__3VJEeW__figure">…</button>
+           - unexpected value ""
+
+
+      26 |  await closePanel(page);
+      27 |  await expect(page.getByLabel("Your health and combat")).toContainText("21/24 health");
+    > 28 |  await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toContainText("Fighting · 7/12");
+         |                                                                          ^
+      29 |  await move(page,"Guard"); await act(page); await closePanel(page);
+      30 |  await move(page,"Disarm"); await act(page); await closePanel(page);
+      31 |  await expect(page.getByLabel("Your health and combat")).toContainText("20/24 health");
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-combat.spec.ts:28:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Room playback').getByRole('button', { name: 'Next', exact: true })
+
+
+      11 |   for (let i = 0; i < 20; i++) {
+      12 |     if (await scene(page).locator(`[data-room-event="${kind}"]`).count()) return;
+    > 13 |     await controls.getByRole("button", { name: "Next", exact: true }).click();
+         |                                                                       ^
+      14 |   }
+      15 |   throw new Error(`No ${kind} in the confirmed turn`);
+      16 | }
+        at nextUntil (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:13:71)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:37:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('The room as it is now').getByLabel('Room action')
+    Expected substring: "failed"
+    Received string:    "The plan was interrupted. Earlier changes remain."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByLabel('The room as it is now').getByLabel('Room action') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now').getByLabel('Room action')
+        24 × locator resolved to <div role="status" aria-live="polite" data-room-event="miss" aria-label="Room action" class="journey-module__3VJEeW__roomMoment">…</div>
+           - unexpected value "The plan was interrupted. Earlier changes remain."
+
+
+      65 |   });
+      66 |   await page.goto("/living-dungeon/learn");await compose(page,"Strike Gary.");await actionStarted(page);
+    > 67 |   await closePanel(page);await nextUntil(page,"miss");await expect(scene(page).getByLabel("Room action")).toContainText("failed");
+         |                                                                                                           ^
+      68 |   await nextUntil(page,"damage");await expect(scene(page).getByLabel("Room action")).toContainText("−3 health");
+      69 |   await expect(scene(page).getByRole("img",{name:"You: 21/24 health",exact:true})).toBeVisible();
+      70 |   await expect(scene(page).getByRole("img",{name:/^Gary: .* health/})).toHaveCount(0);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:67:107
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-room-events-a-miss-4bf58-health-without-fake-success-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-room-events-a-miss-4bf58-health-without-fake-success-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-room-events-a-miss-4bf58-health-without-fake-success-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-room-events-a-miss-4bf58-health-without-fake-success-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1
+    Received:    -1.1171875
+
+      83 |   const speech=scene(page).getByLabel("Room action").locator("q"); await expect(speech).toHaveText(words);
+      84 |   const room=(await scene(page).locator("[data-light]").boundingBox())!,text=(await speech.boundingBox())!;
+    > 85 |   expect(text.x).toBeGreaterThanOrEqual(room.x);expect(text.x+text.width).toBeLessThanOrEqual(room.x+room.width);
+         |                  ^
+      86 |   expect(text.y).toBeGreaterThanOrEqual(room.y);expect(text.y+text.height).toBeLessThanOrEqual(room.y+room.height);
+      87 |   await expect(scene(page).locator("[data-light]")).toBeInViewport({ratio:1});
+      88 | });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:85:18
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-room-events-long-s-3f46c-ion-keeps-real-consequences-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [desktop-chromium] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      54 |   await walk(page,74,85);release();
+      55 |   await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
+    > 56 |   expect(restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(0);
+         |                                                                        ^
+      57 |   if(onPhone(page))await page.getByRole("button",{name:"Write to Tilly"}).click();
+      58 |   await expect(page.getByLabel("Describe your action and what you hope it will do.")).toHaveValue("Watch Gary for a moment.");
+      59 |   await page.getByRole("button",{name:"Try this",exact:true}).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-walking.spec.ts:56:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-walking-walking-ca-f5a7d-t-includes-the-new-position-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-walking-walking-ca-f5a7d-t-includes-the-new-position-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-walking-walking-ca-f5a7d-t-includes-the-new-position-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-walking-walking-ca-f5a7d-t-includes-the-new-position-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true }) with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true })
+        23 × locator resolved to <button>Strike</button>
+           - unexpected value "viewport ratio 0"
+
+
+      20 |    await openPanel(page, "rook");
+      21 |    const moves=page.getByRole("region",{name:"Combat moves"});
+    > 22 |    await expect(moves.getByRole("button",{name:"Strike",exact:true})).toBeInViewport();
+         |                                                                       ^
+      23 |    await expect(moves.getByRole("button",{name:"Retreat",exact:true})).toBeInViewport();
+      24 |    await page.screenshot({path:info.outputPath("mobile-combat-moves.png"),fullPage:true});
+      25 |  }
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-combat.spec.ts:22:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Room playback').getByRole('button', { name: 'Next', exact: true })
+
+
+      11 |   for (let i = 0; i < 20; i++) {
+      12 |     if (await scene(page).locator(`[data-room-event="${kind}"]`).count()) return;
+    > 13 |     await controls.getByRole("button", { name: "Next", exact: true }).click();
+         |                                                                       ^
+      14 |   }
+      15 |   throw new Error(`No ${kind} in the confirmed turn`);
+      16 | }
+        at nextUntil (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:13:71)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-room-events.spec.ts:37:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-room-events-confir-9b619-and-replay-cannot-act-twice-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      54 |   await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
+      55 |   await expect.poll(async()=>restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(1);
+    > 56 |   await page.getByLabel("Room playback").getByRole("button",{name:"Done",exact:true}).click();
+         |                                                                        ^
+      57 |   await compose(page,"Watch Gary again.");
+      58 |   await expect.poll(async()=>restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(2);
+      59 |   expect(calls).toBe(2);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-walking.spec.ts:56:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-walking-walking-ca-f5a7d-t-includes-the-new-position-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-walking-walking-ca-f5a7d-t-includes-the-new-position-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-walking-walking-ca-f5a7d-t-includes-the-new-position-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-walking-walking-ca-f5a7d-t-includes-the-new-position-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8 failed
+    [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success 
+    [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences 
+    [desktop-chromium] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position 
+    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+    [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice 
+    [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:44:5 › walking cancels an old AI response while keeping the draft, and the next request includes the new position 
+  74 passed (4.9m)

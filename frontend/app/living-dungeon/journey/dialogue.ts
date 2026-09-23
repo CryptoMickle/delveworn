@@ -51,3 +51,16 @@ export function repairDialogue(original: Proposal, rewritten: Proposal): Proposa
   return { ...original, effects: original.effects.map((effect, i) => effect.kind === "say" && effect.target !== "player"
     ? { ...effect, text: rewritten.effects[i].text } : effect) };
 }
+
+/** A narrow extra guard for explicit completed gifts and rescues. Ambiguous
+ * offers remain language, never inferred ownership changes. */
+export function hasUnsupportedOutcomeClaim(world: World, proposal: Proposal): boolean {
+  if(!world.living || proposal.status!=="ready" || !checkProposal(world,proposal).ok)return false;
+  const after=resolve(world,proposal,0).world;
+  return proposal.effects.some(e=>e.kind==="say" && e.target!=="player" && (e.text.match(/[^.!?;]+[.!?;]?/g)??[]).some(line=>{
+    if(line.trim().endsWith("?")||/\b(?:if|whether|unless|until|would|could)\b/i.test(line))return false;
+    if(/\bMilo (?:is|stands) (?:now )?(?:free|unbound)\b/i.test(line) && after.things.find(t=>t.id==="milo")?.tags.includes("bound"))return true;
+    if(!/\b(?:I (?:have )?(?:gave|give|handed|hand|passed|pass) you|you (?:now )?have my)\b/i.test(line))return false;
+    return world.things.some(t=>t.kind==="object" && t.place===e.target && [t.name,t.id].some(name=>name.length>3&&line.toLowerCase().includes(name.toLowerCase())) && !["player","milo"].includes(after.things.find(a=>a.id===t.id)?.place??""));
+  }));
+}

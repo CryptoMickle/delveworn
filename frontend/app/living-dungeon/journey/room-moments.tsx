@@ -5,6 +5,7 @@ import { LoosePropArt } from "./prop-art";
 import styles from "./journey.module.css";
 
 export function useRoomPlayback(moment: RoomTurn | null) {
+  const [speed,setSpeed]=useState(1);
   const [playback, setPlayback] = useState({ id: "", index: 0, paused: false, replay: 0 });
   const same = playback.id === moment?.id;
   const index = same ? playback.index : 0, paused = same && playback.paused, replay = same ? playback.replay : 0;
@@ -12,20 +13,20 @@ export function useRoomPlayback(moment: RoomTurn | null) {
   const update = (next: number, pause = paused) => { if (moment) setPlayback({ id: moment.id, index: next, paused: pause, replay }); };
   useEffect(() => {
     if (!moment || !beat || paused) return;
-    const duration = beat.route && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : beatDuration(beat);
+    const duration = (beat.route && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : beatDuration(beat)) / speed;
     const timer = setTimeout(() => setPlayback({ id: moment.id, index: index + 1, paused: false, replay }), duration);
     return () => clearTimeout(timer);
-  }, [moment, beat, index, paused, replay]);
-  return { beat, index, paused, key: `${moment?.id}:${index}:${replay}`, next: () => update(index + 1),
+  }, [moment, beat, index, paused, replay, speed]);
+  return { beat, index, paused, speed, setSpeed, key: `${moment?.id}:${index}:${replay}`, next: () => update(index + 1),
     skip: () => update(moment?.beats.length ?? 0), pause: () => update(index, !paused),
     replay: () => { if (moment) setPlayback({ id: moment.id, index: 0, paused: false, replay: replay + 1 }); } };
 }
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
 export function RoomMoment({ beat }: { beat: RoomBeat }) {
   const { point } = beat;
-  const textPoint = { left: `${clamp(point.left, 35, 65)}%`, top: `${beat.kind === "speech" ? clamp(point.top - 55, 4, 22) : clamp(point.top + 7, 10, 70)}%` };
+  const textPoint = { left: `${clamp(point.left, 43, 57)}%`, top: `${beat.kind === "speech" ? clamp(point.top - 55, 4, 22) : clamp(point.top + 7, 10, 70)}%` };
   const motion = { left: `${point.left}%`, top: `${point.top - 5}%`, "--from-left": `${beat.from?.left ?? point.left}%`, "--from-top": `${(beat.from?.top ?? point.top) - 5}%` } as CSSProperties;
-  return <div className={styles.roomMoment} aria-label="Room action" data-room-event={beat.kind}>
+  return <div className={styles.roomMoment} aria-label="Room action" role="status" aria-live="polite" data-room-event={beat.kind}>
     {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{beat.name}</b><q>{beat.text}</q></div>
       : <>
         {beat.item && ["transfer", "craft"].includes(beat.kind) && <div className={styles.momentItem} style={motion}><LoosePropArt thing={beat.item} /></div>}
@@ -36,9 +37,9 @@ export function RoomMoment({ beat }: { beat: RoomBeat }) {
       </>}
   </div>;
 }
-export function RoomMomentControls({ moment, playback }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback> }) {
+export function RoomMomentControls({ moment, playback, onPause }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback>; onPause?:()=>void }) {
   return <div className={styles.momentControls} aria-label="Room playback">
     <span>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${playback.beat.name} speaks` : playback.beat.text}` : `Turn ${moment.turn} · Finished`}</span>
-    <div>{playback.beat ? <><button onClick={playback.pause}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
+    <div><button aria-label="Playback speed" onClick={()=>playback.setSpeed(playback.speed===1?2:1)}>{playback.speed}×</button>{playback.beat ? <><button onClick={()=>{onPause?.();playback.pause();}}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
   </div>;
 }

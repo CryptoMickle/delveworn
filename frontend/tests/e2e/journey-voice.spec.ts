@@ -1,4 +1,4 @@
-import {actionStarted} from "./journey-navigation";
+import {actionStarted, finishAction} from "./journey-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { SAVE_KEY, GUIDE_SAVE_KEY, restoreSave } from "../../app/living-dungeon/journey/engine";
 import { proposal, effect } from "../fixtures/journey";
@@ -52,12 +52,14 @@ const metrics = (page: Page) => page.evaluate(() => (window as unknown as { voic
 async function open(page: Page) { await page.goto("/living-dungeon/learn", { waitUntil: "networkidle" }); await page.getByRole("button", { name: "Speak with Tilly", exact: true }).click(); }
 async function send(page: Page) { await bubble(page).getByRole("button", { name: "Start talking", exact: true }).click(); await expect(bubble(page).getByText("Listening", { exact: true })).toBeVisible(); await expect(bubble(page).getByRole("region", { name: "Tilly voice conversation" })).toHaveAttribute("data-voice-state", "listening"); await bubble(page).getByRole("button", { name: "Send to Tilly", exact: true }).click(); }
 
-test("sending a voice action commits once and streams only the actual result while the room responds", async ({ page }, info) => {
+test("sending a voice action commits once and streams the actual result after the room playback", async ({ page }, info) => {
   await setup(page); await open(page);
   expect((await metrics(page)).started).toBe(0);
   await send(page);await actionStarted(page);
   await expect(bubble(page).getByRole("region",{name:"Tilly voice conversation"})).toHaveCount(0);
   await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
+  expect((await metrics(page)).speechRequests).toBe(0);
+  await finishAction(page);
   await expect.poll(async()=>(await metrics(page)).played).toBeGreaterThan(0);
   expect((await metrics(page)).speechRequests).toBe(1);
   await page.screenshot({path:info.outputPath("voice-room-action.png")});
@@ -241,4 +243,13 @@ test("closing a failed voice input discards its recording and stale error", asyn
   await expect(bubble(page).getByRole("button",{name:"Retry sending",exact:true})).toHaveCount(0);
   await expect(bubble(page).getByRole("button",{name:"Speak again",exact:true})).toBeVisible();
   expect(await page.evaluate(key=>localStorage.getItem(key), GUIDE_SAVE_KEY)).toBeNull();
+});
+
+test("speaking an idea never includes an abandoned typed attack draft",async({page})=>{
+ await setup(page);await open(page);await bubble(page).getByRole("button",{name:"Write instead",exact:true}).click();
+ await page.getByLabel("Describe your action and what you hope it will do.").fill("Attack Gary with my sword.");
+ const close=page.getByRole("button",{name:"Close panel",exact:true});if(await close.isVisible())await close.click();
+ let sent="";page.on("request",r=>{if(r.url().endsWith("/api/living-dungeon/journey"))sent=r.postDataJSON().text;});
+ await page.getByRole("button",{name:"Speak with Tilly",exact:true}).click();await send(page);await actionStarted(page);
+ expect(sent).toBe("Pick up the brass bell.");expect(sent).not.toContain("Attack");await finishAction(page);
 });

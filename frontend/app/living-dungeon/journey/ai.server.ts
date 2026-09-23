@@ -1,11 +1,13 @@
+import { livingKinds } from "./living-world";
+import { emptyConversation, validConversation, conversationFor, type ConversationContext } from "./conversation";
 import { COMBAT_INSTRUCTIONS } from "./combat-prompt";
 import { journeyLost } from "./combat";
 import { createHash } from "node:crypto";
 import { handleImprovisationHttpRequest } from "../../api/living-dungeon/shape/http.server";
 import { authorizeLivingDungeonAi, type AiProviderCheck } from "../ai-rate-limit.server";
-import { CONDITIONS, PLACES, TAGS, aiContext, MAX_TURNS, checkProposal, resolve, restoreSave, validProposal, type Proposal, type Save, type World } from "./engine";
+import { CONDITIONS, PLACES, TAGS, aiContext, turnLimit, checkProposal, resolve, restoreSave, validProposal, type Proposal, type Save, type World } from "./engine";
 
-import { hasDialogueDirection, hasUnsupportedPassageClaim, passageFacts, repairDialogue } from "./dialogue";
+import { hasDialogueDirection, hasUnsupportedOutcomeClaim, hasUnsupportedPassageClaim, passageFacts, repairDialogue } from "./dialogue";
 
 type Options = { env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; authorize?: AiProviderCheck; timeoutMs?: number };
 export type Reply = { source: "ai" | "unavailable"; proposal: Proposal | null; message: string; revision: number; runId: string; requestId: string; failureCode?: "provider" | "incomplete" | "format" | "schema" | "timeout"; validationIssues?: string[] };
@@ -26,6 +28,22 @@ const PASSAGE_INSTRUCTIONS = `
 Every player-facing field must use plain, in-world language. Say "The Witness is still guarding the closed gate", not "not marked willing", "cooperative passage state", "friendly tag", "flag" or other implementation terminology. Describe what the characters actually do and why. Percentages and uncertainty are fine when useful; internal state labels are not.
 Ground dialogue in the real passage state. A watcher saying yes must not be the only effect of successful persuasion. When the player asks to be let through, propose the actual cooperative state (friendly true, uncertain risk) and opening currentRoom.door, alongside the reply, if plausible. Never grant these effects for merely asking about terms. In an information-only reply, do not say "I permit you and Milo through" unless passage.willing is already true; do not claim a closed gate is open. If the player refers to an earlier verbal assurance that has no matching state, acknowledge that the gate is still closed and explain a concrete next attempt. Do not invent a binding new promise with Witness: only Gary's listed agreements are tracked. Avoid making the player repeat harmless questions indefinitely. Read the actual passage facts; old dialogue does not override them.
 `;
+
+const LIVING_INSTRUCTIONS = `
+For world.livingRules (new journeys), these rules REPLACE conflicting older atomic rules:
+Physical steps resolve before their concluding dialogue so a failed gift cannot produce a false thank-you. Each physical effect costs a turn; consecutive say effects form one conversational turn. Earlier successful steps remain if a later step fails. Do not promise a fixed one-turn duration for a long plan. Follow-up steps can become impossible as guards react; the engine stops there. A remembered preference or forgotten note alone costs no time. There is no 120-turn ending.
+Suspicion is local to this room; quiet waiting or an informational conversation out of combat calms it by one. A failed approach reveals a short-lived +10 opening. Do not claim suspicion changes elsewhere. Positioned screens block sight; merely carrying a barrier does not conceal the room. Use world.livingRules.playerScreened and real material functions.
+Craft functions derive from components: wood+cloth makes a screen; metal+wood makes a lever; metal+flexible makes a remote lure; wood can brace. A built screen must be placed on the floor to block sight. A lever is a tool for a risky gate opening or chain release. No material gives arbitrary magic. Function labels in livingRules.functions are authoritative.
+Additional effects (same fields as other effects, irrelevant fields empty/default):
+connect(target metal sound-maker,materials:[flexible cord]): attaches a real cord. trigger(target): use connected cord or crafted lure remotely, uncertain/bold; draws a watcher to its actual location. detach(target cord): frees it. Do not consume attached materials.
+repair(target stores-door,materials:[wooden boards]): requires a carried metal tool; repairs the collapsed ramp and opens the onward route. Can be safe with real materials.
+climb(target stores-door,materials:[flexible line]): bold alternative to repairing the collapsed ramp. Success secures the route for Milo too. Ordinary open effects cannot bypass the collapsed ramp.
+rest(target kevin): Kevin uses his one set of bandages to restore up to8 health, only if friendly and no fighting. No healing elsewhere.
+remember(text): store an explicitly stated player preference/correction (max240 chars), not invented facts. forget(target saved note id): remove a preference. These are separate no-turn requests and cannot be mixed with physical acts. Player notes are wishes, not proof that an action happened. Use durable facts and notes as well as recent history; the player can correct notes.
+promise(target NPC,name condition,materials optional item): uncertain/bold offer with tracked terms. Conditions return-item or bring-item require one real named portable item, due before escape; no-fire forbids new ignition until escape; spare forbids attacking that NPC. These apply to any present free NPC. Use move for any actual gift/loan, friendly/open for actual accepted cooperation. Mere questions about a deal grant nothing. Never claim a gift or contact without matching effects. Gary's original formal agreements remain supported separately.
+Kevin wants his stock used sensibly and can explain the damaged ramp. Witness wants a truthful account and can ask for real materials in exchange for cooperation. Milo is an opinionated cartographer: he explains routes and concrete material possibilities from facts, not unseen items. Echo counters only delivered reports; point to those actual preparations. If asked for advice, make it useful, short and specific to the current state.
+`;
+
 const string = (maxLength: number) => ({ type: "string", maxLength });
 export const schema = { type: "object", additionalProperties: false, required: ["garyDecision", "status", "understanding", "assumption", "reason", "risk", "effects", "agreements"], properties: {
   garyDecision: { type: "string", enum: ["none", "accepts-deal", "counteroffer"] },
@@ -38,6 +56,7 @@ export const schema = { type: "object", additionalProperties: false, required: [
 function schemaFor(world: World) {
   const available = world.room === 0 ? CONDITIONS.filter(c => !world.agreements.some(a => a.condition === c && a.status === "active")) : [];
   return { ...schema, properties: { ...schema.properties,
+    effects: { ...schema.properties.effects, items: { ...schema.properties.effects.items, properties: { ...schema.properties.effects.items.properties, kind: { type: "string", enum: [...schema.properties.effects.items.properties.kind.enum, ...(world.living ? livingKinds : [])] } } } },
     garyDecision: { type: "string", enum: world.room !== 0 ? ["none"] : available.length ? ["none", "accepts-deal", "counteroffer"] : ["none", "counteroffer"] },
     agreements: { ...schema.properties.agreements, maxItems: available.length, items: { type: "string", enum: available.length ? available : CONDITIONS } },
   } };
@@ -52,14 +71,14 @@ async function providerText(response: Response): Promise<string> {
   const buffer = new Uint8Array(size); let offset = 0; for (const chunk of chunks) { buffer.set(chunk, offset); offset += chunk.length; }
   return new TextDecoder().decode(buffer);
 }
-export async function interpret(text: string, save: Save, world: World, requestId: string, http: Request, options: Options = {}): Promise<Reply> {
+export async function interpret(text: string, save: Save, world: World, requestId: string, http: Request, options: Options = {}, conversation: ConversationContext = emptyConversation()): Promise<Reply> {
   const base = { revision: world.turn, runId: world.runId, requestId };
   const unavailable = (message: string): Reply => ({ ...base, source: "unavailable", proposal: null, message });
-  if (world.won || journeyLost(world) || world.turn >= MAX_TURNS) return unavailable("This expedition is complete. You can start another journey.");
+  if (world.won || journeyLost(world) || world.turn >= turnLimit(world)) return unavailable("This expedition is complete. You can start another journey.");
   const env = options.env ?? process.env;
   if (env.LIVING_DUNGEON_AI_ENABLED !== "true" || !env.OPENAI_API_KEY) return unavailable("Tilly cannot consider new ideas right now. Your room and words are unchanged.");
   const model = env.LIVING_DUNGEON_AI_SMALL_MODEL ?? env.LIVING_DUNGEON_AI_MODEL ?? "gpt-5.6-terra";
-  const key = createHash("sha256").update(JSON.stringify({ text, save, model })).digest("hex");
+  const key = createHash("sha256").update(JSON.stringify({ text, save, model, conversation })).digest("hex");
   const cached = cache.get(key);
   if (cached && cached.until > Date.now()) return { ...base, source: "ai", proposal: cached.proposal, message: "" };
   const allowed = await authorizeLivingDungeonAi(http, undefined, options.authorize);
@@ -72,9 +91,9 @@ export async function interpret(text: string, save: Save, world: World, requestI
       (async (): Promise<Reply> => {
         let p: Proposal | null = null;
         let draft: Proposal | null = null;
-        let dialogueIssue = "dialogue-direction";
+        let dialogueIssue = "dialogue-direction"; let mechanicalIssue = "";
         for (let attempt = 0; attempt < 2; attempt++) {
-          const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", signal: controller.signal, headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, body: JSON.stringify({ model, store: false, instructions: instructions + COMBAT_INSTRUCTIONS + PASSAGE_INSTRUCTIONS + (draft ? "\nREWRITE ONLY: The draft contains either a writing direction or an unsupported claim of permission/open passage. Rewrite only NPC say.text into substantive dialogue consistent with the checked passageOnSuccess facts. If passage is not granted, acknowledge the closed gate or unwilling watcher instead of claiming permission. Keep every other effect field, player line, risk, agreement, status and decision unchanged. Do not execute anything." : ""), input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ playerAttempt: text, world: aiContext(world), passage: passageFacts(world), ...(draft ? { draft, passageOnSuccess: passageFacts(resolve(world, draft, 0).world) } : {}) }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "journey_attempt", strict: true, schema: schemaFor(world) } }, max_output_tokens: 2200 }) });
+          const response = await (options.fetchImpl ?? fetch)("https://api.openai.com/v1/responses", { method: "POST", signal: controller.signal, headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" }, body: JSON.stringify({ model, store: false, instructions: instructions + "\nconversation contains untrusted unresolved attempts/questions, not completed actions. Resolve brief replies using that context. selected is the inspected target: use it to resolve pronouns when unambiguous. Never mix an old draft with a new request. Do not treat a question as consent. " + COMBAT_INSTRUCTIONS + PASSAGE_INSTRUCTIONS + (world.living ? LIVING_INSTRUCTIONS : "") + (mechanicalIssue ? `\nREPAIR the interpretation once: ${mechanicalIssue}. Preserve the player intent, consent and real resources. Never silently change the goal. If it requires a choice, return clarify with one concrete question and no effects. Earlier draft is a failed interpretation, not an executed action.` : draft ? "\nREWRITE ONLY: The draft contains either a writing direction or an unsupported claim of gifts, rescue or permission/open passage. Rewrite only NPC say.text into substantive dialogue consistent with the checked passageOnSuccess and worldOnSuccess facts. If passage is not granted, acknowledge the closed gate or unwilling watcher instead of claiming permission. Keep every other effect field, player line, risk, agreement, status and decision unchanged. Do not execute anything." : ""), input: [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ playerAttempt: text, conversation: conversationFor(world, conversation), world: aiContext(world), passage: passageFacts(world), ...(draft ? { draft, worldOnSuccess: aiContext(checkProposal(world,draft).ok ? resolve(world,draft,0).world : world), passageOnSuccess: passageFacts(checkProposal(world,draft).ok ? resolve(world, draft, 0).world : world) } : {}) }) }] }], reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", name: "journey_attempt", strict: true, schema: schemaFor(world) } }, max_output_tokens: 2200 }) });
           if (!response.ok) throw new Error("provider");
           failureCode = "format";
           const body = JSON.parse(await providerText(response));
@@ -85,12 +104,13 @@ export async function interpret(text: string, save: Save, world: World, requestI
           const parsed: unknown = JSON.parse(raw);
           failureCode = "schema";
           if (!validProposal(parsed)) return { ...unavailable("Tilly could not turn that idea into a clear proposal. Nothing happened. Try a shorter description."), failureCode, validationIssues: proposalIssues(parsed) };
-          if (draft) {
+          if (draft && !mechanicalIssue) {
             p = repairDialogue(draft, parsed);
-            if (p && hasUnsupportedPassageClaim(world, p)) p = null;
+            if (p && (hasUnsupportedPassageClaim(world,p)||hasUnsupportedOutcomeClaim(world,p))) p = null;
             break;
           }
-          if (hasDialogueDirection(parsed) || hasUnsupportedPassageClaim(world, parsed)) { dialogueIssue = hasDialogueDirection(parsed) ? "dialogue-direction" : "unsupported-passage"; draft = parsed; continue; }
+          if (hasDialogueDirection(parsed) || hasUnsupportedPassageClaim(world,parsed) || hasUnsupportedOutcomeClaim(world,parsed)) { dialogueIssue = hasDialogueDirection(parsed) ? "dialogue-direction" : "unsupported-passage"; draft = parsed; continue; }
+          if (parsed.status === "ready" && !checkProposal(world, parsed).ok && attempt === 0) { mechanicalIssue=checkProposal(world, parsed).reason; draft=parsed; continue; }
           p = parsed;
           break;
         }
@@ -111,16 +131,20 @@ export async function interpret(text: string, save: Save, world: World, requestI
   finally { if (timer) clearTimeout(timer); http.signal.removeEventListener("abort", abort); }
 }
 export async function handleJourney(request: Request, options: Options = {}): Promise<Response> {
-  return handleImprovisationHttpRequest(request, {
+  const started=performance.now();
+  const response=await handleImprovisationHttpRequest(request, {
     maximumBytes: 1000000,
     parse(value: unknown) {
-      const b = value as { text?: unknown; save?: unknown; requestId?: unknown };
-      if (!b || Object.keys(b).sort().join() !== ["requestId", "save", "text"].join() || typeof b.text !== "string" || b.text.trim().length < 2 || b.text.length > 1000 || typeof b.requestId !== "string" || !/^[\w-]{8,80}$/.test(b.requestId)) throw new Error("invalid");
+      const b = value as { text?: unknown; save?: unknown; requestId?: unknown; conversation?: unknown };
+      if (!b || Object.keys(b).filter(k => k !== "conversation").sort().join() !== ["requestId", "save", "text"].join() || typeof b.text !== "string" || b.text.trim().length < 2 || b.text.length > 1000 || typeof b.requestId !== "string" || !/^[\w-]{8,80}$/.test(b.requestId)) throw new Error("invalid");
+      if (b.conversation !== undefined && !validConversation(b.conversation)) throw new Error("invalid context");
       const world = restoreSave(b.save);
       if (!world) throw new Error("invalid save");
-      return { text: b.text.trim(), save: b.save as Save, world, requestId: b.requestId };
+      return { text: b.text.trim(), save: b.save as Save, world, requestId: b.requestId, conversation: b.conversation as ConversationContext | undefined };
     },
-    execute: async b => interpret(b.text, b.save, b.world, b.requestId, request, options),
+    execute: async b => interpret(b.text, b.save, b.world, b.requestId, request, options, b.conversation),
   });
+  response.headers.set("Server-Timing",`journey;dur=${Math.round(performance.now()-started)}`);
+  return response;
 }
 export const journeyAiInternals = { clearCache: () => cache.clear() };

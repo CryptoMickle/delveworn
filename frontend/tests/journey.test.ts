@@ -89,7 +89,7 @@ test("AI gets only present things plus real persistent context and cannot mutate
  return Response.json({status:"completed",output_text:JSON.stringify(proposal([effect({target:"kevin",text:"You returned the key and brought your screen."})]))});}) as typeof fetch});
  assert.equal((await response.json()).source,"ai");assert.equal(calls,1);assert.equal(JSON.stringify(save),raw);
  assert.equal(aiContext(restoreSave(save)!).things.some(t=>t.id==="echo"),false);
- assert.equal(restoreSave({...save,version:4}),null);assert.equal(restoreSave({...save,entries:[...save.entries,{proposal:pack,roll:0}]}),null);
+ assert.equal(restoreSave({...save,version:5}),null);assert.equal(restoreSave({...save,entries:[...save.entries,{proposal:pack,roll:0}]}),null);
 });
 test("the new API rejects an AI action against an absent person instead of returning a playable proposal", async () => {
  journeyAiInternals.clearCache();const save=fixture(1);

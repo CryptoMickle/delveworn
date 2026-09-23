@@ -25,7 +25,7 @@ test("combat acts once, reacts, offers alternatives and replays without changing
  }
  await closePanel(page);
  await expect(page.getByLabel("Your health and combat")).toContainText("21/24 health");
- await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toContainText("Fighting · 7/12");
+ await expect(page.getByLabel("The room as it is now")).toContainText("Fighting · 7/12");
  await move(page,"Guard"); await act(page); await closePanel(page);
  await move(page,"Disarm"); await act(page); await closePanel(page);
  await expect(page.getByLabel("Your health and combat")).toContainText("20/24 health");

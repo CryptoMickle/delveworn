@@ -1,6 +1,6 @@
 /** Choreography for a committed turn. Rules resolve once; these frames only
  * explain that result. Recorded end positions survive reloads without rerouting. */
-import { here, type ActorPositions, type Proposal, type Thing, type World } from "./engine";
+import { here, type Resolution, type ActorPositions, type Proposal, type Thing, type World } from "./engine";
 import { vitality } from "./combat";
 import { floorDistance, validPoint, walkRoute } from "./navigation";
 import { roomLayout, shortName, BENCH_POSITION, type Point } from "./scene-layout";
@@ -35,7 +35,14 @@ export function approachRoute(world: World, actor: string, focus: Point, distanc
     .sort((a,b) => pathLength(a)-pathLength(b))[0] ?? null;
 }
 
-export function stageRoomTurn(before: World, proposal: Proposal, outcome: {world: World; changes: string[]; success: boolean}): RoomTurn {
+export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {
+  if(outcome.segments?.length) {
+    const beats:RoomBeat[]= [];let actors=before.actors;
+    for(const segment of outcome.segments) {
+      const staged=stageRoomTurn({...segment.before,actors},segment.proposal,segment.result);beats.push(...staged.beats);actors=staged.positions;
+    }
+    return {id:`${outcome.world.runId}:${outcome.world.turn}`,room:outcome.world.room,turn:outcome.world.turn,beats,positions:actors};
+  }
   const raw = roomTurn(before,proposal,outcome), after = outcome.world;
   let frame = copy(before);
   frame.turn = after.turn; frame.alert = after.alert;
@@ -75,7 +82,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: {world
   // would make the automatic layout choose different positions for them.
   const destinationLayout=roomLayout(after);
   if(outcome.success && proposal.effects.some(e=>e.kind==="retreat")) move("player",walkRoute(frame,{left:15,top:83},point("player")),"You fall back towards the entrance.");
-  if(outcome.success) for(const e of proposal.effects.filter(e=>["brace","detach","consume"].includes(e.kind))) {
+  if(outcome.success) for(const e of proposal.effects.filter(e=>["brace","detach","consume","repair","climb","connect","rest"].includes(e.kind))) {
     if(find(e.target)) approach("player",e.target,"object");
     frame.attachments=copy(after.attachments);
   }
@@ -112,10 +119,10 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: {world
         approach(carrier,destinationLayout.pointFor(next.id),"object");beat.from=point(carrier);
       }
     } else if(beat.kind==="sound") {
-      approach("player",beat.target,"object");frame.lastSound=copy(after.lastSound);
+      if(!proposal.effects.some(e=>e.kind==="trigger")) approach("player",beat.target,"object");frame.lastSound=copy(after.lastSound);
       if(frame.lastSound)frame.lastSound.point=point(beat.target);
     } else if (beat.kind==="move" && old && next) {
-      if(next.tags.includes("distracted") && after.lastSound && proposal.effects.some(e=>e.kind==="sound")) approach(old.id,after.lastSound.point ?? destinationLayout.pointFor(after.lastSound.source),"object");
+      if(next.tags.includes("distracted") && after.lastSound && proposal.effects.some(e=>(e.kind==="sound"||e.kind==="trigger"))) approach(old.id,after.lastSound.point ?? destinationLayout.pointFor(after.lastSound.source),"object");
       else move(old.id,walkRoute(frame,destinationLayout.pointFor(old.id),point(old.id),old.id) ?? approachRoute(frame,old.id,destinationLayout.pointFor(old.id),"object"),`${shortName(old)} moves to the ${next.place}.`);
     } else if (beat.kind==="craft") {
       // Use the worktable, and approach loose materials first when necessary.

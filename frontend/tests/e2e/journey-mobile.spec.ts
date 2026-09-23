@@ -41,8 +41,8 @@ for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932]]) 
   const metrics = await page.evaluate(() => ({ height: innerHeight, pageHeight: document.documentElement.scrollHeight, scroll: scrollY }));
   expect(metrics.pageHeight).toBeLessThanOrEqual(height + 1);
   await page.screenshot({ path: info.outputPath(`room-${width}.png`), fullPage: true });
-  await openPanel(page, "rook"); await expect(draft(page)).not.toBeFocused();
-  await page.getByRole("button", { name: "Write instead", exact: true }).click(); await expect(draft(page)).toBeFocused();
+  await openPanel(page, "rook"); await expect(draft(page)).toBeFocused();
+  await draft(page).click(); await expect(draft(page)).toBeFocused();
   await draft(page).fill("Ask Gary what he wants. Keep Milo safe.");
   await closePanel(page); await page.getByRole("button", { name: "Inspect Gary", exact: true }).click();
   await expect(page.getByRole("img", { name: "Portrait of Gary" })).toBeVisible();
@@ -91,7 +91,7 @@ test("closing, denying or abandoning microphone permission preserves the draft a
 test("microphone denial offers writing, and a failed transcription cannot erase text", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 }); await mockMic(page, "denied"); await page.goto("/living-dungeon");
   await startVoice(page); await expect(page.getByRole("dialog").getByRole("alert")).toContainText("Microphone access was not allowed");
-  await page.getByRole("button", { name: "Write instead", exact: true }).click(); await expect(draft(page)).toBeFocused(); await draft(page).fill("Ask about the key.");
+  await draft(page).click(); await expect(draft(page)).toBeFocused(); await draft(page).fill("Ask about the key.");
   await closePanel(page); await mockMic(page); await page.reload();
   await page.route("**/api/living-dungeon/transcribe", route => route.fulfill({ status: 503, json: { message: "Dictation is unavailable. You can type instead." } }));
   await openPanel(page, "rook"); await draft(page).fill("Ask about the key."); await page.getByRole("button", { name: "🎙 Dictate your idea", exact: true }).click();
@@ -110,7 +110,7 @@ test("late transcription after closing is discarded and full drafts are never ov
 test("small landscape and enlarged text keep panel controls reachable without horizontal overflow", async ({ page }, info) => {
   await page.setViewportSize({ width: 667, height: 320 }); await page.goto("/living-dungeon");
   await page.addStyleTag({ content: "html,main{font-size:24px !important}" }); await openPanel(page, "rook");
-  await page.getByRole("button", { name: "Expand panel", exact: true }).click(); await page.getByRole("button", { name: "Write instead", exact: true }).click(); await draft(page).fill("Ask Gary a question.");
+  await page.getByRole("button", { name: "Expand panel", exact: true }).click(); await draft(page).click(); await draft(page).fill("Ask Gary a question.");
   await expect(page.getByRole("button", { name: "Try this", exact: true })).toBeEnabled(); await page.getByRole("button", { name: "Try this", exact: true }).scrollIntoViewIfNeeded();
   await expect(page.getByRole("button", { name: "Try this", exact: true })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(667); await page.screenshot({ path: info.outputPath("landscape-large-text.png") }); await closePanel(page);

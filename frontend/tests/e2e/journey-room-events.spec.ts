@@ -30,12 +30,12 @@ test("confirmed conversation, rescue and construction play in the room and repla
   await compose(page,"Ask Gary to lend his key.");
   await actionStarted(page);
   if (onPhone(page)) await expect(page.getByRole("dialog")).not.toBeVisible();
+  await nextUntil(page,"transfer");
+  await expect(scene(page).getByLabel("Room action")).toContainText("Iron key");
   await nextUntil(page,"speech");
   await expect(scene(page).locator("[data-light]")).toBeInViewport({ratio:1});
   await expect(scene(page).getByLabel("Room action")).toContainText("Return my key");
   await page.screenshot({path:info.outputPath("gary-speaks-in-room.png")});
-  await nextUntil(page,"transfer");
-  await expect(scene(page).getByLabel("Room action")).toContainText("Iron key");
   await page.getByLabel("Room playback").getByRole("button",{name:"Done",exact:true}).click();
   const saved = await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY);
   await page.getByRole("button",{name:"Replay room action",exact:true}).click();

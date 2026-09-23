@@ -1,6 +1,6 @@
 import {finishAction as act} from "./journey-navigation";
 import { test, expect, type Page } from "@playwright/test";
-import { SAVE_KEY, GUIDE_SAVE_KEY, restoreSave, type Proposal } from "../../app/living-dungeon/journey/engine";
+import { SAVE_KEY, GUIDE_SAVE_KEY, restoreSave, newSave, type Proposal } from "../../app/living-dungeon/journey/engine";
 import { fixture, loan, rescue, pack, supplies, effect, proposal, open, wait } from "../fixtures/journey";
 import { createRun } from "../../app/living-dungeon/mind/engine";
 import { envelope, SAVE_KEY as ORIGINAL_KEY } from "../../app/living-dungeon/mind/storage";
@@ -17,6 +17,7 @@ async function guideHeading(page: Page, name: string) {
 }
 const currentRoom=async(page:Page,name:string)=>expect(page.getByLabel("The room as it is now").getByText(name,{exact:true})).toBeVisible();
 test("a free expedition reaches Kevin, Witness and Echo with its actual possessions, and keeps original saves",async({page},info)=>{
+ await page.addInitScript(({key,value})=>{if(!localStorage.getItem(key))localStorage.setItem(key,value);},{key:SAVE_KEY,value:JSON.stringify(newSave())});
  const original=JSON.stringify(envelope(createRun(20260922,"original-journey-test")));
  await page.addInitScript(({key,value})=>localStorage.setItem(key,value),{key:ORIGINAL_KEY,value:original});
  await setup(page,[loan,rescue,pack,supplies,proposal([effect({kind:"tag",target:"conduit",tag:"open",enabled:false})]),open("archive-door"),open("echo-door")]);
@@ -84,7 +85,7 @@ test("stopping a queued report and extinguishing a flame are reflected in the ro
 });
 test("corrupt and cross-tab saves cannot be overwritten",async({page})=>{
  await page.addInitScript(key=>localStorage.setItem(key,"broken"),SAVE_KEY);await setup(page,[wait]);await page.goto("/living-dungeon");await expect(page.getByText(/Existing data has been left untouched/)).toBeVisible();await ask(page,"Wait a moment.");await act(page);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("broken");
- await page.evaluate(key=>window.dispatchEvent(new StorageEvent("storage",{key,newValue:"changed"})),SAVE_KEY);await closePanel(page);await expect(page.getByRole("button",{name:"Reload the updated room"})).toBeVisible();if(onPhone(page))await expect(page.getByRole("button",{name:"What happened"})).toBeDisabled();else await expect(page.getByRole("button",{name:"Try this",exact:true})).toBeDisabled();
+ await page.evaluate(key=>window.dispatchEvent(new StorageEvent("storage",{key,newValue:"changed"})),SAVE_KEY);await closePanel(page);await expect(page.getByRole("button",{name:"Reload the updated room"})).toBeVisible();if(onPhone(page))await expect(page.getByRole("button",{name:"Write to Tilly"})).toBeDisabled();else await expect(page.getByRole("button",{name:"Try this",exact:true})).toBeDisabled();
 });
 
 test("asking Gary for terms is a conversation, not a successful rescue or accepted deal",async({page},info)=>{
@@ -93,6 +94,7 @@ test("asking Gary for terms is a conversation, not a successful rescue or accept
  await expect(page.getByText("100% chance",{exact:true})).toHaveCount(0);
  await act(page);
  if(onPhone(page))await openPanel(page,"rook");
+ await page.getByText("Last outcome",{exact:true}).click();
  await expect(page.getByRole("status")).toContainText("You talked.");
  await expect(page.getByRole("status")).toContainText("Promise to bring my key back");
  await expect(page.getByRole("status")).not.toContainText("It worked.");

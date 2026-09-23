@@ -19,7 +19,20 @@ export function spokenOutcome(changes: string[]): string {
   // Never hide a lost journey behind a successful individual action.
   const ended = changes.find(line => /^(You fall\.|Milo has fallen\.)/.test(line));
   if (ended) return short(ended, 280);
-  const lines = changes.map(naturalOutcome);
+  const victory = changes.find(line => /reach the surface together/.test(line));
+  if (victory) return "You and Milo reached the surface. You found your way home together.";
+  const priority = (line: string) => /no longer bound|Milo is free/.test(line) ? 100
+    : /hits back|health|defeated|yields/i.test(line) ? 95
+    : /→ your satchel|→ player/.test(line) ? 90
+    : /now open|shuts |Report stopped|Echo received|queues a report/.test(line) ? 85
+    : /Promise broken|withdraws/.test(line) ? 80
+    : /You and Milo enter/.test(line) ? 75
+    : /→|covers|extinguish|holds|muffles|soaks|made/.test(line) ? 60
+    : /^You:/.test(line) ? -20 : /: “/.test(line) ? 10 : /promise/i.test(line) ? 20 : 40;
+  const meaningful = changes.filter(line => !/^(It worked\.|You talked\.)$/.test(line));
+  const sorted = meaningful.map((line, index) => ({line, index})).sort((a,b) => priority(b.line)-priority(a.line) || a.index-b.index).map(x=>x.line);
+  const prefix = changes[0] === "It worked." ? [changes[0]] : [];
+  const lines = [...prefix, ...sorted].map(naturalOutcome);
   let result = "";
   for (let i = 0; i < lines.length; i++) {
     const next = `${result} ${lines[i]}`.trim();

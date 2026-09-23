@@ -1,4 +1,3 @@
-import { actionStarted } from "./journey-navigation";
 import { test, expect, type Page } from "@playwright/test";
 import { GUIDE_SAVE_KEY, SAVE_KEY, restoreSave } from "../../app/living-dungeon/journey/engine";
 import { fixture, wait, proposal, effect } from "../fixtures/journey";
@@ -41,7 +40,7 @@ test("objects inspect, blocked floor and drags do not move, and keyboard walking
   await expect(page.getByRole("button",{name:"Inspect You",exact:true})).not.toHaveAttribute("data-walking","true");
 });
 
-test("walking cancels an old AI response while keeping the draft, and the next request includes the new position",async({page})=>{
+test("walking preserves a pending AI response and the next request includes the new position",async({page})=>{
   let release!:()=>void, calls=0;
   await page.route("**/api/living-dungeon/journey",async route=>{
     const body=route.request().postDataJSON();calls++;
@@ -53,12 +52,11 @@ test("walking cancels an old AI response while keeping the draft, and the next r
   await page.goto("/living-dungeon");await compose(page,"Watch Gary for a moment.");await expect(page.getByText("Tilly is considering your idea…")).toBeVisible();await closePanel(page);
   await walk(page,74,85);release();
   await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
-  expect(restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(0);
-  if(onPhone(page))await page.getByRole("button",{name:"Write to Tilly"}).click();
-  await expect(page.getByLabel("Describe your action and what you hope it will do.")).toHaveValue("Watch Gary for a moment.");
-  await page.getByRole("button",{name:"Try this",exact:true}).click();
-  await actionStarted(page);
-  expect(restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(1);
+  await expect.poll(async()=>restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(1);
+  await page.getByLabel("Room playback").getByRole("button",{name:"Done",exact:true}).click();
+  await compose(page,"Watch Gary again.");
+  await expect.poll(async()=>restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(2);
+  expect(calls).toBe(2);
 });
 
 test("walking does not consume a pending report or travel through the gate",async({page})=>{

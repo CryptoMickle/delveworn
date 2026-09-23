@@ -1,0 +1,117 @@
+
+Running 22 tests using 1 worker
+
+(node:84293) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition (12.1s)
+(node:84324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-combat.spec.ts:43:5 › defeat survives reload and only an explicit confirmed restart replaces practice (1.0s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (3.2s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success (1.0s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (775ms)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:14:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.8s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:32:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (939ms)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:43:5 › walking preserves a pending AI response and the next request includes the new position (2.9s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:62:5 › walking does not consume a pending report or travel through the gate (2.7s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:73:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.5s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-walking.spec.ts:95:5 › visible floor near the back, sides and front can be reached and reloaded (1.3s)
+(node:84451) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  12 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition (12.5s)
+(node:84515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:43:5 › defeat survives reload and only an explicit confirmed restart replaces practice (1.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:17:5 › confirmed conversation, rescue and construction play in the room and replay cannot act twice (3.5s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:60:5 › a missed attack shows the counterattack and persistent health without fake success (1.4s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-room-events.spec.ts:74:5 › long spoken lines fit within a narrow room and reduced motion keeps real consequences (1.2s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:14:5 › floor taps move to exact positions, keep actors fixed and survive reload without spending turns (6.5s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:32:5 › objects inspect, blocked floor and drags do not move, and keyboard walking respects reduced motion (1.2s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:43:5 › walking preserves a pending AI response and the next request includes the new position (2.8s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:62:5 › walking does not consume a pending report or travel through the gate (2.3s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:73:5 › a new floor tap and keyboard input redirect a walk from the visible position without jumping (1.6s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-walking.spec.ts:95:5 › visible floor near the back, sides and front can be reached and reloaded (1.5s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected substring: "Fighting · 7/12"
+    Received string:    "The Watch RoomTurn 1 · Suspicion 0/5WATER 2BELLWORKSPACEYouGaryMiloENTRANCECLOSEDWALL TORCHCoil of ropeOld cloakTurn 1 · Finished1×Replay room actionLitFind an opening, disarm your opponent or retreat.Find a person or objectChoose something to inspectWater jug — WorkspaceYou — Near GaryGary — Near youMilo Wrongturn — Near youIron key — Carried by GaryExit gate — ExitCoil of rope — WorkspaceOld cloak — WorkspaceLoose planks — WorkspaceBrass bell — WorkspaceWrapped cheese — Your satchelChalk — Your satchelWall torch — Back wallLooking costs nothing. Small belongings and carried items are also in the list. 1 more loose object is listed here."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+        24 × locator resolved to <div id="journey-room" aria-label="The room as it is now" class="journey-module__3VJEeW__room">…</div>
+           - unexpected value "The Watch RoomTurn 1 · Suspicion 0/5WATER 2BELLWORKSPACEYouGaryMiloENTRANCECLOSEDWALL TORCHCoil of ropeOld cloakTurn 1 · Finished1×Replay room actionLitFind an opening, disarm your opponent or retreat.Find a person or objectChoose something to inspectWater jug — WorkspaceYou — Near GaryGary — Near youMilo Wrongturn — Near youIron key — Carried by GaryExit gate — ExitCoil of rope — WorkspaceOld cloak — WorkspaceLoose planks — WorkspaceBrass bell — WorkspaceWrapped cheese — Your satchelChalk — Your satchelWall torch — Back wallLooking costs nothing. Small belongings and carried items are also in the list. 1 more loose object is listed here."
+
+
+      26 |  await closePanel(page);
+      27 |  await expect(page.getByLabel("Your health and combat")).toContainText("21/24 health");
+    > 28 |  await expect(page.getByLabel("The room as it is now")).toContainText("Fighting · 7/12");
+         |                                                         ^
+      29 |  await move(page,"Guard"); await act(page); await closePanel(page);
+      30 |  await move(page,"Disarm"); await act(page); await closePanel(page);
+      31 |  await expect(page.getByLabel("Your health and combat")).toContainText("20/24 health");
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-combat.spec.ts:28:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true }) with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true })
+        23 × locator resolved to <button>Strike</button>
+           - unexpected value "viewport ratio 0"
+
+
+      20 |    await openPanel(page, "rook");
+      21 |    const moves=page.getByRole("region",{name:"Combat moves"});
+    > 22 |    await expect(moves.getByRole("button",{name:"Strike",exact:true})).toBeInViewport();
+         |                                                                       ^
+      23 |    await expect(moves.getByRole("button",{name:"Retreat",exact:true})).toBeInViewport();
+      24 |    await page.screenshot({path:info.outputPath("mobile-combat-moves.png"),fullPage:true});
+      25 |  }
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-combat.spec.ts:22:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+  20 passed (1.2m)

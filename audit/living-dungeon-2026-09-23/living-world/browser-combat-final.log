@@ -1,0 +1,57 @@
+
+Running 4 tests using 1 worker
+
+(node:84683) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition (2.6s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-combat.spec.ts:43:5 › defeat survives reload and only an explicit confirmed restart replaces practice (1.0s)
+(node:84691) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition (12.2s)
+(node:84806) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:43:5 › defeat survives reload and only an explicit confirmed restart replaces practice (2.0s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true }) with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Combat moves' }).getByRole('button', { name: 'Strike', exact: true })
+        23 × locator resolved to <button>Strike</button>
+           - unexpected value "viewport ratio 0"
+
+
+      20 |    await openPanel(page, "rook");
+      21 |    const moves=page.getByRole("region",{name:"Combat moves"});
+    > 22 |    await expect(moves.getByRole("button",{name:"Strike",exact:true})).toBeInViewport();
+         |                                                                       ^
+      23 |    await expect(moves.getByRole("button",{name:"Retreat",exact:true})).toBeInViewport();
+      24 |    await page.screenshot({path:info.outputPath("mobile-combat-moves.png"),fullPage:true});
+      25 |  }
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-combat.spec.ts:22:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-combat-combat-acts-db5db-hanging-the-main-expedition-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-combat.spec.ts:8:5 › combat acts once, reacts, offers alternatives and replays without changing the main expedition 
+  3 passed (20.7s)

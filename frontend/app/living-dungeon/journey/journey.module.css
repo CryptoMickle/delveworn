@@ -231,3 +231,46 @@
 
 /* Safari otherwise promotes nearby tiny material buttons above a moving-floor tap. */
 .painting[data-walking=true] .roomProp[data-loose-material=true]{pointer-events:none}
+
+/* Keep the room, next action and consequence legible without repeated panels. */
+.arrival{padding:10px 14px;margin:8px 0;border-left:3px solid #b8cf9e;background:#192c21}.arrival b{color:#e1e7cd}.arrival p{margin:4px 0;font-size:.85rem;color:#c5cfb8}
+.contextActions{display:flex;gap:6px;flex-wrap:wrap}.reference{padding:4px 10px;border:1px solid #64794e;border-radius:16px;font-size:.85rem;width:fit-content}.page .reference button{padding:1px 7px;min-height:28px}
+@media(max-width:700px){
+ .arrival{margin:4px 8px;padding:7px 10px;font-size:.85rem}.arrival p{font-size:.78rem}
+
+ .panel .voiceControls{padding:0;border:0;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.panel .voiceControls button{margin:0;min-height:44px}.panel>h2{font-size:1.3rem;margin:5px 0}
+ .panel .privacy{font-size:.75rem}.sceneSpeech{font-size:clamp(13px,3.4vw,16px);width:78%;max-width:320px}
+ .figure:not([aria-pressed=true]):not([data-reaction=speech])>small{display:none}
+ .figure:not([aria-pressed=true]):not([data-reaction=speech])>b{font-size:10px;background:#10241cbb;border-radius:4px;padding:1px 3px}
+ .page .roomOutcome>span{-webkit-line-clamp:3}
+}
+
+.actorLabel{position:absolute;transform:translate(-50%,-50%);z-index:1090;pointer-events:none;white-space:nowrap;font-size:clamp(11px,1.1vw,14px);font-weight:700;line-height:1.3;padding:2px 5px;border-radius:4px;color:#f3ecd6;background:#101c16bc;text-shadow:0 1px 2px #000}
+.actorLabel[data-selected]{box-shadow:0 0 0 1px #d3dfae}
+.crossing{position:absolute;left:79%;top:29%;width:18%;height:18%;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 3px #000)}
+.echoPreparations{position:absolute;top:3%;left:2%;max-width:67%;display:flex;flex-wrap:wrap;gap:3px;z-index:1000;pointer-events:none}
+.echoPreparations span{background:#14221de6;border:1px solid #8c795966;color:#e0d1aa;font-size:10px;padding:3px 5px;display:flex;align-items:center;gap:4px;border-radius:3px}
+.echoPreparations svg{width:20px;height:20px}
+@media(max-width:700px){.momentControls{flex-wrap:wrap}.momentControls>span{flex:1 1 100%}.momentControls>div{margin-left:auto}.actorLabel{font-size:11px}.echoPreparations svg{width:14px;height:14px}.echoPreparations span{font-size:9px}}
+
+@media(max-width:700px){
+ .arrival:not([data-finished]){display:none}
+ .page .actionDock{padding-right:72px;grid-template-columns:1.1fr 1fr 1fr}
+ .actionDock .rookAction img{display:none}
+ .tillyConversation:not([data-open]){right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:52px}
+ .page .tillyBubbleButton,.page .tillyBubbleButton.tillyReplying{width:52px;height:52px;border-radius:50%;padding:4px;justify-content:center}
+ .page .tillyBubbleButton img,.page .tillyReplying img{width:42px;height:42px}
+ .tillyBubbleButton>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tillyBubbleButton::after{content:'♪';position:absolute;right:-1px;bottom:-1px;background:#d0deb1;color:#192b21;border-radius:50%;width:19px;height:19px;font-size:14px;line-height:19px}
+}
+
+.memories{border-top:1px solid #75876566;padding-top:14px;margin-top:16px}.memories>div{border-bottom:1px solid #75876544;padding-bottom:8px;margin-bottom:10px}.memories button{margin:4px 6px 4px 0;font-size:.8rem}.memories input{display:block;width:100%;min-height:44px;padding:9px;font:inherit;color:#e7edda;background:#0e1e17;border:1px solid #84936970;border-radius:4px;margin:8px 0}.memories label,.memories p{font-size:.85rem}.memories input:focus-visible{outline:2px solid #d5e7b9;outline-offset:2px}
+@media(min-width:701px){
+ .page{padding-right:96px}
+ .tillyConversation:not([data-open]){right:16px;width:64px}
+ .page .tillyBubbleButton{width:64px;height:64px;padding:5px;border-radius:50%;justify-content:center}
+ .page .tillyBubbleButton img{width:52px;height:52px}
+ .tillyBubbleButton>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+.actorLabel small{display:block;font-size:.78em;font-weight:400;text-align:center;color:#d5d8bf}

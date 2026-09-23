@@ -1,0 +1,23 @@
+import { here, echoKnowledge, type World } from "./engine";
+import { journeyLost, opponents, vitality } from "./combat";
+import { ROOMS } from "./rooms";
+
+export function currentGoal(w: World): string {
+  if (w.won) return "You and Milo reached the surface. Your journey is complete.";
+  if (journeyLost(w)) return "Your journey has ended. Your journal remembers what happened.";
+  if (opponents(w).length) return "Find an opening, disarm your opponent or retreat.";
+  if (w.things.find(t => t.id === "milo")?.tags.includes("bound")) return "Free Milo and find a way past Gary.";
+  if (here(w).find(t => t.id === ROOMS[w.room].door)?.tags.includes("open"))
+    return w.room === 3 ? "The final gate is open. Lead Milo to the surface." : "The gate is open. Choose what to take, then go together.";
+  if(w.living && w.room===1 && here(w).find(t=>t.id==="stores-door")?.tags.includes("broken"))return "Repair the collapsed ramp, or secure a line and climb with Milo.";
+  return w.room === 0 ? "Milo is free. Find a way to open the gate." : ROOMS[w.room].goal;
+}
+export function epilogue(w: World): string[] {
+  const kept = w.agreements.filter(a => a.status === "kept").length, broken = w.agreements.filter(a => a.status === "broken").length;
+  const scars = vitality(w, "player").max - vitality(w, "player").health;
+  const made = w.things.filter(t => t.id.startsWith("made-") && ["player", "milo"].includes(t.place));
+  return ["Milo adds the way home to his map. For once, he lets you check the directions.",
+    broken ? `Gary will remember ${broken} broken ${broken === 1 ? "promise" : "promises"}. Getting out did not erase your debts.` : kept ? "Gary has a story about an adventurer who kept their word." : "You found a way through without borrowing Gary’s trust.",
+    echoKnowledge(w).length ? `Echo prepared for ${echoKnowledge(w).join(", ")}. You found a way beyond those expectations.` : "Echo received no reports of your tricks. Your methods leave the dungeon with you.",
+    made.length ? `You bring ${made.map(t => t.name).join(" and ")} back into daylight — something that did not exist when you entered.` : scars ? "Your wounds tell part of the story. Bringing Milo home tells the rest." : "You and Milo step into daylight without wounds."];
+}
