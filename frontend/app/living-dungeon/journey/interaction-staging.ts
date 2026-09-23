@@ -1,3 +1,4 @@
+import { currentRules, characterCapabilities } from "./world-rules";
 /** Choreography for a committed turn. Rules resolve once; these frames only
  * explain that result. Recorded end positions survive reloads without rerouting. */
 import { here, type Resolution, type ActorPositions, type Proposal, type Thing, type World } from "./engine";
@@ -22,7 +23,7 @@ const clearReach = (a:Point,b:Point) => Array.from({length:20},(_,i)=>{
 export function approachRoute(world: World, actor: string, focus: Point, distance: Distance): Point[] | null {
   const start = roomLayout(world).pointFor(actor), wanted = interactionDistance[distance];
   const person = here(world).find(t => t.id === actor);
-  if (!person || person.tags.includes("bound") || vitality(world, actor).health === 0) return null;
+  if (!person || (currentRules(world) ? !characterCapabilities(world,actor).canMove : person.tags.includes("bound") || vitality(world, actor).health === 0)) return null;
   if (floorDistance(start,focus) <= wanted + 2.1 && (distance!=="contact" || clearReach(start,focus))) return null;
   const candidates: Point[] = [];
   for (const radius of [wanted, wanted + 2, Math.max(7,wanted - 2)]) {
@@ -54,7 +55,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
   const emit = (beat: RoomBeat) => beats.push({...beat, frame:copy(frame),face:copy(face)});
   const move = (actor: string, route: Point[] | null, text: string) => {
     if (!route?.length) return;
-    const t=find(actor); if(!t || t.tags.includes("bound") || vitality(frame,actor).health===0) return;
+    const t=find(actor); if(!t || (currentRules(frame) ? !characterCapabilities(frame,actor).canMove : t.tags.includes("bound") || vitality(frame,actor).health===0)) return;
     emit({kind:"approach",target:actor,name:shortName(t),text,point:route.at(-1)!,from:route[0],route});
     frame.actors![actor]=route.at(-1)!;
   };
@@ -104,7 +105,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       // it actually lies. Never animate an item flying across the whole room.
       const holder=find(old.place), recipient=find(next.place);
       if(holder?.kind==="person" && recipient?.kind==="person") {
-        const receiverCanWalk=!recipient.tags.includes("bound") && vitality(frame,recipient.id).health>0;
+        const receiverCanWalk=currentRules(frame)?characterCapabilities(frame,recipient.id).canMove:!recipient.tags.includes("bound") && vitality(frame,recipient.id).health>0;
         approach(receiverCanWalk ? recipient.id : holder.id,receiverCanWalk ? holder.id : recipient.id,"contact");
         beat.from=point(holder.id);
       } else if(recipient?.kind==="person") {

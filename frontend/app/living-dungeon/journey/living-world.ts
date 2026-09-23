@@ -1,4 +1,5 @@
-/** Rules for new version-4 journeys. No historical journal opts in implicitly. */
+/** Versioned living-world rules; the replay boundary preserves historical outcomes. */
+import { currentRules, looseMaterial, personalMaterial, characterCapabilities, investigateSound } from "./world-rules";
 import type { Effect, Proposal, Thing, World } from "./engine";
 import { vitality, opponents } from "./combat";
 import { roomLayout, BENCH_POSITION } from "./scene-layout";
@@ -7,6 +8,7 @@ import { ROOMS } from "./rooms";
 
 export type FunctionKind = "screen" | "lever" | "lure" | "brace";
 export type LivingState = {
+  rules?: 5; updates?: string[];
   suspicion: number[]; notes: { id: string; text: string; turn: number }[];
   facts: string[]; links: { material: string; target: string; kind: "disguise" | "restraint" | "tether" }[];
   functions: Record<string, FunctionKind[]>;
@@ -28,7 +30,7 @@ const local=(w:World)=>w.things.filter(t=>t.room===w.room||t.room==="party");
 const intact=(t:Thing)=>!t.tags.some(tag=>tag==="broken"||tag==="burning");
 const get=(w:World,id:string)=>{const t=local(w).find(t=>t.id===id);if(!t)throw new Error("Choose a person or object in this room.");return t;};
 const held=(t:Thing)=>["player","milo"].includes(t.place);
-const available=(w:World,t:Thing)=>t.kind==="object"&&intact(t)&&["entry","table","gate","player","milo"].includes(t.place)&&!w.attachments.some(a=>a.material===t.id||a.target===t.id)&&!w.living!.links.some(a=>a.material===t.id);
+const available=(w:World,t:Thing)=>currentRules(w)?looseMaterial(w,t):t.kind==="object"&&intact(t)&&["entry","table","gate","player","milo"].includes(t.place)&&!w.attachments.some(a=>a.material===t.id||a.target===t.id)&&!w.living!.links.some(a=>a.material===t.id);
 export function functionsFor(inputs: Thing[]): FunctionKind[] {
   const traits=new Set(inputs.flatMap(t=>t.tags));
   return [traits.has("wooden")&&traits.has("cloth")?"screen":null,
@@ -38,14 +40,16 @@ export function functionsFor(inputs: Thing[]): FunctionKind[] {
 }
 export function validateLivingEffect(w:World,e:Effect) {
   if(!w.living)return;
-  if(!["trigger","detach"].includes(e.kind)&&e.materials.some(id=>w.living!.links.some(a=>a.material===id)))throw new Error("That material is already in use. Detach it before using it for something else.");
+  if(!["trigger","detach"].includes(e.kind)&&e.materials.some(id=>w.living!.links.some(a=>(a.material===id || currentRules(w)&&a.target===id))))throw new Error("That material is already in use. Detach it before using it for something else.");
   if(e.kind==="move"&&w.living.links.some(a=>a.material===e.target))throw new Error("Detach that material before moving it separately.");
+  if(currentRules(w) && e.kind==="tag" && e.enabled && ["bound","disguised"].includes(e.tag) && !get(w,e.target).tags.includes(e.tag) && !personalMaterial(w,e))throw new Error(e.tag==="bound"?"Restraints need available loose rope. Detach occupied material before reusing it.":"A disguise needs loose clothing in your satchel. Detach occupied clothing first.");
   if(e.kind==="craft") {
     const inputs=e.materials.map(id=>get(w,id)), fs=functionsFor(inputs);
     if(e.traits.includes("barrier")&&!fs.includes("screen")&&!fs.includes("brace"))throw new Error("A barrier needs sturdy wood, or cloth supported by wood. Food cannot support a screen.");
     if(e.traits.includes("tool")&&!inputs.some(t=>t.tags.includes("metal")||t.tags.includes("wooden")))throw new Error("A usable tool needs a rigid metal or wooden component.");
   }
   if(["consume","craft"].includes(e.kind)&&w.living.links.some(a=>(e.kind==="craft"?e.materials:[e.target]).includes(a.material)))throw new Error("Release that material from its current use before consuming it.");
+  if(currentRules(w) && e.kind==="consume" && w.living.links.some(a=>a.target===e.target))throw new Error("Detach the connected material before using up its target.");
   if(e.kind==="tag"&&e.enabled&&e.tag==="disguised"&&e.target!=="player")throw new Error("Dress yourself using a carried cloak; dressing another person needs their cooperation first.");
   if(e.kind==="tag"&&e.enabled&&e.tag==="open"&&e.target==="stores-door"&&get(w,e.target).tags.includes("broken"))throw new Error("The loading ramp has collapsed. Repair it with boards and a metal tool, or attempt a rope-assisted climb.");
 }
@@ -56,7 +60,7 @@ export function afterLivingEffect(before:World,next:World,e:Effect,changes:strin
     if(made){l.functions[made.id]=functionsFor(e.materials.map(id=>get(before,id)));changes.push(`${made.name} can ${l.functions[made.id].map(f=>({screen:"block a line of sight when placed on the floor",lever:"pry open a gate or release a chain",lure:"make a sound you can trigger remotely",brace:"support a damaged ramp or hold a gate"}[f])).join("; ")||"be used according to its materials"}.`);}
   }
   if(e.kind==="tag"&&e.enabled&&e.tag==="disguised") {
-    const cloth=local(before).find(t=>held(t)&&t.tags.includes("cloth")&&available(before,t));
+    const cloth=currentRules(before)?personalMaterial(before,e):local(before).find(t=>held(t)&&t.tags.includes("cloth")&&available(before,t));
     if(cloth)l.links.push({kind:"disguise",target:e.target,material:cloth.id});
   }
   if(e.kind==="tag"&&e.enabled&&e.tag==="bound") {
@@ -64,6 +68,7 @@ export function afterLivingEffect(before:World,next:World,e:Effect,changes:strin
     if(rope){next.things.push({...rope,place:e.target as Thing["place"],room:get(next,e.target).room});l.links.push({kind:"restraint",target:e.target,material:rope.id});}
   }
   maintainLivingLinks(next,changes);
+  if(currentRules(next) && e.kind==="move") reopenLoan(next,e.target,changes);
   for(const d of l.debts.filter(d=>d.status==="active")) {
     const item=next.things.find(t=>t.id===d.item);
     const broken=d.condition==="no-fire"&&e.kind==="tag"&&e.tag==="burning"&&e.enabled||d.condition==="spare"&&["strike","disarm"].includes(e.kind)&&e.target===d.person||["return-item","bring-item"].includes(d.condition)&&(!item||item.tags.includes("broken"));
@@ -88,14 +93,14 @@ export function applyLivingEffect(w:World,e:Effect,p:Proposal,changes:string[]):
     l.notes=l.notes.filter(n=>n.id!==e.target);changes.push("Tilly removes that note. Your actual past actions remain in the journal.");return true;
   }
   if(e.kind==="rest") {
-    const kevin=get(w,"kevin");if(!kevin.tags.includes("friendly")||opponents(w).length||l.rested)throw new Error("Kevin can dress your wounds once, while he is willing to help and nobody is fighting.");
+    const kevin=get(w,"kevin");if(!kevin.tags.includes("friendly")||currentRules(w)&&!characterCapabilities(w,kevin.id).canSpeak||opponents(w).length||l.rested)throw new Error("Kevin can dress your wounds once, while he is willing to help and nobody is fighting.");
     const hp=vitality(w,"player");if(hp.health===hp.max)throw new Error("You are already unhurt. Save Kevin’s supplies for later.");
     w.combat??={health:{},engaged:[],disarmed:[],surrendered:[],openingTurn:null};w.combat.health.player=Math.min(hp.max,hp.health+8);l.rested=true;changes.push(`Kevin dresses your wounds. Your health: ${hp.health} → ${w.combat.health.player}/${hp.max}. His bandages are used up.`);return true;
   }
   if(e.kind==="promise") {
-    const person=get(w,e.target);if(person.kind!=="person"||["player","milo"].includes(person.id)||person.tags.includes("bound")||p.risk==="safe")throw new Error("Offer a promise to a free person here. They may refuse.");
+    const person=get(w,e.target);if(person.kind!=="person"||["player","milo"].includes(person.id)||person.tags.includes("bound")||currentRules(w)&&!characterCapabilities(w,person.id).canSpeak||p.risk==="safe")throw new Error("Offer a promise to a free person here. They may refuse.");
     if(!["return-item","bring-item","no-fire","spare"].includes(e.name))throw new Error("Offer to return or bring a real item, avoid new fires, or spare this person.");
-    if(l.debts.length>=40)throw new Error("Resolve an existing promise before taking on more obligations.");
+    if((currentRules(w)?l.debts.filter(d=>d.status==="active"):l.debts).length>=40)throw new Error("Resolve an existing promise before taking on more obligations.");
     const item=e.materials[0]?get(w,e.materials[0]):undefined;
     if(["return-item","bring-item"].includes(e.name)&&(!item||item.kind!=="object"||!intact(item)||!item.tags.includes("portable")||item.place===person.id&&e.name==="bring-item"))throw new Error("Name a real portable item that can still be brought to this person.");
     if(l.debts.some(d=>d.status==="active"&&d.person===person.id&&d.condition===e.name&&d.item===(item?.id??"")))throw new Error("That promise is already active.");
@@ -130,6 +135,7 @@ export function applyLivingEffect(w:World,e:Effect,p:Proposal,changes:string[]):
     const guard=local(w).find(t=>t.id===ROOMS[w.room].watcher&&!t.tags.includes("bound"));
     const point=roomLayout(w).pointFor(target.id), place=["entry","table","gate"].includes(target.place)?target.place:get(w,target.place).place;
     w.lastSound={source:target.id,place,point,turn:w.turn+1};
+    if(currentRules(w)){changes.push(`${target.name} sounds remotely. ${investigateSound(w,ROOMS[w.room].watcher,place)}`);return true;}
     if(guard){guard.place=place;guard.tags=[...new Set([...guard.tags,"distracted" as const])];}
     changes.push(`${target.name} sounds remotely. ${guard?`${guard.name} follows the sound.`:"Nobody is watching here."}`);return true;
   }
@@ -168,7 +174,8 @@ export function livingAdvice(w:World):string[] {
 export function livingContext(w:World) {
   if(!w.living)return undefined;
   const layout=roomLayout(w),guard=ROOMS[w.room].watcher;
-  return {...w.living,playerScreened:screened(w),distanceToWatcher:guard?Math.round(floorDistance(layout.pointFor("player"),layout.pointFor(guard))):null,advice:livingAdvice(w)};
+  const debts=currentRules(w)?[...w.living.debts.filter(d=>d.status==="active"),...w.living.debts.filter(d=>d.status!=="active").slice(-20)]:w.living.debts;
+  return {...w.living,debts,...(currentRules(w)?{capabilities:local(w).filter(t=>t.kind==="person").map(t=>({id:t.id,...characterCapabilities(w,t.id)}))}:{}),playerScreened:screened(w),distanceToWatcher:guard?Math.round(floorDistance(layout.pointFor("player"),layout.pointFor(guard))):null,advice:livingAdvice(w)};
 }
 
 /** Recheck causes after automatic fires, travel and every physical effect. */
@@ -176,10 +183,44 @@ export function maintainLivingLinks(next:World,changes:string[]) {
   const l=next.living;if(!l)return;
   for(const link of [...l.links]) {
     const material=next.things.find(t=>t.id===link.material),target=next.things.find(t=>t.id===link.target);
-    if(!material||!target||!intact(material)||(link.kind==="disguise"&&!held(material))||link.kind==="restraint"&&!target.tags.includes("bound")||link.kind==="disguise"&&!target.tags.includes("disguised")) {
+    if(!material||!target||!intact(material)||currentRules(next)&&target.kind==="object"&&target.tags.includes("broken")||(link.kind==="disguise"&&(currentRules(next)?material.place!==link.target:!held(material)))||link.kind==="restraint"&&!target.tags.includes("bound")||link.kind==="disguise"&&!target.tags.includes("disguised")) {
       if(target){const tag=link.kind==="disguise"?"disguised":link.kind==="restraint"?"bound":null;if(tag)target.tags=target.tags.filter(t=>t!==tag);}
       if(target?.id==="stores-door" && link.kind==="tether") { target.tags=target.tags.filter(t=>t!=="open");target.tags.push("broken");changes.push("The climbing line no longer secures the crossing."); }
+      if(currentRules(next)) releaseLivingMaterial(next,link);
       l.links=l.links.filter(a=>a!==link);changes.push(`The ${link.kind} ends: its material is no longer holding it in place.`);
     } else if(link.kind!=="disguise") { material.place=target.kind==="person"?target.id as Thing["place"]:target.place;material.room=target.room; }
   }
+}
+
+/** Detaching frees the component at its physical anchor, not in an NPC inventory. */
+export function releaseLivingMaterial(w:World,link:LivingState["links"][number]) {
+  const material=w.things.find(t=>t.id===link.material),target=w.things.find(t=>t.id===link.target);
+  if(material&&target&&link.kind!=="disguise"){material.place=target.place;material.room=target.room;}
+}
+function reopenLoan(w:World,itemId:string,changes:string[]) {
+  const l=w.living!,item=w.things.find(t=>t.id===itemId);
+  const debt=[...l.debts].reverse().find(d=>d.condition==="return-item"&&d.item===itemId);
+  if(debt?.status==="kept"&&(!item||item.place!==debt.person||item.tags.includes("broken"))){
+    debt.status="active";l.trust[debt.person]=(l.trust[debt.person]??0)-1;
+    changes.push(`The loan is active again: ${debt.text}`);
+  }
+}
+/** Applied once, after the exact legacy prefix. No old action is rerolled. */
+export function adoptCurrentRules(w:World) {
+  const l=w.living;if(!l||l.rules===5)return;
+  l.rules=5;const changes:string[]=[],used=new Set(w.attachments.flatMap(a=>[a.material,a.target]));
+  const kept:LivingState["links"]=[];
+  for(const link of l.links){
+    const target=w.things.find(t=>t.id===link.target);
+    if(used.has(link.material)||used.has(link.target)){
+      if(target&&link.kind!=="tether"&&!kept.some(k=>k.target===link.target&&k.kind===link.kind))target.tags=target.tags.filter(t=>t!==(link.kind==="restraint"?"bound":"disguised"));
+      changes.push(`${target?.name??"That object"} loses a duplicated ${link.kind}; its material is already in use.`);
+    }else{kept.push(link);used.add(link.material);if(target?.kind==="object")used.add(link.target);}
+  }
+  l.links=kept;maintainLivingLinks(w,changes);
+  for(const person of w.things.filter(t=>t.kind==="person"&&t.tags.includes("disguised"))){
+    if(!l.links.some(a=>a.kind==="disguise"&&a.target===person.id)){person.tags=person.tags.filter(t=>t!=="disguised");changes.push(`${person.name} has no disguise without clothing to support it.`);}
+  }
+  for(const item of new Set(l.debts.filter(d=>d.condition==="return-item").map(d=>d.item)))reopenLoan(w,item,changes);
+  if(changes.length)l.updates=changes;
 }

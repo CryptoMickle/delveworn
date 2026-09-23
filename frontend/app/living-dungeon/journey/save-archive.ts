@@ -24,7 +24,7 @@ export function expandArchive(a:unknown):Entry[] {
  });
 }
 export function compactSave(save:Save):Save {
- if(save.version!==4||save.entries.length<=48)return save;
+ if(save.version<4||save.entries.length<=48)return save;
  const older=[...(save.archive?expandArchive(save.archive):[]),...save.entries.slice(0,-24)];
  const strings:string[]=[],map=new Map<string,number>();
  const ref=(s:string)=>{const found=map.get(s);if(found!==undefined)return found;const n=strings.length;strings.push(s);map.set(s,n);return n;};

@@ -12,12 +12,21 @@ export function currentGoal(w: World): string {
   if(w.living && w.room===1 && here(w).find(t=>t.id==="stores-door")?.tags.includes("broken"))return "Repair the collapsed ramp, or secure a line and climb with Milo.";
   return w.room === 0 ? "Milo is free. Find a way to open the gate." : ROOMS[w.room].goal;
 }
+export function promiseCounts(w:World) {
+  const all=[...w.agreements,...(w.living?.debts??[])];
+  return {kept:all.filter(a=>a.status==="kept").length,broken:all.filter(a=>a.status==="broken").length};
+}
 export function epilogue(w: World): string[] {
   const kept = w.agreements.filter(a => a.status === "kept").length, broken = w.agreements.filter(a => a.status === "broken").length;
   const scars = vitality(w, "player").max - vitality(w, "player").health;
   const made = w.things.filter(t => t.id.startsWith("made-") && ["player", "milo"].includes(t.place));
   return ["Milo adds the way home to his map. For once, he lets you check the directions.",
     broken ? `Gary will remember ${broken} broken ${broken === 1 ? "promise" : "promises"}. Getting out did not erase your debts.` : kept ? "Gary has a story about an adventurer who kept their word." : "You found a way through without borrowing Gary’s trust.",
+    ...Array.from(new Set(w.living?.debts.map(d=>d.person)??[])).map(id=>{
+      const debts=w.living!.debts.filter(d=>d.person===id);
+      const name=w.things.find(t=>t.id===id)?.name??id, kept=debts.filter(d=>d.status==="kept").length, broken=debts.filter(d=>d.status==="broken").length;
+      return `${name} remembers your promises: ${kept} kept, ${broken} broken.`;
+    }),
     echoKnowledge(w).length ? `Echo prepared for ${echoKnowledge(w).join(", ")}. You found a way beyond those expectations.` : "Echo received no reports of your tricks. Your methods leave the dungeon with you.",
     made.length ? `You bring ${made.map(t => t.name).join(" and ")} back into daylight — something that did not exist when you entered.` : scars ? "Your wounds tell part of the story. Bringing Milo home tells the rest." : "You and Milo step into daylight without wounds."];
 }

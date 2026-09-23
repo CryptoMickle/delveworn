@@ -1,3 +1,4 @@
+import { currentRules, looseMaterial } from "./world-rules";
 /** Combat is journalled through ordinary proposals; old journeys acquire no new state until a fight. */
 import type { Effect, Proposal, World } from "./engine";
 export type Combat = { health: Record<string, number>; disarmed: string[]; engaged: string[]; surrendered: string[]; openingTurn: number | null };
@@ -41,7 +42,7 @@ export function validateCombat(w: World, p: Proposal) {
   if (e.materials.length > 1) throw new Error("Choose your equipped sword or one improvised weapon.");
   if (e.materials.length) {
     const weapon = w.things.find(t => t.id === e.materials[0] && (t.room === w.room || t.room === "party"));
-    if (!weapon || weapon.kind !== "object" || !weapon.tags.includes("portable") || !weapon.tags.some(t => t === "metal" || t === "wooden") || weapon.tags.some(t => t === "broken" || t === "burning") || !["entry", "table", "gate", "player", "milo"].includes(weapon.place) || w.attachments.some(a => a.material === weapon.id || a.target === weapon.id)) throw new Error("An improvised weapon needs one available, intact, loose metal or wooden object. Your equipped sword needs no material.");
+    if (!weapon || weapon.kind !== "object" || !weapon.tags.includes("portable") || !weapon.tags.some(t => t === "metal" || t === "wooden") || weapon.tags.some(t => t === "broken" || t === "burning") || !["entry", "table", "gate", "player", "milo"].includes(weapon.place) || w.attachments.some(a => a.material === weapon.id || a.target === weapon.id) || currentRules(w) && !looseMaterial(w,weapon)) throw new Error("An improvised weapon needs one available, intact, loose metal or wooden object. Your equipped sword needs no material.");
   }
 }
 /** Missing the swing still provokes its target; narration cannot erase that consequence. */

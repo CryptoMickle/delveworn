@@ -30,7 +30,7 @@ export function conversationFor(world: World, c: ConversationContext, save?: Sav
 /** A harmless floor walk may happen while an idea is interpreted. Revalidate it
  * against the latest position before committing, never against an old snapshot. */
 export const actionBinding = (s: Save) => JSON.stringify(
-  { version: s.version === 4 ? 4 : 1, runId:s.runId, entries: [...(s.archive?expandArchive(s.archive):[]),...s.entries].filter(e => !("walk" in e)) },
+  { version: s.version >= 4 ? s.version : 1, ...(s.version === 5 ? { legacyEntries:s.legacyEntries } : {}), runId:s.runId, entries: [...(s.archive?expandArchive(s.archive):[]),...s.entries].filter(e => !("walk" in e)) },
   (_key, value) => value && typeof value === "object" && !Array.isArray(value)
     ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value,
 );

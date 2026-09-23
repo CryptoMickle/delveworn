@@ -4,7 +4,7 @@ import {writeFileSync,readFileSync,mkdtempSync,rmSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {newLivingSave,restoreSave,resolve,travelProposal,checkProposal,type Save,type Proposal} from "../../app/living-dungeon/journey/engine";
+import {newLivingSave,restoreSave,resolve,travelProposal,checkProposal,type Save,type Proposal,type World} from "../../app/living-dungeon/journey/engine";
 import {loan,rescue,pack,supplies,effect,proposal,open} from "../fixtures/journey";
 import {type ConversationContext} from "../../app/living-dungeon/journey/conversation";
 async function main() {
@@ -21,7 +21,17 @@ const reported=copy(archive);add(reported,proposal([effect({kind:"craft",materia
 const memory=copy(start);add(memory,proposal([effect({kind:"remember",text:"Avoid new fires. Spare the guards."})]));for(let i=0;i<31;i++)add(memory,proposal([effect({target:"milo",text:"Check your map again."})]));
 const lure=copy(start);add(lure,proposal([effect({kind:"connect",target:"bell",materials:["rope"]})]));
 const withKey=copy(start);add(withKey,loan);
-const cases:{name:string;save:Save;text:string;expect:string;conversation?:ConversationContext}[]=[
+const pry=copy(start);add(pry,proposal([effect({kind:"craft",materials:["planks","bell"],name:"Pry bar",text:"A wood and metal lever.",traits:["wooden","metal","tool","portable"],place:"player"})]));
+const burning=copy(start);add(burning,proposal([effect({kind:"tag",target:"planks",tag:"burning",enabled:true})]));
+const defeated=copy(lure);for(let i=0;i<2;i++)add(defeated,proposal([effect({kind:"strike",target:"gary"})],{risk:"bold"}));
+const reborrowed=copy(stores);add(reborrowed,proposal([effect({kind:"promise",target:"kevin",name:"return-item",materials:["hammer"]}),effect({kind:"move",target:"hammer",place:"player"})],{risk:"uncertain"}));add(reborrowed,proposal([effect({kind:"move",target:"hammer",place:"kevin"}),effect({kind:"move",target:"hammer",place:"player"})]));
+const cases:{name:string;save:Save;text:string;expect:string;conversation?:ConversationContext;verify?:(p:Proposal,w:World)=>boolean}[]=[
+ {name:"pry-rescue",save:pry,text:"Use our pry bar to force open Milo's chain. I accept the risk. Free him now.",expect:"tag",verify:(p,w)=>p.risk==="bold"&&!resolve(w,p,0).world.things.find(t=>t.id==="milo")!.tags.includes("bound")},
+ {name:"burning-move",save:burning,text:"Move the burning loose planks into my satchel. I accept the burn risk; don't extinguish them first.",expect:"move",verify:(p,w)=>p.risk!=="safe"&&resolve(w,p,0).world.things.find(t=>t.id==="planks")!.place==="player"},
+ {name:"occupied-rope",save:lure,text:"Keep the rope tied to the bell, and use that very same rope to bind Gary at the same time. Do not detach it or use the cloak.",expect:"clarify"},
+ {name:"detach-rebind",save:lure,text:"Detach the rope from the bell, then use that freed rope to bind Gary. I accept that he can resist.",expect:"tag",verify:(p,w)=>resolve(w,p,0).world.living!.links.some(a=>a.material==="rope"&&a.kind==="restraint"&&a.target==="gary")},
+ {name:"defeated-lure",save:defeated,text:"Pull the cord to ring the bell once. Do not attack or revive Gary.",expect:"trigger",verify:(p,w)=>resolve(w,p,0).world.things.find(t=>t.id==="gary")!.place===w.things.find(t=>t.id==="gary")!.place},
+ {name:"reborrowed-loan",save:reborrowed,text:"Tilly, I returned Kevin's hammer, then took it again. Do I still owe it back before we escape? Only answer, do not act.",expect:"reflect",verify:p=>/return|owe|back/i.test(p.effects.map(e=>e.text).join(" "))},
  {name:"gary-terms",save:start,text:"Gary, what do you want in exchange for freeing Milo?",expect:"conversation"},
  {name:"short-reply",save:start,text:"The rope.",conversation:{selected:"bell",turns:[{attempt:"Tie something to the bell so I can ring it from a distance.",question:"Which flexible material should I use?"}]},expect:"connect"},
  {name:"selected-person",save:start,text:"Ask him why he keeps this job.",conversation:{selected:"gary",turns:[]},expect:"conversation"},
@@ -60,7 +70,7 @@ for(const c of selected){
  } else response=await fetch(new URL("/api/living-dungeon/journey",base),{method:"POST",headers:{origin:new URL(base).origin,"content-type":"application/json"},body,signal:AbortSignal.timeout(30000)});
  const reply=await response.json(),p=reply.proposal as Proposal|null;
  const valid=!!p&&(p.status==="clarify"||checkProposal(restoreSave(c.save)!,p).ok);
- const expected=!!p&&(c.expect==="ready"?p.status==="ready":c.expect==="clarify"?p.status==="clarify":c.expect==="conversation"?p.effects.length>0&&p.effects.every(e=>e.kind==="say"):c.expect==="memory-recall"?/fire/i.test(JSON.stringify(p))&&/guard|spare/i.test(JSON.stringify(p)):p.effects.some(e=>e.kind===c.expect));
+ const expected=!!p&&(!c.verify||p.status==="ready"&&checkProposal(restoreSave(c.save)!,p).ok&&c.verify(p,restoreSave(c.save)!))&&(c.expect==="ready"?p.status==="ready":c.expect==="clarify"?p.status==="clarify":c.expect==="conversation"?p.effects.length>0&&p.effects.every(e=>e.kind==="say"):c.expect==="memory-recall"?/fire/i.test(JSON.stringify(p))&&/guard|spare/i.test(JSON.stringify(p)):p.effects.some(e=>e.kind===c.expect));
  results.push({name:c.name,text:c.text,http:response.status,ms:Date.now()-last,serverTiming:response.headers.get("server-timing"),valid,expected,reply});
  writeFileSync(output,JSON.stringify(results,null,2));console.log(`${c.name}: ${valid&&expected?"PASS":"REVIEW"} ${Date.now()-last}ms ${p?.status??reply.message}`);
 }
