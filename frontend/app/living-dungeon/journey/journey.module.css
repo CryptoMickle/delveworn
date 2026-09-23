@@ -247,7 +247,23 @@
 
 .actorLabel{position:absolute;transform:translate(-50%,-50%);z-index:1090;pointer-events:none;white-space:nowrap;font-size:clamp(11px,1.1vw,14px);font-weight:700;line-height:1.3;padding:2px 5px;border-radius:4px;color:#f3ecd6;background:#101c16bc;text-shadow:0 1px 2px #000}
 .actorLabel[data-selected]{box-shadow:0 0 0 1px #d3dfae}
-.crossing{position:absolute;left:79%;top:29%;width:18%;height:18%;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 3px #000)}
+.page .crossing{position:absolute;left:79%;top:38%;width:18%;height:18%;padding:0;border:0;background:transparent;z-index:2;filter:drop-shadow(0 2px 3px #000)}
+.crossing svg{display:block;width:100%;height:100%;pointer-events:none}
+.labelLeaders,.materialLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none}
+.labelLeaders{z-index:1089;stroke:#c4caaeaa;stroke-width:1}
+.materialLines{z-index:900;stroke:#c0a06b;stroke-width:3;filter:drop-shadow(0 1px 1px #23170e)}
+.page .tetherEnd{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;padding:5px;background:transparent;border:0;z-index:1001;filter:drop-shadow(0 1px 2px #000)}
+.tetherEnd svg{display:block;margin:auto;width:32px;height:28px;pointer-events:none}
+.tetherEnd small{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:110px;background:#14251ef5;padding:4px;font-size:10px;line-height:1.3;pointer-events:none}
+.tetherEnd[aria-pressed=true] small,.tetherEnd:focus-visible small{display:block}
+.roomMaterials{position:relative;flex-shrink:0;z-index:1100;max-width:100%;color:#e7dec2;font-size:12px;background:#14231df0;border:1px solid #ad977366;border-radius:5px;box-shadow:0 2px 8px #0005}
+.roomMaterials summary{min-height:44px;padding:12px 10px;cursor:pointer}
+.roomTools{display:flex;align-items:center;position:relative;gap:6px}.roomTools .walkStatus{flex:1}.roomTools .roomMaterials{margin:4px 6px 4px auto}.roomMaterials>div{position:absolute;bottom:calc(100% + 6px);right:0;width:min(300px,calc(100vw - 32px));max-height:180px;overflow-y:auto;overscroll-behavior:contain;padding:6px;background:#14231df5;border:1px solid #ad977388;border-radius:5px;box-shadow:0 2px 8px #0008}
+.page .roomMaterials button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 10px;margin-top:4px;font-size:13px}
+.roomMaterials button svg{flex-shrink:0;width:36px;height:30px}
+.roomMaterials small{display:block;color:#bac5ae;font-size:11px}
+.connectedInspection{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.page .connectedInspection button{font-size:.8rem;padding:8px 12px}
 .echoPreparations{position:absolute;top:3%;left:2%;max-width:67%;display:flex;flex-wrap:wrap;gap:3px;z-index:1000;pointer-events:none}
 .echoPreparations span{background:#14221de6;border:1px solid #8c795966;color:#e0d1aa;font-size:10px;padding:3px 5px;display:flex;align-items:center;gap:4px;border-radius:3px}
 .echoPreparations svg{width:20px;height:20px}
@@ -277,3 +293,7 @@
 
 .page .voiceRetryNotice{position:absolute;right:0;bottom:calc(100% + 10px);width:min(240px,calc(100vw - 24px));padding:12px;border:1px solid #70815c;border-radius:12px;background:#14281f;box-shadow:0 4px 18px #0007;font-size:.8rem;line-height:1.4}
 .page .voiceRetryNotice button{display:block;margin-top:8px;padding:8px 12px}
+
+.sceneDescription{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.painting[data-walking=true] .tetherEnd{pointer-events:none}

@@ -110,11 +110,11 @@ export function sceneLocation(world: World, thing: Thing): string {
 
 /** Name labels have their own collision layout; saved feet never move to make
  * room for text. Coordinates use the painting, not each actor's small box. */
-export function characterLabels(world: World, focus: string | null = null) {
+export function characterLabels(world: World, focus: string | null = null, visible?: Map<string, Point & { height: number }>) {
   const layout = roomLayout(world), occupied: Box[] = [], labels = new Map<string, Point>();
   const people = [...layout.people].sort((a,b) => Number(b.id === focus) - Number(a.id === focus));
   for (const person of people) {
-    const feet = layout.pointFor(person.id), height = CHARACTER_SCALE[person.id as SceneCharacter].height / 6.67;
+    const feet = visible?.get(person.id) ?? layout.pointFor(person.id), height = visible?.get(person.id)?.height ?? CHARACTER_SCALE[person.id as SceneCharacter].height / 6.67;
     const status = combatStatus(world, person.id);
     const extraLine = Boolean(status || person.tags.includes("bound"));
     const width = Math.min(34, Math.max(status ? 31 : 13, shortName(person).length * 1.65 + 5));
