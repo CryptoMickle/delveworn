@@ -132,7 +132,7 @@ export async function interpret(text: string, save: Save, world: World, requestI
       new Promise<never>((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error("timeout")); }, options.timeoutMs ?? 18000); }),
     ]);
     return result;
-  } catch { return { ...unavailable("Tilly could not finish considering that idea. Nothing happened. You can edit it or try again."), failureCode: controller.signal.aborted ? "timeout" : failureCode, ...(failureCode === "format" ? {validationIssues:[formatStage]} : {}) }; }
+  } catch { return { ...unavailable("Tilly could not finish considering that idea. Nothing happened. You can edit it or try again."), failureCode: controller.signal.aborted ? "timeout" : failureCode, ...(["format"].includes(failureCode) ? {validationIssues:[formatStage]} : {}) }; }
   finally { if (timer) clearTimeout(timer); http.signal.removeEventListener("abort", abort); }
 }
 export async function handleJourney(request: Request, options: Options = {}): Promise<Response> {
