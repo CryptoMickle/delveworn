@@ -110,6 +110,14 @@ test("Milo must be able to approach Kevin before receiving a gift", () => {
   const out = resolve(w, q, 0); assert.equal(thing(out.world, "hammer").place, "milo"); assert.ok(gap(out.world, "milo", "kevin") <= 12.1);
 });
 
+test("a line to Milo during melee does not pull the player away before the blow is shown", () => {
+  const w = fresh(); w.actors = { player: { left: 20, top: 80 }, gary: { left: 84, top: 30 }, milo: { left: 10, top: 80 } };
+  const q = combatProposal("strike", "gary"); q.effects.push(e({ target: "milo", text: "Stay there while I deal with Gary!" }));
+  const out = resolve(w, q, 0), staged = stageRoomTurn(w, q, out);
+  const hit = staged.beats.find(b => b.kind === "damage" && b.target === "gary")!;
+  assert.ok(hit); assert.ok(gap(hit.frame!, "player", "gary") <= 12.1);
+});
+
 test("contact records a fact, not permanent cooperation; dialogue cannot fabricate it", () => {
   const save = newLivingSave(); save.runId = "contact-fact-test";
   for (const q of [loan, rescue, travelProposal(resolve(resolve(fresh(), loan, 0).world, rescue, 0).world, 1), touch("kevin")]) {
