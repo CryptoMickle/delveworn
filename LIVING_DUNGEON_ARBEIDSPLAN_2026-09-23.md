@@ -40,6 +40,14 @@ Publisert på delveworn.app med `c2e4bea`: F14/F15. Liggende telefon beholder mo
 
 Dette dekker den konkrete layout- og tekstfeilen i F14/F15. Fysisk iPhone/VoiceOver, brukertest av opplæringen og full F16-kontroll gjenstår. Ingen verdensregler eller lagringsformat er endret.
 
+## Gjennomføring – fysisk kontakt, sjette pakke, 24. september
+
+Publisert på delveworn.app med `faf99e8` + `5fd9649`: overlevering, kort håndkontakt og nærkamp krever en godkjent rute før utfallet registreres. Direkte frigjøring/binding av en person bruker også rekkevidden. Motoren og romanimasjonen bruker samme kontaktbane; hindringer kan stoppe motangrep. Tilnærming er inkludert i steget uten ekstra turbekreftelse. Tilly kan foreslå håndtrykk, berøring, kort håndholding og klem som faktiske handlinger.
+
+Nye reiser bruker v6. Aktive v4/v5-reiser bevarer både eldre regelgrenser og hele historikken, også med komprimert journal. 192 enhetstester, 44 lokale spillkontroller, fire tale-/rotasjonskontroller og 19 offentlige kontroller er bestått. Ekte AI gjennomførte håndtrykk og overlevering i isolert øving. Publiseringsstatus og kontrollbevis står i [kontaktrapporten](audit/living-dungeon-contact-2026-09-24/REPORT.md).
+
+Dette er første del av F. Materialbruk og konstruksjoner trenger fortsatt en mer fullstendig fysisk modell; enkelte øvrige tilnærminger er presentasjon. Håndkontakt er en kort gest, ikke en varig følgeavtale. NPC-initiativ, fysisk rapportlevering og målrettede hjelpeoppgaver gjenstår.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -240,8 +248,8 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Fortsett med **kontakt og framkommelighet før handling**, en avgrenset del av F som bygger på D/E. Start med overlevering, håndkontakt og nærkamp: motoren må avgjøre om målpersonen kan nås før et resultat registreres. Ved lovlig tilnærming må synlig rute ende nær riktig person; ved fysisk hindring må handlingen gi en konkret forklaring og ikke hevde at overleveringen skjedde. Vanlig samtale og fri utforsking skal fortsatt være enkle.
+Fortsett med **sammenhengende fysiske planer og målrettet NPC-hjelp**. Pakke 6 forankrer kontakt, overlevering og nærkamp i motoren. Neste avgrensning er å bruke samme grunnlag ved materialtilgang, løsning av binding via festet tau, bygging og plassering. En flertrinnsplan må fortsette fra faktisk siste posisjon, også når et konstruksjonssteg kommer før neste personkontakt.
 
-Innfør dette med eksplisitt regelversjonering og historiske replay-tester. Bevis det med minst to rom, stengt/åpen rute, tilgjengelig/utilgjengelig mål og en avbrutt vandring uten dobbelt effekt. Ikke erstatt gamle lagringer eller gjør presentasjonsanimasjonen til eneste autoritet for verdensstatus.
+Bygg deretter én gjenbrukbar hjelpeoppgave: Milo kan følge et avtalt mål eller holde en snor, med tydelig varighet, samtykke, reserverte materialer og synlig avbrytelse. Bevis oppgaven i minst to situasjoner før flere NPC-initiativ eller rom legges til. Bevar historiske regelgrenser og test kontakt, blokkert rute og avbrutt vandring uten dobbelt effekt. Varig håndholding under ferdsel kan bruke dette grunnlaget senere.
 
 F12/F13 er levert i pakke 4 og F14/F15 i pakke 5. F06 er levert som faktaminne. Full NPC-kunnskap, motiver med mekaniske følger, semantisk kontroll av replikker og senere utvidelser er fortsatt arbeid i D–H. Fysisk iPhone/VoiceOver og førstegangstestere følger som egne kontrollporter. Funnlisten over beskriver opprinnelig gjennomgang; gjennomføringsavsnittene øverst angir hva som faktisk er levert.
