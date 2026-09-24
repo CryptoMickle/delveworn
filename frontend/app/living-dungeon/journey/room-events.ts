@@ -1,6 +1,6 @@
 /** Visual receipts of a resolved turn. Never used for previews or to change the simulation. */
 import { vitality } from "./combat";
-import { here, type Proposal, type Thing, type World } from "./engine";
+import { here, type Proposal, type Tag, type Thing, type World } from "./engine";
 import { roomLayout, sceneLocation, shortName, type Point } from "./scene-layout";
 import { ROOMS } from "./rooms";
 import { walkDuration } from "./navigation";
@@ -9,6 +9,7 @@ export type RoomBeat = {
   kind: "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice";
   target: string; name: string; text: string; point: Point; from?: Point; item?: Thing;
   route?: Point[]; frame?: World; face?: Record<string, Point>;
+  condition?: { tag: Tag; enabled: boolean };
 };
 export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[]; positions?: Record<string, Point> };
 export function roomTurn(before: World, proposal: Proposal, outcome: { world: World; changes: string[]; success: boolean }): RoomTurn {
@@ -30,6 +31,10 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       if (e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);
       if (e.kind === "reflect" && outcome.changes.includes(`Tilly: “${e.text.trim()}”`)) { add("speech","player",e.text.trim());beats.at(-1)!.name="Tilly"; }
       if ((e.kind === "sound" || e.kind === "trigger") && t && after.lastSound?.source === t.id && after.lastSound.turn === after.turn) add("sound",t.id,`${t.name} rings.`);
+      if ((before.living?.rules ?? 0) >= 7 && outcome.success && t && ["connect", "brace"].includes(e.kind)) {
+        const material = visible.find(item => item.id === e.materials[0]);
+        if (material) add("notice", t.id, `${material.name} ${e.kind === "connect" ? "connected to" : "supports"} ${t.name}.`);
+      }
     }
     if (!outcome.success) add("miss", proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", "This step failed. Time still passed.");
     const targetOrder = [...new Set(proposal.effects.filter(e => e.kind !== "say").map(e => e.target))];
@@ -51,7 +56,10 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
         ["distracted", "distracted", "Distracted", "notice", "Watching again"], ["broken", "broken", "Broken", "notice", "Repaired"],
         ["disguised", "disguised", "Disguised", "notice", "Disguise removed"],
       ];
-      for (const [tag, gained, label, removed, undo] of changes) if (old.tags.includes(tag) !== t.tags.includes(tag) && !(tag === "open" && t.id === room.door && outcome.changes.some(line => line.includes("shuts the unbraced gate.")))) add(t.tags.includes(tag) ? gained : removed, t.id, t.tags.includes(tag) ? label : undo);
+      for (const [tag, gained, label, removed, undo] of changes) if (old.tags.includes(tag) !== t.tags.includes(tag) && !(tag === "open" && t.id === room.door && outcome.changes.some(line => line.includes("shuts the unbraced gate.")))) {
+        add(t.tags.includes(tag) ? gained : removed, t.id, t.tags.includes(tag) ? label : undo);
+        if ((before.living?.rules ?? 0) >= 7) beats.at(-1)!.condition = { tag, enabled: t.tags.includes(tag) };
+      }
     }
     for (const old of earlier.filter(t => t.kind === "object" && !visible.some(next => next.id === t.id))) {
       if (!proposal.effects.some(e => e.kind === "craft" && e.materials.includes(old.id))) add("notice", old.id, `${old.name} used up`, old);
@@ -65,7 +73,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     if (previous?.status === report.status) continue;
     add("report", "conduit", report.status === "sent" ? "Report reached Echo" : report.status === "stopped" ? "Report stopped" : "Witness report queued · 2 turns");
   }
-  if (after.living?.rules === 6) for (const line of outcome.changes.filter(text => text.endsWith("No blow lands."))) {
+  if ((after.living?.rules ?? 0) >= 6) for (const line of outcome.changes.filter(text => text.endsWith("No blow lands."))) {
     const enemy = visible.find(t => t.kind === "person" && line.startsWith(`${t.name} cannot reach`));
     if (enemy) add("notice", enemy.id, line);
   }

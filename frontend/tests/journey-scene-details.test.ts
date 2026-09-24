@@ -27,6 +27,7 @@ test("occupied materials have one visible use and both ends remain inspectable",
   assert.deepEqual(connectedThings(world, "gary").map(t => t.id), ["cloth"]);
   world = resolve(world, p([e({ kind: "detach", target: "rope" })]), 0).world;
   const after = roomMaterials(world);
-  assert.ok([...after.bench, ...after.floor, ...after.overflow].some(t => t.id === "rope"));
+  assert.ok(![...after.bench, ...after.floor, ...after.overflow].some(t => t.id === "rope"));
+  assert.equal(world.things.find(t => t.id === "rope")!.place, "player");
   assert.deepEqual(connectedThings(world, "bell"), []);
 });

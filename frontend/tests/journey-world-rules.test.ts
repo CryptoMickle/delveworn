@@ -24,7 +24,7 @@ for(const f of historical)test(`historical replay is byte-for-byte stable: ${f.n
 test("upgrading preserves past failures and applies new rules only beyond the journal boundary",()=>{
   const old=historical.find(f=>f.name==="v4-stopped-pry")!.save as Save;
   const unchanged=JSON.stringify(old),before=restoreSave(old)!,next=upgradeLivingSave(old);
-  assert.equal(next.version,6);assert.equal(next.legacyEntries,old.entries.length);assert.equal(next.contactEntries,old.entries.length);
+  assert.equal(next.version,7);assert.equal(next.legacyEntries,old.entries.length);assert.equal(next.contactEntries,old.entries.length);
   assert.deepEqual(restoreSave(next)!.memories,before.memories);assert.equal(restoreSave(next)!.turn,before.turn);assert.ok(thing(restoreSave(next)!,"milo").tags.includes("bound"));
   next.entries=[...next.entries,{proposal:p([tag("milo","bound",false)],{risk:"bold"}),roll:0}];
   const after=restoreSave(next)!;assert.ok(after);assert.equal(after.turn,before.turn+1);assert.ok(!thing(after,"milo").tags.includes("bound"));
@@ -72,7 +72,7 @@ test("occupied rope cannot also bind, explicit cloth can bind, and detachment ma
   const explicit=p([e({...tag("gary","bound"),materials:["rope"]})],{risk:"uncertain"});assert.equal(checkProposal(w,explicit).ok,false);
   w=step(w,[tag("gary","bound")],"uncertain").world;
   assert.equal(w.living!.links.find(a=>a.kind==="restraint")!.material,"cloth");assert.equal(new Set(w.living!.links.map(a=>a.material)).size,w.living!.links.length);
-  w=step(w,[e({kind:"detach",target:"cloth"})]).world;assert.ok(!thing(w,"gary").tags.includes("bound"));assert.equal(thing(w,"cloth").place,thing(w,"gary").place);
+  w=step(w,[e({kind:"detach",target:"cloth"})]).world;assert.ok(!thing(w,"gary").tags.includes("bound"));assert.equal(thing(w,"cloth").place,"player");
   w=step(w,[e({kind:"detach",target:"rope"})]).world;assert.ok(checkProposal(w,explicit).ok);
   w=step(w,[e({...tag("gary","bound"),materials:["rope"]})],"uncertain").world;
   assert.equal(checkProposal(w,p([e({kind:"trigger",target:"bell"})],{risk:"uncertain"})).ok,false);

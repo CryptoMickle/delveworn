@@ -53,6 +53,7 @@ test("a connected cord is drawn at its target, both ends inspect and it survives
   expect(await saved(page)).toBe(original);
   // Detachment is a real recorded action; the picture must return to a loose coil.
   append(save, p([e({ kind: "detach", target: "rope" })]));
+  append(save, p([e({ kind: "move", target: "rope", place: "entry" })]));
   await page.evaluate(({ key, save }) => localStorage.setItem(key, JSON.stringify(save)), { key: GUIDE_SAVE_KEY, save });
   await page.reload(); await expect(line).toHaveCount(0);
   await room.locator("summary", { hasText: /^Materials ·/ }).click();

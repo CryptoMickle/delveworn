@@ -5,7 +5,7 @@ import { characterCapabilities } from "./world-rules";
 import { floorDistance, floorObstacles, validPoint, walkRoute, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
 
-export const contactRules = (world: World) => world.living?.rules === 6;
+export const contactRules = (world: World) => (world.living?.rules ?? 0) >= 6;
 export type ContactMotion = { actor: string; route: Point[]; focus: Point };
 type Reach = "contact" | "object" | "conversation";
 const reach = { contact: 12, object: 11, conversation: 21 };

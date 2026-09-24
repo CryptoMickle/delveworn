@@ -1,0 +1,84 @@
+/** Rule 7: gathering, work and placement are ordered parts of one attempt. */
+import type { Effect, Proposal, Thing, World } from "./engine";
+import { approachForEffect, type ContactMotion } from "./physical-contact";
+import { looseMaterial, personalMaterial } from "./world-rules";
+import { BENCH_POSITION, roomLayout, type Point } from "./scene-layout";
+
+export const materialRules = (w: World) => (w.living?.rules ?? 0) >= 7;
+export type MaterialStep = { kind: "approach"; motion: ContactMotion } | { kind: "gather"; item: Thing; from: Point; point: Point };
+const local = (w: World) => w.things.filter(t => t.room === w.room || t.room === "party");
+const get = (w: World, id: string) => { const t = local(w).find(t => t.id === id); if (!t) throw new Error("Choose a material in this room."); return t; };
+
+/** Resolves an attachment to its anchor, including a sound-maker carried by Milo. */
+export function materialAnchor(w: World, id: string, visited = new Set<string>()): string {
+  if (visited.has(id)) throw new Error("This material has a circular attachment.");
+  visited.add(id);
+  const t = get(w, id);
+  const link = w.attachments.find(a => a.material === id) ?? w.living?.links.find(a => a.material === id);
+  if (link) return materialAnchor(w, link.target, visited);
+  return t.kind === "object" && !["entry", "table", "gate"].includes(t.place) ? materialAnchor(w, t.place, visited) : id;
+}
+
+/** Explicit removal happens in the player's hands; automatic breakage still
+ * leaves its material at the anchor under the existing release rules. */
+export function collectDetached(w: World, id: string, changes: string[]) {
+  if (!materialRules(w)) return;
+  const item = get(w, id);
+  item.place = "player"; item.room = "party";
+  changes.push(`You keep ${item.name} in your satchel after removing it.`);
+}
+
+export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: MaterialStep[], changes: string[]) {
+  if (!materialRules(w)) return;
+  const physical = ["craft", "pour", "smother", "muffle", "brace", "detach", "sound", "consume", "repair", "climb", "connect"].includes(e.kind)
+    || e.kind === "tag" && !["friendly", "distracted"].includes(e.tag);
+  if (!physical) return;
+  if (get(w, "player").tags.includes("bound")) throw new Error("Free your hands before working with materials.");
+  const reach = (id: string | Point) => {
+    const anchor = typeof id === "string" ? materialAnchor(w, id) : id;
+    if (anchor === "player") return;
+    const motions: ContactMotion[] = [];
+    approachForEffect(w, "player", anchor, typeof anchor === "string" && get(w, anchor).kind === "person" ? "contact" : "object", motions);
+    steps.push(...motions.map(motion => ({ kind: "approach" as const, motion })));
+  };
+  const gather = (id: string) => {
+    const t = get(w, id); if (t.place === "player") return;
+    if (!t.tags.includes("portable") || !["entry", "table", "gate", "milo"].includes(t.place)) throw new Error(`Obtain ${t.name} before using it as a material.`);
+    if (w.attachments.some(a => a.material === id || a.target === id) || w.living?.links.some(a => a.material === id || a.target === id)) throw new Error(`Detach ${t.name} before gathering it for another use.`);
+    reach(id);
+    const from = roomLayout(w).pointFor(id), item = structuredClone(t);
+    t.place = "player"; t.room = "party";
+    steps.push({ kind: "gather", item, from, point: roomLayout(w).pointFor("player") });
+    changes.push(`You collect ${t.name} to use in this attempt.`);
+  };
+  // A detach acts on the anchor, not a stale zone or the material's old holder.
+  if (e.kind === "detach") { reach(e.target); return; }
+  if (e.kind === "sound") { reach(e.target); return; }
+  if (e.kind === "consume") { gather(e.target); return; }
+  const inputs = [...e.materials];
+  const target = e.kind === "craft" ? undefined : get(w, e.target);
+  const pick = (predicate: (t: Thing) => boolean) => local(w).find(t => predicate(t) && looseMaterial(w, t));
+  if (e.kind === "tag" && target && target.tags.includes(e.tag) === e.enabled) return;
+  if (e.kind === "tag" && ["bound", "disguised"].includes(e.tag) && e.enabled) {
+    const material = personalMaterial(w, e); if (material) inputs.push(material.id);
+  }
+  if (e.kind === "tag" && e.target === "milo" && e.tag === "bound" && !e.enabled) {
+    const tool = pick(t => t.id === "key" && ["player", "milo"].includes(t.place))
+      ?? (p.risk === "bold" ? pick(t => t.tags.includes("metal") && t.tags.includes("tool") || !!w.living?.functions[t.id]?.includes("lever")) : undefined);
+    if (tool) inputs.push(tool.id);
+  }
+  if (e.kind === "repair" || e.kind === "tag" && e.tag === "broken" && e.enabled) {
+    const tool = pick(t => ["player", "milo"].includes(t.place) && t.tags.includes("tool") && (t.tags.includes("metal") || e.kind !== "repair" && t.tags.includes("wooden")));
+    if (tool) inputs.push(tool.id);
+  }
+  for (const id of new Set(inputs)) gather(id);
+  if (e.kind === "craft") reach(BENCH_POSITION);
+  else if (target) reach(target.id);
+}
+
+/** The result is built at the workspace, then carried to its requested place. */
+export function completeMaterials(w: World, e: Effect, motions: ContactMotion[]) {
+  if (!materialRules(w) || e.kind !== "craft" || e.place === "player") return;
+  const made = w.things.at(-1)!;
+  approachForEffect(w, "player", made.id, "object", motions);
+}

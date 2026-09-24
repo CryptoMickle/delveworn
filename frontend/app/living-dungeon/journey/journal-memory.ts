@@ -39,7 +39,9 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if (result.success) for (const e of p.effects) {
     if (e.kind === "say" || e.kind === "reflect") memory.words.push({ ...base(), source: e.kind === "say" ? "statement" : "advice", speaker: e.kind === "say" ? e.target : "tilly", subjects: [e.target], text: e.text });
   }
-  if (!result.success) add("attempt", p.effects.map(e=>e.target).filter(Boolean), `The attempt involving ${[...new Set(p.effects.map(e=>name(before,e.target)).filter(Boolean))].join(" and ")||"the room"} failed. Its proposed effects did not happen; time and automatic reactions still progressed.`, false);
+  const gathered = result.preparations?.filter(s => s.kind === "gather") ?? [];
+  for (const step of gathered) add("transfer", [step.item.id, step.item.place, "player"], `You collected ${step.item.name} from ${place(before,step.item.place)} for this attempt.`, false, `gather:${step.item.id}`, "player");
+  if (!result.success) add("attempt", p.effects.map(e=>e.target).filter(Boolean), `The attempt involving ${[...new Set(p.effects.map(e=>name(before,e.target)).filter(Boolean))].join(" and ")||"the room"} failed. ${gathered.length ? "Collected materials remain with you, but the intended effect failed;" : "Its proposed effects did not happen;"} time and automatic reactions still progressed.`, false);
 
   for (const prior of before.things) {
     const now = after.things.find(t=>t.id===prior.id);

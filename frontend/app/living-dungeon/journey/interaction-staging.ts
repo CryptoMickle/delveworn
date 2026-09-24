@@ -1,5 +1,6 @@
 import { currentRules, characterCapabilities } from "./world-rules";
 import { contactRules, type ContactMotion } from "./physical-contact";
+import { materialRules } from "./material-reach";
 /** Choreography for a committed turn. Rules resolve once; these frames only
  * explain that result. Recorded end positions survive reloads without rerouting. */
 import { here, type Resolution, type ActorPositions, type Proposal, type Thing, type World } from "./engine";
@@ -61,6 +62,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     frame.actors![actor]=route.at(-1)!;
   };
   const approach = (actor: string, focus: string | Point, distance: Distance) => {
+    if (materialRules(before) && actor === "player" && before.room === after.room && !after.won) return;
     // Version 6 uses the engine's checked contact/speech routes. Never invent a
     // second approach while showing the already resolved physical effect.
     if (contactRules(before) && (distance !== "object" || proposal.effects.some(e => e.kind === "move" && find(e.target)?.kind === "object"))) return;
@@ -76,6 +78,14 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       move(movement.actor, movement.route, `${movement.actor === "player" ? "You move" : `${find(movement.actor)?.name} moves`} within reach.`);
     }
   };
+  for (const step of outcome.preparations ?? []) {
+    if (step.kind === "approach") checkedMoves([step.motion]);
+    else {
+      const item = find(step.item.id);
+      if (item) { item.place = "player"; item.room = "party"; }
+      emit({ kind: "transfer", target: step.item.id, name: step.item.name, text: `${step.item.name} collected for this attempt.`, item: copy(item), from: step.from, point: step.point });
+    }
+  }
   if (contactRules(before)) checkedMoves(outcome.approaches);
   const contactWords = [proposal.understanding,...proposal.effects.filter(e=>e.kind==="say" && e.target==="player").map(e=>e.text)].join(" ");
   const closeConversation = /\b(?:hands?|handshake|hug|embrace|whisper|hånd|hånden|klem|hvisk)\b/i.test(contactWords);
@@ -96,10 +106,21 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
   if(outcome.success && proposal.effects.some(e=>e.kind==="retreat")) move("player",walkRoute(frame,{left:15,top:83},point("player")),"You fall back towards the entrance.");
   if(outcome.success) for(const e of proposal.effects.filter(e=>["brace","detach","consume","repair","climb","connect","rest"].includes(e.kind))) {
     if(find(e.target)) approach("player",e.target,"object");
-    frame.attachments=copy(after.attachments);
+    if (!materialRules(before)) frame.attachments=copy(after.attachments);
   }
   const tagKinds: Partial<Record<RoomBeat["kind"], Thing["tags"][number]>> = {free:"bound",bound:"bound",wet:"wet",open:"open",closed:"open",dark:"burning",fire:"burning",quiet:"quiet",friendly:"friendly",distracted:"distracted",broken:"broken",disguised:"disguised"};
+  const revealConnections = () => {
+    frame.attachments=copy(after.attachments);
+    if(frame.living && after.living) frame.living.links=copy(after.living.links);
+    // Gathering can leave a material in the same final zone as before the
+    // attempt. There is then no raw transfer diff to move it out of the hands.
+    for(const link of [...after.attachments,...(after.living?.links ?? [])]) {
+      const material=find(link.material), next=here(after).find(t=>t.id===link.material);
+      if(material && next) { material.place=next.place;material.room=next.room; }
+    }
+  };
   const ordered=[...raw.beats];
+  if (materialRules(before)) ordered.sort((a,b) => Number(a.kind === "damage" && a.target === "player") - Number(b.kind === "damage" && b.target === "player"));
   let responsesShown = false;
   for (const free of ordered.filter(b=>b.kind==="free")) {
     const movement=ordered.findIndex(b=>b.kind==="move" && b.target===free.target), release=ordered.indexOf(free);
@@ -108,6 +129,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
   for (const original of ordered) {
     if (contactRules(before) && !responsesShown && original.kind === "damage" && original.target === "player") { checkedMoves(outcome.responses); responsesShown = true; }
     const beat={...original}, old=find(beat.target), next=here(after).find(t=>t.id===beat.target);
+    if (materialRules(before) && beat.kind === "transfer" && old?.place === next?.place && outcome.preparations?.some(s => s.kind === "gather" && s.item.id === beat.target)) continue;
     const source=old ? point(old.id) : beat.from;
     if (beat.kind==="speech") {
       const listener=beat.target==="player" ? partner : beat.target;
@@ -168,7 +190,8 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     // captivity and ownership must not change on screen before the approach.
     if (old && next) {
       if (beat.kind==="move" || beat.kind==="transfer") { old.place=next.place;old.room=next.room; }
-      const tag=tagKinds[beat.kind];
+      if (materialRules(before) && (beat.kind === "transfer" || beat.condition || tagKinds[beat.kind] || beat.kind === "notice" && proposal.effects.some(e=>e.target===beat.target && ["connect","brace","detach","repair"].includes(e.kind)))) revealConnections();
+      const tag=beat.condition?.tag ?? tagKinds[beat.kind];
       if(tag) old.tags=next.tags.includes(tag) ? [...new Set([...old.tags,tag])] : old.tags.filter(t=>t!==tag);
       if(tag && ["wet","open","burning","quiet"].includes(tag)) frame.attachments=copy(after.attachments);
       if(beat.kind==="friendly" && beat.target==="gary")frame.garyPermission=after.garyPermission;
@@ -181,6 +204,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       frame.things=frame.things.filter(t=>!materials.includes(t.id));frame.things.push(made);
       emit({...beat,point:point("player"),text:`${made.name} made.`});
       if(next.place!=="player") {
+        if(materialRules(before)) checkedMoves(outcome.completion);
         const recipient=find(next.place);
         approach("player",recipient?.kind==="person" ? recipient.id : destinationLayout.pointFor(next.id),recipient?.kind==="person" ? "contact" : "object");
         const from=point("player");made.place=next.place;made.room=next.room;

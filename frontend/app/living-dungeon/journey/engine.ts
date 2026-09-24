@@ -1,4 +1,5 @@
 import { contactRules, prepareContact, contactContext, CONTACT_GESTURES, type ContactMotion } from "./physical-contact";
+import { materialRules, prepareMaterials, completeMaterials, collectDetached, type MaterialStep } from "./material-reach";
 import { currentRules, personalMaterial, physicalRisk, characterCapabilities, investigateSound, looseMaterial } from "./world-rules";
 import { expandArchive, type JournalArchive } from "./save-archive";
 import { maintainLivingLinks, releaseLivingMaterial, adoptCurrentRules, beginLiving, validateLivingEffect, applyLivingEffect, afterLivingEffect, livingAfterTurn, screened, livingContext, type LivingState } from "./living-world";
@@ -26,7 +27,7 @@ export type Agreement = { id: string; condition: Condition; status: "active" | "
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point };
-export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6; legacyEntries?: number; contactEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
+export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7; legacyEntries?: number; contactEntries?: number; materialEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped" };
 export type World = { living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
@@ -134,7 +135,7 @@ function materialEffect(world: World, e: Effect, risk: Proposal["risk"], changes
     if (!attachment) throw new Error("That material is not attached to anything.");
     const holder = get(attachment.target);
     if (npcHolder(holder.place)) throw new Error("Obtain the wrapped object before taking its wrapping.");
-    releaseAttachment(world, attachment, changes); return true;
+    releaseAttachment(world, attachment, changes); collectDetached(world, target.id, changes); return true;
   }
   if (e.kind === "sound") {
     accessible(target);
@@ -206,8 +207,9 @@ function passageOfTime(before: World, next: World, changes: string[], distracted
   if (prior.dark && !now.dark) changes.push("The room is lit again. Darkness no longer covers your movements.");
   if (!prior.smoke && now.smoke) changes.push("Smoke fills the room, obscuring the watcher’s view while the loose material burns.");
 }
-function applyEffects(world: World, proposal: Proposal): { world: World; changes: string[]; approaches?: ContactMotion[] } {
-  const next = clone(world), changes: string[] = [], approaches: ContactMotion[] = [];
+type PhysicalPhases = { approaches?: ContactMotion[]; preparations?: MaterialStep[]; completion?: ContactMotion[]; responses?: ContactMotion[] };
+function applyEffects(world: World, proposal: Proposal): { world: World; changes: string[] } & PhysicalPhases {
+  const next = clone(world), changes: string[] = [], approaches: ContactMotion[] = [], preparations: MaterialStep[] = [], completion: ContactMotion[] = [];
   const get = (id: string) => getHere(next, id);
   const gary = next.things.find(t => t.id === "gary")!;
   validateCombat(world, proposal);
@@ -233,6 +235,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
   for (const [i, e] of proposal.effects.entries()) {
     validateLivingEffect(next, e);
     if (currentRules(next)) { const minimum = physicalRisk(next, [e]); if (minimum === "bold" && proposal.risk !== "bold" || minimum === "uncertain" && proposal.risk === "safe") throw new Error(minimum === "bold" ? "Opening Milo’s chain without the key needs a bold attempt with a suitable tool." : "Moving burning material is risky. Extinguish it first, or allow for the danger."); }
+    prepareMaterials(next, e, proposal, preparations, changes);
     prepareContact(next, e, proposal, approaches);
     const prior = clone(next);
     if (e.kind === "contact") {
@@ -241,7 +244,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
       continue;
     }
     if (applyLivingEffect(next, e, proposal, changes)) { afterLivingEffect(prior,next,e,changes); continue; }
-    if (next.living && e.kind === "detach" && next.living.links.some(a => a.material === e.target)) { next.living.links = next.living.links.filter(a => { if(a.material !== e.target)return true; if(currentRules(next))releaseLivingMaterial(next,a); const person=next.things.find(t=>t.id===a.target); if(person?.id==="stores-door" && a.kind==="tether")person.tags=[...person.tags.filter(t=>t!=="open"),"broken"]; if(person && a.kind!=="tether")person.tags=person.tags.filter(t=>t!==(a.kind==="disguise"?"disguised":"bound")); return false; }); changes.push("The material is released from its current use."); continue; }
+    if (next.living && e.kind === "detach" && next.living.links.some(a => a.material === e.target)) { next.living.links = next.living.links.filter(a => { if(a.material !== e.target)return true; if(currentRules(next))releaseLivingMaterial(next,a); const person=next.things.find(t=>t.id===a.target); if(person?.id==="stores-door" && a.kind==="tether")person.tags=[...person.tags.filter(t=>t!=="open"),"broken"]; if(person && a.kind!=="tether")person.tags=person.tags.filter(t=>t!==(a.kind==="disguise"?"disguised":"bound")); return false; }); changes.push("The material is released from its current use."); collectDetached(next, e.target, changes); continue; }
     if (combatEffect(next, e, proposal.risk, changes)) { afterLivingEffect(prior,next,e,changes); continue; }
     if (materialEffect(next, e, proposal.risk, changes)) { followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes); continue; }
     if (e.kind === "craft") {
@@ -257,6 +260,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
       if (!["entry", "table", "gate", "player"].includes(e.place)) throw new Error("Build in the room or carry the result yourself first.");
       changes.push(`${inputs.map(t => t.name).join(" + ")} → ${e.name}. ${e.place === "player" ? "Carried by you." : `Placed at the ${e.place}.`}`);
       followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes);
+      completeMaterials(next, e, completion);
       continue;
     }
     const t = get(e.target);
@@ -317,7 +321,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
     }
     followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes);
   }
-  return { world: next, changes, ...(contactRules(world) ? { approaches } : {}) };
+  return { world: next, changes, ...(contactRules(world) ? { approaches } : {}), ...(materialRules(world) ? { preparations, completion } : {}) };
 }
 export function preparation(world: World, p: Proposal): { bonus: number; reason: string } {
   const combat = combatBonus(world, p); if (combat) return combat;
@@ -341,9 +345,12 @@ export function chance(world: World, p: Proposal): number {
   return p.risk === "safe" ? 100 : Math.min(95, Math.max(25, (p.risk === "uncertain" ? 80 : 55) - world.alert * 5 + preparation(world, p).bonus + (world.living?.opening ? 10 : 0) - counterPenalty(world, p)));
 }
 function outcome(world: World, p: Proposal, success: boolean) {
-  const result: { world: World; changes: string[]; approaches?: ContactMotion[]; responses?: ContactMotion[] } = success ? applyEffects(world, p) : { world: clone(world), changes: [world.living ? "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain." : "The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
+  const result: { world: World; changes: string[] } & PhysicalPhases = success ? applyEffects(world, p) : { world: clone(world), changes: [world.living ? "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain." : "The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
   if (!success) {
-    if (contactRules(world)) { result.approaches = []; for (const e of p.effects) prepareContact(result.world, e, p, result.approaches); }
+    if (contactRules(world)) {
+      result.approaches = []; if (materialRules(world)) result.preparations = [];
+      for (const e of p.effects) { prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
+    }
     provoke(result.world, p, result.changes);
     // Attempting violence breaks a promise to spare someone even when it misses.
     for (const e of p.effects.filter(isAttack)) afterLivingEffect(world, result.world, e, result.changes);
@@ -377,7 +384,7 @@ export function checkProposal(world: World, p: Proposal): { ok: boolean; reason:
     return { ok: true, reason: "", changes: (world.living ? resolveLivingSequence(world,p,0) : outcome(world,p,true)).changes, failureChanges: (world.living ? resolveLivingSequence(world,p,99) : outcome(world,p,false)).changes, chance: chance(world, p) };
   } catch (error) { return { ok: false, reason: error instanceof Error ? error.message : "That attempt is unavailable.", changes: [], failureChanges: [], chance: 0 }; }
 }
-export type Resolution = { world: World; changes: string[]; success: boolean; approaches?: ContactMotion[]; responses?: ContactMotion[]; segments?: { before: World; proposal: Proposal; result: Resolution }[] };
+export type Resolution = { world: World; changes: string[]; success: boolean; segments?: { before: World; proposal: Proposal; result: Resolution }[] } & PhysicalPhases;
 export function resolve(world: World, p: Proposal, roll: number): Resolution {
   const checked = checkProposal(world, p);
   if (!checked.ok || !Number.isInteger(roll) || roll < 0 || roll > 99) throw new Error(checked.reason || "Invalid roll.");
@@ -396,17 +403,19 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    const fields = ["version", "runId", "entries", ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version === 6 ? ["contactEntries"] : [])];
-    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
+    const fields = ["version", "runId", "entries", ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version === 7 ? ["materialEntries"] : [])];
+    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
     if(s.archive && s.version<4)return null;
     const entries=[...(s.archive?expandArchive(s.archive):[]),...s.entries];
     if(entries.length>10000)return null;
     if (s.version >= 5 && (!Number.isInteger(s.legacyEntries) || s.legacyEntries! < 0 || s.legacyEntries! > entries.length)) return null;
-    if (s.version === 6 && (!Number.isInteger(s.contactEntries) || s.contactEntries! < s.legacyEntries! || s.contactEntries! > entries.length)) return null;
+    if (s.version >= 6 && (!Number.isInteger(s.contactEntries) || s.contactEntries! < s.legacyEntries! || s.contactEntries! > entries.length)) return null;
+    if (s.version === 7 && (!Number.isInteger(s.materialEntries) || s.materialEntries! < s.contactEntries! || s.materialEntries! > entries.length)) return null;
     let w = s.version >= 4 ? beginLiving(initialWorld(s.runId)) : initialWorld(s.runId);
     for (const [index,e] of entries.entries()) {
       if (s.version >= 5 && index === s.legacyEntries) adoptCurrentRules(w);
-      if (s.version === 6 && index === s.contactEntries) w.living!.rules = 6;
+      if (s.version >= 6 && index === s.contactEntries) w.living!.rules = 6;
+      if (s.version === 7 && index === s.materialEntries) w.living!.rules = 7;
       if (!e || typeof e !== "object") return null;
       if ("walk" in e) {
         if (s.version === 1 || !keys(e, ["walk"]) || !validPoint(e.walk)) return null;
@@ -427,7 +436,8 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
       }
     }
     if (s.version >= 5 && s.legacyEntries === entries.length) adoptCurrentRules(w);
-    if (s.version === 6 && s.contactEntries === entries.length) w.living!.rules = 6;
+    if (s.version >= 6 && s.contactEntries === entries.length) w.living!.rules = 6;
+    if (s.version === 7 && s.materialEntries === entries.length) w.living!.rules = 7;
     return w;
   } catch { return null; }
 }
@@ -454,7 +464,7 @@ export function walkingSave(save: Save, target: Point, from?: Point): Save {
   resolveWalk(world, target, from);
   // Only the final position matters between attempts; repeated taps cannot grow the journal.
   const entries = save.entries.slice();
-  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0)) entries.pop();
+  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0)) entries.pop();
   const version = save.version >= 3 ? save.version : 2;
   const base = restoreSave({ ...save, version, entries });
   const origin = base && roomLayout(base).pointFor("player");
@@ -464,15 +474,15 @@ export function walkingSave(save: Save, target: Point, from?: Point): Save {
   return next;
 }
 export const binding = (s: Save) => JSON.stringify(s); // Exact local snapshot, not an authentication claim.
-export function newLivingSave(): Save { return { version: 6, legacyEntries: 0, contactEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
+export function newLivingSave(): Save { return { version: 7, legacyEntries: 0, contactEntries: 0, materialEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
 /** Upgrade only the future. Raw historical saves still replay their original rules. */
 export function upgradeLivingSave(save: Save): Save {
-  if (save.version !== 4 && save.version !== 5) return save;
+  if (save.version !== 4 && save.version !== 5 && save.version !== 6) return save;
   const before = restoreSave(save);
   if (!before) throw new Error("This journey could not be read.");
   if (before.won || journeyLost(before)) return save;
   const boundary = save.entries.length + (save.archive?.events.length ?? 0);
-  const next: Save = { ...save, version: 6, legacyEntries: save.version === 5 ? save.legacyEntries : boundary, contactEntries: boundary };
+  const next: Save = { ...save, version: 7, legacyEntries: save.version >= 5 ? save.legacyEntries : boundary, contactEntries: save.version >= 6 ? save.contactEntries : boundary, materialEntries: boundary };
   if (!restoreSave(next)) throw new Error("This journey could not continue safely.");
   return next;
 }
