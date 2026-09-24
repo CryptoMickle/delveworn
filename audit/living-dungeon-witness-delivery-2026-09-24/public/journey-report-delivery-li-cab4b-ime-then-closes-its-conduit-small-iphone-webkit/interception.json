@@ -1,0 +1,29 @@
+{
+  "revision": 12,
+  "runId": "1dbacc8d-d543-4e12-8294-4f5c791c29d6",
+  "requestId": "a3ed33f8-b374-47d4-a5ec-750386c93445",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You rush to shut the conduit’s metal shutter before the Witness can send the fire report.",
+    "assumption": "The shutter is reachable, but the Witness may try to stop you.",
+    "reason": "Closing the conduit permanently stops this undelivered report.",
+    "risk": "uncertain",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "tag",
+        "target": "conduit",
+        "tag": "open",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

@@ -72,6 +72,14 @@ Samme oppgavemekanisme er demonstrert med tau hos Gary og hylleplanker hos Witne
 
 Dette dekker den avgrensede holdeoppgaven, ikke vilkårlig fysikk eller alle støttefunksjoner. Varig følgeavtale/håndholding, mer individuelle motiver og fysisk rapportlevering gjenstår. Holdestart er fortsatt en trygg ordre som gis før eventuelle risikohandlinger.
 
+## Gjennomføring – fysisk rapportlevering, tiende pakke, 24. september
+
+Publisert på delveworn.app med `89cf4ac`: Witness registrerer en rapport, bærer den langs en fysisk rute og leverer på en egen senere tur ved kanalen. Spilleren kan distrahere, sperre vei, slåss eller stenge kanalen før levering. Oppgaven fortsetter ved romskifte. Witness vender tilbake til porten etterpå og kan ikke stenge den fra avstand. Rom, inspeksjon, journal og Tilly bruker samme rapportstatus; Echo får mottiltak bare av leverte rapporter.
+
+Nye handlinger bruker v9 med en eksplisitt historisk grense. Ni fangede v8-forløp gjenskapes nøyaktig. Gamle rapporter som allerede var underveis beholder sin opprinnelige nedtelling. Ingen ny bekreftelse eller turkostnad for fri gange er innført. 258 enhetstester, 42 lokale nettleserkontroller og sju offentlige kontroller består, inkludert to ekte AI-forespørsler som først forklarer og deretter stopper rapporten. Produksjonsbygg, TypeScript og ESLint er godkjent. Kontrollbevis og publiseringsstatus står i [rapportleveringen](audit/living-dungeon-witness-delivery-2026-09-24/REPORT.md).
+
+Dette er én konkret NPC-oppgave fra F/G, ikke en generell planlegger eller full individuell kunnskapsmodell. De eksisterende rapporttypene og observasjonsreglene er beholdt. Fysisk iPhone/VoiceOver og førstegangstesting gjenstår fortsatt.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -272,6 +280,10 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Gjør **Witness' rapportlevering fysisk og forståelig** i Listening Archive. Start med at en observert hendelse gir en konkret rapport, at Witness må nå den fungerende kanalen før den kan leveres, og at distraksjon, blokkert vei eller stenging kan forsinke eller stoppe den. Fri gange og inspeksjon skal beholde dagens tidsmodell. Bare faktisk leverte rapporter skal påvirke Echo, og minne, journal, romanimasjon og Echos reaksjon skal fortelle samme historie.
+Gjør **sosiale avtaler om ting reelle**, med Kevin som første forløp: spilleren skal kunne be om å få beholde et lånt redskap, gi noe tilbake eller få et løfte uttrykkelig ettergitt. Et utsagn som «behold hammeren» må samsvare med et faktisk eierskifte og en avklart returplikt. En gave må ikke behandles som et nytt lån ved senere flytting. Spillerens egen påstand om en gave er ikke NPC-ens samtykke.
 
-Bevar gamle rapportforløp med en eksplisitt regelgrense hvis motorreglene endres. Bevis både en fullført levering og en fysisk avbrutt levering, pluss konsekvensen hos Echo, før nye rom legges til. Videre relasjoner til Milo og varig håndholding kan følge senere. Brukertest og fysisk iPhone/VoiceOver må fortsatt gjennomføres før bred testinvitasjon.
+Start med en avgrenset, gjenbrukbar avtalehandling med identifisert person, gjenstand og faktisk aktiv forpliktelse. Bevar tidligere avtalebrudd som historie selv når en nåværende plikt ettergis. La inspeksjon, journal, Tilly og avslutningen vise samme resultat. Bruk regelgrense hvis eksisterende hendelser ellers ville få nytt utfall. Bevis lån → retur → nytt lån og lån → avtalt gave → senere bruk/avreise før videre romutvidelse.
+
+Ved neste samtalegjennomgang: et ekte AI-råd hadde et avkuttet `reason`-felt ved feltgrensen, selv om selve rådteksten var fullstendig. Korte begrunnelser bør avsluttes med en hel setning.
+
+Varig håndholding/følgeavtale, mer individuelle motiver og en sidegren er fortsatt senere arbeid. Brukertest og fysisk iPhone/VoiceOver må gjennomføres før bred testinvitasjon.

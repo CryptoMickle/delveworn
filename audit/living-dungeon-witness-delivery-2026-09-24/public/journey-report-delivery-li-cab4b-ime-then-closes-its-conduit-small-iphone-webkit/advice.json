@@ -1,0 +1,29 @@
+{
+  "revision": 12,
+  "runId": "1dbacc8d-d543-4e12-8294-4f5c791c29d6",
+  "requestId": "e9e70201-4d43-4b6e-b502-e6157e242cbd",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You want a factual check on the fire report and ways to prevent delivery, without advancing time.",
+    "assumption": "The report is still undelivered.",
+    "reason": "The Witness has reached the open conduit and will deliver it on the next uninterrupted turn. Close or break the conduit, or distract, persuade, restrain, or defeat the Witness before then; closing or breaking the conduit permanently stops a",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "reflect",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "It has not reached Echo. The Witness is at the open conduit; their next uninterrupted turn delivers it. Stop it now by closing or breaking the conduit, or by distracting, persuading, restraining, or defeating the Witness before delivery."
+      }
+    ]
+  },
+  "message": ""
+}
