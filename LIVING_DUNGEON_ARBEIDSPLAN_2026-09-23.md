@@ -48,6 +48,14 @@ Nye reiser bruker v6. Aktive v4/v5-reiser bevarer både eldre regelgrenser og he
 
 Dette er første del av F. Materialbruk og konstruksjoner trenger fortsatt en mer fullstendig fysisk modell; enkelte øvrige tilnærminger er presentasjon. Håndkontakt er en kort gest, ikke en varig følgeavtale. NPC-initiativ, fysisk rapportlevering og målrettede hjelpeoppgaver gjenstår.
 
+## Gjennomføring – materialer og fysiske steg, sjuende pakke, 24. september
+
+Publisert på delveworn.app med `4601ffb`: nødvendige materialer hentes fra faktisk sted før bruk. Bygging foregår ved arbeidsbordet, deretter bæres resultatet til valgt plass. Neste handling fortsetter fra riktig sluttposisjon. Bindinger og koblinger løsnes ved sitt festepunkt; eksplisitt løsnet materiale blir med i sekken. Mislykkede forsøk beholder innsamlede materialer uten å bruke dem opp. Journalen skiller innsamling fra den mislykkede effekten.
+
+Nye reiser bruker v7, med en tredje historisk grense for aktive v4/v5/v6-lagringer. 206 enhetstester, 46 lokale spillkontroller og fire talekontroller er bestått, og produksjonsbygget er godkjent. Sju v6-journaler har identiske verdenshasher som før. 21 offentlige etterkontroller er bestått, inkludert en ekte AI-prøve der innsamling og slukking skjedde på én tur. Publiseringsstatus og kontrollbevis står i [materialrapporten](audit/living-dungeon-material-reach-2026-09-24/REPORT.md).
+
+Dette fullfører den avgrensede materialdelen av F, ikke full fysikk. Plassering bruker fortsatt rommets soner. Enkelte automatiske NPC-bevegelser er fortsatt presentasjon, og Milo har ennå ingen selvstendig hente-/holdeoppgave.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -248,8 +256,6 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Fortsett med **sammenhengende fysiske planer og målrettet NPC-hjelp**. Pakke 6 forankrer kontakt, overlevering og nærkamp i motoren. Neste avgrensning er å bruke samme grunnlag ved materialtilgang, løsning av binding via festet tau, bygging og plassering. En flertrinnsplan må fortsette fra faktisk siste posisjon, også når et konstruksjonssteg kommer før neste personkontakt.
+Fortsett med **én gjenbrukbar hjelpeoppgave for Milo**. Pakke 6 forankrer kontakt, overlevering og nærkamp i motoren; pakke 7 legger materialinnsamling, arbeid, løsning og plassering på samme grunnlag. Bevar denne rekkefølgen og reglene for gamle lagringer.
 
-Bygg deretter én gjenbrukbar hjelpeoppgave: Milo kan følge et avtalt mål eller holde en snor, med tydelig varighet, samtykke, reserverte materialer og synlig avbrytelse. Bevis oppgaven i minst to situasjoner før flere NPC-initiativ eller rom legges til. Bevar historiske regelgrenser og test kontakt, blokkert rute og avbrutt vandring uten dobbelt effekt. Varig håndholding under ferdsel kan bruke dette grunnlaget senere.
-
-F12/F13 er levert i pakke 4 og F14/F15 i pakke 5. F06 er levert som faktaminne. Full NPC-kunnskap, motiver med mekaniske følger, semantisk kontroll av replikker og senere utvidelser er fortsatt arbeid i D–H. Fysisk iPhone/VoiceOver og førstegangstestere følger som egne kontrollporter. Funnlisten over beskriver opprinnelig gjennomgang; gjennomføringsavsnittene øverst angir hva som faktisk er levert.
+La Milo følge et avtalt mål eller holde en snor, med tydelig samtykke, varighet, reserverte materialer og synlig avbrytelse. Bevis samme mekanisme i minst to situasjoner før flere NPC-initiativ eller rom legges til. Spilleren skal kunne endre mening underveis uten at oppgaven utføres to ganger. Varig håndholding under ferdsel kan bruke dette grunnlaget senere.
