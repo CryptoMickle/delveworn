@@ -1,4 +1,5 @@
 import { currentRules, characterCapabilities } from "./world-rules";
+import { contactRules, type ContactMotion } from "./physical-contact";
 /** Choreography for a committed turn. Rules resolve once; these frames only
  * explain that result. Recorded end positions survive reloads without rerouting. */
 import { here, type Resolution, type ActorPositions, type Proposal, type Thing, type World } from "./engine";
@@ -40,7 +41,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
   if(outcome.segments?.length) {
     const beats:RoomBeat[]= [];let actors=before.actors;
     for(const segment of outcome.segments) {
-      const staged=stageRoomTurn({...segment.before,actors},segment.proposal,segment.result);beats.push(...staged.beats);actors=staged.positions;
+      const staged=stageRoomTurn(contactRules(segment.before) ? segment.before : {...segment.before,actors},segment.proposal,segment.result);beats.push(...staged.beats);actors=staged.positions;
     }
     return {id:`${outcome.world.runId}:${outcome.world.turn}`,room:outcome.world.room,turn:outcome.world.turn,beats,positions:actors};
   }
@@ -60,12 +61,22 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     frame.actors![actor]=route.at(-1)!;
   };
   const approach = (actor: string, focus: string | Point, distance: Distance) => {
+    // Version 6 uses the engine's checked contact/speech routes. Never invent a
+    // second approach while showing the already resolved physical effect.
+    if (contactRules(before) && (distance !== "object" || proposal.effects.some(e => e.kind === "move" && find(e.target)?.kind === "object"))) return;
     const target = typeof focus === "string" ? point(focus) : focus;
     const name = typeof focus === "string" ? find(focus)?.name ?? "the worktable" : "the worktable";
     move(actor,approachRoute(frame,actor,target,distance),`${actor === "player" ? "You approach" : `${find(actor)?.name} approaches`} ${name}.`);
     face[actor]=target;
     if (typeof focus === "string" && find(focus)?.kind === "person") face[focus]=point(actor);
   };
+  const checkedMoves = (motions: ContactMotion[] = []) => {
+    for (const movement of motions) {
+      face[movement.actor] = movement.focus;
+      move(movement.actor, movement.route, `${movement.actor === "player" ? "You move" : `${find(movement.actor)?.name} moves`} within reach.`);
+    }
+  };
+  if (contactRules(before)) checkedMoves(outcome.approaches);
   const contactWords = [proposal.understanding,...proposal.effects.filter(e=>e.kind==="say" && e.target==="player").map(e=>e.text)].join(" ");
   const closeConversation = /\b(?:hands?|handshake|hug|embrace|whisper|hånd|hånden|klem|hvisk)\b/i.test(contactWords);
   const calling = /\b(?:shout|yell|call out|call across|from across|rop|roper)\b/i.test(contactWords);
@@ -89,11 +100,13 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
   }
   const tagKinds: Partial<Record<RoomBeat["kind"], Thing["tags"][number]>> = {free:"bound",bound:"bound",wet:"wet",open:"open",closed:"open",dark:"burning",fire:"burning",quiet:"quiet",friendly:"friendly",distracted:"distracted",broken:"broken",disguised:"disguised"};
   const ordered=[...raw.beats];
+  let responsesShown = false;
   for (const free of ordered.filter(b=>b.kind==="free")) {
     const movement=ordered.findIndex(b=>b.kind==="move" && b.target===free.target), release=ordered.indexOf(free);
     if(movement>=0 && release>movement) { ordered.splice(release,1);ordered.splice(movement,0,free); }
   }
   for (const original of ordered) {
+    if (contactRules(before) && !responsesShown && original.kind === "damage" && original.target === "player") { checkedMoves(outcome.responses); responsesShown = true; }
     const beat={...original}, old=find(beat.target), next=here(after).find(t=>t.id===beat.target);
     const source=old ? point(old.id) : beat.from;
     if (beat.kind==="speech") {
@@ -180,5 +193,6 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     beat.point=find(beat.target) ? point(beat.target) : source ?? point("player");
     emit(beat);
   }
+  if (contactRules(before) && !responsesShown) checkedMoves(outcome.responses);
   return {...raw,beats,positions:copy(frame.actors!)};
 }

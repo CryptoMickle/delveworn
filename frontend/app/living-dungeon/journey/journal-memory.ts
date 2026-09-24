@@ -4,6 +4,7 @@ import { aiContext, here, PROMISES, restoreSave, type Proposal, type ReplayObser
 import { vitality } from "./combat";
 import { ROOMS } from "./rooms";
 import { currentRules, looseMaterial } from "./world-rules";
+import { CONTACT_GESTURES } from "./physical-contact";
 
 export type EventKind = "rescue" | "transfer" | "construction" | "route" | "condition" | "interaction" | "promise" | "report" | "combat" | "travel" | "ending" | "attempt";
 type Evidence = { id: string; turn: number; room: number; subjects: string[]; text: string };
@@ -80,6 +81,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
         if(prior?.water!==undefined && now?.water!==undefined && prior.water>now.water) add("interaction",[source,e.target],`You poured water from ${prior.name} onto ${name(after,e.target)}. ${now.water} measures remained.`,false,`pour:${source}:${e.target}`,"player");
       }
       if((e.kind==="sound"||e.kind==="trigger") && after.lastSound?.source===e.target && after.lastSound.turn!==before.lastSound?.turn) add("interaction",[e.target,ROOMS[before.room].watcher??""].filter(Boolean),`You sounded ${name(after,e.target)}${e.kind==="trigger"?" remotely":""}.`,false,`sound:${e.target}`,"player");
+      if(e.kind==="contact") add("interaction",["player",e.target],`You ${CONTACT_GESTURES[e.name as keyof typeof CONTACT_GESTURES]} ${name(after,e.target)}.`,false,`contact:${e.target}:${e.name}`,"player");
       if(e.kind==="defend") add("combat",["player"],"You guarded against the next attack.",false,"defend","player");
       if(e.kind==="retreat") add("combat",["player"],"You retreated from the fight.",false,"retreat","player");
     }

@@ -26,6 +26,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     // Only dialogue accepted by the engine can appear above a speaker.
     for (const e of proposal.effects) {
       const t = earlier.find(t => t.id === e.target);
+      if (e.kind === "contact" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.startsWith("You ")) ?? "Within reach");
       if (e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);
       if (e.kind === "reflect" && outcome.changes.includes(`Tilly: “${e.text.trim()}”`)) { add("speech","player",e.text.trim());beats.at(-1)!.name="Tilly"; }
       if ((e.kind === "sound" || e.kind === "trigger") && t && after.lastSound?.source === t.id && after.lastSound.turn === after.turn) add("sound",t.id,`${t.name} rings.`);
@@ -63,6 +64,10 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     const previous = before.reports.find(r => r.id === report.id);
     if (previous?.status === report.status) continue;
     add("report", "conduit", report.status === "sent" ? "Report reached Echo" : report.status === "stopped" ? "Report stopped" : "Witness report queued · 2 turns");
+  }
+  if (after.living?.rules === 6) for (const line of outcome.changes.filter(text => text.endsWith("No blow lands."))) {
+    const enemy = visible.find(t => t.kind === "person" && line.startsWith(`${t.name} cannot reach`));
+    if (enemy) add("notice", enemy.id, line);
   }
   if (!beats.length) add("notice", "player", outcome.changes[0] ?? "One turn passes.");
   return { id: `${after.runId}:${after.turn}`, room: after.room, turn: after.turn, beats };

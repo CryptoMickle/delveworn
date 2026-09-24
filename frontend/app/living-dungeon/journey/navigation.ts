@@ -15,8 +15,19 @@ export const floorScale = (p: Point) => Math.min(1, .6 + .4 * Math.max(0, p.top 
 
 export const floorDistance = (a: Point, b: Point) => Math.hypot(a.left - b.left, (a.top - b.top) * .667);
 const distance = floorDistance;
-type Obstacle = { left: number; right: number; top: number; bottom: number };
+export type Obstacle = { id: string; left: number; right: number; top: number; bottom: number };
 const contains = (b: Obstacle, p: Point) => p.left > b.left && p.left < b.right && p.top > b.top && p.top < b.bottom;
+
+export function floorObstacles(world: World, actor = "player"): Obstacle[] {
+  const layout = roomLayout(world);
+  return [{ id: "workbench", left: BENCH_POSITION.left - 18, right: BENCH_POSITION.left + 18, top: BENCH_POSITION.top - ((world.living?.rules ?? 0) >= 6 ? 13 : 15), bottom: BENCH_POSITION.top + 3 },
+    ...layout.people.filter(t => t.id !== actor).map(t => {
+      const p = layout.pointFor(t.id), radius = t.id === "echo" ? 8 : 5;
+      return { id: t.id, left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 3 };
+    }), ...[ROOMS[world.room].door, ...(world.room === 2 ? ["conduit"] : []), ...layout.navigationFloor.map(t => t.id)].map(id => {
+      const p = layout.pointFor(id); return { id, left: p.left - 4, right: p.left + 4, top: p.top - 3, bottom: p.top + 2 };
+    })];
+}
 
 /** Footprints on the floor, not the tall paintings above them. No visible grid. */
 export function walkRoute(world: World, target: Point, from?: Point, actor = "player"): Point[] | null {
@@ -24,15 +35,7 @@ export function walkRoute(world: World, target: Point, from?: Point, actor = "pl
   if (from && !validPoint(from)) return null;
   const layout = roomLayout(world), start = from ?? layout.pointFor(actor);
   if (distance(start, target) < 1) return null;
-  const obstacles: Obstacle[] = [{ left: BENCH_POSITION.left - 18, right: BENCH_POSITION.left + 18, top: BENCH_POSITION.top - 15, bottom: BENCH_POSITION.top + 3 }];
-  for (const person of layout.people.filter(t => t.id !== actor)) {
-    const p = layout.pointFor(person.id), radius = person.id === "echo" ? 8 : 5;
-    obstacles.push({ left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 3 });
-  }
-  for (const id of [ROOMS[world.room].door, ...(world.room === 2 ? ["conduit"] : []), ...layout.navigationFloor.map(t => t.id)]) {
-    const p = layout.pointFor(id);
-    obstacles.push({ left: p.left - 4, right: p.left + 4, top: p.top - 3, bottom: p.top + 2 });
-  }
+  const obstacles = floorObstacles(world, actor);
   if (obstacles.some(b => contains(b, target))) return null;
   // An existing authored position can touch a footprint: allow walking out of it.
   const blocks = obstacles.filter(b => !contains(b, start));

@@ -1,4 +1,5 @@
 import { currentRules, looseMaterial } from "./world-rules";
+import { approachForEffect, contactRules, type ContactMotion } from "./physical-contact";
 /** Combat is journalled through ordinary proposals; old journeys acquire no new state until a fight. */
 import type { Effect, Proposal, World } from "./engine";
 export type Combat = { health: Record<string, number>; disarmed: string[]; engaged: string[]; surrendered: string[]; openingTurn: number | null };
@@ -90,11 +91,14 @@ export function combatBonus(w: World, p: Proposal): { bonus: number; reason: str
   return null;
 }
 /** Enemies respond to the actual outcome, not to an AI-authored damage claim. */
-export function retaliation(w: World, p: Proposal, success: boolean, changes: string[]) {
+export function retaliation(w: World, p: Proposal, success: boolean, changes: string[], motions?: ContactMotion[]) {
   if (!w.combat) return;
   const defending = success && p.effects.some(e => e.kind === "defend");
   for (const enemy of opponents(w)) {
     if (journeyLost(w)) break;
+    if (contactRules(w) && !approachForEffect(w, enemy.id, "player", "contact", motions ?? [], true)) {
+      changes.push(`${enemy.name} cannot reach you through the obstacles. No blow lands.`); continue;
+    }
     const disarmed = w.combat.disarmed.includes(enemy.id);
     const shield = w.things.some(t => t.kind === "object" && t.place === "player" && t.tags.includes("barrier") && !t.tags.some(tag => tag === "broken" || tag === "burning"));
     const knownScreen = enemy.id === "echo" && w.reports.some(r => r.kind === "construction" && r.status === "sent");

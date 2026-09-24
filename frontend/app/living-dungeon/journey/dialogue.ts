@@ -1,5 +1,6 @@
 import { checkProposal, resolve, type Proposal, type World } from "./engine";
 import { ROOMS } from "./rooms";
+import { contactRules } from "./physical-contact";
 
 /** Facts for new AI replies only. Never reinterpret a historical saved line as
  * permission, or silently turn prose into an action. */
@@ -59,6 +60,7 @@ export function hasUnsupportedOutcomeClaim(world: World, proposal: Proposal): bo
   const after=resolve(world,proposal,0).world;
   return proposal.effects.some(e=>e.kind==="say" && e.target!=="player" && (e.text.match(/[^.!?;]+[.!?;]?/g)??[]).some(line=>{
     if(line.trim().endsWith("?")||/\b(?:if|whether|unless|until|would|could)\b/i.test(line))return false;
+    if(contactRules(world) && /\b(?:I(?: am|'m|’m)? (?:holding|hold|take|taking|shake|shaking) your hand|we are holding hands|I(?: am|'m|’m)? (?:hugging|hug|embracing|embrace) you)\b/i.test(line) && !proposal.effects.some(x=>x.kind==="contact" && x.target===e.target))return true;
     if(/\bMilo (?:is|stands) (?:now )?(?:free|unbound)\b/i.test(line) && after.things.find(t=>t.id==="milo")?.tags.includes("bound"))return true;
     if(!/\b(?:I (?:have )?(?:gave|give|handed|hand|passed|pass) you|you (?:now )?have my)\b/i.test(line))return false;
     return world.things.some(t=>t.kind==="object" && t.place===e.target && [t.name,t.id].some(name=>name.length>3&&line.toLowerCase().includes(name.toLowerCase())) && !["player","milo"].includes(after.things.find(a=>a.id===t.id)?.place??""));

@@ -8,7 +8,7 @@ import { ROOMS } from "./rooms";
 
 export type FunctionKind = "screen" | "lever" | "lure" | "brace";
 export type LivingState = {
-  rules?: 5; updates?: string[];
+  rules?: 5 | 6; updates?: string[];
   suspicion: number[]; notes: { id: string; text: string; turn: number }[];
   facts: string[]; links: { material: string; target: string; kind: "disguise" | "restraint" | "tether" }[];
   functions: Record<string, FunctionKind[]>;
@@ -207,7 +207,7 @@ function reopenLoan(w:World,itemId:string,changes:string[]) {
 }
 /** Applied once, after the exact legacy prefix. No old action is rerolled. */
 export function adoptCurrentRules(w:World) {
-  const l=w.living;if(!l||l.rules===5)return;
+  const l=w.living;if(!l||currentRules(w))return;
   l.rules=5;const changes:string[]=[],used=new Set(w.attachments.flatMap(a=>[a.material,a.target]));
   const kept:LivingState["links"]=[];
   for(const link of l.links){
