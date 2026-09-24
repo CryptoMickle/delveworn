@@ -27,7 +27,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     // Only dialogue accepted by the engine can appear above a speaker.
     for (const e of proposal.effects) {
       const t = earlier.find(t => t.id === e.target);
-      if (e.kind === "help" && t && outcome.success) add("notice", "milo", outcome.changes.find(line => e.name === "bring" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops")) ?? "Milo heard your request.");
+      if (e.kind === "help" && t && outcome.success) add("notice", "milo", outcome.changes.find(line => e.name !== "cancel" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops") || line.startsWith("Milo lets go")) ?? "Milo heard your request.");
       if (e.kind === "contact" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.startsWith("You ")) ?? "Within reach");
       if (e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);
       if (e.kind === "reflect" && outcome.changes.includes(`Tilly: “${e.text.trim()}”`)) { add("speech","player",e.text.trim());beats.at(-1)!.name="Tilly"; }

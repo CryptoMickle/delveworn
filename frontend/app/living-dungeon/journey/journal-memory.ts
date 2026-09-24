@@ -39,7 +39,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if (result.success) for (const e of p.effects) {
     if (e.kind === "say" || e.kind === "reflect") memory.words.push({ ...base(), source: e.kind === "say" ? "statement" : "advice", speaker: e.kind === "say" ? e.target : "tilly", subjects: [e.target], text: e.text });
   }
-  if(after.helper && (before.helper?.started !== after.helper.started || before.helper?.status !== after.helper.status)) add("interaction",["milo",after.helper.item],after.helper.message,true,`helper:${after.helper.started}:${after.helper.status}`,"milo");
+  if(after.helper && (before.helper?.started !== after.helper.started || before.helper?.status !== after.helper.status || after.helper.kind === "hold" && (before.helper?.phase !== after.helper.phase || before.helper?.message !== after.helper.message))) add("interaction",["milo",after.helper.item,...(after.helper.target?[after.helper.target]:[])],after.helper.message,true,`helper:${after.helper.started}:${after.helper.status}${after.helper.kind === "hold" ? ":"+after.helper.phase+":"+after.helper.message : ""}`,"milo");
   for(const beat of result.helperBeats ?? []) if(beat.kind === "transfer") add("transfer",["milo",beat.target,"player"],beat.text,true,`helper-transfer:${after.helper?.started}:${beat.target}:${beat.frame?.helper?.status}`,"milo");
   const gathered = result.preparations?.filter(s => s.kind === "gather") ?? [];
   for (const step of gathered) add("transfer", [step.item.id, step.item.place, "player"], `You collected ${step.item.name} from ${place(before,step.item.place)} for this attempt.`, false, `gather:${step.item.id}`, "player");

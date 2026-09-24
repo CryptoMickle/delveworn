@@ -8,6 +8,7 @@
 .facing>svg[data-condition-art]{position:absolute;inset:0}
 .shadow{position:absolute;left:18%;right:18%;bottom:-1%;height:6%;border-radius:50%;background:#05090575;filter:blur(2px)}
 .actor[data-character-motion=defeated] .body{opacity:.5;filter:grayscale(.8);transform:rotate(-12deg) scale(.85)}
+.actor[data-character-motion=holding] .body{transform:scaleY(.97)}
 
 @media(prefers-reduced-motion:no-preference){
   .actor[data-character-motion=idle] .body{animation:breathe 4.6s ease-in-out infinite}
@@ -20,11 +21,13 @@
   .actor[data-character-motion=yielded] .body{animation:breathe 6s ease-in-out infinite}
   .actor[data-character-motion=distracted] .body{animation:listen 4.2s ease-in-out infinite}
   .actor[data-character-motion=fighting] .body{animation:guard 2.4s ease-in-out infinite}
-  .actor[data-acting=speech]:not([data-character-motion=defeated]):not([data-character-motion=bound]):not([data-character-motion=walking]) .body{animation:speaking 1.6s ease-in-out infinite}
+  .actor[data-character-motion=holding] .body{animation:holding 3.2s ease-in-out infinite}
+  .actor[data-acting=speech]:not([data-character-motion=defeated]):not([data-character-motion=bound]):not([data-character-motion=walking]):not([data-character-motion=holding]) .body{animation:speaking 1.6s ease-in-out infinite}
   .actor[data-character-motion=walking]:not([data-character=player]) .body{animation:step .38s ease-in-out infinite}
   .actor[data-acting=damage] .facing>svg:first-child{animation:hit .55s ease-in-out 2}
 }
 @keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025) rotate(.6deg)}}
+@keyframes holding{0%,100%{transform:scaleY(.97)}50%{transform:scaleY(.98)}}
 @keyframes guard{0%,100%{transform:rotate(-1deg)}25%{transform:rotate(2.5deg) scaleY(.96)}45%{transform:rotate(2.5deg)}65%{transform:rotate(-2deg) scaleY(.98)}80%{transform:rotate(-2deg)}}
 @keyframes curious{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg) scaleY(1.015)}65%{transform:rotate(1.5deg) scaleY(.985)}}
 @keyframes welcome{0%,100%{transform:rotate(0)}20%{transform:rotate(2deg) scaleY(1.015)}34%{transform:rotate(1deg) scaleY(.98)}46%{transform:rotate(2deg) scaleY(1.015)}75%{transform:rotate(-1deg)}}

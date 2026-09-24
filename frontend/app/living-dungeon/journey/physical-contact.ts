@@ -13,9 +13,11 @@ const local = (w: World, id: string) => w.things.find(t => t.id === id && (t.roo
 const length = (route: Point[]) => route.slice(1).reduce((sum, p, i) => sum + floorDistance(route[i], p), 0);
 const inside = (b: ReturnType<typeof floorObstacles>[number], p: Point) => p.left > b.left && p.left < b.right && p.top > b.top && p.top < b.bottom;
 
-export function clearContact(w: World, actor: string, target: string | Point, start: Point, kind: Reach = "contact") {
+export function clearContact(w: World, actor: string, target: string | Point, start: Point, kind: Reach = "contact", ignorePeople = false) {
   const focus = typeof target === "string" ? roomLayout(w).pointFor(target) : target;
   const obstacles = floorObstacles(w, actor).filter(b => b.id !== target
+    // A maintained grip is not severed by another person's passing footprint.
+    && !(ignorePeople && w.things.some(t => t.kind === "person" && t.id === b.id))
     // Reach onto a surface from its edge; people cannot reach through furniture.
     && !(kind === "object" && b.id === "workbench" && inside(b, focus)));
   const steps = Math.max(1, Math.ceil(floorDistance(start, focus) * 4));

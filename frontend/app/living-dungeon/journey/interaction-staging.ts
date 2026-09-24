@@ -125,6 +125,11 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     }
   };
   const ordered=[...raw.beats];
+  if(before.helper?.kind === "hold" && ["working","blocked"].includes(before.helper.status) && after.helper?.status === "cancelled") {
+    const release=ordered.findIndex(b=>b.kind === "notice" && b.target === "milo" && b.text === after.helper!.message);
+    // Show the released grip before a move, reused support or guard closure.
+    if(release>0)ordered.unshift(...ordered.splice(release,1));
+  }
   if (materialRules(before)) ordered.sort((a,b) => Number(a.kind === "damage" && a.target === "player") - Number(b.kind === "damage" && b.target === "player"));
   let responsesShown = false;
   for (const free of ordered.filter(b=>b.kind==="free")) {
@@ -191,6 +196,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       approach("player",beat.target,"contact");
     }
 
+    if(beat.kind === "notice" && beat.target === "milo" && (after.helper?.kind === "hold" || frame.helper?.kind === "hold")) frame.helper=copy(after.helper);
     // Reveal only the change belonging to this beat. In particular, the gate,
     // captivity and ownership must not change on screen before the approach.
     if (old && next) {

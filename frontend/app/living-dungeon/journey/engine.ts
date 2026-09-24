@@ -1,4 +1,4 @@
-import { applyHelper, advanceHelper, interruptHelper, activeHelper, type MiloTask } from "./milo-help";
+import { applyHelper, advanceHelper, interruptHelper, activeHelper, activeHold, holdingGate, maintainHold, helperStatus, type MiloTask } from "./milo-help";
 import type { RoomBeat } from "./room-events";
 import { contactRules, prepareContact, contactContext, CONTACT_GESTURES, type ContactMotion } from "./physical-contact";
 import { materialRules, prepareMaterials, completeMaterials, collectDetached, type MaterialStep } from "./material-reach";
@@ -107,13 +107,14 @@ function finishPromises(world: World, changes: string[]) {
 }
 export function roomConditions(world: World) {
   const flames = here(world).filter(t => t.tags.includes("burning"));
-  return { dark: flames.length === 0, smoke: flames.some(t => !ROOMS.some(r => r.torch === t.id)), fires: flames.filter(t => !ROOMS.some(r => r.torch === t.id)).map(t => t.id), braced: world.attachments.some(a => a.target === ROOMS[world.room].door && a.mode === "brace"), water: here(world).reduce((sum, t) => sum + (t.water ?? 0), 0) };
+  return { dark: flames.length === 0, smoke: flames.some(t => !ROOMS.some(r => r.torch === t.id)), fires: flames.filter(t => !ROOMS.some(r => r.torch === t.id)).map(t => t.id), braced: world.attachments.some(a => a.target === ROOMS[world.room].door && a.mode === "brace") || holdingGate(world), water: here(world).reduce((sum, t) => sum + (t.water ?? 0), 0) };
 }
 export function itemCondition(world: World, thing: Thing): string {
   const attached = world.attachments.find(a => a.material === thing.id);
   const support = world.attachments.filter(a => a.target === thing.id);
   const linked=world.living?.links.find(a=>a.material===thing.id);
-  return [linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
+  const helper = activeHold(world) && ["milo",world.helper!.item,world.helper!.target].includes(thing.id) ? `Milo: ${helperStatus(world)} Stop or change his task to release the material.` : "";
+  return [helper, linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
 }
 function releaseAttachment(world: World, attachment: Attachment, changes: string[]) {
   world.attachments = world.attachments.filter(a => a !== attachment);
@@ -235,6 +236,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
   let foodOffered = false;
   const consent = (person = watcher(next)) => !person || subdued(next, person.id) || person.tags.some(tag => ["friendly", "distracted", "bound"].includes(tag));
   for (const [i, e] of proposal.effects.entries()) {
+    const detachHeld = activeHold(next) && e.kind === "detach" && e.target === next.helper!.item;
     interruptHelper(next, e, changes);
     if (applyHelper(next, e, proposal, changes)) continue;
     validateLivingEffect(next, e);
@@ -242,6 +244,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
     prepareMaterials(next, e, proposal, preparations, changes);
     prepareContact(next, e, proposal, approaches);
     const prior = clone(next);
+    if (detachHeld) { collectDetached(next,e.target,changes); continue; }
     if (e.kind === "contact") {
       if (!contactRules(next)) throw new Error("Physical gestures need a current free expedition.");
       changes.push(`You ${CONTACT_GESTURES[e.name as keyof typeof CONTACT_GESTURES]} ${get(e.target).name}.`);
@@ -353,7 +356,7 @@ function outcome(world: World, p: Proposal, success: boolean) {
   if (!success) {
     if (contactRules(world)) {
       result.approaches = []; if (materialRules(world)) result.preparations = [];
-      for (const e of p.effects) { prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
+      for (const e of p.effects) { if(activeHold(result.world)) interruptHelper(result.world,e,result.changes); prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
     }
     provoke(result.world, p, result.changes);
     // Attempting violence breaks a promise to spare someone even when it misses.
@@ -371,6 +374,7 @@ function outcome(world: World, p: Proposal, success: boolean) {
     result.responses = [];
   }
   retaliation(result.world, p, success, result.changes, result.responses);
+  maintainHold(result.world, result.changes);
   passageOfTime(world, result.world, result.changes, distracted);
   sendReports(result.world, result.changes);
   if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push("You and Milo pass Echo and reach the surface together. Your choices brought you here."); }

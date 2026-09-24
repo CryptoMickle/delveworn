@@ -19,7 +19,8 @@ import { CharacterMotion } from "./character-motion";
 import { LoosePropArt, ConditionArt } from "./prop-art";
 import { loosePropSize } from "./prop-shape";
 import type { RoomTurn } from "./room-events";
-import { activeHelper } from "./milo-help";
+import { activeHelper, activeHold, holdingGate, helperStatus } from "./milo-help";
+import { MiloHoldArt } from "./milo-hold-art";
 import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments";
 import { useActorMotion } from "./use-actor-motion";
 export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children, onHelperAction, helperDisabled = false }: { onHelperAction?: (action: "cancel" | "wait") => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
@@ -107,8 +108,8 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
       {t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : door || t.id === "conduit" ? <AtlasSprite part={door ? "exit" : "relay"} /> : <LoosePropArt thing={t} />}
       {door && !t.tags.includes("open") && <svg className={styles.closedGate} viewBox="0 0 100 100" role="img" aria-label="Closed wooden gate"><path d="M28 91V46Q29 22 53 15 77 22 78 44V91Z" fill="#4b3826" stroke="#967b4d" strokeWidth="2" /><path d="M39 30v61M52 18v73M65 29v62" stroke="#241d17" strokeWidth="2" /><path d="M28 48h50M28 78h50" stroke="#242b25" strokeWidth="6" /><circle cx="65" cy="61" r="5" fill="none" stroke="#c9ab70" strokeWidth="2" /></svg>}
       <ConditionArt thing={t} covered={world.attachments.some(a => a.target === t.id && a.mode === "smother")} />
-      {door && conditions.braced && <span className={styles.doorBrace} role="img" aria-label="The gate is held open by a support" />}
-      <small>{torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? conditions.braced ? "BRACED OPEN" : t.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? <>CONDUIT<br />{t.tags.includes("open") && !t.tags.includes("broken") ? "OPEN" : "STOPPED"}</> : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : t.water !== undefined ? `WATER ${t.water}` : t.name}</small>
+      {door && conditions.braced && !holdingGate(world) && <span className={styles.doorBrace} role="img" aria-label="The gate is held open by a support" />}
+      <small>{torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? holdingGate(world) ? "MILO HOLDS" : conditions.braced ? "BRACED OPEN" : t.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? <>CONDUIT<br />{t.tags.includes("open") && !t.tags.includes("broken") ? "OPEN" : "STOPPED"}</> : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : t.water !== undefined ? `WATER ${t.water}` : t.name}</small>
     </button>;
   };
   const sound = world.lastSound && things.find(t => t.id === world.lastSound!.source);
@@ -140,6 +141,7 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
       {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter], walking=t.id === "player" && !!destination || acting.moving===t.id, direction=t.id === "player" && (!visibleMoment || destination) ? heading : acting.headingFor(t.id,spot); return <button key={t.id} ref={node=>{if(node)figures.current.set(t.id,node);else figures.current.delete(t.id);if(t.id==="player")player.current=node;}} data-person-id={t.id} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}>
         <CharacterMotion thing={t} world={world} walking={walking} facing={direction.facing} reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}><CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} /><ConditionArt thing={t} /></CharacterMotion>{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${t.name}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}
       </button>; })}
+      <MiloHoldArt world={world} />
       <SceneAnnotations world={world} painting={painting} figures={figures} moving={!!destination || !!playback.beat?.route} focus={playback.beat?.target ?? selected} selected={selected} onSelect={onSelect} descriptionPrefix={descriptionPrefix} />
       <span className={styles.zoneEntry}>ENTRANCE</span>
       {destination && <span className={styles.walkMarker} style={{ left: `${destination.left}%`, top: `${destination.top}%` }} aria-hidden="true" />}
@@ -152,16 +154,16 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
     </div>
     <div className={styles.sceneInfo}>
     {visibleMoment && <RoomMomentControls moment={visibleMoment} playback={playback} />}
-    {activeHelper(world) && <section className={styles.helperStatus} aria-label="Milo's errand">
-      <p role="status"><b>Milo:</b> {world.helper!.status === "blocked" ? world.helper!.message : `${world.helper!.phase === "collecting" ? "Fetching" : "Bringing you"} ${world.things.find(t => t.id === world.helper!.item)?.name ?? "your item"}.`}</p>
-      {onHelperAction && activeHelper(resolvedWorld) && <div><button disabled={helperDisabled} onClick={() => onHelperAction("cancel")}>Stop Milo</button><button disabled={helperDisabled} title="Take a turn while Milo continues his errand" onClick={() => onHelperAction("wait")}>Wait for Milo</button></div>}
+    {activeHelper(world) && <section className={styles.helperStatus} aria-label={activeHold(world) ? "Milo’s support" : "Milo's errand"}>
+      <p role="status"><b>Milo:</b> {helperStatus(world)}</p>
+      {onHelperAction && activeHelper(resolvedWorld) && <div><button disabled={helperDisabled} onClick={() => onHelperAction("cancel")}>Stop Milo</button><button disabled={helperDisabled} title="Take a turn while Milo continues his errand" onClick={() => onHelperAction("wait")}>{activeHold(world) && world.helper!.phase === "holding" ? "Wait a turn" : "Wait for Milo"}</button></div>}
     </section>}
     <div className={styles.roomTools}>
     {onWalk && !visibleMoment && <div className={styles.walkStatus} aria-live="polite">{walkingDisabled ? world.won ? "Your journey is complete." : "Walking is unavailable right now." : walkHint || "Tap clear floor to walk · no turn spent."}</div>}
       <RoomMaterials world={world} onSelect={onSelect} />
     </div>
     {things.map(t => <span key={t.id} id={`${descriptionPrefix}-${t.id}`} className={styles.sceneDescription}>{itemCondition(world, t)}</span>)}
-    <div className={styles.conditions} aria-label="Room conditions"><b>{conditions.dark ? "Dark" : "Lit"}{conditions.smoke ? " · Smoke" : ""}{conditions.braced ? " · Gate braced" : ""}</b><span>{currentGoal(world)}</span>{conditions.smoke && <span>A loose fire burns out after {remaining} more {remaining === 1 ? "attempt" : "attempts"}.</span>}</div>
+    <div className={styles.conditions} aria-label="Room conditions"><b>{conditions.dark ? "Dark" : "Lit"}{conditions.smoke ? " · Smoke" : ""}{holdingGate(world) ? " · Milo holds gate" : conditions.braced ? " · Gate braced" : ""}</b><span>{currentGoal(world)}</span>{conditions.smoke && <span>A loose fire burns out after {remaining} more {remaining === 1 ? "attempt" : "attempts"}.</span>}</div>
     {!compact && <label className={styles.scenePicker}>Find a person or object
       <select value={selected && things.some(t => t.id === selected) ? selected : ""} onChange={event => { if (event.target.value) onSelect(event.target.value); }}>
         <option value="">Choose something to inspect</option>

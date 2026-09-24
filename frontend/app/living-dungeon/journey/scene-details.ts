@@ -1,6 +1,7 @@
 import { here, type Thing, type World } from "./engine";
 import { roomLayout } from "./scene-layout";
 import { ROOMS } from "./rooms";
+import { activeHold } from "./milo-help";
 
 /** Display only. Do not change the layout used to replay old walks. */
 export function roomMaterials(world: World, layout = roomLayout(world)) {
@@ -18,5 +19,6 @@ export function roomMaterials(world: World, layout = roomLayout(world)) {
 export function connectedThings(world: World, id: string): Thing[] {
   const ids = new Set([...world.attachments, ...(world.living?.links ?? [])]
     .flatMap(a => a.target === id ? [a.material] : a.material === id ? [a.target] : []));
+  if(activeHold(world) && ["milo",world.helper!.item,world.helper!.target].includes(id)) for(const target of ["milo",world.helper!.item,world.helper!.target!]) if(target !== id) ids.add(target);
   return here(world).filter(t => ids.has(t.id));
 }
