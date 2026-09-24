@@ -56,6 +56,14 @@ Nye reiser bruker v7, med en tredje historisk grense for aktive v4/v5/v6-lagring
 
 Dette fullfører den avgrensede materialdelen av F, ikke full fysikk. Plassering bruker fortsatt rommets soner. Enkelte automatiske NPC-bevegelser er fortsatt presentasjon, og Milo har ennå ingen selvstendig hente-/holdeoppgave.
 
+## Gjennomføring – Milos hjelpeoppgave, åttende pakke, 24. september
+
+Publisert på delveworn.app med `643285c`: Milo kan få ett konkret henteoppdrag, gå til en virkelig gjenstand og levere den først når han er nær spilleren. Spilleren kan gjøre andre ting, gå et nytt sted, vente, stoppe oppgaven eller gi ham en annen. Henting og overlevering skjer i separate faser. Gjenstanden er reservert mens oppgaven pågår; avbrytelse flytter den ikke ut av Milos hender. Hindret vei gir ventestatus, og romskifte eller manglende handleevne avslutter oppgaven.
+
+Samme mekanisme er demonstrert med vann i Watch Room og Kevins hammer i Stores. Journalen og Tilly får faktiske oppgave-/overleveringshendelser. Den kompakte mobilstatusen har stopp og vent. Nye reiser bruker v8; gamle v4–v7-reiser bevarer historien gjennom en fjerde regelgrense. 223 enhetstester, 44 lokale nettleserkontroller og produksjonsbygget er godkjent. 30 offentlige etterkontroller er bestått, inkludert to ekte AI-forsøk som ga Milo riktig oppgave og fullførte overleveringen. Utgaveinformasjon og kontrollbevis står i [hjelperapporten](audit/living-dungeon-milo-help-2026-09-24/REPORT.md).
+
+Dette dekker én gjenbrukbar oppgavetype fra F. Milo fortsetter når en romhandling bruker tid, ikke mens spilleren bare inspiserer, går fritt eller venter uten å handle. Varig håndholding, en holdeoppgave for snorer, fysisk rapportlevering og mer individuelle NPC-initiativ er fortsatt videre arbeid.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -256,6 +264,6 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Fortsett med **én gjenbrukbar hjelpeoppgave for Milo**. Pakke 6 forankrer kontakt, overlevering og nærkamp i motoren; pakke 7 legger materialinnsamling, arbeid, løsning og plassering på samme grunnlag. Bevar denne rekkefølgen og reglene for gamle lagringer.
+Utvid det samme oppgavegrunnlaget med **én holdeoppgave for Milo**: be ham holde en faktisk snor eller støtte mens spilleren gjør noe annet. Bevar samtykke, rekkevidde, reserverte materialer og den synlige stoppmekanismen fra pakke 8. Slipp, flytting, kamp, ny ordre og romskifte må gi forståelige, faktiske konsekvenser uten dobbeltbruk av materialet.
 
-La Milo følge et avtalt mål eller holde en snor, med tydelig samtykke, varighet, reserverte materialer og synlig avbrytelse. Bevis samme mekanisme i minst to situasjoner før flere NPC-initiativ eller rom legges til. Spilleren skal kunne endre mening underveis uten at oppgaven utføres to ganger. Varig håndholding under ferdsel kan bruke dette grunnlaget senere.
+Bevis mekanismen i to situasjoner før flere oppgavetyper eller nye rom legges til. Avklar hva snoren faktisk holder og hva som skjer når grepet slipper; ingen fri tekst skal alene gjøre en snor virksom. La forholdet til Milo senere prege hva han vil hjelpe med. Varig håndholding under ferdsel og fysisk rapportlevering kan følge etter denne avgrensede leveransen. Brukertest og fysisk iPhone/VoiceOver må fortsatt gjennomføres før bred testinvitasjon.
