@@ -64,6 +64,14 @@ Samme mekanisme er demonstrert med vann i Watch Room og Kevins hammer i Stores. 
 
 Dette dekker én gjenbrukbar oppgavetype fra F. Milo fortsetter når en romhandling bruker tid, ikke mens spilleren bare inspiserer, går fritt eller venter uten å handle. Varig håndholding, en holdeoppgave for snorer, fysisk rapportlevering og mer individuelle NPC-initiativ er fortsatt videre arbeid.
 
+## Gjennomføring – Milo holder porten, niende pakke, 24. september
+
+Publisert på delveworn.app med `4c0d79c`: Milo kan hente tau eller trestøtte, gå til en intakt port og holde den åpen mens spilleren gjør noe annet. Ved lukket port gjør han seg klar uten å åpne eller gi tillatelse. Stopp, ny ordre, flytting, kamp, skade, materialbruk og romskifte slipper grepet; en fiendtlig vakt kan da stenge igjen. Materialet beholder sin faktiske eier.
+
+Samme oppgavemekanisme er demonstrert med tau hos Gary og hylleplanker hos Witness. Rommet viser støtten fra Milos hånd til porten, en egen holdebevegelse og tilgjengelig stopp. Journal, inspeksjon og Tilly skiller mottatt ordre, forberedelse og faktisk støtte. 241 enhetstester, 42 lokale nettleserkontroller og produksjonsbygg er godkjent. 15 offentlige kontroller består, inkludert to ekte AI-forespørsler i et sammenhengende forløp fra oppgavestart til støtte og frigjøring. Åtte tidligere v8-verdener gir identiske verdenshasher. Dette er en ny oppgavetype innen v8; eldre henteordrer endrer ikke resultat. Utgaven er Ready på delveworn.app. Publiseringsstatus og kontrollbevis står i [holderapporten](audit/living-dungeon-milo-hold-2026-09-24/REPORT.md).
+
+Dette dekker den avgrensede holdeoppgaven, ikke vilkårlig fysikk eller alle støttefunksjoner. Varig følgeavtale/håndholding, mer individuelle motiver og fysisk rapportlevering gjenstår. Holdestart er fortsatt en trygg ordre som gis før eventuelle risikohandlinger.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -264,6 +272,6 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Utvid det samme oppgavegrunnlaget med **én holdeoppgave for Milo**: be ham holde en faktisk snor eller støtte mens spilleren gjør noe annet. Bevar samtykke, rekkevidde, reserverte materialer og den synlige stoppmekanismen fra pakke 8. Slipp, flytting, kamp, ny ordre og romskifte må gi forståelige, faktiske konsekvenser uten dobbeltbruk av materialet.
+Gjør **Witness' rapportlevering fysisk og forståelig** i Listening Archive. Start med at en observert hendelse gir en konkret rapport, at Witness må nå den fungerende kanalen før den kan leveres, og at distraksjon, blokkert vei eller stenging kan forsinke eller stoppe den. Fri gange og inspeksjon skal beholde dagens tidsmodell. Bare faktisk leverte rapporter skal påvirke Echo, og minne, journal, romanimasjon og Echos reaksjon skal fortelle samme historie.
 
-Bevis mekanismen i to situasjoner før flere oppgavetyper eller nye rom legges til. Avklar hva snoren faktisk holder og hva som skjer når grepet slipper; ingen fri tekst skal alene gjøre en snor virksom. La forholdet til Milo senere prege hva han vil hjelpe med. Varig håndholding under ferdsel og fysisk rapportlevering kan følge etter denne avgrensede leveransen. Brukertest og fysisk iPhone/VoiceOver må fortsatt gjennomføres før bred testinvitasjon.
+Bevar gamle rapportforløp med en eksplisitt regelgrense hvis motorreglene endres. Bevis både en fullført levering og en fysisk avbrutt levering, pluss konsekvensen hos Echo, før nye rom legges til. Videre relasjoner til Milo og varig håndholding kan følge senere. Brukertest og fysisk iPhone/VoiceOver må fortsatt gjennomføres før bred testinvitasjon.

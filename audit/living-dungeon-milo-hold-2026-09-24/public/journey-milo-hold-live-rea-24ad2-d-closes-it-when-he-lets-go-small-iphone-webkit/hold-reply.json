@@ -1,0 +1,32 @@
+{
+  "revision": 4,
+  "runId": "590e45b3-8a58-4c6f-b019-2b15571f580b",
+  "requestId": "1e22c74b-89be-46d8-b440-2d4b84b638c0",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Milo collects the rope and positions himself at the open exit gate, ready to hold it so Gary cannot close it when you pass.",
+    "assumption": "Milo is free and can reach the rope and gate.",
+    "reason": "The gate is already open; Milo can prepare a temporary hand-held support without confronting Gary.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "help",
+        "target": "milo",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "gate",
+        "materials": [
+          "rope",
+          "door"
+        ],
+        "name": "hold",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

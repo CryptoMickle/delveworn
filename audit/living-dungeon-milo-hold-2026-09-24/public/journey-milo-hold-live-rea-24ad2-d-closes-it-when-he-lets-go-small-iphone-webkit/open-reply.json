@@ -1,0 +1,29 @@
+{
+  "revision": 8,
+  "runId": "590e45b3-8a58-4c6f-b019-2b15571f580b",
+  "requestId": "57d0e624-1290-4cae-b0c4-75fa2be21213",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You force the closed exit gate while Milo holds the rope ready to keep it from swinging shut.",
+    "assumption": "Gary is directly guarding the gate and has not agreed to let you pass.",
+    "reason": "Forcing a guarded gate past an alert, unwilling guard is a bold move. Milo is already in position to hold it once it opens.",
+    "risk": "bold",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "tag",
+        "target": "door",
+        "tag": "open",
+        "enabled": true,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}
