@@ -22,14 +22,14 @@ for (const f of history) test(`v6 material history remains exact: ${f.name}`, ()
   assert.deepEqual(restoreSave(compactSave(f.save as unknown as Save)), world);
 });
 
-test("version 7 keeps three boundaries, including packed v6 history and its last walk", () => {
+test("upgrading keeps material boundaries, including packed v6 history and its last walk", () => {
   const old = structuredClone(history[0].save) as unknown as Save;
   for (let i = 0; i < 52; i++) old.entries.push({ proposal: wait, roll: 0 });
   old.entries.push({ walk: { left: 18, top: 84 } });
   const packed = compactSave(old), before = restoreSave(packed)!;
   const upgraded = upgradeLivingSave(packed);
-  assert.equal(upgraded.version, 7); assert.equal(upgraded.materialEntries, 53); assert.equal(upgraded.contactEntries, 0);
-  assert.deepEqual(restoreSave(upgraded), { ...before, living: { ...before.living!, rules: 7 } });
+  assert.equal(upgraded.version, 8); assert.equal(upgraded.materialEntries, 53); assert.equal(upgraded.contactEntries, 0);
+  assert.deepEqual(restoreSave(upgraded), { ...before, living: { ...before.living!, rules: 8 } });
   const walked = walkingSave(upgraded, { left: 12, top: 83 });
   assert.equal(walked.entries.length, packed.entries.length + 1);
   for (const materialEntries of [-1, 99999, .2, undefined]) assert.equal(restoreSave({ ...upgraded, materialEntries }), null);

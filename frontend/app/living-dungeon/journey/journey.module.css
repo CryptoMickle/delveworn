@@ -328,3 +328,8 @@
  .page .practiceHint{padding:6px 10px;font-size:.75rem;line-height:1.3}
  .practiceHint small{margin-top:1px}
 }
+
+.helperStatus { padding: .5rem .65rem; border-block: 1px solid #52634b; background: #17291f; display: flex; flex-wrap: wrap; gap: .35rem .65rem; align-items: center; }
+.helperStatus p { flex: 1 1 14rem; margin: 0; font-size: .9rem; line-height: 1.4; }
+.helperStatus div { display: flex; gap: .5rem; flex-wrap: wrap; }
+.helperStatus button { min-height: 44px; padding: .5rem .7rem; }

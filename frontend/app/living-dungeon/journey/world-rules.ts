@@ -3,6 +3,7 @@ import type { Effect, Place, Thing, World } from "./engine";
 /** Forward-only rules. Historical journal entries never acquire these implicitly. */
 export const currentRules = (w: World) => (w.living?.rules ?? 0) >= 5;
 export const looseMaterial = (w: World, t: Thing) => t.kind === "object"
+  && !(w.helper?.item === t.id && ["working", "blocked"].includes(w.helper.status))
   && !t.tags.some(tag => tag === "broken" || tag === "burning")
   && ["entry", "table", "gate", "player", "milo"].includes(t.place)
   && !w.attachments.some(a => a.material === t.id || a.target === t.id)

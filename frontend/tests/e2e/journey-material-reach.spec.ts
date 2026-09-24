@@ -48,7 +48,7 @@ test("the bottle is collected before pouring and a v6 journey upgrades only when
   await until(page, "dark"); await scene(page).screenshot({ path: info.outputPath("torch-extinguished.png") });
   await finishAction(page);
   const save = JSON.parse((await saved(page))!) as Save, world = restoreSave(save)!;
-  expect(save.version).toBe(7); expect(save.materialEntries).toBe(old.entries.length);
+  expect(save.version).toBe(8); expect(save.materialEntries).toBe(old.entries.length);
   expect(world.turn).toBe(1); expect(world.things.find(t => t.id === "water-jug")!.place).toBe("player");
   expect(world.things.find(t => t.id === "water-jug")!.water).toBe(1);
   expect(floorDistance(roomLayout(world).pointFor("player"), roomLayout(world).pointFor("torch"))).toBeLessThanOrEqual(11.1);

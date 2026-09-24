@@ -19,9 +19,10 @@ import { CharacterMotion } from "./character-motion";
 import { LoosePropArt, ConditionArt } from "./prop-art";
 import { loosePropSize } from "./prop-shape";
 import type { RoomTurn } from "./room-events";
+import { activeHelper } from "./milo-help";
 import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments";
 import { useActorMotion } from "./use-actor-motion";
-export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children }: { children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
+export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children, onHelperAction, helperDisabled = false }: { onHelperAction?: (action: "cancel" | "wait") => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
   const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment);
   const world = playback.beat?.frame ?? resolvedWorld;
@@ -151,6 +152,10 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
     </div>
     <div className={styles.sceneInfo}>
     {visibleMoment && <RoomMomentControls moment={visibleMoment} playback={playback} />}
+    {activeHelper(world) && <section className={styles.helperStatus} aria-label="Milo's errand">
+      <p role="status"><b>Milo:</b> {world.helper!.status === "blocked" ? world.helper!.message : `${world.helper!.phase === "collecting" ? "Fetching" : "Bringing you"} ${world.things.find(t => t.id === world.helper!.item)?.name ?? "your item"}.`}</p>
+      {onHelperAction && activeHelper(resolvedWorld) && <div><button disabled={helperDisabled} onClick={() => onHelperAction("cancel")}>Stop Milo</button><button disabled={helperDisabled} title="Take a turn while Milo continues his errand" onClick={() => onHelperAction("wait")}>Wait for Milo</button></div>}
+    </section>}
     <div className={styles.roomTools}>
     {onWalk && !visibleMoment && <div className={styles.walkStatus} aria-live="polite">{walkingDisabled ? world.won ? "Your journey is complete." : "Walking is unavailable right now." : walkHint || "Tap clear floor to walk · no turn spent."}</div>}
       <RoomMaterials world={world} onSelect={onSelect} />

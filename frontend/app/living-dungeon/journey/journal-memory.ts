@@ -8,7 +8,7 @@ import { CONTACT_GESTURES } from "./physical-contact";
 
 export type EventKind = "rescue" | "transfer" | "construction" | "route" | "condition" | "interaction" | "promise" | "report" | "combat" | "travel" | "ending" | "attempt";
 type Evidence = { id: string; turn: number; room: number; subjects: string[]; text: string };
-export type JournalEvent = Evidence & { source: "outcome"; kind: EventKind; important: boolean; key: string; actor: "player" | "world" };
+export type JournalEvent = Evidence & { source: "outcome"; kind: EventKind; important: boolean; key: string; actor: "player" | "world" | "milo" };
 export type JournalWords = Evidence & { source: "statement" | "advice"; speaker: string };
 export type JourneyMemory = { events: JournalEvent[]; words: JournalWords[] };
 const chronological = (a: Evidence, b: Evidence) => {
@@ -39,6 +39,8 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if (result.success) for (const e of p.effects) {
     if (e.kind === "say" || e.kind === "reflect") memory.words.push({ ...base(), source: e.kind === "say" ? "statement" : "advice", speaker: e.kind === "say" ? e.target : "tilly", subjects: [e.target], text: e.text });
   }
+  if(after.helper && (before.helper?.started !== after.helper.started || before.helper?.status !== after.helper.status)) add("interaction",["milo",after.helper.item],after.helper.message,true,`helper:${after.helper.started}:${after.helper.status}`,"milo");
+  for(const beat of result.helperBeats ?? []) if(beat.kind === "transfer") add("transfer",["milo",beat.target,"player"],beat.text,true,`helper-transfer:${after.helper?.started}:${beat.target}:${beat.frame?.helper?.status}`,"milo");
   const gathered = result.preparations?.filter(s => s.kind === "gather") ?? [];
   for (const step of gathered) add("transfer", [step.item.id, step.item.place, "player"], `You collected ${step.item.name} from ${place(before,step.item.place)} for this attempt.`, false, `gather:${step.item.id}`, "player");
   if (!result.success) add("attempt", p.effects.map(e=>e.target).filter(Boolean), `The attempt involving ${[...new Set(p.effects.map(e=>name(before,e.target)).filter(Boolean))].join(" and ")||"the room"} failed. ${gathered.length ? "Collected materials remain with you, but the intended effect failed;" : "Its proposed effects did not happen;"} time and automatic reactions still progressed.`, false);

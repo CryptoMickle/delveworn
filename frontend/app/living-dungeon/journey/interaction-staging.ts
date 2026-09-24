@@ -46,6 +46,11 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     }
     return {id:`${outcome.world.runId}:${outcome.world.turn}`,room:outcome.world.room,turn:outcome.world.turn,beats,positions:actors};
   }
+  if(outcome.helperBefore) {
+    const primary = stageRoomTurn(before, proposal, {...outcome, world:outcome.helperBefore, helperBefore:undefined, helperBeats:undefined});
+    const helperBeats = (outcome.helperBeats ?? []).map(beat => ({...beat, frame:beat.frame ? {...beat.frame, actors:{...primary.positions, milo:roomLayout(beat.frame).pointFor("milo")}} : undefined}));
+    return {...primary, beats:[...primary.beats,...helperBeats], positions:{...primary.positions, milo:roomLayout(outcome.world).pointFor("milo")}};
+  }
   const raw = roomTurn(before,proposal,outcome), after = outcome.world;
   let frame = copy(before);
   frame.turn = after.turn; frame.alert = after.alert;
