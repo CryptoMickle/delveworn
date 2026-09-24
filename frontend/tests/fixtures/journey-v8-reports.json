@@ -1,0 +1,5368 @@
+[
+  {
+    "name": "archive-before-report",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "3bfba0a2-0063-4a91-873c-3625ede5a9de",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "milo",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        }
+      ]
+    },
+    "worldHash": "b61c23c5e5d008dee7dff7c780ae02f89ede0076caecd97e45ca069d5c20e3d0"
+  },
+  {
+    "name": "pending-fire",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "3bfba0a2-0063-4a91-873c-3625ede5a9de",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "milo",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "archive-boards",
+                "tag": "burning",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        }
+      ]
+    },
+    "worldHash": "40838299c162192e3d88ff870c35265eab2b63ad3695f6bd4dce8f5e75f28eb5"
+  },
+  {
+    "name": "stopped-fire",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "3bfba0a2-0063-4a91-873c-3625ede5a9de",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "milo",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "archive-boards",
+                "tag": "burning",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "conduit",
+                "tag": "open",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        }
+      ]
+    },
+    "worldHash": "1dbe88b31aa68eb03a0fa3b3ba969b20845b0f8cb6212a82260ba63450982b11"
+  },
+  {
+    "name": "distracted",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "3bfba0a2-0063-4a91-873c-3625ede5a9de",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "milo",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "archive-boards",
+                "tag": "burning",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "sound",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 48.17042498369702,
+              "top": 68.65613474363722
+            }
+          }
+        }
+      ]
+    },
+    "worldHash": "f04bfa698d36cabcb6f6ab4c487c30846333da47e60f4ba8f47c201ade2416f6"
+  },
+  {
+    "name": "one-turn-away",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "3bfba0a2-0063-4a91-873c-3625ede5a9de",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "milo",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "archive-boards",
+                "tag": "burning",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        }
+      ]
+    },
+    "worldHash": "4ab5bc50aefe98f5acd1d5e1b41b4c4e4079b4945182fa5654fb01f747468caa"
+  },
+  {
+    "name": "delivered",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "3bfba0a2-0063-4a91-873c-3625ede5a9de",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "milo",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "archive-boards",
+                "tag": "burning",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        }
+      ]
+    },
+    "worldHash": "a1b189d94d484553a36e6072ca4a69e08b3ffd93f1efcf5f28d54dba57479643"
+  },
+  {
+    "name": "echo-knows-fire",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "3bfba0a2-0063-4a91-873c-3625ede5a9de",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "milo",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "archive-boards",
+                "tag": "burning",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "archive-door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Echo’s Threshold.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "3",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "echo": {
+              "left": 80,
+              "top": 87
+            }
+          }
+        }
+      ]
+    },
+    "worldHash": "ba4384b4976ca9156a5d8e85d2a3dc82086ad78b9c28e2ca597af29a8f9265d8"
+  },
+  {
+    "name": "packed-stopped-report",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "3bfba0a2-0063-4a91-873c-3625ede5a9de",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 19.77817459305202,
+              "top": 43.66143117399103
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        }
+      ],
+      "archive": {
+        "strings": [
+          "ready",
+          "Try our own approach.",
+          "Use what we actually have.",
+          "A plausible attempt with consequences.",
+          "bold",
+          "none",
+          "move",
+          "key",
+          "quiet",
+          "player",
+          "",
+          "gary",
+          "milo",
+          "tag",
+          "bound",
+          "table",
+          "door",
+          "open",
+          "Travel together to Kevin’s Stores.",
+          "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "safe",
+          "travel",
+          "1",
+          "entry",
+          "kevin",
+          "hammer",
+          "repair",
+          "stores-door",
+          "stores-boards",
+          "Travel together to The Listening Archive.",
+          "2",
+          "witness",
+          "archive-boards",
+          "burning",
+          "conduit",
+          "wait"
+        ],
+        "events": [
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              [],
+              [
+                [
+                  6,
+                  7,
+                  8,
+                  false,
+                  9,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                58.91344560986456,
+                58.88485935289517
+              ],
+              [
+                11,
+                70,
+                52
+              ],
+              [
+                12,
+                64,
+                79
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              [],
+              [
+                [
+                  13,
+                  12,
+                  14,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ],
+                [
+                  6,
+                  7,
+                  8,
+                  false,
+                  11,
+                  [],
+                  10,
+                  [],
+                  10
+                ],
+                [
+                  13,
+                  16,
+                  17,
+                  true,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                80.22182540694797,
+                50.66143117399104
+              ],
+              [
+                11,
+                70,
+                52
+              ],
+              [
+                12,
+                64,
+                79
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              18,
+              19,
+              20,
+              21,
+              5,
+              [],
+              [
+                [
+                  22,
+                  23,
+                  8,
+                  false,
+                  24,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                20,
+                82
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                25,
+                52,
+                40
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  6,
+                  26,
+                  8,
+                  false,
+                  9,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                40,
+                40
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                25,
+                52,
+                40
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  27,
+                  28,
+                  8,
+                  false,
+                  15,
+                  [
+                    29
+                  ],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                77.83732514237585,
+                45.311121073487236
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                25,
+                52,
+                40
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              30,
+              19,
+              20,
+              21,
+              5,
+              [],
+              [
+                [
+                  22,
+                  31,
+                  8,
+                  false,
+                  24,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                20,
+                82
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  13,
+                  33,
+                  34,
+                  true,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                37.837325142375846,
+                74.31112107348724
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  13,
+                  35,
+                  17,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ],
+          [
+            "a",
+            0,
+            [
+              0,
+              1,
+              2,
+              3,
+              21,
+              5,
+              [],
+              [
+                [
+                  36,
+                  10,
+                  8,
+                  false,
+                  15,
+                  [],
+                  10,
+                  [],
+                  10
+                ]
+              ]
+            ],
+            [
+              [
+                9,
+                19.77817459305202,
+                43.66143117399103
+              ],
+              [
+                12,
+                38,
+                84
+              ],
+              [
+                32,
+                70,
+                52
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "worldHash": "619133f7b8c8c0bd481c5105d883ebb8b7058de2f0312e3042e8c369d6f2506c"
+  },
+  {
+    "name": "active-milo-support",
+    "save": {
+      "version": 8,
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "runId": "9c35f8c3-b20c-4440-aea4-bead79e02559",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "milo",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Ask Milo to hold the gate open with this material.",
+            "assumption": "He must reach the gate first. Open it normally; Milo does not grant passage or fix broken routes.",
+            "reason": "",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "help",
+                "target": "milo",
+                "name": "hold",
+                "materials": [
+                  "rope",
+                  "door"
+                ],
+                "place": "gate",
+                "tag": "quiet",
+                "enabled": false,
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 77.66690015867883,
+              "top": 44.654986329850026
+            },
+            "milo": {
+              "left": 48.162674857624154,
+              "top": 74.31112107348724
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 77.66690015867883,
+              "top": 44.654986329850026
+            },
+            "milo": {
+              "left": 65.33058603217762,
+              "top": 66.20090737280205
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 77.66690015867883,
+              "top": 44.654986329850026
+            },
+            "milo": {
+              "left": 82.4984972067311,
+              "top": 58.09069367211684
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "wait",
+                "target": "",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 80.22182540694797,
+              "top": 50.66143117399104
+            },
+            "gary": {
+              "left": 77.66690015867883,
+              "top": 44.654986329850026
+            },
+            "milo": {
+              "left": 88,
+              "top": 55.49175412293853
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 84.5558491087142,
+              "top": 51.46614061859307
+            },
+            "gary": {
+              "left": 77.66690015867883,
+              "top": 44.654986329850026
+            },
+            "milo": {
+              "left": 88,
+              "top": 55.49175412293853
+            }
+          }
+        }
+      ]
+    },
+    "worldHash": "316861c0b1cdc379fe2c81b7dfb3b74aecfb4a22d09b30bb729dc61a6415f324"
+  }
+]

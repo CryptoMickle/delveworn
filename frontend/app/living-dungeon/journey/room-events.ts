@@ -4,6 +4,7 @@ import { here, type Proposal, type Tag, type Thing, type World } from "./engine"
 import { roomLayout, sceneLocation, shortName, type Point } from "./scene-layout";
 import { ROOMS } from "./rooms";
 import { walkDuration } from "./navigation";
+import { reportRules, reportIntroduction } from "./report-delivery";
 
 export type RoomBeat = {
   kind: "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice";
@@ -22,7 +23,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       point: visible.some(t => t.id === id) ? layout.pointFor(id) : before.room === after.room && thing ? oldLayout.pointFor(id) : layout.pointFor("player") });
   };
   if (before.room !== after.room || after.won) {
-    add("notice", "player", after.won ? "You and Milo reach the surface." : `You and Milo enter ${room.name}. ${room.story}`);
+    add("notice", "player", after.won ? "You and Milo reach the surface." : `You and Milo enter ${room.name}. ${reportRules(after)&&after.room===2?reportIntroduction:room.story}`);
   } else {
     // Only dialogue accepted by the engine can appear above a speaker.
     for (const e of proposal.effects) {
@@ -73,7 +74,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
   for (const report of after.reports) {
     const previous = before.reports.find(r => r.id === report.id);
     if (previous?.status === report.status) continue;
-    add("report", "conduit", report.status === "sent" ? "Report reached Echo" : report.status === "stopped" ? "Report stopped" : "Witness report queued · 2 turns");
+    add("report", report.physical && report.status === "pending" ? "witness" : "conduit", report.status === "sent" ? "Report reached Echo" : report.status === "stopped" ? "Report stopped" : report.physical ? "The Witness records a report · not delivered" : "Witness report queued · 2 turns");
   }
   if ((after.living?.rules ?? 0) >= 6) for (const line of outcome.changes.filter(text => text.endsWith("No blow lands."))) {
     const enemy = visible.find(t => t.kind === "person" && line.startsWith(`${t.name} cannot reach`));

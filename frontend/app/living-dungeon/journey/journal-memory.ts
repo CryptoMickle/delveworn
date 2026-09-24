@@ -8,7 +8,7 @@ import { CONTACT_GESTURES } from "./physical-contact";
 
 export type EventKind = "rescue" | "transfer" | "construction" | "route" | "condition" | "interaction" | "promise" | "report" | "combat" | "travel" | "ending" | "attempt";
 type Evidence = { id: string; turn: number; room: number; subjects: string[]; text: string };
-export type JournalEvent = Evidence & { source: "outcome"; kind: EventKind; important: boolean; key: string; actor: "player" | "world" | "milo" };
+export type JournalEvent = Evidence & { source: "outcome"; kind: EventKind; important: boolean; key: string; actor: "player" | "world" | "milo" | "witness" };
 export type JournalWords = Evidence & { source: "statement" | "advice"; speaker: string };
 export type JourneyMemory = { events: JournalEvent[]; words: JournalWords[] };
 const chronological = (a: Evidence, b: Evidence) => {
@@ -31,8 +31,8 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   const after = result.world;
   let serial = 0;
   const base = () => ({ id: `${index}:${step}:${serial++}`, turn: after.turn, room: before.room });
-  const add = (kind: EventKind, subjects: string[], text: string, important = true, key = `${kind}:${subjects.join(":")}`, actor: JournalEvent["actor"] = "world") => {
-    memory.events.push({ ...base(), source: "outcome", kind, subjects, text, important, key, actor });
+  const add = (kind: EventKind, subjects: string[], text: string, important = true, key = `${kind}:${subjects.join(":")}`, actor: JournalEvent["actor"] = "world", room = before.room) => {
+    memory.events.push({ ...base(), source: "outcome", kind, subjects, text, important, key, actor, room });
   };
   // Spoken words are proof only that someone said them. No keyword can promote
   // "I gave you the key" or "Milo is free" into a transfer or rescue event.
@@ -111,8 +111,9 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   }
   for (const r of after.reports) {
     const prior = before.reports.find(b=>b.id===r.id);
-    if (!prior || prior.status !== r.status) add("report",["witness","echo"],`${r.kind} report ${r.status==='sent'?'reached Echo':r.status==='stopped'?'was stopped before delivery':'is on its way to Echo'}.`,true,`report:${r.id}:${r.status}`);
+    if (!prior || prior.status !== r.status) add("report",["witness","echo"],`${r.kind} report ${r.status==='sent'?'reached Echo':r.status==='stopped'?'was stopped before delivery':'is on its way to Echo'}.`,true,`report:${r.id}:${r.status}`,r.physical?"witness":"world",r.physical?2:before.room);
   }
+  if(after.courier && before.courier?.phase!==after.courier.phase && after.reports.some(r=>r.physical&&r.status==="pending")) add("interaction",["witness","conduit","echo"],after.courier.message,false,`courier:${after.turn}:${after.courier.phase}`,"witness",2);
   if (before.room !== after.room) add("travel",["player","milo"],`You and Milo entered ${ROOMS[after.room].name}.`,true,`travel:${after.room}`,"player");
   if (!before.won && after.won) add("ending",["player","milo"],"You and Milo escaped together.",true,"ending","player");
 }

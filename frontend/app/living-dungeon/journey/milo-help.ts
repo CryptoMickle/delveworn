@@ -5,6 +5,7 @@ import type { RoomBeat } from "./room-events";
 import { contactRoute, clearContact } from "./physical-contact";
 import { opponents } from "./combat";
 import { ROOMS } from "./rooms";
+import { courierCanCloseGate } from "./report-delivery";
 import { characterCapabilities } from "./world-rules";
 import { roomLayout, type Point } from "./scene-layout";
 import { floorDistance, floorPlace, validPoint, walkRoute } from "./navigation";
@@ -73,7 +74,7 @@ export function cancelHelper(w: World, reason: string, changes: string[]) {
     const room=ROOMS[w.helper!.room], gate=w.things.find(t=>t.id===w.helper!.target), guard=w.things.find(t=>t.id===room.watcher);
     if(gate?.tags.includes("open") && guard && characterCapabilities(w,guard.id).canWatch && guard.place === "gate"
       && !guard.tags.some(t=>["friendly","bound","distracted"].includes(t)) && !(guard.id==="gary" && w.garyPermission)
-      && !w.attachments.some(a=>a.target===gate.id && a.mode==="brace")) {
+      && (guard.id!=="witness" || courierCanCloseGate(w)) && !w.attachments.some(a=>a.target===gate.id && a.mode==="brace")) {
       gate.tags=gate.tags.filter(t=>t!=="open");changes.push(`${guard.name} closes the gate after Milo releases it.`);
     }
   }

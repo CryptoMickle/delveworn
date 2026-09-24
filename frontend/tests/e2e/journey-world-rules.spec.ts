@@ -16,7 +16,7 @@ test("an existing expedition continues with a real pry rescue, preserves its pas
  // Loading upgrades the future in memory; browsing alone never rewrites storage.
  expect(JSON.stringify(await saved(page))).toBe(raw);
  await compose(page,"Use our pry bar to open Milo's chain.");await finishAction(page);
- const next=await saved(page),w=restoreSave(next)!;expect(next.version).toBe(5);expect(next.legacyEntries).toBe(old.entries.length);expect(next.entries.slice(0,old.entries.length)).toEqual(old.entries);
+ const next=await saved(page),w=restoreSave(next)!;expect(next.version).toBe(9);expect(next.legacyEntries).toBe(old.entries.length);expect(next.entries.slice(0,old.entries.length)).toEqual(old.entries);
  expect(w.turn).toBe(before.turn+1);expect(w.things.find(t=>t.id==="milo")!.tags).not.toContain("bound");
  await page.reload();await expect(page.getByLabel("Room conditions")).toContainText("Milo is free");
  expect(restoreSave(await saved(page))).toEqual(w);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("untouched-main-journey");

@@ -51,6 +51,11 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     const helperBeats = (outcome.helperBeats ?? []).map(beat => ({...beat, frame:beat.frame ? {...beat.frame, actors:{...primary.positions, milo:roomLayout(beat.frame).pointFor("milo")}} : undefined}));
     return {...primary, beats:[...primary.beats,...helperBeats], positions:{...primary.positions, milo:roomLayout(outcome.world).pointFor("milo")}};
   }
+  if(outcome.reportBefore) {
+    const primary=stageRoomTurn(before,proposal,{...outcome,world:outcome.reportBefore,reportBefore:undefined,reportBeats:undefined});
+    const reportBeats=(outcome.reportBeats??[]).map(beat=>({...beat,frame:beat.frame?{...beat.frame,actors:{...primary.positions,...(beat.frame.room===2?{witness:beat.frame.courier!.point}:{})}}:undefined}));
+    return {...primary,beats:[...primary.beats,...reportBeats],positions:{...primary.positions,...(outcome.world.room===2?{witness:outcome.world.courier!.point}:{})}};
+  }
   const raw = roomTurn(before,proposal,outcome), after = outcome.world;
   let frame = copy(before);
   frame.turn = after.turn; frame.alert = after.alert;

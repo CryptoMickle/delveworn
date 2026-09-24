@@ -1,4 +1,5 @@
 import { applyHelper, advanceHelper, interruptHelper, activeHelper, activeHold, holdingGate, maintainHold, helperStatus, type MiloTask } from "./milo-help";
+import { reportRules, prepareCourier, advanceReports, courierCanCloseGate, reportDescription, reportIntroduction, type ReportCourier } from "./report-delivery";
 import type { RoomBeat } from "./room-events";
 import { contactRules, prepareContact, contactContext, CONTACT_GESTURES, type ContactMotion } from "./physical-contact";
 import { materialRules, prepareMaterials, completeMaterials, collectDetached, type MaterialStep } from "./material-reach";
@@ -29,10 +30,10 @@ export type Agreement = { id: string; condition: Condition; status: "active" | "
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point };
-export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
+export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
-export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped" };
-export type World = { helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
+export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
+export type World = { courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -196,13 +197,13 @@ function passageOfTime(before: World, next: World, changes: string[], distracted
   for (const gary of next.things.filter(t => t.kind === "person" && !["player", "milo"].includes(t.id))) {
     if (gary.tags.includes("distracted") && !(distractedThisTurn && gary.room === before.room)) {
       gary.tags = gary.tags.filter(t => t !== "distracted");
-      if (!gary.tags.includes("bound") && !subdued(next, gary.id)) gary.place = "gate";
-      if (gary.room === next.room && !subdued(next, gary.id)) changes.push(`${gary.name} returns to watching the gate.`);
+      if (!gary.tags.includes("bound") && !subdued(next, gary.id) && !(reportRules(next) && gary.id === "witness" && next.courier)) gary.place = "gate";
+      if (gary.room === next.room && !subdued(next, gary.id)) changes.push(reportRules(next) && gary.id === "witness" && next.courier ? "The Witness turns their attention back to the report or gate." : `${gary.name} returns to watching the gate.`);
     }
   }
   if (next.lastSound && next.lastSound.turn < next.turn) next.lastSound = null;
   const guard = watcher(next), gate = door(next);
-  if (!next.won && before.room === next.room && door(before).tags.includes("open") && gate.tags.includes("open") && guard && !(guard.id === "gary" && next.garyPermission) && !guard.tags.some(t => ["friendly", "bound", "distracted"].includes(t)) && guard.place === "gate" && !roomConditions(next).braced) {
+  if (!next.won && before.room === next.room && door(before).tags.includes("open") && gate.tags.includes("open") && guard && !(guard.id === "gary" && next.garyPermission) && !guard.tags.some(t => ["friendly", "bound", "distracted"].includes(t)) && guard.place === "gate" && (guard.id !== "witness" || courierCanCloseGate(next)) && !roomConditions(next).braced) {
     gate.tags = gate.tags.filter(t => t !== "open"); changes.push(`${guard.name} shuts the unbraced gate. Permission, a distraction or a sturdy support would keep it open.`);
   }
   const prior = roomConditions(before), now = roomConditions(next);
@@ -210,7 +211,7 @@ function passageOfTime(before: World, next: World, changes: string[], distracted
   if (prior.dark && !now.dark) changes.push("The room is lit again. Darkness no longer covers your movements.");
   if (!prior.smoke && now.smoke) changes.push("Smoke fills the room, obscuring the watcher’s view while the loose material burns.");
 }
-type PhysicalPhases = { helperBefore?: World; helperBeats?: RoomBeat[]; approaches?: ContactMotion[]; preparations?: MaterialStep[]; completion?: ContactMotion[]; responses?: ContactMotion[] };
+type PhysicalPhases = { reportBefore?: World; reportBeats?: RoomBeat[]; helperBefore?: World; helperBeats?: RoomBeat[]; approaches?: ContactMotion[]; preparations?: MaterialStep[]; completion?: ContactMotion[]; responses?: ContactMotion[] };
 function applyEffects(world: World, proposal: Proposal): { world: World; changes: string[] } & PhysicalPhases {
   const next = clone(world), changes: string[] = [], approaches: ContactMotion[] = [], preparations: MaterialStep[] = [], completion: ContactMotion[] = [];
   const get = (id: string) => getHere(next, id);
@@ -374,9 +375,14 @@ function outcome(world: World, p: Proposal, success: boolean) {
     result.responses = [];
   }
   retaliation(result.world, p, success, result.changes, result.responses);
+  prepareCourier(world, result.world, p, success);
   maintainHold(result.world, result.changes);
   passageOfTime(world, result.world, result.changes, distracted);
   sendReports(result.world, result.changes);
+  if (reportRules(result.world) && result.world.courier) {
+    result.reportBefore = clone(result.world);
+    result.reportBeats = advanceReports(world, result.world, result.changes);
+  }
   if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push("You and Milo pass Echo and reach the surface together. Your choices brought you here."); }
   maintainLivingLinks(result.world,result.changes);
   livingAfterTurn(world,result.world,p,success,result.changes);
@@ -418,21 +424,23 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    const fields = ["version", "runId", "entries", ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version === 8 ? ["helperEntries"] : [])];
-    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
+    const fields = ["version", "runId", "entries", ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : [])];
+    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
     if(s.archive && s.version<4)return null;
     const entries=[...(s.archive?expandArchive(s.archive):[]),...s.entries];
     if(entries.length>10000)return null;
     if (s.version >= 5 && (!Number.isInteger(s.legacyEntries) || s.legacyEntries! < 0 || s.legacyEntries! > entries.length)) return null;
     if (s.version >= 6 && (!Number.isInteger(s.contactEntries) || s.contactEntries! < s.legacyEntries! || s.contactEntries! > entries.length)) return null;
     if (s.version >= 7 && (!Number.isInteger(s.materialEntries) || s.materialEntries! < s.contactEntries! || s.materialEntries! > entries.length)) return null;
-    if (s.version === 8 && (!Number.isInteger(s.helperEntries) || s.helperEntries! < s.materialEntries! || s.helperEntries! > entries.length)) return null;
+    if (s.version >= 8 && (!Number.isInteger(s.helperEntries) || s.helperEntries! < s.materialEntries! || s.helperEntries! > entries.length)) return null;
+    if (s.version >= 9 && (!Number.isInteger(s.reportEntries) || s.reportEntries! < s.helperEntries! || s.reportEntries! > entries.length)) return null;
     let w = s.version >= 4 ? beginLiving(initialWorld(s.runId)) : initialWorld(s.runId);
     for (const [index,e] of entries.entries()) {
       if (s.version >= 5 && index === s.legacyEntries) adoptCurrentRules(w);
       if (s.version >= 6 && index === s.contactEntries) w.living!.rules = 6;
       if (s.version >= 7 && index === s.materialEntries) w.living!.rules = 7;
-      if (s.version === 8 && index === s.helperEntries) w.living!.rules = 8;
+      if (s.version >= 8 && index === s.helperEntries) w.living!.rules = 8;
+      if (s.version >= 9 && index === s.reportEntries) w.living!.rules = 9;
       if (!e || typeof e !== "object") return null;
       if ("walk" in e) {
         if (s.version === 1 || !keys(e, ["walk"]) || !validPoint(e.walk)) return null;
@@ -455,7 +463,8 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if (s.version >= 5 && s.legacyEntries === entries.length) adoptCurrentRules(w);
     if (s.version >= 6 && s.contactEntries === entries.length) w.living!.rules = 6;
     if (s.version >= 7 && s.materialEntries === entries.length) w.living!.rules = 7;
-    if (s.version === 8 && s.helperEntries === entries.length) w.living!.rules = 8;
+    if (s.version >= 8 && s.helperEntries === entries.length) w.living!.rules = 8;
+    if (s.version >= 9 && s.reportEntries === entries.length) w.living!.rules = 9;
     return w;
   } catch { return null; }
 }
@@ -482,7 +491,7 @@ export function walkingSave(save: Save, target: Point, from?: Point): Save {
   resolveWalk(world, target, from);
   // Only the final position matters between attempts; repeated taps cannot grow the journal.
   const entries = save.entries.slice();
-  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0)) entries.pop();
+  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0, save.reportEntries ?? 0)) entries.pop();
   const version = save.version >= 3 ? save.version : 2;
   const base = restoreSave({ ...save, version, entries });
   const origin = base && roomLayout(base).pointFor("player");
@@ -492,15 +501,15 @@ export function walkingSave(save: Save, target: Point, from?: Point): Save {
   return next;
 }
 export const binding = (s: Save) => JSON.stringify(s); // Exact local snapshot, not an authentication claim.
-export function newLivingSave(): Save { return { version: 8, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
+export function newLivingSave(): Save { return { version: 9, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
 /** Upgrade only the future. Raw historical saves still replay their original rules. */
 export function upgradeLivingSave(save: Save): Save {
-  if (save.version !== 4 && save.version !== 5 && save.version !== 6 && save.version !== 7) return save;
+  if (save.version !== 4 && save.version !== 5 && save.version !== 6 && save.version !== 7 && save.version !== 8) return save;
   const before = restoreSave(save);
   if (!before) throw new Error("This journey could not be read.");
   if (before.won || journeyLost(before)) return save;
   const boundary = save.entries.length + (save.archive?.events.length ?? 0);
-  const next: Save = { ...save, version: 8, legacyEntries: save.version >= 5 ? save.legacyEntries : boundary, contactEntries: save.version >= 6 ? save.contactEntries : boundary, materialEntries: save.version >= 7 ? save.materialEntries : boundary, helperEntries: boundary };
+  const next: Save = { ...save, version: 9, legacyEntries: save.version >= 5 ? save.legacyEntries : boundary, contactEntries: save.version >= 6 ? save.contactEntries : boundary, materialEntries: save.version >= 7 ? save.materialEntries : boundary, helperEntries: save.version >= 8 ? save.helperEntries : boundary, reportEntries: boundary };
   if (!restoreSave(next)) throw new Error("This journey could not continue safely.");
   return next;
 }
@@ -557,12 +566,12 @@ function observe(before: World, next: World, proposal: Proposal, success: boolea
       if (!owner.tags.includes("friendly")) observations.push({ kind: "theft", detail: `You took ${item.name}.` });
     }
   }
-  for (const o of observations) if (!next.reports.some(r => r.madeAt === next.turn && r.kind === o.kind)) next.reports.push({ ...o, id: `report-${next.turn}-${o.kind}`, madeAt: next.turn, dueAt: next.turn + 2, status: "pending" });
+  for (const o of observations) if (!next.reports.some(r => r.madeAt === next.turn && r.kind === o.kind)) next.reports.push({ ...o, id: `report-${next.turn}-${o.kind}`, madeAt: next.turn, dueAt: next.turn + 2, status: "pending", ...(reportRules(next) ? { physical: true as const } : {}) });
 }
 function sendReports(world: World, changes: string[]) {
   const witness = world.things.find(t => t.id === "witness")!, conduit = world.things.find(t => t.id === "conduit")!;
   const stopped = subdued(world, "witness") || !conduit.tags.includes("open") || conduit.tags.includes("broken") || witness.tags.some(t => ["bound", "friendly"].includes(t));
-  for (const report of world.reports.filter(r => r.status === "pending")) {
+  for (const report of world.reports.filter(r => r.status === "pending" && !r.physical)) {
     if (stopped) { report.status = "stopped"; changes.push(`Report stopped before reaching Echo: ${report.detail}`); }
     else if (world.turn >= report.dueAt && !witness.tags.includes("distracted")) { report.status = "sent"; changes.push(`Echo received a report: ${report.detail}`); }
     else if (world.turn === report.madeAt) changes.push(`The Witness queues a report: ${report.detail} It can reach Echo after two further turns. Closing the conduit can still stop it.`);
@@ -570,7 +579,7 @@ function sendReports(world: World, changes: string[]) {
 }
 /** Only current-room objects are actionable. Earlier outcomes/obligations remain explicit context. */
 export function aiContext(world: World) {
-  return { ...world, ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), combatRules: combatContext(world), things: here(world), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...ROOMS[world.room] }, connections: { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
+  return { ...world, ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, description:reportDescription(world,t.id) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...ROOMS[world.room], ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}) }, connections: { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
 }
 
 /** Each physical step takes time. One conversational exchange is one step.
