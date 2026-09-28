@@ -1,0 +1,24 @@
+✔ one stalled headers attempt is cancelled and reauthorized before fresh PCM (52.405917ms)
+✔ one stalled first_audio attempt is cancelled and reauthorized before fresh PCM (24.525208ms)
+✔ a provider returning late after cancellation cannot leak old audio (24.244041ms)
+✔ a retry consumes capacity; denial stops before a second provider request (22.218041ms)
+✔ second_provider shares the original overall deadline (102.302083ms)
+✔ retry_authorization shares the original overall deadline (101.510667ms)
+✔ user cancellation before first audio never starts a retry (1.164375ms)
+✔ once audio is handed off, even a later stall cannot replay the first words (102.640584ms)
+✔ provider rejection is not retried and private diagnostics do not escape (3.658417ms)
+✔ Tilly speech uses the server credential and fixed character instructions, returning only private MP3 audio (31.108292ms)
+✔ a dedicated speech key takes precedence without changing the game AI key (1.260625ms)
+✔ bad requests, disabled voice and limits never reach the speech provider (3.947458ms)
+✔ provider errors, non-audio bodies and oversized audio expose no secrets or provider text (2.10575ms)
+✔ stalled upload, authorization and speech streams are bounded; cancellation stops reading (38.315ms)
+✔ PCM reaches the caller before synthesis finishes, with no content-length or cache (3.340208ms)
+✔ cancelling streamed PCM aborts synthesis and stalled streams error instead of completing silently (35.333625ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 757.353708

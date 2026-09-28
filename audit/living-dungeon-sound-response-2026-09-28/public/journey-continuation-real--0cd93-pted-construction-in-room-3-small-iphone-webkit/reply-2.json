@@ -1,0 +1,32 @@
+{
+  "text": "Ring den.",
+  "reply": {
+    "revision": 17,
+    "runId": "19280ce8-15f6-473d-960c-afa4297b0e55",
+    "requestId": "728569f0-2ccc-43a6-8a58-89d39e5a1294",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Ring the Bell lure beside Milo to draw the Witness away from the conduit.",
+      "assumption": "The lure is intact and reachable beside Milo.",
+      "reason": "This is uncertain with the Witness present; success may delay the report delivery.",
+      "risk": "uncertain",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "sound",
+          "target": "made-14-0",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    },
+    "message": ""
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "text": "Nei, sett den ved Milo først. Ikke ring den ennå.",
+  "reply": {
+    "revision": 16,
+    "runId": "19280ce8-15f6-473d-960c-afa4297b0e55",
+    "requestId": "10cad3f9-bb34-4c9a-8392-37a11971d14c",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Move the Bell lure from the door to Milo, without triggering it.",
+      "assumption": "Milo is reachable at the entrance.",
+      "reason": "The lure will be placed beside Milo; it will remain silent.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "place",
+          "target": "made-14-0",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "milo"
+          ],
+          "name": "near",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    },
+    "message": ""
+  }
+}

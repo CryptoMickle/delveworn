@@ -1,0 +1,13 @@
+{
+  "deployment": "https://delveworn-cq1ml46pg-crypto-mickle.vercel.app",
+  "status": 200,
+  "source": "fixed synthetic practice dialogue; direct provider stream through application endpoint",
+  "headers": {
+    "content-type": "audio/pcm",
+    "server-timing": "voice_upload;dur=3.5, voice_authorization;dur=87.2, voice_headers;dur=1450.8, voice_first_audio;dur=1.7, voice_audio;dur=0.2, voice_response;dur=1543.4",
+    "x-voice-attempts": "1",
+    "x-voice-phase": "audio"
+  },
+  "audioBytes": 355288,
+  "curlTotalSeconds": 3.054995
+}

@@ -1,0 +1,36 @@
+[WebServer] (node:45594) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45597) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45605) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 1 worker
+
+(node:45606) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-craft-sequence.spec.ts:24:29 › one request visibly builds then places a screen in room 1 (6.7s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-craft-sequence.spec.ts:24:29 › one request visibly builds then places a screen in room 3 (13.2s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-craft-sequence.spec.ts:35:5 › a completed lure remains placed when its final trigger fails, with no fictional sound (5.2s)
+  -   4 [desktop-chromium] › tests/e2e/journey-craft-sequence.spec.ts:41:5 › real AI builds and uses a screen and a lure in the same request each
+  ✓   5 [desktop-chromium] › tests/e2e/journey-craft-sequence.spec.ts:54:5 › a newly built lure has one visible Witness response while its report stays undelivered (10.0s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-report-delivery.spec.ts:17:5 › Witness visibly carries a report, leaves an interception turn, then Echo gains the actual counter (20.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-report-delivery.spec.ts:28:5 › closing the conduit at arrival removes the carried report and Echo never learns it (16.3s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-report-delivery.spec.ts:36:5 › an older report already in transit keeps its countdown through upgrade and reload (8.4s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-sound-response.spec.ts:11:52 › standalone trigger has one Witness route, kept after playback and reload (8.7s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-sound-response.spec.ts:11:52 › standalone sound has one Witness route, kept after playback and reload (9.6s)
+(node:45915) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-craft-sequence.spec.ts:24:29 › one request visibly builds then places a screen in room 1 (6.7s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-craft-sequence.spec.ts:24:29 › one request visibly builds then places a screen in room 3 (11.6s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-craft-sequence.spec.ts:35:5 › a completed lure remains placed when its final trigger fails, with no fictional sound (4.9s)
+  -  14 [small-iphone-webkit] › tests/e2e/journey-craft-sequence.spec.ts:41:5 › real AI builds and uses a screen and a lure in the same request each
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-craft-sequence.spec.ts:54:5 › a newly built lure has one visible Witness response while its report stays undelivered (9.4s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-report-delivery.spec.ts:17:5 › Witness visibly carries a report, leaves an interception turn, then Echo gains the actual counter (20.5s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-report-delivery.spec.ts:28:5 › closing the conduit at arrival removes the carried report and Echo never learns it (17.3s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-report-delivery.spec.ts:36:5 › an older report already in transit keeps its countdown through upgrade and reload (9.6s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-sound-response.spec.ts:11:52 › standalone trigger has one Witness route, kept after playback and reload (9.4s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-sound-response.spec.ts:11:52 › standalone sound has one Witness route, kept after playback and reload (9.4s)
+
+  2 skipped
+  18 passed (3.4m)

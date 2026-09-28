@@ -135,6 +135,14 @@ Før rettelsen sendte en ekte AI-prøve spilleren til neste rom når den avbrutt
 
 Ingen ny lagringsversjon eller endrede motor-/taleregler. Dette er en avgrenset forbedring av A/E/H: tre nylige handlingsforsøk supplert med eksisterende faktaminne og samtaleråd. Det er ikke en selvkjørende planlegger eller en garanti for alle formuleringer. Hovedekspedisjonen er ikke brukt som testdata.
 
+## Gjennomføring – Witness og taleoppstart, sekstende pakke, 28. september
+
+Publisert på delveworn.app med `bc9e18a`. Witness bruker én fysisk respons på en separat lydhandling og beholder sluttposisjonen. Direkte ringing, fjernutløsning og sammenhengende bygg-og-bruk følger samme kurérrute. Sperret vei forklares uten påstått bevegelse; rapporten blir liggende til faktisk levering. Nye v10-regler gjelder bare fremtidige hendelser. Sju frosne v9-journaler gir identiske historiske verdener.
+
+PCM-opplesning kan gjøre ett nytt forsøk hvis første lyd uteblir i åtte sekunder. Nytt forsøk er kvotert og deler den opprinnelige 20-sekundersfristen. Etter første lyd finnes ingen automatisk omstart. Målehodene viser autorisering, svarhoder, første lyd og antall forsøk, uten replikkinnhold. Marin, tempo, buffer og rekkefølge er bevart.
+
+343 enhetstester, 24 lokale nettleserkontroller og produksjonsbygg er bestått. Sju offentlige etterkontroller, inkludert ekte Marin i begge nettlesere og ekte AI med separat ringing, er også bestått. Publiseringsstatus og begrensninger dokumenteres i [rapporten](audit/living-dungeon-sound-response-2026-09-28/REPORT.md). Den tidligere ustabile leverandørresponsen er ikke erklært permanent borte. Neste leveranse er konstruksjonsgrafikk og deretter kompakt rapportstatus på mobil.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -335,11 +343,9 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**Rett Witness sin reaksjon på en separat lydhandling**, før flere nye spillfunksjoner. Pakke 15 sin offentlige prøve viste at «ring den» velger riktig eksisterende bjellefelle og forsinker rapporten, men Witness kan gå mot lyden og deretter hoppe tilbake til kanalen. `witness-followup-probe.json` gjenskaper feil sluttposisjon `(23,32) → (23,32)` med en reell innledende tilnærming. `outcome` gir den spesielle rapport-ruten bare til handlinger med konstruksjonsreferanser; en senere selvstendig utløsning får både vanlig undersøkelse og rapportkurérens tilbakestilling. Dette er mer enn et etikett-/grafikkproblem. Gi selvstendig lyd én fysisk responsrute og kontroller både bevegelse, sluttilstand og opplesning. **Bevar historiske v9-utfall med en eksplisitt regelgrense**; ikke endre gamle journaler stille. Test sammenhengende bygg-og-utløs, separat utløsning, direkte ringing, sperret rute, fraværende spiller og reload.
+Pakke 16 har rettet separat lydrespons og gitt ett avgrenset nytt forsøk ved fastlåst taleoppstart. Historiske v9-hendelser bevares ved v10-regelgrense. Se [kontrollrapporten](audit/living-dungeon-sound-response-2026-09-28/REPORT.md). Følg opp eventuelle nye talefeil med fasevarighetene fra svaret; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord.
 
-Følg samtidig opp **ustabil oppstart av ekte Marin-opplesning** fra denne kontrollen. To Chromium-prøver traff `voice_timeout`/HTTP 503 rundt 20 sekunder før første lyd, mens WebKit og en direkte sammenligning av samme replikk mot gammel/ny utgave fungerte. Dette er ikke bevis for at tidsavbruddet er reparert. Se sluttrapporten for siste nettleserkontroll. Mål autorisering, leverandørsvar og første lyd separat uten å logge privat replikkinnhold. Rett dokumentert årsak eller vurder ett avgrenset nytt lydforsøk før avspilling har startet; ikke øk ventetiden blindt, endre stemmen eller utfør spillhandlingen igjen. Behold buffer og kronologisk rekkefølge.
-
-Deretter **gjør konstruksjoner og hendelser tydeligere i rommet**, neste del av C/E. Bjellefellen skal se ut som en bjelle med snor, og skjermen som en skjerm med relevante materialer. Dagens `propShape` velger etter enkeltmaterialer og viser bjellefellen mest som en tauring. Bruk faktiske funksjoner/materialer fra spilltilstanden, ikke påstander i et fritt valgt navn. Samme form må brukes i rom, inspeksjon, innsamling/bygging og senere plassering. Test minst skjerm, bjellefelle og verktøy i to rom, også etter reload og brudd/oppbruk.
+**Gjør konstruksjoner og hendelser tydeligere i rommet**, neste del av C/E. Bjellefellen skal se ut som en bjelle med snor, og skjermen som en skjerm med relevante materialer. Dagens `propShape` velger etter enkeltmaterialer og viser bjellefellen mest som en tauring. Bruk faktiske funksjoner/materialer fra spilltilstanden, ikke påstander i et fritt valgt navn. Samme form må brukes i rom, inspeksjon, innsamling/bygging og senere plassering. Test minst skjerm, bjellefelle og verktøy i to rom, også etter reload og brudd/oppbruk.
 
 To ytterligere observerte presentasjonsproblemer: Gary kan overlappe spilleren etter undersøkelse av en lyd; rapportkortet bruker mye høyde på 320-pikslers mobil og kan skyve viktig romtekst bak handlingsfeltet. Skill synlige figurer ved sluttposisjon uten å endre lagrede spillutfall, og gjør rapportstatus kortere med tydelig tilgang til detaljer. Kontroller faktisk lesbarhet, trykkflater og spillfigurenes posisjoner; ikke bare fravær av horisontal overflow.
 

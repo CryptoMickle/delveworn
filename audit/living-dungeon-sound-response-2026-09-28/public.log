@@ -1,0 +1,18 @@
+
+Running 8 tests using 1 worker
+
+(node:47182) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  1 [desktop-chromium] › tests/e2e/journey-continuation.spec.ts:40:29 › real AI follows the interrupted construction in room 3
+  ✓  2 [desktop-chromium] › tests/e2e/journey-sound-response.spec.ts:11:52 › standalone trigger has one Witness route, kept after playback and reload (8.0s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-sound-response.spec.ts:11:52 › standalone sound has one Witness route, kept after playback and reload (6.9s)
+  ✓  4 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:49:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start (11.1s)
+(node:47239) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-continuation.spec.ts:40:29 › real AI follows the interrupted construction in room 3 (29.7s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-sound-response.spec.ts:11:52 › standalone trigger has one Witness route, kept after playback and reload (8.6s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/journey-sound-response.spec.ts:11:52 › standalone sound has one Witness route, kept after playback and reload (10.5s)
+  ✓  8 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:49:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start (7.8s)
+
+  1 skipped
+  7 passed (1.4m)

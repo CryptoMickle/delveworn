@@ -1,3 +1,5 @@
+import {roomLayout} from '../../app/living-dungeon/journey/scene-layout';
+import {floorDistance} from '../../app/living-dungeon/journey/navigation';
 import {writeFile} from 'node:fs/promises';
 import {test,expect,type Page} from '@playwright/test';
 import {GUIDE_SAVE_KEY,SAVE_KEY,restoreSave,type Proposal} from '../../app/living-dungeon/journey/engine';
@@ -41,6 +43,7 @@ for(const room of [0,2])test(`real AI follows the interrupted construction in ro
  const texts=room===0?['Fortsett.']:['Nei, sett den ved Milo først. Ikke ring den ennå.','Ring den.'];let sent=0;
  for(const [i,text] of texts.entries()){
   if(sent)await new Promise(r=>setTimeout(r,Math.max(0,12000-(Date.now()-sent))));
+  const witnessBefore=room===2?roomLayout(await read(page)).pointFor('witness'):null;
   sent=Date.now();const response=page.waitForResponse(r=>r.url().endsWith('/api/living-dungeon/journey')&&r.request().method()==='POST');await compose(page,text);const reply=await(await response).json();
   await writeFile(info.outputPath(`reply-${i+1}.json`),JSON.stringify({text,reply},null,2));expect(reply.source).toBe('ai');expect(reply.proposal?.status).toBe('ready');
   const effects=reply.proposal.effects as Proposal['effects'];expect(effects.some(e=>e.kind==='craft'||e.kind==='travel')).toBe(false);
@@ -52,6 +55,7 @@ for(const room of [0,2])test(`real AI follows the interrupted construction in ro
   const w=await read(page);expect(w.room).toBe(room);expect(w.things.filter(t=>t.name==='Bell lure')).toHaveLength(1);
   if(room===2&&i===0){expect(w.lastSound).toBeNull();await page.reload();}
   else expect(w.lastSound?.source).toBe(item.id);
+  if(room===2&&i===1){expect(w.courier?.phase).toBe('distracted');expect(w.reports.some(r=>r.status==='pending')).toBe(true);expect(floorDistance(witnessBefore!,w.courier!.point)).toBeGreaterThan(1);expect(floorDistance(witnessBefore!,w.courier!.point)).toBeLessThanOrEqual(18.1);}
   await page.screenshot({path:info.outputPath(`live-${i+1}.png`),fullPage:true});
  }
  await checkSave(page);
