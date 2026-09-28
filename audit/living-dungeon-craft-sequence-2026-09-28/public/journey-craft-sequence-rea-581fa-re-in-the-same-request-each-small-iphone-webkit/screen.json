@@ -1,0 +1,51 @@
+{
+  "revision": 13,
+  "runId": "48ec2ff3-d140-44f3-9df3-00de8aa2b4bc",
+  "requestId": "550e0a15-5929-4b87-8be0-aa561455ed3e",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Build a portable cloth-and-plank screen, then place it between you and the Witness.",
+    "assumption": "The open conduit lets the Witness observe this construction and begin carrying a report.",
+    "reason": "The screen can block the Witness’s line of sight once it is on the floor.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "craft",
+        "target": "",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [
+          "planks",
+          "cloth"
+        ],
+        "name": "Portable screen",
+        "traits": [
+          "wooden",
+          "cloth",
+          "portable",
+          "barrier"
+        ],
+        "text": "A folding wooden frame covered with the old cloak."
+      },
+      {
+        "kind": "place",
+        "target": "$craft:1",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "player",
+          "witness"
+        ],
+        "name": "between",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

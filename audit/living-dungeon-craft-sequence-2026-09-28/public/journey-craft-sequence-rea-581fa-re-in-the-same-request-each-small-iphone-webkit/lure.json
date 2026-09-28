@@ -1,0 +1,60 @@
+{
+  "revision": 15,
+  "runId": "48ec2ff3-d140-44f3-9df3-00de8aa2b4bc",
+  "requestId": "e2a7c36c-4294-4944-a47b-7b31d3d7e47b",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Build a rope-pulled bell lure, set it beside the onward door, and remotely ring it to draw the Witness away.",
+    "assumption": "The bell lure is made from your carried bell and rope; ringing it is risky with the Witness present.",
+    "reason": "The noise should distract the Witness and delay their report run, but it will not erase the pending report.",
+    "risk": "uncertain",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "craft",
+        "target": "",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [
+          "bell",
+          "rope"
+        ],
+        "name": "Bell lure",
+        "traits": [
+          "metal",
+          "flexible",
+          "portable"
+        ],
+        "text": "A brass bell fitted with a pull-rope for remote ringing."
+      },
+      {
+        "kind": "place",
+        "target": "$craft:1",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "archive-door"
+        ],
+        "name": "near",
+        "traits": [],
+        "text": ""
+      },
+      {
+        "kind": "trigger",
+        "target": "$craft:1",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

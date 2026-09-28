@@ -1,0 +1,31 @@
+{
+  "revision": 14,
+  "runId": "841e6462-40cf-418f-9bb5-4717aadbeed5",
+  "requestId": "60797e1f-5c62-46a8-97db-355131578cd4",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Place the brass bell on the floor beside the Archive’s onward door without sounding it.",
+    "assumption": "The bell is loose in your satchel and the floor beside the door is reachable.",
+    "reason": "This positions a possible lure without alerting the Witness.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "place",
+        "target": "bell",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "archive-door"
+        ],
+        "name": "near",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

@@ -117,6 +117,16 @@ Koordinatene beregnes av motoren fra en ny eksplisitt handling i v9 og gjenspill
 
 Publisert og bekreftet Ready på delveworn.app. 299 forskjellige enhetstesttilfeller, 16 lokale nettleserkombinasjoner og 26 offentlige kombinasjoner er bestått; de 15 berørte offentlige plasserings-/talekombinasjonene er gjentatt på siste utgave. Ett tidligere Marin-kall fikk tidsavbrudd før lydstart; nye ekte kall besto på begge plattformer. Kontrollbevis og begrensninger: [plasseringsrapporten](audit/living-dungeon-placement-2026-09-28/REPORT.md). Dette er en avgrenset utvidelse av E/F. Vilkårlige koordinater fra AI, rotasjon/stabling, skyving av fast inventar og automatisk sammensatt bygg-og-plasser er ikke innført.
 
+## Gjennomføring – sammenhengende bygg og bruk, fjortende pakke, 28. september
+
+Publisert på delveworn.app med `20dc26b`: én beskjed kan bygge en skjerm og plassere den mellom spilleren og vakten, eller lage en lydkilde, sette den ved døren og bruke den. Senere steg refererer bare til faktisk fullførte konstruksjoner i samme forespørsel. Henting, materialforbruk, bygging, bæring og plassering vises i riktig rekkefølge. «Meg/her» beholder utgangspunktet fra da spilleren ba om handlingen, fremfor å flytte seg automatisk til byggebenken.
+
+Ved feil beholdes den ferdige gjenstanden i sekken eller på sitt virkelige gulvpunkt, og resten av sekvensen stopper. Tillys korte svar prioriterer faktisk plassering/lyd og forklarer avbruddet; det bruker mindre plass på generelle fremtidige byggemuligheter. Vitnets rapport og lydreaksjon bruker én synlig rute i disse nye sekvensene. En rapportbærer går et avgrenset stykke, ikke helt frem via en skjult teleportering.
+
+Nye referanser er opt-in i v9, gjenskapes ved validert gjenspilling og erstatter ikke gamle hendelser. Ingen omskriving av brukerens ekspedisjon eller ny verdensdump. 312 ulike enhetstesttilfeller er dekket av regresjonskjøring og målrettede sluttkontroller. 14 ulike lokale nettleserkombinasjoner består. Produksjonsbygg, TypeScript og ESLint er godkjent. 24 offentlige nettleserkombinasjoner består, inkludert ekte AI som gjennomførte begge bygg-og-bruk-ideene og ekte Marin på begge plattformer. Vercel bekrefter Ready-status. Kontrollbevis og avgrensninger finnes i [bygg-og-bruk-rapporten](audit/living-dungeon-craft-sequence-2026-09-28/REPORT.md).
+
+Dette avslutter den avgrensede bygg-og-bruk-oppgaven fra E. Maksimalt seks effekter, faktiske materialfunksjoner og separate kamp-/reise-/minneforsøk gjelder fortsatt. Gjenkjennelig grafikk for alle typer nye konstruksjoner, fri fysikk/stabling og full håndtering av samtalefortsettelse etter avbrudd er ikke påstått levert.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -317,8 +327,8 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Gi spilleren **sammenhengende kreative bygg-og-bruk-forsøk**, som neste avgrensede del av E. Etter pakke 13 kan en eksisterende skjerm plasseres presist, men «bygg en skjerm av planker og stoff, og sett den mellom meg og vitnet» trenger fortsatt et pålitelig bindeledd mellom den nye konstruksjonen og neste steg. AI skal ikke gjette en fremtidig gjenstands-ID.
+Gi spilleren **pålitelig fortsettelse og rettelse av en kreativ plan**, neste avgrensede del av A/E/H. Pakke 14 gjennomfører bygg-og-bruk i ett forsøk. Etter et avbrudd må «fortsett», «ring den» og «nei, sett den ved døren først» finne den faktisk bygde gjenstanden, beholde utførte steg og aldri bygge samme ting om igjen med allerede brukte materialer.
 
-Start med at motoren gir et validert konstruksjonsresultat en midlertidig referanse som senere steg i samme uttrykk kan bruke. Bare faktiske tidligere resultater kan refereres; henting/bygging må fullføres før bæring og plassering. Ved avbrudd beholdes bare utførte steg og materialer, med tydelig sluttstatus, korrekt opplesningsrekkefølge og ingen ekstra turbekreftelser. Test «bygg og plasser» og «lag en lydkilde og bruk den» i minst to rom, inkludert mislykket andre steg, reload og journalpakking. Bevar gamle journalutfall.
+Start med et lite sammenhengende AI-evalueringssett i to rom: vellykket bygging med mislykket plassering/utløsning, kort oppfølging, rettelse av sted eller metode, og reload før videreføring. Kontroller faktajournal, referenter, brukte turer, kort opplesning og det rommet viser. Utvid samtalegrunnlaget bare der prøvene viser en konkret mangel. Hold neste beskjed adskilt fra den gamle planen; en rettelse skal ikke kjøre resten automatisk. Bevar historiske utfall og hovedlagringen.
 
-Milos frivillige følge/vent er levert i pakke 12, og presis plassering ved/mellom eksisterende ankere i pakke 13. Varig håndholding er fortsatt utsatt inntil bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet. Videre individuelle motiver og en sidegren gjenstår. Testere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden må fortsatt gjennomføres før bred invitasjon.
+Deretter: bedre visuell identitet for konstruksjoner og mer individuelle NPC-motiver med konkrete konsekvenser. Milos følge/vent er levert i pakke 12, presis plassering i pakke 13 og sammensatt bygg-og-bruk i pakke 14. Varig håndholding er fortsatt utsatt til bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet. En sidegren, førstegangstestere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden gjenstår.

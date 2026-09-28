@@ -1,0 +1,32 @@
+{
+  "revision": 13,
+  "runId": "841e6462-40cf-418f-9bb5-4717aadbeed5",
+  "requestId": "93328fd5-fe28-40a2-be30-fece92457385",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Set the Cloaked screen between you and the Witness to block their sight.",
+    "assumption": "The screen can be carried from your satchel and positioned on the clear floor.",
+    "reason": "This is a safe placement and may conceal later non-fire actions from the Witness.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "place",
+        "target": "made-9-0",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "player",
+          "witness"
+        ],
+        "name": "between",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}
