@@ -3,18 +3,32 @@ import { looseMaterial } from "./world-rules";
 import { ALCOVE_ROOM, ROOMS, roomDefinition } from "./rooms";
 
 export const SIDE_SCENARIO = "stores-alcove-v1";
+export const EXPEDITION_SCENARIO = "journey-alcove-v1";
+export const EXPEDITION_SAVE_KEY = "delveworn:journey-expanded:v1";
+export type JourneyScenario = typeof SIDE_SCENARIO | typeof EXPEDITION_SCENARIO;
 export const SIDE_SAVE_KEY = "delveworn:journey-alcove:v1";
 export const HATCH_POSITION = { left: 12, top: 35 };
-export const sideTrip = (w: World) => w.scenario === SIDE_SCENARIO;
+export const sideTrip = (w: World) => (w.scenario === SIDE_SCENARIO || w.scenario === EXPEDITION_SCENARIO);
 export const isHatch = (id: string) => id === "supply-hatch" || id === "alcove-return";
 export function newSideSave(): Save {
   return {version:12,scenario:SIDE_SCENARIO,legacyEntries:0,contactEntries:0,materialEntries:0,helperEntries:0,reportEntries:0,soundEntries:0,spacingEntries:0,runId:crypto.randomUUID(),entries:[]};
+}
+export function newExpandedSave(): Save {
+  return {...newSideSave(),version:13,scenario:EXPEDITION_SCENARIO};
+}
+export function seedExpandedJourney(w: World): World {
+  w.scenario=EXPEDITION_SCENARIO;
+  return addAlcoveThings(w);
 }
 /** A separate starting situation, never an insertion into a historical expedition. */
 export function seedSideTrip(w: World): World {
   w.scenario=SIDE_SCENARIO;w.room=1;w.visited=[1];
   const milo=w.things.find(t=>t.id==="milo")!;
   milo.tags=milo.tags.filter(t=>t!=="bound");milo.place="entry";
+  return addAlcoveThings(w);
+}
+/** Identical physical supplies; the starting party is determined by the saved scenario. */
+function addAlcoveThings(w: World): World {
   w.things.push(
     {id:"supply-hatch",name:"Supply hatch",kind:"object",place:"gate",room:1,tags:["metal"],description:"A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."},
     {id:"alcove-return",name:"Hatch to Kevin’s stores",kind:"object",place:"gate",room:ALCOVE_ROOM,tags:["metal"],description:"The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."},
@@ -62,3 +76,11 @@ This separate practice uses scenario stores-alcove-v1. It STARTS with you and a 
 At Kevin's stores, supply-hatch is a separate locked iron door, unrelated to stores-door/loading ramp. Kevin has supply-key. While Kevin is friendly, free and able to speak, ordinary move(supply-key,player) is already allowed, just like his other available supplies. A new return promise is OPTIONAL, never a prerequisite you should invent. If the player explicitly says to take the key without a new promise or permanent ownership, use the safe move alone; possession remains a loan, not a gift. Only add a promise if the player actually offers or agrees to one. Borrowing can use promise(target:kevin,name:return-item,materials:[supply-key],text:a real return promise), then move(supply-key,player); a willing gift uses agreement. Existing talk, Milo fetching, tools and combat still follow their real rules. Nothing is transferred by dialogue alone. Gary's key does not fit. Opening from outside needs supply-key carried by you or Milo (safe), or a carried intact metal tool/crafted lever (bold). Use tag(open,true) on supply-hatch. Do not invent an unlock effect. A broken hatch stays open. From inside, tag(open,true) on alcove-return is always safe: the inside latch needs no key. Both faces refer to the same door. Close it with tag(open,false).
 The alcove has exactly the visible finite spares: cord, fabric and slats. These are free to take, not an automatic reward, and do not respawn. Milo can fetch them or follow/wait under existing rules. Leaving still requires Milo ready to travel. Things left on the floor stay in that room. Kevin is not in the alcove and cannot speak or hand over items remotely. Return to room 1 to talk with him or return his key. Suggestions should build on the player's idea, not demand one recipe.
 `;
+
+export function sideTripInstructions(w: World): string {
+  if(w.scenario===EXPEDITION_SCENARIO)return SIDE_TRIP_INSTRUCTIONS.replace(
+    "This separate practice uses scenario stores-alcove-v1. It STARTS with you and a free Milo in Kevin's stores; do not invent an earlier rescue or earned favour.",
+    "This is a full expedition, scenario journey-alcove-v1. It STARTS in the Watch Room with Milo bound and Gary guarding him. Only the actual journal and current state prove a rescue, a loan, a gift or a promise. Never describe the start as Kevin's practice. Kevin and his supply key are in room 1, not available to speak or transfer from the Watch Room. The optional alcove exists later in the same journey; it is not a separate practice once reached. Every effect still needs a person or material physically present."
+  );
+  return SIDE_TRIP_INSTRUCTIONS;
+}

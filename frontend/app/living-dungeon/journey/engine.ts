@@ -1,4 +1,4 @@
-import { SIDE_SCENARIO, seedSideTrip, roomConnections, validateHatch, syncHatch } from "./side-trip";
+import { SIDE_SCENARIO, EXPEDITION_SCENARIO, type JourneyScenario, seedSideTrip, seedExpandedJourney, roomConnections, validateHatch, syncHatch } from "./side-trip";
 import { npcMotives } from "./npc-motives";
 import { hasCraftReferences, validateCraftReferences, bindCraftEffect } from "./craft-results";
 import { preparePlacement, applyPlacement, clearHeldPositions, respondToPlacedSound } from "./object-placement";
@@ -36,10 +36,10 @@ export type Agreement = { id: string; condition: Condition; status: "active" | "
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point; company?: CompanyPosition };
-export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12; scenario?: typeof SIDE_SCENARIO; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
+export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13; scenario?: JourneyScenario; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
-export type World = { scenario?: typeof SIDE_SCENARIO; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
+export type World = { scenario?: JourneyScenario; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -461,9 +461,9 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    const fields = ["version", "runId", "entries", ...(s.version === 12 ? ["scenario"] : []), ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : [])];
-    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
-    if(s.version===12 && (s.scenario!==SIDE_SCENARIO || [s.legacyEntries,s.contactEntries,s.materialEntries,s.helperEntries,s.reportEntries,s.soundEntries,s.spacingEntries].some(n=>n!==0)))return null;
+    const fields = ["version", "runId", "entries", ...(s.version >= 12 ? ["scenario"] : []), ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : [])];
+    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
+    if(s.version>=12 && (s.scenario!==(s.version===12?SIDE_SCENARIO:EXPEDITION_SCENARIO) || [s.legacyEntries,s.contactEntries,s.materialEntries,s.helperEntries,s.reportEntries,s.soundEntries,s.spacingEntries].some(n=>n!==0)))return null;
     if(s.archive && s.version<4)return null;
     const entries=[...(s.archive?expandArchive(s.archive):[]),...s.entries];
     if(entries.length>10000)return null;
@@ -476,6 +476,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if (s.version >= 11 && (!Number.isInteger(s.spacingEntries) || s.spacingEntries! < s.soundEntries! || s.spacingEntries! > entries.length)) return null;
     let w = s.version >= 4 ? beginLiving(initialWorld(s.runId)) : initialWorld(s.runId);
     if(s.version===12)w=seedSideTrip(w);
+    if(s.version===13)w=seedExpandedJourney(w);
     for (const [index,e] of entries.entries()) {
       if (s.version >= 5 && index === s.legacyEntries) adoptCurrentRules(w);
       if (s.version >= 6 && index === s.contactEntries) w.living!.rules = 6;

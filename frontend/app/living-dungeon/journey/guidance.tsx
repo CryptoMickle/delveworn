@@ -13,7 +13,7 @@ export function practiceHint(world: World, selected: boolean, needsDetail: boole
 }
 
 export function JourneyGuidance({ world, selected, needsDetail, learning }: { world: World; selected: boolean; needsDetail: boolean; learning: boolean }) {
-  const title = world.scenario && world.turn===0 ? "Begin in Kevin’s stores." : needsDetail ? "Help Tilly understand." : world.room > 0 ? "Your earlier choices came with you." : world.turn > 0 ? "Build on what actually happened." : selected ? "Tell Tilly what you want to try." : "Start by looking around.";
+  const title = world.scenario && world.room===1 && world.turn===0 ? "Begin in Kevin’s stores." : needsDetail ? "Help Tilly understand." : world.room > 0 ? "Your earlier choices came with you." : world.turn > 0 ? "Build on what actually happened." : selected ? "Tell Tilly what you want to try." : "Start by looking around.";
   return <section className={styles.guide} aria-label="Learn by trying">
     <p className={styles.eyebrow}>YOUR IDEA IS THE STARTING POINT</p><h2>{title}</h2>
     <p>{practiceHint(world, selected, needsDetail)}</p>
