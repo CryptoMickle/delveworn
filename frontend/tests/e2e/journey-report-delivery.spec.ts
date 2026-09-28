@@ -13,7 +13,7 @@ async function seed(page:Page,save:Save,plans:Proposal[]) {
  await page.route("**/api/living-dungeon/journey",route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;return route.fulfill({json:{source:"ai",proposal:plans.shift(),revision:w.turn,runId:w.runId,requestId:b.requestId}});});
  await page.goto("/living-dungeon/learn");await expect(room(page)).toBeVisible();
 }
-async function waitCourier(page:Page){await page.getByRole("button",{name:"Wait and watch",exact:true}).click();await finishAction(page);}
+async function waitCourier(page:Page){const details=page.getByRole("region",{name:"Report delivery"}).locator("details");if(!await details.getAttribute("open").then(v=>v!==null))await details.locator("summary").click();await page.getByRole("button",{name:"Wait and watch",exact:true}).click();await finishAction(page);}
 test("Witness visibly carries a report, leaves an interception turn, then Echo gains the actual counter",async({page},info)=>{
  await seed(page,reportSave(),[open("archive-door")]);await expect(page.getByRole("region",{name:"Report delivery"})).toContainText("must carry");
  await expect(room(page).getByRole("img",{name:"The Witness carries an undelivered report"})).toBeVisible();await room(page).screenshot({path:info.outputPath("recorded.png")});

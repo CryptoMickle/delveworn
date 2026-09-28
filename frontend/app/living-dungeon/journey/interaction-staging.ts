@@ -224,6 +224,8 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       const materials=proposal.effects.filter(e=>e.kind==="craft").flatMap(e=>e.materials);
       const made=copy(next);made.place="player";made.room="party";
       frame.things=frame.things.filter(t=>!materials.includes(t.id));frame.things.push(made);
+      // Reveal the actual recipe at creation, including during replay.
+      if(frame.living && after.living?.functions[made.id]) frame.living.functions[made.id]=copy(after.living.functions[made.id]);
       emit({...beat,point:point("player"),text:`${made.name} made.`});
       if(next.place!=="player") {
         if(materialRules(before)) checkedMoves(outcome.completion);

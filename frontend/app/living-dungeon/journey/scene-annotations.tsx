@@ -73,7 +73,7 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
       {tethers.map(link => <path key={link.material} ref={node => { if (node) lines.current.set(link.material, node); else lines.current.delete(link.material); }} data-link-material={link.material} data-link-target={link.target} vectorEffect="non-scaling-stroke" />)}
     </svg>
     {tethers.map(link => { const material = things.find(t => t.id === link.material); if (!material) return null; return <button key={link.material} ref={node => { if (node) ends.current.set(link.material, node); else ends.current.delete(link.material); }} className={styles.tetherEnd} onClick={() => onSelect(material.id)} aria-label={`Inspect ${material.name}`} aria-describedby={`${descriptionPrefix}-${material.id}`} aria-pressed={selected === material.id}>
-      <LoosePropArt thing={material} /><small>Tied to {things.find(t => t.id === link.target)?.name}</small>
+      <LoosePropArt thing={material} world={world} /><small>Tied to {things.find(t => t.id === link.target)?.name}</small>
     </button>; })}
   </>;
 }
@@ -87,7 +87,7 @@ export function RoomMaterials({ world, onSelect }: { world: World; onSelect: (id
   }}>
     <summary>Materials · {overflow.length}</summary>
     <div role="group" aria-label="More materials in this room">{overflow.map(t => <button key={t.id} onClick={() => { if (details.current) details.current.open = false; onSelect(t.id); }}>
-      <LoosePropArt thing={t} /><span>{t.name}<small>{t.place === "entry" ? "By the entrance" : t.place === "gate" ? "By the exit" : "By the worktable"}</small></span>
+      <LoosePropArt thing={t} world={world} /><span>{t.name}<small>{t.place === "entry" ? "By the entrance" : t.place === "gate" ? "By the exit" : "By the worktable"}</small></span>
     </button>)}</div>
   </details>;
 }

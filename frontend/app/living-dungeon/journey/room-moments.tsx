@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { beatDuration, type RoomBeat, type RoomTurn } from "./room-events";
+import type { World } from "./engine";
 import { LoosePropArt } from "./prop-art";
 import styles from "./journey.module.css";
 
@@ -26,14 +27,14 @@ export function useRoomPlayback(moment: RoomTurn | null) {
     replay: () => { if (moment) setPlayback({ id: moment.id, index: 0, paused: false, replay: replay + 1 }); } };
 }
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
-export function RoomMoment({ beat }: { beat: RoomBeat }) {
+export function RoomMoment({ beat, world }: { beat: RoomBeat; world: World }) {
   const { point } = beat;
   const textPoint = { left: `${clamp(point.left, 43, 57)}%`, top: `${beat.kind === "speech" ? clamp(point.top - 55, 4, 22) : clamp(point.top + 7, 10, 70)}%` };
   const motion = { left: `${point.left}%`, top: `${point.top - 5}%`, "--from-left": `${beat.from?.left ?? point.left}%`, "--from-top": `${(beat.from?.top ?? point.top) - 5}%` } as CSSProperties;
   return <div className={styles.roomMoment} aria-label="Room action" role="status" aria-live="polite" data-room-event={beat.kind}>
     {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{beat.name}</b><q>{beat.text}</q></div>
       : <>
-        {beat.item && ["transfer", "craft"].includes(beat.kind) && <div className={styles.momentItem} style={motion}><LoosePropArt thing={beat.item} /></div>}
+        {beat.item && ["transfer", "craft"].includes(beat.kind) && <div className={styles.momentItem} style={motion}><LoosePropArt thing={beat.item} world={world} /></div>}
         {beat.kind !== "approach" && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
         <div className={styles.momentLabel} data-moving={beat.kind === "approach" || undefined} style={textPoint}><span>{beat.text}</span></div>
         {beat.kind === "wet" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m50 60-25-20m25 20 28-28m-28 28 7-41m-7 41-30 2m30-2 29 9" fill="none" stroke="#bbdce3" strokeWidth="4" strokeLinecap="round" /></svg>}

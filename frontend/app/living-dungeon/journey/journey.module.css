@@ -336,7 +336,13 @@
 
 .miloSupport { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 980; filter: drop-shadow(0 2px 2px #080e0ac0); }
 .reportCourierArt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:981;filter:drop-shadow(0 2px 2px #0009)}
-.courierStatus{padding:12px 16px;background:#272435;border-block:1px solid #a488b36b;color:#e0d6ec;font-size:.85rem}.courierStatus p{margin:0 0 10px}.courierStatus b{display:block;margin-bottom:4px}.courierStatus>div{display:flex;gap:8px;flex-wrap:wrap}.courierStatus button{padding:9px 12px;min-height:44px}
+.courierStatus{background:#242631;border-block:1px solid #a488b354;color:#e0d6ec;font-size:.8rem;line-height:1.35}
+.courierStatus summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:8px 12px;cursor:pointer;list-style:none}.courierStatus summary::-webkit-details-marker{display:none}
+.courierStatus summary>span:first-child{min-width:0}.courierStatus summary b,.courierStatus summary span>span{display:block}.courierStatus summary b{font-size:.75rem;color:#c7bdd2}.courierStatus summary span>span{font-weight:600}
+.reportToggle{flex:0 0 auto;display:flex;align-items:center;gap:4px;font-size:.75rem}.reportToggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}.courierStatus details[open] .reportToggle svg{transform:rotate(180deg)}
+.courierStatus summary:focus-visible{outline:2px solid #dfd496;outline-offset:-3px}.courierStatus[data-urgent=true]{border-color:#dfb96f;background:#332d24}.courierStatus[data-urgent=true] summary span>span{color:#f2d394}
+.reportDetails{padding:0 12px 12px;border-top:1px solid #a488b330}.reportDetails p{margin:10px 0}.reportDetails>div{display:flex;gap:8px;flex-wrap:wrap}.page .reportDetails button{padding:9px 12px;min-height:44px;font-size:.8rem}
+.itemPortrait>svg{display:block;width:100%;height:100%}
 
 .page .figure>svg.carriedReport{position:absolute;left:8%;top:48%;width:26%;height:auto;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 2px 2px #0009)}
 

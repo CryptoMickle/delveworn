@@ -1,4 +1,5 @@
 import type { Thing } from "./engine";
+import type { FunctionKind } from "./living-world";
 export function propShape(t: Thing) {
   if (t.id === "key") return "key";
   if (t.id === "chalk") return "chalk";
@@ -11,3 +12,20 @@ export function propShape(t: Thing) {
   return "bundle";
 }
 export const loosePropSize = (t: Thing) => propShape(t) === "screen" ? { height: 92, aspect: 1.2 } : propShape(t) === "wood" ? { height: 38, aspect: 2 } : { height: 42, aspect: 1.1 };
+
+/** Artwork only. The historical silhouettes above also place navigation
+ * obstacles, so changing their sizes would change saved walks. */
+export function displayPropShape(t: Thing, functions: readonly FunctionKind[] = []) {
+  if (functions.includes("screen") && t.tags.includes("barrier")) return "screen";
+  if (functions.includes("lever") && t.tags.includes("tool")) return "lever";
+  if (functions.includes("lure")) return "lure";
+  if (functions.includes("screen")) return "screen";
+  if (functions.includes("lever")) return "lever";
+  if (functions.includes("brace")) return t.tags.includes("barrier") ? "screen" : "brace";
+  return propShape(t);
+}
+export function displayPropSize(t: Thing, functions: readonly FunctionKind[] = []) {
+  const shape = displayPropShape(t, functions);
+  return shape === "lure" ? {height:80,aspect:1.2} : shape === "lever" ? {height:58,aspect:1.2}
+    : shape === "brace" ? {height:70,aspect:1.2} : shape === "screen" ? {height:92,aspect:1.2} : loosePropSize(t);
+}

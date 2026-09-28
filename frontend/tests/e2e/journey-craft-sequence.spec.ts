@@ -45,6 +45,7 @@ test('real AI builds and uses a screen and a lure in the same request each',asyn
   const response=page.waitForResponse(r=>r.url().endsWith('/api/living-dungeon/journey')&&r.request().method()==='POST');await compose(page,words);const reply=await(await response).json();await writeFile(info.outputPath(`${name}.json`),JSON.stringify(reply,null,2));expect(reply.source).toBe('ai');expect(reply.proposal.status).toBe('ready');
   expect(reply.proposal.effects.some((e:{kind:string})=>e.kind==='craft')).toBe(true);expect(reply.proposal.effects.some((e:{target:string})=>e.target==='$craft:1')).toBe(true);
   await finishAction(page);await closePanel(page);if(name==='screen')expect(screened(await read(page))).toBe(true);else expect((await read(page)).lastSound?.source).toMatch(/^made-/);
+  await expect(scene(page).locator(`[data-prop-shape="${name}"]`).first()).toBeVisible();
   await page.screenshot({path:info.outputPath(`live-${name}.png`),fullPage:true});
  }
  expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe('craft-main-preserved');
