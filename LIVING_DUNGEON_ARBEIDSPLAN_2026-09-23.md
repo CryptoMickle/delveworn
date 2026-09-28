@@ -143,6 +143,10 @@ PCM-opplesning kan gjøre ett nytt forsøk hvis første lyd uteblir i åtte seku
 
 343 enhetstester, 24 lokale nettleserkontroller og produksjonsbygg er bestått. Sju offentlige etterkontroller, inkludert ekte Marin i begge nettlesere og ekte AI med separat ringing, er også bestått. Publiseringsstatus og begrensninger dokumenteres i [rapporten](audit/living-dungeon-sound-response-2026-09-28/REPORT.md). Den tidligere ustabile leverandørresponsen er ikke erklært permanent borte. Neste leveranse er konstruksjonsgrafikk og deretter kompakt rapportstatus på mobil.
 
+## Brukerjustering – opplesning uten rollenavn, 28. september
+
+Publisert med `0cd4d4e`: Tilly leser replikkene uten «You:», «Gary:» eller tilsvarende innledninger. Replikkrekkefølge, skriftlig journal og Marin-profilen er bevart. Tolv relevante enhetstester, to lokale nettleserkontroller, produksjonsbygg og ekte Marin i begge nettlesere er bestått. [Kontrollrapport](audit/living-dungeon-voice-labels-2026-09-28/REPORT.md).
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.

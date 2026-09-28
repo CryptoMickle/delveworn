@@ -1,0 +1,20 @@
+✔ pitch and synthesis rate together match the selected nominal tempo (1.439ms)
+✔ PCM handles arbitrary byte boundaries without changing voiced samples (16.97375ms)
+✔ long pauses shorten to 180ms and short pauses to 80ms, regardless of network chunking (9.612583ms)
+✔ clarifications ask for missing details without a turn-cost confirmation (2.400167ms)
+✔ outcomes are spoken naturally and never conceal a lost journey (1.441417ms)
+✔ a blocked action explains the obstacle rather than claiming success (3.602375ms)
+✔ a short first network packet is held until there is a playable lead (4.050625ms)
+✔ a real stall refills once instead of playing a string of isolated syllables (5.044375ms)
+✔ a short complete reply and a final partial packet play without waiting for more bytes (0.532125ms)
+✔ coalescing tiny network packets preserves every sample and one ordered audio clock (9.002291ms)
+✔ speech omits speaker labels while preserving dialogue, names within lines and chronological order (1.404083ms)
+✔ a shortened reply retains the actual rescue without moving later dialogue ahead of earlier dialogue (1.150834ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 609.815459
