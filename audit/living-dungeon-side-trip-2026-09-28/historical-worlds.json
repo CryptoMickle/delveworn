@@ -1,0 +1,34 @@
+[
+  {
+    "version": 1,
+    "runId": "journey-test-base",
+    "room": 0,
+    "before": "c634b489ffdf15b25bb52262f97d97e92e7a71c6dd92c793100b93662d1eb402",
+    "after": "c634b489ffdf15b25bb52262f97d97e92e7a71c6dd92c793100b93662d1eb402",
+    "equal": true
+  },
+  {
+    "version": 1,
+    "runId": "journey-test-base",
+    "room": 1,
+    "before": "e4759eb059805bbefb60287c50422c07f7981e2a85d91b1f48d7544c9b0eff73",
+    "after": "e4759eb059805bbefb60287c50422c07f7981e2a85d91b1f48d7544c9b0eff73",
+    "equal": true
+  },
+  {
+    "version": 1,
+    "runId": "journey-test-base",
+    "room": 3,
+    "before": "cfb47f678dadcb645e241c6add9ae148192cec734272a73c92a6338a0f02d5f1",
+    "after": "cfb47f678dadcb645e241c6add9ae148192cec734272a73c92a6338a0f02d5f1",
+    "equal": true
+  },
+  {
+    "version": 11,
+    "runId": "146be92c-a93c-447a-be61-cb668ebf52f7",
+    "room": 1,
+    "before": "553b5101b77182fa3886d2e7949d5cee18687516d645cd74fa95bdc820418224",
+    "after": "553b5101b77182fa3886d2e7949d5cee18687516d645cd74fa95bdc820418224",
+    "equal": true
+  }
+]

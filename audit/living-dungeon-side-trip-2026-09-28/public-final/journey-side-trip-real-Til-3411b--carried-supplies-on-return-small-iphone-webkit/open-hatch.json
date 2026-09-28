@@ -1,0 +1,29 @@
+{
+  "revision": 1,
+  "runId": "582b383d-ef20-4400-a765-ec9a05fc2385",
+  "requestId": "d3b5df4f-ce2f-4a23-9bcc-efe606bf7a3d",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Use Kevin’s borrowed supply key to unlock and open the Supply Alcove hatch, without travelling through it.",
+    "assumption": "The key is in your satchel and the hatch is within reach.",
+    "reason": "The hatch opens into the optional alcove; you remain in Kevin’s Stores.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "tag",
+        "target": "supply-hatch",
+        "tag": "open",
+        "enabled": true,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

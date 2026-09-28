@@ -1,0 +1,17 @@
+{
+  "revision": 0,
+  "runId": "c3790b7a-8eac-4b2a-8e46-af50f4f78630",
+  "requestId": "9330baa8-33dd-4dd8-b9f4-fba4b7e64fb3",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "clarify",
+    "understanding": "You want to borrow Kevin’s supply key without a permanent gift.",
+    "assumption": "Kevin requires a return promise before lending the key.",
+    "reason": "I can offer that promise and take the key in the same attempt.",
+    "risk": "uncertain",
+    "agreements": [],
+    "effects": []
+  },
+  "message": ""
+}

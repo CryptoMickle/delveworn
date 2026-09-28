@@ -1,0 +1,29 @@
+{
+  "revision": 3,
+  "runId": "582b383d-ef20-4400-a765-ec9a05fc2385",
+  "requestId": "adbdca0b-cdb3-4b34-9336-5c88d980866a",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Take the free coil of spare cord into your satchel and leave the fabric and slats behind.",
+    "assumption": "The cord is loose and reachable in the Supply Alcove.",
+    "reason": "It is free to take, and nothing is guarding it.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "move",
+        "target": "spare-cord",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

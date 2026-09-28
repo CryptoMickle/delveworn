@@ -175,6 +175,16 @@ Første nye konsekvensforløp: en brukbar rampe med trestøtte og en hammer som 
 
 Nye motiver er avledet kontekst, og den nye takk-handlingen endrer ingen tidligere hendelser eller historiske hasher. Holdte løfter og ekte gaver følger videre reise, retur, eksport og komprimering. 373 forskjellige enhetstester og 18 forskjellige lokale nettleserkombinasjoner består. TypeScript, lint og produksjonsbygg består. Publisert på delveworn.app som `dpl_391ECd5k7Vb7imZexVQALHyRRyHt`. Syv offentlige kontroller består, inkludert ekte AI fra spørsmål via aksept til senere minne, og Marin i Chromium/WebKit. Se [kontrollrapporten](audit/living-dungeon-npc-motives-2026-09-28/REPORT.md) for bevis og begrensninger.
 
+## Gjennomføring – valgfri forsyningsnisje, tjuende pakke, 28. september
+
+Publisert med `c7293b9` + `50e96e5`: [separat øving ved Kevins lager](https://delveworn.app/living-dungeon/side-trip). En valgfri luke leder til en forsyningsnisje med snor, stoff og trespiler. Spilleren kan bruke Kevins nøkkel eller forsøke et egnet verktøy/en faktisk laget brekkstang. Milo kan hente materialer, følge eller vente. Brukte materialer kommer ikke tilbake ved nytt besøk; nye forsyninger kan brukes videre på hovedrampen. Luken har en tydelig tilbakevei og kan åpnes innenfra uten nøkkel.
+
+Øvingen bruker v12 og scenario `stores-alcove-v1`, med egen lagringsnøkkel og fri Milo som eksplisitt starttilstand. Dagens fire-roms-reiser beholder rom 0–3, avslutning 4 og egne lagringer. Nisjen har indeks 5 og forbindelse bare til Kevins rom 1. Ingen eksisterende reise oppgraderes til denne starttilstanden. Fire ekstra frosne referanseverdener er identiske før/etter.
+
+384 enhetstester og 14 lokale nettleserkombinasjoner består. Fem sidegrenkontroller består offentlig på endelig utgave, inkludert en faktisk AI-kjede gjennom nisjen og tilbake, med korrekt hukommelse om hentede og etterlatte ting. Første AI-prøve fant et oppdiktet obligatorisk returløfte; Tilly er rettet til å la frivillige løfter forbli frivillige. To offentlige Marin-prøver på foregående kandidat bestod med HTTP 200 og uten planlagte klokkegap over 0,001 ms; taleimplementasjonen er uendret i den siste instruksjonsrettelsen. Mobil, stor tekst, liggende visning, kompaktering og hovedruten med/uten avstikker er kontrollert. Detaljer og avgrensninger: [sidegrenrapporten](audit/living-dungeon-side-trip-2026-09-28/REPORT.md).
+
+Dette er første separate sidegren, ikke en utvidelse av brukerens eksisterende ekspedisjon. Ingen ny NPC, full sosial modell, fysisk iPhone-kontroll eller permanent løsning på sporadisk taleoppstart er levert i denne pakken.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -375,10 +385,10 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Pakke 19 har levert et faktisk forløp fra nyttig hjelp og holdt løfte til et konkret NPC-tilbud og fysisk gave. Gary og Witness har fått tydeligere motiver og faktagrunnlag; dette er ikke nye fullstendige relasjonssystemer. Se [kontrollrapporten](audit/living-dungeon-npc-motives-2026-09-28/REPORT.md).
+Pakke 20 har levert en testet, valgfri forsyningsnisje i egen øving. [Kontrollrapporten](audit/living-dungeon-side-trip-2026-09-28/REPORT.md) dokumenterer to praktiske tilgangsmåter, faktisk materialbruk, Milo, retur, lagring og ekte AI-minne.
 
-**Bygg én valgfri sidegren med de etablerte mekanikkene.** Avgrens først en liten forsyningsnisje knyttet til Kevins lager: tydelig tilbakevei, noen få synlige materialer og en valgfri gevinst. La spilleren prøve sosial hjelp, kreativ bygging eller samarbeid med Milo; ikke krev én formulering eller oppskrift. Gjenstander som hentes, brukes opp eller blir stående må fortsatt ha én faktisk plassering.
+**Tilby avstikkeren i en helt ny, eksplisitt valgt ekspedisjon fra Watch Room.** Behold «fortsett reisen» for eksisterende spill og la spilleren starte en utvidet reise uten å overskrive den gamle. Bruk en ny versjonert starttilstand: Milo skal fortsatt være fanget hos Gary når hele reisen begynner. Ikke gjenbruk v12-øvingens start i Kevins rom til å endre dens eksisterende journaler. De fire hovedrommene og avslutningen skal fremdeles ha sine opprinnelige ID-er.
 
-Start som en egen øving med eksplisitt versjonert romforbindelse. Dagens fire-roms-reiser og gamle lagringer skal beholde romnummer, utganger og avslutning; ikke skyv de eksisterende indeksene for å legge til et rom. Gjennomspill inn/ut, retur for glemte ting, Milo som følger eller venter, materialforbruk, kamp og lagring før sidegrenen tilbys i nye ekspedisjoner. Hold omfanget lite nok til at rommet blir forståelig på mobil.
+Gjennomspill en sammenhengende egen idé: redning → lån/valg hos Kevin → valgfri avstikker → kreativ bruk av materialet i arkivet → forståelig reaksjon fra Echo. Vis hva omveien ga, uten å påstå at den er nødvendig. Test også at reisen fungerer når spilleren hopper over nisjen. Tilly må skille mellom tillatelse, besittelse, gave og frivillig løfte i naturlige samtaler. La dette være neste avgrensede pakke fremfor flere nye rom samtidig.
 
 Følg opp sporadisk taleoppstart med fasevarighetene fra reelle feil; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord. Fysisk iPhone, VoiceOver, førstegangstestere og resten av stor-tekst-opplevelsen gjenstår. Fri gange kan fortsatt føre til at figurer overlapper; dette er ikke grunn til å flytte lagrede figurer ved innlasting. Varig håndholding er utsatt til bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet.

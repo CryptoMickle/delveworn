@@ -1,0 +1,29 @@
+{
+  "revision": 5,
+  "runId": "582b383d-ef20-4400-a765-ec9a05fc2385",
+  "requestId": "84432c27-059f-43c9-a5f2-a07b01a2134e",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You want a factual recap only.",
+    "assumption": "You can return through the still-open supply hatch whenever you choose.",
+    "reason": "We brought back only the spare cord; the fabric and slats remain in the alcove.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "reflect",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "We brought back the coil of spare cord. The fabric and slats are still in the Supply Alcove, and the hatch remains open, so we can go back for the fabric."
+      }
+    ]
+  },
+  "message": ""
+}

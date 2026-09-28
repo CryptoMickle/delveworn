@@ -1,0 +1,19 @@
+✔ side practice starts separately, without fabricated rescue history or changing old saves (4.968708ms)
+✔ the explicit graph preserves main escape and has no numeric shortcut out of the alcove (217.527875ms)
+✔ opening needs this key, or a risky real tool; failed prying does not open the door (406.896166ms)
+✔ a real crafted lever is an alternative and occupied tools cannot pick the lock (23.766ms)
+✔ both faces open and close together; the inside latch prevents a lost-key trap (246.998875ms)
+✔ breaking the hatch with a real tool leaves an open route that cannot be relocked (168.196209ms)
+✔ the loan belongs to Kevin and remains owed across the detour until physically returned (286.607ms)
+✔ Milo can fetch supplies, follow through the hatch, or wait until explicitly recalled (163.841416ms)
+✔ finite materials survive return visits, and consumed construction inputs never respawn (452.30575ms)
+✔ travel stages the actual side hatch; replay and compact export preserve the side world (2097.429ms)
+✔ the main route works with or without visiting; alcove timber can support the real ramp (1158.77425ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5758.494167

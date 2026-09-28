@@ -1,0 +1,29 @@
+{
+  "revision": 0,
+  "runId": "582b383d-ef20-4400-a765-ec9a05fc2385",
+  "requestId": "c58fe1b5-65d5-4f99-bb63-67f36f3d95a3",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Borrow Kevin’s supply key without making a promise or claiming ownership.",
+    "assumption": "Kevin is friendly and able to hand over the key.",
+    "reason": "This is a loan; the key remains Kevin’s property.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "move",
+        "target": "supply-key",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

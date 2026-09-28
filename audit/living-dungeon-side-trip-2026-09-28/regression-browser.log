@@ -1,0 +1,30 @@
+[WebServer] (node:66574) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66575) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66593) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+(node:66596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (13.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (5.8s)
+  -   3 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:43:5 › real AI explains Kevin’s offer, accepts it reliably, and remembers why the hammer is yours
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (2.3s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (2.9s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.1s)
+  -   7 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start
+(node:66708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (15.5s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (6.8s)
+  -  10 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:43:5 › real AI explains Kevin’s offer, accepts it reliably, and remembers why the hammer is yours
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (2.3s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (3.3s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.5s)
+  -  14 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start
+
+  4 skipped
+  10 passed (1.1m)

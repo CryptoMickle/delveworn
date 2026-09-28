@@ -1,0 +1,54 @@
+
+Running 8 tests using 1 worker
+
+(node:67538) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:14:5 › optional supplies come back with the party; the original journey and practice remain untouched (12.9s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:33:5 › the hatch and return route stay legible with large text and landscape (1.4s)
+  -  3 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:40:5 › real Tilly reads the side connection, opens the hatch and remembers carried supplies on return
+  ✓  4 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start (8.4s)
+(node:67613) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:14:5 › optional supplies come back with the party; the original journey and practice remain untouched (5.6s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:33:5 › the hatch and return route stay legible with large text and landscape (1.5s)
+  ✘  7 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:40:5 › real Tilly reads the side connection, opens the hatch and remembers carried supplies on return (5.2s)
+(node:67656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start (8.6s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:40:5 › real Tilly reads the side connection, opens the hatch and remembers carried supplies on return 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "ready"
+    Received: "clarify"
+
+      40 | test('real Tilly reads the side connection, opens the hatch and remembers carried supplies on return',async({page},info)=>{
+      41 |  test.skip(process.env.LIVING_DUNGEON_LIVE_AI!=='1'||info.project.name!=='small-iphone-webkit','Authorized live AI in separate practice only.');test.setTimeout(240_000);await setup(page);
+    > 42 |  async function ask(words:string,label:string){const response=page.waitForResponse(r=>r.url().endsWith('/api/living-dungeon/journey')&&r.request().method()==='POST');await compose(page,words);const reply=await(await response).json();await writeFile(info.outputPath(label+'.json'),JSON.stringify(reply,null,2));expect(reply.source).toBe('ai');expect(reply.proposal.status).toBe('ready');return reply;}
+         |                                                                                                                                                                                                                                                                                                                                                                                     ^
+      43 |  await ask('Take Kevin’s available supply key into my satchel. Do not make a new promise or ask for permanent ownership.','key');await finishAction(page);expect((await world(page)).things.find(t=>t.id==='supply-key')!.place).toBe('player');
+      44 |  await ask('Use that supply key to open the locked supply hatch. Stay in this room for now.','open-hatch');await finishAction(page);expect((await world(page)).things.find(t=>t.id==='supply-hatch')!.tags).toContain('open');
+      45 |  await travelTo(page,'Visit the supply alcove');await finishAction(page);
+        at ask (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-side-trip.spec.ts:42:373)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-side-trip.spec.ts:43:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-side-trip-2026-09-28/public/journey-side-trip-real-Til-3411b--carried-supplies-on-return-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-side-trip-2026-09-28/public/journey-side-trip-real-Til-3411b--carried-supplies-on-return-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-side-trip-2026-09-28/public/journey-side-trip-real-Til-3411b--carried-supplies-on-return-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-side-trip-2026-09-28/public/journey-side-trip-real-Til-3411b--carried-supplies-on-return-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:40:5 › real Tilly reads the side connection, opens the hatch and remembers carried supplies on return 
+  1 skipped
+  6 passed (45.8s)

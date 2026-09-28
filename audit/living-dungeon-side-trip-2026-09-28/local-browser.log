@@ -1,0 +1,22 @@
+[WebServer] (node:66223) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:66228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:66231) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:14:5 › optional supplies come back with the party; the original journey and practice remain untouched (7.4s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:33:5 › the hatch and return route stay legible with large text and landscape (1.4s)
+  -  3 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:40:5 › real Tilly reads the side connection, opens the hatch and remembers carried supplies on return
+(node:66249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:14:5 › optional supplies come back with the party; the original journey and practice remain untouched (7.4s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:33:5 › the hatch and return route stay legible with large text and landscape (1.8s)
+  -  6 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:40:5 › real Tilly reads the side connection, opens the hatch and remembers carried supplies on return
+
+  2 skipped
+  4 passed (26.3s)
