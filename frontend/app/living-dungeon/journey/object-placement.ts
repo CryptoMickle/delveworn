@@ -1,7 +1,7 @@
 /** Explicit placements are opt-in actions. Old zone-based histories keep their
  * original layout; coordinates are derived by replay, never trusted AI input. */
 import type { Effect, Thing, World, Proposal } from "./engine";
-import type { MaterialStep } from "./material-reach";
+import { materialAnchor, type MaterialStep } from "./material-reach";
 import { approachForEffect, clearContact, contactRoute, type ContactMotion } from "./physical-contact";
 import { floorDistance, floorObstacles, floorPlace, validPoint, walkRoute } from "./navigation";
 import { roomLayout, type Point } from "./scene-layout";
@@ -47,7 +47,7 @@ export function preparePlacement(w:World,e:Effect,steps:MaterialStep[],changes:s
   if([...w.attachments,...(w.living?.links??[])].some(a=>a.material===item.id||a.target===item.id))throw new Error(`Detach ${item.name} and its connections before moving it.`);
   if(!ground(item) && !["player","milo"].includes(item.place))throw new Error(`Obtain ${item.name} from its holder before placing it.`);
   const anchors=e.materials.map(id=>{const t=local(w,id);if(!t)throw new Error("Choose an anchor that is actually in this room.");if(t.kind==="object"&&!ground(t))throw new Error("Use the holder as the anchor for a carried object.");return t;});
-  const layout=roomLayout(w),a=layout.pointFor(anchors[0].id),b=anchors[1]?layout.pointFor(anchors[1].id):null;
+  const layout=roomLayout(w),anchorPoint=(t:Thing)=>layout.pointFor(t.kind === "object" ? materialAnchor(w,t.id) : t.id),a=anchorPoint(anchors[0]),b=anchors[1]?anchorPoint(anchors[1]):null;
   if(b && floorDistance(a,b)<18)throw new Error("Those anchors are too close for a separate object between them. Move apart first.");
   const candidates=b ? [.5,.4,.6,.3,.7,.2,.8].map(f=>round({left:a.left+(b.left-a.left)*f,top:a.top+(b.top-a.top)*f}))
     : [11,15,19].flatMap(radius=>Array.from({length:16},(_,i)=>radial(a,radius,i*Math.PI/8)));

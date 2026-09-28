@@ -107,3 +107,12 @@ test('failed collection shows one pickup and no successful drop, and a bound wat
  const w=restoreSave(save)!,feet=point(w,'gary'),out=resolve(w,p([e({kind:'sound',target:'bell'})],{risk:'uncertain'}),0);
  assert.deepEqual(point(out.world,'gary'),feet);assert.deepEqual(out.world.lastSound!.point,thing(w,'bell').position);
 });
+
+
+test('a cord anchor resolves to the attached sound source, not the cords old zone',()=>{
+ let save=placementStep(placementSave(),placePlan('bell',['door']));
+ save=placementStep(save,p([e({kind:'connect',target:'bell',materials:['rope']})]));
+ const w=restoreSave(save)!,out=resolve(w,placePlan('water-jug',['rope']),0);
+ assert.ok(floorDistance(point(out.world,'water-jug'),point(w,'bell'))<=19.1);
+ assert.deepEqual(out.world.living!.links,w.living!.links);assert.equal(thing(out.world,'water-jug').water,2);
+});
