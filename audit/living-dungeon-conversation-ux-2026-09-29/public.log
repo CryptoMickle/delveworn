@@ -1,0 +1,33 @@
+
+Running 24 tests using 1 worker
+
+(node:97019) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-conversation-ux.spec.ts:20:5 › a short clarification has an empty answer field and retains the original request through inspection (2.7s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-conversation-ux.spec.ts:35:5 › changing approach restores the original idea or keeps an already-written replacement (784ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-conversation-ux.spec.ts:44:5 › inspecting while Tilly thinks keeps the sent reference and commits the reply only once (2.0s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-conversation-ux.spec.ts:55:5 › a cancelled late reply cannot replace the new idea or spend a turn (829ms)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 320×568 (808ms)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 390×844 (835ms)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 844×390 (1.9s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 932×430 with large text (903ms)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Things and executes exactly once (2.0s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Journal and executes exactly once (1.7s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Inspect Gary and executes exactly once (1.7s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action (1.7s)
+(node:97104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:20:5 › a short clarification has an empty answer field and retains the original request through inspection (2.8s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:35:5 › changing approach restores the original idea or keeps an already-written replacement (1.2s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:44:5 › inspecting while Tilly thinks keeps the sent reference and commits the reply only once (1.7s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:55:5 › a cancelled late reply cannot replace the new idea or spend a turn (1.3s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 320×568 (1.5s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 390×844 (1.7s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 844×390 (1.8s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 932×430 with large text (1.9s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Things and executes exactly once (2.3s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Journal and executes exactly once (2.3s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Inspect Gary and executes exactly once (2.3s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action (2.2s)
+
+  24 passed (42.6s)
