@@ -1,3 +1,4 @@
+import { awaitSpeech, openPcmSpeech } from "./speech-startup";
 import { improvisationHttpInternals } from "../../api/living-dungeon/shape/http.server";
 import { VOICE_SYNTHESIS_SPEED } from "./voice-audio";
 import { authorizeLivingDungeonAi, type AiProviderCheck } from "../ai-rate-limit.server";
@@ -14,7 +15,10 @@ type Options = {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
   bodyTimeoutMs?: number;
+  startupTimeoutMs?: number;
 };
+
+class SpeechAuthorizationError extends Error { constructor(readonly response:Response){super("speech authorization");} }
 
 class SpeechError extends Error {
   constructor(readonly code: string, readonly status: number, message: string) { super(message); }
@@ -22,15 +26,6 @@ class SpeechError extends Error {
 
 function failed(code: string, status: number, message: string) {
   return Response.json({ code, message }, { status, headers: { "cache-control": "no-store", "x-content-type-options": "nosniff" } });
-}
-
-function waitFor<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
-  if (signal.aborted) return Promise.reject(new Error("aborted"));
-  return new Promise((resolve, reject) => {
-    const abort = () => reject(new Error("aborted"));
-    signal.addEventListener("abort", abort, { once: true });
-    work.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort));
-  });
 }
 
 async function readBounded(body: ReadableStream<Uint8Array> | null, limit: number, signal: AbortSignal): Promise<Uint8Array<ArrayBuffer>> {
@@ -64,6 +59,13 @@ export async function speak(request: Request, options: Options = {}): Promise<Re
   const key = env.OPENAI_VOICE_API_KEY?.trim() || env.OPENAI_API_KEY?.trim();
   if (env.LIVING_DUNGEON_AI_ENABLED !== "true" || env.LIVING_DUNGEON_VOICE_ENABLED !== "true" || !key) return failed("voice_unavailable", 503, "Tilly’s voice is unavailable. You can still read her reply.");
 
+  const started=performance.now();let checkpoint=started,stage="upload",attempts=0;
+  const timings:Record<string,number>={};
+  const mark=(next:string)=>{const now=performance.now();timings[stage]=(timings[stage]??0)+now-checkpoint;checkpoint=now;stage=next;};
+  const measured=(response:Response)=>{const now=performance.now(),durations={...timings,[stage]:(timings[stage]??0)+now-checkpoint};
+    response.headers.set("server-timing",Object.entries(durations).map(([name,ms])=>`voice_${name};dur=${ms.toFixed(1)}`).concat(`voice_response;dur=${(now-started).toFixed(1)}`).join(", "));
+    response.headers.set("x-voice-phase",stage);response.headers.set("x-voice-attempts",String(attempts));return response;};
+  const failure=(code:string,status:number,message:string)=>measured(failed(code,status,message));
   const controller = new AbortController();
   const abort = () => controller.abort();
   request.signal.addEventListener("abort", abort, { once: true });
@@ -75,24 +77,31 @@ export async function speak(request: Request, options: Options = {}): Promise<Re
   try {
     const raw = await readBounded(request.body, MAX_REQUEST_BYTES, controller.signal);
     let body: unknown;
-    try { body = JSON.parse(new TextDecoder().decode(raw)); } catch { return failed("invalid_body", 400, "Send a text reply to read aloud."); }
-    if (!body || typeof body !== "object" || Array.isArray(body)) return failed("invalid_body", 400, "Send a text reply to read aloud.");
+    try { body = JSON.parse(new TextDecoder().decode(raw)); } catch { return failure("invalid_body", 400, "Send a text reply to read aloud."); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return failure("invalid_body", 400, "Send a text reply to read aloud.");
     const { text, voice = "marin", format = "mp3", ...extra } = body as Record<string, unknown>;
-    if (typeof format !== "string" || !["mp3", "pcm"].includes(format) || Object.keys(extra).length || typeof text !== "string" || !text.trim() || text.length > MAX_SPEECH_CHARACTERS || typeof voice !== "string" || !(VOICES as readonly string[]).includes(voice)) return failed("invalid_body", 400, "Choose a supported voice and a short reply to read aloud.");
+    if (typeof format !== "string" || !["mp3", "pcm"].includes(format) || Object.keys(extra).length || typeof text !== "string" || !text.trim() || text.length > MAX_SPEECH_CHARACTERS || typeof voice !== "string" || !(VOICES as readonly string[]).includes(voice)) return failure("invalid_body", 400, "Choose a supported voice and a short reply to read aloud.");
 
     clearTimeout(timer); phase = "speech";
     timer = setTimeout(abort, options.timeoutMs ?? 20_000);
-    const allowed = await waitFor(authorizeLivingDungeonAi(request, "speech", options.authorize), controller.signal);
-    if (allowed.status === "limited") return failed("rate_limited", 429, allowed.limit === "address" ? "Please wait a minute before using voice again. You can still read the reply." : "Tilly’s voice has reached its current capacity. You can still read the reply and write your next idea.");
-    if (allowed.status !== "allowed") return failed("voice_unavailable", 503, "Tilly’s voice is unavailable. You can still read her reply.");
-    const response = await waitFor((options.fetchImpl ?? fetch)("https://api.openai.com/v1/audio/speech", {
-      method: "POST", signal: controller.signal,
-      headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-      body: JSON.stringify({ model: "gpt-4o-mini-tts", voice, input: text.trim(), instructions: STYLE, response_format: format, speed: format === "pcm" ? VOICE_SYNTHESIS_SPEED : 1 }),
-    }), controller.signal);
+    const authorize=async()=>{
+      mark("authorization");
+      const allowed=await awaitSpeech(authorizeLivingDungeonAi(request,"speech",options.authorize),controller.signal);
+      if(allowed.status!=="allowed")throw new SpeechAuthorizationError(allowed.status==="limited"
+        ? failure("rate_limited",429,allowed.limit==="address"?"Please wait a minute before using voice again. You can still read the reply.":"Tilly’s voice has reached its current capacity. You can still read the reply and write your next idea.")
+        : failure("voice_unavailable",503,"Tilly’s voice is unavailable. You can still read her reply."));
+    };
+    await authorize();
+    const connect=(signal:AbortSignal)=>(options.fetchImpl??fetch)("https://api.openai.com/v1/audio/speech",{
+      method:"POST",signal,headers:{authorization:`Bearer ${key}`,"content-type":"application/json"},
+      body:JSON.stringify({model:"gpt-4o-mini-tts",voice,input:text.trim(),instructions:STYLE,response_format:format,speed:format==="pcm"?VOICE_SYNTHESIS_SPEED:1})
+    });
+    let response:Response;
+    if(format==="pcm")response=await openPcmSpeech(connect,controller.signal,{startupMs:options.startupTimeoutMs??8_000,authorizeRetry:authorize,onAttempt:()=>{attempts++;},onPhase:mark});
+    else {attempts++;mark("headers");response=await awaitSpeech(connect(controller.signal),controller.signal,r=>{void r.body?.cancel().catch(()=>{});});}
     if (!response.ok) {
       void response.body?.cancel().catch(() => undefined);
-      return failed(response.status === 401 || response.status === 403 ? "voice_access_missing" : "voice_unavailable", 503, "Tilly’s voice is unavailable. You can still read her reply.");
+      return failure(response.status === 401 || response.status === 403 ? "voice_access_missing" : "voice_unavailable", 503, "Tilly’s voice is unavailable. You can still read her reply.");
     }
     const type = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
     if (format === "pcm") {
@@ -102,7 +111,7 @@ export async function speak(request: Request, options: Options = {}): Promise<Re
       controller.signal.addEventListener("abort", cancelReader, { once: true });
       let length = 0;
       const read = async () => {
-        const part = await waitFor(reader.read(), controller.signal);
+        const part = await awaitSpeech(reader.read(), controller.signal);
         if (controller.signal.aborted) throw new Error("voice interrupted");
         length += part.value?.byteLength ?? 0;
         if (length > MAX_SPEECH_BYTES || part.done && length % 2 !== 0) throw new Error("invalid audio length");
@@ -123,18 +132,20 @@ export async function speak(request: Request, options: Options = {}): Promise<Re
         },
         cancel() { finish(); },
       });
-      streaming = true;
-      return new Response(stream, { headers: { "content-type": "audio/pcm", "cache-control": "no-store", "x-content-type-options": "nosniff", "x-audio-sample-rate": "24000", "x-accel-buffering": "no" } });
+      streaming = true;mark("audio");
+      return measured(new Response(stream, { headers: { "content-type": "audio/pcm", "cache-control": "no-store", "x-content-type-options": "nosniff", "x-audio-sample-rate": "24000", "x-accel-buffering": "no" } }));
     }
     if (type !== "audio/mpeg" && type !== "audio/mp3") { void response.body?.cancel().catch(() => undefined); throw new Error("invalid audio type"); }
+    mark("audio");
     const audio = await readBounded(response.body, MAX_SPEECH_BYTES, controller.signal);
     if (!audio.length) throw new Error("empty audio");
-    return new Response(audio, { headers: {
+    return measured(new Response(audio, { headers: {
       "content-type": "audio/mpeg", "content-length": String(audio.length),
       "cache-control": "no-store", "x-content-type-options": "nosniff",
-    } });
+    } }));
   } catch (error) {
-    if (phase === "upload" && error instanceof SpeechError) return failed(error.code, error.status, error.message);
-    return failed(controller.signal.aborted ? "voice_timeout" : "voice_unavailable", phase === "upload" ? (controller.signal.aborted ? 408 : 400) : 503, "The voice request was interrupted. You can still read Tilly’s reply.");
+    if(error instanceof SpeechAuthorizationError)return error.response;
+    if (phase === "upload" && error instanceof SpeechError) return failure(error.code, error.status, error.message);
+    return failure(controller.signal.aborted ? "voice_timeout" : "voice_unavailable", phase === "upload" ? (controller.signal.aborted ? 408 : 400) : 503, "The voice request was interrupted. You can still read Tilly’s reply.");
   } finally { if (!streaming) cleanup(); }
 }

@@ -9,7 +9,7 @@ import { ROOMS } from "./rooms";
 
 export type FunctionKind = "screen" | "lever" | "lure" | "brace";
 export type LivingState = {
-  rules?: 5 | 6 | 7 | 8 | 9; updates?: string[];
+  rules?: 5 | 6 | 7 | 8 | 9 | 10; updates?: string[];
   suspicion: number[]; notes: { id: string; text: string; turn: number }[];
   facts: string[]; links: { material: string; target: string; kind: "disguise" | "restraint" | "tether" }[];
   functions: Record<string, FunctionKind[]>;

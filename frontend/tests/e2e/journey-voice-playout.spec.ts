@@ -1,3 +1,4 @@
+import {writeFile} from "node:fs/promises";
 import {test,expect,type Page} from "@playwright/test";
 import {SAVE_KEY,GUIDE_SAVE_KEY,restoreSave} from "../../app/living-dungeon/journey/engine";
 import {effect,proposal} from "../fixtures/journey";
@@ -47,11 +48,13 @@ test("cancelling a buffered reply cannot leak its first word into Listen again",
 
 test("real Marin speech keeps an uninterrupted audio clock from its buffered start",async({page},info)=>{
  test.skip(process.env.LIVING_REAL_SPEECH!=="true","Authorized opt-in synthesis of a fixed practice dialogue.");test.setTimeout(60_000);
+ const timing:Record<string,string>[]=[];page.on("response",response=>{if(response.url().endsWith("/api/living-dungeon/speak"))timing.push({status:String(response.status()),...response.headers()});});
  await setup(page,true);await expect.poll(async()=>(await metrics(page)).starts.length,{timeout:30_000}).toBeGreaterThan(0);
  await expect.poll(async()=>(await metrics(page)).starts.every(s=>s.ended),{timeout:30_000}).toBe(true);
  await expect(bubble(page).getByRole("button",{name:"Listen",exact:true})).toBeEnabled();await expect(bubble(page).getByRole("alert")).toHaveCount(0);
  const recorded=await metrics(page),gaps=recorded.starts.slice(1).map((s,i)=>s.when-recorded.starts[i].when-recorded.starts[i].duration);
  expect(recorded.texts).toHaveLength(1);expect(recorded.starts.every(s=>!s.stopped)).toBe(true);expect(Math.max(0,...gaps)).toBeLessThan(.002);
  expect(recorded.starts.reduce((n,s)=>n+s.length,0)).toBeGreaterThan(24000);expect(await page.evaluate(k=>localStorage.getItem(k),SAVE_KEY)).toBe("voice-order-main-preserved");
- await info.attach("real-audio-clock",{body:JSON.stringify({...recorded,gaps},null,2),contentType:"application/json"});await page.screenshot({path:info.outputPath("real-readback.png")});
+ expect(timing).toHaveLength(1);expect(timing[0]["x-voice-attempts"]).toMatch(/^[12]$/);expect(timing[0]["x-voice-phase"]).toBe("audio");expect(timing[0]["server-timing"]).toContain("voice_first_audio");
+ await writeFile(info.outputPath("real-audio-clock.json"),JSON.stringify({...recorded,gaps,timing:timing.map(h=>({status:h.status,phases:h["server-timing"],attempts:h["x-voice-attempts"]}))},null,2));await page.screenshot({path:info.outputPath("real-readback.png")});
 });

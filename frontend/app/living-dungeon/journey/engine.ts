@@ -3,7 +3,7 @@ import { preparePlacement, applyPlacement, clearHeldPositions, respondToPlacedSo
 import { activeCompany, following, applyCompany, interruptCompany, companyRoute, applyCompanyPosition, advanceCompany, checkCompanyTravel, type MiloCompany, type CompanyPosition } from "./milo-company";
 import { applyItemAgreement, agreementDescription } from "./item-agreements";
 import { applyHelper, advanceHelper, interruptHelper, activeHelper, activeHold, holdingGate, maintainHold, helperStatus, type MiloTask } from "./milo-help";
-import { reportRules, prepareCourier, advanceReports, courierCanCloseGate, reportDescription, reportIntroduction, type ReportCourier } from "./report-delivery";
+import { reportRules, soundResponseRules, prepareCourier, advanceReports, courierCanCloseGate, reportDescription, reportIntroduction, type ReportCourier } from "./report-delivery";
 import type { RoomBeat } from "./room-events";
 import { contactRules, prepareContact, contactContext, CONTACT_GESTURES, type ContactMotion } from "./physical-contact";
 import { materialRules, prepareMaterials, completeMaterials, collectDetached, type MaterialStep } from "./material-reach";
@@ -34,7 +34,7 @@ export type Agreement = { id: string; condition: Condition; status: "active" | "
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point; company?: CompanyPosition };
-export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
+export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
 export type World = { company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
@@ -385,13 +385,13 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
     for (const t of here(result.world).filter(t => t.kind === "person")) if (t.place !== here(world).find(b => b.id === t.id)?.place && result.world.actors) delete result.world.actors[t.id];
     result.responses = [];
   }
-  // In a new creative sequence the report courier owns the Witness's bounded
-  // response route. Do not stage a full investigation and then move them back
-  // to the report's starting point. Historical non-sequence turns keep replay.
-  const courierResponds = requestedPlayer && world.room === 2 && reportRules(result.world) && (result.world.courier || result.world.reports.some(r => r.physical && r.status === "pending"));
+  // One courier route owns the Witness’s sound response in v10. The v9
+  // construction-only exception remains exactly as recorded for older turns.
+  const courierResponds = (requestedPlayer || soundResponseRules(world)) && world.room === 2 && reportRules(result.world) && (result.world.courier || result.world.reports.some(r => r.physical && r.status === "pending"));
   if (courierResponds && success && p.effects.some(e => e.kind === "sound" || e.kind === "trigger")) {
     // investigateSound's coarse zone is not a completed physical movement.
     result.world.things.find(t => t.id === "witness")!.place = world.things.find(t => t.id === "witness")!.place;
+    if(soundResponseRules(world)) for(let i=0;i<result.changes.length;i++) result.changes[i]=result.changes[i].replace("The Witness investigates there through your next attempt.","The Witness hears the sound.");
   }
   if (!courierResponds) respondToPlacedSound(world,result.world,p,success,result.responses ?? [],result.changes);
   retaliation(result.world, p, success, result.changes, result.responses);
@@ -401,7 +401,7 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
   sendReports(result.world, result.changes);
   if (reportRules(result.world) && result.world.courier) {
     result.reportBefore = clone(result.world);
-    result.reportBeats = advanceReports(world, result.world, result.changes, courierResponds && result.world.things.find(t => t.id === result.world.lastSound?.source)?.position ? result.world.lastSound?.source : undefined);
+    result.reportBeats = advanceReports(world, result.world, result.changes, courierResponds && (soundResponseRules(world) || result.world.things.find(t => t.id === result.world.lastSound?.source)?.position) ? result.world.lastSound?.source : undefined);
   }
   if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push("You and Milo pass Echo and reach the surface together. Your choices brought you here."); }
   maintainLivingLinks(result.world,result.changes);
@@ -457,8 +457,8 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    const fields = ["version", "runId", "entries", ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : [])];
-    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
+    const fields = ["version", "runId", "entries", ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : [])];
+    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
     if(s.archive && s.version<4)return null;
     const entries=[...(s.archive?expandArchive(s.archive):[]),...s.entries];
     if(entries.length>10000)return null;
@@ -467,6 +467,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if (s.version >= 7 && (!Number.isInteger(s.materialEntries) || s.materialEntries! < s.contactEntries! || s.materialEntries! > entries.length)) return null;
     if (s.version >= 8 && (!Number.isInteger(s.helperEntries) || s.helperEntries! < s.materialEntries! || s.helperEntries! > entries.length)) return null;
     if (s.version >= 9 && (!Number.isInteger(s.reportEntries) || s.reportEntries! < s.helperEntries! || s.reportEntries! > entries.length)) return null;
+    if (s.version >= 10 && (!Number.isInteger(s.soundEntries) || s.soundEntries! < s.reportEntries! || s.soundEntries! > entries.length)) return null;
     let w = s.version >= 4 ? beginLiving(initialWorld(s.runId)) : initialWorld(s.runId);
     for (const [index,e] of entries.entries()) {
       if (s.version >= 5 && index === s.legacyEntries) adoptCurrentRules(w);
@@ -474,6 +475,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
       if (s.version >= 7 && index === s.materialEntries) w.living!.rules = 7;
       if (s.version >= 8 && index === s.helperEntries) w.living!.rules = 8;
       if (s.version >= 9 && index === s.reportEntries) w.living!.rules = 9;
+      if (s.version >= 10 && index === s.soundEntries) w.living!.rules = 10;
       if (!e || typeof e !== "object") return null;
       if ("walk" in e) {
         if (s.version === 1 || !keys(e, "company" in e ? ["walk", "company"] : ["walk"]) || !validPoint(e.walk)) return null;
@@ -500,6 +502,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if (s.version >= 7 && s.materialEntries === entries.length) w.living!.rules = 7;
     if (s.version >= 8 && s.helperEntries === entries.length) w.living!.rules = 8;
     if (s.version >= 9 && s.reportEntries === entries.length) w.living!.rules = 9;
+    if (s.version >= 10 && s.soundEntries === entries.length) w.living!.rules = 10;
     return w;
   } catch { return null; }
 }
@@ -554,7 +557,7 @@ export function checkpointCompanyWalk(save: Save, feet: {player:Point;milo:Point
 function saveWalkPosition(save: Save, walked: World, target: Point): Save {
   // Only the final position matters between attempts; repeated taps cannot grow the journal.
   const entries = save.entries.slice();
-  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0, save.reportEntries ?? 0)) entries.pop();
+  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0, save.reportEntries ?? 0, save.soundEntries ?? 0)) entries.pop();
   const version = save.version >= 3 ? save.version : 2;
   const base = restoreSave({ ...save, version, entries });
   const origin = base && roomLayout(base).pointFor("player");
@@ -564,15 +567,15 @@ function saveWalkPosition(save: Save, walked: World, target: Point): Save {
   return next;
 }
 export const binding = (s: Save) => JSON.stringify(s); // Exact local snapshot, not an authentication claim.
-export function newLivingSave(): Save { return { version: 9, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
+export function newLivingSave(): Save { return { version: 10, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, soundEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
 /** Upgrade only the future. Raw historical saves still replay their original rules. */
 export function upgradeLivingSave(save: Save): Save {
-  if (save.version !== 4 && save.version !== 5 && save.version !== 6 && save.version !== 7 && save.version !== 8) return save;
+  if (save.version !== 4 && save.version !== 5 && save.version !== 6 && save.version !== 7 && save.version !== 8 && save.version !== 9) return save;
   const before = restoreSave(save);
   if (!before) throw new Error("This journey could not be read.");
   if (before.won || journeyLost(before)) return save;
   const boundary = save.entries.length + (save.archive?.events.length ?? 0);
-  const next: Save = { ...save, version: 9, legacyEntries: save.version >= 5 ? save.legacyEntries : boundary, contactEntries: save.version >= 6 ? save.contactEntries : boundary, materialEntries: save.version >= 7 ? save.materialEntries : boundary, helperEntries: save.version >= 8 ? save.helperEntries : boundary, reportEntries: boundary };
+  const next: Save = { ...save, version: 10, legacyEntries: save.version >= 5 ? save.legacyEntries : boundary, contactEntries: save.version >= 6 ? save.contactEntries : boundary, materialEntries: save.version >= 7 ? save.materialEntries : boundary, helperEntries: save.version >= 8 ? save.helperEntries : boundary, reportEntries: save.version >= 9 ? save.reportEntries : boundary, soundEntries: boundary };
   if (!restoreSave(next)) throw new Error("This journey could not continue safely.");
   return next;
 }

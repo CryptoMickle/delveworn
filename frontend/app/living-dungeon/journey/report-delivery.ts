@@ -6,6 +6,7 @@ import { floorDistance, floorPlace, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
 
 export type ReportCourier = { point: Point; phase: "queued" | "walking" | "ready" | "blocked" | "distracted" | "fighting" | "stopped" | "delivered" | "returning" | "watching"; message: string };
+export const soundResponseRules=(w:World)=>(w.living?.rules??0)>=10;
 export const reportRules=(w:World)=>(w.living?.rules??0)>=9;
 export const carriedReports=(w:World)=>w.reports.filter(r=>r.physical && r.status==="pending");
 const copy=<T,>(v:T):T=>structuredClone(v);
@@ -69,7 +70,8 @@ export function advanceReports(before:World,w:World,changes:string[],placedSound
   // Include the just-expired distraction: it promised the player this whole turn.
   if(guard.tags.includes("distracted")||witness(before).tags.includes("distracted")) {
     state("distracted",pending.length?"The Witness is distracted. The report is still undelivered.":"The Witness is distracted away from their post.");
-    if(w.room===2&&w.lastSound?.turn===w.turn){const route=contactRoute(archive(w),"witness",placedSound??w.lastSound.point??roomLayout(w).pointFor(w.lastSound.source),"object");if(route?.length)move(route,"The Witness follows the sound, carrying the undelivered report.");}
+    if(w.room===2&&w.lastSound?.turn===w.turn){const route=contactRoute(archive(w),"witness",placedSound??w.lastSound.point??roomLayout(w).pointFor(w.lastSound.source),"object");if(route?.length)move(route,soundResponseRules(w) && !pending.length ? "The Witness follows the sound away from their post." : "The Witness follows the sound, carrying the undelivered report.");
+      else if(route===null && soundResponseRules(w)) state("distracted","The Witness hears the sound but cannot reach it; the way is blocked."+(pending.length?" The report is still undelivered.":""));}
     return beats;
   }
   if(opponents(archive(w)).some(t=>t.id==="witness")){state("fighting","The Witness is fighting. The report cannot be delivered during the fight.");return beats;}

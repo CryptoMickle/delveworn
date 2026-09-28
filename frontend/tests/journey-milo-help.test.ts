@@ -25,8 +25,8 @@ test("v8 preserves all four rule boundaries and the last old walk through packin
   const old=structuredClone(history[0].save) as unknown as Save;
   for(let i=0;i<52;i++)old.entries.push({proposal:wait,roll:0});old.entries.push({walk:{left:12,top:83}});
   const packed=compactSave(old),before=restoreSave(packed)!,upgraded=upgradeLivingSave(packed);
-  assert.equal(upgraded.helperEntries,53);assert.equal(upgraded.materialEntries,0);assert.equal(upgraded.version,9);
-  assert.deepEqual(restoreSave(upgraded),{...before,living:{...before.living!,rules:9}});
+  assert.equal(upgraded.helperEntries,53);assert.equal(upgraded.materialEntries,0);assert.equal(upgraded.version,10);
+  assert.deepEqual(restoreSave(upgraded),{...before,living:{...before.living!,rules:10}});
   assert.deepEqual(restoreSave(compactSave(upgraded)),restoreSave(upgraded));
   const walked=walkingSave(upgraded,{left:15,top:85});assert.equal(walked.entries.length,packed.entries.length+1);
   for(const helperEntries of [undefined,-1,.3,999])assert.equal(restoreSave({...upgraded,helperEntries}),null);

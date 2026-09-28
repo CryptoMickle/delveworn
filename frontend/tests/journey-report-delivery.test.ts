@@ -21,10 +21,10 @@ const phase=(w:World)=>w.courier?.phase;
 const queued=()=>tick(restoreSave(holdSave(true))!,ignite);
 function ready(w:World){for(let i=0;i<12&&w.courier?.phase!=="ready";i++)w=tick(w);assert.equal(w.courier?.phase,"ready");return w;}
 for(const f of historical)test(`v8 reports remain exact: ${f.name}`,()=>{const w=restoreSave(f.save);assert.ok(w);assert.equal(createHash("sha256").update(JSON.stringify(w)).digest("hex"),f.worldHash);});
-test("v9 upgrades only future reports and preserves every archived boundary",()=>{
+test("current upgrades only future reports and preserves every archived boundary",()=>{
  const old=structuredClone(historical.find(f=>f.name==="pending-fire")!.save)as unknown as Save,raw=JSON.stringify(old),before=restoreSave(old)!,next=upgradeLivingSave(old);
- assert.equal(next.version,9);assert.equal(next.reportEntries,old.entries.length);assert.equal(next.helperEntries,old.helperEntries);assert.equal(JSON.stringify(old),raw);
- assert.deepEqual(restoreSave(next),{...before,living:{...before.living!,rules:9}});
+ assert.equal(next.version,10);assert.equal(next.reportEntries,old.entries.length);assert.equal(next.helperEntries,old.helperEntries);assert.equal(JSON.stringify(old),raw);
+ assert.deepEqual(restoreSave(next),{...before,living:{...before.living!,rules:10}});
  assert.notEqual(actionBinding(next),actionBinding({...next,reportEntries:0}));
  assert.match(reportDescription(restoreSave(next)!,"conduit")!,/already in transit/);assert.match(reportStatus(before,before.reports[0]),/In transit/);
  addHoldStep(next,wait);const sent=addHoldStep(next,wait);assert.equal(sent.reports[0].status,"sent");assert.equal(sent.courier,undefined);

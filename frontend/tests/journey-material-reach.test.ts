@@ -28,8 +28,8 @@ test("upgrading keeps material boundaries, including packed v6 history and its l
   old.entries.push({ walk: { left: 18, top: 84 } });
   const packed = compactSave(old), before = restoreSave(packed)!;
   const upgraded = upgradeLivingSave(packed);
-  assert.equal(upgraded.version, 9); assert.equal(upgraded.materialEntries, 53); assert.equal(upgraded.contactEntries, 0);
-  assert.deepEqual(restoreSave(upgraded), { ...before, living: { ...before.living!, rules: 9 } });
+  assert.equal(upgraded.version, 10); assert.equal(upgraded.materialEntries, 53); assert.equal(upgraded.contactEntries, 0);
+  assert.deepEqual(restoreSave(upgraded), { ...before, living: { ...before.living!, rules:10 } });
   const walked = walkingSave(upgraded, { left: 12, top: 83 });
   assert.equal(walked.entries.length, packed.entries.length + 1);
   for (const materialEntries of [-1, 99999, .2, undefined]) assert.equal(restoreSave({ ...upgraded, materialEntries }), null);
