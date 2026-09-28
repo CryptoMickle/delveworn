@@ -367,3 +367,14 @@
 .npcMotive{clear:both;border-top:1px solid #73835f50;margin-top:12px;padding-top:4px;overflow-wrap:anywhere}
 .npcOffer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid #73835f50;color:#dce5c9}
 .page .npcOffer button{margin:0;min-height:44px;padding:8px 12px;font-size:.9rem}
+
+/* Keep the latest reply within reach without adding another card below the room.
+   The dock's ResizeObserver reserves its actual height, including larger text. */
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){
+ .page .actionDock>.dockOutcome{flex:0 0 100%;margin:0;padding:7px 10px;min-height:44px;white-space:normal;text-align:left;font-size:.78rem}
+ .dockOutcome>b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;font-size:.62rem;letter-spacing:.04em}
+ .dockOutcome>b>small{font-size:.65rem;font-weight:400;letter-spacing:0;color:#d3deb6}
+ .page .dockOutcome>span{-webkit-line-clamp:2;margin-top:3px;line-height:1.35}
+ .tillyConversation[data-open]{bottom:calc(var(--action-dock-height,82px) + 8px)}
+ .voiceBody{max-height:calc(100dvh - var(--action-dock-height,82px) - 28px)}
+}
