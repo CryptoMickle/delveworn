@@ -29,10 +29,13 @@ test("coalescing tiny network packets preserves every sample and one ordered aud
  assert.deepEqual(Float32Array.from(blocks.flatMap(b=>Array.from(b.pcm))),pcm(48031));
  for(let i=1;i<blocks.length;i++)assert.equal(blocks[i].when,blocks[i-1].when+blocks[i-1].pcm.length/VOICE_SAMPLE_RATE/VOICE_PITCH_RATE);
 });
-test("questions and answers retain chronological order even when narration has higher priority",()=>{
+test("speech omits speaker labels while preserving dialogue, names within lines and chronological order",()=>{
  const lines=['You: “Gary, are you hungry?”','Gary: “Yes. Very hungry.”','You: “Would cheese help?”','Gary: “Cheese would help.”'];
- assert.equal(spokenOutcome(["You talked.",...lines]),lines.join(" "));
- assert.equal(spokenOutcome(["It worked.",lines[0],lines[1],"Brass bell → your satchel."]),`It worked. ${lines[0]} ${lines[1]} Brass bell is now in your satchel.`);
+ assert.equal(spokenOutcome(["You talked.",...lines]),"Gary, are you hungry? Yes. Very hungry. Would cheese help? Cheese would help.");
+ for (const name of ["You","Gary","Milo Wrongturn","Quartermaster Kevin","The Witness","Echo"]) {
+  assert.equal(spokenOutcome([`${name}: “Ask Gary: is the gate open?”`]),"Ask Gary: is the gate open?");
+ }
+ assert.equal(spokenOutcome(["It worked.",lines[0],lines[1],"Brass bell → your satchel."]),"It worked. Gary, are you hungry? Yes. Very hungry. Brass bell is now in your satchel.");
 });
 test("a shortened reply retains the actual rescue without moving later dialogue ahead of earlier dialogue",()=>{
  const text=spokenOutcome(["It worked.","You promise Gary: "+"A long promise. ".repeat(30),'Gary: “Agreed.”',"Milo is free.",'Milo: “Thank you!”']);

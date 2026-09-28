@@ -8,6 +8,9 @@ export function spokenClarification(world: World, proposal: Proposal): string {
 }
 
 function naturalOutcome(line: string): string {
+  // The journal keeps speaker labels; speech reads just the actual line.
+  const dialogue = /^[^:\r\n]+: “([\s\S]*)”$/.exec(line);
+  if (dialogue) return dialogue[1];
   const places: Record<string, string> = { "your satchel": "in your satchel", entry: "at the entrance", table: "at the worktable", gate: "at the gate", gary: "with Gary", kevin: "with Kevin", witness: "with the Witness", echo: "with Echo", milo: "with Milo" };
   const moved = /^(.+) → (your satchel|entry|table|gate|gary|kevin|witness|echo|milo)\.$/.exec(line);
   if (moved) return `${moved[1]} is now ${places[moved[2]]}.`;

@@ -21,6 +21,7 @@ async function setup(page:Page,realSpeech=false){
  },{main:SAVE_KEY,realSpeech});
  await page.route("**/api/living-dungeon/journey",route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;return route.fulfill({json:{source:"ai",proposal:proposal([effect({target:"player",text:"Gary, are you hungry?"}),effect({target:"gary",text:"Yes. Very hungry."}),effect({target:"player",text:"Would cheese help?"}),effect({target:"gary",text:"Cheese would help."})]),requestId:b.requestId,runId:w.runId,revision:w.turn}});});
  await page.goto("/living-dungeon/learn");await compose(page,"Ask Gary about his hunger, then offer him cheese.");await finishAction(page);await page.getByRole("button",{name:"Speak with Tilly",exact:true}).click();await bubble(page).getByRole("button",{name:"Listen",exact:true}).click();await expect.poll(async()=>(await metrics(page)).texts.length).toBe(1);
+ expect((await metrics(page)).texts[0]).not.toMatch(/(?:^|\s)(?:You|Gary):/);
 }
 test("spoken dialogue keeps question, answer and follow-up in the room's actual order",async({page})=>{
  await setup(page);const text=(await metrics(page)).texts[0];
