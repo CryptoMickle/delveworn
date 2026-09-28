@@ -1,0 +1,20 @@
+[WebServer] (node:93314) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:93315) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:93317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:93318) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload (4.0s)
+(node:93357) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [android-chromium] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload (3.7s)
+(node:93380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload (4.5s)
+
+  3 passed (16.8s)

@@ -1,0 +1,4319 @@
+{
+  "save": {
+    "version": 13,
+    "scenario": "journey-alcove-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want an overview only; no action yet.",
+          "assumption": "Gary guards Milo, his key, and the closed exit gate.",
+          "reason": "You could bargain with cheese, ask Gary for terms, distract him, take the key, or fight. Milo must be freed before you travel.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary holds the key and blocks the gate. Ask his terms, trade your cheese, distract him to take the key, or fight; then unlock Milo before leaving."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate.",
+          "assumption": "Gary accepts because this preserves his control and gets his key returned.",
+          "reason": "The key is loaned only long enough to unlock Milo, and must be returned before you leave this room.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key",
+            "spare-gary"
+          ],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before you leave, and keep your hands off me. Free Milo, then we have a deal."
+            }
+          ]
+        },
+        "roll": 99,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want a factual recap only, with no new action.",
+          "assumption": "The failed attempt was your proposed deal sequence.",
+          "reason": "It began by taking Gary’s key before he had accepted terms, so it failed. Milo stayed bound and the gate stayed shut; Gary never spoke or agreed.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "You tried to take Gary’s key before securing his consent, so nothing else happened. Ask his terms or offer a formal deal first; cheese-for-key is another option."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Trade your wrapped cheese to Gary for his iron key.",
+          "assumption": "Gary is hungry enough to consider a direct food barter.",
+          "reason": "The cheese goes to Gary before he hands over the key.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "cheese",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Fine. Cheese for the key—but I’m still watching that gate."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      }
+    ]
+  },
+  "conversation": {
+    "selected": null,
+    "turns": []
+  },
+  "results": [
+    {
+      "text": "Tilly, what's going on here, and how could I get Milo out? Don't do anything yet.",
+      "roll": 0,
+      "ms": 5265,
+      "serverTiming": "journey;dur=4808",
+      "reply": {
+        "revision": 0,
+        "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+        "requestId": "0e138ce4-a979-4308-a7af-a1fbc9be0663",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want an overview only; no action yet.",
+          "assumption": "Gary guards Milo, his key, and the closed exit gate.",
+          "reason": "You could bargain with cheese, ask Gary for terms, distract him, take the key, or fight. Milo must be freed before you travel.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary holds the key and blocks the gate. Ask his terms, trade your cheese, distract him to take the key, or fight; then unlock Milo before leaving."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "check": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "Tilly: “Gary holds the key and blocks the gate. Ask his terms, trade your cheese, distract him to take the key, or fight; then unlock Milo before leaving.”"
+        ],
+        "failureChanges": [
+          "Tilly: “Gary holds the key and blocks the gate. Ask his terms, trade your cheese, distract him to take the key, or fight; then unlock Milo before leaving.”"
+        ],
+        "chance": 100
+      },
+      "outcome": {
+        "world": {
+          "room": 0,
+          "visited": [
+            0
+          ],
+          "reports": [],
+          "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+          "turn": 0,
+          "alert": 0,
+          "things": [
+            {
+              "id": "water-jug",
+              "name": "Water jug",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "water": 2,
+              "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here.",
+              "room": 0
+            },
+            {
+              "id": "player",
+              "name": "You",
+              "kind": "person",
+              "place": "entry",
+              "tags": [],
+              "description": "An adventurer with a satchel. No teleportation or creation magic.",
+              "room": "party"
+            },
+            {
+              "id": "gary",
+              "name": "Gary",
+              "kind": "person",
+              "place": "gate",
+              "tags": [],
+              "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.",
+              "room": 0
+            },
+            {
+              "id": "milo",
+              "name": "Milo Wrongturn",
+              "kind": "person",
+              "place": "gate",
+              "tags": [
+                "bound"
+              ],
+              "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+              "room": "party"
+            },
+            {
+              "id": "key",
+              "name": "Iron key",
+              "kind": "object",
+              "place": "gary",
+              "tags": [
+                "metal",
+                "portable",
+                "tool"
+              ],
+              "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+              "room": 0
+            },
+            {
+              "id": "door",
+              "name": "Exit gate",
+              "kind": "object",
+              "place": "gate",
+              "tags": [
+                "wooden"
+              ],
+              "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+              "room": 0
+            },
+            {
+              "id": "rope",
+              "name": "Coil of rope",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "flexible",
+                "portable"
+              ],
+              "description": "Strong rope. Can tie, pull or form part of a construction.",
+              "room": 0
+            },
+            {
+              "id": "cloth",
+              "name": "Old cloak",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping.",
+              "room": 0
+            },
+            {
+              "id": "planks",
+              "name": "Loose planks",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Several rough boards. Can become a ramp, screen, lever or other small construction.",
+              "room": 0
+            },
+            {
+              "id": "bell",
+              "name": "Brass bell",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "description": "A small handbell with a loud clapper.",
+              "room": 0
+            },
+            {
+              "id": "cheese",
+              "name": "Wrapped cheese",
+              "kind": "object",
+              "place": "player",
+              "tags": [
+                "edible",
+                "portable"
+              ],
+              "description": "Your lunch. Gary has missed his.",
+              "room": "party"
+            },
+            {
+              "id": "chalk",
+              "name": "Chalk",
+              "kind": "object",
+              "place": "player",
+              "tags": [
+                "portable",
+                "tool"
+              ],
+              "description": "Enough chalk to write a message or draw a convincing mark.",
+              "room": "party"
+            },
+            {
+              "id": "torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "An accessible flame. Fire is dangerous, not a source of free magic.",
+              "room": 0
+            },
+            {
+              "id": "stores-door",
+              "name": "Onward door",
+              "kind": "object",
+              "place": "gate",
+              "room": 1,
+              "tags": [
+                "wooden",
+                "broken"
+              ],
+              "description": "The loading ramp beyond this gate has collapsed. Repair it with boards and a carried metal tool, or rig a flexible safety line and attempt the climb. Kevin has spare materials."
+            },
+            {
+              "id": "stores-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 1,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "archive-door",
+              "name": "Onward door",
+              "kind": "object",
+              "place": "gate",
+              "room": 2,
+              "tags": [
+                "wooden"
+              ],
+              "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+            },
+            {
+              "id": "archive-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "echo-door",
+              "name": "Final gate",
+              "kind": "object",
+              "place": "gate",
+              "room": 3,
+              "tags": [
+                "wooden"
+              ],
+              "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+            },
+            {
+              "id": "echo-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 3,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "kevin",
+              "name": "Quartermaster Kevin",
+              "kind": "person",
+              "place": "table",
+              "room": 1,
+              "tags": [
+                "friendly"
+              ],
+              "description": "A practical quartermaster with an alarming stocktaking system. He will offer his spare supplies to help Milo, but cannot create replacements."
+            },
+            {
+              "id": "hammer",
+              "name": "Kevin’s spare hammer",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "tool",
+                "portable"
+              ],
+              "description": "A sturdy spare hammer. Kevin is willing to give it to you. Useful for leverage, striking and construction."
+            },
+            {
+              "id": "canvas",
+              "name": "Spare canvas",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "One piece of durable canvas, available from Kevin. It can cover, muffle or become part of a construction."
+            },
+            {
+              "id": "stores-water",
+              "name": "Kevin’s water jug",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "water": 2,
+              "description": "Kevin's one spare jug. Two measures; no refill."
+            },
+            {
+              "id": "witness",
+              "name": "The Witness",
+              "kind": "person",
+              "place": "gate",
+              "room": 2,
+              "tags": [],
+              "description": "A meticulous scribe who reports visible fire, construction, restraint and theft to Echo. Can be distracted, persuaded or restrained. Friendly witnesses stop reporting; delivered reports cannot be recalled."
+            },
+            {
+              "id": "conduit",
+              "name": "Report conduit",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "metal",
+                "open"
+              ],
+              "description": "Visible reports are queued for two further turns. Close its shutter or break it with a suitable tool to stop pending and future reports. This cannot erase reports Echo already received."
+            },
+            {
+              "id": "archive-boards",
+              "name": "Archive shelving boards",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Loose wooden boards. Useful building material, and flammable."
+            },
+            {
+              "id": "echo",
+              "name": "Echo",
+              "kind": "person",
+              "place": "gate",
+              "room": 3,
+              "tags": [],
+              "description": "The dungeon’s final guardian. Echo adapts only to reports actually delivered. Can be engaged in dialogue, deceived, distracted or overcome by a plausible risky attempt. Never an automatic victory from a wish."
+            },
+            {
+              "id": "stores-boards",
+              "name": "Spare ramp boards",
+              "kind": "object",
+              "room": 1,
+              "place": "table",
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Stout spare boards. With Kevin’s hammer they can repair the loading ramp, or become a screen or brace."
+            },
+            {
+              "id": "supply-hatch",
+              "name": "Supply hatch",
+              "kind": "object",
+              "place": "gate",
+              "room": 1,
+              "tags": [
+                "metal"
+              ],
+              "description": "A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."
+            },
+            {
+              "id": "alcove-return",
+              "name": "Hatch to Kevin’s stores",
+              "kind": "object",
+              "place": "gate",
+              "room": 5,
+              "tags": [
+                "metal"
+              ],
+              "description": "The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."
+            },
+            {
+              "id": "supply-key",
+              "name": "Supply key",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "description": "Kevin’s key to the supply hatch, not Gary’s key. Kevin is willing to lend it; a return promise still matters. It is not used up when you unlock the hatch."
+            },
+            {
+              "id": "alcove-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady wall flame. Water or wet cloth can extinguish it."
+            },
+            {
+              "id": "spare-cord",
+              "name": "Coil of spare cord",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "flexible",
+                "portable"
+              ],
+              "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+            },
+            {
+              "id": "spare-fabric",
+              "name": "Folded spare fabric",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "One piece of spare cloth, free to take. It can muffle, cover, or join a construction. Soak it before using it on a flame."
+            },
+            {
+              "id": "spare-slats",
+              "name": "Bundle of spare slats",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "One bundle of wooden slats, free to take. Useful for a screen, support or improvised lever. Consumed materials do not grow back when you revisit."
+            }
+          ],
+          "memories": [],
+          "won": false,
+          "agreements": [],
+          "garyTrust": 0,
+          "garyPermission": false,
+          "attachments": [],
+          "lastSound": null,
+          "living": {
+            "suspicion": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "notes": [],
+            "facts": [],
+            "links": [],
+            "functions": {},
+            "debts": [],
+            "trust": {},
+            "rested": false,
+            "opening": null,
+            "rules": 11
+          },
+          "scenario": "journey-alcove-v1"
+        },
+        "changes": [
+          "Tilly: “Gary holds the key and blocks the gate. Ask his terms, trade your cheese, distract him to take the key, or fight; then unlock Milo before leaving.”"
+        ],
+        "approaches": [],
+        "preparations": [],
+        "completion": [],
+        "success": true
+      }
+    },
+    {
+      "text": "I want to keep Gary happy. Suggest one deal I can offer him. Just explain.",
+      "roll": 0,
+      "ms": 3116,
+      "serverTiming": "journey;dur=2735",
+      "reply": {
+        "revision": 0,
+        "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+        "requestId": "5836fe65-222c-4be2-bec7-acec1a569f4d",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "clarify",
+          "understanding": "You want advice only, not to make an offer yet.",
+          "assumption": "Gary wants control and his belongings returned.",
+          "reason": "Offer to return his iron key before leaving, promise not to bind him, and ask him to let you free Milo and use the gate.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": []
+        },
+        "message": ""
+      },
+      "check": {
+        "ok": false,
+        "reason": "Tilly needs a clearer attempt first.",
+        "changes": [],
+        "failureChanges": [],
+        "chance": 0
+      },
+      "outcome": null
+    },
+    {
+      "text": "Okay, do that.",
+      "roll": 99,
+      "ms": 8322,
+      "serverTiming": "journey;dur=8045",
+      "reply": {
+        "revision": 0,
+        "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+        "requestId": "98808c91-dc61-43fb-bedf-e2b0a46b847e",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate.",
+          "assumption": "Gary accepts because this preserves his control and gets his key returned.",
+          "reason": "The key is loaned only long enough to unlock Milo, and must be returned before you leave this room.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key",
+            "spare-gary"
+          ],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before you leave, and keep your hands off me. Free Milo, then we have a deal."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "check": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You promise Gary: Return Gary’s key intact before leaving the Watch Room.",
+          "You promise Gary: Do not tie Gary up during this expedition.",
+          "In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help.",
+          "Iron key → your satchel.",
+          "Milo Wrongturn: no longer bound.",
+          "Exit gate: now open.",
+          "Gary: “Return my key before you leave, and keep your hands off me. Free Milo, then we have a deal.”"
+        ],
+        "failureChanges": [
+          "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain.",
+          "Tilly spots a hesitation. Your next risky attempt here has a better opening."
+        ],
+        "chance": 80
+      },
+      "outcome": {
+        "world": {
+          "room": 0,
+          "visited": [
+            0
+          ],
+          "reports": [],
+          "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+          "turn": 1,
+          "alert": 1,
+          "things": [
+            {
+              "id": "water-jug",
+              "name": "Water jug",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "water": 2,
+              "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here.",
+              "room": 0
+            },
+            {
+              "id": "player",
+              "name": "You",
+              "kind": "person",
+              "place": "entry",
+              "tags": [],
+              "description": "An adventurer with a satchel. No teleportation or creation magic.",
+              "room": "party"
+            },
+            {
+              "id": "gary",
+              "name": "Gary",
+              "kind": "person",
+              "place": "gate",
+              "tags": [],
+              "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.",
+              "room": 0
+            },
+            {
+              "id": "milo",
+              "name": "Milo Wrongturn",
+              "kind": "person",
+              "place": "gate",
+              "tags": [
+                "bound"
+              ],
+              "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+              "room": "party"
+            },
+            {
+              "id": "key",
+              "name": "Iron key",
+              "kind": "object",
+              "place": "gary",
+              "tags": [
+                "metal",
+                "portable",
+                "tool"
+              ],
+              "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+              "room": 0
+            },
+            {
+              "id": "door",
+              "name": "Exit gate",
+              "kind": "object",
+              "place": "gate",
+              "tags": [
+                "wooden"
+              ],
+              "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+              "room": 0
+            },
+            {
+              "id": "rope",
+              "name": "Coil of rope",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "flexible",
+                "portable"
+              ],
+              "description": "Strong rope. Can tie, pull or form part of a construction.",
+              "room": 0
+            },
+            {
+              "id": "cloth",
+              "name": "Old cloak",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping.",
+              "room": 0
+            },
+            {
+              "id": "planks",
+              "name": "Loose planks",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Several rough boards. Can become a ramp, screen, lever or other small construction.",
+              "room": 0
+            },
+            {
+              "id": "bell",
+              "name": "Brass bell",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "description": "A small handbell with a loud clapper.",
+              "room": 0
+            },
+            {
+              "id": "cheese",
+              "name": "Wrapped cheese",
+              "kind": "object",
+              "place": "player",
+              "tags": [
+                "edible",
+                "portable"
+              ],
+              "description": "Your lunch. Gary has missed his.",
+              "room": "party"
+            },
+            {
+              "id": "chalk",
+              "name": "Chalk",
+              "kind": "object",
+              "place": "player",
+              "tags": [
+                "portable",
+                "tool"
+              ],
+              "description": "Enough chalk to write a message or draw a convincing mark.",
+              "room": "party"
+            },
+            {
+              "id": "torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "An accessible flame. Fire is dangerous, not a source of free magic.",
+              "room": 0
+            },
+            {
+              "id": "stores-door",
+              "name": "Onward door",
+              "kind": "object",
+              "place": "gate",
+              "room": 1,
+              "tags": [
+                "wooden",
+                "broken"
+              ],
+              "description": "The loading ramp beyond this gate has collapsed. Repair it with boards and a carried metal tool, or rig a flexible safety line and attempt the climb. Kevin has spare materials."
+            },
+            {
+              "id": "stores-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 1,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "archive-door",
+              "name": "Onward door",
+              "kind": "object",
+              "place": "gate",
+              "room": 2,
+              "tags": [
+                "wooden"
+              ],
+              "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+            },
+            {
+              "id": "archive-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "echo-door",
+              "name": "Final gate",
+              "kind": "object",
+              "place": "gate",
+              "room": 3,
+              "tags": [
+                "wooden"
+              ],
+              "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+            },
+            {
+              "id": "echo-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 3,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "kevin",
+              "name": "Quartermaster Kevin",
+              "kind": "person",
+              "place": "table",
+              "room": 1,
+              "tags": [
+                "friendly"
+              ],
+              "description": "A practical quartermaster with an alarming stocktaking system. He will offer his spare supplies to help Milo, but cannot create replacements."
+            },
+            {
+              "id": "hammer",
+              "name": "Kevin’s spare hammer",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "tool",
+                "portable"
+              ],
+              "description": "A sturdy spare hammer. Kevin is willing to give it to you. Useful for leverage, striking and construction."
+            },
+            {
+              "id": "canvas",
+              "name": "Spare canvas",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "One piece of durable canvas, available from Kevin. It can cover, muffle or become part of a construction."
+            },
+            {
+              "id": "stores-water",
+              "name": "Kevin’s water jug",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "water": 2,
+              "description": "Kevin's one spare jug. Two measures; no refill."
+            },
+            {
+              "id": "witness",
+              "name": "The Witness",
+              "kind": "person",
+              "place": "gate",
+              "room": 2,
+              "tags": [],
+              "description": "A meticulous scribe who reports visible fire, construction, restraint and theft to Echo. Can be distracted, persuaded or restrained. Friendly witnesses stop reporting; delivered reports cannot be recalled."
+            },
+            {
+              "id": "conduit",
+              "name": "Report conduit",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "metal",
+                "open"
+              ],
+              "description": "Visible reports are queued for two further turns. Close its shutter or break it with a suitable tool to stop pending and future reports. This cannot erase reports Echo already received."
+            },
+            {
+              "id": "archive-boards",
+              "name": "Archive shelving boards",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Loose wooden boards. Useful building material, and flammable."
+            },
+            {
+              "id": "echo",
+              "name": "Echo",
+              "kind": "person",
+              "place": "gate",
+              "room": 3,
+              "tags": [],
+              "description": "The dungeon’s final guardian. Echo adapts only to reports actually delivered. Can be engaged in dialogue, deceived, distracted or overcome by a plausible risky attempt. Never an automatic victory from a wish."
+            },
+            {
+              "id": "stores-boards",
+              "name": "Spare ramp boards",
+              "kind": "object",
+              "room": 1,
+              "place": "table",
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Stout spare boards. With Kevin’s hammer they can repair the loading ramp, or become a screen or brace."
+            },
+            {
+              "id": "supply-hatch",
+              "name": "Supply hatch",
+              "kind": "object",
+              "place": "gate",
+              "room": 1,
+              "tags": [
+                "metal"
+              ],
+              "description": "A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."
+            },
+            {
+              "id": "alcove-return",
+              "name": "Hatch to Kevin’s stores",
+              "kind": "object",
+              "place": "gate",
+              "room": 5,
+              "tags": [
+                "metal"
+              ],
+              "description": "The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."
+            },
+            {
+              "id": "supply-key",
+              "name": "Supply key",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "description": "Kevin’s key to the supply hatch, not Gary’s key. Kevin is willing to lend it; a return promise still matters. It is not used up when you unlock the hatch."
+            },
+            {
+              "id": "alcove-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady wall flame. Water or wet cloth can extinguish it."
+            },
+            {
+              "id": "spare-cord",
+              "name": "Coil of spare cord",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "flexible",
+                "portable"
+              ],
+              "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+            },
+            {
+              "id": "spare-fabric",
+              "name": "Folded spare fabric",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "One piece of spare cloth, free to take. It can muffle, cover, or join a construction. Soak it before using it on a flame."
+            },
+            {
+              "id": "spare-slats",
+              "name": "Bundle of spare slats",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "One bundle of wooden slats, free to take. Useful for a screen, support or improvised lever. Consumed materials do not grow back when you revisit."
+            }
+          ],
+          "memories": [
+            "Turn 1, The Watch Room. Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate. Partly completed or interrupted. This step fails. Suspicion rises here; time still passes. Earlier completed steps remain. Tilly spots a hesitation. Your next risky attempt here has a better opening."
+          ],
+          "won": false,
+          "agreements": [],
+          "garyTrust": 0,
+          "garyPermission": false,
+          "attachments": [],
+          "lastSound": null,
+          "living": {
+            "suspicion": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "notes": [],
+            "facts": [],
+            "links": [],
+            "functions": {},
+            "debts": [],
+            "trust": {},
+            "rested": false,
+            "opening": "gary",
+            "rules": 11
+          },
+          "scenario": "journey-alcove-v1",
+          "actors": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        "changes": [
+          "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain.",
+          "Tilly spots a hesitation. Your next risky attempt here has a better opening."
+        ],
+        "success": false,
+        "segments": [
+          {
+            "before": {
+              "room": 0,
+              "visited": [
+                0
+              ],
+              "reports": [],
+              "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+              "turn": 0,
+              "alert": 0,
+              "things": [
+                {
+                  "id": "water-jug",
+                  "name": "Water jug",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "metal",
+                    "portable"
+                  ],
+                  "water": 2,
+                  "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here.",
+                  "room": 0
+                },
+                {
+                  "id": "player",
+                  "name": "You",
+                  "kind": "person",
+                  "place": "entry",
+                  "tags": [],
+                  "description": "An adventurer with a satchel. No teleportation or creation magic.",
+                  "room": "party"
+                },
+                {
+                  "id": "gary",
+                  "name": "Gary",
+                  "kind": "person",
+                  "place": "gate",
+                  "tags": [],
+                  "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.",
+                  "room": 0
+                },
+                {
+                  "id": "milo",
+                  "name": "Milo Wrongturn",
+                  "kind": "person",
+                  "place": "gate",
+                  "tags": [
+                    "bound"
+                  ],
+                  "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+                  "room": "party"
+                },
+                {
+                  "id": "key",
+                  "name": "Iron key",
+                  "kind": "object",
+                  "place": "gary",
+                  "tags": [
+                    "metal",
+                    "portable",
+                    "tool"
+                  ],
+                  "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+                  "room": 0
+                },
+                {
+                  "id": "door",
+                  "name": "Exit gate",
+                  "kind": "object",
+                  "place": "gate",
+                  "tags": [
+                    "wooden"
+                  ],
+                  "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+                  "room": 0
+                },
+                {
+                  "id": "rope",
+                  "name": "Coil of rope",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "Strong rope. Can tie, pull or form part of a construction.",
+                  "room": 0
+                },
+                {
+                  "id": "cloth",
+                  "name": "Old cloak",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "cloth",
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping.",
+                  "room": 0
+                },
+                {
+                  "id": "planks",
+                  "name": "Loose planks",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "wooden",
+                    "portable"
+                  ],
+                  "description": "Several rough boards. Can become a ramp, screen, lever or other small construction.",
+                  "room": 0
+                },
+                {
+                  "id": "bell",
+                  "name": "Brass bell",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "metal",
+                    "portable"
+                  ],
+                  "description": "A small handbell with a loud clapper.",
+                  "room": 0
+                },
+                {
+                  "id": "cheese",
+                  "name": "Wrapped cheese",
+                  "kind": "object",
+                  "place": "player",
+                  "tags": [
+                    "edible",
+                    "portable"
+                  ],
+                  "description": "Your lunch. Gary has missed his.",
+                  "room": "party"
+                },
+                {
+                  "id": "chalk",
+                  "name": "Chalk",
+                  "kind": "object",
+                  "place": "player",
+                  "tags": [
+                    "portable",
+                    "tool"
+                  ],
+                  "description": "Enough chalk to write a message or draw a convincing mark.",
+                  "room": "party"
+                },
+                {
+                  "id": "torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "An accessible flame. Fire is dangerous, not a source of free magic.",
+                  "room": 0
+                },
+                {
+                  "id": "stores-door",
+                  "name": "Onward door",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 1,
+                  "tags": [
+                    "wooden",
+                    "broken"
+                  ],
+                  "description": "The loading ramp beyond this gate has collapsed. Repair it with boards and a carried metal tool, or rig a flexible safety line and attempt the climb. Kevin has spare materials."
+                },
+                {
+                  "id": "stores-torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 1,
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "A steady flame. Extinguishing it darkens this room."
+                },
+                {
+                  "id": "archive-door",
+                  "name": "Onward door",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 2,
+                  "tags": [
+                    "wooden"
+                  ],
+                  "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+                },
+                {
+                  "id": "archive-torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 2,
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "A steady flame. Extinguishing it darkens this room."
+                },
+                {
+                  "id": "echo-door",
+                  "name": "Final gate",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 3,
+                  "tags": [
+                    "wooden"
+                  ],
+                  "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+                },
+                {
+                  "id": "echo-torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 3,
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "A steady flame. Extinguishing it darkens this room."
+                },
+                {
+                  "id": "kevin",
+                  "name": "Quartermaster Kevin",
+                  "kind": "person",
+                  "place": "table",
+                  "room": 1,
+                  "tags": [
+                    "friendly"
+                  ],
+                  "description": "A practical quartermaster with an alarming stocktaking system. He will offer his spare supplies to help Milo, but cannot create replacements."
+                },
+                {
+                  "id": "hammer",
+                  "name": "Kevin’s spare hammer",
+                  "kind": "object",
+                  "place": "kevin",
+                  "room": 1,
+                  "tags": [
+                    "metal",
+                    "tool",
+                    "portable"
+                  ],
+                  "description": "A sturdy spare hammer. Kevin is willing to give it to you. Useful for leverage, striking and construction."
+                },
+                {
+                  "id": "canvas",
+                  "name": "Spare canvas",
+                  "kind": "object",
+                  "place": "kevin",
+                  "room": 1,
+                  "tags": [
+                    "cloth",
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "One piece of durable canvas, available from Kevin. It can cover, muffle or become part of a construction."
+                },
+                {
+                  "id": "stores-water",
+                  "name": "Kevin’s water jug",
+                  "kind": "object",
+                  "place": "kevin",
+                  "room": 1,
+                  "tags": [
+                    "metal",
+                    "portable"
+                  ],
+                  "water": 2,
+                  "description": "Kevin's one spare jug. Two measures; no refill."
+                },
+                {
+                  "id": "witness",
+                  "name": "The Witness",
+                  "kind": "person",
+                  "place": "gate",
+                  "room": 2,
+                  "tags": [],
+                  "description": "A meticulous scribe who reports visible fire, construction, restraint and theft to Echo. Can be distracted, persuaded or restrained. Friendly witnesses stop reporting; delivered reports cannot be recalled."
+                },
+                {
+                  "id": "conduit",
+                  "name": "Report conduit",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 2,
+                  "tags": [
+                    "metal",
+                    "open"
+                  ],
+                  "description": "Visible reports are queued for two further turns. Close its shutter or break it with a suitable tool to stop pending and future reports. This cannot erase reports Echo already received."
+                },
+                {
+                  "id": "archive-boards",
+                  "name": "Archive shelving boards",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 2,
+                  "tags": [
+                    "wooden",
+                    "portable"
+                  ],
+                  "description": "Loose wooden boards. Useful building material, and flammable."
+                },
+                {
+                  "id": "echo",
+                  "name": "Echo",
+                  "kind": "person",
+                  "place": "gate",
+                  "room": 3,
+                  "tags": [],
+                  "description": "The dungeon’s final guardian. Echo adapts only to reports actually delivered. Can be engaged in dialogue, deceived, distracted or overcome by a plausible risky attempt. Never an automatic victory from a wish."
+                },
+                {
+                  "id": "stores-boards",
+                  "name": "Spare ramp boards",
+                  "kind": "object",
+                  "room": 1,
+                  "place": "table",
+                  "tags": [
+                    "wooden",
+                    "portable"
+                  ],
+                  "description": "Stout spare boards. With Kevin’s hammer they can repair the loading ramp, or become a screen or brace."
+                },
+                {
+                  "id": "supply-hatch",
+                  "name": "Supply hatch",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 1,
+                  "tags": [
+                    "metal"
+                  ],
+                  "description": "A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."
+                },
+                {
+                  "id": "alcove-return",
+                  "name": "Hatch to Kevin’s stores",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 5,
+                  "tags": [
+                    "metal"
+                  ],
+                  "description": "The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."
+                },
+                {
+                  "id": "supply-key",
+                  "name": "Supply key",
+                  "kind": "object",
+                  "place": "kevin",
+                  "room": 1,
+                  "tags": [
+                    "metal",
+                    "portable"
+                  ],
+                  "description": "Kevin’s key to the supply hatch, not Gary’s key. Kevin is willing to lend it; a return promise still matters. It is not used up when you unlock the hatch."
+                },
+                {
+                  "id": "alcove-torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 5,
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "A steady wall flame. Water or wet cloth can extinguish it."
+                },
+                {
+                  "id": "spare-cord",
+                  "name": "Coil of spare cord",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 5,
+                  "tags": [
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+                },
+                {
+                  "id": "spare-fabric",
+                  "name": "Folded spare fabric",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 5,
+                  "tags": [
+                    "cloth",
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "One piece of spare cloth, free to take. It can muffle, cover, or join a construction. Soak it before using it on a flame."
+                },
+                {
+                  "id": "spare-slats",
+                  "name": "Bundle of spare slats",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 5,
+                  "tags": [
+                    "wooden",
+                    "portable"
+                  ],
+                  "description": "One bundle of wooden slats, free to take. Useful for a screen, support or improvised lever. Consumed materials do not grow back when you revisit."
+                }
+              ],
+              "memories": [],
+              "won": false,
+              "agreements": [],
+              "garyTrust": 0,
+              "garyPermission": false,
+              "attachments": [],
+              "lastSound": null,
+              "living": {
+                "suspicion": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "notes": [],
+                "facts": [],
+                "links": [],
+                "functions": {},
+                "debts": [],
+                "trust": {},
+                "rested": false,
+                "opening": null,
+                "rules": 11
+              },
+              "scenario": "journey-alcove-v1",
+              "actors": {
+                "player": {
+                  "left": 20,
+                  "top": 82
+                },
+                "gary": {
+                  "left": 70,
+                  "top": 52
+                },
+                "milo": {
+                  "left": 64,
+                  "top": 79
+                }
+              }
+            },
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate.",
+              "assumption": "Gary accepts because this preserves his control and gets his key returned.",
+              "reason": "The key is loaned only long enough to unlock Milo, and must be returned before you leave this room.",
+              "risk": "uncertain",
+              "agreements": [
+                "return-key",
+                "spare-gary"
+              ],
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "result": {
+              "world": {
+                "room": 0,
+                "visited": [
+                  0
+                ],
+                "reports": [],
+                "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+                "turn": 1,
+                "alert": 1,
+                "things": [
+                  {
+                    "id": "water-jug",
+                    "name": "Water jug",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "metal",
+                      "portable"
+                    ],
+                    "water": 2,
+                    "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here.",
+                    "room": 0
+                  },
+                  {
+                    "id": "player",
+                    "name": "You",
+                    "kind": "person",
+                    "place": "entry",
+                    "tags": [],
+                    "description": "An adventurer with a satchel. No teleportation or creation magic.",
+                    "room": "party"
+                  },
+                  {
+                    "id": "gary",
+                    "name": "Gary",
+                    "kind": "person",
+                    "place": "gate",
+                    "tags": [],
+                    "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.",
+                    "room": 0
+                  },
+                  {
+                    "id": "milo",
+                    "name": "Milo Wrongturn",
+                    "kind": "person",
+                    "place": "gate",
+                    "tags": [
+                      "bound"
+                    ],
+                    "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+                    "room": "party"
+                  },
+                  {
+                    "id": "key",
+                    "name": "Iron key",
+                    "kind": "object",
+                    "place": "gary",
+                    "tags": [
+                      "metal",
+                      "portable",
+                      "tool"
+                    ],
+                    "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+                    "room": 0
+                  },
+                  {
+                    "id": "door",
+                    "name": "Exit gate",
+                    "kind": "object",
+                    "place": "gate",
+                    "tags": [
+                      "wooden"
+                    ],
+                    "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+                    "room": 0
+                  },
+                  {
+                    "id": "rope",
+                    "name": "Coil of rope",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "Strong rope. Can tie, pull or form part of a construction.",
+                    "room": 0
+                  },
+                  {
+                    "id": "cloth",
+                    "name": "Old cloak",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "cloth",
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping.",
+                    "room": 0
+                  },
+                  {
+                    "id": "planks",
+                    "name": "Loose planks",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "wooden",
+                      "portable"
+                    ],
+                    "description": "Several rough boards. Can become a ramp, screen, lever or other small construction.",
+                    "room": 0
+                  },
+                  {
+                    "id": "bell",
+                    "name": "Brass bell",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "metal",
+                      "portable"
+                    ],
+                    "description": "A small handbell with a loud clapper.",
+                    "room": 0
+                  },
+                  {
+                    "id": "cheese",
+                    "name": "Wrapped cheese",
+                    "kind": "object",
+                    "place": "player",
+                    "tags": [
+                      "edible",
+                      "portable"
+                    ],
+                    "description": "Your lunch. Gary has missed his.",
+                    "room": "party"
+                  },
+                  {
+                    "id": "chalk",
+                    "name": "Chalk",
+                    "kind": "object",
+                    "place": "player",
+                    "tags": [
+                      "portable",
+                      "tool"
+                    ],
+                    "description": "Enough chalk to write a message or draw a convincing mark.",
+                    "room": "party"
+                  },
+                  {
+                    "id": "torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "An accessible flame. Fire is dangerous, not a source of free magic.",
+                    "room": 0
+                  },
+                  {
+                    "id": "stores-door",
+                    "name": "Onward door",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 1,
+                    "tags": [
+                      "wooden",
+                      "broken"
+                    ],
+                    "description": "The loading ramp beyond this gate has collapsed. Repair it with boards and a carried metal tool, or rig a flexible safety line and attempt the climb. Kevin has spare materials."
+                  },
+                  {
+                    "id": "stores-torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 1,
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "A steady flame. Extinguishing it darkens this room."
+                  },
+                  {
+                    "id": "archive-door",
+                    "name": "Onward door",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 2,
+                    "tags": [
+                      "wooden"
+                    ],
+                    "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+                  },
+                  {
+                    "id": "archive-torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 2,
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "A steady flame. Extinguishing it darkens this room."
+                  },
+                  {
+                    "id": "echo-door",
+                    "name": "Final gate",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 3,
+                    "tags": [
+                      "wooden"
+                    ],
+                    "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+                  },
+                  {
+                    "id": "echo-torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 3,
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "A steady flame. Extinguishing it darkens this room."
+                  },
+                  {
+                    "id": "kevin",
+                    "name": "Quartermaster Kevin",
+                    "kind": "person",
+                    "place": "table",
+                    "room": 1,
+                    "tags": [
+                      "friendly"
+                    ],
+                    "description": "A practical quartermaster with an alarming stocktaking system. He will offer his spare supplies to help Milo, but cannot create replacements."
+                  },
+                  {
+                    "id": "hammer",
+                    "name": "Kevin’s spare hammer",
+                    "kind": "object",
+                    "place": "kevin",
+                    "room": 1,
+                    "tags": [
+                      "metal",
+                      "tool",
+                      "portable"
+                    ],
+                    "description": "A sturdy spare hammer. Kevin is willing to give it to you. Useful for leverage, striking and construction."
+                  },
+                  {
+                    "id": "canvas",
+                    "name": "Spare canvas",
+                    "kind": "object",
+                    "place": "kevin",
+                    "room": 1,
+                    "tags": [
+                      "cloth",
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "One piece of durable canvas, available from Kevin. It can cover, muffle or become part of a construction."
+                  },
+                  {
+                    "id": "stores-water",
+                    "name": "Kevin’s water jug",
+                    "kind": "object",
+                    "place": "kevin",
+                    "room": 1,
+                    "tags": [
+                      "metal",
+                      "portable"
+                    ],
+                    "water": 2,
+                    "description": "Kevin's one spare jug. Two measures; no refill."
+                  },
+                  {
+                    "id": "witness",
+                    "name": "The Witness",
+                    "kind": "person",
+                    "place": "gate",
+                    "room": 2,
+                    "tags": [],
+                    "description": "A meticulous scribe who reports visible fire, construction, restraint and theft to Echo. Can be distracted, persuaded or restrained. Friendly witnesses stop reporting; delivered reports cannot be recalled."
+                  },
+                  {
+                    "id": "conduit",
+                    "name": "Report conduit",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 2,
+                    "tags": [
+                      "metal",
+                      "open"
+                    ],
+                    "description": "Visible reports are queued for two further turns. Close its shutter or break it with a suitable tool to stop pending and future reports. This cannot erase reports Echo already received."
+                  },
+                  {
+                    "id": "archive-boards",
+                    "name": "Archive shelving boards",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 2,
+                    "tags": [
+                      "wooden",
+                      "portable"
+                    ],
+                    "description": "Loose wooden boards. Useful building material, and flammable."
+                  },
+                  {
+                    "id": "echo",
+                    "name": "Echo",
+                    "kind": "person",
+                    "place": "gate",
+                    "room": 3,
+                    "tags": [],
+                    "description": "The dungeon’s final guardian. Echo adapts only to reports actually delivered. Can be engaged in dialogue, deceived, distracted or overcome by a plausible risky attempt. Never an automatic victory from a wish."
+                  },
+                  {
+                    "id": "stores-boards",
+                    "name": "Spare ramp boards",
+                    "kind": "object",
+                    "room": 1,
+                    "place": "table",
+                    "tags": [
+                      "wooden",
+                      "portable"
+                    ],
+                    "description": "Stout spare boards. With Kevin’s hammer they can repair the loading ramp, or become a screen or brace."
+                  },
+                  {
+                    "id": "supply-hatch",
+                    "name": "Supply hatch",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 1,
+                    "tags": [
+                      "metal"
+                    ],
+                    "description": "A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."
+                  },
+                  {
+                    "id": "alcove-return",
+                    "name": "Hatch to Kevin’s stores",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 5,
+                    "tags": [
+                      "metal"
+                    ],
+                    "description": "The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."
+                  },
+                  {
+                    "id": "supply-key",
+                    "name": "Supply key",
+                    "kind": "object",
+                    "place": "kevin",
+                    "room": 1,
+                    "tags": [
+                      "metal",
+                      "portable"
+                    ],
+                    "description": "Kevin’s key to the supply hatch, not Gary’s key. Kevin is willing to lend it; a return promise still matters. It is not used up when you unlock the hatch."
+                  },
+                  {
+                    "id": "alcove-torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 5,
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "A steady wall flame. Water or wet cloth can extinguish it."
+                  },
+                  {
+                    "id": "spare-cord",
+                    "name": "Coil of spare cord",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 5,
+                    "tags": [
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+                  },
+                  {
+                    "id": "spare-fabric",
+                    "name": "Folded spare fabric",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 5,
+                    "tags": [
+                      "cloth",
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "One piece of spare cloth, free to take. It can muffle, cover, or join a construction. Soak it before using it on a flame."
+                  },
+                  {
+                    "id": "spare-slats",
+                    "name": "Bundle of spare slats",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 5,
+                    "tags": [
+                      "wooden",
+                      "portable"
+                    ],
+                    "description": "One bundle of wooden slats, free to take. Useful for a screen, support or improvised lever. Consumed materials do not grow back when you revisit."
+                  }
+                ],
+                "memories": [
+                  "Turn 1, The Watch Room. Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate. Partly completed or interrupted. This step fails. Suspicion rises here; time still passes. Earlier completed steps remain. Tilly spots a hesitation. Your next risky attempt here has a better opening."
+                ],
+                "won": false,
+                "agreements": [],
+                "garyTrust": 0,
+                "garyPermission": false,
+                "attachments": [],
+                "lastSound": null,
+                "living": {
+                  "suspicion": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "notes": [],
+                  "facts": [],
+                  "links": [],
+                  "functions": {},
+                  "debts": [],
+                  "trust": {},
+                  "rested": false,
+                  "opening": "gary",
+                  "rules": 11
+                },
+                "scenario": "journey-alcove-v1",
+                "actors": {
+                  "player": {
+                    "left": 58.91344560986456,
+                    "top": 58.88485935289517
+                  },
+                  "gary": {
+                    "left": 70,
+                    "top": 52
+                  },
+                  "milo": {
+                    "left": 64,
+                    "top": 79
+                  }
+                }
+              },
+              "changes": [
+                "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain.",
+                "Tilly spots a hesitation. Your next risky attempt here has a better opening."
+              ],
+              "approaches": [
+                {
+                  "actor": "player",
+                  "route": [
+                    {
+                      "left": 20,
+                      "top": 82
+                    },
+                    {
+                      "left": 58.91344560986456,
+                      "top": 58.88485935289517
+                    }
+                  ],
+                  "focus": {
+                    "left": 70,
+                    "top": 52
+                  }
+                }
+              ],
+              "preparations": [],
+              "responses": [],
+              "success": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "text": "That didn't work. What actually happened, and what can I change? Don't act yet.",
+      "roll": 0,
+      "ms": 5727,
+      "serverTiming": "journey;dur=5327",
+      "reply": {
+        "revision": 1,
+        "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+        "requestId": "27dcd022-65ea-4a9b-bebb-b79f4547dea7",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want a factual recap only, with no new action.",
+          "assumption": "The failed attempt was your proposed deal sequence.",
+          "reason": "It began by taking Gary’s key before he had accepted terms, so it failed. Milo stayed bound and the gate stayed shut; Gary never spoke or agreed.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "You tried to take Gary’s key before securing his consent, so nothing else happened. Ask his terms or offer a formal deal first; cheese-for-key is another option."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "check": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "Tilly: “You tried to take Gary’s key before securing his consent, so nothing else happened. Ask his terms or offer a formal deal first; cheese-for-key is another option.”"
+        ],
+        "failureChanges": [
+          "Tilly: “You tried to take Gary’s key before securing his consent, so nothing else happened. Ask his terms or offer a formal deal first; cheese-for-key is another option.”"
+        ],
+        "chance": 100
+      },
+      "outcome": {
+        "world": {
+          "room": 0,
+          "visited": [
+            0
+          ],
+          "reports": [],
+          "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+          "turn": 1,
+          "alert": 1,
+          "things": [
+            {
+              "id": "water-jug",
+              "name": "Water jug",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "water": 2,
+              "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here.",
+              "room": 0
+            },
+            {
+              "id": "player",
+              "name": "You",
+              "kind": "person",
+              "place": "entry",
+              "tags": [],
+              "description": "An adventurer with a satchel. No teleportation or creation magic.",
+              "room": "party"
+            },
+            {
+              "id": "gary",
+              "name": "Gary",
+              "kind": "person",
+              "place": "gate",
+              "tags": [],
+              "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.",
+              "room": 0
+            },
+            {
+              "id": "milo",
+              "name": "Milo Wrongturn",
+              "kind": "person",
+              "place": "gate",
+              "tags": [
+                "bound"
+              ],
+              "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+              "room": "party"
+            },
+            {
+              "id": "key",
+              "name": "Iron key",
+              "kind": "object",
+              "place": "gary",
+              "tags": [
+                "metal",
+                "portable",
+                "tool"
+              ],
+              "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+              "room": 0
+            },
+            {
+              "id": "door",
+              "name": "Exit gate",
+              "kind": "object",
+              "place": "gate",
+              "tags": [
+                "wooden"
+              ],
+              "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+              "room": 0
+            },
+            {
+              "id": "rope",
+              "name": "Coil of rope",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "flexible",
+                "portable"
+              ],
+              "description": "Strong rope. Can tie, pull or form part of a construction.",
+              "room": 0
+            },
+            {
+              "id": "cloth",
+              "name": "Old cloak",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping.",
+              "room": 0
+            },
+            {
+              "id": "planks",
+              "name": "Loose planks",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Several rough boards. Can become a ramp, screen, lever or other small construction.",
+              "room": 0
+            },
+            {
+              "id": "bell",
+              "name": "Brass bell",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "description": "A small handbell with a loud clapper.",
+              "room": 0
+            },
+            {
+              "id": "cheese",
+              "name": "Wrapped cheese",
+              "kind": "object",
+              "place": "player",
+              "tags": [
+                "edible",
+                "portable"
+              ],
+              "description": "Your lunch. Gary has missed his.",
+              "room": "party"
+            },
+            {
+              "id": "chalk",
+              "name": "Chalk",
+              "kind": "object",
+              "place": "player",
+              "tags": [
+                "portable",
+                "tool"
+              ],
+              "description": "Enough chalk to write a message or draw a convincing mark.",
+              "room": "party"
+            },
+            {
+              "id": "torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "An accessible flame. Fire is dangerous, not a source of free magic.",
+              "room": 0
+            },
+            {
+              "id": "stores-door",
+              "name": "Onward door",
+              "kind": "object",
+              "place": "gate",
+              "room": 1,
+              "tags": [
+                "wooden",
+                "broken"
+              ],
+              "description": "The loading ramp beyond this gate has collapsed. Repair it with boards and a carried metal tool, or rig a flexible safety line and attempt the climb. Kevin has spare materials."
+            },
+            {
+              "id": "stores-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 1,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "archive-door",
+              "name": "Onward door",
+              "kind": "object",
+              "place": "gate",
+              "room": 2,
+              "tags": [
+                "wooden"
+              ],
+              "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+            },
+            {
+              "id": "archive-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "echo-door",
+              "name": "Final gate",
+              "kind": "object",
+              "place": "gate",
+              "room": 3,
+              "tags": [
+                "wooden"
+              ],
+              "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+            },
+            {
+              "id": "echo-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 3,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "kevin",
+              "name": "Quartermaster Kevin",
+              "kind": "person",
+              "place": "table",
+              "room": 1,
+              "tags": [
+                "friendly"
+              ],
+              "description": "A practical quartermaster with an alarming stocktaking system. He will offer his spare supplies to help Milo, but cannot create replacements."
+            },
+            {
+              "id": "hammer",
+              "name": "Kevin’s spare hammer",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "tool",
+                "portable"
+              ],
+              "description": "A sturdy spare hammer. Kevin is willing to give it to you. Useful for leverage, striking and construction."
+            },
+            {
+              "id": "canvas",
+              "name": "Spare canvas",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "One piece of durable canvas, available from Kevin. It can cover, muffle or become part of a construction."
+            },
+            {
+              "id": "stores-water",
+              "name": "Kevin’s water jug",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "water": 2,
+              "description": "Kevin's one spare jug. Two measures; no refill."
+            },
+            {
+              "id": "witness",
+              "name": "The Witness",
+              "kind": "person",
+              "place": "gate",
+              "room": 2,
+              "tags": [],
+              "description": "A meticulous scribe who reports visible fire, construction, restraint and theft to Echo. Can be distracted, persuaded or restrained. Friendly witnesses stop reporting; delivered reports cannot be recalled."
+            },
+            {
+              "id": "conduit",
+              "name": "Report conduit",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "metal",
+                "open"
+              ],
+              "description": "Visible reports are queued for two further turns. Close its shutter or break it with a suitable tool to stop pending and future reports. This cannot erase reports Echo already received."
+            },
+            {
+              "id": "archive-boards",
+              "name": "Archive shelving boards",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Loose wooden boards. Useful building material, and flammable."
+            },
+            {
+              "id": "echo",
+              "name": "Echo",
+              "kind": "person",
+              "place": "gate",
+              "room": 3,
+              "tags": [],
+              "description": "The dungeon’s final guardian. Echo adapts only to reports actually delivered. Can be engaged in dialogue, deceived, distracted or overcome by a plausible risky attempt. Never an automatic victory from a wish."
+            },
+            {
+              "id": "stores-boards",
+              "name": "Spare ramp boards",
+              "kind": "object",
+              "room": 1,
+              "place": "table",
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Stout spare boards. With Kevin’s hammer they can repair the loading ramp, or become a screen or brace."
+            },
+            {
+              "id": "supply-hatch",
+              "name": "Supply hatch",
+              "kind": "object",
+              "place": "gate",
+              "room": 1,
+              "tags": [
+                "metal"
+              ],
+              "description": "A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."
+            },
+            {
+              "id": "alcove-return",
+              "name": "Hatch to Kevin’s stores",
+              "kind": "object",
+              "place": "gate",
+              "room": 5,
+              "tags": [
+                "metal"
+              ],
+              "description": "The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."
+            },
+            {
+              "id": "supply-key",
+              "name": "Supply key",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "description": "Kevin’s key to the supply hatch, not Gary’s key. Kevin is willing to lend it; a return promise still matters. It is not used up when you unlock the hatch."
+            },
+            {
+              "id": "alcove-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady wall flame. Water or wet cloth can extinguish it."
+            },
+            {
+              "id": "spare-cord",
+              "name": "Coil of spare cord",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "flexible",
+                "portable"
+              ],
+              "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+            },
+            {
+              "id": "spare-fabric",
+              "name": "Folded spare fabric",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "One piece of spare cloth, free to take. It can muffle, cover, or join a construction. Soak it before using it on a flame."
+            },
+            {
+              "id": "spare-slats",
+              "name": "Bundle of spare slats",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "One bundle of wooden slats, free to take. Useful for a screen, support or improvised lever. Consumed materials do not grow back when you revisit."
+            }
+          ],
+          "memories": [
+            "Turn 1, The Watch Room. Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate. Partly completed or interrupted. This step fails. Suspicion rises here; time still passes. Earlier completed steps remain. Tilly spots a hesitation. Your next risky attempt here has a better opening."
+          ],
+          "won": false,
+          "agreements": [],
+          "garyTrust": 0,
+          "garyPermission": false,
+          "attachments": [],
+          "lastSound": null,
+          "living": {
+            "suspicion": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "notes": [],
+            "facts": [],
+            "links": [],
+            "functions": {},
+            "debts": [],
+            "trust": {},
+            "rested": false,
+            "opening": "gary",
+            "rules": 11
+          },
+          "scenario": "journey-alcove-v1",
+          "actors": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        "changes": [
+          "Tilly: “You tried to take Gary’s key before securing his consent, so nothing else happened. Ask his terms or offer a formal deal first; cheese-for-key is another option.”"
+        ],
+        "approaches": [],
+        "preparations": [],
+        "completion": [],
+        "success": true
+      }
+    },
+    {
+      "text": "Let me try another way. I'll give Gary my cheese in exchange for his key.",
+      "roll": 0,
+      "ms": 4289,
+      "serverTiming": "journey;dur=3955",
+      "reply": {
+        "revision": 1,
+        "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+        "requestId": "a2780332-3102-4279-8ee5-26562b25b7b4",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Trade your wrapped cheese to Gary for his iron key.",
+          "assumption": "Gary is hungry enough to consider a direct food barter.",
+          "reason": "The cheese goes to Gary before he hands over the key.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "cheese",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Fine. Cheese for the key—but I’m still watching that gate."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "check": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "Wrapped cheese → gary.",
+          "The remaining plan stops: Taking from an unwilling, attentive owner is a bold attempt."
+        ],
+        "failureChanges": [
+          "Wrapped cheese → gary.",
+          "The remaining plan stops: Taking from an unwilling, attentive owner is a bold attempt."
+        ],
+        "chance": 85
+      },
+      "outcome": {
+        "world": {
+          "room": 0,
+          "visited": [
+            0
+          ],
+          "reports": [],
+          "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+          "turn": 2,
+          "alert": 1,
+          "things": [
+            {
+              "id": "water-jug",
+              "name": "Water jug",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "water": 2,
+              "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here.",
+              "room": 0
+            },
+            {
+              "id": "player",
+              "name": "You",
+              "kind": "person",
+              "place": "entry",
+              "tags": [],
+              "description": "An adventurer with a satchel. No teleportation or creation magic.",
+              "room": "party"
+            },
+            {
+              "id": "gary",
+              "name": "Gary",
+              "kind": "person",
+              "place": "gate",
+              "tags": [],
+              "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.",
+              "room": 0
+            },
+            {
+              "id": "milo",
+              "name": "Milo Wrongturn",
+              "kind": "person",
+              "place": "gate",
+              "tags": [
+                "bound"
+              ],
+              "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+              "room": "party"
+            },
+            {
+              "id": "key",
+              "name": "Iron key",
+              "kind": "object",
+              "place": "gary",
+              "tags": [
+                "metal",
+                "portable",
+                "tool"
+              ],
+              "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+              "room": 0
+            },
+            {
+              "id": "door",
+              "name": "Exit gate",
+              "kind": "object",
+              "place": "gate",
+              "tags": [
+                "wooden"
+              ],
+              "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+              "room": 0
+            },
+            {
+              "id": "rope",
+              "name": "Coil of rope",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "flexible",
+                "portable"
+              ],
+              "description": "Strong rope. Can tie, pull or form part of a construction.",
+              "room": 0
+            },
+            {
+              "id": "cloth",
+              "name": "Old cloak",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping.",
+              "room": 0
+            },
+            {
+              "id": "planks",
+              "name": "Loose planks",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Several rough boards. Can become a ramp, screen, lever or other small construction.",
+              "room": 0
+            },
+            {
+              "id": "bell",
+              "name": "Brass bell",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "description": "A small handbell with a loud clapper.",
+              "room": 0
+            },
+            {
+              "id": "cheese",
+              "name": "Wrapped cheese",
+              "kind": "object",
+              "place": "gary",
+              "tags": [
+                "edible",
+                "portable"
+              ],
+              "description": "Your lunch. Gary has missed his.",
+              "room": 0
+            },
+            {
+              "id": "chalk",
+              "name": "Chalk",
+              "kind": "object",
+              "place": "player",
+              "tags": [
+                "portable",
+                "tool"
+              ],
+              "description": "Enough chalk to write a message or draw a convincing mark.",
+              "room": "party"
+            },
+            {
+              "id": "torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "An accessible flame. Fire is dangerous, not a source of free magic.",
+              "room": 0
+            },
+            {
+              "id": "stores-door",
+              "name": "Onward door",
+              "kind": "object",
+              "place": "gate",
+              "room": 1,
+              "tags": [
+                "wooden",
+                "broken"
+              ],
+              "description": "The loading ramp beyond this gate has collapsed. Repair it with boards and a carried metal tool, or rig a flexible safety line and attempt the climb. Kevin has spare materials."
+            },
+            {
+              "id": "stores-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 1,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "archive-door",
+              "name": "Onward door",
+              "kind": "object",
+              "place": "gate",
+              "room": 2,
+              "tags": [
+                "wooden"
+              ],
+              "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+            },
+            {
+              "id": "archive-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "echo-door",
+              "name": "Final gate",
+              "kind": "object",
+              "place": "gate",
+              "room": 3,
+              "tags": [
+                "wooden"
+              ],
+              "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+            },
+            {
+              "id": "echo-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 3,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady flame. Extinguishing it darkens this room."
+            },
+            {
+              "id": "kevin",
+              "name": "Quartermaster Kevin",
+              "kind": "person",
+              "place": "table",
+              "room": 1,
+              "tags": [
+                "friendly"
+              ],
+              "description": "A practical quartermaster with an alarming stocktaking system. He will offer his spare supplies to help Milo, but cannot create replacements."
+            },
+            {
+              "id": "hammer",
+              "name": "Kevin’s spare hammer",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "tool",
+                "portable"
+              ],
+              "description": "A sturdy spare hammer. Kevin is willing to give it to you. Useful for leverage, striking and construction."
+            },
+            {
+              "id": "canvas",
+              "name": "Spare canvas",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "One piece of durable canvas, available from Kevin. It can cover, muffle or become part of a construction."
+            },
+            {
+              "id": "stores-water",
+              "name": "Kevin’s water jug",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "water": 2,
+              "description": "Kevin's one spare jug. Two measures; no refill."
+            },
+            {
+              "id": "witness",
+              "name": "The Witness",
+              "kind": "person",
+              "place": "gate",
+              "room": 2,
+              "tags": [],
+              "description": "A meticulous scribe who reports visible fire, construction, restraint and theft to Echo. Can be distracted, persuaded or restrained. Friendly witnesses stop reporting; delivered reports cannot be recalled."
+            },
+            {
+              "id": "conduit",
+              "name": "Report conduit",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "metal",
+                "open"
+              ],
+              "description": "Visible reports are queued for two further turns. Close its shutter or break it with a suitable tool to stop pending and future reports. This cannot erase reports Echo already received."
+            },
+            {
+              "id": "archive-boards",
+              "name": "Archive shelving boards",
+              "kind": "object",
+              "place": "table",
+              "room": 2,
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Loose wooden boards. Useful building material, and flammable."
+            },
+            {
+              "id": "echo",
+              "name": "Echo",
+              "kind": "person",
+              "place": "gate",
+              "room": 3,
+              "tags": [],
+              "description": "The dungeon’s final guardian. Echo adapts only to reports actually delivered. Can be engaged in dialogue, deceived, distracted or overcome by a plausible risky attempt. Never an automatic victory from a wish."
+            },
+            {
+              "id": "stores-boards",
+              "name": "Spare ramp boards",
+              "kind": "object",
+              "room": 1,
+              "place": "table",
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "Stout spare boards. With Kevin’s hammer they can repair the loading ramp, or become a screen or brace."
+            },
+            {
+              "id": "supply-hatch",
+              "name": "Supply hatch",
+              "kind": "object",
+              "place": "gate",
+              "room": 1,
+              "tags": [
+                "metal"
+              ],
+              "description": "A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."
+            },
+            {
+              "id": "alcove-return",
+              "name": "Hatch to Kevin’s stores",
+              "kind": "object",
+              "place": "gate",
+              "room": 5,
+              "tags": [
+                "metal"
+              ],
+              "description": "The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."
+            },
+            {
+              "id": "supply-key",
+              "name": "Supply key",
+              "kind": "object",
+              "place": "kevin",
+              "room": 1,
+              "tags": [
+                "metal",
+                "portable"
+              ],
+              "description": "Kevin’s key to the supply hatch, not Gary’s key. Kevin is willing to lend it; a return promise still matters. It is not used up when you unlock the hatch."
+            },
+            {
+              "id": "alcove-torch",
+              "name": "Wall torch",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "wooden",
+                "burning"
+              ],
+              "description": "A steady wall flame. Water or wet cloth can extinguish it."
+            },
+            {
+              "id": "spare-cord",
+              "name": "Coil of spare cord",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "flexible",
+                "portable"
+              ],
+              "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+            },
+            {
+              "id": "spare-fabric",
+              "name": "Folded spare fabric",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "cloth",
+                "flexible",
+                "portable"
+              ],
+              "description": "One piece of spare cloth, free to take. It can muffle, cover, or join a construction. Soak it before using it on a flame."
+            },
+            {
+              "id": "spare-slats",
+              "name": "Bundle of spare slats",
+              "kind": "object",
+              "place": "table",
+              "room": 5,
+              "tags": [
+                "wooden",
+                "portable"
+              ],
+              "description": "One bundle of wooden slats, free to take. Useful for a screen, support or improvised lever. Consumed materials do not grow back when you revisit."
+            }
+          ],
+          "memories": [
+            "Turn 1, The Watch Room. Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate. Partly completed or interrupted. This step fails. Suspicion rises here; time still passes. Earlier completed steps remain. Tilly spots a hesitation. Your next risky attempt here has a better opening.",
+            "Turn 2, The Watch Room. Trade your wrapped cheese to Gary for his iron key. Partly completed or interrupted. Wrapped cheese → gary. The remaining plan stops: Taking from an unwilling, attentive owner is a bold attempt."
+          ],
+          "won": false,
+          "agreements": [],
+          "garyTrust": 0,
+          "garyPermission": false,
+          "attachments": [],
+          "lastSound": null,
+          "living": {
+            "suspicion": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "notes": [],
+            "facts": [
+              "Turn 2: Wrapped cheese → gary."
+            ],
+            "links": [],
+            "functions": {},
+            "debts": [],
+            "trust": {},
+            "rested": false,
+            "opening": null,
+            "rules": 11
+          },
+          "scenario": "journey-alcove-v1",
+          "actors": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        "changes": [
+          "Wrapped cheese → gary.",
+          "The remaining plan stops: Taking from an unwilling, attentive owner is a bold attempt."
+        ],
+        "success": false,
+        "segments": [
+          {
+            "before": {
+              "room": 0,
+              "visited": [
+                0
+              ],
+              "reports": [],
+              "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+              "turn": 1,
+              "alert": 1,
+              "things": [
+                {
+                  "id": "water-jug",
+                  "name": "Water jug",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "metal",
+                    "portable"
+                  ],
+                  "water": 2,
+                  "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here.",
+                  "room": 0
+                },
+                {
+                  "id": "player",
+                  "name": "You",
+                  "kind": "person",
+                  "place": "entry",
+                  "tags": [],
+                  "description": "An adventurer with a satchel. No teleportation or creation magic.",
+                  "room": "party"
+                },
+                {
+                  "id": "gary",
+                  "name": "Gary",
+                  "kind": "person",
+                  "place": "gate",
+                  "tags": [],
+                  "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.",
+                  "room": 0
+                },
+                {
+                  "id": "milo",
+                  "name": "Milo Wrongturn",
+                  "kind": "person",
+                  "place": "gate",
+                  "tags": [
+                    "bound"
+                  ],
+                  "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+                  "room": "party"
+                },
+                {
+                  "id": "key",
+                  "name": "Iron key",
+                  "kind": "object",
+                  "place": "gary",
+                  "tags": [
+                    "metal",
+                    "portable",
+                    "tool"
+                  ],
+                  "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+                  "room": 0
+                },
+                {
+                  "id": "door",
+                  "name": "Exit gate",
+                  "kind": "object",
+                  "place": "gate",
+                  "tags": [
+                    "wooden"
+                  ],
+                  "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+                  "room": 0
+                },
+                {
+                  "id": "rope",
+                  "name": "Coil of rope",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "Strong rope. Can tie, pull or form part of a construction.",
+                  "room": 0
+                },
+                {
+                  "id": "cloth",
+                  "name": "Old cloak",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "cloth",
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping.",
+                  "room": 0
+                },
+                {
+                  "id": "planks",
+                  "name": "Loose planks",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "wooden",
+                    "portable"
+                  ],
+                  "description": "Several rough boards. Can become a ramp, screen, lever or other small construction.",
+                  "room": 0
+                },
+                {
+                  "id": "bell",
+                  "name": "Brass bell",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "metal",
+                    "portable"
+                  ],
+                  "description": "A small handbell with a loud clapper.",
+                  "room": 0
+                },
+                {
+                  "id": "cheese",
+                  "name": "Wrapped cheese",
+                  "kind": "object",
+                  "place": "player",
+                  "tags": [
+                    "edible",
+                    "portable"
+                  ],
+                  "description": "Your lunch. Gary has missed his.",
+                  "room": "party"
+                },
+                {
+                  "id": "chalk",
+                  "name": "Chalk",
+                  "kind": "object",
+                  "place": "player",
+                  "tags": [
+                    "portable",
+                    "tool"
+                  ],
+                  "description": "Enough chalk to write a message or draw a convincing mark.",
+                  "room": "party"
+                },
+                {
+                  "id": "torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "An accessible flame. Fire is dangerous, not a source of free magic.",
+                  "room": 0
+                },
+                {
+                  "id": "stores-door",
+                  "name": "Onward door",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 1,
+                  "tags": [
+                    "wooden",
+                    "broken"
+                  ],
+                  "description": "The loading ramp beyond this gate has collapsed. Repair it with boards and a carried metal tool, or rig a flexible safety line and attempt the climb. Kevin has spare materials."
+                },
+                {
+                  "id": "stores-torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 1,
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "A steady flame. Extinguishing it darkens this room."
+                },
+                {
+                  "id": "archive-door",
+                  "name": "Onward door",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 2,
+                  "tags": [
+                    "wooden"
+                  ],
+                  "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+                },
+                {
+                  "id": "archive-torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 2,
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "A steady flame. Extinguishing it darkens this room."
+                },
+                {
+                  "id": "echo-door",
+                  "name": "Final gate",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 3,
+                  "tags": [
+                    "wooden"
+                  ],
+                  "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+                },
+                {
+                  "id": "echo-torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 3,
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "A steady flame. Extinguishing it darkens this room."
+                },
+                {
+                  "id": "kevin",
+                  "name": "Quartermaster Kevin",
+                  "kind": "person",
+                  "place": "table",
+                  "room": 1,
+                  "tags": [
+                    "friendly"
+                  ],
+                  "description": "A practical quartermaster with an alarming stocktaking system. He will offer his spare supplies to help Milo, but cannot create replacements."
+                },
+                {
+                  "id": "hammer",
+                  "name": "Kevin’s spare hammer",
+                  "kind": "object",
+                  "place": "kevin",
+                  "room": 1,
+                  "tags": [
+                    "metal",
+                    "tool",
+                    "portable"
+                  ],
+                  "description": "A sturdy spare hammer. Kevin is willing to give it to you. Useful for leverage, striking and construction."
+                },
+                {
+                  "id": "canvas",
+                  "name": "Spare canvas",
+                  "kind": "object",
+                  "place": "kevin",
+                  "room": 1,
+                  "tags": [
+                    "cloth",
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "One piece of durable canvas, available from Kevin. It can cover, muffle or become part of a construction."
+                },
+                {
+                  "id": "stores-water",
+                  "name": "Kevin’s water jug",
+                  "kind": "object",
+                  "place": "kevin",
+                  "room": 1,
+                  "tags": [
+                    "metal",
+                    "portable"
+                  ],
+                  "water": 2,
+                  "description": "Kevin's one spare jug. Two measures; no refill."
+                },
+                {
+                  "id": "witness",
+                  "name": "The Witness",
+                  "kind": "person",
+                  "place": "gate",
+                  "room": 2,
+                  "tags": [],
+                  "description": "A meticulous scribe who reports visible fire, construction, restraint and theft to Echo. Can be distracted, persuaded or restrained. Friendly witnesses stop reporting; delivered reports cannot be recalled."
+                },
+                {
+                  "id": "conduit",
+                  "name": "Report conduit",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 2,
+                  "tags": [
+                    "metal",
+                    "open"
+                  ],
+                  "description": "Visible reports are queued for two further turns. Close its shutter or break it with a suitable tool to stop pending and future reports. This cannot erase reports Echo already received."
+                },
+                {
+                  "id": "archive-boards",
+                  "name": "Archive shelving boards",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 2,
+                  "tags": [
+                    "wooden",
+                    "portable"
+                  ],
+                  "description": "Loose wooden boards. Useful building material, and flammable."
+                },
+                {
+                  "id": "echo",
+                  "name": "Echo",
+                  "kind": "person",
+                  "place": "gate",
+                  "room": 3,
+                  "tags": [],
+                  "description": "The dungeon’s final guardian. Echo adapts only to reports actually delivered. Can be engaged in dialogue, deceived, distracted or overcome by a plausible risky attempt. Never an automatic victory from a wish."
+                },
+                {
+                  "id": "stores-boards",
+                  "name": "Spare ramp boards",
+                  "kind": "object",
+                  "room": 1,
+                  "place": "table",
+                  "tags": [
+                    "wooden",
+                    "portable"
+                  ],
+                  "description": "Stout spare boards. With Kevin’s hammer they can repair the loading ramp, or become a screen or brace."
+                },
+                {
+                  "id": "supply-hatch",
+                  "name": "Supply hatch",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 1,
+                  "tags": [
+                    "metal"
+                  ],
+                  "description": "A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."
+                },
+                {
+                  "id": "alcove-return",
+                  "name": "Hatch to Kevin’s stores",
+                  "kind": "object",
+                  "place": "gate",
+                  "room": 5,
+                  "tags": [
+                    "metal"
+                  ],
+                  "description": "The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."
+                },
+                {
+                  "id": "supply-key",
+                  "name": "Supply key",
+                  "kind": "object",
+                  "place": "kevin",
+                  "room": 1,
+                  "tags": [
+                    "metal",
+                    "portable"
+                  ],
+                  "description": "Kevin’s key to the supply hatch, not Gary’s key. Kevin is willing to lend it; a return promise still matters. It is not used up when you unlock the hatch."
+                },
+                {
+                  "id": "alcove-torch",
+                  "name": "Wall torch",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 5,
+                  "tags": [
+                    "wooden",
+                    "burning"
+                  ],
+                  "description": "A steady wall flame. Water or wet cloth can extinguish it."
+                },
+                {
+                  "id": "spare-cord",
+                  "name": "Coil of spare cord",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 5,
+                  "tags": [
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+                },
+                {
+                  "id": "spare-fabric",
+                  "name": "Folded spare fabric",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 5,
+                  "tags": [
+                    "cloth",
+                    "flexible",
+                    "portable"
+                  ],
+                  "description": "One piece of spare cloth, free to take. It can muffle, cover, or join a construction. Soak it before using it on a flame."
+                },
+                {
+                  "id": "spare-slats",
+                  "name": "Bundle of spare slats",
+                  "kind": "object",
+                  "place": "table",
+                  "room": 5,
+                  "tags": [
+                    "wooden",
+                    "portable"
+                  ],
+                  "description": "One bundle of wooden slats, free to take. Useful for a screen, support or improvised lever. Consumed materials do not grow back when you revisit."
+                }
+              ],
+              "memories": [
+                "Turn 1, The Watch Room. Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate. Partly completed or interrupted. This step fails. Suspicion rises here; time still passes. Earlier completed steps remain. Tilly spots a hesitation. Your next risky attempt here has a better opening."
+              ],
+              "won": false,
+              "agreements": [],
+              "garyTrust": 0,
+              "garyPermission": false,
+              "attachments": [],
+              "lastSound": null,
+              "living": {
+                "suspicion": [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "notes": [],
+                "facts": [],
+                "links": [],
+                "functions": {},
+                "debts": [],
+                "trust": {},
+                "rested": false,
+                "opening": "gary",
+                "rules": 11
+              },
+              "scenario": "journey-alcove-v1",
+              "actors": {
+                "player": {
+                  "left": 58.91344560986456,
+                  "top": 58.88485935289517
+                },
+                "gary": {
+                  "left": 70,
+                  "top": 52
+                },
+                "milo": {
+                  "left": 64,
+                  "top": 79
+                }
+              }
+            },
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Trade your wrapped cheese to Gary for his iron key.",
+              "assumption": "Gary is hungry enough to consider a direct food barter.",
+              "reason": "The cheese goes to Gary before he hands over the key.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "cheese",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "gary",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "result": {
+              "world": {
+                "room": 0,
+                "visited": [
+                  0
+                ],
+                "reports": [],
+                "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+                "turn": 2,
+                "alert": 1,
+                "things": [
+                  {
+                    "id": "water-jug",
+                    "name": "Water jug",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "metal",
+                      "portable"
+                    ],
+                    "water": 2,
+                    "description": "A dented jug with two useful measures of water. One pour can soak one object or put out one fire. There is no refill here.",
+                    "room": 0
+                  },
+                  {
+                    "id": "player",
+                    "name": "You",
+                    "kind": "person",
+                    "place": "entry",
+                    "tags": [],
+                    "description": "An adventurer with a satchel. No teleportation or creation magic.",
+                    "room": "party"
+                  },
+                  {
+                    "id": "gary",
+                    "name": "Gary",
+                    "kind": "person",
+                    "place": "gate",
+                    "tags": [],
+                    "description": "A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.",
+                    "room": 0
+                  },
+                  {
+                    "id": "milo",
+                    "name": "Milo Wrongturn",
+                    "kind": "person",
+                    "place": "gate",
+                    "tags": [
+                      "bound"
+                    ],
+                    "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+                    "room": "party"
+                  },
+                  {
+                    "id": "key",
+                    "name": "Iron key",
+                    "kind": "object",
+                    "place": "gary",
+                    "tags": [
+                      "metal",
+                      "portable",
+                      "tool"
+                    ],
+                    "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+                    "room": 0
+                  },
+                  {
+                    "id": "door",
+                    "name": "Exit gate",
+                    "kind": "object",
+                    "place": "gate",
+                    "tags": [
+                      "wooden"
+                    ],
+                    "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+                    "room": 0
+                  },
+                  {
+                    "id": "rope",
+                    "name": "Coil of rope",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "Strong rope. Can tie, pull or form part of a construction.",
+                    "room": 0
+                  },
+                  {
+                    "id": "cloth",
+                    "name": "Old cloak",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "cloth",
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "A guard's discarded cloak; useful for a disguise, muffling or wrapping.",
+                    "room": 0
+                  },
+                  {
+                    "id": "planks",
+                    "name": "Loose planks",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "wooden",
+                      "portable"
+                    ],
+                    "description": "Several rough boards. Can become a ramp, screen, lever or other small construction.",
+                    "room": 0
+                  },
+                  {
+                    "id": "bell",
+                    "name": "Brass bell",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "metal",
+                      "portable"
+                    ],
+                    "description": "A small handbell with a loud clapper.",
+                    "room": 0
+                  },
+                  {
+                    "id": "cheese",
+                    "name": "Wrapped cheese",
+                    "kind": "object",
+                    "place": "gary",
+                    "tags": [
+                      "edible",
+                      "portable"
+                    ],
+                    "description": "Your lunch. Gary has missed his.",
+                    "room": 0
+                  },
+                  {
+                    "id": "chalk",
+                    "name": "Chalk",
+                    "kind": "object",
+                    "place": "player",
+                    "tags": [
+                      "portable",
+                      "tool"
+                    ],
+                    "description": "Enough chalk to write a message or draw a convincing mark.",
+                    "room": "party"
+                  },
+                  {
+                    "id": "torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "An accessible flame. Fire is dangerous, not a source of free magic.",
+                    "room": 0
+                  },
+                  {
+                    "id": "stores-door",
+                    "name": "Onward door",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 1,
+                    "tags": [
+                      "wooden",
+                      "broken"
+                    ],
+                    "description": "The loading ramp beyond this gate has collapsed. Repair it with boards and a carried metal tool, or rig a flexible safety line and attempt the climb. Kevin has spare materials."
+                  },
+                  {
+                    "id": "stores-torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 1,
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "A steady flame. Extinguishing it darkens this room."
+                  },
+                  {
+                    "id": "archive-door",
+                    "name": "Onward door",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 2,
+                    "tags": [
+                      "wooden"
+                    ],
+                    "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+                  },
+                  {
+                    "id": "archive-torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 2,
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "A steady flame. Extinguishing it darkens this room."
+                  },
+                  {
+                    "id": "echo-door",
+                    "name": "Final gate",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 3,
+                    "tags": [
+                      "wooden"
+                    ],
+                    "description": "An unlocked passage. A watcher can oppose opening it. A real brace can keep it open."
+                  },
+                  {
+                    "id": "echo-torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 3,
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "A steady flame. Extinguishing it darkens this room."
+                  },
+                  {
+                    "id": "kevin",
+                    "name": "Quartermaster Kevin",
+                    "kind": "person",
+                    "place": "table",
+                    "room": 1,
+                    "tags": [
+                      "friendly"
+                    ],
+                    "description": "A practical quartermaster with an alarming stocktaking system. He will offer his spare supplies to help Milo, but cannot create replacements."
+                  },
+                  {
+                    "id": "hammer",
+                    "name": "Kevin’s spare hammer",
+                    "kind": "object",
+                    "place": "kevin",
+                    "room": 1,
+                    "tags": [
+                      "metal",
+                      "tool",
+                      "portable"
+                    ],
+                    "description": "A sturdy spare hammer. Kevin is willing to give it to you. Useful for leverage, striking and construction."
+                  },
+                  {
+                    "id": "canvas",
+                    "name": "Spare canvas",
+                    "kind": "object",
+                    "place": "kevin",
+                    "room": 1,
+                    "tags": [
+                      "cloth",
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "One piece of durable canvas, available from Kevin. It can cover, muffle or become part of a construction."
+                  },
+                  {
+                    "id": "stores-water",
+                    "name": "Kevin’s water jug",
+                    "kind": "object",
+                    "place": "kevin",
+                    "room": 1,
+                    "tags": [
+                      "metal",
+                      "portable"
+                    ],
+                    "water": 2,
+                    "description": "Kevin's one spare jug. Two measures; no refill."
+                  },
+                  {
+                    "id": "witness",
+                    "name": "The Witness",
+                    "kind": "person",
+                    "place": "gate",
+                    "room": 2,
+                    "tags": [],
+                    "description": "A meticulous scribe who reports visible fire, construction, restraint and theft to Echo. Can be distracted, persuaded or restrained. Friendly witnesses stop reporting; delivered reports cannot be recalled."
+                  },
+                  {
+                    "id": "conduit",
+                    "name": "Report conduit",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 2,
+                    "tags": [
+                      "metal",
+                      "open"
+                    ],
+                    "description": "Visible reports are queued for two further turns. Close its shutter or break it with a suitable tool to stop pending and future reports. This cannot erase reports Echo already received."
+                  },
+                  {
+                    "id": "archive-boards",
+                    "name": "Archive shelving boards",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 2,
+                    "tags": [
+                      "wooden",
+                      "portable"
+                    ],
+                    "description": "Loose wooden boards. Useful building material, and flammable."
+                  },
+                  {
+                    "id": "echo",
+                    "name": "Echo",
+                    "kind": "person",
+                    "place": "gate",
+                    "room": 3,
+                    "tags": [],
+                    "description": "The dungeon’s final guardian. Echo adapts only to reports actually delivered. Can be engaged in dialogue, deceived, distracted or overcome by a plausible risky attempt. Never an automatic victory from a wish."
+                  },
+                  {
+                    "id": "stores-boards",
+                    "name": "Spare ramp boards",
+                    "kind": "object",
+                    "room": 1,
+                    "place": "table",
+                    "tags": [
+                      "wooden",
+                      "portable"
+                    ],
+                    "description": "Stout spare boards. With Kevin’s hammer they can repair the loading ramp, or become a screen or brace."
+                  },
+                  {
+                    "id": "supply-hatch",
+                    "name": "Supply hatch",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 1,
+                    "tags": [
+                      "metal"
+                    ],
+                    "description": "A locked iron hatch into the optional Supply Alcove. Kevin carries its key. An intact metal tool or a crafted lever can try to pry the lock. The alcove leads back here, not onward to the archive."
+                  },
+                  {
+                    "id": "alcove-return",
+                    "name": "Hatch to Kevin’s stores",
+                    "kind": "object",
+                    "place": "gate",
+                    "room": 5,
+                    "tags": [
+                      "metal"
+                    ],
+                    "description": "The inside of the supply hatch. Its inside latch opens freely, even without the key. Return to Kevin’s stores with Milo and whatever you carry."
+                  },
+                  {
+                    "id": "supply-key",
+                    "name": "Supply key",
+                    "kind": "object",
+                    "place": "kevin",
+                    "room": 1,
+                    "tags": [
+                      "metal",
+                      "portable"
+                    ],
+                    "description": "Kevin’s key to the supply hatch, not Gary’s key. Kevin is willing to lend it; a return promise still matters. It is not used up when you unlock the hatch."
+                  },
+                  {
+                    "id": "alcove-torch",
+                    "name": "Wall torch",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 5,
+                    "tags": [
+                      "wooden",
+                      "burning"
+                    ],
+                    "description": "A steady wall flame. Water or wet cloth can extinguish it."
+                  },
+                  {
+                    "id": "spare-cord",
+                    "name": "Coil of spare cord",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 5,
+                    "tags": [
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+                  },
+                  {
+                    "id": "spare-fabric",
+                    "name": "Folded spare fabric",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 5,
+                    "tags": [
+                      "cloth",
+                      "flexible",
+                      "portable"
+                    ],
+                    "description": "One piece of spare cloth, free to take. It can muffle, cover, or join a construction. Soak it before using it on a flame."
+                  },
+                  {
+                    "id": "spare-slats",
+                    "name": "Bundle of spare slats",
+                    "kind": "object",
+                    "place": "table",
+                    "room": 5,
+                    "tags": [
+                      "wooden",
+                      "portable"
+                    ],
+                    "description": "One bundle of wooden slats, free to take. Useful for a screen, support or improvised lever. Consumed materials do not grow back when you revisit."
+                  }
+                ],
+                "memories": [
+                  "Turn 1, The Watch Room. Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate. Partly completed or interrupted. This step fails. Suspicion rises here; time still passes. Earlier completed steps remain. Tilly spots a hesitation. Your next risky attempt here has a better opening.",
+                  "Turn 2, The Watch Room. Trade your wrapped cheese to Gary for his iron key. Partly completed or interrupted. Wrapped cheese → gary. The remaining plan stops: Taking from an unwilling, attentive owner is a bold attempt."
+                ],
+                "won": false,
+                "agreements": [],
+                "garyTrust": 0,
+                "garyPermission": false,
+                "attachments": [],
+                "lastSound": null,
+                "living": {
+                  "suspicion": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "notes": [],
+                  "facts": [
+                    "Turn 2: Wrapped cheese → gary."
+                  ],
+                  "links": [],
+                  "functions": {},
+                  "debts": [],
+                  "trust": {},
+                  "rested": false,
+                  "opening": null,
+                  "rules": 11
+                },
+                "scenario": "journey-alcove-v1",
+                "actors": {
+                  "player": {
+                    "left": 58.91344560986456,
+                    "top": 58.88485935289517
+                  },
+                  "gary": {
+                    "left": 70,
+                    "top": 52
+                  },
+                  "milo": {
+                    "left": 64,
+                    "top": 79
+                  }
+                }
+              },
+              "changes": [
+                "Wrapped cheese → gary."
+              ],
+              "approaches": [],
+              "preparations": [],
+              "completion": [],
+              "responses": [],
+              "success": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

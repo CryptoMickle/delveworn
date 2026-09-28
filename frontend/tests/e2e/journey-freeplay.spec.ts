@@ -18,11 +18,12 @@ test('a refused trade keeps both items; advice is free; retry visibly exchanges 
  await page.goto('/living-dungeon/adventure');await expect(page.getByLabel('The room as it is now')).toBeVisible();
  await compose(page,'My cheese for his key.');await finishAction(page);expect((await read(page)).turn).toBe(1);expect(itemOwner(await read(page),'key')).toBe('gary');expect((await read(page)).things.find(t=>t.id==='cheese')!.place).toBe('player');
  await compose(page,'What happened? Just explain.');await finishAction(page);expect((await read(page)).turn).toBe(1);
- await expect(page.getByRole('button',{name:'Try another idea',exact:true})).toBeVisible();
+ await openPanel(page,'rook');await expect(page.getByLabel('Describe your action and what you hope it will do.')).toHaveValue('');await expect(page.getByText('TILLY NEEDS A DETAIL · NOTHING HAS HAPPENED',{exact:true})).toHaveCount(0);
  await page.evaluate(()=>{(window as unknown as {testRoll:number}).testRoll=0;});
  await compose(page,'Try that trade again.');await finishAction(page);await closePanel(page);const w=await read(page);expect(w.turn).toBe(2);expect(itemOwner(w,'key')).toBe('player');expect(itemOwner(w,'cheese')).toBe('gary');
  await page.screenshot({path:info.outputPath('trade-room.png'),fullPage:!onPhone(page)});
  await openPanel(page,'journal');await page.getByText('Important events',{exact:true}).click();await expect(page.getByRole('region',{name:'Journey memories'})).toContainText('You traded Wrapped cheese');
+ await page.getByRole('region',{name:'Journey memories'}).locator('details').filter({has:page.getByText('Important events',{exact:true})}).getByText(/You traded Wrapped cheese/).scrollIntoViewIfNeeded();
  await page.screenshot({path:info.outputPath('trade-journal.png'),fullPage:!onPhone(page)});
  const saved=await page.evaluate(k=>localStorage.getItem(k),EXPEDITION_SAVE_KEY);await page.reload();expect(await page.evaluate(k=>localStorage.getItem(k),EXPEDITION_SAVE_KEY)).toBe(saved);expect(itemOwner(await read(page),'key')).toBe('player');
  expect(await page.evaluate(k=>localStorage.getItem(k),SAVE_KEY)).toBe('main-preserved');expect(await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY)).toBe('practice-preserved');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);

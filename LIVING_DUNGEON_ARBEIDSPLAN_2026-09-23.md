@@ -203,6 +203,16 @@ Avslutningen bruker faktisk redningsmetode, konstruksjoner, rampeløsning og kam
 401 enhetstester, 36 lokale nettleserkombinasjoner, 20 offentlige kontroller, TypeScript, ESLint og produksjonsbygg består. Eksisterende lagringer, korrupt/blokkert lagring, reload, små skjermer, liggende telefon og 200 % tekst er kontrollert. [Leveranserapporten](audit/living-dungeon-ending-2026-09-29/REPORT.md) dokumenterer publisering og testgrunnlag. Spillregler, lagringsformat, Tilly-modell og Marin er beholdt. Ingen nye ekte AI- eller stemmekall var nødvendige for denne presentasjonspakken. Dette erstatter ikke førstegangstesting eller fysisk iPhone/VoiceOver-kontroll.
 
 
+## Gjennomføring – frie ideer og samlet byttehandel, tjuetredje pakke, 29. september
+
+Publisert på delveworn.app med `93e6a7c`. Et ekte sammenhengende AI-forløp avdekket at råd kunne havne som avklaring, at Tilly mistolket et mislykket avtaletilbud som nøkkeltyveri, og at ost-for-nøkkel alltid kunne stoppe etter at osten var gitt bort. Forsøksminnet tar nå med tilbudte avtalevilkår og faktisk aksept, og skiller et mislykket forsøk fra et blokkert senere steg. Gratis råd har tydeligere svarinstruksjoner. Nye AI-planer som ikke kan fullføres selv ved et vellykket kast, går gjennom én begrenset reparasjon før noe utføres.
+
+En ny avtaletype håndterer byttehandel samlet: begge eierskap og gjenstander overføres innen fysisk rekkevidde ved suksess; ved feil beholder begge sine ting. Tingene må være tilgjengelige, intakte og lovlige å bytte. Handel gir ikke automatisk vennskap eller porttillatelse. Journal, inspeksjon, Tilly og slutt viser forskjellen mellom handel, gave og lån. Gamle handlinger gjenspilles som før; også det dokumenterte gamle, avbrutte byttet har identisk verdenshash.
+
+Hele npm-testsuiten består med 964 tester. Elleve relevante lokale nettleserkombinasjoner og ti offentlige kontroller består. Elleve sammenhengende ekte AI-svar følger råd → kort samtykke → kontrollert feil → rettelse → handel → Milo → Kevin → skjermbygging hos Witness. To offentlige AI-etterkontroller består også. Tilly skiller korrekt en rapport på vei fra kunnskap Echo allerede har. Modell, Marin, lydavspilling og kvoter er uendret. Fasevarigheter og begrensninger står i [kontrollrapporten](audit/living-dungeon-freeplay-2026-09-29/REPORT.md).
+
+Dette er et kontrollert engelskspråklig forløp med syntetiske kast og et avgrenset utvalg ideer, ikke generell språkforståelse, målt førstegangsopplevelse eller akustisk stemmekontroll. Videre evaluering bør variere språk, løsninger og avbrytelser i den synlige klienten.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -403,12 +413,12 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Pakke 22 har gjort den utvidede reisen til forsiden sin inngang for nye spillere og knyttet avslutningen til faktisk spillhistorikk. Neste pakke bør kontrollere og forbedre **de første minuttene med egne, frie ideer**, før flere rom legges til.
+Pakke 23 har demonstrert en sammenhengende fri løsning fra Gary til Witness og rettet tre faktiske brudd. Neste pakke bør utvide dette til **norske, mer uformelle ideer og synlig samtaleoppfølging i klienten**, særlig når spilleren bytter mening, inspiserer en annen person eller venter mens Tilly svarer.
 
-Bygg et avgrenset, sammenhengende evalueringssett med ekte Tilly-svar: en ny spiller spør om situasjonen, forsøker en sosial eller kreativ løsning, følger opp med «gjør det», møter et mislykket forsøk og retter planen. Følg så en vellykket løsning videre til Kevin og Witness. Kontroller hva spilleren faktisk så og hørte mot journalen, ikke bare om API-et returnerte gyldig JSON. Bruk isolerte reiser og hold antallet ekte forespørsler avgrenset.
+Test noen få forskjellige løsninger, ikke bare en variant av nøkkelavtalen: en kreativ distraksjon hos Gary, lån/retur eller gave hos Kevin, og forsøk på å stoppe eller omgå Witness’ rapport. La korte oppfølgingsord referere til både tidligere råd og faktiske gjenstander. Kontroller tydelig hva som ble spurt om, hva som ble forsøkt, hva som faktisk skjedde, og om rom og replikk forteller samme historie. Bevar den opparbeidede valgfriheten; ingen obligatorisk løsning eller ekstra turbekreftelse.
 
-Rett konkrete brudd i referanser, avklaringer, fysiske forutsetninger og synlig utfall som disse forløpene avdekker. Førstehjelp fra Tilly skal være kort, knyttet til den aktuelle situasjonen og invitere til spillerens egen idé. Ikke innfør en obligatorisk løsning, ekstra turbekreftelser eller en lang tekstintroduksjon. Behold de eksisterende malte rommene og fri gange.
+Den nye byttetypen krever foreløpig at spilleren bærer betalingen og at eieren holder motytelsen. Tilly kan foreslå innsamling som et eget fysisk steg, men skal ikke late som en gjenstand hos Milo eller på gulvet allerede er i hånden. Utvid slike forløp først når faktisk fysisk overlevering og eierskap er dekket, uten å endre gamle journaler.
 
-Samle fasevarigheter i kontrollrapporten for å finne hvor ventetid oppstår; ikke endre kvoter eller betalingsrammer på antakelser. Sporadisk taleoppstart må undersøkes med virkelige feil og faktisk lyd, ikke bare HTTP-status. Modellen og Marin skal ikke byttes som en generell løsning uten sammenlignbar kontroll.
+Se også på hvor lett spilleren finner hele utfallet på liten skjerm. Journalen er lesbar, men den kompakte resultatteksten ligger nedenfor rommet og kan kreve skrolling. Endringer skal prioritere én tydelig forklaring i rommet og bevare tekstfelt, inspeksjon og taleavbrudd.
 
-Målet om 10–20 minutters spilletid krever fortsatt førstegangsspillere; automatiserte gjennomspillinger er ikke måling av forståelse eller reell varighet. Fysisk iPhone, mikrofon, VoiceOver, skjermlås og opplevd mikrofon-til-lyd-latens gjenstår. Fri gange kan fortsatt gi overlapping; lagrede figurer skal ikke flyttes ved innlasting. Varig håndholding og generell fysikk forblir egne senere leveranser.
+Fasevarighetene i pakke 23 viser mest tid i modellsvaret, men er et lite utvalg. Bruk reell feil og faktisk lyd ved videre arbeid med hakkete taleoppstart; ikke bytt modell eller Marin, og ikke endre kvoter på antakelser. Mikrofonsending → første hørbare ord, fysisk iPhone, VoiceOver og skjermlås er fortsatt utestet her. Målet om 10–20 minutters spilletid krever førstegangsspillere. Flere rom, varig håndholding og generell fysikk er senere leveranser.

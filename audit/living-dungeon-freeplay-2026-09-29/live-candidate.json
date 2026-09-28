@@ -1,0 +1,1705 @@
+{
+  "base": "https://delveworn-auq0o2aaw-crypto-mickle.vercel.app",
+  "save": {
+    "version": 13,
+    "scenario": "journey-alcove-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want an overview and a rescue plan, without acting yet.",
+          "assumption": "Gary guards Milo, holds the chain key, and has not allowed passage.",
+          "reason": "Talk, trade your cheese for the key, or make a formal deal to return it; then free Milo and open the gate.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary holds Milo’s key and blocks the gate. Ask his terms, trade your cheese for the key, or promise to return it; then unlock Milo and open the gate."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want one non-binding deal idea, not to make it yet.",
+          "assumption": "Gary is guarding the key and values control of his post.",
+          "reason": "Offer to return the iron key before leaving this room, in exchange for borrowing it to free Milo.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Offer to return the iron key before leaving this room if Gary lets you borrow it to free Milo. It respects his post and keeps the deal simple."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "You offer to return Gary’s iron key before leaving this room, in exchange for borrowing it to free Milo.",
+          "assumption": "Gary can hand over the key while remaining at his post.",
+          "reason": "The promise gives Gary a clear safeguard for his key while letting you release Milo.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key"
+          ],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Let me borrow the key to free Milo. I promise to return it before we leave this room."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return it before you go, and you may use it for the gnome."
+            }
+          ]
+        },
+        "roll": 99,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want a factual recap and alternatives, without taking action.",
+          "assumption": "",
+          "reason": "The deal attempt failed before Gary accepted it: the key stayed with him, Milo remains bound, and the gate is closed. Try asking terms first, trade cheese for the key, or make the return-key offer again.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "The deal failed before Gary accepted it: he kept the key, Milo is bound, and the gate is closed. Ask terms, trade cheese, or retry the return-key offer."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You offer your cheese for Gary’s iron key.",
+          "assumption": "Gary is hungry enough to consider a straight trade, but remains wary at his post.",
+          "reason": "If he agrees, you trade the cheese for the key; Milo is still chained and the gate stays closed.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "agreement",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "cheese",
+                "key"
+              ],
+              "name": "trade",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Cheese for the key. A fair meal for a useful bit of iron."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You unlock Milo, then ask Gary to let you both pass into Kevin’s stores.",
+          "assumption": "Gary may respect the fair trade, but he still guards the gate and must choose to cooperate.",
+          "reason": "Milo is within reach and you carry the key. Gary may agree to open the gate, but persuasion is uncertain.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Milo is free now. We traded fairly; let us both through."
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "You paid fairly. Go on, then—but do not make me regret it."
+            },
+            {
+              "kind": "tag",
+              "target": "gary",
+              "tag": "friendly",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to Kevin’s Stores.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You ask Kevin how to get past the collapsed loading ramp.",
+          "assumption": "Kevin can explain the visible repair and climbing options.",
+          "reason": "This is an informational conversation.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Kevin, what can we do about this broken route?"
+            },
+            {
+              "kind": "say",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Use my boards with my hammer to mend the ramp. Or take a flexible line and try the climb—but the repair is safer for Milo."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 37.1507575950825,
+            "top": 62.26273224125562
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Take Kevin’s hammer and canvas, then use his boards and hammer to repair the collapsed ramp.",
+          "assumption": "Kevin freely shares these spare supplies to get the route working.",
+          "reason": "The repair will open the onward route for Milo as well.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "hammer",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "canvas",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "stores-boards",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "repair",
+              "target": "stores-door",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "stores-boards"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 77.83732514237585,
+            "top": 45.311121073487236
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to The Listening Archive.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "2",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "witness": {
+            "left": 70,
+            "top": 52
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want advice only on hiding your next action from the Witness.",
+          "assumption": "The loose archive boards and your canvas can form a screen.",
+          "reason": "Craft a wooden frame with the boards and canvas, then place it between you and the Witness; it blocks their line of sight.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Use the archive boards and your canvas to craft a screen, then set it between you and the Witness. It will block their view of your next move."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "witness": {
+            "left": 70,
+            "top": 52
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You build a screen and place it between yourself and the Witness.",
+          "assumption": "The boards and canvas are available and intact.",
+          "reason": "The screen should block the Witness’s view of your next move.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "craft",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [
+                "archive-boards",
+                "canvas"
+              ],
+              "name": "Canvas screen",
+              "traits": [
+                "wooden",
+                "cloth",
+                "portable",
+                "barrier"
+              ],
+              "text": "A wooden frame covered in canvas."
+            },
+            {
+              "kind": "place",
+              "target": "$craft:1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "player",
+                "witness"
+              ],
+              "name": "between",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 39,
+            "top": 64
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "witness": {
+            "left": 55.22633861242325,
+            "top": 39.03417543316853
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want a factual recap and Echo’s current knowledge.",
+          "assumption": "This is advice only; nothing changes.",
+          "reason": "Echo has not received any report yet.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Milo is free; Gary let you pass; Kevin’s ramp is repaired; and you built a screen in the Archive. The Witness is carrying a construction report, but Echo has not heard it yet."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 39,
+            "top": 64
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "witness": {
+            "left": 55.22633861242325,
+            "top": 39.03417543316853
+          }
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "text": "Tilly, what's going on here, and how could I get Milo out? Don't do anything yet.",
+      "roll": 0,
+      "ms": 8166,
+      "serverTiming": "journey;dur=3866, replay;dur=2, authorization;dur=84, context;dur=113, provider_1;dur=3647",
+      "reply": {
+        "revision": 0,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "1087e2bc-ab6f-4edc-8832-da61540617a4",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want an overview and a rescue plan, without acting yet.",
+          "assumption": "Gary guards Milo, holds the chain key, and has not allowed passage.",
+          "reason": "Talk, trade your cheese for the key, or make a formal deal to return it; then free Milo and open the gate.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary holds Milo’s key and blocks the gate. Ask his terms, trade your cheese for the key, or promise to return it; then unlock Milo and open the gate."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Tilly: “Gary holds Milo’s key and blocks the gate. Ask his terms, trade your cheese for the key, or promise to return it; then unlock Milo and open the gate.”"
+        ],
+        "turn": 0
+      }
+    },
+    {
+      "text": "I want to keep Gary happy. Suggest one deal I can offer him. Just explain.",
+      "roll": 0,
+      "ms": 8977,
+      "serverTiming": "journey;dur=3581, replay;dur=4, authorization;dur=81, context;dur=132, provider_1;dur=3350",
+      "reply": {
+        "revision": 0,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "9c137f2a-4beb-45ca-b45c-15f42e619f7f",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want one non-binding deal idea, not to make it yet.",
+          "assumption": "Gary is guarding the key and values control of his post.",
+          "reason": "Offer to return the iron key before leaving this room, in exchange for borrowing it to free Milo.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Offer to return the iron key before leaving this room if Gary lets you borrow it to free Milo. It respects his post and keeps the deal simple."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Tilly: “Offer to return the iron key before leaving this room if Gary lets you borrow it to free Milo. It respects his post and keeps the deal simple.”"
+        ],
+        "turn": 0
+      }
+    },
+    {
+      "text": "Okay, do that.",
+      "roll": 99,
+      "ms": 11426,
+      "serverTiming": "journey;dur=7826, replay;dur=9, authorization;dur=26, context;dur=59, provider_1;dur=6780",
+      "reply": {
+        "revision": 0,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "cdb5fb2d-2f00-4604-aa4c-48ba78b21b43",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "You offer to return Gary’s iron key before leaving this room, in exchange for borrowing it to free Milo.",
+          "assumption": "Gary can hand over the key while remaining at his post.",
+          "reason": "The promise gives Gary a clear safeguard for his key while letting you release Milo.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key"
+          ],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Let me borrow the key to free Milo. I promise to return it before we leave this room."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return it before you go, and you may use it for the gnome."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": false,
+        "changes": [
+          "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain.",
+          "Tilly spots a hesitation. Your next risky attempt here has a better opening."
+        ],
+        "turn": 1,
+        "recentAttempt": {
+          "entry": 2,
+          "room": 0,
+          "turnBefore": 0,
+          "turnAfter": 1,
+          "understoodIntent": "You offer to return Gary’s iron key before leaving this room, in exchange for borrowing it to free Milo.",
+          "status": "interrupted",
+          "steps": [
+            {
+              "status": "failed",
+              "actions": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "place": "player"
+                }
+              ]
+            },
+            {
+              "status": "not-attempted",
+              "actions": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "text": "Let me borrow the key to free Milo. I promise to return it before we leave this room."
+                }
+              ]
+            },
+            {
+              "status": "not-attempted",
+              "actions": [
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "text": "Return it before you go, and you may use it for the gnome."
+                }
+              ]
+            }
+          ],
+          "negotiation": {
+            "decision": "accepts-deal",
+            "offeredTerms": [
+              "return-key"
+            ],
+            "accepted": false
+          },
+          "interruption": {
+            "kind": "failed-attempt",
+            "explanation": "A valid attempt did not succeed. This is not evidence of missing consent, a missing tool or an impossible plan."
+          }
+        }
+      }
+    },
+    {
+      "text": "That didn't work. What actually happened, and what can I change? Don't act yet.",
+      "roll": 0,
+      "ms": 8141,
+      "serverTiming": "journey;dur=4843, replay;dur=197, authorization;dur=24, context;dur=8, provider_1;dur=4605",
+      "reply": {
+        "revision": 1,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "ed69c072-85ec-446e-b2ce-a4272d5e8597",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want a factual recap and alternatives, without taking action.",
+          "assumption": "",
+          "reason": "The deal attempt failed before Gary accepted it: the key stayed with him, Milo remains bound, and the gate is closed. Try asking terms first, trade cheese for the key, or make the return-key offer again.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "The deal failed before Gary accepted it: he kept the key, Milo is bound, and the gate is closed. Ask terms, trade cheese, or retry the return-key offer."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Tilly: “The deal failed before Gary accepted it: he kept the key, Milo is bound, and the gate is closed. Ask terms, trade cheese, or retry the return-key offer.”"
+        ],
+        "turn": 1,
+        "recentAttempt": {
+          "entry": 2,
+          "room": 0,
+          "turnBefore": 0,
+          "turnAfter": 1,
+          "understoodIntent": "You offer to return Gary’s iron key before leaving this room, in exchange for borrowing it to free Milo.",
+          "status": "interrupted",
+          "steps": [
+            {
+              "status": "failed",
+              "actions": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "place": "player"
+                }
+              ]
+            },
+            {
+              "status": "not-attempted",
+              "actions": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "text": "Let me borrow the key to free Milo. I promise to return it before we leave this room."
+                }
+              ]
+            },
+            {
+              "status": "not-attempted",
+              "actions": [
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "text": "Return it before you go, and you may use it for the gnome."
+                }
+              ]
+            }
+          ],
+          "negotiation": {
+            "decision": "accepts-deal",
+            "offeredTerms": [
+              "return-key"
+            ],
+            "accepted": false
+          },
+          "interruption": {
+            "kind": "failed-attempt",
+            "explanation": "A valid attempt did not succeed. This is not evidence of missing consent, a missing tool or an impossible plan."
+          }
+        }
+      }
+    },
+    {
+      "text": "Let me try another way. I'll give Gary my cheese in exchange for his key.",
+      "roll": 0,
+      "ms": 7623,
+      "serverTiming": "journey;dur=4169, replay;dur=303, authorization;dur=30, context;dur=9, provider_1;dur=3777",
+      "reply": {
+        "revision": 1,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "f193b34f-4ffa-461f-859a-fd8993d99819",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You offer your cheese for Gary’s iron key.",
+          "assumption": "Gary is hungry enough to consider a straight trade, but remains wary at his post.",
+          "reason": "If he agrees, you trade the cheese for the key; Milo is still chained and the gate stays closed.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "agreement",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "cheese",
+                "key"
+              ],
+              "name": "trade",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Cheese for the key. A fair meal for a useful bit of iron."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "You trade Wrapped cheese for Gary’s Iron key. Iron key is yours to keep; Gary now owns Wrapped cheese.",
+          "Gary: “Cheese for the key. A fair meal for a useful bit of iron.”",
+          "The tension in this room eases. Suspicion falls by 1."
+        ],
+        "turn": 3,
+        "recentAttempt": {
+          "entry": 4,
+          "room": 0,
+          "turnBefore": 1,
+          "turnAfter": 3,
+          "understoodIntent": "You offer your cheese for Gary’s iron key.",
+          "status": "completed",
+          "steps": [
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "agreement",
+                  "target": "gary",
+                  "materials": [
+                    "cheese",
+                    "key"
+                  ],
+                  "name": "trade"
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "text": "Cheese for the key. A fair meal for a useful bit of iron."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": "Free Milo with it. Then ask Gary to let us both through.",
+      "roll": 0,
+      "ms": 12526,
+      "serverTiming": "journey;dur=9083, replay;dur=129, authorization;dur=24, context;dur=9, provider_1;dur=8144",
+      "reply": {
+        "revision": 3,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "8697f863-68c2-47c5-93d6-f0d5800a79cc",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You unlock Milo, then ask Gary to let you both pass into Kevin’s stores.",
+          "assumption": "Gary may respect the fair trade, but he still guards the gate and must choose to cooperate.",
+          "reason": "Milo is within reach and you carry the key. Gary may agree to open the gate, but persuasion is uncertain.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Milo is free now. We traded fairly; let us both through."
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "You paid fairly. Go on, then—but do not make me regret it."
+            },
+            {
+              "kind": "tag",
+              "target": "gary",
+              "tag": "friendly",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Milo Wrongturn: no longer bound.",
+          "Gary: now friendly.",
+          "Exit gate: now open.",
+          "You: “Milo is free now. We traded fairly; let us both through.”",
+          "Gary: “You paid fairly. Go on, then—but do not make me regret it.”"
+        ],
+        "turn": 7,
+        "recentAttempt": {
+          "entry": 5,
+          "room": 0,
+          "turnBefore": 3,
+          "turnAfter": 7,
+          "understoodIntent": "You unlock Milo, then ask Gary to let you both pass into Kevin’s stores.",
+          "status": "completed",
+          "steps": [
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "tag",
+                  "target": "milo",
+                  "tag": "bound",
+                  "enabled": false
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "tag",
+                  "target": "gary",
+                  "tag": "friendly",
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "tag",
+                  "target": "door",
+                  "tag": "open",
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "text": "Milo is free now. We traded fairly; let us both through."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "text": "You paid fairly. Go on, then—but do not make me regret it."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "button": "travel",
+      "room": 1
+    },
+    {
+      "text": "Kevin, what can we do about this broken route?",
+      "roll": 0,
+      "ms": 7280,
+      "serverTiming": "journey;dur=4062, replay;dur=378, authorization;dur=24, context;dur=32, provider_1;dur=3093",
+      "reply": {
+        "revision": 8,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "68a9744f-6798-439f-a662-0519564ac658",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You ask Kevin how to get past the collapsed loading ramp.",
+          "assumption": "Kevin can explain the visible repair and climbing options.",
+          "reason": "This is an informational conversation.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Kevin, what can we do about this broken route?"
+            },
+            {
+              "kind": "say",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Use my boards with my hammer to mend the ramp. Or take a flexible line and try the climb—but the repair is safer for Milo."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "You: “Kevin, what can we do about this broken route?”",
+          "Quartermaster Kevin: “Use my boards with my hammer to mend the ramp. Or take a flexible line and try the climb—but the repair is safer for Milo.”"
+        ],
+        "turn": 9,
+        "recentAttempt": {
+          "entry": 7,
+          "room": 1,
+          "turnBefore": 8,
+          "turnAfter": 9,
+          "understoodIntent": "You ask Kevin how to get past the collapsed loading ramp.",
+          "status": "completed",
+          "steps": [
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "text": "Kevin, what can we do about this broken route?"
+                },
+                {
+                  "kind": "say",
+                  "target": "kevin",
+                  "text": "Use my boards with my hammer to mend the ramp. Or take a flexible line and try the climb—but the repair is safer for Milo."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": "Take the hammer and canvas. Use his spare boards to repair the ramp.",
+      "roll": 0,
+      "ms": 12543,
+      "serverTiming": "journey;dur=9251, replay;dur=351, authorization;dur=23, context;dur=20, provider_1;dur=6981",
+      "reply": {
+        "revision": 9,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "492c27b8-bd23-4967-bcc6-2eb40679c402",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Take Kevin’s hammer and canvas, then use his boards and hammer to repair the collapsed ramp.",
+          "assumption": "Kevin freely shares these spare supplies to get the route working.",
+          "reason": "The repair will open the onward route for Milo as well.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "hammer",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "canvas",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "stores-boards",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "repair",
+              "target": "stores-door",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "stores-boards"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Kevin’s spare hammer → your satchel.",
+          "Spare canvas → your satchel.",
+          "Spare ramp boards → your satchel.",
+          "Spare ramp boards forms a repaired ramp. The onward route is open."
+        ],
+        "turn": 13,
+        "recentAttempt": {
+          "entry": 8,
+          "room": 1,
+          "turnBefore": 9,
+          "turnAfter": 13,
+          "understoodIntent": "Take Kevin’s hammer and canvas, then use his boards and hammer to repair the collapsed ramp.",
+          "status": "completed",
+          "steps": [
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "move",
+                  "target": "hammer",
+                  "place": "player"
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "move",
+                  "target": "canvas",
+                  "place": "player"
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "move",
+                  "target": "stores-boards",
+                  "place": "player"
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "repair",
+                  "target": "stores-door",
+                  "materials": [
+                    "stores-boards"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "button": "travel",
+      "room": 2
+    },
+    {
+      "text": "Tilly, suggest one way to build a screen with what we have so the Witness cannot see our next move. Just advise me.",
+      "roll": 0,
+      "ms": 7309,
+      "serverTiming": "journey;dur=3899, replay;dur=635, authorization;dur=42, context;dur=73, provider_1;dur=3139",
+      "reply": {
+        "revision": 14,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "3fff0d18-5878-4716-9586-8c6fe065445b",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want advice only on hiding your next action from the Witness.",
+          "assumption": "The loose archive boards and your canvas can form a screen.",
+          "reason": "Craft a wooden frame with the boards and canvas, then place it between you and the Witness; it blocks their line of sight.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Use the archive boards and your canvas to craft a screen, then set it between you and the Witness. It will block their view of your next move."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Tilly: “Use the archive boards and your canvas to craft a screen, then set it between you and the Witness. It will block their view of your next move.”"
+        ],
+        "turn": 14,
+        "recentAttempt": {
+          "entry": 9,
+          "room": 1,
+          "turnBefore": 13,
+          "turnAfter": 14,
+          "understoodIntent": "Travel together to The Listening Archive.",
+          "status": "completed",
+          "steps": [
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "travel",
+                  "target": "2"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": "Do that.",
+      "roll": 0,
+      "ms": 8736,
+      "serverTiming": "journey;dur=5217, replay;dur=677, authorization;dur=25, context;dur=23, provider_1;dur=3327",
+      "reply": {
+        "revision": 14,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "6095f48a-8c9d-4059-99e6-93b785934371",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You build a screen and place it between yourself and the Witness.",
+          "assumption": "The boards and canvas are available and intact.",
+          "reason": "The screen should block the Witness’s view of your next move.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "craft",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [
+                "archive-boards",
+                "canvas"
+              ],
+              "name": "Canvas screen",
+              "traits": [
+                "wooden",
+                "cloth",
+                "portable",
+                "barrier"
+              ],
+              "text": "A wooden frame covered in canvas."
+            },
+            {
+              "kind": "place",
+              "target": "$craft:1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "player",
+                "witness"
+              ],
+              "name": "between",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "You collect Archive shelving boards to use in this attempt.",
+          "Archive shelving boards + Spare canvas → Canvas screen. Carried by you.",
+          "Canvas screen can block a line of sight when placed on the floor; support a damaged ramp or hold a gate.",
+          "The Witness records a report. They must carry it to the conduit before it can be delivered.",
+          "Canvas screen is now on the floor between you and The Witness.",
+          "You have cover from the watcher at this spot. Walking away can expose you again.",
+          "The Witness is carrying a report to the conduit. This report has not reached Echo."
+        ],
+        "turn": 16,
+        "recentAttempt": {
+          "entry": 11,
+          "room": 2,
+          "turnBefore": 14,
+          "turnAfter": 16,
+          "understoodIntent": "You build a screen and place it between yourself and the Witness.",
+          "status": "completed",
+          "steps": [
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "craft",
+                  "materials": [
+                    "archive-boards",
+                    "canvas"
+                  ],
+                  "name": "Canvas screen",
+                  "place": "player",
+                  "traits": [
+                    "wooden",
+                    "cloth",
+                    "portable",
+                    "barrier"
+                  ],
+                  "text": "A wooden frame covered in canvas."
+                }
+              ],
+              "created": [
+                {
+                  "id": "made-15-0",
+                  "name": "Canvas screen"
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "place",
+                  "target": "made-15-0",
+                  "materials": [
+                    "player",
+                    "witness"
+                  ],
+                  "name": "between"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": "What actually changed, and has Echo heard about it yet? Just explain.",
+      "roll": 0,
+      "ms": 7795,
+      "serverTiming": "journey;dur=4085, replay;dur=738, authorization;dur=57, context;dur=28, provider_1;dur=3252",
+      "reply": {
+        "revision": 16,
+        "runId": "freeplay-f31b8937-eb2c-4958-b789-d485c2364192",
+        "requestId": "f65493f8-8a6a-406f-87c3-f5de93ea85ff",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want a factual recap and Echo’s current knowledge.",
+          "assumption": "This is advice only; nothing changes.",
+          "reason": "Echo has not received any report yet.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Milo is free; Gary let you pass; Kevin’s ramp is repaired; and you built a screen in the Archive. The Witness is carrying a construction report, but Echo has not heard it yet."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Tilly: “Milo is free; Gary let you pass; Kevin’s ramp is repaired; and you built a screen in the Archive. The Witness is carrying a construction report, but Echo has not heard it yet.”"
+        ],
+        "turn": 16,
+        "recentAttempt": {
+          "entry": 11,
+          "room": 2,
+          "turnBefore": 14,
+          "turnAfter": 16,
+          "understoodIntent": "You build a screen and place it between yourself and the Witness.",
+          "status": "completed",
+          "steps": [
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "craft",
+                  "materials": [
+                    "archive-boards",
+                    "canvas"
+                  ],
+                  "name": "Canvas screen",
+                  "place": "player",
+                  "traits": [
+                    "wooden",
+                    "cloth",
+                    "portable",
+                    "barrier"
+                  ],
+                  "text": "A wooden frame covered in canvas."
+                }
+              ],
+              "created": [
+                {
+                  "id": "made-15-0",
+                  "name": "Canvas screen"
+                }
+              ]
+            },
+            {
+              "status": "completed",
+              "actions": [
+                {
+                  "kind": "place",
+                  "target": "made-15-0",
+                  "materials": [
+                    "player",
+                    "witness"
+                  ],
+                  "name": "between"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

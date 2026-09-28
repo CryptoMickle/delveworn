@@ -1,0 +1,47 @@
+Vercel CLI 59.23.2 (Node.js 24.19.0)
+Fetching deployment "delveworn.app" in crypto-mickle
+> Fetched deployment "delveworn-4qqdujzsb-crypto-mickle.vercel.app" in crypto-mickle [567ms]
+
+  General
+
+    id		dpl_HuBD99iGSVzfZd9LpzsVaAWSmwfC
+    name	delveworn-app
+    target	production
+    status	● Ready
+    url		https://delveworn-4qqdujzsb-crypto-mickle.vercel.app
+    created	Tue Sep 29 2026 00:45:19 GMT+0200 (Central European Summer Time) [27m ago]
+
+
+  Build Machine
+
+    requested build machine standard
+    actual assigned cores   4 vCPU (actual assignment)
+    memory                  8192 MiB
+    selection type          elastic
+    selection source        elastic-algorithm
+
+
+  Duration
+
+    build duration	35s
+    post-build duration	1m 24s
+    billable duration	2m
+    CPU Minutes Usage	8 minutes (2m x 4vCPU)
+
+
+  Aliases
+
+    ╶ https://delveworn-app-crypto-mickle.vercel.app
+    
+
+  Builds
+
+    ┌ .        [0ms]
+    ├── λ index (19.88MB) [iad1]
+    ├── λ _global-error (19.88MB) [iad1]
+    ├── λ _global-error.rsc (19.88MB) [iad1]
+    ├── λ _global-error.segments/__PAGE__.segment.rsc (19.88MB) [iad1]
+    ├── λ _global-error.segments/_full.segment.rsc (19.88MB) [iad1]
+    └── 108 output items hidden
+    
+

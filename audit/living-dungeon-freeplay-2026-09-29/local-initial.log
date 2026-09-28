@@ -1,0 +1,93 @@
+[WebServer] (node:92423) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:92424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:92434) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:92436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-continuation.spec.ts:24:5 › continue places and rings the already-built lure after archive packing and reload (8.7s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-continuation.spec.ts:32:5 › a correction places only; a later short request triggers only the same item (19.8s)
+  ✘   3 [desktop-chromium] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload (2.4s)
+(node:92506) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (15.5s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (7.9s)
+(node:92618) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-continuation.spec.ts:24:5 › continue places and rings the already-built lure after archive packing and reload (10.0s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-continuation.spec.ts:32:5 › a correction places only; a later short request triggers only the same item (23.3s)
+  ✘   8 [small-iphone-webkit] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload (2.7s)
+(node:92804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (14.2s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (5.9s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "gary"
+    Received: "player"
+
+      17 |  let i=0;await page.route('**/api/living-dungeon/journey',route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;return route.fulfill({json:{source:'ai',proposal:[trade,advice,trade][i++],revision:w.turn,runId:w.runId,requestId:b.requestId}});});
+      18 |  await page.goto('/living-dungeon/adventure');await expect(page.getByLabel('The room as it is now')).toBeVisible();
+    > 19 |  await compose(page,'My cheese for his key.');await finishAction(page);expect((await read(page)).turn).toBe(1);expect(itemOwner(await read(page),'key')).toBe('gary');expect((await read(page)).things.find(t=>t.id==='cheese')!.place).toBe('player');
+         |                                                                                                                                                          ^
+      20 |  await compose(page,'What happened? Just explain.');await finishAction(page);expect((await read(page)).turn).toBe(1);
+      21 |  await expect(page.getByRole('button',{name:'Try another idea',exact:true})).toBeVisible();
+      22 |  await page.evaluate(()=>{(window as unknown as {testRoll:number}).testRoll=0;});
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-freeplay.spec.ts:19:154
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living23-browser/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living23-browser/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living23-browser/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living23-browser/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "gary"
+    Received: "player"
+
+      17 |  let i=0;await page.route('**/api/living-dungeon/journey',route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;return route.fulfill({json:{source:'ai',proposal:[trade,advice,trade][i++],revision:w.turn,runId:w.runId,requestId:b.requestId}});});
+      18 |  await page.goto('/living-dungeon/adventure');await expect(page.getByLabel('The room as it is now')).toBeVisible();
+    > 19 |  await compose(page,'My cheese for his key.');await finishAction(page);expect((await read(page)).turn).toBe(1);expect(itemOwner(await read(page),'key')).toBe('gary');expect((await read(page)).things.find(t=>t.id==='cheese')!.place).toBe('player');
+         |                                                                                                                                                          ^
+      20 |  await compose(page,'What happened? Just explain.');await finishAction(page);expect((await read(page)).turn).toBe(1);
+      21 |  await expect(page.getByRole('button',{name:'Try another idea',exact:true})).toBeVisible();
+      22 |  await page.evaluate(()=>{(window as unknown as {testRoll:number}).testRoll=0;});
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-freeplay.spec.ts:19:154
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living23-browser/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living23-browser/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living23-browser/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living23-browser/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload 
+    [small-iphone-webkit] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload 
+  8 passed (2.1m)

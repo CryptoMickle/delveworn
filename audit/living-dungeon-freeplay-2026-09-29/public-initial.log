@@ -1,0 +1,95 @@
+
+Running 10 tests using 1 worker
+
+(node:94127) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-continuation.spec.ts:24:5 › continue places and rings the already-built lure after archive packing and reload (5.1s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-continuation.spec.ts:32:5 › a correction places only; a later short request triggers only the same item (11.5s)
+  ✘   3 [desktop-chromium] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload (2.9s)
+(node:94159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (8.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (4.5s)
+(node:94195) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-continuation.spec.ts:24:5 › continue places and rings the already-built lure after archive packing and reload (5.4s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-continuation.spec.ts:32:5 › a correction places only; a later short request triggers only the same item (12.6s)
+  ✘   8 [small-iphone-webkit] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload (2.7s)
+(node:94251) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (8.4s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (4.8s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload 
+
+    Error: locator.scrollIntoViewIfNeeded: Error: strict mode violation: getByRole('region', { name: 'Journey memories' }).getByText(/You traded Wrapped cheese/) resolved to 3 elements:
+        1) <p>…</p> aka getByRole('paragraph').filter({ hasText: 'Turn 2 · The Watch RoomYou' })
+        2) <p>…</p> aka getByText('Turn 2You traded Wrapped')
+        3) <p>…</p> aka getByText('Turn 2 · The Watch RoomYou').nth(1)
+
+    Call log:
+      - waiting for getByRole('region', { name: 'Journey memories' }).getByText(/You traded Wrapped cheese/)
+
+
+      24 |  await page.screenshot({path:info.outputPath('trade-room.png'),fullPage:!onPhone(page)});
+      25 |  await openPanel(page,'journal');await page.getByText('Important events',{exact:true}).click();await expect(page.getByRole('region',{name:'Journey memories'})).toContainText('You traded Wrapped cheese');
+    > 26 |  await page.getByRole('region',{name:'Journey memories'}).getByText(/You traded Wrapped cheese/).scrollIntoViewIfNeeded();
+         |                                                                                                  ^
+      27 |  await page.screenshot({path:info.outputPath('trade-journal.png'),fullPage:!onPhone(page)});
+      28 |  const saved=await page.evaluate(k=>localStorage.getItem(k),EXPEDITION_SAVE_KEY);await page.reload();expect(await page.evaluate(k=>localStorage.getItem(k),EXPEDITION_SAVE_KEY)).toBe(saved);expect(itemOwner(await read(page),'key')).toBe('player');
+      29 |  expect(await page.evaluate(k=>localStorage.getItem(k),SAVE_KEY)).toBe('main-preserved');expect(await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY)).toBe('practice-preserved');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-freeplay.spec.ts:26:98
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living23-public/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living23-public/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living23-public/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living23-public/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload 
+
+    Error: locator.scrollIntoViewIfNeeded: Error: strict mode violation: getByRole('region', { name: 'Journey memories' }).getByText(/You traded Wrapped cheese/) resolved to 3 elements:
+        1) <p>…</p> aka getByRole('paragraph').filter({ hasText: 'Turn 2 · The Watch RoomYou' })
+        2) <p>…</p> aka getByText('Turn 2You traded Wrapped')
+        3) <p>…</p> aka getByText('Turn 2 · The Watch RoomYou').nth(1)
+
+    Call log:
+      - waiting for getByRole('region', { name: 'Journey memories' }).getByText(/You traded Wrapped cheese/)
+
+
+      24 |  await page.screenshot({path:info.outputPath('trade-room.png'),fullPage:!onPhone(page)});
+      25 |  await openPanel(page,'journal');await page.getByText('Important events',{exact:true}).click();await expect(page.getByRole('region',{name:'Journey memories'})).toContainText('You traded Wrapped cheese');
+    > 26 |  await page.getByRole('region',{name:'Journey memories'}).getByText(/You traded Wrapped cheese/).scrollIntoViewIfNeeded();
+         |                                                                                                  ^
+      27 |  await page.screenshot({path:info.outputPath('trade-journal.png'),fullPage:!onPhone(page)});
+      28 |  const saved=await page.evaluate(k=>localStorage.getItem(k),EXPEDITION_SAVE_KEY);await page.reload();expect(await page.evaluate(k=>localStorage.getItem(k),EXPEDITION_SAVE_KEY)).toBe(saved);expect(itemOwner(await read(page),'key')).toBe('player');
+      29 |  expect(await page.evaluate(k=>localStorage.getItem(k),SAVE_KEY)).toBe('main-preserved');expect(await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY)).toBe('practice-preserved');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-freeplay.spec.ts:26:98
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living23-public/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living23-public/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living23-public/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living23-public/journey-freeplay-a-refused-5fd8f-es-them-and-survives-reload-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload 
+    [small-iphone-webkit] › tests/e2e/journey-freeplay.spec.ts:10:5 › a refused trade keeps both items; advice is free; retry visibly exchanges them and survives reload 
+  8 passed (1.2m)
