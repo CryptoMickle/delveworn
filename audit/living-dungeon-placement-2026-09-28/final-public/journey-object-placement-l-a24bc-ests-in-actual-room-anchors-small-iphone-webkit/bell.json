@@ -1,0 +1,31 @@
+{
+  "revision": 14,
+  "runId": "48eca147-baa8-4af1-b6a7-0cd0a89a6035",
+  "requestId": "6a321535-8a69-41b9-ad18-c82f9ac127f6",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Place the brass bell beside the archive door without sounding it.",
+    "assumption": "The clear floor beside the door is reachable despite the Witness.",
+    "reason": "This quietly positions a future distraction at the gate.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "place",
+        "target": "bell",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "gate",
+        "materials": [
+          "archive-door"
+        ],
+        "name": "near",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

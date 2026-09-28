@@ -1,0 +1,32 @@
+{
+  "revision": 13,
+  "runId": "48eca147-baa8-4af1-b6a7-0cd0a89a6035",
+  "requestId": "c9852cad-ccfc-4851-b2c2-7752f514a127",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Set the Cloaked screen on the floor between you and the Witness to block their view.",
+    "assumption": "The screen is carried and there is clear floor between you and the Witness.",
+    "reason": "The portable screen can be placed as cover without confronting the Witness.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "place",
+        "target": "made-9-0",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "player",
+          "witness"
+        ],
+        "name": "between",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

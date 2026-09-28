@@ -108,6 +108,15 @@ Ingen gamle handlinger aktiverer denne mekanismen. Nye oppgaver er opt-in innen 
 
 Dette er varig følge/vent, ikke vedvarende håndholding, eskortering av alle NPC-er eller vilkårlige arbeidsoppgaver. Milo bruker eksisterende kunst og bevegelseskomponenter. Fysisk iPhone/VoiceOver, førstegangstestere og full måling av stemmekjedens ventetid gjenstår.
 
+
+## Gjennomføring – presis gjenstandsplassering, trettende pakke, 28. september
+
+Plasseringspakken i `a975b0f` + `95cc1c6` lar Tilly foreslå at en faktisk løs ting settes **ved en bestemt figur/gjenstand** eller **mellom to av dem**. Motoren velger et tilgjengelig gulvpunkt og kontrollerer henting, bæring og nedsetting. Skjermen dekker bare en faktisk synslinje; en plassert klokke tiltrekker vakten til den virkelige lydkilden. Gjenstanden følger ikke automatisk ankeret hvis personen flytter seg senere. Rom, inspeksjon, gjenstandsliste og journal viser samme resultat.
+
+Koordinatene beregnes av motoren fra en ny eksplisitt handling i v9 og gjenspilles fra journalen. Gamle soneplasseringer får ingen nye koordinater. Lagring, pakking og retur til tidligere rom bevarer plasseringen. Festede materialer må frigjøres først; gulvplassering lager ingen gave, ekstra vann, åpnet port eller ny byggeegenskap. Milos aktive oppgave avbrytes bare hvis spilleren faktisk tar over hans materiale. Navneetiketter unngår de nye gulvgjenstandene.
+
+Publisert og bekreftet Ready på delveworn.app. 299 forskjellige enhetstesttilfeller, 16 lokale nettleserkombinasjoner og 26 offentlige kombinasjoner er bestått; de 15 berørte offentlige plasserings-/talekombinasjonene er gjentatt på siste utgave. Ett tidligere Marin-kall fikk tidsavbrudd før lydstart; nye ekte kall besto på begge plattformer. Kontrollbevis og begrensninger: [plasseringsrapporten](audit/living-dungeon-placement-2026-09-28/REPORT.md). Dette er en avgrenset utvidelse av E/F. Vilkårlige koordinater fra AI, rotasjon/stabling, skyving av fast inventar og automatisk sammensatt bygg-og-plasser er ikke innført.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -308,8 +317,8 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Gi spilleren **mer presis fysisk plassering av løse gjenstander**, som neste avgrensede del av E/F. I dag kan spilleren gå fritt, men et kreativt forslag som «sett skjermen mellom meg og vitnet» eller «legg lokkelyden ved døren» ender ofte i en bred sone. Start med å plassere én faktisk båret/løs ting ved et valgt rompunkt eller i forhold til en virkelig figur/gjenstand. AI skal identifisere hensikten og et kjent anker; motoren velger en lovlig, tilgjengelig posisjon.
+Gi spilleren **sammenhengende kreative bygg-og-bruk-forsøk**, som neste avgrensede del av E. Etter pakke 13 kan en eksisterende skjerm plasseres presist, men «bygg en skjerm av planker og stoff, og sett den mellom meg og vitnet» trenger fortsatt et pålitelig bindeledd mellom den nye konstruksjonen og neste steg. AI skal ikke gjette en fremtidig gjenstands-ID.
 
-Bruk eksisterende henting, gangbane og overlevering: gå til tingen, bær den dit, sett den ned og vis samme sluttposisjon i rom, inspeksjon og journal. Ikke la gjenstander havne inne i bord/vegg, gi nye egenskaper ved navnebytte eller flytte fastmonterte ting uten en reell mekanisme. Hensyn til opptatt materiale, vann, ild, eierskap, Milos oppgaver og siktskjerming må være eksplisitte. Bevar gamle plasseringer gjennom en ny regelgrense dersom tidligere utfall ellers endres. Demonstrer skjermplassering og en flyttet lydkilde gjennom to sammenhengende rom før mer generell fysikk eller en sidegren.
+Start med at motoren gir et validert konstruksjonsresultat en midlertidig referanse som senere steg i samme uttrykk kan bruke. Bare faktiske tidligere resultater kan refereres; henting/bygging må fullføres før bæring og plassering. Ved avbrudd beholdes bare utførte steg og materialer, med tydelig sluttstatus, korrekt opplesningsrekkefølge og ingen ekstra turbekreftelser. Test «bygg og plasser» og «lag en lydkilde og bruk den» i minst to rom, inkludert mislykket andre steg, reload og journalpakking. Bevar gamle journalutfall.
 
-Milos frivillige følge/vent er levert i pakke 12. Varig håndholding er fortsatt utsatt til kontakt, løpende avstand og avbrudd kan være konsistente. Videre individuelle motiver og en sidegren gjenstår. Testere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden er fortsatt nødvendig før bred invitasjon.
+Milos frivillige følge/vent er levert i pakke 12, og presis plassering ved/mellom eksisterende ankere i pakke 13. Varig håndholding er fortsatt utsatt inntil bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet. Videre individuelle motiver og en sidegren gjenstår. Testere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden må fortsatt gjennomføres før bred invitasjon.
