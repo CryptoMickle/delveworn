@@ -3,6 +3,38 @@ export const VOICE_SAMPLE_RATE = 24_000;
 export const VOICE_PITCH_RATE = 2 ** (1 / 12);
 export const VOICE_SYNTHESIS_SPEED = 1.08 / VOICE_PITCH_RATE;
 
+type PcmBlock = { pcm: Float32Array; when: number };
+/** Network packets are not playback units. Accumulate a small lead before the
+ * first word, coalesce tiny packets, and rebuffer after a real network stall.
+ * One monotonic audio-clock timeline preserves every sample and its order. */
+export class TillyPlayoutBuffer {
+  private chunks: Float32Array[] = [];
+  private length = 0;
+  private next: number | null = null;
+  private lead = .5;
+  private closed = false;
+  get endTime() { return this.next ?? 0; }
+  push(pcm: Float32Array, now: number, done = false): PcmBlock[] {
+    if (this.closed) return [];
+    if (pcm.length) { this.chunks.push(pcm); this.length += pcm.length; }
+    if (this.next !== null && this.next < now + .015) {
+      this.next = null;
+      this.lead = .8;
+    }
+    if (done) this.closed = true;
+    if (!this.length) return [];
+    const threshold = this.next === null ? Math.ceil(this.lead * VOICE_SAMPLE_RATE * VOICE_PITCH_RATE) : 2400;
+    if (!done && this.length < threshold) return [];
+    const joined = new Float32Array(this.length);
+    let offset = 0;
+    for (const chunk of this.chunks) { joined.set(chunk, offset); offset += chunk.length; }
+    this.chunks = []; this.length = 0;
+    const when = this.next ?? now + .06;
+    this.next = when + joined.length / VOICE_SAMPLE_RATE / VOICE_PITCH_RATE;
+    return [{ pcm: joined, when }];
+  }
+}
+
 /** Incremental mono s16le decoder. Keeps quiet word edges; never clips voiced samples.
  * Ten-millisecond RMS windows prevent zero-crossings being mistaken for pauses.
  * Retained silence is bounded even if the provider streams seconds of silence.

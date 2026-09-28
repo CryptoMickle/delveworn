@@ -31,18 +31,17 @@ export function spokenOutcome(changes: string[]): string {
     : /→|covers|extinguish|holds|muffles|soaks|made/.test(line) ? 60
     : /^You:/.test(line) ? -20 : /: “/.test(line) ? 10 : /promise/i.test(line) ? 20 : 40;
   const meaningful = changes.filter(line => !/^(It worked\.|You talked\.)$/.test(line));
-  const sorted = meaningful.map((line, index) => ({line, index})).sort((a,b) => priority(b.line)-priority(a.line) || a.index-b.index).map(x=>x.line);
+  const ranked = meaningful.map((line, index) => ({line:naturalOutcome(line), index, priority:priority(line)})).sort((a,b) => b.priority-a.priority || a.index-b.index);
   const prefix = changes[0] === "It worked." ? [changes[0]] : [];
-  const lines = [...prefix, ...sorted].map(naturalOutcome);
-  let result = "";
-  for (let i = 0; i < lines.length; i++) {
-    const next = `${result} ${lines[i]}`.trim();
-    if (next.length > 260) {
-      // Always retain something about the actual effect, not just “It worked”.
-      if (i <= 1) return `${short(next, 240)} More in the full reply.`;
-      return `${result} More in the full reply.`;
-    }
-    result = next;
+  // Salience decides what fits, never who speaks first. Keep the selected facts
+  // and dialogue in their actual order, including question → answer → follow-up.
+  const chosen: typeof ranked = [];
+  let used = prefix.join(" ").length, omitted = false;
+  for (const entry of ranked) {
+    if (used + entry.line.length + 1 <= 260) { chosen.push(entry); used += entry.line.length + 1; }
+    else if (!chosen.length) { const line=short(entry.line, 239-used); chosen.push({...entry,line}); used+=line.length+1; omitted=true; }
+    else omitted = true;
   }
-  return result;
+  const result = [...prefix, ...chosen.sort((a,b)=>a.index-b.index).map(e=>e.line)].join(" ");
+  return result + (omitted ? " More in the full reply." : "");
 }

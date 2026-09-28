@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { TillyPcmProcessor, VOICE_PITCH_RATE, VOICE_SAMPLE_RATE } from "./voice-audio";
+import { TillyPcmProcessor, TillyPlayoutBuffer, VOICE_PITCH_RATE, VOICE_SAMPLE_RATE } from "./voice-audio";
 
 type Playback = { controller: AbortController; sources: Set<AudioBufferSourceNode>; timer?: ReturnType<typeof setTimeout> };
 export function useTillyVoice() {
@@ -30,18 +30,25 @@ export function useTillyVoice() {
     playing.current = session; setStatus("loading");
     session.timer = setTimeout(() => session.controller.abort(), 25_000);
     let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
-    let networkDone = false, total = 0, scheduled = audio.currentTime + .12, samples = 0;
-    const complete = () => { if (networkDone && !session.sources.size && playing.current === session) { clearTimeout(session.timer); playing.current = null; setStatus("idle"); } };
-    const queue = (pcm: Float32Array) => {
+    let networkDone = false, total = 0, samples = 0;
+    const playout = new TillyPlayoutBuffer();
+    const complete = () => {
+      if (session.sources.size || playing.current !== session) return;
+      if (networkDone) { clearTimeout(session.timer); playing.current = null; setStatus("idle"); }
+      else setStatus("loading");
+    };
+    const schedule = (pcm: Float32Array, when: number) => {
       if (!pcm.length || playing.current !== session) return;
       samples += pcm.length;
       const buffer = audio.createBuffer(1, pcm.length, VOICE_SAMPLE_RATE); buffer.copyToChannel(pcm as Float32Array<ArrayBuffer>, 0);
       const source = audio.createBufferSource(); source.buffer = buffer; source.playbackRate.value = VOICE_PITCH_RATE;
       source.connect(audio.destination); session.sources.add(source);
       source.onended = () => { source.disconnect(); session.sources.delete(source); complete(); };
-      scheduled = Math.max(scheduled, audio.currentTime + .04);
-      source.start(scheduled); scheduled += pcm.length / VOICE_SAMPLE_RATE / VOICE_PITCH_RATE;
+      source.start(when);
       setStatus("speaking");
+    };
+    const queue = (pcm: Float32Array, done = false) => {
+      for (const block of playout.push(pcm, audio.currentTime, done)) schedule(block.pcm, block.when);
     };
     try {
       if (audio.state !== "running") await Promise.race([audio.resume(), new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Tap Listen to enable audio, or read the reply.")), 2000))]);
@@ -62,11 +69,11 @@ export function useTillyVoice() {
         if (total > 1_000_000) throw new Error("The voice reply was too long. You can still read it.");
         queue(processor.push(part.value));
       }
-      queue(processor.finish());
+      queue(processor.finish(), true);
       if (!samples) throw new Error("No voice audio arrived. You can still read the reply.");
       clearTimeout(session.timer); networkDone = true;
       // Bound playback even if a browser suspends audio without a visibility event.
-      session.timer = setTimeout(() => { if (playing.current === session) { stop(); setError("Audio paused. Tap Listen to hear the reply again."); } }, Math.max(1000, (scheduled - audio.currentTime) * 1000 + 3000));
+      session.timer = setTimeout(() => { if (playing.current === session) { stop(); setError("Audio paused. Tap Listen to hear the reply again."); } }, Math.max(1000, (playout.endTime - audio.currentTime) * 1000 + 3000));
       complete();
     } catch (e) {
       if (playing.current === session) { stop(); setError(e instanceof Error && e.name !== "AbortError" ? e.message : "The voice was interrupted. You can still read the reply."); }
