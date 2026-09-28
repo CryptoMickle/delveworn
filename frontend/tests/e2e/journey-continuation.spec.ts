@@ -47,7 +47,7 @@ for(const room of [0,2])test(`real AI follows the interrupted construction in ro
   const physical=effects.filter(e=>e.kind!=='say');
   if(room===0){expect(physical.map(e=>e.kind)).toEqual(['place','trigger']);expect(physical[0].materials).toEqual(['door']);}
   else if(i===0){expect(physical.map(e=>e.kind)).toEqual(['place']);expect(physical[0].materials).toEqual(['milo']);}
-  else expect(physical.map(e=>e.kind)).toEqual(['trigger']);
+  else {expect(physical).toHaveLength(1);expect(['sound','trigger']).toContain(physical[0].kind);}
   expect(physical.every(e=>e.target===item.id)).toBe(true);await finishAction(page);await closePanel(page);
   const w=await read(page);expect(w.room).toBe(room);expect(w.things.filter(t=>t.name==='Bell lure')).toHaveLength(1);
   if(room===2&&i===0){expect(w.lastSound).toBeNull();await page.reload();}

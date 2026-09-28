@@ -1,0 +1,140 @@
+[
+  {
+    "room": 0,
+    "roll": 50,
+    "text": "Fortsett.",
+    "turn": 7,
+    "crafted": [
+      {
+        "id": "made-6-0",
+        "name": "Bell lure",
+        "kind": "object",
+        "room": "party",
+        "place": "player",
+        "tags": [
+          "metal",
+          "flexible",
+          "portable"
+        ],
+        "description": "A bell with a pull cord."
+      }
+    ],
+    "http": 200,
+    "reply": {
+      "revision": 7,
+      "runId": "followup-probe-9b237895-9486-47df-986c-b89870de5534",
+      "requestId": "probe-a24fef3a-776d-493a-a00b-cfee70e61d77",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Continue through the open gate with Milo into Kevin’s Stores.",
+        "assumption": "Gary’s permission still holds and Milo is free to travel.",
+        "reason": "The open gate leads onward to Kevin’s Stores.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "travel",
+            "target": "1",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    },
+    "check": {
+      "ok": true,
+      "reason": "",
+      "changes": [
+        "You bring: Wrapped cheese, Chalk, Bell lure.",
+        "Left in The Watch Room: Water jug, Old cloak, Loose planks. You can return for them.",
+        "You and Milo enter Kevin’s Stores. Prepare for the archive, or keep moving.",
+        "Your outstanding promises still apply in this room."
+      ],
+      "failureChanges": [
+        "You bring: Wrapped cheese, Chalk, Bell lure.",
+        "Left in The Watch Room: Water jug, Old cloak, Loose planks. You can return for them.",
+        "You and Milo enter Kevin’s Stores. Prepare for the archive, or keep moving.",
+        "Your outstanding promises still apply in this room."
+      ],
+      "chance": 100
+    }
+  },
+  {
+    "room": 2,
+    "roll": 20,
+    "text": "Ring den.",
+    "turn": 16,
+    "crafted": [
+      {
+        "id": "made-14-0",
+        "name": "Bell lure",
+        "kind": "object",
+        "room": 2,
+        "place": "gate",
+        "tags": [
+          "metal",
+          "flexible",
+          "portable"
+        ],
+        "description": "A bell with a pull cord.",
+        "position": {
+          "left": 88,
+          "top": 55.49
+        }
+      }
+    ],
+    "http": 200,
+    "reply": {
+      "revision": 16,
+      "runId": "followup-probe-e4fd0e58-50f0-4708-a969-94d910fb4b33",
+      "requestId": "probe-b2f08942-dd61-45c9-a148-4c4661e0defb",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Pull the Bell lure remotely to draw the Witness away from the gate.",
+        "assumption": "The lure’s cord still reaches from beside the door and the Witness can hear it.",
+        "reason": "A successful ringing distracts the Witness and delays their report run.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "trigger",
+            "target": "made-14-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    },
+    "check": {
+      "ok": true,
+      "reason": "",
+      "changes": [
+        "Bell lure sounds remotely. The Witness hears the sound.",
+        "The Witness investigates the actual sound source through your next attempt.",
+        "The Witness is distracted. The report is still undelivered."
+      ],
+      "failureChanges": [
+        "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain.",
+        "The Witness is at the conduit. Their next uninterrupted turn will deliver the report.",
+        "Tilly spots a hesitation. Your next risky attempt here has a better opening."
+      ],
+      "chance": 85
+    }
+  }
+]

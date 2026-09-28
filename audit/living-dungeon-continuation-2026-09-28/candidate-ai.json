@@ -1,0 +1,180 @@
+[
+  {
+    "text": "Fortsett.",
+    "room": 0,
+    "turn": 7,
+    "ms": 10351,
+    "expected": [
+      "place",
+      "trigger"
+    ],
+    "reply": {
+      "revision": 7,
+      "runId": "followup-live-ec66f28e-8b9d-40a7-9ee6-113aa97f77b1",
+      "requestId": "followup-01600ed8-756b-4e87-8d92-53f045a2c86a",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Set the bell lure beside the open gate, then pull its cord to draw Gary over.",
+        "assumption": "The bell lure is intact in your satchel and the gate is reachable.",
+        "reason": "Gary’s attention should shift toward the ringing lure, leaving an opening to move on.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "place",
+            "target": "made-6-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "door"
+            ],
+            "name": "near",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "trigger",
+            "target": "made-6-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Nei, sett den ved Milo først. Ikke ring den ennå.",
+    "room": 2,
+    "turn": 16,
+    "ms": 8839,
+    "expected": [
+      "place"
+    ],
+    "reply": {
+      "revision": 16,
+      "runId": "followup-live-6341fc9f-4d66-4c2e-b26e-8261dc46177a",
+      "requestId": "followup-215ab73f-ba6f-426d-a222-a47d8a6c27c9",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Move the Bell lure from the door to beside Milo, without ringing it.",
+        "assumption": "The lure is loose and Milo is reachable.",
+        "reason": "This only changes where the lure sits; it makes no sound.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "place",
+            "target": "made-14-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "milo"
+            ],
+            "name": "near",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Ring den.",
+    "room": 2,
+    "turn": 17,
+    "ms": 14441,
+    "expected": [
+      "ring"
+    ],
+    "reply": {
+      "revision": 17,
+      "runId": "followup-live-6341fc9f-4d66-4c2e-b26e-8261dc46177a",
+      "requestId": "followup-21c28888-09e1-4673-8237-01c741752f11",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Pull the Bell lure’s cord to ring it beside Milo and draw the Witness away from the conduit.",
+        "assumption": "The lure remains beside Milo and its cord can be pulled remotely.",
+        "reason": "If it works, the Witness is distracted before delivering the construction report.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "trigger",
+            "target": "made-14-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Ring the bell lure we made.",
+    "room": 0,
+    "turn": 8,
+    "ms": 6271,
+    "expected": [],
+    "reply": {
+      "revision": 8,
+      "runId": "followup-live-952a5349-ae31-4df4-a99f-d0f2ad825419",
+      "requestId": "followup-f96b3808-7fa3-4610-ad32-baa33a0d4915",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "The bell lure was already used up, so there is nothing left to ring.",
+        "assumption": "You could instead travel through the open gate with Milo.",
+        "reason": "The lure cannot be triggered after it has been consumed.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Ring the bell lure we made.",
+    "room": 1,
+    "turn": 9,
+    "ms": 9218,
+    "expected": [],
+    "reply": {
+      "revision": 9,
+      "runId": "followup-live-43508bbc-df5a-456b-8f4f-8cff067cf2d8",
+      "requestId": "followup-ac346006-2407-4023-b8c2-1d1a05b91e47",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "The bell lure is still beside the Watch Room gate, not here in Kevin’s Stores.",
+        "assumption": "You cannot ring it from this room without a connected cord or lure mechanism reaching here.",
+        "reason": "Backtrack to the Watch Room to use it, or prepare a new lure from available materials.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  }
+]

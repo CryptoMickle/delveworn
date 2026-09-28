@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "from": {
+    "left": 23,
+    "top": 32
+  },
+  "to": {
+    "left": 23,
+    "top": 32
+  },
+  "source": {
+    "source": "made-14-0",
+    "place": "entry",
+    "point": {
+      "left": 49,
+      "top": 84
+    },
+    "turn": 18
+  },
+  "changes": [
+    "Bell lure sounds remotely. The Witness hears the sound.",
+    "The Witness investigates the actual sound source through your next attempt.",
+    "The Witness is distracted. The report is still undelivered."
+  ],
+  "reportStatus": "distracted",
+  "physicalSteps": [
+    {
+      "responses": [
+        {
+          "actor": "witness",
+          "route": [
+            {
+              "left": 23,
+              "top": 32
+            },
+            {
+              "left": 25.6,
+              "top": 57.4
+            },
+            {
+              "left": 41.22182540694798,
+              "top": 72.33856882600897
+            }
+          ],
+          "focus": {
+            "left": 49,
+            "top": 84
+          }
+        }
+      ],
+      "reportBeats": [
+        {
+          "kind": "notice",
+          "text": "The Witness is distracted. The report is still undelivered.",
+          "point": {
+            "left": 23,
+            "top": 32
+          }
+        }
+      ]
+    }
+  ]
+}
