@@ -1,3 +1,4 @@
+import { applyItemAgreement, agreementDescription } from "./item-agreements";
 import { applyHelper, advanceHelper, interruptHelper, activeHelper, activeHold, holdingGate, maintainHold, helperStatus, type MiloTask } from "./milo-help";
 import { reportRules, prepareCourier, advanceReports, courierCanCloseGate, reportDescription, reportIntroduction, type ReportCourier } from "./report-delivery";
 import type { RoomBeat } from "./room-events";
@@ -18,7 +19,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number };
-export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -26,7 +27,7 @@ export const PROMISES: Record<Condition, string> = {
   "no-fire": "Start no new fires until the expedition ends.",
   "spare-gary": "Do not tie Gary up during this expedition.",
 };
-export type Agreement = { id: string; condition: Condition; status: "active" | "kept" | "broken"; madeAt: number; resolvedAt: number | null; borrowed: boolean };
+export type Agreement = { id: string; condition: Condition; status: "active" | "kept" | "broken" | "released"; madeAt: number; resolvedAt: number | null; borrowed: boolean };
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point };
@@ -52,7 +53,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -84,7 +85,7 @@ function settle(world: World, agreement: Agreement, status: "kept" | "broken", c
 function followPromises(world: World, effect: Effect, changes: string[]) {
   const keyNow = world.things.find(t => t.id === "key");
   const oldLoan = [...world.agreements].reverse().find(a => a.condition === "return-key");
-  if (oldLoan?.status === "kept" && (!keyNow || keyNow.place !== "gary" || keyNow.tags.includes("broken"))) {
+  if (oldLoan?.status === "kept" && !world.living?.gifts?.key?.previousLoans.includes(oldLoan.id) && (!keyNow || keyNow.place !== "gary" || keyNow.tags.includes("broken"))) {
     if (currentRules(world)) world.garyTrust = Math.max(-3, world.garyTrust - 1);
     oldLoan.status = "active"; oldLoan.borrowed = true; oldLoan.resolvedAt = null;
     changes.push("You have taken the key again. Your promise to return it still applies.");
@@ -115,7 +116,7 @@ export function itemCondition(world: World, thing: Thing): string {
   const support = world.attachments.filter(a => a.target === thing.id);
   const linked=world.living?.links.find(a=>a.material===thing.id);
   const helper = activeHold(world) && ["milo",world.helper!.item,world.helper!.target].includes(thing.id) ? `Milo: ${helperStatus(world)} Stop or change his task to release the material.` : "";
-  return [helper, linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
+  return [agreementDescription(world, thing.id), helper, linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
 }
 function releaseAttachment(world: World, attachment: Attachment, changes: string[]) {
   world.attachments = world.attachments.filter(a => a !== attachment);
@@ -251,6 +252,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
       changes.push(`You ${CONTACT_GESTURES[e.name as keyof typeof CONTACT_GESTURES]} ${get(e.target).name}.`);
       continue;
     }
+    if (applyItemAgreement(next, e, proposal, changes)) continue;
     if (applyLivingEffect(next, e, proposal, changes)) { afterLivingEffect(prior,next,e,changes); continue; }
     if (next.living && e.kind === "detach" && next.living.links.some(a => a.material === e.target)) { next.living.links = next.living.links.filter(a => { if(a.material !== e.target)return true; if(currentRules(next))releaseLivingMaterial(next,a); const person=next.things.find(t=>t.id===a.target); if(person?.id==="stores-door" && a.kind==="tether")person.tags=[...person.tags.filter(t=>t!=="open"),"broken"]; if(person && a.kind!=="tether")person.tags=person.tags.filter(t=>t!==(a.kind==="disguise"?"disguised":"bound")); return false; }); changes.push("The material is released from its current use."); collectDetached(next, e.target, changes); continue; }
     if (combatEffect(next, e, proposal.risk, changes)) { afterLivingEffect(prior,next,e,changes); continue; }

@@ -1,4 +1,5 @@
 /** Versioned living-world rules; the replay boundary preserves historical outcomes. */
+import { itemOwner, type GiftDeed } from "./item-agreements";
 import { currentRules, looseMaterial, personalMaterial, characterCapabilities, investigateSound } from "./world-rules";
 import type { Effect, Proposal, Thing, World } from "./engine";
 import { vitality, opponents } from "./combat";
@@ -12,7 +13,8 @@ export type LivingState = {
   suspicion: number[]; notes: { id: string; text: string; turn: number }[];
   facts: string[]; links: { material: string; target: string; kind: "disguise" | "restraint" | "tether" }[];
   functions: Record<string, FunctionKind[]>;
-  debts: { id: string; person: string; condition: "return-item" | "bring-item" | "no-fire" | "spare"; item: string; status: "active" | "kept" | "broken"; text: string }[];
+  debts: { id: string; person: string; condition: "return-item" | "bring-item" | "no-fire" | "spare"; item: string; status: "active" | "kept" | "broken" | "released"; text: string }[];
+  gifts?: Record<string, GiftDeed>;
   trust: Record<string, number>; rested: boolean; opening: string | null;
 };
 export const livingKinds = ["connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect"] as const;
@@ -175,7 +177,7 @@ export function livingContext(w:World) {
   if(!w.living)return undefined;
   const layout=roomLayout(w),guard=ROOMS[w.room].watcher;
   const debts=currentRules(w)?[...w.living.debts.filter(d=>d.status==="active"),...w.living.debts.filter(d=>d.status!=="active").slice(-20)]:w.living.debts;
-  return {...w.living,debts,...(currentRules(w)?{capabilities:local(w).filter(t=>t.kind==="person").map(t=>({id:t.id,...characterCapabilities(w,t.id)}))}:{}),playerScreened:screened(w),distanceToWatcher:guard?Math.round(floorDistance(layout.pointFor("player"),layout.pointFor(guard))):null,advice:livingAdvice(w)};
+  return {...w.living,debts,itemOwners:Object.fromEntries(local(w).filter(t=>t.kind==="object").map(t=>[t.id,itemOwner(w,t.id)])),...(currentRules(w)?{capabilities:local(w).filter(t=>t.kind==="person").map(t=>({id:t.id,...characterCapabilities(w,t.id)}))}:{}),playerScreened:screened(w),distanceToWatcher:guard?Math.round(floorDistance(layout.pointFor("player"),layout.pointFor(guard))):null,advice:livingAdvice(w)};
 }
 
 /** Recheck causes after automatic fires, travel and every physical effect. */
@@ -200,7 +202,7 @@ export function releaseLivingMaterial(w:World,link:LivingState["links"][number])
 function reopenLoan(w:World,itemId:string,changes:string[]) {
   const l=w.living!,item=w.things.find(t=>t.id===itemId);
   const debt=[...l.debts].reverse().find(d=>d.condition==="return-item"&&d.item===itemId);
-  if(debt?.status==="kept"&&(!item||item.place!==debt.person||item.tags.includes("broken"))){
+  if(debt?.status==="kept"&&!l.gifts?.[itemId]?.previousLoans.includes(debt.id)&&(!item||item.place!==debt.person||item.tags.includes("broken"))){
     debt.status="active";l.trust[debt.person]=(l.trust[debt.person]??0)-1;
     changes.push(`The loan is active again: ${debt.text}`);
   }

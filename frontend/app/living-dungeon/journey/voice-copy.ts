@@ -28,6 +28,7 @@ export function spokenOutcome(changes: string[]): string {
     : /now open|shuts |Report stopped|Echo received|queues a report/.test(line) ? 85
     : /Promise broken|withdraws/.test(line) ? 80
     : /You and Milo enter/.test(line) ? 75
+    : /yours to keep|releases you/.test(line) ? 85
     : /→|covers|extinguish|holds|muffles|soaks|made/.test(line) ? 60
     : /^You:/.test(line) ? -20 : /: “/.test(line) ? 10 : /promise/i.test(line) ? 20 : 40;
   const meaningful = changes.filter(line => !/^(It worked\.|You talked\.)$/.test(line));

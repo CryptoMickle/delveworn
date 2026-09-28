@@ -1,5 +1,6 @@
 /** Rule version 6: contact is checked before an effect, using the same floor
  * footprints as walking. Renderers receive these routes; they do not approve them. */
+import { validateItemAgreement } from "./item-agreements";
 import type { Effect, Proposal, World } from "./engine";
 import { characterCapabilities } from "./world-rules";
 import { floorDistance, floorObstacles, validPoint, walkRoute, type Point } from "./navigation";
@@ -75,6 +76,13 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
   if (!contactRules(w)) return;
   const t = local(w, e.target);
   const approach = (actor: string, target: string | Point, kind: Reach = "contact", optional = false) => approachForEffect(w, actor, target, kind, motions, optional);
+  if (e.kind === "agreement") {
+    validateItemAgreement(w, e, p);
+    const item = local(w, e.materials[0]);
+    if (e.name === "gift" && item && !["player", "milo"].includes(item.place)) prepareContact(w, {...e,kind:"move",target:item.id,place:"player"},p,motions);
+    else approach("player",e.target,"conversation",true);
+    return;
+  }
   if (e.kind === "contact") { validateContact(w, e, p); approach("player", e.target); return; }
   if (e.kind === "say") {
     // Combat dialogue shares the maneuver's step. Do not walk away from the

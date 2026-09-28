@@ -1,6 +1,7 @@
 import { checkProposal, resolve, type Proposal, type World } from "./engine";
 import { ROOMS } from "./rooms";
 import { contactRules } from "./physical-contact";
+import { itemOwner, agreementRules } from "./item-agreements";
 
 /** Facts for new AI replies only. Never reinterpret a historical saved line as
  * permission, or silently turn prose into an action. */
@@ -60,6 +61,17 @@ export function hasUnsupportedOutcomeClaim(world: World, proposal: Proposal): bo
   const after=resolve(world,proposal,0).world;
   return proposal.effects.some(e=>e.kind==="say" && e.target!=="player" && (e.text.match(/[^.!?;]+[.!?;]?/g)??[]).some(line=>{
     if(line.trim().endsWith("?")||/\b(?:if|whether|unless|until|would|could)\b/i.test(line))return false;
+    if(agreementRules(world)) {
+      const gift = /\b(?:you (?:can|may) keep|(?:it(?:['’]s| is)|the .+ is) yours(?: to keep)?|(?:my|the) .+ is a gift)\b/i.test(line);
+      const released = /\b(?:you (?:no longer|do not|don['’]t) (?:owe|have to return|need to return)|no need to return|I (?:release you|waive|forgive your))\b/i.test(line);
+      const items=world.things.filter(t=>t.kind==="object" && (itemOwner(world,t.id)===e.target || itemOwner(world,t.id)==="player"));
+      const named=items.filter(t=>[t.id,t.name,t.name.split(/\s+/).at(-1)!].some(n=>line.toLowerCase().includes(n.toLowerCase())));
+      const referenced=named.length?named:items.filter(t=>proposal.effects.some(x=>x.kind==="agreement"&&x.name==="gift"&&x.materials[0]===t.id)||world.living?.gifts?.[t.id]?.from===e.target||world.living?.debts.some(d=>d.item===t.id&&d.person===e.target&&d.status==="active"));
+      if(gift && (!referenced.length || referenced.some(t=>itemOwner(after,t.id)!=="player"))) return true;
+      const specifiedRelease=proposal.effects.find(x=>x.kind==="agreement"&&x.target===e.target&&x.name==="release");
+      const specificSucceeded=specifiedRelease && (after.living?.debts.some(d=>d.id===specifiedRelease.text&&d.status==="released") || after.agreements.some(d=>d.id===specifiedRelease.text&&d.status==="released"));
+      if(released && !(specificSucceeded && !named.length && !/\b(?:all|anything|every)\b/i.test(line)) && (after.living?.debts.some(d=>d.person===e.target&&d.status==="active"&&(!named.length||named.some(t=>t.id===d.item))) || e.target==="gary"&&after.agreements.some(d=>d.status==="active"&&(!named.length||named.some(t=>t.id==="key")&&d.condition==="return-key")))) return true;
+    }
     if(contactRules(world) && /\b(?:I(?: am|'m|’m)? (?:holding|hold|take|taking|shake|shaking) your hand|we are holding hands|I(?: am|'m|’m)? (?:hugging|hug|embracing|embrace) you)\b/i.test(line) && !proposal.effects.some(x=>x.kind==="contact" && x.target===e.target))return true;
     if(/\bMilo (?:is|stands) (?:now )?(?:free|unbound)\b/i.test(line) && after.things.find(t=>t.id==="milo")?.tags.includes("bound"))return true;
     if(!/\b(?:I (?:have )?(?:gave|give|handed|hand|passed|pass) you|you (?:now )?have my)\b/i.test(line))return false;

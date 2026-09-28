@@ -21,12 +21,14 @@ export function epilogue(w: World): string[] {
   const scars = vitality(w, "player").max - vitality(w, "player").health;
   const made = w.things.filter(t => t.id.startsWith("made-") && ["player", "milo"].includes(t.place));
   return ["Milo adds the way home to his map. For once, he lets you check the directions.",
-    broken ? `Gary will remember ${broken} broken ${broken === 1 ? "promise" : "promises"}. Getting out did not erase your debts.` : kept ? "Gary has a story about an adventurer who kept their word." : "You found a way through without borrowing Gary’s trust.",
+    broken ? `Gary will remember ${broken} broken ${broken === 1 ? "promise" : "promises"}. Getting out did not erase your debts.` : kept ? "Gary has a story about an adventurer who kept their word." : w.agreements.some(a=>a.status==="released") ? "Gary agreed to release you from your remaining promise." : "You found a way through without borrowing Gary’s trust.",
     ...Array.from(new Set(w.living?.debts.map(d=>d.person)??[])).map(id=>{
       const debts=w.living!.debts.filter(d=>d.person===id);
       const name=w.things.find(t=>t.id===id)?.name??id, kept=debts.filter(d=>d.status==="kept").length, broken=debts.filter(d=>d.status==="broken").length;
-      return `${name} remembers your promises: ${kept} kept, ${broken} broken.`;
+      const released=debts.filter(d=>d.status==="released").length;
+      return `${name} remembers your promises: ${kept} kept, ${broken} broken.${released ? ` ${released} released by agreement.` : ""}`;
     }),
+    ...Object.entries(w.living?.gifts??{}).filter(([id])=>w.things.some(t=>t.id===id&&["player","milo"].includes(t.place))).map(([id,g])=>`${w.things.find(t=>t.id===g.from)?.name??g.from} let you keep ${w.things.find(t=>t.id===id)!.name}. You carry it as a gift.`),
     echoKnowledge(w).length ? `Echo prepared for ${echoKnowledge(w).join(", ")}. You found a way beyond those expectations.` : "Echo received no reports of your tricks. Your methods leave the dungeon with you.",
     made.length ? `You bring ${made.map(t => t.name).join(" and ")} back into daylight — something that did not exist when you entered.` : scars ? "Your wounds tell part of the story. Bringing Milo home tells the rest." : "You and Milo step into daylight without wounds."];
 }
