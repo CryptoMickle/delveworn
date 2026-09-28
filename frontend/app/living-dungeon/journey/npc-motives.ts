@@ -1,5 +1,5 @@
 import type { World } from "./engine";
-import { agreementRules, kevinThankYouOffer } from "./item-agreements";
+import { agreementRules, kevinThankYouOffer, itemOwner } from "./item-agreements";
 
 export type NpcMotive = { wants: string; evidence: string[]; offer: "thanks-gift" | null };
 /** Present people only; their own agreements and observable work, not global trust. */
@@ -16,7 +16,7 @@ export function npcMotive(w: World, id: string): NpcMotive | null {
   if (id === "kevin") {
     const ramp = w.things.find(t => t.id === "stores-door"), gift = w.living!.gifts?.hammer;
     if (gift?.reason === "ramp-and-return") evidence.push("He gave you his spare hammer to thank you for the supported ramp and your kept return promise.");
-    else if (gift) evidence.push("He already gave you his spare hammer. The gift remains yours; any separate later promises still apply.");
+    else if (gift && itemOwner(w,"hammer") === "player") evidence.push(gift.exchangedFor ? "You acquired his hammer in a trade. Any separate later promises still apply." : "He already gave you his spare hammer. The gift remains yours; any separate later promises still apply.");
     else if (kevinThankYouOffer(w)) evidence.push("The ramp is supported and you returned his hammer as promised. He offers the spare hammer as a thank-you, yours to keep.");
     else if (ramp?.tags.includes("broken")) evidence.push("His loading ramp is still broken. Spare boards and a metal tool can repair it; a rope climb is another way through.");
     else evidence.push(`${ramp?.tags.includes("open") ? "The route through his stores is open." : "The onward gate is closed."} Returning borrowed equipment honours your agreement; it does not give you ownership.`);

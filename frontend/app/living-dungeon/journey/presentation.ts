@@ -31,7 +31,7 @@ export function epilogue(w: World): string[] {
       const released=debts.filter(d=>d.status==="released").length;
       return `${name} remembers your promises: ${kept} kept, ${broken} broken.${released ? ` ${released} released by agreement.` : ""}`;
     }),
-    ...Object.entries(w.living?.gifts??{}).filter(([id])=>w.things.some(t=>t.id===id&&["player","milo"].includes(t.place))).map(([id,g])=>`${w.things.find(t=>t.id===g.from)?.name??g.from} let you keep ${w.things.find(t=>t.id===id)!.name}. You carry it as a gift.`),
+    ...Object.entries(w.living?.gifts??{}).filter(([id])=>(!w.living?.gifts?.[id]?.to || w.living.gifts[id].to === "player") && w.things.some(t=>t.id===id&&["player","milo"].includes(t.place))).map(([id,g])=>g.exchangedFor ? `You traded for ${w.things.find(t=>t.id===id)!.name}. It is yours to keep.` : `${w.things.find(t=>t.id===g.from)?.name??g.from} let you keep ${w.things.find(t=>t.id===id)!.name}. You carry it as a gift.`),
     echoKnowledge(w).length ? `Echo prepared for ${echoKnowledge(w).join(", ")}. You found a way beyond those expectations.` : "Echo received no reports of your tricks. Your methods leave the dungeon with you.",
     made.length ? `You bring ${made.map(t => t.name).join(" and ")} back into daylight — something that did not exist when you entered.` : scars ? "Your wounds tell part of the story. Bringing Milo home tells the rest." : "You and Milo step into daylight without wounds."];
 }

@@ -1,0 +1,231 @@
+{
+  "save": {
+    "version": 13,
+    "scenario": "journey-alcove-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "freeplay-12f666fa-0662-4aa1-a288-fbf24cf56ca0",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want an overview only; no action yet.",
+          "assumption": "Gary guards Milo, his key, and the closed exit gate.",
+          "reason": "You could bargain with cheese, ask Gary for terms, distract him, take the key, or fight. Milo must be freed before you travel.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary holds the key and blocks the gate. Ask his terms, trade your cheese, distract him to take the key, or fight; then unlock Milo before leaving."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "Offer Gary his key back before leaving and promise not to bind him, in exchange for freeing Milo and opening the gate.",
+          "assumption": "Gary accepts because this preserves his control and gets his key returned.",
+          "reason": "The key is loaned only long enough to unlock Milo, and must be returned before you leave this room.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key",
+            "spare-gary"
+          ],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before you leave, and keep your hands off me. Free Milo, then we have a deal."
+            }
+          ]
+        },
+        "roll": 99,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You want a factual recap only, with no new action.",
+          "assumption": "The failed attempt was your proposed deal sequence.",
+          "reason": "It began by taking Gary’s key before he had accepted terms, so it failed. Milo stayed bound and the gate stayed shut; Gary never spoke or agreed.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "reflect",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "You tried to take Gary’s key before securing his consent, so nothing else happened. Ask his terms or offer a formal deal first; cheese-for-key is another option."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Trade your wrapped cheese to Gary for his iron key.",
+          "assumption": "Gary is hungry enough to consider a direct food barter.",
+          "reason": "The cheese goes to Gary before he hands over the key.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "cheese",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Fine. Cheese for the key—but I’m still watching that gate."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      }
+    ]
+  },
+  "worldHash": "615cd58da718a7951b31f2e59ee1f3c79539781c87dd6513fbaae353b1f23cc3"
+}

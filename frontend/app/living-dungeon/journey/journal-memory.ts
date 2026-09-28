@@ -101,7 +101,9 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
     }
   }
   for (const [item, deed] of Object.entries(after.living?.gifts ?? {})) {
-    if (before.living?.gifts?.[item]?.turn !== deed.turn) add("transfer", [deed.from,item,"player"], `${name(after,deed.from)} gave you ${name(after,item)} as a gift. It is yours to keep.${deed.reason === "ramp-and-return" ? " His thanks for the supported ramp and your kept return promise." : ""}`, true, `gift:${item}:${deed.turn}`);
+    if (before.living?.gifts?.[item]?.turn === deed.turn) continue;
+    if(deed.exchangedFor) { if(deed.to === "player") add("transfer",[deed.from,item,deed.exchangedFor,"player"],`You traded ${name(before,deed.exchangedFor)} to ${name(after,deed.from)} for ${name(after,item)}. You own ${name(after,item)}; ${name(after,deed.from)} owns ${name(after,deed.exchangedFor)}.`,true,`trade:${item}:${deed.turn}`); continue; }
+    add("transfer", [deed.from,item,"player"], `${name(after,deed.from)} gave you ${name(after,item)} as a gift. It is yours to keep.${deed.reason === "ramp-and-return" ? " His thanks for the supported ramp and your kept return promise." : ""}`, true, `gift:${item}:${deed.turn}`);
   }
   for (const a of after.agreements) {
     const prior = before.agreements.find(b=>b.id===a.id);
