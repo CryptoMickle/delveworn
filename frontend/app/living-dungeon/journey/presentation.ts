@@ -7,6 +7,7 @@ export function currentGoal(w: World): string {
   if (journeyLost(w)) return "Your journey has ended. Your journal remembers what happened.";
   if (opponents(w).length) return "Find an opening, disarm your opponent or retreat.";
   if (w.things.find(t => t.id === "milo")?.tags.includes("bound")) return "Free Milo and find a way past Gary.";
+  if (w.company?.status === "waiting" && here(w).find(t => t.id === ROOMS[w.room].door)?.tags.includes("open")) return "The gate is open. Call Milo back before leaving together.";
   if (here(w).find(t => t.id === ROOMS[w.room].door)?.tags.includes("open"))
     return w.room === 3 ? "The final gate is open. Lead Milo to the surface." : "The gate is open. Choose what to take, then go together.";
   if(w.living && w.room===1 && here(w).find(t=>t.id==="stores-door")?.tags.includes("broken"))return "Repair the collapsed ramp, or secure a line and climb with Milo.";

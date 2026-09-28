@@ -1,3 +1,4 @@
+import { activeCompany, following, applyCompany, interruptCompany, companyRoute, applyCompanyPosition, advanceCompany, checkCompanyTravel, type MiloCompany, type CompanyPosition } from "./milo-company";
 import { applyItemAgreement, agreementDescription } from "./item-agreements";
 import { applyHelper, advanceHelper, interruptHelper, activeHelper, activeHold, holdingGate, maintainHold, helperStatus, type MiloTask } from "./milo-help";
 import { reportRules, prepareCourier, advanceReports, courierCanCloseGate, reportDescription, reportIntroduction, type ReportCourier } from "./report-delivery";
@@ -30,11 +31,11 @@ export const PROMISES: Record<Condition, string> = {
 export type Agreement = { id: string; condition: Condition; status: "active" | "kept" | "broken" | "released"; madeAt: number; resolvedAt: number | null; borrowed: boolean };
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
-export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point };
+export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point; company?: CompanyPosition };
 export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
-export type World = { courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
+export type World = { company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -212,7 +213,7 @@ function passageOfTime(before: World, next: World, changes: string[], distracted
   if (prior.dark && !now.dark) changes.push("The room is lit again. Darkness no longer covers your movements.");
   if (!prior.smoke && now.smoke) changes.push("Smoke fills the room, obscuring the watcher’s view while the loose material burns.");
 }
-type PhysicalPhases = { reportBefore?: World; reportBeats?: RoomBeat[]; helperBefore?: World; helperBeats?: RoomBeat[]; approaches?: ContactMotion[]; preparations?: MaterialStep[]; completion?: ContactMotion[]; responses?: ContactMotion[] };
+type PhysicalPhases = { companyBefore?: World; companyBeats?: RoomBeat[]; reportBefore?: World; reportBeats?: RoomBeat[]; helperBefore?: World; helperBeats?: RoomBeat[]; approaches?: ContactMotion[]; preparations?: MaterialStep[]; completion?: ContactMotion[]; responses?: ContactMotion[] };
 function applyEffects(world: World, proposal: Proposal): { world: World; changes: string[] } & PhysicalPhases {
   const next = clone(world), changes: string[] = [], approaches: ContactMotion[] = [], preparations: MaterialStep[] = [], completion: ContactMotion[] = [];
   const get = (id: string) => getHere(next, id);
@@ -239,6 +240,8 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
   const consent = (person = watcher(next)) => !person || subdued(next, person.id) || person.tags.some(tag => ["friendly", "distracted", "bound"].includes(tag));
   for (const [i, e] of proposal.effects.entries()) {
     const detachHeld = activeHold(next) && e.kind === "detach" && e.target === next.helper!.item;
+    interruptCompany(next, e, changes);
+    if (applyCompany(next, e, proposal, changes)) continue;
     interruptHelper(next, e, changes);
     if (applyHelper(next, e, proposal, changes)) continue;
     validateLivingEffect(next, e);
@@ -395,6 +398,9 @@ function outcome(world: World, p: Proposal, success: boolean) {
       followPromises(result.world, transfer, result.changes); afterLivingEffect(result.helperBefore, result.world, transfer, result.changes);
     }
   }
+  if (activeCompany(result.world)) {
+    result.companyBefore = clone(result.world); result.companyBeats = advanceCompany(result.world, result.changes);
+  }
   return result;
 }
 export function checkProposal(world: World, p: Proposal): { ok: boolean; reason: string; changes: string[]; failureChanges: string[]; chance: number } {
@@ -445,8 +451,10 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
       if (s.version >= 9 && index === s.reportEntries) w.living!.rules = 9;
       if (!e || typeof e !== "object") return null;
       if ("walk" in e) {
-        if (s.version === 1 || !keys(e, ["walk"]) || !validPoint(e.walk)) return null;
+        if (s.version === 1 || !keys(e, "company" in e ? ["walk", "company"] : ["walk"]) || !validPoint(e.walk)) return null;
         w = applyWalkPosition(w, e.walk);
+        if ("company" in e) applyCompanyPosition(w, e.company!);
+        else if (following(w)) return null;
       } else {
         if (!keys(e, "scene" in e ? ["proposal", "roll", "scene"] : ["proposal", "roll"]) || !validProposal(e.proposal)) return null;
         const before = w, result = resolve(w, e.proposal, e.roll);
@@ -471,9 +479,23 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   } catch { return null; }
 }
 /** Exploration does not advance attempts, reports, fire or agreements. */
+export type WalkMotion = { route: Point[]; companionRoute: Point[] };
+export function planWalk(world: World, target: Point, from?: Point, miloFrom?: Point): WalkMotion & { world: World } {
+  if (miloFrom && !validPoint(miloFrom)) throw new Error("Milo’s position is unavailable.");
+  const movingWorld = following(world) && miloFrom ? {...world,actors:{...world.actors,milo:miloFrom}} : world;
+  const route = walkRoute(movingWorld, target, from);
+  if (!route) throw new Error("Choose a clear spot on the floor.");
+  const next = applyWalkPosition(movingWorld, target);
+  let companionRoute: Point[] = [];
+  if (following(next)) {
+    const path = companyRoute(next, miloFrom);
+    applyCompanyPosition(next, {point:path?.at(-1) ?? miloFrom ?? roomLayout(world).pointFor("milo"), blocked:path === null});
+    companionRoute = path ?? [];
+  }
+  return { world:next, route, companionRoute };
+}
 export function resolveWalk(world: World, target: Point, from?: Point): World {
-  if (!walkRoute(world, target, from)) throw new Error("Choose a clear spot on the floor.");
-  return applyWalkPosition(world, target);
+  return planWalk(world,target,from).world;
 }
 /** Replay recorded positions without rechecking changeable art footprints.
  * Future room layouts must not make an existing journal unreadable. */
@@ -487,17 +509,31 @@ function applyWalkPosition(world: World, target: Point): World {
   player.place = floorPlace(target);
   return next;
 }
-export function walkingSave(save: Save, target: Point, from?: Point): Save {
+export function walkingSave(save: Save, target: Point, from?: Point, miloFrom?: Point): Save {
+  return walkingStep(save,target,from,miloFrom).save;
+}
+export function walkingStep(save: Save, target: Point, from?: Point, miloFrom?: Point): {save:Save;motion:WalkMotion} {
   const world = restoreSave(save);
   if (!world) throw new Error("This journey could not be read.");
-  resolveWalk(world, target, from);
+  const motion = planWalk(world, target, from, miloFrom);
+  return {save:saveWalkPosition(save, motion.world, target),motion};
+}
+/** Stop an in-flight walk at the visible feet before an explicit action. */
+export function checkpointCompanyWalk(save: Save, feet: {player:Point;milo:Point}): Save {
+  const w=restoreSave(save), last=save.entries.at(-1);
+  if (!w || !following(w) || !last || !("walk" in last) || !last.company) return save;
+  const next=applyWalkPosition(w,feet.player);
+  applyCompanyPosition(next,{point:feet.milo,blocked:false});
+  return saveWalkPosition(save,next,feet.player);
+}
+function saveWalkPosition(save: Save, walked: World, target: Point): Save {
   // Only the final position matters between attempts; repeated taps cannot grow the journal.
   const entries = save.entries.slice();
   if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0, save.reportEntries ?? 0)) entries.pop();
   const version = save.version >= 3 ? save.version : 2;
   const base = restoreSave({ ...save, version, entries });
   const origin = base && roomLayout(base).pointFor("player");
-  if (!origin || Math.hypot(origin.left - target.left, origin.top - target.top) >= 1) entries.push({ walk: { ...target } });
+  if (following(walked) || !origin || Math.hypot(origin.left - target.left, origin.top - target.top) >= 1) entries.push({ walk: { ...target }, ...(following(walked) ? { company:{point:roomLayout(walked).pointFor("milo"),blocked:walked.company!.status === "blocked"} } : {}) });
   const next: Save = { ...save, version, entries };
   if (!restoreSave(next)) throw new Error("That spot is no longer reachable.");
   return next;
@@ -529,6 +565,7 @@ function travel(world: World, proposal: Proposal): { world: World; changes: stri
   if (world.things.find(t => t.id === "milo")!.tags.includes("bound")) throw new Error("Free Milo before travelling together.");
   if (world.things.find(t => t.id === "player")!.tags.includes("bound")) throw new Error("Free yourself before travelling.");
   if (destination > world.room && !door(world).tags.includes("open")) throw new Error("Open this room’s onward gate before travelling.");
+  checkCompanyTravel(world);
   const next = clone(world), changes: string[] = [];
   if (world.room === 0 && destination === 1) {
     for (const a of next.agreements.filter(a => a.status === "active" && a.condition === "return-key")) {

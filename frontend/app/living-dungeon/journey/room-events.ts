@@ -28,7 +28,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     // Only dialogue accepted by the engine can appear above a speaker.
     for (const e of proposal.effects) {
       const t = earlier.find(t => t.id === e.target);
-      if (e.kind === "help" && t && outcome.success) add("notice", "milo", outcome.changes.find(line => e.name !== "cancel" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops") || line.startsWith("Milo lets go")) ?? "Milo heard your request.");
+      if (e.kind === "help" && t && outcome.success) add("notice", "milo", outcome.changes.find(line => e.name === "follow" ? line.startsWith("Milo is following") : e.name === "stay" ? line.startsWith("Milo is waiting") : e.name !== "cancel" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops") || line.startsWith("Milo lets go")) ?? "Milo heard your request.");
       if (e.kind === "agreement" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.includes(e.name === "gift" ? "yours to keep" : "releases you")) ?? "The agreement changed.");
       if (e.kind === "contact" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.startsWith("You ")) ?? "Within reach");
       if (e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);
@@ -71,6 +71,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     if (before.garyPermission && !after.garyPermission) add("notice", "gary", "Gary withdraws his help");
     if (outcome.changes.some(line => line.includes("shuts the unbraced gate."))) add("closed", room.door, "The guard shuts the gate again");
   }
+  if(before.company && before.company.status !== "ended" && after.company?.status === "ended" && !proposal.effects.some(e=>e.kind === "help")) add("notice","milo",after.company.message);
   if(before.helper && ["working","blocked"].includes(before.helper.status) && after.helper?.status === "cancelled" && !proposal.effects.some(e=>e.kind==="help")) add("notice", "milo", after.helper.message);
   for (const report of after.reports) {
     const previous = before.reports.find(r => r.id === report.id);

@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useImperativeHandle, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { getEnemyArt } from "../../dungeon/scene";
 import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
 import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_ART, WITNESS_FACE, RookSprite } from "../mind/art";
 import { vitality } from "./combat";
-import { here, itemCondition, roomConditions, type Thing, type World } from "./engine";
+import { activeCompany, following } from "./milo-company";
+import { here, itemCondition, roomConditions, type Thing, type World, type WalkMotion } from "./engine";
 import { currentGoal } from "./presentation";
 import { ROOMS } from "./rooms";
 import { CHARACTER_SCALE, CHARACTER_ART_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
@@ -25,7 +26,7 @@ import { CarriedReport, ReportCourierArt } from "./report-courier-art";
 import { carriedReports } from "./report-delivery";
 import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments";
 import { useActorMotion } from "./use-actor-motion";
-export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children, onHelperAction, helperDisabled = false }: { onHelperAction?: (action: "cancel" | "wait") => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point) => Point[] | null; walkingDisabled?: boolean }) {
+export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children, onHelperAction, helperDisabled = false }: { walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
   const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment);
   const world = playback.beat?.frame ?? resolvedWorld;
@@ -33,6 +34,10 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
   const descriptionPrefix = useId();
   const painting = useRef<HTMLDivElement>(null);
   const acting = useActorMotion(playback.beat,playback.key,playback.paused,figures,playback.speed);
+  const [companionWalk,setCompanionWalk] = useState<{room:number;turn:number;key:number;beat:NonNullable<RoomTurn["beats"][number]> | null} | null>(null);
+  const companionSerial = useRef(0);
+  const companionBeat = !visibleMoment && companionWalk?.room === resolvedWorld.room && companionWalk.turn === resolvedWorld.turn ? companionWalk.beat : null;
+  const companionMotion = useActorMotion(companionBeat,`walk:${companionWalk?.key ?? 0}`,false,figures);
   const player = useRef<HTMLButtonElement>(null), animation = useRef<Animation | null>(null);
   const directionFrame = useRef<number | null>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
@@ -46,20 +51,27 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
   const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
   const layout = roomLayout(world);
   const materials = roomMaterials(world, layout);
-  function currentPosition(): Point {
-    if (player.current) {
-      const bounds = player.current.parentElement!.getBoundingClientRect(), style = getComputedStyle(player.current);
+  function currentPosition(actor = "player"): Point {
+    const node = figures.current.get(actor);
+    if (node) {
+      const bounds = node.parentElement!.getBoundingClientRect(), style = getComputedStyle(node);
       return { left: parseFloat(style.left) / bounds.width * 100, top: parseFloat(style.top) / bounds.height * 100 };
     }
-    return layout.pointFor("player");
+    return layout.pointFor(actor);
   }
+  useImperativeHandle(walkingFeetRef, () => () => {
+      const moving = ["player","milo"].some(id=>figures.current.get(id)?.getAnimations().some(a=>a.playState === "running" || a.playState === "paused"));
+      return !visibleMoment && moving ? {player:currentPosition(),milo:currentPosition("milo")} : null;
+  });
   function go(point: Point) {
     if (!onWalk || walkingDisabled) return;
     if (world.room !== resolvedWorld.room) { playback.skip(); return; }
     const target = { left: Math.round(point.left * 100) / 100, top: Math.round(point.top * 100) / 100 };
     const startingWidth = player.current ? `${parseFloat(getComputedStyle(player.current).width) / player.current.parentElement!.getBoundingClientRect().width * 100}%` : undefined;
-    const route = onWalk(target, currentPosition());
-    if (!route) { setWalkHint(animation.current ? "That spot is blocked. Still walking to your last destination." : "Choose a clear spot on the floor."); return; }
+    const motionPlan = onWalk(target, currentPosition(), currentPosition("milo"));
+    if (!motionPlan) { setWalkHint(animation.current ? "That spot is blocked. Still walking to your last destination." : "Choose a clear spot on the floor."); return; }
+    const {route,companionRoute} = motionPlan;
+    setCompanionWalk({room:resolvedWorld.room,turn:resolvedWorld.turn,key:++companionSerial.current,beat:companionRoute.length > 1 ? {kind:"approach",target:"milo",name:"Milo",text:"Milo follows you.",from:companionRoute[0],point:companionRoute.at(-1)!,route:companionRoute} : null});
     // Replace the old movement only after the new route is accepted. Detach its
     // callbacks so a queued cancellation cannot stop the replacement animation.
     const old = animation.current;
@@ -140,12 +152,12 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
         <WorkbenchArtwork />{layout.bench.map((t, i) => materials.bench.includes(t) ? renderProp(t, i) : null)}
         <span className={styles.zoneTable}>WORKSPACE</span>
       </div>
-      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter], walking=t.id === "player" && !!destination || acting.moving===t.id, direction=t.id === "player" && (!visibleMoment || destination) ? heading : acting.headingFor(t.id,spot); return <button key={t.id} ref={node=>{if(node)figures.current.set(t.id,node);else figures.current.delete(t.id);if(t.id==="player")player.current=node;}} data-person-id={t.id} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}>
+      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter], walking=t.id === "player" && !!destination || acting.moving===t.id || companionMotion.moving===t.id, direction=t.id === "player" && (!visibleMoment || destination) ? heading : t.id === "milo" && companionBeat ? companionMotion.headingFor(t.id,spot) : acting.headingFor(t.id,spot); return <button key={t.id} ref={node=>{if(node)figures.current.set(t.id,node);else figures.current.delete(t.id);if(t.id==="player")player.current=node;}} data-person-id={t.id} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}>
         <CharacterMotion thing={t} world={world} walking={walking} facing={direction.facing} reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}><CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} /><ConditionArt thing={t} /></CharacterMotion>{t.id === "witness" && <CarriedReport world={world} />}{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${t.name}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}
       </button>; })}
       <MiloHoldArt world={world} />
       <ReportCourierArt world={world} />
-      <SceneAnnotations world={world} painting={painting} figures={figures} moving={!!destination || !!playback.beat?.route} focus={playback.beat?.target ?? selected} selected={selected} onSelect={onSelect} descriptionPrefix={descriptionPrefix} />
+      <SceneAnnotations world={world} painting={painting} figures={figures} moving={!!destination || !!companionMotion.moving || !!playback.beat?.route} focus={playback.beat?.target ?? selected} selected={selected} onSelect={onSelect} descriptionPrefix={descriptionPrefix} />
       <span className={styles.zoneEntry}>ENTRANCE</span>
       {destination && <span className={styles.walkMarker} style={{ left: `${destination.left}%`, top: `${destination.top}%` }} aria-hidden="true" />}
       {things.filter(t => t.id === room.torch || t.id === room.door || t.id === "conduit").map(t => renderProp(t))}
@@ -162,6 +174,7 @@ export function JourneyScene({ world: resolvedWorld, selected, onSelect, onWalk,
       <p role="status"><b>Milo:</b> {helperStatus(world)}</p>
       {onHelperAction && activeHelper(resolvedWorld) && <div><button disabled={helperDisabled} onClick={() => onHelperAction("cancel")}>Stop Milo</button><button disabled={helperDisabled} title="Take a turn while Milo continues his errand" onClick={() => onHelperAction("wait")}>{activeHold(world) && world.helper!.phase === "holding" ? "Wait a turn" : "Wait for Milo"}</button></div>}
     </section>}
+    {activeCompany(world) && <div className={styles.companyStatus} aria-label="Milo's company"><span role="status">{world.company!.status === "waiting" ? "Milo waits here. Call him before leaving." : world.company!.status === "blocked" ? "Milo’s path is blocked. Come closer or clear the way." : "Milo is following you."}</span>{onHelperAction && activeCompany(resolvedWorld) && <button disabled={helperDisabled} aria-label={following(resolvedWorld) ? "Milo, wait here" : "Milo, follow me"} onClick={()=>onHelperAction(following(resolvedWorld) ? "stay" : "follow")}>{following(resolvedWorld) ? "Wait here" : "Follow me"}</button>}</div>}
     <div className={styles.roomTools}>
     {onWalk && !visibleMoment && <div className={styles.walkStatus} aria-live="polite">{walkingDisabled ? world.won ? "Your journey is complete." : "Walking is unavailable right now." : walkHint || "Tap clear floor to walk · no turn spent."}</div>}
       <RoomMaterials world={world} onSelect={onSelect} />

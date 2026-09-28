@@ -46,6 +46,11 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     }
     return {id:`${outcome.world.runId}:${outcome.world.turn}`,room:outcome.world.room,turn:outcome.world.turn,beats,positions:actors};
   }
+  if(outcome.companyBefore) {
+    const primary = stageRoomTurn(before,proposal,{...outcome,world:outcome.companyBefore,companyBefore:undefined,companyBeats:undefined});
+    const beats=(outcome.companyBeats ?? []).map(beat=>({...beat,frame:beat.frame ? {...beat.frame,actors:{...primary.positions,milo:roomLayout(beat.frame).pointFor("milo")}} : undefined}));
+    return {...primary,beats:[...primary.beats,...beats],positions:{...primary.positions,milo:roomLayout(outcome.world).pointFor("milo")}};
+  }
   if(outcome.helperBefore) {
     const primary = stageRoomTurn(before, proposal, {...outcome, world:outcome.helperBefore, helperBefore:undefined, helperBeats:undefined});
     const helperBeats = (outcome.helperBeats ?? []).map(beat => ({...beat, frame:beat.frame ? {...beat.frame, actors:{...primary.positions, milo:roomLayout(beat.frame).pointFor("milo")}} : undefined}));
