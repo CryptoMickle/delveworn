@@ -86,6 +86,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
         if(prior?.water!==undefined && now?.water!==undefined && prior.water>now.water) add("interaction",[source,e.target],`You poured water from ${prior.name} onto ${name(after,e.target)}. ${now.water} measures remained.`,false,`pour:${source}:${e.target}`,"player");
       }
       if((e.kind==="sound"||e.kind==="trigger") && after.lastSound?.source===e.target && after.lastSound.turn!==before.lastSound?.turn) add("interaction",[e.target,ROOMS[before.room].watcher??""].filter(Boolean),`You sounded ${name(after,e.target)}${e.kind==="trigger"?" remotely":""}.`,false,`sound:${e.target}`,"player");
+      if(e.kind==="place") add("transfer",[e.target,...e.materials],`You placed ${name(after,e.target)} ${e.name === "between" ? "between" : "beside"} ${e.materials.map(id=>name(before,id)).join(" and ")}.`,true,`placement:${e.target}:${after.turn}`,"player");
       if(e.kind==="contact") add("interaction",["player",e.target],`You ${CONTACT_GESTURES[e.name as keyof typeof CONTACT_GESTURES]} ${name(after,e.target)}.`,false,`contact:${e.target}:${e.name}`,"player");
       if(e.kind==="defend") add("combat",["player"],"You guarded against the next attack.",false,"defend","player");
       if(e.kind==="retreat") add("combat",["player"],"You retreated from the fight.",false,"retreat","player");

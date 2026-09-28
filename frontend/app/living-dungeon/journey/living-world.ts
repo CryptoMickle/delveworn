@@ -42,7 +42,7 @@ export function functionsFor(inputs: Thing[]): FunctionKind[] {
 }
 export function validateLivingEffect(w:World,e:Effect) {
   if(!w.living)return;
-  if(!["trigger","detach"].includes(e.kind)&&e.materials.some(id=>w.living!.links.some(a=>(a.material===id || currentRules(w)&&a.target===id))))throw new Error("That material is already in use. Detach it before using it for something else.");
+  if(!["trigger","detach","place"].includes(e.kind)&&e.materials.some(id=>w.living!.links.some(a=>(a.material===id || currentRules(w)&&a.target===id))))throw new Error("That material is already in use. Detach it before using it for something else.");
   if(e.kind==="move"&&w.living.links.some(a=>a.material===e.target))throw new Error("Detach that material before moving it separately.");
   if(currentRules(w) && e.kind==="tag" && e.enabled && ["bound","disguised"].includes(e.tag) && !get(w,e.target).tags.includes(e.tag) && !personalMaterial(w,e))throw new Error(e.tag==="bound"?"Restraints need available loose rope. Detach occupied material before reusing it.":"A disguise needs loose clothing in your satchel. Detach occupied clothing first.");
   if(e.kind==="craft") {

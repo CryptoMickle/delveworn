@@ -25,7 +25,7 @@ export function floorObstacles(world: World, actor = "player"): Obstacle[] {
       const p = layout.pointFor(t.id), radius = t.id === "echo" ? 8 : 5;
       return { id: t.id, left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 3 };
     }), ...[ROOMS[world.room].door, ...(world.room === 2 ? ["conduit"] : []), ...layout.navigationFloor.map(t => t.id)].map(id => {
-      const p = layout.pointFor(id); return { id, left: p.left - 4, right: p.left + 4, top: p.top - 3, bottom: p.top + 2 };
+      const p = layout.pointFor(id), item=world.things.find(t=>t.id===id), radius=item?.position && item.tags.includes("barrier") ? 6 : 4; return { id, left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 2 };
     })];
 }
 

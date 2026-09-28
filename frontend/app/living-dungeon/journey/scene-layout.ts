@@ -50,15 +50,17 @@ export function roomLayout(world: World) {
   const floorOccupied = [...bodies, ...fixtures];
   floorOccupied.push(box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67, 7, 5));
   const loose = things.filter(t => t.kind === "object" && zones.includes(t.place) && t.id !== room.torch && t.id !== room.door && t.id !== "conduit" && !world.attachments.some(a => a.material === t.id));
-  const bench = loose.filter(onWorkbench);
+  const positioned = loose.filter(t => t.position);
+  for (const t of positioned) { points.set(t.id,t.position!); floorOccupied.push(box(t.position!,12,14,0,6)); }
+  const bench = loose.filter(t => !t.position && onWorkbench(t));
   bench.forEach((t, i) => {
     const x = [26, 60, 86][i];
     if (x !== undefined) points.set(t.id, { left: BENCH_POSITION.left - WORKBENCH_WIDTH / 20 + x / 100 * WORKBENCH_WIDTH / 10, top: BENCH_POSITION.top - WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67 * (1 - (24 + i * 5) / 100) });
   });
   // Existing placements also validate saved walks. Keep them identical, then fill gaps with small materials.
-  const legacyFloor = loose.filter(t => !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
-  const floor = [...legacyFloor, ...loose.filter(t => !onWorkbench(t) && !legacyFloor.includes(t))];
-  const renderedFloor: Thing[] = [];
+  const legacyFloor = loose.filter(t => !t.position && !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
+  const floor = [...legacyFloor, ...loose.filter(t => !t.position && !onWorkbench(t) && !legacyFloor.includes(t))];
+  const renderedFloor: Thing[] = [...positioned];
   for (const t of floor) {
     const columns = t.place === "entry" ? [8, 36, 24] : t.place === "gate" ? [90, 76, 65] : [38, 48, 60, 72];
     const rows = t.place === "entry" ? [80, 62] : t.place === "gate" ? [54, 68, 85] : [68, 34];
@@ -90,13 +92,14 @@ export function roomLayout(world: World) {
   const sound = world.lastSound;
   const soundPoint = sound?.point ?? (sound ? placeFor(sound.source) === sound.place ? pointFor(sound.source)
     : sound.place === "entry" ? { left: 10, top: 76 } : sound.place === "gate" ? EXIT_POSITION : BENCH_POSITION : null);
-  return { navigationFloor: renderedFloor.filter(t => legacyFloor.includes(t)), soundPoint, people, bench: bench.slice(0, 3), floor: renderedFloor, omitted: floor.length - renderedFloor.length + Math.max(0, bench.length - 3), points, pointFor };
+  return { navigationFloor: renderedFloor.filter(t => t.position || legacyFloor.includes(t)), soundPoint, people, bench: bench.slice(0, 3), floor: renderedFloor, omitted: floor.length + positioned.length - renderedFloor.length + Math.max(0, bench.length - 3), points, pointFor };
 }
 
 export function sceneLocation(world: World, thing: Thing): string {
   const attached = world.attachments.find(a => a.material === thing.id);
   if (attached) return `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}`;
   if (thing.id === ROOMS[world.room].torch) return "Back wall";
+  if (thing.position && zones.includes(thing.place)) { const p=thing.position; return `On the floor · ${p.top < 40 ? "back" : p.top > 72 ? "front" : "middle"} ${p.left < 33 ? "left" : p.left > 67 ? "right" : "centre"}`; }
   const actual = world.actors?.[thing.id] ?? (thing.id === "player" ? world.navigation?.point : undefined);
   if (thing.kind === "person" && actual) {
     const layout = roomLayout(world);
@@ -111,7 +114,9 @@ export function sceneLocation(world: World, thing: Thing): string {
 /** Name labels have their own collision layout; saved feet never move to make
  * room for text. Coordinates use the painting, not each actor's small box. */
 export function characterLabels(world: World, focus: string | null = null, visible?: Map<string, Point & { height: number }>) {
-  const layout = roomLayout(world), occupied: Box[] = [], labels = new Map<string, Point>();
+  const layout = roomLayout(world), occupied: Box[] = layout.floor.filter(t=>t.position).map(t=>{
+    const size=loosePropSize(t);return box(t.position!,Math.max(10,size.height*size.aspect/10),size.height/6.67,0,4);
+  }), labels = new Map<string, Point>();
   const people = [...layout.people].sort((a,b) => Number(b.id === focus) - Number(a.id === focus));
   for (const person of people) {
     const feet = visible?.get(person.id) ?? layout.pointFor(person.id), height = visible?.get(person.id)?.height ?? CHARACTER_SCALE[person.id as SceneCharacter].height / 6.67;

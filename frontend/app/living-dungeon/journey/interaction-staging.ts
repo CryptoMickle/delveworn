@@ -97,7 +97,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     if (step.kind === "approach") checkedMoves([step.motion]);
     else {
       const item = find(step.item.id);
-      if (item) { item.place = "player"; item.room = "party"; }
+      if (item) { item.place = "player"; item.room = "party"; delete item.position; }
       emit({ kind: "transfer", target: step.item.id, name: step.item.name, text: `${step.item.name} collected for this attempt.`, item: copy(item), from: step.from, point: step.point });
     }
   }
@@ -149,7 +149,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
   for (const original of ordered) {
     if (contactRules(before) && !responsesShown && original.kind === "damage" && original.target === "player") { checkedMoves(outcome.responses); responsesShown = true; }
     const beat={...original}, old=find(beat.target), next=here(after).find(t=>t.id===beat.target);
-    if (materialRules(before) && beat.kind === "transfer" && old?.place === next?.place && outcome.preparations?.some(s => s.kind === "gather" && s.item.id === beat.target)) continue;
+    if (!(outcome.success && proposal.effects.some(e=>e.kind === "place" && e.target === beat.target)) && materialRules(before) && beat.kind === "transfer" && old?.place === next?.place && outcome.preparations?.some(s => s.kind === "gather" && s.item.id === beat.target)) continue;
     const source=old ? point(old.id) : beat.from;
     if (beat.kind==="speech") {
       const listener=beat.target==="player" ? partner : beat.target;
@@ -178,6 +178,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       if(!proposal.effects.some(e=>e.kind==="trigger")) approach("player",beat.target,"object");frame.lastSound=copy(after.lastSound);
       if(frame.lastSound)frame.lastSound.point=point(beat.target);
     } else if (beat.kind==="move" && old && next) {
+      if(after.lastSound && here(after).find(t=>t.id===after.lastSound!.source)?.position && outcome.responses?.some(m=>m.actor===old.id)) continue;
       if(next.tags.includes("distracted") && after.lastSound && proposal.effects.some(e=>(e.kind==="sound"||e.kind==="trigger"))) approach(old.id,after.lastSound.point ?? destinationLayout.pointFor(after.lastSound.source),"object");
       else move(old.id,walkRoute(frame,destinationLayout.pointFor(old.id),point(old.id),old.id) ?? approachRoute(frame,old.id,destinationLayout.pointFor(old.id),"object"),`${shortName(old)} moves to the ${next.place}.`);
     } else if (beat.kind==="craft") {
@@ -210,7 +211,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
     // Reveal only the change belonging to this beat. In particular, the gate,
     // captivity and ownership must not change on screen before the approach.
     if (old && next) {
-      if (beat.kind==="move" || beat.kind==="transfer") { old.place=next.place;old.room=next.room; }
+      if (beat.kind==="move" || beat.kind==="transfer") { old.place=next.place;old.room=next.room; if(next.position) old.position=copy(next.position); else delete old.position; }
       if (materialRules(before) && (beat.kind === "transfer" || beat.condition || tagKinds[beat.kind] || beat.kind === "notice" && proposal.effects.some(e=>e.target===beat.target && ["connect","brace","detach","repair"].includes(e.kind)))) revealConnections();
       const tag=beat.condition?.tag ?? tagKinds[beat.kind];
       if(tag) old.tags=next.tags.includes(tag) ? [...new Set([...old.tags,tag])] : old.tags.filter(t=>t!==tag);

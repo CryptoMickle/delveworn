@@ -19,7 +19,7 @@ export function physicalRisk(w: World, effects: Effect[]): "safe" | "uncertain" 
   if (effects.some(e => e.kind === "tag" && e.target === "milo" && e.tag === "bound" && !e.enabled)
     && w.things.some(t => t.id === "milo" && t.tags.includes("bound"))
     && !w.things.some(t => t.id === "key" && !t.tags.includes("broken") && ["player", "milo"].includes(t.place) && (t.room === w.room || t.room === "party"))) return "bold";
-  return effects.some(e => e.kind === "move" && w.things.some(t => t.id === e.target && t.kind === "object" && t.place !== e.place && t.tags.includes("burning"))) ? "uncertain" : "safe";
+  return effects.some(e => (e.kind === "move" || e.kind === "place") && w.things.some(t => t.id === e.target && t.kind === "object" && (e.kind === "place" || t.place !== e.place) && t.tags.includes("burning"))) ? "uncertain" : "safe";
 }
 export function characterCapabilities(w: World, id: string) {
   const t = w.things.find(t => t.id === id && t.kind === "person"), alive = !!t && (w.combat?.health[id] ?? 1) > 0;

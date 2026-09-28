@@ -103,7 +103,7 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
     else {
       const carrier = holder?.kind === "person" ? holder.id : "player";
       if (!holder) approach(carrier, t.id, "object");
-      const placed = structuredClone(w); placed.things.find(x => x.id === t.id)!.place = e.place;
+      const placed = structuredClone(w); placed.things.find(x => x.id === t.id)!.place = e.place; delete placed.things.find(x => x.id === t.id)!.position;
       approach(carrier, roomLayout(placed).pointFor(t.id), "object");
     }
     return;

@@ -1,3 +1,4 @@
+import { preparePlacement, applyPlacement, clearHeldPositions, respondToPlacedSound } from "./object-placement";
 import { activeCompany, following, applyCompany, interruptCompany, companyRoute, applyCompanyPosition, advanceCompany, checkCompanyTravel, type MiloCompany, type CompanyPosition } from "./milo-company";
 import { applyItemAgreement, agreementDescription } from "./item-agreements";
 import { applyHelper, advanceHelper, interruptHelper, activeHelper, activeHold, holdingGate, maintainHold, helperStatus, type MiloTask } from "./milo-help";
@@ -19,8 +20,8 @@ export const TAGS = ["wooden", "metal", "cloth", "flexible", "portable", "edible
 export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo"] as const;
 export type Place = typeof PLACES[number];
-export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number };
-export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; position?: Point };
+export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -54,7 +55,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -149,7 +150,7 @@ function materialEffect(world: World, e: Effect, risk: Proposal["risk"], changes
     const gary = watcher(world);
     if (gary && risk === "safe") throw new Error("Drawing a watcher’s attention is uncertain; they may ignore the sound.");
     const place = !["entry", "table", "gate"].includes(target.place) ? get(target.place).place : target.place;
-    world.lastSound = { source: target.id, place, turn: world.turn + 1 };
+    world.lastSound = { source: target.id, place, turn: world.turn + 1, ...(target.position ? {point:roomLayout(world).pointFor(target.id)} : {}) };
     if (currentRules(world)) { changes.push(`${target.name} rings at the ${place}. ${investigateSound(world, ROOMS[world.room].watcher, place)}`); return true; }
     if (gary && !gary.tags.includes("bound")) { gary.place = place; gary.tags = [...new Set([...gary.tags, "distracted" as const])]; }
     changes.push(`${target.name} rings at the ${place}. ${!gary ? "There is no watcher here to draw away." : gary.tags.includes("bound") ? `${gary.name} hears it but cannot follow.` : `${gary.name} investigates there through your next attempt.`}`);
@@ -246,9 +247,11 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
     if (applyHelper(next, e, proposal, changes)) continue;
     validateLivingEffect(next, e);
     if (currentRules(next)) { const minimum = physicalRisk(next, [e]); if (minimum === "bold" && proposal.risk !== "bold" || minimum === "uncertain" && proposal.risk === "safe") throw new Error(minimum === "bold" ? "Opening Milo’s chain without the key needs a bold attempt with a suitable tool." : "Moving burning material is risky. Extinguish it first, or allow for the danger."); }
+    const placement = e.kind === "place" ? preparePlacement(next, e, preparations, changes) : undefined;
     prepareMaterials(next, e, proposal, preparations, changes);
     prepareContact(next, e, proposal, approaches);
     const prior = clone(next);
+    if (placement) { applyPlacement(next, e, placement, changes); if(next.living?.functions[e.target]?.includes("screen") && watcher(next)) changes.push(screened(next) ? "You have cover from the watcher at this spot. Walking away can expose you again." : "Your current position is still visible to the watcher."); followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes); continue; }
     if (detachHeld) { collectDetached(next,e.target,changes); continue; }
     if (e.kind === "contact") {
       if (!contactRules(next)) throw new Error("Physical gestures need a current free expedition.");
@@ -293,6 +296,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
       if (t.kind === "object" && t.tags.includes("edible") && e.place === "gary") foodOffered = true;
       if (npcHolder(e.place)) get(e.place);
       if (t.id === "player") delete next.navigation;
+      delete t.position;
       t.place = e.place;
       if (t.kind === "object") t.room = carried(t) ? "party" : next.room;
       changes.push(`${t.name} → ${e.place === "player" ? "your satchel" : e.place}.`);
@@ -334,6 +338,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
     }
     followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes);
   }
+  clearHeldPositions(next);
   return { world: next, changes, ...(contactRules(world) ? { approaches } : {}), ...(materialRules(world) ? { preparations, completion } : {}) };
 }
 export function preparation(world: World, p: Proposal): { bonus: number; reason: string } {
@@ -362,7 +367,7 @@ function outcome(world: World, p: Proposal, success: boolean) {
   if (!success) {
     if (contactRules(world)) {
       result.approaches = []; if (materialRules(world)) result.preparations = [];
-      for (const e of p.effects) { if(activeHold(result.world)) interruptHelper(result.world,e,result.changes); prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
+      for (const e of p.effects) { if(activeHold(result.world)) interruptHelper(result.world,e,result.changes); if(e.kind === "place") { interruptHelper(result.world,e,result.changes); preparePlacement(result.world,e,result.preparations ?? [],result.changes); } prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
     }
     provoke(result.world, p, result.changes);
     // Attempting violence breaks a promise to spare someone even when it misses.
@@ -379,6 +384,7 @@ function outcome(world: World, p: Proposal, success: boolean) {
     for (const t of here(result.world).filter(t => t.kind === "person")) if (t.place !== here(world).find(b => b.id === t.id)?.place && result.world.actors) delete result.world.actors[t.id];
     result.responses = [];
   }
+  respondToPlacedSound(world,result.world,p,success,result.responses ?? [],result.changes);
   retaliation(result.world, p, success, result.changes, result.responses);
   prepareCourier(world, result.world, p, success);
   maintainHold(result.world, result.changes);
@@ -401,6 +407,7 @@ function outcome(world: World, p: Proposal, success: boolean) {
   if (activeCompany(result.world)) {
     result.companyBefore = clone(result.world); result.companyBeats = advanceCompany(result.world, result.changes);
   }
+  clearHeldPositions(result.world);
   return result;
 }
 export function checkProposal(world: World, p: Proposal): { ok: boolean; reason: string; changes: string[]; failureChanges: string[]; chance: number } {

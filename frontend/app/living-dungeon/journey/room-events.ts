@@ -51,7 +51,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
         if (!before.combat?.disarmed.includes(t.id) && after.combat?.disarmed.includes(t.id)) add("notice", t.id, "Disarmed");
         if (!before.combat?.surrendered.includes(t.id) && after.combat?.surrendered.includes(t.id)) add("notice", t.id, "Yields the fight");
       }
-      if (old.place !== t.place) add(t.kind === "person" ? "move" : "transfer", t.id, `${t.name} · ${sceneLocation(after, t)}`, t.kind === "object" ? t : undefined, oldLayout.pointFor(t.id));
+      if (old.place !== t.place || t.kind === "object" && JSON.stringify(old.position)!==JSON.stringify(t.position)) add(t.kind === "person" ? "move" : "transfer", t.id, `${t.name} · ${sceneLocation(after, t)}`, t.kind === "object" ? t : undefined, oldLayout.pointFor(t.id));
       const changes: Array<["bound" | "wet" | "open" | "burning" | "quiet" | "friendly" | "distracted" | "broken" | "disguised", RoomBeat["kind"], string, RoomBeat["kind"], string]> = [
         ["bound", "bound", "Bound", "free", "Freed"], ["wet", "wet", "Soaked", "notice", "No longer wet"],
         ["open", "open", "Opened", "closed", "Closed"], ["burning", "fire", "Alight", "dark", "Flame out"],

@@ -84,7 +84,7 @@ export function cancelHelper(w: World, reason: string, changes: string[]) {
 export function interruptHelper(w: World, e: Effect, changes: string[]) {
   if (!activeHelper(w) || ["help", "say", "reflect", "remember", "forget", "promise"].includes(e.kind)) return;
   if(activeHold(w) && (e.kind === "move" && e.target === "milo" || e.kind === "contact" && e.target === "milo" && e.name !== "touch" || e.kind === "tag" && e.target === w.helper!.target && e.tag === "open" && !e.enabled)) { cancelHelper(w,"Milo releases his support for your new request.",changes); return; }
-  if (e.target === w.helper!.item || e.materials.includes(w.helper!.item)) cancelHelper(w, activeHold(w) ? "Milo lets go because you take over the material." : "Milo stops fetching it because you take over.", changes);
+  if (e.target === w.helper!.item || e.kind !== "place" && e.materials.includes(w.helper!.item)) cancelHelper(w, activeHold(w) ? "Milo lets go because you take over the material." : "Milo stops fetching it because you take over.", changes);
 }
 export function applyHelper(w: World, e: Effect, p: Proposal, changes: string[]): boolean {
   if (e.kind !== "help") return false;

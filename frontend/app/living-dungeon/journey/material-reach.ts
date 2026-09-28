@@ -24,6 +24,7 @@ export function materialAnchor(w: World, id: string, visited = new Set<string>()
 export function collectDetached(w: World, id: string, changes: string[]) {
   if (!materialRules(w)) return;
   const item = get(w, id);
+  delete item.position;
   item.place = "player"; item.room = "party";
   changes.push(`You keep ${item.name} in your satchel after removing it.`);
 }
@@ -47,6 +48,7 @@ export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: Materi
     if (w.attachments.some(a => a.material === id || a.target === id) || w.living?.links.some(a => a.material === id || a.target === id)) throw new Error(`Detach ${t.name} before gathering it for another use.`);
     reach(id);
     const from = roomLayout(w).pointFor(id), item = structuredClone(t);
+    delete t.position;
     t.place = "player"; t.room = "party";
     steps.push({ kind: "gather", item, from, point: roomLayout(w).pointFor("player") });
     changes.push(`You collect ${t.name} to use in this attempt.`);
