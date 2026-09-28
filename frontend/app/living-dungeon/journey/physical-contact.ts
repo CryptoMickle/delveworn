@@ -1,6 +1,6 @@
 /** Rule version 6: contact is checked before an effect, using the same floor
  * footprints as walking. Renderers receive these routes; they do not approve them. */
-import { validateItemAgreement } from "./item-agreements";
+import { validateItemAgreement, isGiftAgreement } from "./item-agreements";
 import type { Effect, Proposal, World } from "./engine";
 import { characterCapabilities } from "./world-rules";
 import { floorDistance, floorObstacles, validPoint, walkRoute, type Point } from "./navigation";
@@ -81,7 +81,7 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
   if (e.kind === "agreement") {
     validateItemAgreement(w, e, p);
     const item = local(w, e.materials[0]);
-    if (e.name === "gift" && item && !["player", "milo"].includes(item.place)) prepareContact(w, {...e,kind:"move",target:item.id,place:"player"},p,motions);
+    if (isGiftAgreement(e) && item && !["player", "milo"].includes(item.place)) prepareContact(w, {...e,kind:"move",target:item.id,place:"player"},p,motions);
     else approach("player",e.target,"conversation",true);
     return;
   }

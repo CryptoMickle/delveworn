@@ -1,3 +1,4 @@
+import { npcMotives } from "./npc-motives";
 import { hasCraftReferences, validateCraftReferences, bindCraftEffect } from "./craft-results";
 import { preparePlacement, applyPlacement, clearHeldPositions, respondToPlacedSound } from "./object-placement";
 import { activeCompany, following, applyCompany, interruptCompany, companyRoute, applyCompanyPosition, advanceCompany, checkCompanyTravel, type MiloCompany, type CompanyPosition } from "./milo-company";
@@ -649,7 +650,7 @@ function sendReports(world: World, changes: string[]) {
 }
 /** Only current-room objects are actionable. Earlier outcomes/obligations remain explicit context. */
 export function aiContext(world: World) {
-  return { ...world, ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, description:reportDescription(world,t.id) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...ROOMS[world.room], ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}) }, connections: { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
+  return { ...world, ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, description:reportDescription(world,t.id) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...ROOMS[world.room], ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}) }, connections: { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
 }
 
 /** Each physical step takes time. One conversational exchange is one step.

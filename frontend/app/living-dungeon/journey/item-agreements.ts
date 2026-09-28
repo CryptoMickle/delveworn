@@ -3,9 +3,9 @@
 import type { Effect, Proposal, World } from "./engine";
 import { startingThings } from "./rooms";
 import { characterCapabilities } from "./world-rules";
-import { opponents } from "./combat";
+import { opponents, journeyLost, subdued } from "./combat";
 
-export type GiftDeed = { from: string; turn: number; previousLoans: string[] };
+export type GiftDeed = { from: string; turn: number; previousLoans: string[]; reason?: "ramp-and-return" };
 export const agreementRules = (w: World) => (w.living?.rules ?? 0) >= 9;
 const npc = (id: string) => ["gary", "kevin", "witness", "echo"].includes(id);
 const originalOwners = new Map(startingThings().filter(t => t.kind === "object" && (npc(t.place) || t.place === "player")).map(t => [t.id, t.place as string]));
@@ -13,13 +13,39 @@ originalOwners.set("stores-boards", "kevin");
 export const itemOwner = (w: World, id: string): string | null => w.living?.gifts?.[id] ? "player" : originalOwners.get(id) ?? (id.startsWith("made-") ? "player" : null);
 const name = (w: World, id: string) => w.things.find(t => t.id === id)?.name ?? id;
 const local = (w: World, id: string) => w.things.find(t => t.id === id && (t.room === w.room || t.room === "party"));
+export const isGiftAgreement = (e: Effect) => e.kind === "agreement" && (e.name === "gift" || e.name === "thanks-gift");
+/** A standing offer derived from physical state and Kevin's own promises.
+ * Notes, dialogue and promises to other people are not evidence of this favour. */
+export function kevinThankYouOffer(w: World): boolean {
+  const kevin = local(w, "kevin"), hammer = local(w, "hammer"), ramp = local(w, "stores-door"), debts = w.living?.debts ?? [];
+  return agreementRules(w) && w.room === 1 && !w.won && !journeyLost(w) && !opponents(w).length
+    && !!kevin && characterCapabilities(w, kevin.id).canSpeak && !subdued(w, kevin.id) && !kevin.tags.includes("bound") && kevin.tags.includes("friendly")
+    && !!hammer && itemOwner(w, hammer.id) === "kevin" && hammer.place === "kevin" && hammer.tags.includes("portable") && !hammer.tags.some(t => t === "broken" || t === "burning")
+    && !w.attachments.some(a => a.material === hammer.id || a.target === hammer.id) && !w.living!.links.some(a => a.material === hammer.id || a.target === hammer.id)
+    && debts.some(d => d.person === "kevin" && d.condition === "return-item" && d.item === "hammer" && d.status === "kept")
+    && !debts.some(d => d.person === "kevin" && (d.status === "broken" || d.status === "active" && d.condition === "return-item" && d.item === "hammer"))
+    && !!ramp && ramp.tags.includes("open") && !ramp.tags.some(t => t === "broken" || t === "burning")
+    && w.attachments.some(a => a.target === ramp.id && a.mode === "brace" && w.things.some(t => t.id === a.material && t.room === 1 && t.tags.includes("wooden") && !t.tags.some(tag => tag === "broken" || tag === "burning")));
+}
+export const thankYouGiftProposal = (): Proposal => ({
+  status: "ready", garyDecision: "none", agreements: [], risk: "safe",
+  understanding: "Accept Kevin’s spare hammer as a thank-you gift.",
+  assumption: "The ramp is supported, and your return promise is kept.",
+  reason: "Kevin has already offered. He will hand you the hammer, yours to keep.",
+  effects: [{kind:"agreement",target:"kevin",name:"thanks-gift",materials:["hammer"],text:"",tag:"quiet",enabled:false,place:"player",traits:[]}],
+});
 export function validateItemAgreement(w: World, e: Effect, p: Proposal) {
   if (!agreementRules(w)) throw new Error("This agreement needs a current Living Dungeon journey.");
   const person = local(w, e.target);
   if (!person || !npc(person.id) || !characterCapabilities(w, person.id).canSpeak || person.tags.includes("bound") || opponents(w).length)
     throw new Error("Speak to a free person here who can agree. End the fight first.");
-  if (p.risk === "safe") throw new Error(`${person.name} can refuse this request. Allow for uncertainty.`);
-  if (e.name === "gift") {
+  if (e.name === "thanks-gift") {
+    if (e.target !== "kevin" || e.materials.length !== 1 || e.materials[0] !== "hammer" || e.text || !kevinThankYouOffer(w))
+      throw new Error("Kevin’s thank-you offer is not available. It needs a supported ramp, his returned hammer and a kept promise to him.");
+    if (p.risk !== "safe" || p.effects.length !== 1 || p.agreements.length || p.garyDecision !== "none")
+      throw new Error("Accept Kevin’s standing offer on its own, with safe risk. Other requests are separate actions.");
+  } else if (p.risk === "safe") throw new Error(`${person.name} can refuse this request. Allow for uncertainty.`);
+  if (isGiftAgreement(e)) {
     const item = local(w, e.materials[0]);
     if (e.materials.length !== 1 || e.text || !item || item.kind !== "object" || !item.tags.includes("portable") || item.tags.some(t => t === "broken" || t === "burning"))
       throw new Error("Ask for one real intact portable item as a gift.");
@@ -53,9 +79,11 @@ export function applyItemAgreement(w: World, e: Effect, p: Proposal, changes: st
   } else {
     const item = local(w, e.materials[0])!;
     l.gifts ??= {}; l.gifts[item.id] = { from: person.id, turn: w.turn + 1, previousLoans: [...l.debts.filter(d => d.person === person.id && d.condition === "return-item" && d.item === item.id).map(d => d.id), ...(person.id === "gary" && item.id === "key" ? w.agreements.filter(d => d.condition === "return-key").map(d => d.id) : [])] };
+    if (e.name === "thanks-gift") l.gifts[item.id].reason = "ramp-and-return";
     for (const debt of l.debts.filter(d => d.status === "active" && d.person === person.id && d.condition === "return-item" && d.item === item.id)) release(debt, debt.text);
     if (person.id === "gary" && item.id === "key") for (const debt of w.agreements.filter(d => d.status === "active" && d.condition === "return-key")) release(debt, "Return Gary’s key before leaving.");
     changes.push(`${person.name} gives you ${item.name}. It is yours to keep.`);
+    if (e.name === "thanks-gift") changes.push("A thank-you for the supported ramp and your kept return promise. You do not owe this hammer back.");
     if (!["player", "milo"].includes(item.place)) { item.place = "player"; item.room = "party"; changes.push(`${item.name} → your satchel.`); }
   }
   return true;
@@ -68,6 +96,7 @@ export function agreementDescription(w: World, id: string): string {
   const formal = id === "key" && w.agreements.some(d => d.status === "active" && d.condition === "return-key");
   const owner = itemOwner(w, id);
   return [gift ? `Gift from ${name(w, gift.from)}. ${debts.length || formal ? "You own it, but your separate promise still applies." : "Yours to keep."}` : owner && owner !== "player" ? `Belongs to ${name(w, owner)}.` : "",
+    gift?.reason === "ramp-and-return" ? "Kevin’s thanks for the supported ramp and your kept return promise." : "",
     ...debts.map(d => d.text), formal ? "Return Gary’s key before leaving the Watch Room." : "",
     !gift && !debts.length && w.living.debts.some(d => d.item === id && d.status === "released") ? "The return promise was released; ownership did not change." : ""].filter(Boolean).join(" ");
 }

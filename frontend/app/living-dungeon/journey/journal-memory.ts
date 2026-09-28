@@ -101,7 +101,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
     }
   }
   for (const [item, deed] of Object.entries(after.living?.gifts ?? {})) {
-    if (before.living?.gifts?.[item]?.turn !== deed.turn) add("transfer", [deed.from,item,"player"], `${name(after,deed.from)} gave you ${name(after,item)} as a gift. It is yours to keep.`, true, `gift:${item}:${deed.turn}`);
+    if (before.living?.gifts?.[item]?.turn !== deed.turn) add("transfer", [deed.from,item,"player"], `${name(after,deed.from)} gave you ${name(after,item)} as a gift. It is yours to keep.${deed.reason === "ramp-and-return" ? " His thanks for the supported ramp and your kept return promise." : ""}`, true, `gift:${item}:${deed.turn}`);
   }
   for (const a of after.agreements) {
     const prior = before.agreements.find(b=>b.id===a.id);

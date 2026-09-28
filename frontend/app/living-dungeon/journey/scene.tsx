@@ -3,6 +3,7 @@ import { useEffect, useImperativeHandle, useId, useRef, useState, type ReactNode
 import { getEnemyArt } from "../../dungeon/scene";
 import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
 import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_ART, WITNESS_FACE, RookSprite } from "../mind/art";
+import { kevinThankYouOffer } from "./item-agreements";
 import { vitality } from "./combat";
 import { activeCompany, following } from "./milo-company";
 import { here, itemCondition, roomConditions, type Thing, type World, type WalkMotion } from "./engine";
@@ -169,6 +170,10 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
     </div>
     <div className={styles.sceneInfo}>
     {visibleMoment && <RoomMomentControls moment={visibleMoment} playback={playback} />}
+    {kevinThankYouOffer(world) && kevinThankYouOffer(resolvedWorld) && <div className={styles.npcOffer} aria-label="Kevin’s thank-you offer"><span>Kevin has a thank-you for you.</span><button onClick={() => {
+      onSelect("kevin");
+      if (!compact) requestAnimationFrame(() => {const card=document.getElementById("journey-npc-motive");card?.focus({preventScroll:true});card?.scrollIntoView({block:"center",behavior:"instant"});});
+    }}>See his offer</button></div>}
     <ReportStatus world={world} onSelect={onSelect} onWait={onHelperAction?()=>onHelperAction("wait"):undefined} disabled={helperDisabled} />
     {activeHelper(world) && <section className={styles.helperStatus} aria-label={activeHold(world) ? "Milo’s support" : "Milo's errand"}>
       <p role="status"><b>Milo:</b> {helperStatus(world)}</p>

@@ -1,0 +1,37 @@
+import type { World } from "./engine";
+import { agreementRules, kevinThankYouOffer } from "./item-agreements";
+
+export type NpcMotive = { wants: string; evidence: string[]; offer: "thanks-gift" | null };
+/** Present people only; their own agreements and observable work, not global trust. */
+export function npcMotive(w: World, id: string): NpcMotive | null {
+  if (!agreementRules(w) || !w.things.some(t => t.id === id && t.room === w.room) || !["gary", "kevin", "witness"].includes(id)) return null;
+  const debts = w.living!.debts.filter(d => d.person === id);
+  const evidence: string[] = [];
+  if (debts.some(d => d.status === "broken") || id === "gary" && w.agreements.some(d => d.status === "broken")) evidence.push("A promise to this person was broken. Later favours do not erase it.");
+  if (debts.some(d => d.status === "kept") || id === "gary" && w.agreements.some(d => d.status === "kept")) evidence.push("You have kept a promise to this person.");
+  if (id === "gary") {
+    evidence.push(w.garyPermission ? "Gary granted passage under your agreement." : "Gary has not granted passage.");
+    return {wants:"Keep control of his post and have borrowed belongings returned.",evidence,offer:null};
+  }
+  if (id === "kevin") {
+    const ramp = w.things.find(t => t.id === "stores-door"), gift = w.living!.gifts?.hammer;
+    if (gift?.reason === "ramp-and-return") evidence.push("He gave you his spare hammer to thank you for the supported ramp and your kept return promise.");
+    else if (gift) evidence.push("He already gave you his spare hammer. The gift remains yours; any separate later promises still apply.");
+    else if (kevinThankYouOffer(w)) evidence.push("The ramp is supported and you returned his hammer as promised. He offers the spare hammer as a thank-you, yours to keep.");
+    else if (ramp?.tags.includes("broken")) evidence.push("His loading ramp is still broken. Spare boards and a metal tool can repair it; a rope climb is another way through.");
+    else evidence.push(`${ramp?.tags.includes("open") ? "The route through his stores is open." : "The onward gate is closed."} Returning borrowed equipment honours your agreement; it does not give you ownership.`);
+    return {wants:"Usable equipment, a working loading ramp and borrowed tools returned.",evidence,offer:kevinThankYouOffer(w)?"thanks-gift":null};
+  }
+  const sent = w.reports.filter(r => r.status === "sent").length, pending = w.reports.filter(r => r.status === "pending").length;
+  if (pending) evidence.push(`${pending === 1 ? "One report is" : `${pending} reports are`} still pending. Echo has not received ${pending === 1 ? "it" : "them"}.`);
+  if (sent) evidence.push(`Echo has received ${sent === 1 ? "one report" : `${sent} reports`}. Delivered reports cannot be recalled.`);
+  evidence.push(w.things.find(t => t.id === "witness")!.tags.includes("friendly") ? "The Witness is cooperating and stops sending new reports." : "Only actions the Witness observes can become reports. A conversation alone grants no passage.");
+  return {wants:"Keep an accurate record of what they witness and control passage through the archive.",evidence,offer:null};
+}
+export function npcMotives(w: World) {
+  return Object.fromEntries(["gary", "kevin", "witness"].flatMap(id => {const motive=npcMotive(w,id);return motive?[[id,motive]]:[];}));
+}
+export const NPC_MOTIVE_INSTRUCTIONS = `
+world.npcMotives gives present NPCs' motives and factual evidence. Use these to make replies specific to that person, not a generic helpful narrator. They know their own agreements and what they can observe locally, not Tilly's private notes or unseen events elsewhere. Distinguish a wish, an offer and an already completed favour. No one grants a gift, passage or forgiveness just by saying so. Motives are optional opportunities, not mandatory quests: creative alternatives and ordinary gift negotiations remain available.
+Kevin's standing thank-you offer is available ONLY when world.npcMotives.kevin.offer is 'thanks-gift'. The supported ramp and returned hammer matter to him. If the player accepts that offer, use ONE effect: agreement(target:'kevin', name:'thanks-gift', materials:['hammer'], text:'') with safe risk and no other effects or agreements. The engine checks the offer again, moves you to the handover, records ownership and explains why he gives it. Do not roll a new refusal or add a say/move/promise. A question about the offer is not acceptance: answer with say (speaking to Kevin) or reflect (asking Tilly), without giving anything. If no standing offer exists, a normal new gift request is agreement(name:'gift') with uncertain/bold risk; do not invent completed work or promises to qualify. The thank-you deed, once recorded, remains a real gift even if the ramp is damaged later.
+`;

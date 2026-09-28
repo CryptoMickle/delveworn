@@ -363,3 +363,7 @@
 
 .companyStatus{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-top:1px solid #73835f40;color:#c4d2b8;font-size:.85rem;line-height:1.4}
 .companyStatus span{min-width:0}.page .companyStatus button{flex:0 0 auto;min-height:44px;margin:0;padding:8px 12px;font-size:.85rem}
+
+.npcMotive{clear:both;border-top:1px solid #73835f50;margin-top:12px;padding-top:4px;overflow-wrap:anywhere}
+.npcOffer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid #73835f50;color:#dce5c9}
+.page .npcOffer button{margin:0;min-height:44px;padding:8px 12px;font-size:.9rem}
