@@ -1,0 +1,5 @@
+/** Stable browser slots. Reading presence must not import or replay the game. */
+export const SAVE_KEY = "delveworn:journey:v1";
+export const GUIDE_SAVE_KEY = "delveworn:journey-tutorial:v1";
+export const EXPEDITION_SAVE_KEY = "delveworn:journey-expanded:v1";
+export const SIDE_SAVE_KEY = "delveworn:journey-alcove:v1";

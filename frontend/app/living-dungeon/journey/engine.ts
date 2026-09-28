@@ -17,8 +17,7 @@ import { combatEffect, combatBonus, combatContext, isAttack, journeyLost, oppone
 import { ROOMS, roomDefinition, isWallTorch, startingThings } from "./rooms";
 import { walkRoute, floorPlace, validPoint, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
-export const SAVE_KEY = "delveworn:journey:v1";
-export const GUIDE_SAVE_KEY = "delveworn:journey-tutorial:v1";
+export { SAVE_KEY, GUIDE_SAVE_KEY } from "./save-keys";
 export const TAGS = ["wooden", "metal", "cloth", "flexible", "portable", "edible", "burning", "wet", "broken", "open", "bound", "distracted", "friendly", "disguised", "quiet", "tool", "barrier"] as const;
 export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo"] as const;

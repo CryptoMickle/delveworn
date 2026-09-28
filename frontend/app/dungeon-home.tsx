@@ -11,6 +11,8 @@ import { DungeonFieldGuide } from "./dungeon/field-guide";
 import { DesktopNavigation } from "./desktop-navigation";
 import { GameLogo } from "./game-logo";
 import { useGameAudio } from "./use-game-audio";
+import { useSavedJourneys } from "./living-dungeon/journey/use-saved-journeys";
+import { journeyEntry, savedJourneys } from "./living-dungeon/journey/saved-journeys";
 import styles from "./home.module.css";
 
 type DungeonMode = "weekly" | "practice" | "living-dungeon" | "onchain";
@@ -28,6 +30,8 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
   const [mode, setMode] = useState<DungeonMode>("weekly");
   const [weeklyResumable, setWeeklyResumable] = useState(false);
   const router = useRouter();
+  const livingSaves = useSavedJourneys();
+  const livingEntry = journeyEntry(livingSaves);
   const audio = useGameAudio();
   const networkBrand = onchainNetwork.split(" ")[0];
   useEffect(() => {
@@ -60,9 +64,9 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
     title: "Your idea. A dungeon that answers.",
     intro: "Tell Tilly what you want to try. Talk your way past a guard, build with what you find and bring Milo home. Your choices follow you from Gary’s watch room to Echo.",
     points: ["Write or speak your own attempt. Sending starts the action; Tilly asks if she needs a detail. Watch the result in the room.", "Carry your constructions, keep or break your promises, and decide what the dungeon learns about you."],
-    facts: ["Four connected rooms", "Tilly remembers", "No wallet"],
-    resume: "Your free expedition resumes on this device. Earlier expeditions remain available inside.",
-    cta: "ENTER THE LIVING DUNGEON",
+    facts: ["Your own solutions", "Tilly remembers", "No wallet"],
+    resume: livingEntry.note,
+    cta: livingEntry.label,
     note: "Tilly needs a connection to consider new ideas. Progress is saved on this device; no transaction or onchain reward.",
   } : {
     eyebrow: `WALLET · ${onchainNetwork.toUpperCase()}`,
@@ -83,7 +87,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
       router.push(`/challenge/${challengeId}?v=2`);
       return;
     }
-    router.push(mode === "living-dungeon" ? "/living-dungeon?entry=home" : `/${mode}`);
+    router.push(mode === "living-dungeon" ? journeyEntry(savedJourneys(() => window.localStorage)).href : `/${mode}`);
   };
 
   return (
@@ -129,11 +133,15 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
               </div>
               <div className={styles.entry}>
                 <p className={styles.resume}>{content.resume}</p>
-                <button type="button" className={styles.enter} onClick={enterDungeon}>
+                <button type="button" className={styles.enter} onClick={enterDungeon} disabled={mode === "living-dungeon" && !livingSaves}>
                   <span className={styles.enterLabel}><span className={styles.enterIcon} aria-hidden="true">◆</span>{content.cta}</span><span className={styles.enterArrow} aria-hidden="true">↗</span>
                 </button>
                 <p className={styles.note}>{content.note}</p>
-                {mode === "living-dungeon" && <Link className={styles.practiceLink} href="/living-dungeon/learn">Learn by trying · separate practice →</Link>}
+                {mode === "living-dungeon" && <div className={styles.journeyLinks}>
+                  {livingSaves?.earlier && livingSaves.expanded && <Link className={styles.practiceLink} href="/living-dungeon">Continue earlier journey →</Link>}
+                  {(livingSaves?.earlier || livingSaves?.expanded) && <Link className={styles.practiceLink} href="/living-dungeon/journeys">Other journeys →</Link>}
+                  <Link className={styles.practiceLink} href="/living-dungeon/learn">Learn by trying · separate practice →</Link>
+                </div>}
               </div>
             </div>
           </section>

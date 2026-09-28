@@ -4,9 +4,8 @@ import { ALCOVE_ROOM, ROOMS, roomDefinition } from "./rooms";
 
 export const SIDE_SCENARIO = "stores-alcove-v1";
 export const EXPEDITION_SCENARIO = "journey-alcove-v1";
-export const EXPEDITION_SAVE_KEY = "delveworn:journey-expanded:v1";
+export { EXPEDITION_SAVE_KEY, SIDE_SAVE_KEY } from "./save-keys";
 export type JourneyScenario = typeof SIDE_SCENARIO | typeof EXPEDITION_SCENARIO;
-export const SIDE_SAVE_KEY = "delveworn:journey-alcove:v1";
 export const HATCH_POSITION = { left: 12, top: 35 };
 export const sideTrip = (w: World) => (w.scenario === SIDE_SCENARIO || w.scenario === EXPEDITION_SCENARIO);
 export const isHatch = (id: string) => id === "supply-hatch" || id === "alcove-return";
