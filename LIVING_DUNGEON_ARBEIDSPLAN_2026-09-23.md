@@ -80,6 +80,14 @@ Nye handlinger bruker v9 med en eksplisitt historisk grense. Ni fangede v8-forl�
 
 Dette er én konkret NPC-oppgave fra F/G, ikke en generell planlegger eller full individuell kunnskapsmodell. De eksisterende rapporttypene og observasjonsreglene er beholdt. Fysisk iPhone/VoiceOver og førstegangstesting gjenstår fortsatt.
 
+## Akutt talerettelse – 28. september
+
+Publisert på delveworn.app med `670fc89`: Tillys opplesning bygger opp en kort lydbuffer før første ord og samler små nettverkspakker på en sammenhengende lydklokke. Ved en faktisk strømstans bygges mer lyd opp før ny start. Replikker og hendelser leses i sin opprinnelige rekkefølge; viktighet brukes kun til å velge hva som får plass i det korte svaret. Avbrutte strømmer kan ikke blande seg inn i neste opplesning.
+
+Begge brukerfeil er gjenskapt før rettelsen. 46 enhetstester, 50 ulike lokale nettleserkombinasjoner og 12 offentlige kontroller består. To offentlige prøver bruker ekte Marin-lyd og bekrefter sammenhengende planlagte lydblokker i Chromium og iPhone-WebKit. Produksjonsbygg, TypeScript og ESLint er godkjent. [Talerapporten](audit/tilly-playout-2026-09-28/REPORT.md) dokumenterer utgave, bevis og begrensninger.
+
+Marin, pitch, tempo, pausebehandling, spillregler og lagringer er beholdt. Dette erstatter ikke en akustisk test på fysisk iPhone eller garanterer ubrutt lyd ved lengre nettverksstans. Videreutviklingen av sosiale avtaler nedenfor er fortsatt neste spillfunksjon; den er ikke startet i denne feilrettingen.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
