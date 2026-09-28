@@ -21,17 +21,18 @@ export function spokenOutcome(changes: string[]): string {
   if (ended) return short(ended, 280);
   const victory = changes.find(line => /^You and Milo pass Echo and reach the surface together\./.test(line));
   if (victory) return "You and Milo reached the surface. You found your way home together.";
-  const priority = (line: string) => /^You: “/.test(line) ? -20 : /: “/.test(line) ? 10
+  const priority = (line: string) => /later steps did not run|remaining plan stops/.test(line) ? 110 : /The plan was interrupted|This step fails/.test(line) ? 100 : /^You: “/.test(line) ? -20 : /: “/.test(line) ? 10
     : /no longer bound|Milo is free/.test(line) ? 100
     : /hits back|health|defeated|yields/i.test(line) ? 95
     : /→ your satchel|→ player/.test(line) ? 90
-    : /now open|shuts |Report stopped|Echo received|queues a report/.test(line) ? 85
+    : /now open|shuts |Report stopped|Echo received|queues a report|is now on the floor|sounds remotely|investigates the actual sound/.test(line) ? 85
     : /Promise broken|withdraws/.test(line) ? 80
     : /You and Milo enter/.test(line) ? 75
     : /yours to keep|releases you/.test(line) ? 85
     : /→|covers|extinguish|holds|muffles|soaks|made/.test(line) ? 60
     : /^You:/.test(line) ? -20 : /: “/.test(line) ? 10 : /promise/i.test(line) ? 20 : 40;
-  const meaningful = changes.filter(line => !/^(It worked\.|You talked\.)$/.test(line));
+  // Recipe affordances describe possible future uses, not what just happened.
+  const meaningful = changes.filter(line => !/^(It worked\.|You talked\.)$/.test(line) && !/^.+ can (block a line of sight|make a sound you can trigger remotely|pry open a gate|support a damaged ramp)/.test(line));
   const ranked = meaningful.map((line, index) => ({line:naturalOutcome(line), index, priority:priority(line)})).sort((a,b) => b.priority-a.priority || a.index-b.index);
   const prefix = changes[0] === "It worked." ? [changes[0]] : [];
   // Salience decides what fits, never who speaks first. Keep the selected facts

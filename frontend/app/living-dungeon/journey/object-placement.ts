@@ -29,16 +29,17 @@ export function clearPlacement(w: World, item: Thing, p: Point) {
   return !obstacles.some(b=>p.left+radius>b.left-1 && p.left-radius<b.right+1 && p.top+2>b.top-1 && p.top-3<b.bottom+1);
 }
 
-function dropRoute(w:World,item:Thing,point:Point,protectedPoint?:Point):Point[]|null {
+function dropRoute(w:World,item:Thing,point:Point,protectedPoint?:Point,keepBehind=false):Point[]|null {
   const start=roomLayout(w).pointFor("player"), radius=item.tags.includes("barrier")?11:9;
-  const side=(p:Point)=>!protectedPoint || (p.left-point.left)*(protectedPoint.left-point.left)+(p.top-point.top)*(protectedPoint.top-point.top)*.667**2 > 1;
+  const side=(p:Point)=>!protectedPoint || (p.left-point.left)*(protectedPoint.left-point.left)+(p.top-point.top)*(protectedPoint.top-point.top)*.667**2 > (keepBehind ? .8*floorDistance(p,point)*floorDistance(protectedPoint,point) : 1);
   const clear=(p:Point)=>floorDistance(p,point)>=7 && floorDistance(p,point)<=11.1 && side(p) && clearContact(w,"player",point,p,"object");
   if(clear(start))return [];
-  return Array.from({length:16},(_,i)=>radial(point,radius,i*Math.PI/8)).filter(p=>validPoint(p)&&clear(p))
+  const behind = protectedPoint && keepBehind ? [radial(point,radius,Math.atan2((protectedPoint.top-point.top)*.667,protectedPoint.left-point.left))] : [];
+  return [...behind,...Array.from({length:16},(_,i)=>radial(point,radius,i*Math.PI/8))].filter(p=>validPoint(p)&&clear(p))
     .map(p=>walkRoute(w,p,start)).filter((r):r is Point[]=>!!r).sort((a,b)=>length(a)-length(b))[0]??null;
 }
 
-export function preparePlacement(w:World,e:Effect,steps:MaterialStep[],changes:string[]):Point {
+export function preparePlacement(w:World,e:Effect,steps:MaterialStep[],changes:string[],requestedPlayer?:Point):Point {
   if(!placementRules(w))throw new Error("Precise placement needs a current Living Dungeon journey.");
   const item=local(w,e.target),player=local(w,"player")!;
   if(!item || item.kind!=="object" || !item.tags.includes("portable"))throw new Error("Choose a real portable object. Fixed furniture cannot be carried.");
@@ -47,11 +48,11 @@ export function preparePlacement(w:World,e:Effect,steps:MaterialStep[],changes:s
   if([...w.attachments,...(w.living?.links??[])].some(a=>a.material===item.id||a.target===item.id))throw new Error(`Detach ${item.name} and its connections before moving it.`);
   if(!ground(item) && !["player","milo"].includes(item.place))throw new Error(`Obtain ${item.name} from its holder before placing it.`);
   const anchors=e.materials.map(id=>{const t=local(w,id);if(!t)throw new Error("Choose an anchor that is actually in this room.");if(t.kind==="object"&&!ground(t))throw new Error("Use the holder as the anchor for a carried object.");return t;});
-  const layout=roomLayout(w),anchorPoint=(t:Thing)=>layout.pointFor(t.kind === "object" ? materialAnchor(w,t.id) : t.id),a=anchorPoint(anchors[0]),b=anchors[1]?anchorPoint(anchors[1]):null;
+  const layout=roomLayout(w),anchorPoint=(t:Thing)=>t.id === "player" && requestedPlayer ? requestedPlayer : layout.pointFor(t.kind === "object" ? materialAnchor(w,t.id) : t.id),a=anchorPoint(anchors[0]),b=anchors[1]?anchorPoint(anchors[1]):null;
   if(b && floorDistance(a,b)<18)throw new Error("Those anchors are too close for a separate object between them. Move apart first.");
   const candidates=b ? [.5,.4,.6,.3,.7,.2,.8].map(f=>round({left:a.left+(b.left-a.left)*f,top:a.top+(b.top-a.top)*f}))
     : [11,15,19].flatMap(radius=>Array.from({length:16},(_,i)=>radial(a,radius,i*Math.PI/8)));
-  const protectedPoint=b && anchors.some(t=>t.id==="player") ? layout.pointFor("player") : undefined;
+  const protectedPoint=b && anchors.some(t=>t.id==="player") ? requestedPlayer ?? layout.pointFor("player") : undefined;
   // Anchor positions describe the request BEFORE collecting the item. "Between
   // me and Gary" must not silently mean between Gary and the later pickup spot.
   const legal=candidates.filter(p=>clearPlacement(w,item,p));
@@ -66,7 +67,7 @@ export function preparePlacement(w:World,e:Effect,steps:MaterialStep[],changes:s
     changes.push(`You collect ${item.name} to place it.`);
   }
   for(const point of legal) {
-    const route=dropRoute(w,item,point,protectedPoint);
+    const route=dropRoute(w,item,point,protectedPoint,!!requestedPlayer && item.tags.includes("barrier"));
     if(!route)continue;
     if(route.length) {
       steps.push({kind:"approach",motion:{actor:"player",route,focus:point}});
@@ -101,5 +102,5 @@ export function respondToPlacedSound(before:World,w:World,p:Proposal,success:boo
 }
 
 export const PLACEMENT_INSTRUCTIONS = `
-Precise object placement: use place(target:one real portable item,name:near,materials:[one actual anchor id]) to set it beside a person or object, or name:between,materials:[anchorA,anchorB] to put it between two real anchors. Defaults: place:table,tag:quiet,enabled:false,traits:[],text:"". Here materials are ANCHORS, not consumed inputs. Use player as an anchor for "me/here"; current room door id for "the door". The engine finds free reachable floor, gathers/carries/drops the item as one action, and stores its actual position. Do not invent coordinates, targets or materials. Do not add redundant pickup moves for loose/player/Milo-held items. Obtain NPC-held things explicitly first. Detach occupied materials and connections before moving them. Burning items still require uncertain/bold risk; water quantity and ownership do not change. Safe placement is normal for a reachable loose item. A failed risky placement can leave it carried, not at its requested destination. The anchors refer to the positions when asked; it will NOT keep tracking them afterwards. New things must be crafted first; never guess a not-yet-created id in the same proposal. A placed screen blocks only the actual line of sight. A bell/lure sounds at its placed location, not throughout a whole zone. Placing a bell does not ring it or grant a remote trigger: sound requires reaching it; trigger requires a real tether/lure. Tiny objects are not walls; putting a thing near a door does not brace/open/repair the door. A request "between me and Witness" needs materials:["player","witness"] and name:between, never a broad move-to-gate. If there is no clear spot, explain what needs moving rather than silently changing the requested relationship.
+Precise object placement: use place(target:one real portable item,name:near,materials:[one actual anchor id]) to set it beside a person or object, or name:between,materials:[anchorA,anchorB] to put it between two real anchors. Defaults: place:table,tag:quiet,enabled:false,traits:[],text:"". Here materials are ANCHORS, not consumed inputs. Use player as an anchor for "me/here"; current room door id for "the door". The engine finds free reachable floor, gathers/carries/drops the item as one action, and stores its actual position. Do not invent coordinates, targets or materials. Do not add redundant pickup moves for loose/player/Milo-held items. Obtain NPC-held things explicitly first. Detach occupied materials and connections before moving them. Burning items still require uncertain/bold risk; water quantity and ownership do not change. Safe placement is normal for a reachable loose item. A failed risky placement can leave it carried, not at its requested destination. The anchors refer to the positions when asked; it will NOT keep tracking them afterwards. New things must be crafted first; use the explicit construction-result rules below for the same proposal and never guess a not-yet-created id. A placed screen blocks only the actual line of sight. A bell/lure sounds at its placed location, not throughout a whole zone. Placing a bell does not ring it or grant a remote trigger: sound requires reaching it; trigger requires a real tether/lure. Tiny objects are not walls; putting a thing near a door does not brace/open/repair the door. A request "between me and Witness" needs materials:["player","witness"] and name:between, never a broad move-to-gate. If there is no clear spot, explain what needs moving rather than silently changing the requested relationship.
 `;

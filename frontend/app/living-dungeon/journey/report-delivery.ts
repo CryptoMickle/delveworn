@@ -46,7 +46,7 @@ export function courierRoute(w:World):Point[]|null {
 }
 /** A report is first recorded, then carried in bounded steps, then delivered
  * on a later turn at the conduit. Preview/replay/walking never advance it. */
-export function advanceReports(before:World,w:World,changes:string[]):RoomBeat[] {
+export function advanceReports(before:World,w:World,changes:string[],placedSound?:string):RoomBeat[] {
   if(!reportRules(w)||!w.courier)return [];
   const courier=w.courier, guard=witness(w), pending=carriedReports(w), beats:RoomBeat[]=[];
   const emit=(text:string,kind:RoomBeat["kind"]="notice")=>beats.push({kind,target:w.room===2?kind==="report"?"conduit":"witness":"player",name:w.room===2?"The Witness":"The archive",text,point:w.room===2?courier.point:roomLayout(w).pointFor("player"),frame:copy(w)});
@@ -69,7 +69,7 @@ export function advanceReports(before:World,w:World,changes:string[]):RoomBeat[]
   // Include the just-expired distraction: it promised the player this whole turn.
   if(guard.tags.includes("distracted")||witness(before).tags.includes("distracted")) {
     state("distracted",pending.length?"The Witness is distracted. The report is still undelivered.":"The Witness is distracted away from their post.");
-    if(w.room===2&&w.lastSound?.turn===w.turn){const route=contactRoute(archive(w),"witness",w.lastSound.point??roomLayout(w).pointFor(w.lastSound.source),"object");if(route?.length)move(route,"The Witness follows the sound, carrying the undelivered report.");}
+    if(w.room===2&&w.lastSound?.turn===w.turn){const route=contactRoute(archive(w),"witness",placedSound??w.lastSound.point??roomLayout(w).pointFor(w.lastSound.source),"object");if(route?.length)move(route,"The Witness follows the sound, carrying the undelivered report.");}
     return beats;
   }
   if(opponents(archive(w)).some(t=>t.id==="witness")){state("fighting","The Witness is fighting. The report cannot be delivered during the fight.");return beats;}

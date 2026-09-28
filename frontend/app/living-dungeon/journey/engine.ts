@@ -1,3 +1,4 @@
+import { hasCraftReferences, validateCraftReferences, bindCraftEffect } from "./craft-results";
 import { preparePlacement, applyPlacement, clearHeldPositions, respondToPlacedSound } from "./object-placement";
 import { activeCompany, following, applyCompany, interruptCompany, companyRoute, applyCompanyPosition, advanceCompany, checkCompanyTravel, type MiloCompany, type CompanyPosition } from "./milo-company";
 import { applyItemAgreement, agreementDescription } from "./item-agreements";
@@ -215,7 +216,7 @@ function passageOfTime(before: World, next: World, changes: string[], distracted
   if (!prior.smoke && now.smoke) changes.push("Smoke fills the room, obscuring the watcher’s view while the loose material burns.");
 }
 type PhysicalPhases = { companyBefore?: World; companyBeats?: RoomBeat[]; reportBefore?: World; reportBeats?: RoomBeat[]; helperBefore?: World; helperBeats?: RoomBeat[]; approaches?: ContactMotion[]; preparations?: MaterialStep[]; completion?: ContactMotion[]; responses?: ContactMotion[] };
-function applyEffects(world: World, proposal: Proposal): { world: World; changes: string[] } & PhysicalPhases {
+function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point): { world: World; changes: string[] } & PhysicalPhases {
   const next = clone(world), changes: string[] = [], approaches: ContactMotion[] = [], preparations: MaterialStep[] = [], completion: ContactMotion[] = [];
   const get = (id: string) => getHere(next, id);
   const gary = next.things.find(t => t.id === "gary")!;
@@ -247,7 +248,7 @@ function applyEffects(world: World, proposal: Proposal): { world: World; changes
     if (applyHelper(next, e, proposal, changes)) continue;
     validateLivingEffect(next, e);
     if (currentRules(next)) { const minimum = physicalRisk(next, [e]); if (minimum === "bold" && proposal.risk !== "bold" || minimum === "uncertain" && proposal.risk === "safe") throw new Error(minimum === "bold" ? "Opening Milo’s chain without the key needs a bold attempt with a suitable tool." : "Moving burning material is risky. Extinguish it first, or allow for the danger."); }
-    const placement = e.kind === "place" ? preparePlacement(next, e, preparations, changes) : undefined;
+    const placement = e.kind === "place" ? preparePlacement(next, e, preparations, changes, requestedPlayer) : undefined;
     prepareMaterials(next, e, proposal, preparations, changes);
     prepareContact(next, e, proposal, approaches);
     const prior = clone(next);
@@ -362,12 +363,12 @@ export function counterPenalty(world: World, p: Proposal): number {
 export function chance(world: World, p: Proposal): number {
   return p.risk === "safe" ? 100 : Math.min(95, Math.max(25, (p.risk === "uncertain" ? 80 : 55) - world.alert * 5 + preparation(world, p).bonus + (world.living?.opening ? 10 : 0) - counterPenalty(world, p)));
 }
-function outcome(world: World, p: Proposal, success: boolean) {
-  const result: { world: World; changes: string[] } & PhysicalPhases = success ? applyEffects(world, p) : { world: clone(world), changes: [world.living ? "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain." : "The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
+function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: Point) {
+  const result: { world: World; changes: string[] } & PhysicalPhases = success ? applyEffects(world, p, requestedPlayer) : { world: clone(world), changes: [world.living ? "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain." : "The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
   if (!success) {
     if (contactRules(world)) {
       result.approaches = []; if (materialRules(world)) result.preparations = [];
-      for (const e of p.effects) { if(activeHold(result.world)) interruptHelper(result.world,e,result.changes); if(e.kind === "place") { interruptHelper(result.world,e,result.changes); preparePlacement(result.world,e,result.preparations ?? [],result.changes); } prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
+      for (const e of p.effects) { if(activeHold(result.world)) interruptHelper(result.world,e,result.changes); if(e.kind === "place") { interruptHelper(result.world,e,result.changes); preparePlacement(result.world,e,result.preparations ?? [],result.changes,requestedPlayer); } prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
     }
     provoke(result.world, p, result.changes);
     // Attempting violence breaks a promise to spare someone even when it misses.
@@ -384,7 +385,15 @@ function outcome(world: World, p: Proposal, success: boolean) {
     for (const t of here(result.world).filter(t => t.kind === "person")) if (t.place !== here(world).find(b => b.id === t.id)?.place && result.world.actors) delete result.world.actors[t.id];
     result.responses = [];
   }
-  respondToPlacedSound(world,result.world,p,success,result.responses ?? [],result.changes);
+  // In a new creative sequence the report courier owns the Witness's bounded
+  // response route. Do not stage a full investigation and then move them back
+  // to the report's starting point. Historical non-sequence turns keep replay.
+  const courierResponds = requestedPlayer && world.room === 2 && reportRules(result.world) && (result.world.courier || result.world.reports.some(r => r.physical && r.status === "pending"));
+  if (courierResponds && success && p.effects.some(e => e.kind === "sound" || e.kind === "trigger")) {
+    // investigateSound's coarse zone is not a completed physical movement.
+    result.world.things.find(t => t.id === "witness")!.place = world.things.find(t => t.id === "witness")!.place;
+  }
+  if (!courierResponds) respondToPlacedSound(world,result.world,p,success,result.responses ?? [],result.changes);
   retaliation(result.world, p, success, result.changes, result.responses);
   prepareCourier(world, result.world, p, success);
   maintainHold(result.world, result.changes);
@@ -392,7 +401,7 @@ function outcome(world: World, p: Proposal, success: boolean) {
   sendReports(result.world, result.changes);
   if (reportRules(result.world) && result.world.courier) {
     result.reportBefore = clone(result.world);
-    result.reportBeats = advanceReports(world, result.world, result.changes);
+    result.reportBeats = advanceReports(world, result.world, result.changes, courierResponds && result.world.things.find(t => t.id === result.world.lastSound?.source)?.position ? result.world.lastSound?.source : undefined);
   }
   if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push("You and Milo pass Echo and reach the surface together. Your choices brought you here."); }
   maintainLivingLinks(result.world,result.changes);
@@ -416,6 +425,15 @@ export function checkProposal(world: World, p: Proposal): { ok: boolean; reason:
     if (journeyLost(world)) throw new Error("This journey has ended in defeat. Your journal is kept; start a new approach to play again.");
     if (world.won) throw new Error("Milo is already out. Start another separate attempt to try a different approach.");
     if (world.turn >= turnLimit(world)) throw new Error("This expedition has reached 120 attempts. Start another journey to continue.");
+    if (hasCraftReferences(p)) {
+      validateCraftReferences(world, p);
+      validateCombat(world, p);
+      // Follow the same per-turn state changes as execution. A bulk preview has
+      // neither the later created IDs nor intervening room reactions.
+      const preview = resolveLivingSequence(world, p, 0);
+      if (!preview.success) throw new Error(preview.changes.at(-1) || "The later step cannot happen yet.");
+      return { ok: true, reason: "", changes: preview.changes, failureChanges: resolveLivingSequence(world, p, 99).changes, chance: chance(world, p) };
+    }
     if (!applyEffects(world, p).changes.length) throw new Error("That is already true. Describe what you want to change or ask someone a question.");
     return { ok: true, reason: "", changes: (world.living ? resolveLivingSequence(world,p,0) : outcome(world,p,true)).changes, failureChanges: (world.living ? resolveLivingSequence(world,p,99) : outcome(world,p,false)).changes, chance: chance(world, p) };
   } catch (error) { return { ok: false, reason: error instanceof Error ? error.message : "That attempt is unavailable.", changes: [], failureChanges: [], chance: 0 }; }
@@ -637,17 +655,42 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
   const ordered=[...p.effects.filter(e=>e.kind!=="say"),...p.effects.filter(e=>e.kind==="say")];
   for(const e of ordered){if(e.kind==="say"&&units.at(-1)?.every(x=>x.kind==="say"))units.at(-1)!.push(e);else units.push([e]);}
   // Combat dialogue and the maneuver belong to the same exchange.
+  const linked = hasCraftReferences(p), crafted: string[] = [];
+  // Incidental gathering/building must not redefine "between me and the guard".
+  // An explicit move by the player establishes a new anchor for later steps.
+  let requestedPlayer = linked ? roomLayout(world).pointFor("player") : undefined;
   if(p.effects.some(e=>["strike","disarm","defend","retreat"].includes(e.kind)))units.splice(0,units.length,p.effects);
   let next=clone(world), all=true;const changes:string[]=[],segments:NonNullable<Resolution["segments"]>=[];
-  for(const [i,effects] of units.entries()) {
+  for(const [i,rawEffects] of units.entries()) {
+    let effects = rawEffects;
+    try { if (linked) effects = rawEffects.map(e => bindCraftEffect(next, e, crafted)); }
+    catch (error) { changes.push(`The remaining plan stops: ${error instanceof Error ? error.message : "the construction is unavailable"}`); all=false; break; }
     let risk=p.risk;
     const e=effects[0], t=next.things.find(t=>t.id===e.target);
     if(!(currentRules(next) && physicalRisk(next,effects)!=="safe") && (i>0 || !p.agreements.length && p.garyDecision==="none")&&!effects.some(x=>["strike","disarm","climb","trigger","promise"].includes(x.kind)) && (effects.every(x=>x.kind==="say")||e.kind==="move"&&t?.kind==="object"&&(["player","milo","table","entry","gate"].includes(t.place)||next.things.find(n=>n.id===t.place)?.tags.includes("friendly")||t.id==="key"&&next.garyPermission)||e.kind==="tag"&&e.target==="milo"&&e.tag==="bound"&&!e.enabled||e.kind==="tag"&&e.target===ROOMS[next.room].door&&e.tag==="open"&&e.enabled&&(!watcher(next)||watcher(next)!.tags.some(t=>["friendly","bound","distracted"].includes(t))||next.room===0&&next.garyPermission)))risk="safe";
     const unit:Proposal={...p,risk,effects,agreements:i===0?p.agreements:[],garyDecision:i===0?p.garyDecision:"none"};
-    try { applyEffects(next,unit); } catch(error) { changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the room has changed"}`);all=false;break; }
+    try { applyEffects(next,unit,requestedPlayer); } catch(error) { changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the room has changed"}`);all=false;break; }
     const draw=roll===0?0:roll===99?99:(roll+i*37)%100,success=draw<chance(next,unit);
-    const prior=next,r=outcome(prior,unit,success);segments.push({before:prior,proposal:unit,result:{...r,success}});next=r.world;changes.push(...r.changes);
-    if(!success){all=false;break;}if(next.won||journeyLost(next))break;
+    const prior=next,r=outcome(prior,unit,success,requestedPlayer);segments.push({before:prior,proposal:unit,result:{...r,success}});next=r.world;changes.push(...r.changes);
+    if(!success){
+      if (linked && rawEffects.some(e => [e.target,...e.materials].some(id => id.startsWith("$")))) {
+        const item = next.things.find(t => t.id === effects[0].target);
+        if (item && ["place","trigger","sound"].includes(effects[0].kind)) {
+          const where = item.place === "player" ? "in your satchel" : item.place === "milo" ? "with Milo" : item.position ? "where you placed it" : "in the room";
+          const missed = effects[0].kind === "place" ? "Placing it failed" : "It did not sound";
+          const line = `${item.name} remains ${where}. ${missed}; later steps did not run.`;
+          changes.push(line);r.changes.push(line);
+        }
+      }
+      all=false;break;
+    }
+    if (linked && effects.some(e => e.kind === "move" && e.target === "player")) requestedPlayer = roomLayout(next).pointFor("player");
+    if (linked && effects.some(e => e.kind === "craft")) {
+      const made = next.things.find(t => !prior.things.some(old => old.id === t.id));
+      if (!made) { changes.push("The remaining plan stops: the construction was not completed."); all=false; break; }
+      crafted.push(made.id);
+    }
+    if(next.won||journeyLost(next))break;
   }
   next.memories=[...world.memories,`Turn ${next.turn}, ${ROOMS[world.room].name}. ${p.understanding} ${all?"Succeeded":"Partly completed or interrupted"}. ${changes.join(" ")}`].slice(-20);
   if(!contactRules(world) && world.actors){if(world.room!==next.room)delete next.actors;else next.actors=Object.fromEntries(Object.entries(world.actors).filter(([id])=>world.things.find(t=>t.id===id)?.place===next.things.find(t=>t.id===id)?.place));}
