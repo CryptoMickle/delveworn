@@ -1,0 +1,158 @@
+{
+  "texts": [
+    "Gary, are you hungry? Yes. Very hungry. Would cheese help? Cheese would help."
+  ],
+  "starts": [
+    {
+      "when": 1.98,
+      "now": 1.92,
+      "duration": 0.7456606725393115,
+      "length": 18960,
+      "first": -0.000396728515625,
+      "last": -0.089080810546875,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 2.725660707018538,
+      "now": 1.9253333333333333,
+      "duration": 0.3397947368533571,
+      "length": 8640,
+      "first": -0.098297119140625,
+      "last": 0.00909423828125,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 3.0654554595839474,
+      "now": 2.032,
+      "duration": 0.23596856725927579,
+      "length": 6000,
+      "first": -0.002410888671875,
+      "last": -0.007537841796875,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 3.3014240377543707,
+      "now": 2.048,
+      "duration": 0.3397947368533571,
+      "length": 8640,
+      "first": -0.008209228515625,
+      "last": 0.10064697265625,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 3.64121879031978,
+      "now": 2.0906666666666665,
+      "duration": 0.23596856725927579,
+      "length": 6000,
+      "first": 0.085357666015625,
+      "last": 0.013153076171875,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 3.8771873684902034,
+      "now": 2.112,
+      "duration": 0.31147850878224403,
+      "length": 7920,
+      "first": 0.00848388671875,
+      "last": -0.074127197265625,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 4.1886658916751625,
+      "now": 2.2133333333333334,
+      "duration": 0.3681109649244702,
+      "length": 9360,
+      "first": -0.158447265625,
+      "last": 0.0810546875,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 4.556776873621023,
+      "now": 2.2506666666666666,
+      "duration": 0.16989736842667855,
+      "length": 4320,
+      "first": 0.088623046875,
+      "last": -0.012969970703125,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 4.726674249903728,
+      "now": 2.272,
+      "duration": 0.09438742690371031,
+      "length": 2400,
+      "first": -0.011077880859375,
+      "last": -0.108367919921875,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 4.821061681171897,
+      "now": 2.3626666666666667,
+      "duration": 0.6418345029452301,
+      "length": 16320,
+      "first": -0.10125732421875,
+      "last": 0.00799560546875,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 5.462896213795449,
+      "now": 2.3946666666666667,
+      "duration": 0.22652982456890475,
+      "length": 5760,
+      "first": 0.003326416015625,
+      "last": 0.0037841796875,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 5.689426048839055,
+      "now": 2.56,
+      "duration": 0.6418345029452301,
+      "length": 16320,
+      "first": 0.047149658203125,
+      "last": 0.006591796875,
+      "ended": true,
+      "stopped": false
+    },
+    {
+      "when": 6.331260581462606,
+      "now": 2.56,
+      "duration": 0.16926811891398716,
+      "length": 4304,
+      "first": 0.00689697265625,
+      "last": 0,
+      "ended": true,
+      "stopped": false
+    }
+  ],
+  "gaps": [
+    3.447922647392687e-8,
+    1.5712052381378072e-8,
+    1.091114748552613e-8,
+    1.5712052381378072e-8,
+    1.091114748552613e-8,
+    1.4402715020622736e-8,
+    1.7021390130711467e-8,
+    7.856026634778246e-9,
+    4.364458641714641e-9,
+    2.967832157807493e-8,
+    1.0474701273022191e-8,
+    2.967832157807493e-8
+  ],
+  "timing": [
+    {
+      "status": "200",
+      "phases": "voice_upload;dur=7.3, voice_authorization;dur=61.2, voice_headers;dur=1196.3, voice_first_audio;dur=1.8, voice_audio;dur=0.2, voice_response;dur=1266.8",
+      "attempts": "1"
+    }
+  ]
+}

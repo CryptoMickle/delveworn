@@ -1,0 +1,31 @@
+[WebServer] (node:57990) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57991) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:57995) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:58010) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-contact.spec.ts:77:5 › an old journey stays byte-for-byte intact until continued, then records both historical boundaries (1.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-material-reach.spec.ts:40:5 › the bottle is collected before pouring and a v6 journey upgrades only when continued (2.8s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-milo-help.spec.ts:47:5 › an old v7 journey can ask through object inspection without overwriting its history (10.0s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-spacing.spec.ts:12:106 › gary-lure remains separated after pause and replay (5.0s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-spacing.spec.ts:12:106 › witness-lure remains separated after pause and replay (7.6s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-spacing.spec.ts:12:106 › gary-lure remains separated after reduced motion (4.7s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-spacing.spec.ts:29:5 › 200 percent mobile text wraps whole buttons and keeps final report controls above the dock (9.1s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-world-rules.spec.ts:13:5 › an existing expedition continues with a real pry rescue, preserves its past and reloads (1.9s)
+(node:58129) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-contact.spec.ts:77:5 › an old journey stays byte-for-byte intact until continued, then records both historical boundaries (2.1s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-material-reach.spec.ts:40:5 › the bottle is collected before pouring and a v6 journey upgrades only when continued (3.3s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-milo-help.spec.ts:47:5 › an old v7 journey can ask through object inspection without overwriting its history (9.4s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-spacing.spec.ts:12:106 › gary-lure remains separated after pause and replay (5.5s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-spacing.spec.ts:12:106 › witness-lure remains separated after pause and replay (8.9s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-spacing.spec.ts:12:106 › gary-lure remains separated after reduced motion (5.1s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-spacing.spec.ts:29:5 › 200 percent mobile text wraps whole buttons and keeps final report controls above the dock (9.1s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-world-rules.spec.ts:13:5 › an existing expedition continues with a real pry rescue, preserves its past and reloads (2.6s)
+
+  16 passed (1.6m)

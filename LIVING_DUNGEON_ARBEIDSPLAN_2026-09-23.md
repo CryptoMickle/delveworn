@@ -157,6 +157,16 @@ Rapportstatusen bruker en kort, sammenleggbar oversikt. «Delivery next turn» e
 
 Dette endrer presentasjonen, ikke spillregler, historiske ruter eller lagringsversjon. De opprinnelige størrelsene som brukes av navigasjonen er beholdt. Marin og opplesning uten rollenavn er videreført. Grafikken viser et begrenset sett faktiske funksjoner; et oppfunnet navn gir ikke en ny figur eller evne.
 
+## Gjennomføring – tydelige stoppunkt og stor mobiltekst, attende pakke, 28. september
+
+Publisert kildecommit `c1921cb`. Tilnærming velger gyldige stoppunkt hvor figurer dekker hverandre mindre. Dette gjelder blant annet samtale/kontakt, overlevering, lydreaksjoner og Milos følge. Witness vurderer også mellomstopp på lengre ruter, innen samme maksimale bevegelse per tur og med fremdrift. Figurenes viste føtter er fortsatt deres faktiske posisjoner. Levering krever fortsatt ankomst og egen leveringstur.
+
+Regelversjon 11 bevarer gamle hendelser og posisjoner før en eksplisitt oppgraderingsgrense. Innlasting alene endrer ingen lagring. Historiske referansehashverdier, komprimert journal og den første nye vandringen etter en gammel sluttvandring er kontrollert. Bundne figurer kan ikke flytte seg for å bedre visningen. Nye stoppunkt får ingen egen bekreftelse eller turkostnad.
+
+På mobil kan handlingsraden bruke flere rader ved stor tekst, og hele «Things»/«Journal» beholdes. Innholdet reserverer den faktiske høyden. Rapportknapper er tilgjengelige over raden ved 200 % tekst, også liggende. Normal landskapsvisning, rotering av utkast og simulert tastatur er kontrollert.
+
+363 enhetstester og 58 ulike lokale nettleserkombinasjoner består, sammen med typesjekk, lint og produksjonsbygg. Gary/Witness ved lyd, Kevin-overlevering og Milos følge er visuelt kontrollert. 11 offentlige kontroller består, inkludert ekte AI for Milos følge/vent og Marin-opplesning i begge nettlesere. Kontrollbevis og begrensninger finnes i [rapporten](audit/living-dungeon-spacing-2026-09-28/REPORT.md). Dette er ingen garanti mot all overlapping under fri gange eller animasjon, og hele rommet er fortsatt ikke synlig samtidig med all tekst ved 200 %.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -357,10 +367,10 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Pakke 17 har levert funksjonsbasert konstruksjonsgrafikk og kompakt rapportstatus. Se [kontrollrapporten](audit/living-dungeon-construction-art-2026-09-28/REPORT.md). Pakke 16s lydrespons, versjonerte historikk og avgrensede nye taleforsøk er beholdt. Følg opp eventuelle nye talefeil med fasevarighetene fra svaret; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord.
+Pakke 18 har levert bedre stoppunkt for figurer og en mobil handlingsrad som tåler stor tekst. Se [kontrollrapporten](audit/living-dungeon-spacing-2026-09-28/REPORT.md). Konstruksjonsgrafikken og den kompakte rapportstatusen fra pakke 17 er beholdt, sammen med Tillys replikkrekkefølge, Marin-profil og opplesning uten rollenavn.
 
-**Skill figurer som dekker hverandre etter en handling**, neste del av C. Gary kan overlappe spilleren etter undersøkelse av en lyd. Kontroller også Witness etter lyd og Milo ved følge/overlevering. Løs visuell overlapping uten å endre lagrede verdensutfall eller plassere føtter på utilgjengelig gulv. Kontroller både normal sluttposisjon, pause/replay og redusert bevegelse. Dette er ikke rettet av konstruksjonsgrafikken.
+**Utvid NPC-enes individuelle motiver med konkrete konsekvenser**, neste sammenhengende del av D/F/G. Start med å undersøke dagens faktiske regler og AI-kontekst for Gary, Kevin og Witness. Velg ett gjennomspillbart forløp hvor spillerens tidligere hjelp, lån eller løfte endrer hva en figur ønsker og faktisk gjør senere. Tilly skal kunne forklare dette med synlige hendelser som grunnlag. Sosial løsning, list og fysisk løsning må fortsatt gi forskjellige muligheter, og ingen replikk skal love en effekt motoren ikke utfører.
 
-Ved 200 % tekst er rapportdetaljene tilgjengelige etter vertikal skrolling, men den faste handlingsraden blir for høy på 320 px og bryter ord som «Things». Tilpass raden og plassen under rommet til stor tekst. Ikke bare skjul store bokstaver med en fast liten font. Kontroller faktisk lesbarhet, trykkflater og sluttinnholdets tilgjengelighet; fravær av horisontal overflow er ikke tilstrekkelig.
+Bygg deretter én valgfri sidegren som bruker de etablerte mekanikkene. Bevar nåværende ekspedisjoner og tilby egen øving for nye scenarioer. Ikke legg til stor verden eller mange spesialregler før det nye forløpet er forståelig og dokumentert gjennomspilt.
 
-Deretter: mer individuelle NPC-motiver med konkrete konsekvenser, fulgt av én god sidegren. Milos følge/vent er levert i pakke 12, presis plassering i pakke 13, sammensatt bygg-og-bruk i pakke 14 og bedre oppfølging etter avbrudd i pakke 15. Utvid AI-evalueringssettet når nye referansefeil blir funnet. Varig håndholding er fortsatt utsatt til bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet. Førstegangstestere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden gjenstår.
+Følg opp sporadisk taleoppstart med fasevarighetene fra reelle feil; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord. Fysisk iPhone, VoiceOver, førstegangstestere og resten av stor-tekst-opplevelsen gjenstår. Fri gange kan fortsatt føre til at figurer overlapper; dette er ikke grunn til å flytte lagrede figurer ved innlasting. Varig håndholding er utsatt til bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet.

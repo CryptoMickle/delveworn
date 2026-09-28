@@ -1,0 +1,22 @@
+
+Running 12 tests using 1 worker
+
+(node:58743) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   1 [desktop-chromium] › tests/e2e/journey-milo-company.spec.ts:47:5 › real AI uses persistent follow and wait orders in isolated practice
+  ✓   2 [desktop-chromium] › tests/e2e/journey-spacing.spec.ts:12:106 › gary-lure remains separated after pause and replay (4.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-spacing.spec.ts:12:106 › witness-lure remains separated after pause and replay (5.5s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-spacing.spec.ts:12:106 › gary-lure remains separated after reduced motion (3.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-spacing.spec.ts:29:5 › 200 percent mobile text wraps whole buttons and keeps final report controls above the dock (6.8s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start (8.1s)
+(node:58802) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-milo-company.spec.ts:47:5 › real AI uses persistent follow and wait orders in isolated practice (15.0s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-spacing.spec.ts:12:106 › gary-lure remains separated after pause and replay (4.6s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-spacing.spec.ts:12:106 › witness-lure remains separated after pause and replay (6.5s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-spacing.spec.ts:12:106 › gary-lure remains separated after reduced motion (3.7s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-spacing.spec.ts:29:5 › 200 percent mobile text wraps whole buttons and keeps final report controls above the dock (7.7s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start (8.6s)
+
+  1 skipped
+  11 passed (1.3m)
