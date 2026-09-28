@@ -88,6 +88,16 @@ Begge brukerfeil er gjenskapt før rettelsen. 46 enhetstester, 50 ulike lokale n
 
 Marin, pitch, tempo, pausebehandling, spillregler og lagringer er beholdt. Dette erstatter ikke en akustisk test på fysisk iPhone eller garanterer ubrutt lyd ved lengre nettverksstans. Videreutviklingen av sosiale avtaler nedenfor er fortsatt neste spillfunksjon; den er ikke startet i denne feilrettingen.
 
+## Gjennomføring – gaver og ettergitte løfter, ellevte pakke, 28. september
+
+Publisert på delveworn.app med `64d6066`: Kevin kan gi den lånte hammeren permanent, og personer kan ettergi ett konkret aktivt løfte. Eierskap, besittelse og returplikt er adskilt. En gave opphever giverens aktive returplikt for akkurat den tingen; andre løfter og tidligere brudd beholdes. Senere flytting gjør ikke gaven om til lån. En senere uttrykkelig ny avtale gjelder fortsatt. Fysisk overlevering krever rekkevidde og vises i rommet; inspeksjon, journal, Tilly og avslutningen bruker samme resultat.
+
+Seks fangede v9-journaler gjenskapes med identiske verdenshasher. Eksisterende eldre tester består også. Gavefeltet skapes kun av den nye handlingen; gamle utsagn om gaver omskrives ikke. Ingen ny lagringsversjon eller erstatning av brukerens ekspedisjon er nødvendig. 267 tester i hele friekspedisjonspakken og en etterfølgende kontroll med 24 avtale-/dialogtester består; de overlapper og dekker til sammen 268 ulike enhetstester. 24 lokale og 13 offentlige nettleserkontroller består. Produksjonsbygg, TypeScript og ESLint er godkjent.
+
+To ekte AI-forespørsler i samme separate øving ordnet gaven og lot Tilly korrekt forklare etterpå at hammeren nå var spillerens, uten aktiv returplikt. [Gaverapporten](audit/living-dungeon-gifts-2026-09-28/REPORT.md) dokumenterer publisering, kontroller og avgrensninger. Marin og den nye lydbufferen er beholdt.
+
+Dette er NPC → spiller-gaver av ting med kjent eier og ettergivelse av en bestemt aktiv plikt, ikke generell handel eller alle typer eierskifte. NPC-er får ikke automatisk høyere tillit av å ettergi et løfte. Oppfordringen til korte, fullførte begrunnelser er presisert i AI-kontrakten; de to ekte svarene hadde hele setninger. En bredere språklig evaluering gjenstår.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -288,10 +298,8 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Gjør **sosiale avtaler om ting reelle**, med Kevin som første forløp: spilleren skal kunne be om å få beholde et lånt redskap, gi noe tilbake eller få et løfte uttrykkelig ettergitt. Et utsagn som «behold hammeren» må samsvare med et faktisk eierskifte og en avklart returplikt. En gave må ikke behandles som et nytt lån ved senere flytting. Spillerens egen påstand om en gave er ikke NPC-ens samtykke.
+Bygg en **varig, frivillig følgeavtale med Milo**, som neste avgrensede del av F: spilleren kan be ham følge tett, vente et bestemt sted eller avslutte avtalen. Fri gange skal fortsatt være gratis. Milo må bruke den faktiske gangbanen, holde forståelig avstand og reagere på om spilleren skifter retning. En hindret rute skal gi synlig venting; ingen teleportering eller håndholding på tvers av rommet.
 
-Start med en avgrenset, gjenbrukbar avtalehandling med identifisert person, gjenstand og faktisk aktiv forpliktelse. Bevar tidligere avtalebrudd som historie selv når en nåværende plikt ettergis. La inspeksjon, journal, Tilly og avslutningen vise samme resultat. Bruk regelgrense hvis eksisterende hendelser ellers ville få nytt utfall. Bevis lån → retur → nytt lån og lån → avtalt gave → senere bruk/avreise før videre romutvidelse.
+Start med følge og vent. Legg bare til varig håndholding dersom faktisk kontakt, avstand og avbrudd er konsistente. Følgeavtalen må samordnes med eksisterende hente-/holdeoppgaver, brytes ved manglende handleevne eller når spilleren ber om det, og forklares ved romskifte. Bruk eksplisitt regelgrense dersom gammel journal ellers ville få et nytt utfall. Kontroller gå → skift mål → hindret vei → vent → ny oppgave → reload, uten doble turer eller teleportering.
 
-Ved neste samtalegjennomgang: et ekte AI-råd hadde et avkuttet `reason`-felt ved feltgrensen, selv om selve rådteksten var fullstendig. Korte begrunnelser bør avsluttes med en hel setning.
-
-Varig håndholding/følgeavtale, mer individuelle motiver og en sidegren er fortsatt senere arbeid. Brukertest og fysisk iPhone/VoiceOver må gjennomføres før bred testinvitasjon.
+Videre individuelle motiver, mer fleksible fysiske handlinger og en sidegren gjenstår etter dette. Testere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden er fortsatt nødvendige før bred invitasjon. Gavepakken avslutter det tidligere prioriterte Kevin-forløpet, men er ikke en full økonomi med alle typer handel.

@@ -1,0 +1,42 @@
+{
+  "revision": 7,
+  "runId": "agreement-legacy-v9",
+  "requestId": "aca46c12-c11b-48cc-aa59-f5cce77afda1",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Ask Kevin to give you the hammer permanently and cancel the active return promise.",
+    "assumption": "Kevin is friendly and the hammer is his spare supply.",
+    "reason": "A successful gift makes the hammer yours and settles the matching debt.",
+    "risk": "uncertain",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "agreement",
+        "target": "kevin",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "hammer"
+        ],
+        "name": "gift",
+        "traits": [],
+        "text": ""
+      },
+      {
+        "kind": "say",
+        "target": "kevin",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "All right. Keep it—and put it to work for Milo."
+      }
+    ]
+  },
+  "message": ""
+}

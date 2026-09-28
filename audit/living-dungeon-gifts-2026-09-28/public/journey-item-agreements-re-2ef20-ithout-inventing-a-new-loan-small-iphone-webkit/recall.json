@@ -1,0 +1,29 @@
+{
+  "revision": 9,
+  "runId": "agreement-legacy-v9",
+  "requestId": "33d80782-3a1d-47a5-9c52-e71c2dd35c05",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You ask whether Kevin’s hammer is still a loan or now belongs to you.",
+    "assumption": "This is a recall only; nothing in the room changes.",
+    "reason": "Kevin gifted the hammer to you after the loan, and released the return promise. It is yours to keep.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "reflect",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "It is yours. You first borrowed Kevin’s spare hammer under a return promise, then Kevin gave it to you permanently and released that promise. You owe him no hammer back."
+      }
+    ]
+  },
+  "message": ""
+}
