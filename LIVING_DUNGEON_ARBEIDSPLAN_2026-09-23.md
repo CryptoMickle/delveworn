@@ -167,6 +167,14 @@ På mobil kan handlingsraden bruke flere rader ved stor tekst, og hele «Things�
 
 363 enhetstester og 58 ulike lokale nettleserkombinasjoner består, sammen med typesjekk, lint og produksjonsbygg. Gary/Witness ved lyd, Kevin-overlevering og Milos følge er visuelt kontrollert. 11 offentlige kontroller består, inkludert ekte AI for Milos følge/vent og Marin-opplesning i begge nettlesere. Kontrollbevis og begrensninger finnes i [rapporten](audit/living-dungeon-spacing-2026-09-28/REPORT.md). Dette er ingen garanti mot all overlapping under fri gange eller animasjon, og hele rommet er fortsatt ikke synlig samtidig med all tekst ved 200 %.
 
+## Gjennomføring – individuelle motiver og Kevins takketilbud, nittende pakke, 28. september
+
+Kildecommits `0bc2ad4` og `26f38aa`. Gary, Kevin og Witness har egne motiver og faktiske holdepunkter i inspeksjonen og Tillys kontekst. Bare deres egne avtaler og lokale forhold begrunner reaksjonene. Pending Witness-rapporter beskrives ikke som mottatt av Echo.
+
+Første nye konsekvensforløp: en brukbar rampe med trestøtte og en hammer som er levert tilbake under et holdt returløfte gir et konkret takketilbud fra Kevin. Tilbudet kan godtas med ett trykk eller egne ord. Aksepten gir en fysisk overlevering, eierskap, en lagret begrunnelse og én tur uten nytt tilfeldig avslag. Vilkårene sjekkes på nytt; dialog alene gir ingen gave. Vanlige gaveforespørsler og andre løsninger er fortsatt tilgjengelige.
+
+Nye motiver er avledet kontekst, og den nye takk-handlingen endrer ingen tidligere hendelser eller historiske hasher. Holdte løfter og ekte gaver følger videre reise, retur, eksport og komprimering. 373 forskjellige enhetstester og 18 forskjellige lokale nettleserkombinasjoner består. TypeScript, lint og produksjonsbygg består. Publisert på delveworn.app som `dpl_391ECd5k7Vb7imZexVQALHyRRyHt`. Syv offentlige kontroller består, inkludert ekte AI fra spørsmål via aksept til senere minne, og Marin i Chromium/WebKit. Se [kontrollrapporten](audit/living-dungeon-npc-motives-2026-09-28/REPORT.md) for bevis og begrensninger.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -367,10 +375,10 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Pakke 18 har levert bedre stoppunkt for figurer og en mobil handlingsrad som tåler stor tekst. Se [kontrollrapporten](audit/living-dungeon-spacing-2026-09-28/REPORT.md). Konstruksjonsgrafikken og den kompakte rapportstatusen fra pakke 17 er beholdt, sammen med Tillys replikkrekkefølge, Marin-profil og opplesning uten rollenavn.
+Pakke 19 har levert et faktisk forløp fra nyttig hjelp og holdt løfte til et konkret NPC-tilbud og fysisk gave. Gary og Witness har fått tydeligere motiver og faktagrunnlag; dette er ikke nye fullstendige relasjonssystemer. Se [kontrollrapporten](audit/living-dungeon-npc-motives-2026-09-28/REPORT.md).
 
-**Utvid NPC-enes individuelle motiver med konkrete konsekvenser**, neste sammenhengende del av D/F/G. Start med å undersøke dagens faktiske regler og AI-kontekst for Gary, Kevin og Witness. Velg ett gjennomspillbart forløp hvor spillerens tidligere hjelp, lån eller løfte endrer hva en figur ønsker og faktisk gjør senere. Tilly skal kunne forklare dette med synlige hendelser som grunnlag. Sosial løsning, list og fysisk løsning må fortsatt gi forskjellige muligheter, og ingen replikk skal love en effekt motoren ikke utfører.
+**Bygg én valgfri sidegren med de etablerte mekanikkene.** Avgrens først en liten forsyningsnisje knyttet til Kevins lager: tydelig tilbakevei, noen få synlige materialer og en valgfri gevinst. La spilleren prøve sosial hjelp, kreativ bygging eller samarbeid med Milo; ikke krev én formulering eller oppskrift. Gjenstander som hentes, brukes opp eller blir stående må fortsatt ha én faktisk plassering.
 
-Bygg deretter én valgfri sidegren som bruker de etablerte mekanikkene. Bevar nåværende ekspedisjoner og tilby egen øving for nye scenarioer. Ikke legg til stor verden eller mange spesialregler før det nye forløpet er forståelig og dokumentert gjennomspilt.
+Start som en egen øving med eksplisitt versjonert romforbindelse. Dagens fire-roms-reiser og gamle lagringer skal beholde romnummer, utganger og avslutning; ikke skyv de eksisterende indeksene for å legge til et rom. Gjennomspill inn/ut, retur for glemte ting, Milo som følger eller venter, materialforbruk, kamp og lagring før sidegrenen tilbys i nye ekspedisjoner. Hold omfanget lite nok til at rommet blir forståelig på mobil.
 
 Følg opp sporadisk taleoppstart med fasevarighetene fra reelle feil; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord. Fysisk iPhone, VoiceOver, førstegangstestere og resten av stor-tekst-opplevelsen gjenstår. Fri gange kan fortsatt føre til at figurer overlapper; dette er ikke grunn til å flytte lagrede figurer ved innlasting. Varig håndholding er utsatt til bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet.

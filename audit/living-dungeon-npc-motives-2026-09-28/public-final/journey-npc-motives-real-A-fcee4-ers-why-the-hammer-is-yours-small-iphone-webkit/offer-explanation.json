@@ -1,0 +1,40 @@
+{
+  "revision": 10,
+  "runId": "4ba689cb-fdc7-41c7-ae3e-28beddebbd95",
+  "requestId": "dac1641c-a09e-40da-82fa-65daff61612a",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Ask Kevin why he is offering the hammer, without accepting it.",
+    "assumption": "Kevin can answer from across the stores; the repaired ramp and returned hammer prompted his offer.",
+    "reason": "This is only a question, so nothing is transferred or accepted.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "say",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "Kevin, what is the thank-you offer for?"
+      },
+      {
+        "kind": "say",
+        "target": "kevin",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "You shored up the ramp and returned my hammer as promised. Take that spare hammer as yours, if you want it—good tools should stay in useful hands."
+      }
+    ]
+  },
+  "message": ""
+}

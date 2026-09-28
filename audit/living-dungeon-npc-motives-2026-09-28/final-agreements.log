@@ -1,0 +1,36 @@
+✔ v9 agreement history stays exact: stores (230.05175ms)
+✔ v9 agreement history stays exact: active-loan (190.663333ms)
+✔ v9 agreement history stays exact: returned-loan (177.468583ms)
+✔ v9 agreement history stays exact: reborrowed (164.182292ms)
+✔ v9 agreement history stays exact: words-only-no-gift (172.081709ms)
+✔ v9 agreement history stays exact: repaired (252.210625ms)
+✔ loan becomes a real gift, survives movement and reload, and leaves no return debt at escape (8396.356708ms)
+✔ return then reborrow stays a loan; gifting after a completed return preserves that kept history (239.893459ms)
+✔ release ends exactly the named obligation without gifting property, granting help or restoring trust (163.684583ms)
+✔ failed negotiations leave both debt and ownership unchanged and spend one turn (590.174542ms)
+✔ old breaches remain evidence even when a later active debt is released (1870.795417ms)
+✔ speech, preferences and a transfer alone never establish a gift or forgiveness (274.420625ms)
+✔ ownership, current creditor and free consent are validated rather than inferred from claims (235.962292ms)
+✔ a gift in Kevin's hands uses the actual handover route and a visible receipt (248.463167ms)
+✔ Gary's formal key loan can be released by a gift without forgiving unrelated terms (284.685959ms)
+✔ gifts and releases survive packed journals without changing the earlier world (1269.915916ms)
+✔ AI receives explicit ownership and active obligations and can return a checked gift action (283.197208ms)
+✔ releasing one promise does not require the NPC to pretend all other obligations ended (183.744625ms)
+✔ Kevin offers thanks only after real support and a kept return promise, without granting ownership (6281.216625ms)
+✔ accepting the standing offer is reliable, reaches the handover and records the actual reason (2955.947916ms)
+✔ the same offer cannot be accepted twice, mixed with other actions or used to grant someone else’s property (2104.993625ms)
+✔ Kevin’s thanks preserves a separate obligation to someone else and names only his own release (2093.607833ms)
+✔ stale or invented favours cannot bypass Kevin’s current conditions (2068.323958ms)
+✔ a rope climb and talk about returning tools do not substitute for a supported ramp and a kept promise (1248.618ms)
+✔ local motives do not use private notes, remote breaches, or pending reports as delivered evidence (1987.573083ms)
+✔ the gift survives later damage, travel, return, movement and archive compaction without rewriting the kept promise (32132.422625ms)
+✔ normal gift requests remain possible before any favour; questions and offers alone do not grant gifts (3160.14875ms)
+✔ AI receives the factual offer and can return its checked safe acceptance (4494.104167ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58809.443084

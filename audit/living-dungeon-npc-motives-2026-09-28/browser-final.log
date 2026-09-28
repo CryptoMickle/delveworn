@@ -1,0 +1,22 @@
+[WebServer] (node:62531) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62533) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:62535) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:62536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (11.2s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (6.1s)
+  -  3 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:43:5 › real AI explains Kevin’s offer, accepts it reliably, and remembers why the hammer is yours
+(node:62554) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (12.9s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (6.4s)
+  -  6 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:43:5 › real AI explains Kevin’s offer, accepts it reliably, and remembers why the hammer is yours
+
+  2 skipped
+  4 passed (43.4s)

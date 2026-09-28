@@ -1,0 +1,18 @@
+
+Running 8 tests using 1 worker
+
+(node:64137) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (9.0s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (4.4s)
+  -  3 [desktop-chromium] › tests/e2e/journey-npc-motives.spec.ts:43:5 › real AI explains Kevin’s offer, accepts it reliably, and remembers why the hammer is yours
+  ✓  4 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start (7.1s)
+(node:64202) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:13:5 › Kevin’s offer appears after the real return, then visibly hands over a permanent thank-you gift (8.6s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:32:5 › the thank-you offer stays readable with large text and needs no extra approval (4.9s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/journey-npc-motives.spec.ts:43:5 › real AI explains Kevin’s offer, accepts it reliably, and remembers why the hammer is yours (25.4s)
+  ✓  8 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start (8.4s)
+
+  1 skipped
+  7 passed (1.2m)

@@ -1,0 +1,31 @@
+{
+  "revision": 11,
+  "runId": "4ba689cb-fdc7-41c7-ae3e-28beddebbd95",
+  "requestId": "bc1429ea-03f8-4257-8127-f1fc0ad9786a",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Accept Kevin’s standing thank-you gift: his spare hammer, permanently.",
+    "assumption": "Kevin is present and his thank-you offer remains open.",
+    "reason": "The repaired ramp and returned loan meet the stated offer.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "agreement",
+        "target": "kevin",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "hammer"
+        ],
+        "name": "thanks-gift",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

@@ -1,0 +1,29 @@
+{
+  "revision": 12,
+  "runId": "4ba689cb-fdc7-41c7-ae3e-28beddebbd95",
+  "requestId": "7ad6bbae-5691-4de4-b909-1118b09fd80a",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Explain Kevin’s hammer gift and whether it must be returned, without changing anything.",
+    "assumption": "This is a question about the recorded gift and debt.",
+    "reason": "Kevin gave it after you repaired the ramp and fulfilled the earlier loan. It is now your hammer; you do not owe it back.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "reflect",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "Kevin thanked you for repairing the ramp and returning the hammer you had borrowed. He then gave that spare hammer to you permanently. The loan is settled; you do not owe it back."
+      }
+    ]
+  },
+  "message": ""
+}
