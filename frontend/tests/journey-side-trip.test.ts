@@ -61,6 +61,7 @@ test('the loan belongs to Kevin and remains owed across the detour until physica
 });
 test('Milo can fetch supplies, follow through the hatch, or wait until explicitly recalled',()=>{
  let w=inside();w=resolve(w,companyProposal('stay'),0).world;assert.equal(checkProposal(w,travelProposal(w,1)).ok,false);w=resolve(w,companyProposal('follow'),0).world;
+ w=resolve(w,travelProposal(w,1),0).world;assert.equal(w.company!.room,1);assert.equal(w.company!.status,'following');w=resolve(w,travelProposal(w,5),0).world;assert.equal(w.company!.room,5);assert.equal(w.company!.status,'following');
  w=resolve(w,helperProposal('bring','spare-cord'),0).world;for(let i=0;i<8&&get(w,'spare-cord').place!=='player';i++)w=resolve(w,wait,0).world;
  assert.equal(get(w,'spare-cord').place,'player');assert.equal(checkProposal(w,travelProposal(w,1)).ok,true);w=resolve(w,travelProposal(w,1),0).world;assert.equal(get(w,'spare-cord').room,'party');
  get(w,'kevin').tags=[];w.combat={health:{},engaged:['kevin'],disarmed:[],surrendered:[],openingTurn:null};assert.equal(checkProposal(w,travelProposal(w,5)).ok,false);
