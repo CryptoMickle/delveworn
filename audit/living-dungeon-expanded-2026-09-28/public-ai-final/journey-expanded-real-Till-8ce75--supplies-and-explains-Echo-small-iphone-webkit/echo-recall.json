@@ -1,0 +1,29 @@
+{
+  "revision": 25,
+  "runId": "94618c4a-699c-4522-8c91-05ac8a888771",
+  "requestId": "d46da5a1-a0be-4086-84a3-9c7bf8d95c84",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You ask what Echo learned and for a different approach, without acting.",
+    "assumption": "This is advice only; nothing in the room changes.",
+    "reason": "Echo received the Witness’s construction report after it reached the conduit. He knows you built the cloth screen, so it will not give you its usual edge. Try a risky cord restraint, or engage him directly: defend, then disarm or strike.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "reflect",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "Echo knows you built a cloth screen. The Witness saw the construction in the Archive, carried that report to the conduit, and delivered it. Echo will counter the screen’s usual advantage. Use the spare cord to attempt a risky restraint, or—"
+      }
+    ]
+  },
+  "message": ""
+}

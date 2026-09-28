@@ -1,0 +1,118 @@
+[WebServer] (node:77003) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:77004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:77006) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:77007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot (13.4s)
+(node:77025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:24:5 › journey choice fits narrow screens, larger text and landscape (812ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:28:5 › unreadable expanded save is protected, including when an attempt is made (965ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:31:5 › alcove materials build a real screen and a delivered report follows the party to Echo (36.8s)
+  -   5 [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:36:5 › real Tilly uses full journey history, builds with alcove supplies and explains Echo
+  ✓   6 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:14:5 › optional supplies come back with the party; the original journey and practice remain untouched (6.0s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:33:5 › the hatch and return route stay legible with large text and landscape (1.4s)
+  -   8 [desktop-chromium] › tests/e2e/journey-side-trip.spec.ts:40:5 › real Tilly reads the side connection, opens the hatch and remembers carried supplies on return
+(node:77219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   9 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot (12.4s)
+(node:77278) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:24:5 › journey choice fits narrow screens, larger text and landscape (1.4s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:28:5 › unreadable expanded save is protected, including when an attempt is made (1.6s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:31:5 › alcove materials build a real screen and a delivered report follows the party to Echo (38.3s)
+  -  13 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:36:5 › real Tilly uses full journey history, builds with alcove supplies and explains Echo
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:14:5 › optional supplies come back with the party; the original journey and practice remain untouched (7.5s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:33:5 › the hatch and return route stay legible with large text and landscape (2.2s)
+  -  16 [small-iphone-webkit] › tests/e2e/journey-side-trip.spec.ts:40:5 › real Tilly reads the side connection, opens the hatch and remembers carried supplies on return
+
+
+  1) [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected substring: "bound"
+    Received string:    "The Watch RoomTurn 0 · Suspicion 0/5WATER 2BELLWORKSPACEYouGaryMiloBoundENTRANCECLOSEDWALL TORCHCoil of ropeOld cloakTap clear floor to walk · no turn spent.Materials · 1Loose planksBy the worktable2 water measures leftBelongs to Gary.LitFree Milo and find a way past Gary.Find a person or objectChoose something to inspectWater jug — WorkspaceYou — EntranceGary — ExitMilo Wrongturn — ExitIron key — Carried by GaryExit gate — ExitCoil of rope — WorkspaceOld cloak — WorkspaceLoose planks — WorkspaceBrass bell — WorkspaceWrapped cheese — Your satchelChalk — Your satchelWall torch — Back wallLooking costs nothing. Carried belongings are also in the list. Open Materials in the room to see the remaining loose items."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+        24 × locator resolved to <div id="journey-room" aria-label="The room as it is now" class="journey-module__3VJEeW__room">…</div>
+           - unexpected value "The Watch RoomTurn 0 · Suspicion 0/5WATER 2BELLWORKSPACEYouGaryMiloBoundENTRANCECLOSEDWALL TORCHCoil of ropeOld cloakTap clear floor to walk · no turn spent.Materials · 1Loose planksBy the worktable2 water measures leftBelongs to Gary.LitFree Milo and find a way past Gary.Find a person or objectChoose something to inspectWater jug — WorkspaceYou — EntranceGary — ExitMilo Wrongturn — ExitIron key — Carried by GaryExit gate — ExitCoil of rope — WorkspaceOld cloak — WorkspaceLoose planks — WorkspaceBrass bell — WorkspaceWrapped cheese — Your satchelChalk — Your satchelWall torch — Back wallLooking costs nothing. Carried belongings are also in the list. Open Materials in the room to see the remaining loose items."
+
+
+      17 | test('choose, start and resume an expanded journey without replacing any earlier slot',async({page},info)=>{
+      18 |  await seed(page);await mock(page);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Continue saved journey',exact:true})).toBeVisible();expect(await raw(page)).toBeNull();await preserved(page);
+    > 19 |  await page.screenshot({path:info.outputPath('journey-choice.png'),fullPage:true});await page.getByRole('link',{name:'Start expanded journey',exact:true}).click();await expect(room(page)).toBeVisible();await expect(room(page)).toContainText('The Watch Room');await expect(room(page)).toContainText('bound');await expect(page.getByRole('button',{name:'Inspect Supply hatch',exact:true})).toHaveCount(0);
+         |                                                                                                                                                                                                                                                                                             ^
+      20 |  await compose(page,'Wait');await finishAction(page);expect(JSON.parse((await raw(page))!).version).toBe(13);expect((await world(page)).room).toBe(0);const saved=await raw(page);await preserved(page);
+      21 |  await page.reload();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Continue expanded journey',exact:true})).toBeVisible();await page.getByRole('link',{name:'Continue saved journey',exact:true}).click();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await preserved(page);
+      22 |  await page.goto('/living-dungeon/adventure');await expect(room(page)).toBeVisible();if(onPhone(page))await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'Start another approach',exact:true}).click();await page.getByRole('button',{name:'Yes, start a fresh journey',exact:true}).click();expect((await world(page)).turn).toBe(0);expect(JSON.parse((await raw(page))!).version).toBe(13);await preserved(page);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-expanded.spec.ts:19:285
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/local/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-expanded-2026-09-28/local/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/local/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-expanded-2026-09-28/local/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected substring: "bound"
+    Received string:    "The Watch RoomTurn 0 · Suspicion 0/5WATER 2BELLWORKSPACEYouGaryMiloBoundENTRANCECLOSEDWALL TORCHCoil of ropeOld cloakTap clear floor to walk · no turn spent.Materials · 1Loose planksBy the worktable2 water measures leftBelongs to Gary.LitFree Milo and find a way past Gary.You: 24/24 healthSword equippedTap someone or something to look closer."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+        24 × locator resolved to <div id="journey-room" aria-label="The room as it is now" class="journey-module__3VJEeW__room">…</div>
+           - unexpected value "The Watch RoomTurn 0 · Suspicion 0/5WATER 2BELLWORKSPACEYouGaryMiloBoundENTRANCECLOSEDWALL TORCHCoil of ropeOld cloakTap clear floor to walk · no turn spent.Materials · 1Loose planksBy the worktable2 water measures leftBelongs to Gary.LitFree Milo and find a way past Gary.You: 24/24 healthSword equippedTap someone or something to look closer."
+
+
+      17 | test('choose, start and resume an expanded journey without replacing any earlier slot',async({page},info)=>{
+      18 |  await seed(page);await mock(page);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Continue saved journey',exact:true})).toBeVisible();expect(await raw(page)).toBeNull();await preserved(page);
+    > 19 |  await page.screenshot({path:info.outputPath('journey-choice.png'),fullPage:true});await page.getByRole('link',{name:'Start expanded journey',exact:true}).click();await expect(room(page)).toBeVisible();await expect(room(page)).toContainText('The Watch Room');await expect(room(page)).toContainText('Bound');await expect(page.getByRole('button',{name:'Inspect Supply hatch',exact:true})).toHaveCount(0);
+         |                                                                                                                                                                                                                                                                                             ^
+      20 |  await compose(page,'Wait');await finishAction(page);expect(JSON.parse((await raw(page))!).version).toBe(13);expect((await world(page)).room).toBe(0);const saved=await raw(page);await preserved(page);
+      21 |  await page.reload();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Continue expanded journey',exact:true})).toBeVisible();await page.getByRole('link',{name:'Continue saved journey',exact:true}).click();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await preserved(page);
+      22 |  await page.goto('/living-dungeon/adventure');await expect(room(page)).toBeVisible();if(onPhone(page))await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'Start another approach',exact:true}).click();await page.getByRole('button',{name:'Yes, start a fresh journey',exact:true}).click();expect((await world(page)).turn).toBe(0);expect(JSON.parse((await raw(page))!).version).toBe(13);await preserved(page);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-expanded.spec.ts:19:285
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/local/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-expanded-2026-09-28/local/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/local/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-expanded-2026-09-28/local/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot 
+    [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot 
+  4 skipped
+  10 passed (2.2m)

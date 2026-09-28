@@ -1,7 +1,7 @@
 import {writeFile} from 'node:fs/promises';
 import {test,expect,type Page} from '@playwright/test';
 import {restoreSave,newLivingSave,SAVE_KEY,GUIDE_SAVE_KEY,echoKnowledge,type Save} from '../../app/living-dungeon/journey/engine';
-import {newSideSave,EXPEDITION_SAVE_KEY,SIDE_SAVE_KEY} from '../../app/living-dungeon/journey/side-trip';
+import {newExpandedSave,newSideSave,EXPEDITION_SAVE_KEY,SIDE_SAVE_KEY} from '../../app/living-dungeon/journey/side-trip';
 import {expandedSave,screen} from '../fixtures/expanded-journey';
 import {open,wait} from '../fixtures/journey';
 import {compose,finishAction,openPanel,closePanel,travelTo,onPhone} from './journey-navigation';
@@ -19,7 +19,7 @@ test('choose, start and resume an expanded journey without replacing any earlier
  await page.screenshot({path:info.outputPath('journey-choice.png'),fullPage:true});await page.getByRole('link',{name:'Start expanded journey',exact:true}).click();await page.waitForURL('**/living-dungeon/adventure');await page.waitForLoadState('load');await expect(room(page)).toBeVisible();await expect(room(page)).toContainText('The Watch Room');await expect(room(page)).toContainText('Bound');await expect(page.getByRole('button',{name:'Inspect Supply hatch',exact:true})).toHaveCount(0);
  await compose(page,'Wait');await finishAction(page);expect(JSON.parse((await raw(page))!).version).toBe(13);expect((await world(page)).room).toBe(0);const saved=await raw(page);await preserved(page);
  await page.reload();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Continue expanded journey',exact:true})).toBeVisible();await page.getByRole('link',{name:'Continue saved journey',exact:true}).click();await page.waitForURL('**/living-dungeon');await page.waitForLoadState('load');await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await preserved(page);
- await page.goto('/living-dungeon/adventure');await expect(room(page)).toBeVisible();if(onPhone(page))await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'Start another approach',exact:true}).click();await page.getByRole('button',{name:'Yes, start a fresh journey',exact:true}).click();expect((await world(page)).turn).toBe(0);expect(JSON.parse((await raw(page))!).version).toBe(13);await preserved(page);
+
 });
 test('journey choice fits narrow screens, larger text and landscape',async({page},info)=>{
  await seed(page);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Start expanded journey',exact:true})).toBeVisible();
@@ -43,4 +43,8 @@ test('real Tilly uses full journey history, builds with alcove supplies and expl
  await page.route('**/api/living-dungeon/journey',route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;return route.fulfill({json:{source:'ai',proposal:b.text==='open'?open('archive-door'):wait,revision:w.turn,runId:w.runId,requestId:b.requestId}});});
  for(let i=0;i<15&&!echoKnowledge(await world(page)).includes('construction');i++){await compose(page,'Wait');await finishAction(page);}expect(echoKnowledge(await world(page))).toContain('construction');await compose(page,'open');await finishAction(page);await travelTo(page,'Go to Echo’s Threshold');await finishAction(page);await page.unroute('**/api/living-dungeon/journey');
  const reply=await ask('Tilly, what does Echo actually know about our screen, how did he learn it, and what other approach could we try? Explain only.','echo-recall');expect(reply.proposal.effects.every((x:{kind:string})=>x.kind==='reflect')).toBe(true);await finishAction(page);await page.screenshot({path:info.outputPath('live-expanded-echo.png'),fullPage:true});await preserved(page);
+});
+
+test('reset replaces only the expanded journey after confirmation',async({page})=>{
+ await seed(page,{...newExpandedSave(),entries:[{proposal:wait,roll:0}]});await page.goto('/living-dungeon/adventure');await expect(room(page)).toBeVisible();expect((await world(page)).turn).toBe(1);const before=await raw(page);if(onPhone(page))await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'Start another approach',exact:true}).click();expect(await raw(page)).toBe(before);await page.getByRole('button',{name:'Yes, start a fresh journey',exact:true}).click();expect((await world(page)).turn).toBe(0);expect(JSON.parse((await raw(page))!).version).toBe(13);await preserved(page);
 });

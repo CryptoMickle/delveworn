@@ -1,0 +1,37 @@
+{
+  "revision": 18,
+  "runId": "94618c4a-699c-4522-8c91-05ac8a888771",
+  "requestId": "22ecf664-764b-4dad-b070-4fd1a076b279",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Build a portable slat-and-fabric screen and stow it in your satchel, leaving the cord untouched.",
+    "assumption": "The Witness can observe the construction while the conduit is open, so they may begin carrying a report.",
+    "reason": "The spare slats and fabric are both intact and in your satchel.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "craft",
+        "target": "",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [
+          "spare-slats",
+          "spare-fabric"
+        ],
+        "name": "Portable cloth screen",
+        "traits": [
+          "wooden",
+          "cloth",
+          "portable",
+          "barrier"
+        ],
+        "text": "A folding wooden slat screen covered with spare fabric."
+      }
+    ]
+  },
+  "message": ""
+}

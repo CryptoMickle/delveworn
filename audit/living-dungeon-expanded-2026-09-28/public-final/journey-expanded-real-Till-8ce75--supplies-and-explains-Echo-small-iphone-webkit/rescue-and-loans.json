@@ -1,0 +1,29 @@
+{
+  "revision": 18,
+  "runId": "00ceeddf-3758-4094-b47c-3162511f7dea",
+  "requestId": "9a528f23-e751-49c7-9c3d-b8423d8bddec",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You want a factual recap only.",
+    "assumption": "This is a memory question, not an action.",
+    "reason": "Milo was freed with Gary’s Iron key; both borrowed keys were returned.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "reflect",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "We freed Milo with Gary’s Iron key, then returned it before leaving. Kevin’s Supply key opened the alcove; we returned it to Kevin too."
+      }
+    ]
+  },
+  "message": ""
+}

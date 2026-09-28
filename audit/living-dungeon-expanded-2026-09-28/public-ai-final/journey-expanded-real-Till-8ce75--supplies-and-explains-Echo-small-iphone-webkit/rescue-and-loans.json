@@ -1,0 +1,29 @@
+{
+  "revision": 18,
+  "runId": "94618c4a-699c-4522-8c91-05ac8a888771",
+  "requestId": "85b8c87c-bc02-432e-8434-310257b3c14e",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You want a factual recap only.",
+    "assumption": "No physical action is requested.",
+    "reason": "Milo was freed with Gary’s Iron key; both borrowed keys were returned.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "reflect",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "We made terms with Gary: return his Iron key and start no fires. You used the Iron key to unlock Milo’s chain, then returned it to Gary before leaving. In Kevin’s Stores, you borrowed the Supply key, used it to reach the Supply Alcove, and—"
+      }
+    ]
+  },
+  "message": ""
+}

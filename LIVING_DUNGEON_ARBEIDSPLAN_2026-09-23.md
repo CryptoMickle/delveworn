@@ -185,6 +185,15 @@ Publisert med `c7293b9` + `50e96e5`: [separat øving ved Kevins lager](https://d
 
 Dette er første separate sidegren, ikke en utvidelse av brukerens eksisterende ekspedisjon. Ingen ny NPC, full sosial modell, fysisk iPhone-kontroll eller permanent løsning på sporadisk taleoppstart er levert i denne pakken.
 
+## Gjennomføring – full reise med valgfri omvei, tjueførste pakke, 28. september
+
+Publisert med `f68af3d` + `1b67696`: [reisevalget](https://delveworn.app/living-dungeon/journeys) lar spilleren fortsette den eksisterende reisen eller starte en separat utvidet ekspedisjon fra Gary og en fanget Milo. Kevins forsyningsnisje ligger senere i samme reise, med virkelige materialer som kan tas med og brukes i arkivet. Omveien er valgfri; hovedløpet kan fortsatt fullføres uten den. Reiseoversikten viser materialenes faktiske plassering eller at de er brukt.
+
+Ny v13 bruker eget scenario og egen lagringsplass. V12-øvingens start hos Kevin og alle gamle rom-/utgangs-ID-er beholdes. Ingen eksisterende reise flyttes eller overskrives. Lagringsvelgeren leser bare om reiser finnes; omstart og ugyldig lagring er kontrollert separat. Fem journaler fanget før endringen gir identisk verden etterpå.
+
+393 enhetstester, 12 lokale nettleserkombinasjoner, åtte offentlige kontroller, TypeScript, ESLint og produksjonsbygg består. Ekte AI husker redningen og begge nøkkelreturene, bygger med nisjematerialene og forklarer senere Echos faktisk leverte rapport. [Kontrollrapporten](audit/living-dungeon-expanded-2026-09-28/REPORT.md) dokumenterer den sammenhengende kjeden, hvilke handlinger som var styrt i testen, publiseringen og avgrensningene. En reell AI-kontroll avdekket også avkuttede refleksjoner; instruksjonen og skjemabeskrivelsen prioriterer nå korte, hele svar, kontrollert på nytt med ekte AI. Marin og taleavspillingen er uendret.
+
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -385,10 +394,12 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Pakke 20 har levert en testet, valgfri forsyningsnisje i egen øving. [Kontrollrapporten](audit/living-dungeon-side-trip-2026-09-28/REPORT.md) dokumenterer to praktiske tilgangsmåter, faktisk materialbruk, Milo, retur, lagring og ekte AI-minne.
+Pakke 21 har levert den eksplisitt valgte, utvidede ekspedisjonen. Neste pakke bør gjøre den enklere å finne og gi en mer personlig avslutning, før flere rom bygges.
 
-**Tilby avstikkeren i en helt ny, eksplisitt valgt ekspedisjon fra Watch Room.** Behold «fortsett reisen» for eksisterende spill og la spilleren starte en utvidet reise uten å overskrive den gamle. Bruk en ny versjonert starttilstand: Milo skal fortsatt være fanget hos Gary når hele reisen begynner. Ikke gjenbruk v12-øvingens start i Kevins rom til å endre dens eksisterende journaler. De fire hovedrommene og avslutningen skal fremdeles ha sine opprinnelige ID-er.
+**Gjør den utvidede reisen til en tydelig inngang for nye spillere og vis hva deres metode førte til.** Fortsett-knappen for spillere som allerede har en reise skal fortsatt gå direkte til riktig lagring; ingen automatisk utskifting. Vis eksisterende reiser uten å kreve en lang introduksjon eller flere bekreftelser.
 
-Gjennomspill en sammenhengende egen idé: redning → lån/valg hos Kevin → valgfri avstikker → kreativ bruk av materialet i arkivet → forståelig reaksjon fra Echo. Vis hva omveien ga, uten å påstå at den er nødvendig. Test også at reisen fungerer når spilleren hopper over nisjen. Tilly må skille mellom tillatelse, besittelse, gave og frivillig løfte i naturlige samtaler. La dette være neste avgrensede pakke fremfor flere nye rom samtidig.
+Utvid avslutningen med en kort oppsummering av faktisk redningsmetode, valgt/utelatt omvei, brukte materialer, løfter og rapporter som nådde Echo. Hent hvert utsagn fra journalen, og skill mellom forsøkt, utført og observert. Kontroller minst tre ulike gjennomspillinger: sosial løsning, kreativ materialbruk og kamp. Forskjellene skal være faktiske hendelser og konsekvenser, ikke bare alternative formuleringer. Behold korte mobilpaneler og tilgangen til full journal.
+
+Dette blir et bedre grunnlag for førstegangstesting av 10–20-minuttersmålet; det er fortsatt ikke målt spilletid. Flere rom og generell håndholdingsfysikk skal ikke presses inn i samme pakke.
 
 Følg opp sporadisk taleoppstart med fasevarighetene fra reelle feil; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord. Fysisk iPhone, VoiceOver, førstegangstestere og resten av stor-tekst-opplevelsen gjenstår. Fri gange kan fortsatt føre til at figurer overlapper; dette er ikke grunn til å flytte lagrede figurer ved innlasting. Varig håndholding er utsatt til bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet.

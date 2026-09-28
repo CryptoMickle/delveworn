@@ -1,0 +1,98 @@
+
+Running 5 tests using 1 worker
+
+(node:78306) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot (7.7s)
+(node:78336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:24:5 › journey choice fits narrow screens, larger text and landscape (1.4s)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:28:5 › unreadable expanded save is protected, including when an attempt is made (1.3s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:31:5 › alcove materials build a real screen and a delivered report follows the party to Echo (33.8s)
+  ✘  5 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:36:5 › real Tilly uses full journey history, builds with alcove supplies and explains Echo (4.0m)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot 
+
+    Error: page.goto: Navigation to "https://delveworn.app/living-dungeon/adventure" is interrupted by another navigation to "https://delveworn.app/living-dungeon"
+    Call log:
+      - navigating to "https://delveworn.app/living-dungeon/adventure", waiting until "load"
+
+
+      20 |  await compose(page,'Wait');await finishAction(page);expect(JSON.parse((await raw(page))!).version).toBe(13);expect((await world(page)).room).toBe(0);const saved=await raw(page);await preserved(page);
+      21 |  await page.reload();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Continue expanded journey',exact:true})).toBeVisible();await page.getByRole('link',{name:'Continue saved journey',exact:true}).click();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await preserved(page);
+    > 22 |  await page.goto('/living-dungeon/adventure');await expect(room(page)).toBeVisible();if(onPhone(page))await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'Start another approach',exact:true}).click();await page.getByRole('button',{name:'Yes, start a fresh journey',exact:true}).click();expect((await world(page)).turn).toBe(0);expect(JSON.parse((await raw(page))!).version).toBe(13);await preserved(page);
+         |             ^
+      23 | });
+      24 | test('journey choice fits narrow screens, larger text and landscape',async({page},info)=>{
+      25 |  await seed(page);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Start expanded journey',exact:true})).toBeVisible();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-expanded.spec.ts:22:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/public/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-expanded-2026-09-28/public/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/public/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-expanded-2026-09-28/public/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:36:5 › real Tilly uses full journey history, builds with alcove supplies and explains Echo 
+
+    Test timeout of 240000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 240000ms exceeded.
+
+      37 |  test.skip(process.env.LIVING_DUNGEON_LIVE_AI!=='1'||info.project.name!=='small-iphone-webkit','Explicit live test in isolated expanded save.');test.setTimeout(240_000);
+      38 |  await seed(page,expandedSave('archive'));await page.goto('/living-dungeon/adventure');await expect(room(page)).toBeVisible();
+    > 39 |  async function ask(words:string,label:string){const pending=page.waitForResponse(r=>r.url().endsWith('/api/living-dungeon/journey')&&r.request().method()==='POST');await compose(page,words);const reply=await(await pending).json();await writeFile(info.outputPath(label+'.json'),JSON.stringify(reply,null,2));expect(reply.source).toBe('ai');expect(reply.proposal.status).toBe('ready');return reply;}
+         |                                                                   ^
+      40 |  const recall=await ask('Tilly, how did we rescue Milo and what happened to the two keys we borrowed? Explain only, without taking an action.','rescue-and-loans');expect(recall.proposal.effects.every((x:{kind:string})=>x.kind==='reflect')).toBe(true);await finishAction(page);
+      41 |  await ask('Build a portable wooden screen covered with the spare fabric and spare slats we took from the supply alcove. Put it in my satchel; leave the cord alone.','build');await finishAction(page);expect((await world(page)).things.some(t=>t.id==='spare-slats')).toBe(false);expect((await world(page)).things.some(t=>t.id==='spare-fabric')).toBe(false);
+      42 |  // Deterministic wait/gate actions keep live AI calls bounded; the real craft, report delivery and travel still execute normally.
+        at ask (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-expanded.spec.ts:39:67)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-expanded.spec.ts:41:8
+
+    Error: locator.click: Test timeout of 240000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Close panel', exact: true })
+
+
+       at journey-navigation.ts:4
+
+      2 | export const onPhone = (page: Page) => (page.viewportSize()?.width ?? 1365) <= 700 || ((page.viewportSize()?.width ?? 1365) <= 1000 && (page.viewportSize()?.height ?? 900) <= 500);
+      3 | export async function closePanel(page: Page) {
+    > 4 |   if (await page.getByRole("button", { name: "Close panel", exact: true }).isVisible()) await page.getByRole("button", { name: "Close panel", exact: true }).click();
+        |                                                                                                                                                              ^
+      5 | }
+      6 | export async function openPanel(page: Page, panel: "rook" | "travel" | "things" | "journal") {
+      7 |   if (!onPhone(page)) return;
+        at closePanel (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-navigation.ts:4:158)
+        at openPanel (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-navigation.ts:8:3)
+        at compose (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-navigation.ts:13:3)
+        at ask (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-expanded.spec.ts:39:166)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-expanded.spec.ts:41:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/public/journey-expanded-real-Till-8ce75--supplies-and-explains-Echo-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-expanded-2026-09-28/public/journey-expanded-real-Till-8ce75--supplies-and-explains-Echo-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/public/journey-expanded-real-Till-8ce75--supplies-and-explains-Echo-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-expanded-2026-09-28/public/journey-expanded-real-Till-8ce75--supplies-and-explains-Echo-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot 
+    [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:36:5 › real Tilly uses full journey history, builds with alcove supplies and explains Echo 
+  3 passed (4.8m)

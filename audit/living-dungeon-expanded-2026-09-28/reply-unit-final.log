@@ -1,0 +1,45 @@
+✔ an interrupted plan distinguishes completed, failed and unattempted steps with the actual creation (990.235166ms)
+✔ first-craft failure never invents a result, while last-step failure retains both completed steps (943.061583ms)
+✔ correction is a new completed attempt, not an invitation to execute the old trigger (2015.458459ms)
+✔ walking, preferences, advice, compaction and reload preserve the last physical attempt (1661.788417ms)
+✔ historical creation does not resurrect consumed material or objects left in another room (3185.39275ms)
+✔ conversation actions remain distinct from completed physical effects, and the context is bounded (2055.00425ms)
+✔ dialogue that was never reached remains unattempted even when placed first in the proposal (674.262084ms)
+✔ API supplies grounded continuation after reload (1091.772ms)
+✔ API rejects client-invented continuation (658.782ms)
+✔ writing directions are caught without banning real dialogue or altering historical replay (9.278542ms)
+✔ dialogue repair cannot change mechanics, consent or the player's speech (0.341708ms)
+✔ one bounded AI rewrite turns the reported bug into speech before preview, with no game mutation (39.282375ms)
+✔ bad or mechanically different rewrites remain unplayable and are not cached (22.871583ms)
+✔ the AI endpoint accepts a walking journal and sees the actual floor position without advancing time (8.077625ms)
+✔ Witness permission in dialogue cannot contradict the actual success branch or change saved history (77.307667ms)
+✔ a real rescue and its key survive 112 minor moves, archive packing and reload (1522.820292ms)
+✔ keywords in a claim, Tilly advice or player preference never create an outcome (634.97525ms)
+✔ partial execution records only the real transfer, failed release and spoken lines actually reached (740.897791ms)
+✔ later return and reborrowing retain the actual loan history, even when Kevin calls it a gift (1823.475625ms)
+✔ editing and forgetting a preference never changes event evidence or advances time (2493.914458ms)
+✔ a relevant statement can be recalled after 110 unrelated conversations without becoming a fact (364.624625ms)
+✔ physical interactions remain factual recent outcomes without copying narrative (538.211708ms)
+✔ an ambiguous release does not invent which of two usable tools the player used (6.758042ms)
+✔ memory reconstruction preserves exact historical world: v1-carried-cloth (1.087041ms)
+✔ memory reconstruction preserves exact historical world: v2-carried-cloth (0.879333ms)
+✔ memory reconstruction preserves exact historical world: v3-carried-cloth (0.849958ms)
+✔ memory reconstruction preserves exact historical world: v4-stopped-pry (3.484625ms)
+✔ memory reconstruction preserves exact historical world: v4-stopped-burning-move (3.467208ms)
+✔ memory reconstruction preserves exact historical world: v4-double-rope (3.650125ms)
+✔ memory reconstruction preserves exact historical world: v4-unbacked-disguise (8.640625ms)
+✔ memory reconstruction preserves exact historical world: v4-defeated-guard-lured (7.686667ms)
+✔ memory reconstruction preserves exact historical world: v4-reborrowed-hammer (14.87325ms)
+✔ an upgraded historical failed release is not remembered as a rescue (263.111792ms)
+✔ delivered reports and breaches survive time and do not become erased by advice (7074.289417ms)
+✔ accepting and breaking a promise in one old atomic action records both outcomes (1.0235ms)
+✔ invalid journal cannot expose a partial trusted memory (690.080375ms)
+✔ AI receives separated replay evidence once; client cannot supply invented facts (716.746334ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17135.93625

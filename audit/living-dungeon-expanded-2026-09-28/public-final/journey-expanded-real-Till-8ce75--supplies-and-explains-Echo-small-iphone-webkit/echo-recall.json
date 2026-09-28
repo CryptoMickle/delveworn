@@ -1,0 +1,29 @@
+{
+  "revision": 25,
+  "runId": "00ceeddf-3758-4094-b47c-3162511f7dea",
+  "requestId": "1fe229d4-e0bf-402f-90ba-b40b071ac10a",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You ask what Echo learned and for a different approach.",
+    "assumption": "This is only a recollection.",
+    "reason": "No action is taken.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "reflect",
+        "target": "player",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": "Echo knows you built a wooden screen: the Witness saw it in the Archive and carried a report to the conduit. Try talking, distracting Echo, or disarming him instead."
+      }
+    ]
+  },
+  "message": ""
+}

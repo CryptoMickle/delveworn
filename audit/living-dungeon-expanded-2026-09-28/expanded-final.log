@@ -1,0 +1,17 @@
+✔ expanded journey starts at Gary with a bound Milo; old journey and alcove practice stay distinct (79.982708ms)
+✔ whole expedition joins rescue, voluntary loan, detour, actual construction and Echo delivery (23357.371708ms)
+✔ both the detour and uninterrupted main path reach the surface without changing room IDs (34630.909208ms)
+✔ detour summary reports actual material whereabouts and consumption without mutating saves (4671.706292ms)
+✔ pre-expansion save stays exact: v1-watch (2.53225ms)
+✔ pre-expansion save stays exact: v1-echo (4.4145ms)
+✔ pre-expansion save stays exact: v11-kevin (284.346916ms)
+✔ pre-expansion save stays exact: v12-start (0.170375ms)
+✔ pre-expansion save stays exact: v12-alcove (69.433042ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63491.914625

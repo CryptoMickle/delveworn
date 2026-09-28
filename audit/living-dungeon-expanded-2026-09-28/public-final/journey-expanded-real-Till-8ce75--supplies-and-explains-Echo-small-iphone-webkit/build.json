@@ -1,0 +1,37 @@
+{
+  "revision": 18,
+  "runId": "00ceeddf-3758-4094-b47c-3162511f7dea",
+  "requestId": "f0bdf6bf-cc89-4791-aa0d-fa9d88d3e615",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Build a portable cloth-covered wooden screen from the spare slats and fabric, leaving the cord untouched.",
+    "assumption": "The Witness can observe this construction and may carry a report to the open conduit.",
+    "reason": "The screen is made from the two materials in your satchel and kept with you.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "craft",
+        "target": "",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [
+          "spare-slats",
+          "spare-fabric"
+        ],
+        "name": "Portable wooden screen",
+        "traits": [
+          "wooden",
+          "cloth",
+          "portable",
+          "barrier"
+        ],
+        "text": "A folding wooden screen covered with spare fabric."
+      }
+    ]
+  },
+  "message": ""
+}

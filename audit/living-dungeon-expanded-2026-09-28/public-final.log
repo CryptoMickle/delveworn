@@ -1,0 +1,44 @@
+
+Running 2 tests using 1 worker
+
+(node:79742) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot (7.0s)
+(node:79772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:36:5 › real Tilly uses full journey history, builds with alcove supplies and explains Echo (51.3s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot 
+
+    Error: page.goto: Navigation to "https://delveworn.app/living-dungeon/adventure" is interrupted by another navigation to "https://delveworn.app/living-dungeon"
+    Call log:
+      - navigating to "https://delveworn.app/living-dungeon/adventure", waiting until "load"
+
+
+      20 |  await compose(page,'Wait');await finishAction(page);expect(JSON.parse((await raw(page))!).version).toBe(13);expect((await world(page)).room).toBe(0);const saved=await raw(page);await preserved(page);
+      21 |  await page.reload();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Continue expanded journey',exact:true})).toBeVisible();await page.getByRole('link',{name:'Continue saved journey',exact:true}).click();await page.waitForURL('**/living-dungeon');await page.waitForLoadState('load');await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);await preserved(page);
+    > 22 |  await page.goto('/living-dungeon/adventure');await expect(room(page)).toBeVisible();if(onPhone(page))await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'Start another approach',exact:true}).click();await page.getByRole('button',{name:'Yes, start a fresh journey',exact:true}).click();expect((await world(page)).turn).toBe(0);expect(JSON.parse((await raw(page))!).version).toBe(13);await preserved(page);
+         |             ^
+      23 | });
+      24 | test('journey choice fits narrow screens, larger text and landscape',async({page},info)=>{
+      25 |  await seed(page);await page.goto('/living-dungeon/journeys');await expect(page.getByRole('link',{name:'Start expanded journey',exact:true})).toBeVisible();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-expanded.spec.ts:22:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/public-final/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-expanded-2026-09-28/public-final/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-expanded-2026-09-28/public-final/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-expanded-2026-09-28/public-final/journey-expanded-choose-st-bc0d4--replacing-any-earlier-slot-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › choose, start and resume an expanded journey without replacing any earlier slot 
+  1 passed (59.8s)
