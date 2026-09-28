@@ -1,6 +1,7 @@
 import type { Place, World } from "./engine";
 import { roomLayout, BENCH_POSITION, type Point } from "./scene-layout";
-import { ROOMS } from "./rooms";
+import { sideTrip } from "./side-trip";
+import { roomDefinition } from "./rooms";
 
 export type { Point } from "./scene-layout";
 // Foot positions inside the painted walls, not a box that must fit the entire sprite.
@@ -24,7 +25,7 @@ export function floorObstacles(world: World, actor = "player"): Obstacle[] {
     ...layout.people.filter(t => t.id !== actor).map(t => {
       const p = layout.pointFor(t.id), radius = t.id === "echo" ? 8 : 5;
       return { id: t.id, left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 3 };
-    }), ...[ROOMS[world.room].door, ...(world.room === 2 ? ["conduit"] : []), ...layout.navigationFloor.map(t => t.id)].map(id => {
+    }), ...[roomDefinition(world.room).door, ...(sideTrip(world)&&world.room===1?["supply-hatch"]:[]), ...(world.room === 2 ? ["conduit"] : []), ...layout.navigationFloor.map(t => t.id)].map(id => {
       const p = layout.pointFor(id), item=world.things.find(t=>t.id===id), radius=item?.position && item.tags.includes("barrier") ? 6 : 4; return { id, left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 2 };
     })];
 }

@@ -6,7 +6,7 @@ import { approachForEffect, clearContact, contactRoute, type ContactMotion } fro
 import { floorDistance, floorObstacles, floorPlace, validPoint, walkRoute } from "./navigation";
 import { roomLayout, type Point } from "./scene-layout";
 import { characterCapabilities } from "./world-rules";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 
 export const placementRules = (w: World) => (w.living?.rules ?? 0) >= 9;
 const ground = (t: Thing) => ["entry", "table", "gate"].includes(t.place);
@@ -90,7 +90,7 @@ export function clearHeldPositions(w:World) {
  * reactions remain identical; a new sound attracts an actual reachable guard. */
 export function respondToPlacedSound(before:World,w:World,p:Proposal,success:boolean,motions:ContactMotion[],changes:string[]) {
   if(!success || !p.effects.some(e=>["sound","trigger"].includes(e.kind)) || !w.lastSound?.point || !local(w,w.lastSound.source)?.position)return;
-  const id=ROOMS[w.room].watcher;if(!id || !characterCapabilities(w,id).canInvestigate)return;
+  const id=roomDefinition(w.room).watcher;if(!id || !characterCapabilities(w,id).canInvestigate)return;
   const guard=local(w,id)!;const original=roomLayout(before).pointFor(id);
   w.actors={...w.actors,[id]:original};guard.place=local(before,id)!.place;
   const route=contactRoute(w,id,w.lastSound.source,"object");

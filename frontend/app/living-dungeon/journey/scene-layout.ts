@@ -1,8 +1,9 @@
+import { HATCH_POSITION, sideTrip } from "./side-trip";
 import { combatStatus } from "./combat";
 import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
 import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-layout";
 import type { Thing, World } from "./engine";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 import { loosePropSize } from "./prop-shape";
 
 export type Point = { left: number; top: number };
@@ -24,11 +25,13 @@ export const shortName = (t: Thing) => t.id === "milo" ? "Milo" : t.id === "kevi
 
 /** Presentation only: actual locations and the saved simulation are never changed. */
 export function roomLayout(world: World) {
-  const things = world.things.filter(t => t.room === world.room || t.room === "party"), room = ROOMS[world.room];
+  const things = world.things.filter(t => t.room === world.room || t.room === "party"), room = roomDefinition(world.room);
   const points = new Map<string, Point>([[room.torch, WALL_TORCH_POSITION], [room.door, EXIT_POSITION], ["conduit", CONDUIT_POSITION]]);
+  if(sideTrip(world)&&world.room===1)points.set("supply-hatch",HATCH_POSITION);
   const people = things.filter(t => t.kind === "person");
   const fixtures = [box(EXIT_POSITION, 13, 20, 0, 5)];
   if (things.some(t => t.id === "conduit")) fixtures.push(box(CONDUIT_POSITION, 11, 24, 0, 5));
+  if(sideTrip(world)&&world.room===1)fixtures.push(box(HATCH_POSITION,13,20,0,5));
   const occupied: Box[] = [];
   const bodies: Box[] = [];
   const workbench = box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67);
@@ -49,7 +52,7 @@ export function roomLayout(world: World) {
   // Small floor props can sit beside a figure without reserving the entire name caption.
   const floorOccupied = [...bodies, ...fixtures];
   floorOccupied.push(box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67, 7, 5));
-  const loose = things.filter(t => t.kind === "object" && zones.includes(t.place) && t.id !== room.torch && t.id !== room.door && t.id !== "conduit" && !world.attachments.some(a => a.material === t.id));
+  const loose = things.filter(t => t.kind === "object" && zones.includes(t.place) && t.id !== room.torch && t.id !== room.door && t.id !== "conduit" && t.id !== "supply-hatch" && !world.attachments.some(a => a.material === t.id));
   const positioned = loose.filter(t => t.position);
   for (const t of positioned) { points.set(t.id,t.position!); floorOccupied.push(box(t.position!,12,14,0,6)); }
   const bench = loose.filter(t => !t.position && onWorkbench(t));
@@ -98,7 +101,9 @@ export function roomLayout(world: World) {
 export function sceneLocation(world: World, thing: Thing): string {
   const attached = world.attachments.find(a => a.material === thing.id);
   if (attached) return `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}`;
-  if (thing.id === ROOMS[world.room].torch) return "Back wall";
+  if (thing.id === "supply-hatch") return "Left passage · to the supply alcove";
+  if (thing.id === "alcove-return") return "Return passage · to Kevin’s stores";
+  if (thing.id === roomDefinition(world.room).torch) return "Back wall";
   if (thing.position && zones.includes(thing.place)) { const p=thing.position; return `On the floor · ${p.top < 40 ? "back" : p.top > 72 ? "front" : "middle"} ${p.left < 33 ? "left" : p.left > 67 ? "right" : "centre"}`; }
   const actual = world.actors?.[thing.id] ?? (thing.id === "player" ? world.navigation?.point : undefined);
   if (thing.kind === "person" && actual) {

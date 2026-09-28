@@ -3,7 +3,7 @@ import { isGiftAgreement } from "./item-agreements";
 import { vitality } from "./combat";
 import { here, type Proposal, type Tag, type Thing, type World } from "./engine";
 import { roomLayout, sceneLocation, shortName, type Point } from "./scene-layout";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 import { walkDuration } from "./navigation";
 import { reportRules, reportIntroduction } from "./report-delivery";
 
@@ -15,7 +15,7 @@ export type RoomBeat = {
 };
 export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[]; positions?: Record<string, Point> };
 export function roomTurn(before: World, proposal: Proposal, outcome: { world: World; changes: string[]; success: boolean }): RoomTurn {
-  const after = outcome.world, oldLayout = roomLayout(before), layout = roomLayout(after), room = ROOMS[after.room];
+  const after = outcome.world, oldLayout = roomLayout(before), layout = roomLayout(after), room = roomDefinition(after.room);
   const beats: RoomBeat[] = [], visible = here(after), earlier = here(before);
   const add = (kind: RoomBeat["kind"], id: string, text: string, item?: Thing, from?: Point) => {
     const thing = visible.find(t => t.id === id) ?? earlier.find(t => t.id === id);

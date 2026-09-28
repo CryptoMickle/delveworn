@@ -3,7 +3,7 @@
 import { aiContext, here, PROMISES, restoreSave, type Proposal, type ReplayObserver, type Resolution, type World } from "./engine";
 import { recordAttempt, ATTEMPT_MEMORY_INSTRUCTIONS, type AttemptRecord } from "./attempt-memory";
 import { vitality } from "./combat";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 import { currentRules, looseMaterial } from "./world-rules";
 import { CONTACT_GESTURES } from "./physical-contact";
 
@@ -86,7 +86,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
         const source=e.materials[0],prior=before.things.find(t=>t.id===source),now=after.things.find(t=>t.id===source);
         if(prior?.water!==undefined && now?.water!==undefined && prior.water>now.water) add("interaction",[source,e.target],`You poured water from ${prior.name} onto ${name(after,e.target)}. ${now.water} measures remained.`,false,`pour:${source}:${e.target}`,"player");
       }
-      if((e.kind==="sound"||e.kind==="trigger") && after.lastSound?.source===e.target && after.lastSound.turn!==before.lastSound?.turn) add("interaction",[e.target,ROOMS[before.room].watcher??""].filter(Boolean),`You sounded ${name(after,e.target)}${e.kind==="trigger"?" remotely":""}.`,false,`sound:${e.target}`,"player");
+      if((e.kind==="sound"||e.kind==="trigger") && after.lastSound?.source===e.target && after.lastSound.turn!==before.lastSound?.turn) add("interaction",[e.target,roomDefinition(before.room).watcher??""].filter(Boolean),`You sounded ${name(after,e.target)}${e.kind==="trigger"?" remotely":""}.`,false,`sound:${e.target}`,"player");
       if(e.kind==="place") add("transfer",[e.target,...e.materials],`You placed ${name(after,e.target)} ${e.name === "between" ? "between" : "beside"} ${e.materials.map(id=>name(before,id)).join(" and ")}.`,true,`placement:${e.target}:${after.turn}`,"player");
       if(e.kind==="contact") add("interaction",["player",e.target],`You ${CONTACT_GESTURES[e.name as keyof typeof CONTACT_GESTURES]} ${name(after,e.target)}.`,false,`contact:${e.target}:${e.name}`,"player");
       if(e.kind==="defend") add("combat",["player"],"You guarded against the next attack.",false,"defend","player");
@@ -120,7 +120,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
     if (!prior || prior.status !== r.status) add("report",["witness","echo"],`${r.kind} report ${r.status==='sent'?'reached Echo':r.status==='stopped'?'was stopped before delivery':'is on its way to Echo'}.`,true,`report:${r.id}:${r.status}`,r.physical?"witness":"world",r.physical?2:before.room);
   }
   if(after.courier && before.courier?.phase!==after.courier.phase && after.reports.some(r=>r.physical&&r.status==="pending")) add("interaction",["witness","conduit","echo"],after.courier.message,false,`courier:${after.turn}:${after.courier.phase}`,"witness",2);
-  if (before.room !== after.room) add("travel",["player","milo"],`You and Milo entered ${ROOMS[after.room].name}.`,true,`travel:${after.room}`,"player");
+  if (before.room !== after.room) add("travel",["player","milo"],`You and Milo entered ${roomDefinition(after.room).name}.`,true,`travel:${after.room}`,"player");
   if (!before.won && after.won) add("ending",["player","milo"],"You and Milo escaped together.",true,"ending","player");
 }
 

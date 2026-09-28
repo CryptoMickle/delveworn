@@ -4,6 +4,8 @@ import styles from "./journey.module.css";
 
 export function practiceHint(world: World, selected: boolean, needsDetail: boolean) {
   if (needsDetail) return "Answer Tilly’s question. Nothing has happened yet.";
+  if (world.scenario && world.room===5) return "Take a spare, try making something, or return to Kevin with Milo. Nothing here is required.";
+  if (world.scenario && world.room===1) return "Ask Kevin about his supply key, try the locked hatch with a tool, or continue toward the archive.";
   if (world.room > 0) return "Try something you brought. Earlier choices still matter.";
   if (world.turn > 0) return "Look at what changed. What would you try next?";
   if (selected) return "Tell Tilly your own idea. Sending starts your attempt.";
@@ -11,7 +13,7 @@ export function practiceHint(world: World, selected: boolean, needsDetail: boole
 }
 
 export function JourneyGuidance({ world, selected, needsDetail, learning }: { world: World; selected: boolean; needsDetail: boolean; learning: boolean }) {
-  const title = needsDetail ? "Help Tilly understand." : world.room > 0 ? "Your earlier choices came with you." : world.turn > 0 ? "Build on what actually happened." : selected ? "Tell Tilly what you want to try." : "Start by looking around.";
+  const title = world.scenario && world.turn===0 ? "Begin in Kevin’s stores." : needsDetail ? "Help Tilly understand." : world.room > 0 ? "Your earlier choices came with you." : world.turn > 0 ? "Build on what actually happened." : selected ? "Tell Tilly what you want to try." : "Start by looking around.";
   return <section className={styles.guide} aria-label="Learn by trying">
     <p className={styles.eyebrow}>YOUR IDEA IS THE STARTING POINT</p><h2>{title}</h2>
     <p>{practiceHint(world, selected, needsDetail)}</p>

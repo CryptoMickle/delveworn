@@ -5,7 +5,7 @@ import type { Effect, Proposal, Thing, World } from "./engine";
 import { vitality, opponents } from "./combat";
 import { roomLayout, BENCH_POSITION } from "./scene-layout";
 import { floorDistance, type Point } from "./navigation";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 
 export type FunctionKind = "screen" | "lever" | "lure" | "brace";
 export type LivingState = {
@@ -133,11 +133,11 @@ export function applyLivingEffect(w:World,e:Effect,p:Proposal,changes:string[]):
   if(e.kind==="trigger") {
     const tether=l.links.find(a=>a.kind==="tether"&&a.target===target.id),lure=l.functions[target.id]?.includes("lure");
     if(!intact(target)||target.tags.includes("quiet")||!tether&&!lure)throw new Error("A remote sound needs a connected cord or a constructed metal-and-cord lure.");
-    if(p.risk==="safe" && (!currentRules(w) || ROOMS[w.room].watcher && characterCapabilities(w,ROOMS[w.room].watcher!).canWatch))throw new Error("A watcher may ignore your lure. This is an uncertain attempt.");
-    const guard=local(w).find(t=>t.id===ROOMS[w.room].watcher&&!t.tags.includes("bound"));
+    if(p.risk==="safe" && (!currentRules(w) || roomDefinition(w.room).watcher && characterCapabilities(w,roomDefinition(w.room).watcher!).canWatch))throw new Error("A watcher may ignore your lure. This is an uncertain attempt.");
+    const guard=local(w).find(t=>t.id===roomDefinition(w.room).watcher&&!t.tags.includes("bound"));
     const point=roomLayout(w).pointFor(target.id), place=["entry","table","gate"].includes(target.place)?target.place:get(w,target.place).place;
     w.lastSound={source:target.id,place,point,turn:w.turn+1};
-    if(currentRules(w)){changes.push(`${target.name} sounds remotely. ${investigateSound(w,ROOMS[w.room].watcher,place)}`);return true;}
+    if(currentRules(w)){changes.push(`${target.name} sounds remotely. ${investigateSound(w,roomDefinition(w.room).watcher,place)}`);return true;}
     if(guard){guard.place=place;guard.tags=[...new Set([...guard.tags,"distracted" as const])];}
     changes.push(`${target.name} sounds remotely. ${guard?`${guard.name} follows the sound.`:"Nobody is watching here."}`);return true;
   }
@@ -149,7 +149,7 @@ const segmentNear=(a:Point,b:Point,p:Point,r:number)=>{
   const t=(px*dx+py*dy)/(dx*dx+dy*dy||1);return t>.08&&t<.92&&Math.hypot(px-dx*t,py-dy*t)<r;
 };
 /** Actual placed screens block sight; carried material does not magically cover a room. */
-export function screened(w:World,target="player",observer=ROOMS[w.room].watcher):boolean {
+export function screened(w:World,target="player",observer=roomDefinition(w.room).watcher):boolean {
   if(!w.living||!observer)return false;
   const layout=roomLayout(w),a=layout.pointFor(observer),b=layout.pointFor(target);
   if(segmentNear(a,b,BENCH_POSITION,9)&&w.things.find(t=>t.id===target)?.tags.includes("quiet"))return true;
@@ -160,7 +160,7 @@ export function livingAfterTurn(before:World,after:World,p:Proposal,success:bool
   l.suspicion[before.room]=after.alert;
   if(before.room!==after.room){after.alert=l.suspicion[after.room]??0;l.opening=null;}
   if(success&&p.effects.every(e=>e.kind==="wait"||e.kind==="say")&&!opponents(after).length&&after.alert>0){after.alert--;l.suspicion[after.room]=after.alert;changes.push("The tension in this room eases. Suspicion falls by 1.");}
-  if(!success&&!opponents(after).length){l.opening=ROOMS[after.room].watcher;changes.push("Tilly spots a hesitation. Your next risky attempt here has a better opening.");}
+  if(!success&&!opponents(after).length){l.opening=roomDefinition(after.room).watcher;changes.push("Tilly spots a hesitation. Your next risky attempt here has a better opening.");}
   else if(before.living?.opening)l.opening=null;
   if(after.won)for(const d of l.debts.filter(d=>d.status==="active")){d.status=["no-fire","spare"].includes(d.condition)?"kept":"broken";changes.push(`Promise ${d.status}: ${d.text}`);}
   const facts=changes.filter(s=>/Promise|promise|→|Freed|no longer bound|Report|report|repair|remembers/.test(s));
@@ -175,7 +175,7 @@ export function livingAdvice(w:World):string[] {
 }
 export function livingContext(w:World) {
   if(!w.living)return undefined;
-  const layout=roomLayout(w),guard=ROOMS[w.room].watcher;
+  const layout=roomLayout(w),guard=roomDefinition(w.room).watcher;
   const debts=currentRules(w)?[...w.living.debts.filter(d=>d.status==="active"),...w.living.debts.filter(d=>d.status!=="active").slice(-20)]:w.living.debts;
   return {...w.living,debts,itemOwners:Object.fromEntries(local(w).filter(t=>t.kind==="object").map(t=>[t.id,itemOwner(w,t.id)])),...(currentRules(w)?{capabilities:local(w).filter(t=>t.kind==="person").map(t=>({id:t.id,...characterCapabilities(w,t.id)}))}:{}),playerScreened:screened(w),distanceToWatcher:guard?Math.round(floorDistance(layout.pointFor("player"),layout.pointFor(guard))):null,advice:livingAdvice(w)};
 }

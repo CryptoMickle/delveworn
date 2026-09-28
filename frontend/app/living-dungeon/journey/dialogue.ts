@@ -1,12 +1,12 @@
 import { checkProposal, resolve, type Proposal, type World } from "./engine";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 import { contactRules } from "./physical-contact";
 import { itemOwner, agreementRules, isGiftAgreement } from "./item-agreements";
 
 /** Facts for new AI replies only. Never reinterpret a historical saved line as
  * permission, or silently turn prose into an action. */
 export function passageFacts(world: World) {
-  const room = ROOMS[world.room], guard = world.things.find(t => t.id === room.watcher);
+  const room = roomDefinition(world.room), guard = world.things.find(t => t.id === room.watcher);
   return { door: room.door, open: world.things.find(t => t.id === room.door)?.tags.includes("open") ?? false,
     watcher: room.watcher, willing: !guard || guard.tags.includes("friendly") || guard.id === "gary" && world.garyPermission };
 }

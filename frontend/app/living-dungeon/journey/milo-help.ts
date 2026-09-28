@@ -4,7 +4,7 @@ import type { Effect, Proposal, Thing, World } from "./engine";
 import type { RoomBeat } from "./room-events";
 import { contactRoute, clearContact } from "./physical-contact";
 import { opponents } from "./combat";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 import { courierCanCloseGate } from "./report-delivery";
 import { characterCapabilities } from "./world-rules";
 import { roomLayout, type Point } from "./scene-layout";
@@ -28,10 +28,10 @@ export function canMiloFetch(w: World, item: Thing) {
     && item.place !== "player" && !(activeHelper(w) && w.helper!.kind !== "hold" && w.helper!.item === item.id);
 }
 export const activeHold = (w: World) => activeHelper(w) && w.helper!.kind === "hold";
-export function canMiloHold(w: World, item: Thing, target: string = ROOMS[w.room].door) {
+export function canMiloHold(w: World, item: Thing, target: string = roomDefinition(w.room).door) {
   const gate = local(w, target);
   return helperRules(w) && characterCapabilities(w,"milo").canMove && !opponents(w).length
-    && !!gate && gate.id === ROOMS[w.room].door && !gate.tags.some(t => t === "broken" || t === "burning")
+    && !!gate && gate.id === roomDefinition(w.room).door && !gate.tags.some(t => t === "broken" || t === "burning")
     && !w.attachments.some(a => a.target === target && a.mode === "brace")
     && freeItem(w,item) && (item.place === "player" || permission(w,item)) && item.tags.some(t => t === "flexible" || t === "wooden")
     && !(activeHold(w) && w.helper!.item === item.id && w.helper!.target === target);
@@ -71,7 +71,7 @@ export function cancelHelper(w: World, reason: string, changes: string[]) {
   // The old room still reacts when the party leaves. A permanent brace or real
   // permission can keep the gate open independently of Milo's released grip.
   if(w.helper!.kind === "hold" && (w.helper!.room !== w.room || w.won)) {
-    const room=ROOMS[w.helper!.room], gate=w.things.find(t=>t.id===w.helper!.target), guard=w.things.find(t=>t.id===room.watcher);
+    const room=roomDefinition(w.helper!.room), gate=w.things.find(t=>t.id===w.helper!.target), guard=w.things.find(t=>t.id===room.watcher);
     if(gate?.tags.includes("open") && guard && characterCapabilities(w,guard.id).canWatch && guard.place === "gate"
       && !guard.tags.some(t=>["friendly","bound","distracted"].includes(t)) && !(guard.id==="gary" && w.garyPermission)
       && (guard.id!=="witness" || courierCanCloseGate(w)) && !w.attachments.some(a=>a.target===gate.id && a.mode==="brace")) {

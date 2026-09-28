@@ -1,17 +1,19 @@
 import { here, echoKnowledge, type World } from "./engine";
 import { journeyLost, opponents, vitality } from "./combat";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 
 export function currentGoal(w: World): string {
   if (w.won) return "You and Milo reached the surface. Your journey is complete.";
   if (journeyLost(w)) return "Your journey has ended. Your journal remembers what happened.";
   if (opponents(w).length) return "Find an opening, disarm your opponent or retreat.";
   if (w.things.find(t => t.id === "milo")?.tags.includes("bound")) return "Free Milo and find a way past Gary.";
-  if (w.company?.status === "waiting" && here(w).find(t => t.id === ROOMS[w.room].door)?.tags.includes("open")) return "The gate is open. Call Milo back before leaving together.";
-  if (here(w).find(t => t.id === ROOMS[w.room].door)?.tags.includes("open"))
+  if (w.company?.status === "waiting" && here(w).find(t => t.id === roomDefinition(w.room).door)?.tags.includes("open")) return "The gate is open. Call Milo back before leaving together.";
+  if(w.scenario && w.room===5)return "Choose what to take, then return to Kevin with Milo.";
+  if (here(w).find(t => t.id === roomDefinition(w.room).door)?.tags.includes("open"))
     return w.room === 3 ? "The final gate is open. Lead Milo to the surface." : "The gate is open. Choose what to take, then go together.";
+  if(w.scenario && w.room===1)return "Explore the supply alcove, or continue to the archive.";
   if(w.living && w.room===1 && here(w).find(t=>t.id==="stores-door")?.tags.includes("broken"))return "Repair the collapsed ramp, or secure a line and climb with Milo.";
-  return w.room === 0 ? "Milo is free. Find a way to open the gate." : ROOMS[w.room].goal;
+  return w.room === 0 ? "Milo is free. Find a way to open the gate." : roomDefinition(w.room).goal;
 }
 export function promiseCounts(w:World) {
   const all=[...w.agreements,...(w.living?.debts??[])];

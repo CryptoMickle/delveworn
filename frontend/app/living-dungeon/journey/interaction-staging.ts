@@ -8,7 +8,8 @@ import { vitality } from "./combat";
 import { floorDistance, validPoint, walkRoute } from "./navigation";
 import { roomLayout, shortName, BENCH_POSITION, type Point } from "./scene-layout";
 import { roomTurn, type RoomBeat, type RoomTurn } from "./room-events";
-import { ROOMS } from "./rooms";
+import { roomConnections } from "./side-trip";
+import { roomDefinition } from "./rooms";
 import { spacingRules, crowdingAt, chooseApproach } from "./approach-spacing";
 
 const copy = <T,>(value: T): T => value === undefined ? value : JSON.parse(JSON.stringify(value));
@@ -110,7 +111,8 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
   const partner = proposal.effects.find(e=>e.kind==="say" && e.target!=="player" && find(e.target)?.kind==="person")?.target;
 
   if (before.room !== after.room || after.won) {
-    const exit=proposal.effects[0]?.kind==="travel" && Number(proposal.effects[0].target)<before.room ? {left:15,top:86} : point(ROOMS[before.room].door);
+    const passage=roomConnections(before).find(c=>c.destination===after.room);
+    const exit=before.scenario && passage?.door ? point(passage.door) : proposal.effects[0]?.kind==="travel" && Number(proposal.effects[0].target)<before.room ? {left:15,top:86} : point(roomDefinition(before.room).door);
     approach("player",exit,"object"); approach("milo",point("player"),"contact");
     frame=copy(after); frame.actors=positions(after);
     for (const beat of raw.beats) emit({...beat,point:roomLayout(frame).pointFor(beat.target)});
@@ -188,7 +190,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       for (const e of proposal.effects.filter(e=>e.kind==="craft")) for (const id of e.materials) if(find(id) && !["player","milo"].includes(find(id)!.place)) approach("player",id,"object");
       approach("player",BENCH_POSITION,"object");
     } else if (beat.kind==="damage") {
-      const attacker=beat.target==="player" ? proposal.effects.find(e=>["strike","disarm"].includes(e.kind))?.target ?? ROOMS[frame.room].watcher : "player";
+      const attacker=beat.target==="player" ? proposal.effects.find(e=>["strike","disarm"].includes(e.kind))?.target ?? roomDefinition(frame.room).watcher : "player";
       if (attacker && beat.target!=="player") approach("player",beat.target,"contact");
       else if(attacker) approach(attacker,"player","contact");
     } else if (beat.kind==="miss") {
@@ -203,7 +205,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       // Expiring fire and automatic reactions are not player interactions.
       if (beat.target!=="player" && proposal.effects.some(e=>e.target===beat.target && e.kind!=="say")) approach("player",beat.target,old?.kind==="person" ? "contact" : "object");
     } else if (beat.kind==="closed") {
-      if (outcome.changes.some(line=>line.includes("shuts the unbraced gate.")) && ROOMS[frame.room].watcher) approach(ROOMS[frame.room].watcher!,beat.target,"object");
+      if (outcome.changes.some(line=>line.includes("shuts the unbraced gate.")) && roomDefinition(frame.room).watcher) approach(roomDefinition(frame.room).watcher!,beat.target,"object");
       else approach("player",beat.target,"object");
     } else if(beat.kind==="notice" && proposal.effects.some(e=>e.target===beat.target && e.kind==="disarm")) {
       approach("player",beat.target,"contact");

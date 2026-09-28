@@ -8,7 +8,7 @@ import { vitality } from "./combat";
 import { activeCompany, following } from "./milo-company";
 import { here, itemCondition, roomConditions, type Thing, type World, type WalkMotion } from "./engine";
 import { currentGoal } from "./presentation";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 import { CHARACTER_SCALE, CHARACTER_ART_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
 import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
 import { CrossingArt, EchoPreparations } from "./world-art";
@@ -49,7 +49,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
     if (directionFrame.current !== null) cancelAnimationFrame(directionFrame.current);
     directionFrame.current = null;
   }, [world.room, world.turn, walkingDisabled]);
-  const conditions = roomConditions(world), room = ROOMS[world.room], things = here(world);
+  const conditions = roomConditions(world), room = roomDefinition(world.room), things = here(world);
   const layout = roomLayout(world);
   const materials = roomMaterials(world, layout);
   function currentPosition(actor = "player"): Point {
@@ -116,15 +116,15 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
   }
   const remaining = Math.min(...things.filter(t => conditions.fires.includes(t.id)).map(t => Math.max(0, (t.litAt ?? world.turn) + 2 - world.turn)));
   const renderProp = (t: Thing, benchIndex?: number) => {
-    const bench = benchIndex !== undefined, torch = t.id === room.torch, door = t.id === room.door;
+    const bench = benchIndex !== undefined, torch = t.id === room.torch, door = t.id === room.door || t.id === "supply-hatch";
     const spot = bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : layout.pointFor(t.id);
     const size = t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.wallTorch : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : t.id === "bell" ? PROP_SCALE.bell : displayPropSize(t,world.living?.functions[t.id]);
     return <button key={t.id} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...sceneSize(size, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%`, zIndex: bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!torch && !door && t.id !== "conduit" && t.id !== "bell" && t.water === undefined || undefined}>
       {t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : door || t.id === "conduit" ? <AtlasSprite part={door ? "exit" : "relay"} /> : <LoosePropArt thing={t} world={world} />}
-      {door && !t.tags.includes("open") && <svg className={styles.closedGate} viewBox="0 0 100 100" role="img" aria-label="Closed wooden gate"><path d="M28 91V46Q29 22 53 15 77 22 78 44V91Z" fill="#4b3826" stroke="#967b4d" strokeWidth="2" /><path d="M39 30v61M52 18v73M65 29v62" stroke="#241d17" strokeWidth="2" /><path d="M28 48h50M28 78h50" stroke="#242b25" strokeWidth="6" /><circle cx="65" cy="61" r="5" fill="none" stroke="#c9ab70" strokeWidth="2" /></svg>}
+      {door && !t.tags.includes("open") && <svg className={styles.closedGate} viewBox="0 0 100 100" role="img" aria-label={t.tags.includes("metal")?"Closed iron hatch":"Closed wooden gate"}><path d="M28 91V46Q29 22 53 15 77 22 78 44V91Z" fill={t.tags.includes("metal")?"#37413c":"#4b3826"} stroke="#967b4d" strokeWidth="2" /><path d="M39 30v61M52 18v73M65 29v62" stroke="#241d17" strokeWidth="2" /><path d="M28 48h50M28 78h50" stroke="#242b25" strokeWidth="6" /><circle cx="65" cy="61" r="5" fill="none" stroke="#c9ab70" strokeWidth="2" /></svg>}
       {(t.water !== undefined || torch || door || t.id === "conduit" || t.id === "bell") && <ConditionArt thing={t} covered={world.attachments.some(a => a.target === t.id && a.mode === "smother")} />}
-      {door && conditions.braced && !holdingGate(world) && <span className={styles.doorBrace} role="img" aria-label="The gate is held open by a support" />}
-      <small>{torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? holdingGate(world) ? "MILO HOLDS" : conditions.braced ? "BRACED OPEN" : t.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? <>CONDUIT<br />{t.tags.includes("open") && !t.tags.includes("broken") ? "OPEN" : "STOPPED"}</> : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : t.water !== undefined ? `WATER ${t.water}` : t.name}</small>
+      {door && t.id === room.door && conditions.braced && !holdingGate(world) && <span className={styles.doorBrace} role="img" aria-label="The gate is held open by a support" />}
+      <small>{torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? t.id === "supply-hatch" ? <>ALCOVE<br/>{t.tags.includes("open")?"OPEN":"LOCKED"}</> : t.id === "alcove-return" ? <>TO KEVIN<br/>{t.tags.includes("open")?"OPEN":"LATCH CLOSED"}</> : holdingGate(world) ? "MILO HOLDS" : conditions.braced ? "BRACED OPEN" : t.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? <>CONDUIT<br />{t.tags.includes("open") && !t.tags.includes("broken") ? "OPEN" : "STOPPED"}</> : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : t.water !== undefined ? `WATER ${t.water}` : t.name}</small>
     </button>;
   };
   const sound = world.lastSound && things.find(t => t.id === world.lastSound!.source);
@@ -161,7 +161,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
       <SceneAnnotations world={world} painting={painting} figures={figures} moving={!!destination || !!companionMotion.moving || !!playback.beat?.route} focus={playback.beat?.target ?? selected} selected={selected} onSelect={onSelect} descriptionPrefix={descriptionPrefix} />
       <span className={styles.zoneEntry}>ENTRANCE</span>
       {destination && <span className={styles.walkMarker} style={{ left: `${destination.left}%`, top: `${destination.top}%` }} aria-hidden="true" />}
-      {things.filter(t => t.id === room.torch || t.id === room.door || t.id === "conduit").map(t => renderProp(t))}
+      {things.filter(t => t.id === room.torch || t.id === room.door || t.id === "supply-hatch" || t.id === "conduit").map(t => renderProp(t))}
       {materials.floor.map(t => renderProp(t))}
       {soundPoint && <div className={styles.soundMark} style={{ left: `${soundPoint.left}%`, top: `${soundPoint.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`Last sound: ${sound?.name ?? "a moved or used-up object"}`}>◎</div>}
       {conditions.fires.map(id => { const t = things.find(t => t.id === id)!; const spot = layout.pointFor(t.id); return <div key={id} className={styles.fireMark} style={{ left: `${spot.left}%`, top: `${spot.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`${t.name}: burning`}><span />{t.name}</div>; })}

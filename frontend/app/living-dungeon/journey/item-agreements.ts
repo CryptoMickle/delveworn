@@ -10,7 +10,7 @@ export const agreementRules = (w: World) => (w.living?.rules ?? 0) >= 9;
 const npc = (id: string) => ["gary", "kevin", "witness", "echo"].includes(id);
 const originalOwners = new Map(startingThings().filter(t => t.kind === "object" && (npc(t.place) || t.place === "player")).map(t => [t.id, t.place as string]));
 originalOwners.set("stores-boards", "kevin");
-export const itemOwner = (w: World, id: string): string | null => w.living?.gifts?.[id] ? "player" : originalOwners.get(id) ?? (id.startsWith("made-") ? "player" : null);
+export const itemOwner = (w: World, id: string): string | null => w.living?.gifts?.[id] ? "player" : (w.scenario && id === "supply-key" ? "kevin" : originalOwners.get(id)) ?? (id.startsWith("made-") ? "player" : null);
 const name = (w: World, id: string) => w.things.find(t => t.id === id)?.name ?? id;
 const local = (w: World, id: string) => w.things.find(t => t.id === id && (t.room === w.room || t.room === "party"));
 export const isGiftAgreement = (e: Effect) => e.kind === "agreement" && (e.name === "gift" || e.name === "thanks-gift");

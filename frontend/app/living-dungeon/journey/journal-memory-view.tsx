@@ -1,5 +1,5 @@
 import { recall, type JourneyMemory } from "./journal-memory";
-import { ROOMS } from "./rooms";
+import { roomDefinition } from "./rooms";
 import styles from "./journey.module.css";
 
 export function JournalMemoryView({ memory }: { memory: JourneyMemory }) {
@@ -9,7 +9,7 @@ export function JournalMemoryView({ memory }: { memory: JourneyMemory }) {
     <details>
       <summary>Important events</summary>
       <p>What actually changed. These memories stay with Tilly when smaller details fade.</p>
-      {important.length ? important.map(e=><p key={e.id}><span className={styles.small}>Turn {e.turn} · {ROOMS[e.room].name}</span><br/>{e.text}</p>) : <p>No major events yet.</p>}
+      {important.length ? important.map(e=><p key={e.id}><span className={styles.small}>Turn {e.turn} · {roomDefinition(e.room).name}</span><br/>{e.text}</p>) : <p>No major events yet.</p>}
     </details>
     <details>
       <summary>Recent outcomes</summary>

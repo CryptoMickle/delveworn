@@ -1,7 +1,7 @@
 import type { Thing } from "./engine";
 import type { FunctionKind } from "./living-world";
 export function propShape(t: Thing) {
-  if (t.id === "key") return "key";
+  if ((t.id === "key" || t.id === "supply-key")) return "key";
   if (t.id === "chalk") return "chalk";
   if (t.id === "hammer" || t.tags.includes("tool") && t.tags.includes("metal")) return "tool";
   if (t.tags.includes("barrier")) return "screen";

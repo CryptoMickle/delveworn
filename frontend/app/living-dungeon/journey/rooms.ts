@@ -6,6 +6,14 @@ export const ROOMS = [
   { name: "The Listening Archive", art: "/living-dungeon/archive-room-v1.webp", watcher: "witness", door: "archive-door", torch: "archive-torch", goal: "Find a way through. Decide what Echo gets to learn.", story: "The witness records visible tricks. Reports take two further turns to reach Echo through the conduit. A closed or broken conduit stops undelivered reports.", example: "Ask the witness why they send reports, and what would persuade them to let us pass." },
   { name: "Echo’s Threshold", art: "/living-dungeon/echo-room-v1.webp", watcher: "echo", door: "echo-door", torch: "echo-torch", goal: "Get yourself and Milo through the final gate.", story: "Echo prepares for the tricks that were actually reported. Talk, bluff, build, distract or change your approach. Tilly remembers how you got here.", example: "Look at what Echo learned about us. Help me use a different approach to get Milo and me out." },
 ] as const;
+export const ALCOVE_ROOM = 5;
+export const ALCOVE = {name:"The Supply Alcove",art:"/living-dungeon/overgrown-room-v1.webp",watcher:null,door:"alcove-return",torch:"alcove-torch",goal:"Choose what to take, then return to Kevin’s stores.",story:"A forgotten supply nook. Cord, fabric and slats wait on the floor. Take what helps your idea, ask Milo to carry something, or leave it for later. The hatch leads back to Kevin.",example:"Ask Milo to bring me the spare cord, then return together to Kevin’s stores."};
+export function roomDefinition(index: number) {
+  const room = index === ALCOVE_ROOM ? ALCOVE : ROOMS[index];
+  if (!room) throw new Error("That room is not connected to this journey.");
+  return room;
+}
+export const isWallTorch = (id: string) => ROOMS.some(r=>r.torch===id) || id===ALCOVE.torch;
 export function startingThings(): Thing[] {
   const first: Thing[] = INITIAL.map(t => ({ ...t, tags: [...t.tags], room: t.id === "player" || t.id === "milo" || t.place === "player" ? "party" : 0 }));
   first.find(t => t.id === "door")!.description = "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.";
