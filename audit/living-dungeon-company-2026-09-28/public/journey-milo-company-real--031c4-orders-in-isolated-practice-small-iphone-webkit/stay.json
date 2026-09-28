@@ -1,0 +1,29 @@
+{
+  "revision": 6,
+  "runId": "744ac312-e229-42eb-9d55-500afcbfd2e7",
+  "requestId": "ec85b583-831a-4c6a-95df-eda399895b4b",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You tell Milo to wait at his current spot until called.",
+    "assumption": "Milo is free, alive, and close enough to hear you.",
+    "reason": "He will stop following until you ask him to follow again.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "help",
+        "target": "milo",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [],
+        "name": "stay",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}

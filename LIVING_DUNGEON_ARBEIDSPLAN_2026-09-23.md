@@ -98,6 +98,16 @@ To ekte AI-forespørsler i samme separate øving ordnet gaven og lot Tilly korre
 
 Dette er NPC → spiller-gaver av ting med kjent eier og ettergivelse av en bestemt aktiv plikt, ikke generell handel eller alle typer eierskifte. NPC-er får ikke automatisk høyere tillit av å ettergi et løfte. Oppfordringen til korte, fullførte begrunnelser er presisert i AI-kontrakten; de to ekte svarene hadde hele setninger. En bredere språklig evaluering gjenstår.
 
+## Gjennomføring – Milo følger og venter, tolvte pakke, 28. september
+
+Publisert på delveworn.app med `cee3b1e`: Milo kan få en varig, frivillig beskjed om å følge spilleren eller vente der han står. Følging bruker ekte ruter rundt rommets hindringer. Både spiller og Milo starter en omdirigert vandring ved sine synlige føtter. «Vent her» midt i vandringen lagrer disse posisjonene før ordren utføres. Fri gange koster fortsatt ingen tur og avanserer ikke henteoppdrag, ild, løfter eller rapporter. Ordren tar ett steg uten ekstra bekreftelse.
+
+Venting beholdes ved reload og sperrer romskifte til Milo blir kalt tilbake. Følgeavtalen fortsetter ved romskifte; hindret vei gir tydelig ventestatus. Ny hente-/holdeoppgave erstatter følgeavtalen, og ny følgeordre avbryter den gamle oppgaven uten å flytte gjenstander ut av Milos hender. Kamp, binding, nederlag eller eksplisitt ny plassering avslutter avtalen. Inspeksjon og en kort statuslinje gir følge/vent-knapper; AI kan foreslå samme ekte handlinger. Journalen skiller ordren fra replikker som bare lover å følge.
+
+Ingen gamle handlinger aktiverer denne mekanismen. Nye oppgaver er opt-in innen v9; frie følgebevegelser lagrer sluttposisjon etter samme prinsipp som tidligere handlingsscener og støttes også i komprimert journal. Seks fangede v9-forløp og eksisterende historiske tester gir samme resultat. 282 tester i hele Journey-pakken og en etterfølgende kontroll med 21 bevegelses-/følgetester består (283 ulike tester til sammen). 36 ulike lokale nettleserkombinasjoner er godkjent etter målrettet sluttkontroll. Produksjonsbygg, TypeScript og ESLint er godkjent. 25 offentlige kontroller består, inkludert to ekte AI-ordrer og to ekte Marin-prøver. Vercel bekrefter den aktive utgaven som Ready. Publisering og kontrollbevis dokumenteres i [følgerapporten](audit/living-dungeon-company-2026-09-28/REPORT.md).
+
+Dette er varig følge/vent, ikke vedvarende håndholding, eskortering av alle NPC-er eller vilkårlige arbeidsoppgaver. Milo bruker eksisterende kunst og bevegelseskomponenter. Fysisk iPhone/VoiceOver, førstegangstestere og full måling av stemmekjedens ventetid gjenstår.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -298,8 +308,8 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Bygg en **varig, frivillig følgeavtale med Milo**, som neste avgrensede del av F: spilleren kan be ham følge tett, vente et bestemt sted eller avslutte avtalen. Fri gange skal fortsatt være gratis. Milo må bruke den faktiske gangbanen, holde forståelig avstand og reagere på om spilleren skifter retning. En hindret rute skal gi synlig venting; ingen teleportering eller håndholding på tvers av rommet.
+Gi spilleren **mer presis fysisk plassering av løse gjenstander**, som neste avgrensede del av E/F. I dag kan spilleren gå fritt, men et kreativt forslag som «sett skjermen mellom meg og vitnet» eller «legg lokkelyden ved døren» ender ofte i en bred sone. Start med å plassere én faktisk båret/løs ting ved et valgt rompunkt eller i forhold til en virkelig figur/gjenstand. AI skal identifisere hensikten og et kjent anker; motoren velger en lovlig, tilgjengelig posisjon.
 
-Start med følge og vent. Legg bare til varig håndholding dersom faktisk kontakt, avstand og avbrudd er konsistente. Følgeavtalen må samordnes med eksisterende hente-/holdeoppgaver, brytes ved manglende handleevne eller når spilleren ber om det, og forklares ved romskifte. Bruk eksplisitt regelgrense dersom gammel journal ellers ville få et nytt utfall. Kontroller gå → skift mål → hindret vei → vent → ny oppgave → reload, uten doble turer eller teleportering.
+Bruk eksisterende henting, gangbane og overlevering: gå til tingen, bær den dit, sett den ned og vis samme sluttposisjon i rom, inspeksjon og journal. Ikke la gjenstander havne inne i bord/vegg, gi nye egenskaper ved navnebytte eller flytte fastmonterte ting uten en reell mekanisme. Hensyn til opptatt materiale, vann, ild, eierskap, Milos oppgaver og siktskjerming må være eksplisitte. Bevar gamle plasseringer gjennom en ny regelgrense dersom tidligere utfall ellers endres. Demonstrer skjermplassering og en flyttet lydkilde gjennom to sammenhengende rom før mer generell fysikk eller en sidegren.
 
-Videre individuelle motiver, mer fleksible fysiske handlinger og en sidegren gjenstår etter dette. Testere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden er fortsatt nødvendige før bred invitasjon. Gavepakken avslutter det tidligere prioriterte Kevin-forløpet, men er ikke en full økonomi med alle typer handel.
+Milos frivillige følge/vent er levert i pakke 12. Varig håndholding er fortsatt utsatt til kontakt, løpende avstand og avbrudd kan være konsistente. Videre individuelle motiver og en sidegren gjenstår. Testere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden er fortsatt nødvendig før bred invitasjon.

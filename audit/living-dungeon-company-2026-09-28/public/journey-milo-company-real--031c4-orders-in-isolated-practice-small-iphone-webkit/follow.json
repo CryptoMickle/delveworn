@@ -1,0 +1,29 @@
+{
+  "revision": 5,
+  "runId": "744ac312-e229-42eb-9d55-500afcbfd2e7",
+  "requestId": "8851cd1f-06fd-43d0-8c29-986e4f85166f",
+  "source": "ai",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "You ask Milo to stay at your side while you move about the Watch Room.",
+    "assumption": "Milo is free, healthy, and can reach you.",
+    "reason": "He will follow you until you give him another task or tell him to stay.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "help",
+        "target": "milo",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [],
+        "name": "follow",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  "message": ""
+}
