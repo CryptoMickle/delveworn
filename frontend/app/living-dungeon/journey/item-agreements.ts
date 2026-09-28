@@ -83,7 +83,7 @@ export function applyItemAgreement(w: World, e: Effect, p: Proposal, changes: st
     for (const debt of l.debts.filter(d => d.status === "active" && d.person === person.id && d.condition === "return-item" && d.item === item.id)) release(debt, debt.text);
     if (person.id === "gary" && item.id === "key") for (const debt of w.agreements.filter(d => d.status === "active" && d.condition === "return-key")) release(debt, "Return Gary’s key before leaving.");
     changes.push(`${person.name} gives you ${item.name}. It is yours to keep.`);
-    if (e.name === "thanks-gift") changes.push("A thank-you for the supported ramp and your kept return promise. You do not owe this hammer back.");
+    if (e.name === "thanks-gift") changes.push("A thank-you for the supported ramp and your kept return promise. You do not owe Kevin this hammer back.");
     if (!["player", "milo"].includes(item.place)) { item.place = "player"; item.room = "party"; changes.push(`${item.name} → your satchel.`); }
   }
   return true;

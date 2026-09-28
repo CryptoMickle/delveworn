@@ -44,6 +44,13 @@ test('the same offer cannot be accepted twice, mixed with other actions or used 
   for(const action of invalid)assert.equal(checkProposal(w,action).ok,false);
   assert.equal(checkProposal(r.world,accept()).ok,false);
 });
+test('Kevin’s thanks preserves a separate obligation to someone else and names only his own release',()=>{
+  const before=ready();before.living!.debts.push({id:'gary-hammer',person:'gary',condition:'return-item',item:'hammer',status:'active',text:'Bring the hammer back to Gary.'});
+  const result=resolve(before,accept(),99);
+  assert.equal(result.world.living!.debts.find(d=>d.id==='gary-hammer')!.status,'active');
+  assert.match(result.changes.join(' '),/You do not owe Kevin this hammer back/);
+  assert.match(agreementDescription(result.world,'hammer'),/your separate promise still applies/);
+});
 test('stale or invented favours cannot bypass Kevin’s current conditions',()=>{
   const edits:Record<string,(w:World)=>void>={
     'no real return':w=>{w.living!.debts=w.living!.debts.filter(d=>d.person!=='kevin');},
