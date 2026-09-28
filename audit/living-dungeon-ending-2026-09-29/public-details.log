@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:90227) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-ending.spec.ts:34:70 › creative route reaches its own ending and full journal (26.3s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-ending.spec.ts:34:70 › combat route reaches its own ending and full journal (17.0s)
+(node:90292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-ending.spec.ts:34:70 › creative route reaches its own ending and full journal (26.2s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-ending.spec.ts:34:70 › combat route reaches its own ending and full journal (17.1s)
+
+  4 passed (1.5m)

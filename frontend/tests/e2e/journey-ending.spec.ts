@@ -37,9 +37,9 @@ for(const path of ["social","creative","combat"] as EndingPath[])test(`${path} r
  await seed(page,{...protectedValues,[keys.expanded]:JSON.stringify(save)});await page.goto("/living-dungeon/adventure");await expect(page.getByLabel("The room as it is now")).toBeVisible();
  await travelTo(page,"Leave for the surface");await finishAction(page);await openPanel(page,"rook");
  const ending=page.getByRole("region",{name:"How your journey ended",exact:true});await expect(ending).toBeVisible();await expect(ending).toContainText("using Iron key");
- if(path==="creative"){await expect(ending).toContainText("built Alcove screen");await expect(ending).toContainText("Echo received reports of construction");await ending.locator("summary").filter({hasText:"The optional detour"}).click();await expect(ending).toContainText("Spare fabric: Used or transformed");}
+ if(path==="creative"){await expect(ending).toContainText("built Alcove screen");await expect(ending).toContainText("Echo received reports of construction");await ending.locator("summary").filter({hasText:"The optional detour"}).click();await expect(ending.getByText("Spare fabric: Used or transformed.",{exact:true})).toBeVisible();}
  if(path==="social"){await expect(ending).toContainText("2 promises kept");await expect(ending).toContainText("without visiting the Supply Alcove");}
- if(path==="combat"){await expect(ending).toContainText("Gary was defeated");await ending.locator("summary").filter({hasText:"The way you made"}).click();await expect(ending).toContainText("Echo was disarmed");}
+ if(path==="combat"){await expect(ending).toContainText("Gary was defeated");await ending.locator("summary").filter({hasText:"The way you made"}).click();await expect(ending.getByText("Echo was disarmed.",{exact:true})).toBeVisible();}
  await page.screenshot({path:info.outputPath(`ending-${path}.png`),fullPage:!onPhone(page)});
  const snapshot=await storage(page);for(const [key,value] of Object.entries(protectedValues))expect(snapshot[key]).toBe(value);expect(restoreSave(JSON.parse(snapshot[keys.expanded]!))!.won).toBe(true);
  await ending.getByRole("button",{name:"Open your full journal",exact:true}).click();const journal=page.getByRole("region",{name:"Your journey record",exact:true});await expect(journal).toBeVisible();

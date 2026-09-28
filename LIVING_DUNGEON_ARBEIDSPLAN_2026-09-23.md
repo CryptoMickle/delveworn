@@ -194,6 +194,15 @@ Ny v13 bruker eget scenario og egen lagringsplass. V12-øvingens start hos Kevin
 393 enhetstester, 12 lokale nettleserkombinasjoner, åtte offentlige kontroller, TypeScript, ESLint og produksjonsbygg består. Ekte AI husker redningen og begge nøkkelreturene, bygger med nisjematerialene og forklarer senere Echos faktisk leverte rapport. [Kontrollrapporten](audit/living-dungeon-expanded-2026-09-28/REPORT.md) dokumenterer den sammenhengende kjeden, hvilke handlinger som var styrt i testen, publiseringen og avgrensningene. En reell AI-kontroll avdekket også avkuttede refleksjoner; instruksjonen og skjemabeskrivelsen prioriterer nå korte, hele svar, kontrollert på nytt med ekte AI. Marin og taleavspillingen er uendret.
 
 
+## Gjennomføring – inngang og personlige avslutninger, tjueandre pakke, 29. september
+
+Publisert med `4ed69d2`: forsiden starter den utvidede ekspedisjonen for nye spillere og tilbyr direkte fortsettelse av eksisterende lagringer. Hvis begge reiser finnes, navngis den utvidede hovedknappen og den tidligere reisen har en egen direktelenke. Nærværslesing gjenspiller eller skriver ikke data; uleselige lagringer beholdes og utilgjengelig lagring gir reisevalg.
+
+Avslutningen bruker faktisk redningsmetode, konstruksjoner, rampeløsning og kamp, valgt/utelatt forsyningsnisje, materialstatus, løfter og rapportene som nådde Echo. Replikker og mislykkede forsøk blir ikke til bragder. Tre komplette motorforløp gir forskjellige avslutninger: sosial redning, kreativ omvei med skjerm og rapport, og kamp med helsehjelp/avvæpning. Mobil har en tydelig avslutningsknapp og korte utvidbare avsnitt. Hele hendelsesjournalen og alle ord/råd kan leses i bolker; knappen fra avslutningen åpner og fokuserer direkte på historikken.
+
+401 enhetstester, 36 lokale nettleserkombinasjoner, 20 offentlige kontroller, TypeScript, ESLint og produksjonsbygg består. Eksisterende lagringer, korrupt/blokkert lagring, reload, små skjermer, liggende telefon og 200 % tekst er kontrollert. [Leveranserapporten](audit/living-dungeon-ending-2026-09-29/REPORT.md) dokumenterer publisering og testgrunnlag. Spillregler, lagringsformat, Tilly-modell og Marin er beholdt. Ingen nye ekte AI- eller stemmekall var nødvendige for denne presentasjonspakken. Dette erstatter ikke førstegangstesting eller fysisk iPhone/VoiceOver-kontroll.
+
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -394,12 +403,12 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Pakke 21 har levert den eksplisitt valgte, utvidede ekspedisjonen. Neste pakke bør gjøre den enklere å finne og gi en mer personlig avslutning, før flere rom bygges.
+Pakke 22 har gjort den utvidede reisen til forsiden sin inngang for nye spillere og knyttet avslutningen til faktisk spillhistorikk. Neste pakke bør kontrollere og forbedre **de første minuttene med egne, frie ideer**, før flere rom legges til.
 
-**Gjør den utvidede reisen til en tydelig inngang for nye spillere og vis hva deres metode førte til.** Fortsett-knappen for spillere som allerede har en reise skal fortsatt gå direkte til riktig lagring; ingen automatisk utskifting. Vis eksisterende reiser uten å kreve en lang introduksjon eller flere bekreftelser.
+Bygg et avgrenset, sammenhengende evalueringssett med ekte Tilly-svar: en ny spiller spør om situasjonen, forsøker en sosial eller kreativ løsning, følger opp med «gjør det», møter et mislykket forsøk og retter planen. Følg så en vellykket løsning videre til Kevin og Witness. Kontroller hva spilleren faktisk så og hørte mot journalen, ikke bare om API-et returnerte gyldig JSON. Bruk isolerte reiser og hold antallet ekte forespørsler avgrenset.
 
-Utvid avslutningen med en kort oppsummering av faktisk redningsmetode, valgt/utelatt omvei, brukte materialer, løfter og rapporter som nådde Echo. Hent hvert utsagn fra journalen, og skill mellom forsøkt, utført og observert. Kontroller minst tre ulike gjennomspillinger: sosial løsning, kreativ materialbruk og kamp. Forskjellene skal være faktiske hendelser og konsekvenser, ikke bare alternative formuleringer. Behold korte mobilpaneler og tilgangen til full journal.
+Rett konkrete brudd i referanser, avklaringer, fysiske forutsetninger og synlig utfall som disse forløpene avdekker. Førstehjelp fra Tilly skal være kort, knyttet til den aktuelle situasjonen og invitere til spillerens egen idé. Ikke innfør en obligatorisk løsning, ekstra turbekreftelser eller en lang tekstintroduksjon. Behold de eksisterende malte rommene og fri gange.
 
-Dette blir et bedre grunnlag for førstegangstesting av 10–20-minuttersmålet; det er fortsatt ikke målt spilletid. Flere rom og generell håndholdingsfysikk skal ikke presses inn i samme pakke.
+Samle fasevarigheter i kontrollrapporten for å finne hvor ventetid oppstår; ikke endre kvoter eller betalingsrammer på antakelser. Sporadisk taleoppstart må undersøkes med virkelige feil og faktisk lyd, ikke bare HTTP-status. Modellen og Marin skal ikke byttes som en generell løsning uten sammenlignbar kontroll.
 
-Følg opp sporadisk taleoppstart med fasevarighetene fra reelle feil; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord. Fysisk iPhone, VoiceOver, førstegangstestere og resten av stor-tekst-opplevelsen gjenstår. Fri gange kan fortsatt føre til at figurer overlapper; dette er ikke grunn til å flytte lagrede figurer ved innlasting. Varig håndholding er utsatt til bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet.
+Målet om 10–20 minutters spilletid krever fortsatt førstegangsspillere; automatiserte gjennomspillinger er ikke måling av forståelse eller reell varighet. Fysisk iPhone, mikrofon, VoiceOver, skjermlås og opplevd mikrofon-til-lyd-latens gjenstår. Fri gange kan fortsatt gi overlapping; lagrede figurer skal ikke flyttes ved innlasting. Varig håndholding og generell fysikk forblir egne senere leveranser.
