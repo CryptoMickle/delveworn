@@ -147,6 +147,16 @@ PCM-opplesning kan gjøre ett nytt forsøk hvis første lyd uteblir i åtte seku
 
 Publisert med `0cd4d4e`: Tilly leser replikkene uten «You:», «Gary:» eller tilsvarende innledninger. Replikkrekkefølge, skriftlig journal og Marin-profilen er bevart. Tolv relevante enhetstester, to lokale nettleserkontroller, produksjonsbygg og ekte Marin i begge nettlesere er bestått. [Kontrollrapport](audit/living-dungeon-voice-labels-2026-09-28/REPORT.md).
 
+## Gjennomføring – konstruksjoner og kompakt rapportstatus, syttende pakke, 28. september
+
+Publisert på delveworn.app med `f0e5329`: byggverk velger synlig form fra motorens faktiske materialfunksjoner. Bjellefellen viser bjelle og snor, skjermen viser ramme og duk, og et bygget brekkverktøy viser tre og metall. En trestøtte har egen form. Rommet, inspeksjonen, bygge-/bæreanimasjon og materiallisten bruker samme grafikk. Skade og tildekking følger tilstanden; oppbrukte ting blir borte. Byggeanimasjonen får funksjonen idet tingen faktisk lages, også ved replay.
+
+Rapportstatusen bruker en kort, sammenleggbar oversikt. «Delivery next turn» er synlig og fremhevet før levering; detaljer, inspeksjon og venteknapp er tilgjengelige med ett trykk. Den doble påminnelsen er fjernet når samme fysiske rapport allerede vises i rommet. Eldre rapporter underveis beholder sin egen påminnelse. Standardkortet er 58 px høyt på den testede 320-pikslers telefonen.
+
+350 enhetstester, 28 ulike lokale nettleserkombinasjoner, TypeScript, ESLint og produksjonsbygg består. Skjerm, bjellefelle og verktøy er kontrollert gjennom bygging, inspeksjon, reload, skade og oppbruk i både Watch Room og Listening Archive. Rapportdetaljer er kontrollert ved 200 % tekst og liggende telefon. Elleve ulike offentlige kontroller består etter én ny taleprøve: første Marin-forsøk på iPhone ga 503 før første lyd etter to oppstrømsforsøk og 20 sekunder. En isolert ny prøve besto; oppstartsfeilen er derfor ikke erklært permanent løst. To ekte AI-forespørsler bygde og brukte både skjerm og bjellefelle. Publiseringsstatus og offentlige bevis står i [konstruksjonsrapporten](audit/living-dungeon-construction-art-2026-09-28/REPORT.md).
+
+Dette endrer presentasjonen, ikke spillregler, historiske ruter eller lagringsversjon. De opprinnelige størrelsene som brukes av navigasjonen er beholdt. Marin og opplesning uten rollenavn er videreført. Grafikken viser et begrenset sett faktiske funksjoner; et oppfunnet navn gir ikke en ny figur eller evne.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -347,10 +357,10 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-Pakke 16 har rettet separat lydrespons og gitt ett avgrenset nytt forsøk ved fastlåst taleoppstart. Historiske v9-hendelser bevares ved v10-regelgrense. Se [kontrollrapporten](audit/living-dungeon-sound-response-2026-09-28/REPORT.md). Følg opp eventuelle nye talefeil med fasevarighetene fra svaret; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord.
+Pakke 17 har levert funksjonsbasert konstruksjonsgrafikk og kompakt rapportstatus. Se [kontrollrapporten](audit/living-dungeon-construction-art-2026-09-28/REPORT.md). Pakke 16s lydrespons, versjonerte historikk og avgrensede nye taleforsøk er beholdt. Følg opp eventuelle nye talefeil med fasevarighetene fra svaret; dette er fortsatt ikke en komplett måling fra mikrofon til første hørbare ord.
 
-**Gjør konstruksjoner og hendelser tydeligere i rommet**, neste del av C/E. Bjellefellen skal se ut som en bjelle med snor, og skjermen som en skjerm med relevante materialer. Dagens `propShape` velger etter enkeltmaterialer og viser bjellefellen mest som en tauring. Bruk faktiske funksjoner/materialer fra spilltilstanden, ikke påstander i et fritt valgt navn. Samme form må brukes i rom, inspeksjon, innsamling/bygging og senere plassering. Test minst skjerm, bjellefelle og verktøy i to rom, også etter reload og brudd/oppbruk.
+**Skill figurer som dekker hverandre etter en handling**, neste del av C. Gary kan overlappe spilleren etter undersøkelse av en lyd. Kontroller også Witness etter lyd og Milo ved følge/overlevering. Løs visuell overlapping uten å endre lagrede verdensutfall eller plassere føtter på utilgjengelig gulv. Kontroller både normal sluttposisjon, pause/replay og redusert bevegelse. Dette er ikke rettet av konstruksjonsgrafikken.
 
-To ytterligere observerte presentasjonsproblemer: Gary kan overlappe spilleren etter undersøkelse av en lyd; rapportkortet bruker mye høyde på 320-pikslers mobil og kan skyve viktig romtekst bak handlingsfeltet. Skill synlige figurer ved sluttposisjon uten å endre lagrede spillutfall, og gjør rapportstatus kortere med tydelig tilgang til detaljer. Kontroller faktisk lesbarhet, trykkflater og spillfigurenes posisjoner; ikke bare fravær av horisontal overflow.
+Ved 200 % tekst er rapportdetaljene tilgjengelige etter vertikal skrolling, men den faste handlingsraden blir for høy på 320 px og bryter ord som «Things». Tilpass raden og plassen under rommet til stor tekst. Ikke bare skjul store bokstaver med en fast liten font. Kontroller faktisk lesbarhet, trykkflater og sluttinnholdets tilgjengelighet; fravær av horisontal overflow er ikke tilstrekkelig.
 
 Deretter: mer individuelle NPC-motiver med konkrete konsekvenser, fulgt av én god sidegren. Milos følge/vent er levert i pakke 12, presis plassering i pakke 13, sammensatt bygg-og-bruk i pakke 14 og bedre oppfølging etter avbrudd i pakke 15. Utvid AI-evalueringssettet når nye referansefeil blir funnet. Varig håndholding er fortsatt utsatt til bevegelse, slipp, kamp og fysisk samtykke kan modelleres samlet. Førstegangstestere, fysisk iPhone/VoiceOver og måling av hele stemmekjeden gjenstår.

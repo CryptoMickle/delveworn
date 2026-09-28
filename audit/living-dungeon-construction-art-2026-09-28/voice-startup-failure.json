@@ -1,0 +1,15 @@
+{
+  "deployment": "dpl_DCVYx1GR9xE817ugZjeEKDL3LfJ5",
+  "test": "real Marin speech keeps an uninterrupted audio clock from its buffered start",
+  "browser": "small-iphone-webkit",
+  "endpoint": "/api/living-dungeon/speak",
+  "status": 503,
+  "elapsedMs": 20188.465,
+  "phase": "headers",
+  "attempts": 2,
+  "serverTiming": "voice_response;dur=20002.3",
+  "response": {"code":"voice_timeout","message":"The voice request was interrupted. You can still read Tilly’s reply."},
+  "audioBlocksStarted": 0,
+  "isolatedRecheck": {"passed":true,"testDurationSeconds":9.6},
+  "note": "The successful recheck does not establish that intermittent startup timeouts are resolved."
+}
