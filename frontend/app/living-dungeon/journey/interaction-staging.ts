@@ -9,6 +9,7 @@ import { floorDistance, validPoint, walkRoute } from "./navigation";
 import { roomLayout, shortName, BENCH_POSITION, type Point } from "./scene-layout";
 import { roomTurn, type RoomBeat, type RoomTurn } from "./room-events";
 import { ROOMS } from "./rooms";
+import { spacingRules, crowdingAt, chooseApproach } from "./approach-spacing";
 
 const copy = <T,>(value: T): T => value === undefined ? value : JSON.parse(JSON.stringify(value));
 export const interactionDistance = { conversation: 21, contact: 12, object: 9 } as const;
@@ -26,7 +27,8 @@ export function approachRoute(world: World, actor: string, focus: Point, distanc
   const start = roomLayout(world).pointFor(actor), wanted = interactionDistance[distance];
   const person = here(world).find(t => t.id === actor);
   if (!person || (currentRules(world) ? !characterCapabilities(world,actor).canMove : person.tags.includes("bound") || vitality(world, actor).health === 0)) return null;
-  if (floorDistance(start,focus) <= wanted + 2.1 && (distance!=="contact" || clearReach(start,focus))) return null;
+  const alreadyClose=floorDistance(start,focus) <= wanted + 2.1 && (distance!=="contact" || clearReach(start,focus));
+  if (alreadyClose && (!spacingRules(world) || crowdingAt(world,actor,start)<.08)) return null;
   const candidates: Point[] = [];
   for (const radius of [wanted, wanted + 2, Math.max(7,wanted - 2)]) {
     // Prefer side-by-side feet: stacked portraits obscure the exchange.
@@ -34,8 +36,8 @@ export function approachRoute(world: World, actor: string, focus: Point, distanc
       candidates.push({left:focus.left+Math.cos(angle)*radius,top:focus.top+Math.sin(angle)*radius/.667});
     }
   }
-  return candidates.filter(p=>validPoint(p) && (distance!=="contact" || clearReach(p,focus))).map(p => walkRoute(world,p,start,actor)).filter((route): route is Point[] => !!route)
-    .sort((a,b) => pathLength(a)-pathLength(b))[0] ?? null;
+  const routes=candidates.filter(p=>validPoint(p) && (distance!=="contact" || clearReach(p,focus))).map(p => walkRoute(world,p,start,actor)).filter((route): route is Point[] => !!route);
+  return spacingRules(world) ? chooseApproach(world,actor,routes,alreadyClose) : routes.sort((a,b) => pathLength(a)-pathLength(b))[0] ?? null;
 }
 
 export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {

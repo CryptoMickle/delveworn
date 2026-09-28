@@ -344,6 +344,21 @@
 .reportDetails{padding:0 12px 12px;border-top:1px solid #a488b330}.reportDetails p{margin:10px 0}.reportDetails>div{display:flex;gap:8px;flex-wrap:wrap}.page .reportDetails button{padding:9px 12px;min-height:44px;font-size:.8rem}
 .itemPortrait>svg{display:block;width:100%;height:100%}
 
+/* Wrapping follows the text's real width. Large type gets whole words and an
+   extra row, and the content reserves the measured height of that row. */
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){
+ .page.mobilePage{padding-bottom:calc(var(--action-dock-height,90px) + 12px)}
+ .page .actionDock{display:flex;flex-wrap:wrap;align-items:stretch}
+ .page .actionDock>button{flex:1 1 auto;min-width:0;max-width:100%;overflow-wrap:normal;word-break:normal}
+ .page .actionDock>.rookAction{flex-basis:7em}
+ .actionDock>button:not(:first-child){white-space:nowrap}
+}
+@media(min-width:560px) and (max-width:1000px) and (max-height:500px){
+ .page.mobilePage{padding-bottom:8px}
+ .sceneInfo{max-height:calc(100dvh - var(--mobile-header-height,56px) - var(--action-dock-height,76px) - 8px)}
+ .tillyConversation[data-open]{bottom:calc(var(--action-dock-height,72px) + 8px)}
+}
+
 .page .figure>svg.carriedReport{position:absolute;left:8%;top:48%;width:26%;height:auto;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 2px 2px #0009)}
 
 .companyStatus{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-top:1px solid #73835f40;color:#c4d2b8;font-size:.85rem;line-height:1.4}

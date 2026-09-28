@@ -34,7 +34,7 @@ export type Agreement = { id: string; condition: Condition; status: "active" | "
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point; company?: CompanyPosition };
-export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
+export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
 export type World = { company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
@@ -457,8 +457,8 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    const fields = ["version", "runId", "entries", ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : [])];
-    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
+    const fields = ["version", "runId", "entries", ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : [])];
+    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
     if(s.archive && s.version<4)return null;
     const entries=[...(s.archive?expandArchive(s.archive):[]),...s.entries];
     if(entries.length>10000)return null;
@@ -468,6 +468,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if (s.version >= 8 && (!Number.isInteger(s.helperEntries) || s.helperEntries! < s.materialEntries! || s.helperEntries! > entries.length)) return null;
     if (s.version >= 9 && (!Number.isInteger(s.reportEntries) || s.reportEntries! < s.helperEntries! || s.reportEntries! > entries.length)) return null;
     if (s.version >= 10 && (!Number.isInteger(s.soundEntries) || s.soundEntries! < s.reportEntries! || s.soundEntries! > entries.length)) return null;
+    if (s.version >= 11 && (!Number.isInteger(s.spacingEntries) || s.spacingEntries! < s.soundEntries! || s.spacingEntries! > entries.length)) return null;
     let w = s.version >= 4 ? beginLiving(initialWorld(s.runId)) : initialWorld(s.runId);
     for (const [index,e] of entries.entries()) {
       if (s.version >= 5 && index === s.legacyEntries) adoptCurrentRules(w);
@@ -476,6 +477,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
       if (s.version >= 8 && index === s.helperEntries) w.living!.rules = 8;
       if (s.version >= 9 && index === s.reportEntries) w.living!.rules = 9;
       if (s.version >= 10 && index === s.soundEntries) w.living!.rules = 10;
+      if (s.version >= 11 && index === s.spacingEntries) w.living!.rules = 11;
       if (!e || typeof e !== "object") return null;
       if ("walk" in e) {
         if (s.version === 1 || !keys(e, "company" in e ? ["walk", "company"] : ["walk"]) || !validPoint(e.walk)) return null;
@@ -503,6 +505,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if (s.version >= 8 && s.helperEntries === entries.length) w.living!.rules = 8;
     if (s.version >= 9 && s.reportEntries === entries.length) w.living!.rules = 9;
     if (s.version >= 10 && s.soundEntries === entries.length) w.living!.rules = 10;
+    if (s.version >= 11 && s.spacingEntries === entries.length) w.living!.rules = 11;
     return w;
   } catch { return null; }
 }
@@ -557,7 +560,7 @@ export function checkpointCompanyWalk(save: Save, feet: {player:Point;milo:Point
 function saveWalkPosition(save: Save, walked: World, target: Point): Save {
   // Only the final position matters between attempts; repeated taps cannot grow the journal.
   const entries = save.entries.slice();
-  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0, save.reportEntries ?? 0, save.soundEntries ?? 0)) entries.pop();
+  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0, save.reportEntries ?? 0, save.soundEntries ?? 0, save.spacingEntries ?? 0)) entries.pop();
   const version = save.version >= 3 ? save.version : 2;
   const base = restoreSave({ ...save, version, entries });
   const origin = base && roomLayout(base).pointFor("player");
@@ -567,15 +570,15 @@ function saveWalkPosition(save: Save, walked: World, target: Point): Save {
   return next;
 }
 export const binding = (s: Save) => JSON.stringify(s); // Exact local snapshot, not an authentication claim.
-export function newLivingSave(): Save { return { version: 10, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, soundEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
+export function newLivingSave(): Save { return { version: 11, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, soundEntries: 0, spacingEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
 /** Upgrade only the future. Raw historical saves still replay their original rules. */
 export function upgradeLivingSave(save: Save): Save {
-  if (save.version !== 4 && save.version !== 5 && save.version !== 6 && save.version !== 7 && save.version !== 8 && save.version !== 9) return save;
+  if (save.version !== 4 && save.version !== 5 && save.version !== 6 && save.version !== 7 && save.version !== 8 && save.version !== 9 && save.version !== 10) return save;
   const before = restoreSave(save);
   if (!before) throw new Error("This journey could not be read.");
   if (before.won || journeyLost(before)) return save;
   const boundary = save.entries.length + (save.archive?.events.length ?? 0);
-  const next: Save = { ...save, version: 10, legacyEntries: save.version >= 5 ? save.legacyEntries : boundary, contactEntries: save.version >= 6 ? save.contactEntries : boundary, materialEntries: save.version >= 7 ? save.materialEntries : boundary, helperEntries: save.version >= 8 ? save.helperEntries : boundary, reportEntries: save.version >= 9 ? save.reportEntries : boundary, soundEntries: boundary };
+  const next: Save = { ...save, version: 11, legacyEntries: save.version >= 5 ? save.legacyEntries : boundary, contactEntries: save.version >= 6 ? save.contactEntries : boundary, materialEntries: save.version >= 7 ? save.materialEntries : boundary, helperEntries: save.version >= 8 ? save.helperEntries : boundary, reportEntries: save.version >= 9 ? save.reportEntries : boundary, soundEntries: save.version >= 10 ? save.soundEntries : boundary, spacingEntries: boundary };
   if (!restoreSave(next)) throw new Error("This journey could not continue safely.");
   return next;
 }

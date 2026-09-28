@@ -80,6 +80,6 @@ test("an old journey stays byte-for-byte intact until continued, then records bo
   await page.goto("/living-dungeon/learn"); await expect(scene(page)).toBeVisible(); expect(await saved(page)).toBe(JSON.stringify(old));
   await compose(page, "Shake Kevin's hand."); await finishAction(page);
   const continued = JSON.parse((await saved(page))!) as Save;
-  expect(continued.version).toBe(9); expect(continued.legacyEntries).toBe(old.legacyEntries); expect(continued.contactEntries).toBe(old.entries.length);
+  expect(continued.version).toBe(11); expect(continued.spacingEntries).toBe(old.entries.length); expect(continued.legacyEntries).toBe(old.legacyEntries); expect(continued.contactEntries).toBe(old.entries.length);
   expect(continued.entries.slice(0, old.entries.length)).toEqual(old.entries); expect(restoreSave(continued)!.turn).toBe(restoreSave(old)!.turn + 1);
 });

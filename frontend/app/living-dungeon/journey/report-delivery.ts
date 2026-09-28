@@ -3,6 +3,7 @@ import type { RoomBeat } from "./room-events";
 import { subdued, opponents } from "./combat";
 import { contactRoute, clearContact } from "./physical-contact";
 import { floorDistance, floorPlace, type Point } from "./navigation";
+import { boundedApproach } from "./approach-spacing";
 import { roomLayout } from "./scene-layout";
 
 export type ReportCourier = { point: Point; phase: "queued" | "walking" | "ready" | "blocked" | "distracted" | "fighting" | "stopped" | "delivered" | "returning" | "watching"; message: string };
@@ -43,7 +44,7 @@ export function courierCanCloseGate(w:World) {
 }
 export function courierRoute(w:World):Point[]|null {
   if(w.room!==2||!carriedReports(w).length||!w.courier||!["queued","walking","blocked"].includes(w.courier.phase))return null;
-  return contactRoute(archive(w),"witness","conduit","object");
+  return contactRoute(archive(w),"witness","conduit","object",18);
 }
 /** A report is first recorded, then carried in bounded steps, then delivered
  * on a later turn at the conduit. Preview/replay/walking never advance it. */
@@ -53,8 +54,7 @@ export function advanceReports(before:World,w:World,changes:string[],placedSound
   const emit=(text:string,kind:RoomBeat["kind"]="notice")=>beats.push({kind,target:w.room===2?kind==="report"?"conduit":"witness":"player",name:w.room===2?"The Witness":"The archive",text,point:w.room===2?courier.point:roomLayout(w).pointFor("player"),frame:copy(w)});
   const state=(phase:ReportCourier["phase"],message:string,force=false)=>{const changed=courier.phase!==phase||courier.message!==message;courier.phase=phase;courier.message=message;if(changed||force){changes.push(message);emit(message);}};
   const move=(route:Point[],text:string)=>{
-    const portion=[route[0]];let left=18;
-    for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],gap=floorDistance(a,b);if(gap<=left){portion.push(b);left-=gap;}else{portion.push({left:a.left+(b.left-a.left)*left/gap,top:a.top+(b.top-a.top)*left/gap});break;}}
+    const portion=boundedApproach(archive(w),"witness",route,18);
     const end=portion.at(-1)!;
     if(w.room===2)beats.push({kind:"approach",target:"witness",name:"The Witness",text,point:end,from:portion[0],route:portion,face:{witness:route.at(-1)!},frame:copy(w)});
     courier.point=end;guard.place=floorPlace(end);if(w.room===2)w.actors={...w.actors,witness:end};
@@ -70,21 +70,21 @@ export function advanceReports(before:World,w:World,changes:string[],placedSound
   // Include the just-expired distraction: it promised the player this whole turn.
   if(guard.tags.includes("distracted")||witness(before).tags.includes("distracted")) {
     state("distracted",pending.length?"The Witness is distracted. The report is still undelivered.":"The Witness is distracted away from their post.");
-    if(w.room===2&&w.lastSound?.turn===w.turn){const route=contactRoute(archive(w),"witness",placedSound??w.lastSound.point??roomLayout(w).pointFor(w.lastSound.source),"object");if(route?.length)move(route,soundResponseRules(w) && !pending.length ? "The Witness follows the sound away from their post." : "The Witness follows the sound, carrying the undelivered report.");
+    if(w.room===2&&w.lastSound?.turn===w.turn){const route=contactRoute(archive(w),"witness",placedSound??w.lastSound.point??roomLayout(w).pointFor(w.lastSound.source),"object",18);if(route?.length)move(route,soundResponseRules(w) && !pending.length ? "The Witness follows the sound away from their post." : "The Witness follows the sound, carrying the undelivered report.");
       else if(route===null && soundResponseRules(w)) state("distracted","The Witness hears the sound but cannot reach it; the way is blocked."+(pending.length?" The report is still undelivered.":""));}
     return beats;
   }
   if(opponents(archive(w)).some(t=>t.id==="witness")){state("fighting","The Witness is fighting. The report cannot be delivered during the fight.");return beats;}
   if(!pending.length) {
     if(courier.phase==="watching")return beats;
-    const route=contactRoute(archive(w),"witness","archive-door","object");
+    const route=contactRoute(archive(w),"witness","archive-door","object",18);
     if(route===null){state("blocked","The Witness cannot get back to the gate. Their route is blocked.");return beats;}
     courier.phase="returning";courier.message="The Witness is returning to the gate.";
     if(!route.length||move(route,courier.message))state("watching","The Witness is back within reach of the gate.");
     return beats;
   }
   if(pending.every(r=>r.madeAt===w.turn)){state("queued","The Witness records a report. They must carry it to the conduit before it can be delivered.",true);return beats;}
-  const view=archive(w),route=contactRoute(view,"witness","conduit","object");
+  const view=archive(w),route=contactRoute(view,"witness","conduit","object",18);
   if(route===null){state("blocked","The Witness’s path to the conduit is blocked. The report is still undelivered.");return beats;}
   if(!route.length&&courier.phase==="ready") {
     for(const r of pending.filter(r=>r.madeAt<w.turn)){r.status="sent";changes.push(`Echo received a report: ${r.detail}`);}

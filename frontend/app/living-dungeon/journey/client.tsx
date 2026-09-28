@@ -18,6 +18,7 @@ import { LoosePropArt } from "./prop-art";
 import { JourneyScene, JourneyPortrait } from "./scene";
 import { WaterJugArtwork, WallTorchArtwork } from "../item-art";
 import { MobileSheet, useMobileJourney, type MobilePanel } from "./mobile-sheet";
+import { MobileActionDock } from "./mobile-action-dock";
 import { TillyBubble } from "./tilly-bubble";
 import { useTillyVoice } from "./use-tilly-voice";
 import { spokenClarification, spokenOutcome } from "./voice-copy";
@@ -333,10 +334,10 @@ export default function JourneyClient({ learning = false }: { learning?: boolean
       {!mobile && <section className={styles.decisions} aria-label="Your next attempt">{attempt}{travel}{journal}</section>}
     </div>
     {mobile ? <>
-      <nav className={styles.actionDock} aria-label="Room actions">
+      <MobileActionDock>
         <button className={styles.rookAction} onClick={openWriting} disabled={conflict}><Image src={ROOK_PORTRAIT} alt="" width={36} height={36} /><span>{busy ? "Tilly is thinking…" : review ? "Clarify with Tilly" : opponents(world).length ? "Fight or write" : "Write to Tilly"}</span></button>
         <button onClick={() => navigate("things")}>Things</button><button onClick={() => navigate("journal")}>Journal</button>
-      </nav>
+      </MobileActionDock>
       <MobileSheet step={`${world.turn}-${review ? "review" : busy ? "waiting" : result.length ? "result" : "draft"}`} active={activePanel} onClose={() => navigate(null)} onNavigate={navigate}>
         {conflict && <p role="alert" className={styles.notice}>Another tab changed this journey. Close this panel and reload the updated room.</p>}
         {activePanel === "rook" ? attempt : activePanel === "inspect" ? inspection : activePanel === "things" ? <div className={styles.thingList}>{["Your satchel", "People", "In the room", "Carried by others"].map(group=><section key={group}><h3>{group}</h3>{available.filter(t=>group==="People"?t.kind==="person":t.kind==="object"&&(group==="Your satchel"?t.place==="player":group==="In the room"?["entry","table","gate"].includes(t.place):!["player","entry","table","gate"].includes(t.place))).map(t=><button key={t.id} onClick={()=>selectThing(t.id)}><b>{t.name}</b><small>{sceneLocation(world,t)}{itemCondition(world,t)&&` · ${itemCondition(world,t)}`}</small>{world.living?.functions[t.id]&&<small>{world.living.functions[t.id].join(" · ")}</small>}</button>)}</section>)}</div> : activePanel === "journal" ? journal : activePanel === "travel" ? travel : activePanel === "menu" ? menu : null}

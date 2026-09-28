@@ -20,7 +20,7 @@ for(const kind of ['trigger','sound'] as const)test(`standalone ${kind} has one 
  }
  await expect(scene(page).getByLabel('Room action')).toContainText('follows the sound');await scene(page).screenshot({path:info.outputPath('witness-follows.png')});
  await finishAction(page);await closePanel(page);const saved=(await raw(page))!,up=JSON.parse(saved) as Save,w=restoreSave(up)!,to=roomLayout(w).pointFor('witness');
- expect(up.version).toBe(10);expect(up.soundEntries).toBe(save.entries.length);expect(up.entries.slice(0,save.entries.length)).toEqual(save.entries);expect(floorDistance(from,to)).toBeGreaterThan(1);expect(floorDistance(from,to)).toBeLessThanOrEqual(18.1);expect(w.courier?.phase).toBe('distracted');expect(w.reports[0].status).toBe('pending');
+ expect(up.version).toBe(11);expect(up.soundEntries).toBe(save.entries.length);expect(up.entries.slice(0,save.entries.length)).toEqual(save.entries);expect(floorDistance(from,to)).toBeGreaterThan(1);expect(floorDistance(from,to)).toBeLessThanOrEqual(18.1);expect(w.courier?.phase).toBe('distracted');expect(w.reports[0].status).toBe('pending');
  await expect.poll(async()=>floorDistance(await feet(page),to)).toBeLessThan(.001);await scene(page).screenshot({path:info.outputPath('witness-stays.png')});
  await page.getByRole('button',{name:'Replay room action',exact:true}).click();await finishAction(page);expect(await raw(page)).toBe(saved);await expect.poll(async()=>floorDistance(await feet(page),to)).toBeLessThan(.001);
  await page.reload();await expect(scene(page)).toBeVisible();expect(await raw(page)).toBe(saved);expect(floorDistance(await feet(page),to)).toBeLessThan(.001);

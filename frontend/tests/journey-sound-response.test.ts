@@ -14,10 +14,10 @@ for(const f of historical)test(`v9 sound history stays exact: ${f.name}`,()=>{
  const w=restoreSave(f.save)!;assert.ok(w);assert.equal(createHash('sha256').update(JSON.stringify(w)).digest('hex'),f.worldHash);
  assert.deepEqual(restoreSave(compactSave(f.save as Save)),w);
 });
-test('v10 preserves all old boundaries, including a packed journal and first post-upgrade walk',()=>{
+test('current continuation preserves all old boundaries, including a packed journal and first post-upgrade walk',()=>{
  const original=old('packed-walks'),raw=JSON.stringify(original),before=restoreSave(original)!,up=upgradeLivingSave(original);
- assert.equal(up.version,10);assert.equal(up.soundEntries,original.entries.length+original.archive!.events.length);assert.equal(up.reportEntries,original.reportEntries);assert.equal(JSON.stringify(original),raw);
- assert.deepEqual(restoreSave(up),{...before,living:{...before.living!,rules:10}});assert.deepEqual(restoreSave(compactSave(up)),restoreSave(up));assert.equal(upgradeLivingSave(up),up);
+ assert.equal(up.version,11);assert.equal(up.soundEntries,original.entries.length+original.archive!.events.length);assert.equal(up.reportEntries,original.reportEntries);assert.equal(JSON.stringify(original),raw);
+ assert.deepEqual(restoreSave(up),{...before,living:{...before.living!,rules:11}});assert.deepEqual(restoreSave(compactSave(up)),restoreSave(up));assert.equal(upgradeLivingSave(up),up);
  const walked=walkingSave(up,{left:16,top:80});assert.equal(walked.entries.length,up.entries.length+1);assert.deepEqual(walked.entries.slice(0,up.entries.length),up.entries);assert.ok(restoreSave(walked));
  assert.notEqual(actionBinding(up),actionBinding({...up,soundEntries:0}));
  for(const soundEntries of [undefined,-1,.5,10000])assert.equal(restoreSave({...up,soundEntries}),null);

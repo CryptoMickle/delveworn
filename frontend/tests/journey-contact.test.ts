@@ -28,8 +28,8 @@ for (const f of historical) test(`v5 historical replay remains exact: ${f.name}`
 test("v5 continuation preserves both rule boundaries, archives and an old final walk", () => {
   const old = historical.find(f => f.name === "v5-free-walk")!.save as Save, raw = JSON.stringify(old), before = restoreSave(old)!;
   const upgraded = upgradeLivingSave(old), after = restoreSave(upgraded)!;
-  assert.equal(upgraded.version, 10); assert.equal(upgraded.legacyEntries, old.legacyEntries); assert.equal(upgraded.contactEntries, old.entries.length);
-  assert.deepEqual(after, { ...before, living: { ...before.living!, rules:10 } }); assert.equal(JSON.stringify(old), raw);
+  assert.equal(upgraded.version, 11); assert.equal(upgraded.legacyEntries, old.legacyEntries); assert.equal(upgraded.contactEntries, old.entries.length);
+  assert.deepEqual(after, { ...before, living: { ...before.living!, rules:11 } }); assert.equal(JSON.stringify(old), raw);
   const walked = walkingSave(upgraded, { left: 18, top: 83 });
   assert.equal(walked.entries.length, old.entries.length + 1); assert.equal(walked.contactEntries, upgraded.contactEntries);
   assert.deepEqual(restoreSave(compactSave(walked)), restoreSave(walked));
@@ -45,7 +45,7 @@ test("a packed v5 journal switches to contact rules only after its archived hist
   assert.ok(packed.archive!.events.length > 0);
   const upgraded = upgradeLivingSave(packed);
   assert.equal(upgraded.contactEntries, 55); assert.equal(upgraded.legacyEntries, 0);
-  assert.deepEqual(restoreSave(upgraded), { ...before, living: { ...before.living!, rules:10 } });
+  assert.deepEqual(restoreSave(upgraded), { ...before, living: { ...before.living!, rules:11 } });
   upgraded.entries.push({ proposal: loan, roll: 0 });
   assert.ok(gap(restoreSave(upgraded)!, "player", "gary") <= 12.1);
   assert.deepEqual(restoreSave(compactSave(upgraded)), restoreSave(upgraded));

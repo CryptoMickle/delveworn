@@ -5,6 +5,7 @@ import type { Effect, Proposal, World } from "./engine";
 import { characterCapabilities } from "./world-rules";
 import { floorDistance, floorObstacles, validPoint, walkRoute, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
+import { spacingRules, crowdingAt, chooseApproach } from "./approach-spacing";
 
 export const contactRules = (world: World) => (world.living?.rules ?? 0) >= 6;
 export type ContactMotion = { actor: string; route: Point[]; focus: Point };
@@ -26,13 +27,14 @@ export function clearContact(w: World, actor: string, target: string | Point, st
 }
 
 /** Empty route means already within reach; null means unreachable. */
-export function contactRoute(w: World, actor: string, target: string | Point, kind: Reach = "contact"): Point[] | null {
+export function contactRoute(w: World, actor: string, target: string | Point, kind: Reach = "contact", stepLimit?:number): Point[] | null {
   const person = local(w, actor), other = typeof target === "string" ? local(w, target) : null;
   if (!person || person.kind !== "person" || typeof target === "string" && !other) return null;
   const layout = roomLayout(w), start = layout.pointFor(actor), focus = typeof target === "string" ? layout.pointFor(target) : target;
   const clear = (p: Point) => kind === "conversation" || clearContact(w, actor, target, p, kind);
-  if (floorDistance(start, focus) <= reach[kind] + .1 && clear(start)) return [];
-  if (!characterCapabilities(w, actor).canMove) return null;
+  const alreadyClose=floorDistance(start, focus) <= reach[kind] + .1 && clear(start);
+  if (alreadyClose && (!spacingRules(w) || crowdingAt(w,actor,start)<.08)) return [];
+  if (!characterCapabilities(w, actor).canMove) return alreadyClose ? [] : null;
   const candidates: Point[] = [];
   for (const radius of [reach[kind], reach[kind] - 2, Math.max(6, reach[kind] - 4)]) {
     for (let i = 0; i < 16; i++) {
@@ -40,8 +42,8 @@ export function contactRoute(w: World, actor: string, target: string | Point, ki
       candidates.push({ left: focus.left + Math.cos(angle) * radius, top: focus.top + Math.sin(angle) * radius / .667 });
     }
   }
-  return candidates.filter(p => validPoint(p) && clear(p)).map(p => walkRoute(w, p, start, actor))
-    .filter((r): r is Point[] => !!r).sort((a, b) => length(a) - length(b))[0] ?? null;
+  const routes=candidates.filter(p => validPoint(p) && clear(p)).map(p => walkRoute(w, p, start, actor)).filter((r): r is Point[] => !!r);
+  return spacingRules(w) ? chooseApproach(w,actor,routes,alreadyClose,stepLimit) : routes.sort((a, b) => length(a) - length(b))[0] ?? null;
 }
 
 export function approachForEffect(w: World, actor: string, target: string | Point, kind: Reach, motions: ContactMotion[], optional = false) {

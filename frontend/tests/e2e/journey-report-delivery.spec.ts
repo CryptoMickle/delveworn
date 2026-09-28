@@ -36,7 +36,7 @@ test("closing the conduit at arrival removes the carried report and Echo never l
 test("an older report already in transit keeps its countdown through upgrade and reload",async({page})=>{
  const old=historical.find(f=>f.name==="pending-fire")!.save as unknown as Save,initial=restoreSave(old)!;
  await seed(page,old,[wait,wait]);expect(await raw(page)).toBe(JSON.stringify(old));await expect(page.getByRole("region",{name:"Report delivery"})).not.toBeVisible();
- await compose(page,"Wait one turn.");await finishAction(page);const upgraded=JSON.parse((await raw(page))!) as Save;expect(upgraded.version).toBe(10);expect(upgraded.reportEntries).toBe(old.entries.length);expect((await world(page)).turn).toBe(initial.turn+1);expect((await world(page)).reports[0].status).toBe("pending");expect((await world(page)).courier).toBeUndefined();
+ await compose(page,"Wait one turn.");await finishAction(page);const upgraded=JSON.parse((await raw(page))!) as Save;expect(upgraded.version).toBe(11);expect(upgraded.reportEntries).toBe(old.entries.length);expect((await world(page)).turn).toBe(initial.turn+1);expect((await world(page)).reports[0].status).toBe("pending");expect((await world(page)).courier).toBeUndefined();
  const saved=await raw(page);await page.reload();await expect(room(page)).toBeVisible();expect(await raw(page)).toBe(saved);
  await compose(page,"Wait another turn.");await finishAction(page);expect((await world(page)).reports[0].status).toBe("sent");expect((await world(page)).courier).toBeUndefined();expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("report-main-preserved");
 });
