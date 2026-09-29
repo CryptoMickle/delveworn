@@ -1,14 +1,22 @@
 import { expandArchive } from "./save-archive";
 import type { Save, World } from "./engine";
 
-export type ConversationContext = { selected: string | null; turns: { attempt: string; question: string }[] };
+// Optional only for compatibility with already-open clients. New attempts keep
+// the selection from when they were sent, separately from the current inspection.
+export type ConversationTurn = { attempt: string; question: string; selected?: string | null };
+export type ConversationContext = { selected: string | null; turns: ConversationTurn[] };
 export const emptyConversation = (): ConversationContext => ({ selected: null, turns: [] });
 export function validConversation(value: unknown): value is ConversationContext {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const c = value as ConversationContext;
   const clean = (s: unknown, max: number) => typeof s === "string" && s.length <= max && !/[<>\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(s);
   return Object.keys(c).sort().join() === "selected,turns" && (c.selected === null || clean(c.selected, 48))
-    && Array.isArray(c.turns) && c.turns.length <= 4 && c.turns.every(t => t && Object.keys(t).sort().join() === "attempt,question" && clean(t.attempt, 1000) && clean(t.question, 480));
+    && Array.isArray(c.turns) && c.turns.length <= 4 && c.turns.every(t => {
+      if (!t || typeof t !== "object" || Array.isArray(t)) return false;
+      const keys = Object.keys(t).sort().join();
+      return (keys === "attempt,question" || keys === "attempt,question,selected" && (t.selected === null || clean(t.selected, 48)))
+        && clean(t.attempt, 1000) && clean(t.question, 480);
+    });
 }
 /** Recover advice from the validated journal, including after a reload. Advice
  * is deliberately separate from executed outcomes and editable preferences. */
@@ -24,7 +32,9 @@ export function recentConversation(save: Save) {
     });
 }
 export function conversationFor(world: World, c: ConversationContext, save?: Save) {
-  return { ...c, selected: world.things.some(t => t.id === c.selected && (t.room === world.room || t.room === "party")) ? c.selected : null,
+  const present = (id: string | null) => world.things.some(t => t.id === id && (t.room === world.room || t.room === "party")) ? id : null;
+  return { ...c, selected: present(c.selected),
+    turns: c.turns.map(t => t.selected === undefined ? t : { ...t, selected: present(t.selected) }),
     recent: save ? recentConversation(save) : [] };
 }
 /** A harmless floor walk may happen while an idea is interpreted. Revalidate it

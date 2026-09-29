@@ -130,7 +130,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }
   function openWriting() {
     closeVoice(); setShowLastOutcome(false); setActivePanel("rook");
-    if (!failedIdea && (!world || !opponents(world).length || review)) requestAnimationFrame(()=>document.getElementById("journey-words")?.focus());
+    // Returning to a clarification should show the question before opening a keyboard.
+    if (!failedIdea && !review && (!world || !opponents(world).length)) requestAnimationFrame(()=>document.getElementById("journey-words")?.focus());
   }
   function beginDictation() { closeVoice(); void dictation.start(); }
 
@@ -268,7 +269,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
         else {
           setReview(ready);
           setWords("");
-          setConversation(() => ({ selected: context.selected, turns: [...context.turns, { attempt: text, question: reply.proposal!.reason || reply.proposal!.understanding }].slice(-4) }));
+          setConversation(() => ({ selected: context.selected, turns: [...context.turns, { attempt: text, question: reply.proposal!.reason || reply.proposal!.understanding, selected: context.selected }].slice(-4) }));
           if (spoken && voiceMode.current) { const caption = spokenClarification(world, reply.proposal); setSpokenCaption(caption); setSpokenPhase("proposal"); void voice.say(caption); }
           else requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
         }
@@ -314,6 +315,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const room = roomDefinition(world.room);
   const available = here(world);
   const ideaReference = failedIdea ? failedIdea.context.selected : selected;
+  const clarificationReference = available.find(t => t.id === conversation.turns.at(-1)?.selected);
   const connections = roomConnections(world).map(connection => ({...connection, feedback: travelFeedback(world, connection.destination)}));
 
   const battleActions = opponents(world).length > 0 && !journeyLost(world) ? <div className={styles.combatChoices}><button onClick={() => prepareCombat("strike", opponents(world)[0].id)} disabled={conflict}>Strike</button><button onClick={() => prepareCombat("defend")} disabled={conflict}>Guard</button><button onClick={() => prepareCombat("disarm", opponents(world)[0].id)} disabled={conflict || world.combat?.disarmed.includes(opponents(world)[0].id)}>Disarm</button><button onClick={() => prepareCombat("retreat")} disabled={conflict}>Retreat</button></div> : null;
@@ -334,7 +336,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
           {result.length > 0 && <details className={styles.result} open={showLastOutcome} onToggle={event=>setShowLastOutcome(event.currentTarget.open)}><summary>Last outcome</summary><div role="status"><p className={styles.eyebrow}>WHAT ACTUALLY HAPPENED</p>{result.map((line, i) => <p key={i}>{line}</p>)}</div></details>}
           {journeyLost(world) ? <><p className={styles.eyebrow}>JOURNEY ENDED</p><h2>{vitality(world, "player").health === 0 ? "You fell in the dungeon." : "Milo did not make it out."}</h2><p>Your journal is kept. Try another approach with what you learned.</p>{confirmReset ? <><p>Replace only this {learning ? "practice" : "journey"}?</p><button onClick={restart}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</> : world.won ? <>{replay && <JourneyEndingView world={world} memory={replay.memory} onJournal={() => { setFullHistoryRequest(n => n + 1); if (mobile) navigate("journal"); }} />}{learning && <Link href="/living-dungeon/journeys">Choose your main expedition →</Link>}</>
           : review ? <><p className={styles.eyebrow}>TILLY NEEDS A DETAIL · NOTHING HAS HAPPENED</p><h2>One thing to work out.</h2><p>{review.proposal.understanding}</p>{review.proposal.assumption && <p><b>I’m assuming:</b> {review.proposal.assumption}</p>}<p>{review.proposal.status === "clarify" ? review.proposal.reason : checkProposal(world, review.proposal).reason}</p>
-            <label htmlFor="journey-words">Describe your action and what you hope it will do.</label><p className={styles.small}>Your request: {conversation.turns.at(-1)?.attempt}</p><textarea id="journey-words" value={words} onChange={e=>setWords(e.target.value)} maxLength={1000} rows={3} placeholder="Answer Tilly’s question in a few words."/><button className={styles.primary} disabled={!words.trim()||conflict} onClick={()=>void ask()}>Try this</button><button onClick={() => { setReview(null);setWords(value=>value.trim()?value:conversation.turns.at(-1)?.attempt ?? "");setConversation(emptyConversation()); requestAnimationFrame(() => document.getElementById("journey-words")?.focus()); }}>Change my approach</button></>
+            <label htmlFor="journey-words">Describe your action and what you hope it will do.</label><p className={styles.small}>Your request: {conversation.turns.at(-1)?.attempt}</p>{(clarificationReference || inspected) && <p className={styles.small}>{clarificationReference && <span>You were pointing to {clarificationReference.name}.</span>}{inspected && inspected.id !== clarificationReference?.id && <> <span>Selected now: {inspected.name}.</span></>}</p>}<textarea id="journey-words" value={words} onChange={e=>setWords(e.target.value)} maxLength={1000} rows={3} placeholder="Answer Tilly’s question in a few words."/><button className={styles.primary} disabled={!words.trim()||conflict} onClick={()=>void ask()}>Try this</button><button onClick={() => { setReview(null);setWords(value=>value.trim()?value:conversation.turns.at(-1)?.attempt ?? "");setConversation(emptyConversation()); requestAnimationFrame(() => document.getElementById("journey-words")?.focus()); }}>Change my approach</button></>
           : busy ? <><p className={styles.eyebrow}>YOUR IDEA</p><p>{words}</p><p role="status">Tilly is considering your idea…</p><button onClick={() => stop()}>Stop waiting</button></> : failedIdea ? <>
             <h2>No reply this time</h2><p role="alert" className={styles.notice}>{failedIdea.message}</p>
             <button className={styles.primary} disabled={dictation.active || conflict || world.turn >= turnLimit(world) || ideaRetryIn > 0} onClick={() => retryIdea()}>{ideaRetryIn > 0 ? `Retry in ${ideaRetryIn}s` : "Retry this idea"}</button>

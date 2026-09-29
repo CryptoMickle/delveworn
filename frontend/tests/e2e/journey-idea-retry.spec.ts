@@ -91,7 +91,7 @@ test('a failed short answer retains the unresolved conversation and HTTP retry d
  await expect(page.getByRole('button',{name:/^Retry in \ds$/})).toBeDisabled();expect(await saved(page)).toBeNull();
  await page.getByRole('button',{name:'Retry this idea',exact:true}).click();await finishAction(page);
  expect(sent[2].text).toBe('the bell');expect(sent[2].conversation).toEqual(sent[1].conversation);
- expect(sent[2].conversation.turns).toEqual([{attempt:'Distract Gary with a noise.',question:'Which object should make the sound?'}]);
+ expect(sent[2].conversation.turns).toEqual([{attempt:'Distract Gary with a noise.',question:'Which object should make the sound?',selected:null}]);
  expect(restoreSave(JSON.parse((await saved(page))!))!.turn).toBe(1);await preserved(page);
 });
 
