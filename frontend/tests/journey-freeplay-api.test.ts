@@ -46,6 +46,7 @@ for(const text of ['Ask Gary why he is guarding Milo.','Spør Gary hvorfor han v
  const r=await handleJourney(followupRequest(text),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
   const body=JSON.parse(String(init!.body)),context=JSON.parse(body.input[0].content[0].text);calls++;
   assert.equal(context.world.turn,1);
+  assert.ok(!body.text.format.schema.properties.effects.items.properties.kind.enum.includes('reflect'));
   if(calls===2)assert.match(body.instructions,/REPAIR the interpretation once: You asked to speak to Gary/);
   return reply(calls===1?recalled:npcReply);
  }});
