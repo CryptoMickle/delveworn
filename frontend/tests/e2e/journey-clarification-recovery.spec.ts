@@ -4,7 +4,7 @@ import {SAVE_KEY,GUIDE_SAVE_KEY,restoreSave,type Proposal} from '../../app/livin
 import {EXPEDITION_SAVE_KEY} from '../../app/living-dungeon/journey/save-keys';
 import {itemOwner} from '../../app/living-dungeon/journey/item-agreements';
 import {effect as e,proposal as p} from '../fixtures/journey';
-import {compose,finishAction,closePanel,openPanel} from './journey-navigation';
+import {compose,finishAction,closePanel,openPanel,onPhone} from './journey-navigation';
 const field=(page:Page)=>page.getByLabel('Describe your action and what you hope it will do.');
 const read=async(page:Page)=>{const raw=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);return raw?restoreSave(JSON.parse(raw)):null;};
 const blocked=p([e({kind:'tag',target:'milo',tag:'bound',enabled:false})],{understanding:'Open Milo’s chain without a key or a tool.',assumption:'The chain opens by hand.'});
@@ -49,4 +49,20 @@ test('hearing terms cannot fail a dice roll or grant a key, rescue, promise or p
  const world=(await read(page))!;expect(world.turn).toBe(1);expect(world.alert).toBe(0);expect(world.garyPermission).toBe(false);expect(world.agreements).toEqual([]);
  expect(world.things.find(t=>t.id==='key')!.place).toBe('gary');expect(world.things.find(t=>t.id==='milo')!.tags).toContain('bound');expect(world.things.find(t=>t.id==='door')!.tags).not.toContain('open');
  await expect(page.getByLabel('Room outcome',{exact:true})).toContainText('Borrow my key');await page.screenshot({path:info.outputPath('gary-terms.png')});await preserved(page);
+});
+
+
+test('correcting Gary’s reversed promise preserves the deal and displays his own reply',async({page},info)=>{
+ const question='Gary, what are your terms?',accept='I accept those terms. Lend me the key so I can free Milo.';
+ const reversed=p([e({kind:'move',target:'key',place:'player'}),e({target:'gary',text:'Take the cheese. I promise to return your key before I leave this room.'})],{garyDecision:'accepts-deal',agreements:['return-key'],risk:'uncertain'});
+ const correct={...reversed,effects:[reversed.effects[0],e({target:'gary',text:'Take my key. Remember your promise to return it before you leave.'})]};
+ let rewrites=0;const trace=await interpreter(page,text=>text===question?counteroffer:++rewrites===1?reversed:correct);await start(page);
+ await compose(page,question);await finishAction(page);await compose(page,accept);await finishAction(page);
+ const world=(await read(page))!;expect(world.garyPermission).toBe(true);expect(world.agreements).toHaveLength(1);expect(world.things.find(t=>t.id==='key')!.place).toBe('player');expect(world.things.find(t=>t.id==='milo')!.tags).toContain('bound');
+ expect(trace.calls()).toBe(3);
+ const summary=page.getByLabel('Room outcome',{exact:true});
+ if(onPhone(page))await summary.click();else await summary.getByRole('button',{name:'Full details',exact:true}).click();
+ await expect(page.getByText('Gary: “Take my key. Remember your promise to return it before you leave.”',{exact:true})).toBeVisible();
+ const raw=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);expect(raw).not.toContain('I promise to return your key');
+ await page.screenshot({path:info.outputPath('correct-speaker.png')});await preserved(page);
 });

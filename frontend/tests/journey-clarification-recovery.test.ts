@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {hasReversedKeyPromise} from '../app/living-dungeon/journey/dialogue';
 import assert from 'node:assert/strict';
 import {handleJourney,journeyAiInternals} from '../app/living-dungeon/journey/ai.server';
 import {newExpandedSave} from '../app/living-dungeon/journey/side-trip';
@@ -36,4 +37,34 @@ test('actual accepted deals keep their uncertain risk and can still be refused',
  journeyAiInternals.clearCache();const save=newExpandedSave(),deal=p([e({target:'gary',text:'Return my key before you leave.'})],{risk:'uncertain',garyDecision:'accepts-deal',agreements:['return-key']});
  const b=await(await handleJourney(request(save,"I promise to return Gary’s key before leaving."),{env,authorize:async()=> 'allowed',fetchImpl:async()=>Response.json({status:'completed',output_text:JSON.stringify(deal)})})).json();
  assert.deepEqual(b.proposal,deal);assert.equal(resolve(restoreSave(save)!,b.proposal,99).success,false);
+});
+
+const reversed=p([e({kind:'move',target:'cheese',place:'gary'}),e({kind:'move',target:'key',place:'player'}),e({target:'gary',text:'Take the cheese. I promise to return your key before I leave this room.'})],{risk:'uncertain',garyDecision:'accepts-deal',agreements:['return-key']});
+const corrected={...reversed,effects:[...reversed.effects.slice(0,2),e({target:'gary',text:'Take my key. Remember your promise to return it before you leave.'})]};
+test('Gary cannot speak the player’s key promise; one rewrite changes only his words',async()=>{
+ journeyAiInternals.clearCache();let calls=0;const save=newExpandedSave(),before=JSON.stringify(save);
+ const b=await(await handleJourney(request(save,'I accept those terms. Lend me the key so I can free Milo.'),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
+  calls++;if(calls===2)assert.match(JSON.parse(String(init!.body)).instructions,/promise spoken by the wrong person/);
+  return Response.json({status:'completed',output_text:JSON.stringify(calls===1?reversed:corrected)});
+ }})).json();
+ assert.equal(calls,2);assert.deepEqual(b.proposal,corrected);assert.equal(JSON.stringify(save),before);
+ const old=resolve(restoreSave(save)!,reversed,0).world,next=resolve(restoreSave(save)!,b.proposal,0).world;
+ assert.deepEqual(next.things,old.things);assert.deepEqual(next.agreements,old.agreements);assert.equal(next.turn,old.turn);assert.equal(next.garyPermission,old.garyPermission);
+});
+test('an unrepaired or mechanically changed speaker rewrite cannot create an agreement',async()=>{
+ for(const second of [reversed,{...corrected,risk:'safe' as const}]){
+  journeyAiInternals.clearCache();let calls=0;
+  for(let i=0;i<2;i++){
+   const b=await(await handleJourney(request(),{env,authorize:async()=> 'allowed',fetchImpl:async()=>Response.json({status:'completed',output_text:JSON.stringify(++calls%2?reversed:second)})})).json();
+   assert.equal(b.proposal,null);assert.deepEqual(b.validationIssues,['speaker-role']);
+  }
+  assert.equal(calls,4);
+ }
+});
+test('speaker guard keeps player promises and genuine quoted instructions',()=>{
+ assert.equal(hasReversedKeyPromise(reversed),true);assert.equal(hasReversedKeyPromise(corrected),false);
+ assert.equal(hasReversedKeyPromise({...reversed,effects:[e({target:'player',text:'I promise to return your key.'})]}),false);
+ assert.equal(hasReversedKeyPromise({...reversed,effects:[e({target:'gary',text:'You can say: I promise to return your key.'})]}),false);
+ assert.equal(hasReversedKeyPromise({...reversed,effects:[e({target:'gary',text:'I’ll bring your key back before I leave.'})]}),true);
+ assert.equal(hasReversedKeyPromise({...reversed,agreements:['no-fire']}),false);
 });

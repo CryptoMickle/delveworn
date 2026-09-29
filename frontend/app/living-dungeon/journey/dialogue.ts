@@ -32,6 +32,15 @@ export function hasUnsupportedPassageClaim(world: World, proposal: Proposal): bo
 export const isConversation = (proposal: Proposal) => proposal.effects.length > 0
   && proposal.agreements.length === 0 && proposal.effects.every(effect => effect.kind === "say");
 
+/** This obligation is explicitly the player's promise to Gary. A Gary line
+ * promising to return "your key" reverses the known roles. Check new replies
+ * only; quoted instructions and historical dialogue remain untouched. */
+export function hasReversedKeyPromise(proposal: Proposal): boolean {
+  if (proposal.garyDecision !== "accepts-deal" || !proposal.agreements.includes("return-key")) return false;
+  return proposal.effects.some(e => e.kind === "say" && e.target === "gary" &&
+    (e.text.match(/[^.!?]+[.!?]?/g) ?? []).some(line => /^I(?:['’]ll|\s+(?:will|promise(?:\s+to)?))\b[^.!?]*\b(?:return|bring|give|hand)\b[^.!?]*\byour key\b/i.test(line.trim().replace(/^["“]+/, ""))));
+}
+
 // Catch obvious writing directions, not ordinary imperatives spoken to the player.
 // Keep this at the new-response boundary: historical saves must still replay exactly.
 export function hasDialogueDirection(proposal: Proposal): boolean {
@@ -49,7 +58,7 @@ export function repairDialogue(original: Proposal, rewritten: Proposal): Proposa
     garyDecision: p.garyDecision, agreements: p.agreements,
     effects: p.effects.map(e => e.kind === "say" && e.target !== "player" ? { ...e, text: "" } : e),
   });
-  if (mechanics(original) !== mechanics(rewritten) || hasDialogueDirection(rewritten)) return null;
+  if (mechanics(original) !== mechanics(rewritten) || hasDialogueDirection(rewritten) || hasReversedKeyPromise(rewritten)) return null;
   return { ...original, effects: original.effects.map((effect, i) => effect.kind === "say" && effect.target !== "player"
     ? { ...effect, text: rewritten.effects[i].text } : effect) };
 }
