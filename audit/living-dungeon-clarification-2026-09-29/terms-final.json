@@ -1,0 +1,258 @@
+{
+  "base": "https://delveworn.app",
+  "save": {
+    "version": 13,
+    "scenario": "journey-alcove-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "terms-6a0834e4-4678-40bb-a6c1-301e63281b1d",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "counteroffer",
+          "status": "ready",
+          "understanding": "You ask Gary’s terms without agreeing to anything.",
+          "assumption": "Gary is hungry and wants control of the post.",
+          "reason": "He can state a counteroffer, but nothing is agreed yet.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "What would you want in exchange for freeing Milo?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Bring me that cheese, and promise you’ll return my key before you leave this room. Then I’ll let Milo go and open the gate."
+            }
+          ]
+        },
+        "roll": 99,
+        "scene": {
+          "player": {
+            "left": 50.59852981726298,
+            "top": 64.04850386756655
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "You give Gary your cheese, promise to return his key before leaving, and borrow it to free Milo.",
+          "assumption": "Gary accepts the exact bargain he offered.",
+          "reason": "The key is a loan and must be returned before you travel out of this room.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key"
+          ],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "cheese",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "I promise to return your key before we leave this room."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "text": "I accept those terms. Lend me the key so I can free Milo.",
+      "status": 200,
+      "ms": 9435,
+      "reply": {
+        "revision": 1,
+        "runId": "terms-6a0834e4-4678-40bb-a6c1-301e63281b1d",
+        "requestId": "26357b58-3251-4794-998c-d8d68653d0c8",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "You give Gary your cheese, promise to return his key before leaving, and borrow it to free Milo.",
+          "assumption": "Gary accepts the exact bargain he offered.",
+          "reason": "The key is a loan and must be returned before you travel out of this room.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key"
+          ],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "cheese",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "I promise to return your key before we leave this room."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "You promise Gary: Return Gary’s key intact before leaving the Watch Room.",
+          "In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help.",
+          "Wrapped cheese → gary.",
+          "Iron key → your satchel.",
+          "Milo Wrongturn: no longer bound.",
+          "Exit gate: now open.",
+          "You: “I promise to return your key before we leave this room.”"
+        ],
+        "turn": 6,
+        "agreements": [
+          {
+            "id": "promise-2-return-key",
+            "condition": "return-key",
+            "status": "active",
+            "madeAt": 2,
+            "resolvedAt": null,
+            "borrowed": true
+          }
+        ],
+        "permission": true
+      }
+    }
+  ]
+}

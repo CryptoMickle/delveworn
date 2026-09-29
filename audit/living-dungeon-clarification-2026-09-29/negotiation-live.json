@@ -1,0 +1,116 @@
+{
+  "save": {
+    "version": 13,
+    "scenario": "journey-alcove-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "clarification-probe-b7157ba2-c9f9-48b7-9e9c-5efa5d5366e2",
+    "entries": []
+  },
+  "text": "Gary, what would you want in exchange for freeing Milo? I am asking about your terms, not accepting a deal yet.",
+  "status": 200,
+  "ms": 5721,
+  "reply": {
+    "revision": 0,
+    "runId": "clarification-probe-b7157ba2-c9f9-48b7-9e9c-5efa5d5366e2",
+    "requestId": "32542b4c-8911-4158-9ea7-8eed581e1541",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "counteroffer",
+      "status": "ready",
+      "understanding": "You ask Gary’s terms without accepting any deal.",
+      "assumption": "Gary wants control of his post and his key returned.",
+      "reason": "Gary can state a counteroffer, but no agreement is made yet.",
+      "risk": "uncertain",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "say",
+          "target": "player",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "What would you want in exchange for freeing Milo? I am asking about your terms, not accepting a deal yet."
+        },
+        {
+          "kind": "say",
+          "target": "gary",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "Borrow my key, free the gnome, and return the key before you leave this room. Give me your word not to bind me, and I’ll let you use the gate."
+        }
+      ]
+    },
+    "message": ""
+  },
+  "outcome": {
+    "success": true,
+    "changes": [
+      "You: “What would you want in exchange for freeing Milo? I am asking about your terms, not accepting a deal yet.”",
+      "Gary: “Borrow my key, free the gnome, and return the key before you leave this room. Give me your word not to bind me, and I’ll let you use the gate.”"
+    ],
+    "turn": 1,
+    "agreements": [],
+    "things": [
+      {
+        "id": "milo",
+        "name": "Milo Wrongturn",
+        "kind": "person",
+        "place": "gate",
+        "tags": [
+          "bound"
+        ],
+        "description": "A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion.",
+        "room": "party"
+      },
+      {
+        "id": "key",
+        "name": "Iron key",
+        "kind": "object",
+        "place": "gary",
+        "tags": [
+          "metal",
+          "portable",
+          "tool"
+        ],
+        "description": "Fits Milo's iron chain. Taking it from someone without consent is risky.",
+        "room": 0
+      },
+      {
+        "id": "door",
+        "name": "Exit gate",
+        "kind": "object",
+        "place": "gate",
+        "tags": [
+          "wooden"
+        ],
+        "description": "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.",
+        "room": 0
+      },
+      {
+        "id": "cheese",
+        "name": "Wrapped cheese",
+        "kind": "object",
+        "place": "player",
+        "tags": [
+          "edible",
+          "portable"
+        ],
+        "description": "Your lunch. Gary has missed his.",
+        "room": "party"
+      }
+    ]
+  }
+}

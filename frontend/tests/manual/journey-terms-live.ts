@@ -1,7 +1,10 @@
 /** Bounded authorized requests in a synthetic journey, or one resumed follow-up. Never opens browser saves. */
 import assert from 'node:assert/strict';
 import {hasReversedKeyPromise} from '../../app/living-dungeon/journey/dialogue';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {newExpandedSave} from '../../app/living-dungeon/journey/side-trip';
 import {checkProposal,resolve,restoreSave,type Proposal} from '../../app/living-dungeon/journey/engine';
 import {placementStep} from '../fixtures/object-placement';
@@ -16,7 +19,15 @@ async function main(){
  }
  async function ask(text:string,roll:number){
   if(last)await new Promise(r=>setTimeout(r,Math.max(0,12000-(Date.now()-last))));last=Date.now();
-  const response=await fetch(new URL('/api/living-dungeon/journey',base),{method:'POST',headers:{origin:new URL(base!).origin,'content-type':'application/json'},body:JSON.stringify({save,text,requestId:crypto.randomUUID(),conversation:{selected:'gary',turns:[]}}),signal:AbortSignal.timeout(30000)});
+  const body=JSON.stringify({save,text,requestId:crypto.randomUUID(),conversation:{selected:'gary',turns:[]}});let response:Response;
+  if(process.env.LIVING_USE_VERCEL_CLI==='true'){
+   const dir=mkdtempSync(join(tmpdir(),'terms-eval-'));
+   try{
+    const payload=join(dir,'body.json'),headers=join(dir,'headers.txt');writeFileSync(payload,body);
+    const raw=execFileSync('npx',['--yes','vercel@59.23.2','curl','/api/living-dungeon/journey','--deployment',base!,'--scope','crypto-mickle','--','--silent','--show-error','--max-time','30','--request','POST','--header',`Origin: ${new URL(base!).origin}`,'--header','Content-Type: application/json','--data-binary',`@${payload}`,'--dump-header',headers],{encoding:'utf8',timeout:40000,maxBuffer:2000000,stdio:['ignore','pipe','pipe']});
+    const status=Number([...readFileSync(headers,'utf8').matchAll(/^HTTP\/[^ ]+ (\d+)/gm)].at(-1)?.[1]);response=new Response(raw,{status});
+   }finally{rmSync(dir,{recursive:true,force:true});}
+  }else response=await fetch(new URL('/api/living-dungeon/journey',base),{method:'POST',headers:{origin:new URL(base!).origin,'content-type':'application/json'},body,signal:AbortSignal.timeout(30000)});
   const reply=await response.json();const record={text,status:response.status,ms:Date.now()-last,reply,outcome:null as unknown};records.push(record);
   const persist=()=>writeFileSync(output!,JSON.stringify({base,save,records},null,2));persist();
   assert.equal(response.status,200);assert.equal(reply.source,'ai');const proposal=reply.proposal as Proposal;assert.equal(proposal?.status,'ready');assert.equal(hasReversedKeyPromise(proposal),false,'Gary must not speak the player’s promise');

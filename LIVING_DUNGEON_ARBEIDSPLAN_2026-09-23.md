@@ -265,6 +265,14 @@ Publisert på delveworn.app med `d408143`, Vercel `dpl_4mMo2srhjJX4SxdHzrxFSjmEY
 
 Dette er en avgrenset robusthetsrettelse fra H etter brukerens «fortsett». Manuell fysisk iPhone/akustikk, VoiceOver og førstegangstestere gjenstår; ingen ny funksjonsønskeliste eller automatisk testløkke er opprettet.
 
+## Gjennomføring – avklaring, vilkår og avtalens omfang, tjueåttende pakke, 29. september
+
+Publisert på delveworn.app med `d013bc9` (inkluderer `34c1580` og `ff4e3ef`), Vercel `dpl_ESmpitq295i1M25Q9kHRCp4AjDHR`, bekreftet Ready. En mekanisk blokkert AI-tolkning blir en brukbar avklaring som beholder samtalen. Et rent spørsmål om Garys vilkår feiler ikke på terningkast og gir ingen avtale eller overføring. Nye nøkkelløfter kontrolleres for den observerte feilen der Gary sa spillerens replikk. En tydelig forespørsel om bare å låne nøkkelen utfører ikke senere redning eller portåpning; en uttrykkelig sammensatt beskjed kan fortsatt gjøre det.
+
+48 enhetstester, 38 ulike lokale nettleserkombinasjoner samlet, åtte avsluttende offentlige kontroller, typer, lint og produksjonsbygg består. Mobilutfall er visuelt kontrollert. Fem ekte AI-appforespørsler med syntetisk øvingsdata avdekket først talerfeilen og deretter for omfattende utførelse; den siste kandidatprøven består med korrekt lån, riktig replikk, Milo bundet og porten lukket. Disse funnene er beholdt som førbevis, ikke skjult av beståtte strukturelle tests. Nettleserprøvene simulerer modellsvaret; ingen ny faktisk taleprøve er kjørt. [Full rapport og kontrollbevis](audit/living-dungeon-clarification-2026-09-29/REPORT.md).
+
+Kontrollene er avgrenset til nye svar og de dokumenterte tilfellene. Historisk replay og brukerlagringer er bevart. Marin, modeller og kvoter er beholdt. Den faktiske iPhone-/akustikk- og førstegangskontrollen gjenstår.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -465,7 +473,7 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september ca. kl. 11:40 Europe/Oslo: gjenforsøkspakken er publisert og offentlig etterkontrollert.** Den tidligere engelskpakken og dens avgrensede ekte AI-sluttkontroller er fortsatt ferdige. Retry-pakken håndterer avbrudd, men fastslår ikke årsaken til dem. Sporadiske provider-feil må fortsatt undersøkes fra status-/kodediagnostikken. Ingen grunn til å repetere de beståtte automatiske tilfellene uten en ny endring eller et konkret funn.
+**29. september ca. kl. 12:17 Europe/Oslo: avklarings- og avtalepakken er publisert og offentlig etterkontrollert.** Den tidligere engelskpakken og retry-pakken er fortsatt ferdige. Ekte AI-kontroll av denne leveransen avdekket og førte til retting av feil taler og utførelse utover en nøkkellånsforespørsel; siste avgrensede kandidatprøve består. Sporadiske provider-feil er ikke bevist borte og må undersøkes fra status-/kodediagnostikken ved et nytt konkret funn. Ingen grunn til å repetere beståtte automatiske tilfeller uten en endring eller feil.
 
 1. Gjennomfør manuell engelsk prøve på fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
 2. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.
