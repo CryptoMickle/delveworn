@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   LivingRoomOverlay,
   ManeuverComposer,
@@ -129,19 +129,6 @@ const COPY = {
     fight: "Slåss som normalt i stedet",
   },
 } as const;
-
-function browserLocale(): ImprovisationLocale {
-  if (typeof navigator === "undefined") return "en";
-  return /^(nb|nn|no)(-|$)/iu.test(navigator.language) ? "no" : "en";
-}
-
-function subscribeToLocale(): () => void {
-  return () => undefined;
-}
-
-function serverLocale(): ImprovisationLocale {
-  return "en";
-}
 
 function localized(value: Readonly<Record<ImprovisationLocale, string>>, locale: ImprovisationLocale): string {
   return value[locale];
@@ -322,7 +309,7 @@ function roomPlanPath(compiled: CompiledPlan | null): readonly LivingRoomPlanPoi
 }
 
 export function useWitnessGateExperience(run: LivingDungeon | null, command: Command): WitnessGateExperience {
-  const locale = useSyncExternalStore(subscribeToLocale, browserLocale, serverLocale);
+  const locale: ImprovisationLocale = "en";
   const [shapeLoading, setShapeLoading] = useState(false);
   const [shapeError, setShapeError] = useState<string | null>(null);
   const [showShapeFallback, setShowShapeFallback] = useState(false);

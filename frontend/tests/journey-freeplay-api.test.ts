@@ -41,7 +41,7 @@ function followupRequest(text:string){
  const save=newExpandedSave();save.entries.push({proposal:npcReply,roll:0});
  return new Request(request().url,{method:'POST',headers:request().headers,body:JSON.stringify({save,text,requestId:'addressed-question'})});
 }
-for(const text of ['Ask Gary why he is guarding Milo.','Spør Gary hvorfor han vokter Milo.'])test(`a repeated addressed question stays a fresh NPC conversation: ${text}`,async()=>{
+for(const text of ['Ask Gary why he is guarding Milo.','Please ask Gary whether he is guarding Milo.'])test(`a repeated addressed question stays a fresh NPC conversation: ${text}`,async()=>{
  journeyAiInternals.clearCache();let calls=0;
  const r=await handleJourney(followupRequest(text),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
   const body=JSON.parse(String(init!.body)),context=JSON.parse(body.input[0].content[0].text);calls++;
@@ -61,7 +61,7 @@ test('a repeated wrong reply is rejected without caching or inventing NPC dialog
  }
  assert.equal(calls,4);
 });
-for(const text of ['What did Gary say?','Why is Gary guarding Milo?','Should I ask Gary why he is guarding Milo?','Spør Gary hvorfor han vokter Milo, men bare forklar meg først.','Ask Gary why he is guarding Milo. Actually just remind me.','Ask Kevin why he guards the stores.'])test(`advice, revisions and absent NPCs are not forced into conversation: ${text}`,async()=>{
+for(const text of ['What did Gary say?','Why is Gary guarding Milo?','Should I ask Gary why he is guarding Milo?','Ask Gary why he is guarding Milo, but just explain to me first.','Ask Gary why he is guarding Milo. Actually just remind me.','Ask Kevin why he guards the stores.'])test(`advice, revisions and absent NPCs are not forced into conversation: ${text}`,async()=>{
  journeyAiInternals.clearCache();let calls=0;
  const b=await(await handleJourney(followupRequest(text),{env,authorize:async()=> 'allowed',fetchImpl:async()=>{calls++;return reply(recalled);}})).json();
  assert.equal(calls,1);assert.deepEqual(b.proposal,recalled);

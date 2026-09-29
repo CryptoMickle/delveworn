@@ -24,7 +24,7 @@ async function mock(page:Page,plans:Proposal[]){let index=0;await page.route('**
 test('continue places and rings the already-built lure after archive packing and reload',async({page},info)=>{
  const before=await setup(page),item=before.things.find(t=>t.name==='Bell lure')!;
  await mock(page,[p([e({kind:'place',target:item.id,name:'near',materials:['door']}),e({kind:'trigger',target:item.id})],{risk:'uncertain'})]);
- await page.reload();await compose(page,'Fortsett.');await finishAction(page);await closePanel(page);
+ await page.reload();await compose(page,'Continue.');await finishAction(page);await closePanel(page);
  const w=await read(page);expect(w.turn).toBe(before.turn+2);expect(w.room).toBe(0);expect(w.lastSound?.source).toBe(item.id);expect(w.things.filter(t=>t.name==='Bell lure')).toHaveLength(1);
  await expect(scene(page).getByRole('button',{name:'Inspect Bell lure',exact:true})).toBeVisible();await scene(page).screenshot({path:info.outputPath('continued-lure.png')});
  const stored=await raw(page);await page.getByRole('button',{name:'Replay room action',exact:true}).click();await finishAction(page);expect(await raw(page)).toBe(stored);await checkSave(page);
@@ -32,15 +32,15 @@ test('continue places and rings the already-built lure after archive packing and
 test('a correction places only; a later short request triggers only the same item',async({page},info)=>{
  const before=await setup(page,2,20),item=before.things.find(t=>t.name==='Bell lure')!;
  await mock(page,[placePlan(item.id,['milo']),p([e({kind:'trigger',target:item.id})],{risk:'uncertain'})]);
- await compose(page,'Nei, sett den ved Milo først. Ikke ring den ennå.');await finishAction(page);await closePanel(page);
+ await compose(page,'No, put it near Milo first. Do not ring it yet.');await finishAction(page);await closePanel(page);
  const corrected=await read(page);expect(corrected.turn).toBe(before.turn+1);expect(corrected.lastSound).toBeNull();expect(corrected.things.find(t=>t.id===item.id)!.position).not.toEqual(item.position);
- await scene(page).screenshot({path:info.outputPath('corrected-position.png')});await page.reload();await compose(page,'Ring den.');await finishAction(page);await closePanel(page);
+ await scene(page).screenshot({path:info.outputPath('corrected-position.png')});await page.reload();await compose(page,'Ring it.');await finishAction(page);await closePanel(page);
  const w=await read(page);expect(w.turn).toBe(before.turn+2);expect(w.lastSound?.source).toBe(item.id);expect(w.things.filter(t=>t.name==='Bell lure')).toHaveLength(1);await checkSave(page);
 });
 for(const room of [0,2])test(`real AI follows the interrupted construction in room ${room+1}`,async({page},info)=>{
  test.skip(process.env.LIVING_DUNGEON_LIVE_AI!=='1'||!info.project.name.includes('iphone'),'Authorized isolated live AI test');test.setTimeout(180000);
  const before=await setup(page,room,room===0?50:20),item=before.things.find(t=>t.name==='Bell lure')!;
- const texts=room===0?['Fortsett.']:['Nei, sett den ved Milo først. Ikke ring den ennå.','Ring den.'];let sent=0;
+ const texts=room===0?['Continue.']:['No, put it near Milo first. Do not ring it yet.','Ring it.'];let sent=0;
  for(const [i,text] of texts.entries()){
   if(sent)await new Promise(r=>setTimeout(r,Math.max(0,12000-(Date.now()-sent))));
   const witnessBefore=room===2?roomLayout(await read(page)).pointFor('witness'):null;

@@ -61,7 +61,7 @@ test('dialogue that was never reached remains unattempted even when placed first
 for(const invalid of [false,true])test(`API ${invalid?'rejects client-invented continuation':'supplies grounded continuation after reload'}`,async()=>{
  journeyAiInternals.clearCache();const save=JSON.parse(JSON.stringify(compactSave(failed()))),id=restoreSave(save)!.things.find(t=>t.name==='Bell lure')!.id;let calls=0;
  const plan=p([e({kind:'place',target:id,name:'near',materials:['door']}),e({kind:'trigger',target:id})],{risk:'uncertain'});
- const req=new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Fortsett.',requestId:'attempt-memory-test',...(invalid?{continuation:{completed:[],remaining:['travel']}}:{})})});
+ const req=new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Continue.',requestId:'attempt-memory-test',...(invalid?{continuation:{completed:[],remaining:['travel']}}:{})})});
  const res=await handleJourney(req,{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed' as const,fetchImpl:async(_url,init)=>{
   calls++;const payload=JSON.parse(String(init!.body)),input=JSON.parse(payload.input[0].content[0].text);
   const a=input.world.history.recentAttempts.at(-1);assert.deepEqual(a.steps.map((s:{status:string})=>s.status),['completed','failed','not-attempted']);assert.equal(a.steps[2].actions[0].target,id);

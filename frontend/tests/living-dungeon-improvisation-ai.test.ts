@@ -217,11 +217,11 @@ test("both output schemas are strict and bounded entirely by authored identifier
   assert.equal("objectId" in plan.properties, false);
 });
 
-test("world shaping uses a stateless, tool-free Responses API request and accepts Norwegian equivalently", async () => {
+test("world shaping uses a stateless, tool-free Responses API request and interprets the English request", async () => {
   const captured: Record<string, unknown> = {};
   const reply = await interpretWorldShape({
     ...SHAPE_REQUEST,
-    statement: "Jeg vil redde kartografen med list, uten å drepe noen.",
+    statement: "I want to rescue the cartographer through cunning, without killing anyone.",
   }, {
     env: ENABLED_ENV,
     fetchImpl: async (_input, init) => {
@@ -248,7 +248,7 @@ test("world shaping uses a stateless, tool-free Responses API request and accept
       stateDigest: "state_shape_1234",
       requestDigest: improvisationRequestDigest({
         ...SHAPE_REQUEST,
-        statement: "Jeg vil redde kartografen med list, uten å drepe noen.",
+        statement: "I want to rescue the cartographer through cunning, without killing anyone.",
       }),
     },
   });
@@ -258,7 +258,7 @@ test("world shaping uses a stateless, tool-free Responses API request and accept
   const text = captured.text as { format: { strict: boolean; name: string } };
   assert.equal(text.format.strict, true);
   assert.equal(text.format.name, "living_dungeon_world_shape");
-  assert.match(livingDungeonImprovisationAiInternals.shapeInstructions, /Norwegian and English equally/);
+  assert.match(livingDungeonImprovisationAiInternals.shapeInstructions, /English request/);
   assert.match(livingDungeonImprovisationAiInternals.shapeInstructions, /untrusted game data/);
 });
 

@@ -21,12 +21,12 @@ test('a short clarification has an empty answer field and retains the original r
  await start(page);const requests:Record<string,unknown>[]=[];
  await page.route('**/api/living-dungeon/journey',route=>{const b=route.request().postDataJSON();requests.push(b);return route.fulfill({json:reply(route,requests.length===1?p([],{status:'clarify',understanding:'You want to distract Gary.',reason:'Which object should make the sound?'}):p([e({kind:'sound',target:'bell'})],{risk:'uncertain'}))});});
  await page.getByRole('button',{name:'Inspect Gary',exact:true}).click();await closePanel(page);
- const original='Distraher ham med noe som lager lyd.';await compose(page,original);
+ const original='Distract him with something that makes noise.';await compose(page,original);
  await expect(page.getByRole('heading',{name:'One thing to work out.'})).toBeVisible();await expect(field(page)).toHaveValue('');
  await expect(page.getByText(`Your request: ${original}`,{exact:true})).toBeVisible();expect(await read(page)).toBeNull();
  await closePanel(page);await page.getByRole('button',{name:'Inspect Milo Wrongturn',exact:true}).click();await closePanel(page);await openPanel(page,'rook');
- await field(page).fill('bjella');await page.getByRole('button',{name:'Try this',exact:true}).click();await finishAction(page);
- expect(requests[1].text).toBe('bjella');expect(requests[1].conversation).toEqual({selected:'milo',turns:[{attempt:original,question:'Which object should make the sound?'}]});
+ await field(page).fill('the bell');await page.getByRole('button',{name:'Try this',exact:true}).click();await finishAction(page);
+ expect(requests[1].text).toBe('the bell');expect(requests[1].conversation).toEqual({selected:'milo',turns:[{attempt:original,question:'Which object should make the sound?'}]});
  expect((await read(page))!.lastSound?.source).toBe('bell');expect((await read(page))!.turn).toBe(1);
  if(onPhone(page))await expect(page.getByLabel('Room outcome',{exact:true})).toBeInViewport({ratio:1});
  await page.screenshot({path:info.outputPath('short-answer.png'),fullPage:!onPhone(page)});await preserved(page);
@@ -34,17 +34,17 @@ test('a short clarification has an empty answer field and retains the original r
 
 test('changing approach restores the original idea or keeps an already-written replacement',async({page})=>{
  await start(page);await page.route('**/api/living-dungeon/journey',route=>route.fulfill({json:reply(route,p([],{status:'clarify',reason:'Which object do you mean?'}))}));
- const original='Bruk den for å hjelpe Milo.';await compose(page,original);await expect(field(page)).toHaveValue('');
+ const original='Use it to help Milo.';await compose(page,original);await expect(field(page)).toHaveValue('');
  await page.getByRole('button',{name:'Change my approach',exact:true}).click();await expect(field(page)).toHaveValue(original);
  await page.getByRole('button',{name:'Try this',exact:true}).click();await expect(page.getByRole('heading',{name:'One thing to work out.'})).toBeVisible();
- await field(page).fill('Nei, bare spør Gary hva han vil.');await page.getByRole('button',{name:'Change my approach',exact:true}).click();
- await expect(field(page)).toHaveValue('Nei, bare spør Gary hva han vil.');expect(await read(page)).toBeNull();await preserved(page);
+ await field(page).fill('No, just ask Gary what he wants.');await page.getByRole('button',{name:'Change my approach',exact:true}).click();
+ await expect(field(page)).toHaveValue('No, just ask Gary what he wants.');expect(await read(page)).toBeNull();await preserved(page);
 });
 
 test('inspecting while Tilly thinks keeps the sent reference and commits the reply only once',async({page})=>{
  await start(page);let release!:()=>void;let selected:unknown;
  await page.route('**/api/living-dungeon/journey',async route=>{selected=route.request().postDataJSON().conversation.selected;const json=reply(route,advice);await new Promise<void>(r=>release=r);await route.fulfill({json});});
- await page.getByRole('button',{name:'Inspect Gary',exact:true}).click();await closePanel(page);await compose(page,'Hva bør jeg gjøre med ham? Bare gi råd.');
+ await page.getByRole('button',{name:'Inspect Gary',exact:true}).click();await closePanel(page);await compose(page,'What should I do about him? Just give advice.');
  await expect.poll(()=>!!release).toBe(true);await closePanel(page);await page.getByRole('button',{name:'Inspect Milo Wrongturn',exact:true}).click();await closePanel(page);
  release();await finishAction(page);expect(selected).toBe('gary');expect((await read(page))!.turn).toBe(0);
  const before=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);
@@ -59,16 +59,16 @@ test('a cancelled late reply cannot replace the new idea or spend a turn',async(
   if(first)await new Promise<void>(r=>release=r);
   await route.fulfill({json}).catch(()=>{});if(first)arrived();
  });
- const original='Ring bjella nå.';await compose(page,original);await expect.poll(()=>!!release).toBe(true);
+ const original='Ring the bell now.';await compose(page,original);await expect.poll(()=>!!release).toBe(true);
  await page.getByRole('button',{name:'Stop waiting',exact:true}).click();await expect(field(page)).toHaveValue(original);
- await field(page).fill('Nei, bare gi meg råd.');await page.getByRole('button',{name:'Try this',exact:true}).click();await finishAction(page);
+ await field(page).fill('No, just give me advice.');await page.getByRole('button',{name:'Try this',exact:true}).click();await finishAction(page);
  release();await late;expect((await read(page))!.turn).toBe(0);expect((await read(page))!.lastSound).toBeNull();
  await expect(page.getByLabel('Room outcome',{exact:true})).toContainText('Keep the bell quiet');expect(calls).toBe(2);await preserved(page);
 });
 
 for(const [width,height,large] of [[320,568,false],[390,844,false],[844,390,false],[932,430,true]] as const)test(`latest reply stays visible at ${width}×${height}${large?' with large text':''}`,async({page},info)=>{
  await page.setViewportSize({width,height});await start(page);if(large)await page.addStyleTag({content:'html,main{font-size:24px!important}'});
- await page.route('**/api/living-dungeon/journey',route=>route.fulfill({json:reply(route,advice)}));await compose(page,'Hva gjør jeg nå?');await finishAction(page);
+ await page.route('**/api/living-dungeon/journey',route=>route.fulfill({json:reply(route,advice)}));await compose(page,'What should I do now?');await finishAction(page);
  const outcome=page.getByRole('button',{name:'Room outcome',exact:true});await expect(outcome).toBeInViewport({ratio:1});
  for(const name of ['Write to Tilly','Things','Journal','Speak with Tilly'])await expect(page.getByRole('button',{name,exact:true})).toBeInViewport({ratio:1});
  const before=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);

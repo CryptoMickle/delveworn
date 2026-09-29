@@ -13,7 +13,7 @@ test("a real rescue and its key survive 112 minor moves, archive packing and rel
   const save=rememberedRescue(),raw=JSON.stringify(save),full=readJourney(save)!;
   assert.ok(full);assert.deepEqual(readJourney(compactSave(save)),full);
   assert.deepEqual(full.world,restoreSave(save));assert.equal(JSON.stringify(save),raw);
-  const recalled=recall(full.memory,"Hvordan frigjorde vi Milo og hva skjedde med nøkkelen?");
+  const recalled=recall(full.memory,"How did we free Milo and what happened to the key?");
   assert.match(recalled.events.find(e=>e.kind==="rescue")!.text,/freed Milo.*key/i);
   assert.ok(recalled.events.some(e=>e.kind==="transfer"&&e.subjects.includes("gary")&&e.text.includes("your satchel")));
   assert.ok(recalled.events.some(e=>e.kind==="promise"&&e.text.includes("kept")));

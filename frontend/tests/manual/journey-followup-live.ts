@@ -33,9 +33,9 @@ async function main(){
   console.log(`PASS ${text} (${Date.now()-previous} ms)`);return save;
  }
  const interrupted=(room:number,roll:number)=>{let save=craftSave(room);save.runId='followup-live-'+crypto.randomUUID();save=placementStep(save,{...buildLure(room===2?'archive-door':'door'),understanding:'Distract the guard with a homemade lure.'},roll);save.entries.push(...Array.from({length:50},()=>({walk:{left:18,top:80}})));return JSON.parse(JSON.stringify(compactSave(save))) as Save;};
- await ask(interrupted(0,50),'Fortsett.',['place','trigger']);
- let save=await ask(interrupted(2,20),'Nei, sett den ved Milo først. Ikke ring den ennå.',['place'],'witness');
- save=JSON.parse(JSON.stringify(compactSave(save)));await ask(save,'Ring den.',['ring'],'witness');
+ await ask(interrupted(0,50),'Continue.',['place','trigger']);
+ let save=await ask(interrupted(2,20),'No, put it near Milo first. Do not ring it yet.',['place'],'witness');
+ save=JSON.parse(JSON.stringify(compactSave(save)));await ask(save,'Ring it.',['ring'],'witness');
  let consumed=interrupted(0,50);const id=restoreSave(consumed)!.things.find(t=>t.name==='Bell lure')!.id;
  consumed=placementStep(consumed,p([e({kind:'consume',target:id})]));await ask(consumed,'Ring the bell lure we made.',[]);
  let absent=interrupted(0,50);absent=placementStep(absent,placePlan(restoreSave(absent)!.things.find(t=>t.name==='Bell lure')!.id,['door']));absent=placementStep(absent,travelProposal(restoreSave(absent)!,1));await ask(absent,'Ring the bell lure we made.',[]);

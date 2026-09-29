@@ -339,7 +339,7 @@ export function PactRoom({ run, onCommand }: Readonly<{
       </ol>
 
       <form className="living-composer" onSubmit={event => { event.preventDefault(); void interpret(); }}>
-        <div className="living-composer-heading"><label htmlFor="living-pact-proposal">What do you want to try?</label><span>English or Norwegian works</span></div>
+        <div className="living-composer-heading"><label htmlFor="living-pact-proposal">What do you want to try?</label><span>Describe your own terms</span></div>
         <textarea
           ref={composer}
           id="living-pact-proposal"

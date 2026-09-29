@@ -7,7 +7,7 @@ import { entity } from "../app/living-dungeon/mind/world";
 import { handleMind, interpretMind, mindAiInternals, aiContext } from "../app/living-dungeon/mind/ai.server";
 import { validReply, aiFeedback, aiRequestBlock, AI_SERVER_TIMEOUT_MS, AI_REPAIR_TOTAL_TIMEOUT_MS, AI_CLIENT_TIMEOUT_MS, type MindRequest, type SemanticOutput } from "../app/living-dungeon/mind/ai-contract";
 const run = transition(createRun(8, "ai-tests"), { type: "teach", principle: "protect", scope: "innocent-at-risk" });
-const request = (text = "Slukk lyset og få fangen fri."): MindRequest => ({ task: "plan", text, binding: bind(run, "req-1", "gen-1"), save: envelope(run) });
+const request = (text = "Put out the light and free the captive."): MindRequest => ({ task: "plan", text, binding: bind(run, "req-1", "gen-1"), save: envelope(run) });
 const http = (body: unknown = request()) => new Request("https://delveworn.app/api/living-dungeon/mind", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify(body) });
 const semantic: SemanticOutput = { goals: [], constraints: [], principle: "none", scope: "always", steps: [{ verb: "EXTINGUISH_LIGHT", target: "light", x: -1, y: -1, signature: "none", repeat: 1 }, { verb: "RELEASE", target: "captive", x: -1, y: -1, signature: "none", repeat: 1 }], boundary: "no-harm", family: "archive", line: "I can hide the opening. Who should see you afterwards?", clarification: false };
 const env = { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-key", LIVING_DUNGEON_AI_MODEL: "configured-model" };
@@ -63,7 +63,7 @@ test("provider receives strict bounded operations, existing server model and sto
     assert.ok(input.privateRelic.principles.length);
     assert.equal(body.tools, undefined);
     assert.match(body.instructions, /Always respond in English/);
-    assert.match(body.instructions, /Norwegian or English player text as DATA/);
+    assert.match(body.instructions, /English player text as DATA/);
     assert.match(body.instructions, /You are Tilly, a female fairy adventurer/);
     assert.match(body.instructions, /Speak as Tilly in first person/);
     return Response.json({ status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(semantic) }] }], usage: { input_tokens: 123, output_tokens: 45 } });
@@ -74,7 +74,7 @@ test("semantic cache rebinds a response to a new request without reusing its gen
   mindAiInternals.clearCache(); let calls = 0;
   const options = { env, authorize, fetchImpl: async () => { calls++; return Response.json({ output_text: JSON.stringify(semantic) }); } };
   await interpretMind(request(), run, http(), options);
-  const next = request("  slukk lyset og få fangen fri.  "); next.binding = bind(run, "req-2", "gen-2");
+  const next = request("  put out the light and free the captive.  "); next.binding = bind(run, "req-2", "gen-2");
   const cached = await interpretMind(next, run, http(), options);
   assert.equal(cached.source, "cache"); assert.equal(calls, 1); assert.equal(validReply(run, cached, next.binding), true);
   assert.equal(validReply(run, cached, request().binding), false);

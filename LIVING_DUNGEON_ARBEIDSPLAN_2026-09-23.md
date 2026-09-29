@@ -2,6 +2,10 @@
 
 Dato: 23. september 2026. Vurdert kildekode: `2db9e13`, med siste spillendring `10db935`. Offentlig spill og separate øvingsrunder er kontrollert samme dag. Dette dokumentet prioriterer videre arbeid etter den tidligere leverte 20-punktslisten; det er ikke en ny liste over de samme, allerede rettede feilene.
 
+## Gjeldende språkavgrensning – 29. september
+
+Brukerens presisering: **Spillet er på engelsk og trenger ikke norskstøtte.** All ny spillertekst, AI-dialog, avklaring, gjenstandsnavn, eksempler og videre spilltester skal bruke engelsk. Norske utviklingsrapporter til brukeren er fortsatt greit. Historiske norske testbevis og frosne lagringsmotorer beholdes; de er ikke krav om videre norskstøtte. Ikke utvid oversettelse eller flerspråklig funksjonalitet. Nettleserens språk skal ikke endre spillspråket.
+
 ## Gjennomføring – første pakke, 23. september
 
 Første utviklingspakke er implementert i `46cb999`: samtaleråd hentes fra journalen etter reload, minneadministrasjon bevarer utkast, inspeksjon avbryter ikke sendte stemmehandlinger, journalen valideres før overskriving, og avbrudd omfatter autorisering og provider. Pause/fartsbytte og synlig nytt lydforsøk er også rettet. Publiseringsstatus og kontrollbevis står i [leveranserapporten](audit/living-dungeon-continuity-2026-09-23/REPORT.md).
