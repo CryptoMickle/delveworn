@@ -273,6 +273,14 @@ Publisert på delveworn.app med `d013bc9` (inkluderer `34c1580` og `ff4e3ef`), V
 
 Kontrollene er avgrenset til nye svar og de dokumenterte tilfellene. Historisk replay og brukerlagringer er bevart. Marin, modeller og kvoter er beholdt. Den faktiske iPhone-/akustikk- og førstegangskontrollen gjenstår.
 
+## Gjennomføring – avreise og synlige løftebrudd, tjueniende pakke, 29. september
+
+Publisert på delveworn.app med `24f5550`, Vercel `dpl_9P5Cf7kuWXmZpWcn7QSG5yn7EXRG`, bekreftet Ready. Reisepanelet viser et konkret forestående løftebrudd ved riktig knapp: Garys lånte nøkkel ved avreise fra første rom, og for eksempel Kevins utstyrslån ved flukt. Beregningen bruker eksisterende spillmotor og viser ingen falsk gjeld etter retur, gave eller frigitt løfte. Reisen utføres fortsatt med ett trykk.
+
+Hver utgang har sin egen hindringstekst, så sidegangen og arkivrampen ikke blandes sammen. På mobil er romoversikten flyttet til valgfri «Route overview» under handlingene. Konsekvensen og knappen er synlige uten skrolling i den kontrollerte lille mobilvisningen.
+
+45 enhetstester, 32 ulike lokale nettleserkombinasjoner samlet, ti offentlige etterkontroller, TypeScript, ESLint og produksjonsbygg består. Mobilbildene er visuelt kontrollert. Ingen ekte AI- eller talekall i denne pakken. [Rapport med kontrollbevis og rettede testoppsettfeil](audit/living-dungeon-departure-2026-09-29/REPORT.md). Spillregler, historiske lagringer, Marin og kvoter er uendret. Den manuelle iPhone-/akustikk- og førstegangskontrollen gjenstår.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -473,7 +481,7 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september ca. kl. 12:17 Europe/Oslo: avklarings- og avtalepakken er publisert og offentlig etterkontrollert.** Den tidligere engelskpakken og retry-pakken er fortsatt ferdige. Ekte AI-kontroll av denne leveransen avdekket og førte til retting av feil taler og utførelse utover en nøkkellånsforespørsel; siste avgrensede kandidatprøve består. Sporadiske provider-feil er ikke bevist borte og må undersøkes fra status-/kodediagnostikken ved et nytt konkret funn. Ingen grunn til å repetere beståtte automatiske tilfeller uten en endring eller feil.
+**29. september ca. kl. 13:39 Europe/Oslo: avreisepakken er publisert og offentlig etterkontrollert.** Engelsk-, retry- og avtalepakkene er fortsatt ferdige. Etter brukerens nye «fortsett» er avreise fra nøkkellånet og løftenes frister gjennomgått: forestående løftebrudd og hindringer vises ved riktig knapp, og mobilpanelet prioriterer reisevalgene. De avgrensede automatiske sluttkontrollene består. Sporadiske provider-feil er fortsatt ikke bevist borte; denne pakken endrer ikke AI eller tale. Ingen grunn til å repetere beståtte tilfeller uten en ny endring eller konkret feil.
 
 1. Gjennomfør manuell engelsk prøve på fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
 2. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.
