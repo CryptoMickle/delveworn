@@ -1,0 +1,89 @@
+[
+  {
+    "text": "Kevin, actually I don't need the hammer. Take it back, and lend me your supply key instead. I'll return that after visiting the alcove.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Return Kevin’s hammer, then borrow his supply key with a promise to bring it back after the alcove.",
+      "assumption": "Kevin is within reach and willing to take back his hammer and lend the key.",
+      "reason": "You return the hammer first, then take the key as a loan.",
+      "risk": "uncertain",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "move",
+          "target": "hammer",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "kevin",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "promise",
+          "target": "kevin",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "supply-key"
+          ],
+          "name": "return-item",
+          "traits": [],
+          "text": "I will return your supply key after visiting the alcove."
+        },
+        {
+          "kind": "move",
+          "target": "supply-key",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "target": "kevin",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "Fair enough. Bring it back intact when you’re done in the alcove."
+        }
+      ]
+    }
+  },
+  {
+    "text": "Actually, may I keep this one as a gift instead? Leave everything else as it is.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Ask Kevin to give you the supply key permanently instead of lending it.",
+      "assumption": "Kevin may agree, releasing your promise to return the key.",
+      "reason": "The key remains Kevin’s until he accepts it as a gift.",
+      "risk": "uncertain",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "agreement",
+          "target": "kevin",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "supply-key"
+          ],
+          "name": "gift",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  }
+]
