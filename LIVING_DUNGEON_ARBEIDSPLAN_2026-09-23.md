@@ -325,6 +325,16 @@ Et nytt ekte engelsk AI-forløp returnerte Kevins hammer, lånte forsyningsnøkk
 
 Bevis: [kontrollrapport](audit/living-dungeon-ownership-followup-2026-09-29/REPORT.md). Første av de tre avgrensede videre forløpene er ferdig. Materialgjenbruk/Milo og Witness/Echo gjenstår; automatisk oppfølging fortsetter.
 
+## Sluttkontroll – materialgjenbruk og selektiv rapportering, 29. september
+
+**Kontrollert på publisert `a70f583`**, fortsatt deployment `dpl_4khtMwqhC6HAt37h91rQnYVZUyfE`. De to siste av de tre avgrensede forløpene er gjennomført. Ingen ny feil i spillkoden ble påvist; denne leveransen legger til varige regresjonstester og kontrollbevis, uten en ny runtime-publisering.
+
+To ekte engelske AI-forespørsler avsluttet Milos portstøtte, gjenbrukte samme tau som bjellesnor og ombestemte seg til løsnet tau og en faktisk henteoppgave. Nettleserkontrollen stoppet Milo etter opphenting, flyttet spilleren gratis og lastet på nytt. Bjellen ble hos Milo; en ny beskjed førte til fysisk overlevering på riktig avstand. Replay dupliserte ingenting. [Materialrapport](audit/living-dungeon-material-reuse-2026-09-29/REPORT.md).
+
+To andre ekte forespørsler stoppet skjermrapporten før levering og lot senere Tilly forklare Echos faktiske kunnskap. Gjenåpning av kanalen vekket ikke den stoppede rapporten; en ny brannrapport ble levert og ga bare «Smoke-proof». Tilly skilte korrekt mellom de to rapportene og foreslo en tau-/bjelleavledning uten å handle. Journal, mottiltak, turkostnad og reload stemte. [Rapporteringskontroll](audit/living-dungeon-selective-reports-2026-09-29/REPORT.md).
+
+**Bevis:** Fire unike offentlige Chromium/WebKit-kontroller for de to forløpene, visuelt kontrollerte mobilbilder, TypeScript, ESLint og diff-kontroll. Suksesskast og gjentatte nettlesersvar er deterministiske. De fire nye betalte AI-kallene er dokumentert separat; ingen nye modellkall brukes ved gjentatt nettleserkontroll. Samlet budsjett for alle tre forløp: **6 av 6 primærforespørsler brukt**, ingen ekstra reparasjonsprøver eller talekall. Brukerens lagringer, historiske regler, Marin, modeller og kvoter er beholdt.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -525,14 +535,14 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september kl. 21:30: pakke 33 er publisert og offentlig etterkontrollert.** Brukerens nye «Fortsett. Ikke stopp» gir en videre, avgrenset gjennomgang av fri spilling. Tidligere ferdigmeldte pakker skal ikke gjentas eller gamle norske testpunkter prioriteres. Spillet, nye forespørsler, dialoger og tester er på engelsk; rapporter kan være norske.
+**29. september: de tre avgrensede videre forløpene er ferdig kontrollert.** Seneste publiserte spillendring er fortsatt pakke 33, `a70f583`. Gjennomgangen utvides ikke til nye oppgaver. Spillet, forespørslene, dialogen og regresjonstestene er på engelsk.
 
-1. **Ferdig – avtaler og ombestemmelse:** Ekte engelsk returnert hammer → nytt nøkkellån → ombestemmelse til gave er kontrollert med faktiske eiere og løfter, romskifte, retur og reload. Motstridende nøkkelbeskrivelse er rettet og publisert i pakke 33. Ikke gjenta dette forløpet uten ny relevant feil.
-2. **Neste – gjenbruk og Milos hjelp:** Følg et faktisk materiale fra bruk til frigjøring og ny bruk, med Milo, avbrudd og ny beskjed. Kontroller at samme ting ikke dobbeltbrukes, og at tilgjengelighet, posisjon og synlig utfall stemmer.
-3. **Witness til Echo:** Gjennomfør et nytt forløp med konkret rapport underveis, stengt/åpnet conduit og senere strategi hos Echo. Bare faktisk leverte opplysninger skal påvirke hva Echo vet og hvordan tidligere taktikk møtes.
+1. **Ferdig – avtaler og ombestemmelse:** Returnert hammer → nytt nøkkellån → bare nøkkelen endres til gave. Eiere, løfter, forsyningsnisje, retur og reload er kontrollert. Motstridende nøkkelbeskrivelse er rettet og publisert i pakke 33.
+2. **Ferdig – gjenbruk og Milos hjelp:** Faktisk portstøtte → samme tau til bjelle → løsnet tau → Milo henter bjellen → stopp etter opphenting → reload → ny ordre og fysisk overlevering. Ingen dobbeltbruk eller skjult fullføring.
+3. **Ferdig – Witness til Echo:** Skjermrapport stoppet før levering → kanal gjenåpnet → ny brannrapport faktisk levert → Echo kjenner bare brannen → Tilly forklarer og foreslår ny metode uten handling eller turkostnad.
 
-Bruk passende deterministiske regresjoner og visuell kontroll; begrens første ekte AI-prøve til høyst seks primærforespørsler samlet over disse forløpene. **2 av 6 primærforespørsler er brukt i pakke 33; 4 gjenstår for punkt 2–3.** Ingen ekstra feilreparasjonskall eller talekall er brukt. Ekstra forespørsler skal bare gjenskape eller kontrollere en dokumentert feil, og telles i rapporten. Ingen taleprøver trengs uten endring eller konkret mistanke i talekjeden. Behold Marin, modeller og kvoter.
+**AI-prøvebudsjett: 6/6 primærforespørsler brukt**, fordelt 2 + 2 + 2. Ingen ekstra feilreparasjonskall, STT eller TTS. Behold Marin, modeller og kvoter. Ikke start nye betalte prøver uten et konkret kontrollbehov.
 
-Oppdater denne listen med faktisk fremdrift etter hver leveranse. Publiser bare ferdig kontrollerte endringer, bevar alle brukerlagringer og stopp ikke mellom pakkene for å vente på et nytt «fortsett». Eksisterende heartbeat `living-dungeon-nattutvikling-til-08-35` er bekreftet **ACTIVE**, med oppfølging hvert 20. minutt. Når de tre forløpene og eventuelle påviste feil er ferdig behandlet, avsluttes denne gjennomgangen fremfor å utvide den til en endeløs ønskeliste.
+Automatisk oppfølging `living-dungeon-nattutvikling-til-08-35` er bekreftet **PAUSED** i appen etter ferdig dokumentasjons- og skjermbildekontroll. Ingen ny utviklingsoppgave er nødvendig for å fullføre denne avgrensede bestillingen.
 
-Fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver, samt fem førstegangstestere, er fortsatt **uutført**. Dette kan ikke erstattes av automatiske tester, og ingen invitasjoner er sendt.
+**Gjenstår manuelt:** Fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver, samt fem førstegangstestere, er fortsatt **uutført**. Dette krever faktisk utstyr/mennesker og kan ikke erstattes av automatiske tester. Ingen invitasjoner er sendt. Tidligere historiske restpunkter skal ikke starte på nytt uten at senere ferdigmeldinger leses først.

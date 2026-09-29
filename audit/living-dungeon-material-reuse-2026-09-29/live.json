@@ -1,0 +1,865 @@
+{
+  "base": "https://delveworn.app",
+  "initial": {
+    "version": 11,
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "reuse-8b6295b5-f45f-4d09-9489-f598c97f5578",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "bold",
+          "effects": [
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "bold",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Ask Milo to hold the gate open with this material.",
+          "assumption": "He must reach the gate first. Open it normally; Milo does not grant passage or fix broken routes.",
+          "reason": "",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "help",
+              "target": "milo",
+              "name": "hold",
+              "materials": [
+                "rope",
+                "door"
+              ],
+              "place": "gate",
+              "tag": "quiet",
+              "enabled": false,
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 48.162674857624154,
+            "top": 74.31112107348724
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 65.33058603217762,
+            "top": 66.20090737280205
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 82.4984972067311,
+            "top": 58.09069367211684
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 88,
+            "top": 55.49175412293853
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "bold",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 77.83732514237585,
+            "top": 45.311121073487236
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 88,
+            "top": 55.49175412293853
+          }
+        }
+      }
+    ]
+  },
+  "save": {
+    "version": 11,
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "reuse-8b6295b5-f45f-4d09-9489-f598c97f5578",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "bold",
+          "effects": [
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "bold",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Ask Milo to hold the gate open with this material.",
+          "assumption": "He must reach the gate first. Open it normally; Milo does not grant passage or fix broken routes.",
+          "reason": "",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "help",
+              "target": "milo",
+              "name": "hold",
+              "materials": [
+                "rope",
+                "door"
+              ],
+              "place": "gate",
+              "tag": "quiet",
+              "enabled": false,
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 48.162674857624154,
+            "top": 74.31112107348724
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 65.33058603217762,
+            "top": 66.20090737280205
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 82.4984972067311,
+            "top": 58.09069367211684
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "wait",
+              "target": "",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 88,
+            "top": 55.49175412293853
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "bold",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 77.83732514237585,
+            "top": 45.311121073487236
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 88,
+            "top": 55.49175412293853
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Milo releases the gate, hands over the rope, and you tie it to the bell as a pull cord without ringing it.",
+          "assumption": "Gary may close the gate once Milo stops holding it.",
+          "reason": "The bell will be tethered but silent.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "help",
+              "target": "milo",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "cancel",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "rope",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "connect",
+              "target": "bell",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "rope"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58,
+            "top": 40.696893571751716
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 88,
+            "top": 55.49175412293853
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Untie the rope from the bell, keep the rope, and send Milo to fetch the bell without ringing it.",
+          "assumption": "Milo will begin fetching the bell; it will arrive only after he completes the errand.",
+          "reason": "The rope is detached and Milo is assigned the bell.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "detach",
+              "target": "rope",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "help",
+              "target": "milo",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [
+                "bell"
+              ],
+              "name": "bring",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58,
+            "top": 40.696893571751716
+          },
+          "gary": {
+            "left": 88,
+            "top": 22.50824587706147
+          },
+          "milo": {
+            "left": 71.85748678077313,
+            "top": 43.55229164450265
+          }
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "text": "Stop Milo holding the gate, then tie the very same rope to the bell as a pull cord. Don't ring it yet.",
+      "status": 200,
+      "ms": 11819,
+      "reply": {
+        "revision": 9,
+        "runId": "reuse-8b6295b5-f45f-4d09-9489-f598c97f5578",
+        "requestId": "ca0e1777-a6c2-4cf7-acf3-b8142fed8cdc",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Milo releases the gate, hands over the rope, and you tie it to the bell as a pull cord without ringing it.",
+          "assumption": "Gary may close the gate once Milo stops holding it.",
+          "reason": "The bell will be tethered but silent.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "help",
+              "target": "milo",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "cancel",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "rope",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "connect",
+              "target": "bell",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "rope"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Milo lets go and stops his holding task. Milo keeps Coil of rope with him.",
+          "Gary shuts the unbraced gate. Permission, a distraction or a sturdy support would keep it open.",
+          "Coil of rope → your satchel.",
+          "Coil of rope is tied to Brass bell. You can trigger its sound from elsewhere in this room."
+        ]
+      }
+    },
+    {
+      "text": "Actually, untie it again and have Milo bring me the bell instead. Leave the rope with me, and don't ring anything.",
+      "status": 200,
+      "ms": 7968,
+      "reply": {
+        "revision": 12,
+        "runId": "reuse-8b6295b5-f45f-4d09-9489-f598c97f5578",
+        "requestId": "98d56f2c-259a-48a1-b7c4-3d0222a5b5aa",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Untie the rope from the bell, keep the rope, and send Milo to fetch the bell without ringing it.",
+          "assumption": "Milo will begin fetching the bell; it will arrive only after he completes the errand.",
+          "reason": "The rope is detached and Milo is assigned the bell.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "detach",
+              "target": "rope",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "help",
+              "target": "milo",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [
+                "bell"
+              ],
+              "name": "bring",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "The material is released from its current use.",
+          "You keep Coil of rope in your satchel after removing it.",
+          "Milo agrees to bring you Brass bell. He moves after each action until he delivers it or you stop him.",
+          "Milo is going to fetch Brass bell."
+        ]
+      }
+    }
+  ]
+}

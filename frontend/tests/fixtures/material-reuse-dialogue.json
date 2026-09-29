@@ -1,0 +1,89 @@
+[
+  {
+    "text": "Stop Milo holding the gate, then tie the very same rope to the bell as a pull cord. Don't ring it yet.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Milo releases the gate, hands over the rope, and you tie it to the bell as a pull cord without ringing it.",
+      "assumption": "Gary may close the gate once Milo stops holding it.",
+      "reason": "The bell will be tethered but silent.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "help",
+          "target": "milo",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [],
+          "name": "cancel",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "move",
+          "target": "rope",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "connect",
+          "target": "bell",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "rope"
+          ],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "text": "Actually, untie it again and have Milo bring me the bell instead. Leave the rope with me, and don't ring anything.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Untie the rope from the bell, keep the rope, and send Milo to fetch the bell without ringing it.",
+      "assumption": "Milo will begin fetching the bell; it will arrive only after he completes the errand.",
+      "reason": "The rope is detached and Milo is assigned the bell.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "detach",
+          "target": "rope",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "help",
+          "target": "milo",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [
+            "bell"
+          ],
+          "name": "bring",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  }
+]

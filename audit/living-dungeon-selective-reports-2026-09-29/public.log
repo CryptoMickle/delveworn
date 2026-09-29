@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:92370) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-selective-reports.spec.ts:12:5 › a stopped screen report stays stopped after reopening, and Echo learns only the later delivered fire (41.8s)
+(node:92496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-selective-reports.spec.ts:12:5 › a stopped screen report stays stopped after reopening, and Echo learns only the later delivered fire (50.5s)
+
+  2 passed (1.6m)

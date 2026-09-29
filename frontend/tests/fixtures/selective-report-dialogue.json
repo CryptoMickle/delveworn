@@ -1,0 +1,52 @@
+[
+  {
+    "text": "Shut that conduit before the Witness sends the report about our screen. Don't touch the Witness.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Close the report conduit’s shutter before the Witness can deliver the screen report.",
+      "assumption": "The conduit is reachable, and closing its shutter stops the pending report without confronting the Witness.",
+      "reason": "You move to the conduit and shut it.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "tag",
+          "target": "conduit",
+          "tag": "open",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "text": "Tilly, did Echo receive the report about our screen, or only the fire? Explain what he actually knows and suggest a different approach. Don't act.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You want to know exactly what Echo learned, plus another way past him, without acting.",
+      "assumption": "The stopped construction report never reached Echo.",
+      "reason": "Echo knows only about the Archive fire. Try a rope-and-bell lure placed away from the gate, then draw Echo aside before opening it.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "reflect",
+          "target": "player",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "Echo received only the fire report; the screen report was stopped. A rope-and-bell lure away from the gate could draw him aside."
+        }
+      ]
+    }
+  }
+]

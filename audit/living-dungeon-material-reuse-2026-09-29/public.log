@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:90493) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-material-reuse.spec.ts:13:5 › reuse one rope, change Milo’s task, stop after pickup, then resume the actual handover (14.7s)
+(node:90515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-material-reuse.spec.ts:13:5 › reuse one rope, change Milo’s task, stop after pickup, then resume the actual handover (14.3s)
+
+  2 passed (30.4s)
