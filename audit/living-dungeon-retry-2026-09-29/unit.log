@@ -1,0 +1,41 @@
+✔ saved advice survives walking, note edits, compaction and reload without changing outcomes (710.247375ms)
+✔ an intervening attempt is not represented as a successful outcome or more advice (5.480167ms)
+✔ save commit accepts the exact journal boundary and rejects overflow without mutating it (7306.338583ms)
+✔ save commit rejects invalid and oversized representations before persistence (4.804167ms)
+✔ idea: a late provider response is discarded and its stream closed (52.301875ms)
+✔ idea: deadline cancels a stalled provider body (41.450167ms)
+✔ idea: authorization belongs to the timeout and late permission cannot start a provider (35.58475ms)
+✔ idea: cancellation during authorization returns immediately and prevents later work (12.210375ms)
+✔ idea: an already cancelled request never starts authorization (2.152ms)
+✔ transcription: a late provider response is discarded and its stream closed (54.253667ms)
+✔ transcription: deadline cancels a stalled provider body (43.538708ms)
+✔ transcription: authorization belongs to the timeout and late permission cannot start a provider (38.119417ms)
+✔ transcription: cancellation during authorization returns immediately and prevents later work (11.778167ms)
+✔ transcription: an already cancelled request never starts authorization (0.809958ms)
+✔ a doomed split exchange is repaired before the player gives anything away (1098.198292ms)
+✔ a second doomed interpretation is not executed or cached (1752.762041ms)
+✔ actual advice stays free, is saved as an answer, and a cache hit has no provider timing (17.2155ms)
+✔ a repeated addressed question stays a fresh NPC conversation: Ask Gary why he is guarding Milo. (125.820667ms)
+✔ a repeated addressed question stays a fresh NPC conversation: Please ask Gary whether he is guarding Milo. (131.651125ms)
+✔ a repeated wrong reply is rejected without caching or inventing NPC dialogue (119.953875ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: What did Gary say? (50.906625ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Why is Gary guarding Milo? (53.293958ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Should I ask Gary why he is guarding Milo? (47.961917ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Gary why he is guarding Milo, but just explain to me first. (50.996208ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Gary why he is guarding Milo. Actually just remind me. (72.319666ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Kevin why he guards the stores. (66.476709ms)
+✔ provider rate_limit_exceeded stays unavailable, uncached and does not trigger automatic retries (100.093917ms)
+✔ provider credit_balance_exhausted stays unavailable, uncached and does not trigger automatic retries (44.511083ms)
+✔ provider project_spend_limit_exceeded stays unavailable, uncached and does not trigger automatic retries (31.769ms)
+✔ provider server_is_overloaded stays unavailable, uncached and does not trigger automatic retries (30.929416ms)
+✔ unknown provider text and invalid retry headers cannot escape in diagnostics (18.133625ms)
+✔ an unreadable provider error still reports only its status (18.661958ms)
+✔ a provider failure during structural repair is classified as provider, not the earlier schema failure (17.974042ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8662.231167

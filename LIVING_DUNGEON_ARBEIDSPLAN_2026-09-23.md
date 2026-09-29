@@ -257,6 +257,14 @@ To provider-feil inntraff underveis selv om kreditten var tilgjengelig. `344c276
 
 **Aktiv produksjon:** `dpl_C7tRHt4hafzKoZ1LR9hFthJZoH6o`, kilde `344c276`, bekreftet Ready på delveworn.app. Totalt 17 ekte AI-app-forespørsler i denne runden, 15 gyldige AI-svar og to provider-feil; ingen ny ekte taleprøve. [Full publiseringsrapport](audit/living-dungeon-english-2026-09-29/RELEASE.md) skiller første feil fra siste beståtte forløp. Marin, modeller, kvoter, konto og faktiske lagringer er beholdt.
 
+## Gjennomføring – gjenforsøk etter API-avbrudd, tjuesjuende pakke, 29. september
+
+Publisert på delveworn.app med `d408143`, Vercel `dpl_4mMo2srhjJX4SxdHzrxFSjmEYpz8`, bekreftet Ready. «Retry this idea» gjenbruker mottatt tekst, opprinnelig person/gjenstand og uavklart samtale. Et talt forsøk trenger ikke nytt opptak eller ny transkripsjon. Feil vises som manglende svar, ikke som en misforståelse eller et fiktivt Tilly-svar. Retry-knappen ligger øverst i en kompakt mobilvisning; portrettet bruker et retry-symbol. Numerisk Retry-After gir synlig nedtelling. Redigering eller en faktisk verdensendring opphever det gamle gjenforsøket; avbrutte svar kan ikke utføre handlingen senere.
+
+33 enhetstester, 36 ulike lokale nettleserkombinasjoner samlet og 14 offentlige etterkontroller består. Den endelige retry-visningen er kontrollert etter mobiljusteringene. TypeScript, ESLint og Vercel-produksjonsbygg består. Alle nye feil-, AI-, tale- og transkripsjonsprøver er simulerte; denne pakken bruker ingen betalte API-kall og bekrefter ikke årsaken til de tidligere provider-avbruddene. Marin, modeller, kvoter og alle lagringsversjoner beholdes. Kladder beholdes i den åpne siden, ikke over reload. [Rapport og kontrollbevis](audit/living-dungeon-retry-2026-09-29/REPORT.md).
+
+Dette er en avgrenset robusthetsrettelse fra H etter brukerens «fortsett». Manuell fysisk iPhone/akustikk, VoiceOver og førstegangstestere gjenstår; ingen ny funksjonsønskeliste eller automatisk testløkke er opprettet.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -457,7 +465,7 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september kl. 07:20 Europe/Oslo: engelskpakken er publisert og de avgrensede ekte AI-sluttkontrollene består.** Kreditten er tilgjengelig igjen. Det kreves ikke flere automatiske omkjøringer av beståtte tilfeller. Sporadiske provider-feil ble observert og dokumentert; eventuelle nye feil må undersøkes ut fra den nye status-/kodediagnostikken, ikke automatisk tilskrives tom kreditt.
+**29. september ca. kl. 11:40 Europe/Oslo: gjenforsøkspakken er publisert og offentlig etterkontrollert.** Den tidligere engelskpakken og dens avgrensede ekte AI-sluttkontroller er fortsatt ferdige. Retry-pakken håndterer avbrudd, men fastslår ikke årsaken til dem. Sporadiske provider-feil må fortsatt undersøkes fra status-/kodediagnostikken. Ingen grunn til å repetere de beståtte automatiske tilfellene uten en ny endring eller et konkret funn.
 
 1. Gjennomfør manuell engelsk prøve på fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
 2. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.

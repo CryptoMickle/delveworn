@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:45454) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:22:5 › retry keeps the original selected target despite inspection, respects cooldown and commits only once (4.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:37:5 › editing after a network failure starts the new idea using the newly selected reference (1.5s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:48:5 › a cancelled retry cannot execute its late reply (985ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:56:55 › a spoken idea retries through voice without recording or transcribing it again (2.1s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:56:55 › a spoken idea retries through writing without recording or transcribing it again (1.8s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:81:5 › a failed short answer retains the unresolved conversation and HTTP retry delay (3.8s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:98:5 › a direct room action clears the failed idea instead of retrying it in the changed room (1.4s)
+(node:45563) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-idea-retry.spec.ts:22:5 › retry keeps the original selected target despite inspection, respects cooldown and commits only once (5.6s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-idea-retry.spec.ts:37:5 › editing after a network failure starts the new idea using the newly selected reference (2.1s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-idea-retry.spec.ts:48:5 › a cancelled retry cannot execute its late reply (1.3s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-idea-retry.spec.ts:56:55 › a spoken idea retries through voice without recording or transcribing it again (2.2s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-idea-retry.spec.ts:56:55 › a spoken idea retries through writing without recording or transcribing it again (2.4s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-idea-retry.spec.ts:81:5 › a failed short answer retains the unresolved conversation and HTTP retry delay (4.3s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-idea-retry.spec.ts:98:5 › a direct room action clears the failed idea instead of retrying it in the changed room (2.0s)
+
+  14 passed (38.5s)
