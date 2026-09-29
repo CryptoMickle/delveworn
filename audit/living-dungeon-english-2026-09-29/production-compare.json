@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "ms": 1723,
+  "timing": "journey;dur=1431, replay;dur=625, authorization;dur=23, context;dur=22, provider_1;dur=758",
+  "reply": {
+    "revision": 7,
+    "runId": "english-compare-3c4a3d97-d104-43a0-bd54-05a16c454ec9",
+    "requestId": "english-compare-57d4a424-6e21-4ce8-8dfa-012f48380915",
+    "source": "unavailable",
+    "proposal": null,
+    "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+    "failureCode": "provider"
+  }
+}

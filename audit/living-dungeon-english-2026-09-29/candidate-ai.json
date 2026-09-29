@@ -1,0 +1,21 @@
+[
+  {
+    "text": "Continue.",
+    "room": 0,
+    "turn": 7,
+    "ms": 6408,
+    "expected": [
+      "place",
+      "trigger"
+    ],
+    "reply": {
+      "revision": 7,
+      "runId": "followup-live-9b0e173f-6fef-42ea-a89a-ca10dcd247f8",
+      "requestId": "followup-d5434455-6103-4fc2-8308-586702466a41",
+      "source": "unavailable",
+      "proposal": null,
+      "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+      "failureCode": "provider"
+    }
+  }
+]

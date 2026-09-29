@@ -1,0 +1,61 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.3.3 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 119ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.6s
+  Running TypeScript ...
+  Finished TypeScript in 9.8s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/21) ...
+  Generating static pages using 7 workers (5/21)
+  Generating static pages using 7 workers (10/21)
+  Generating static pages using 7 workers (15/21)
+✓ Generating static pages using 7 workers (21/21) in 1294ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/faucet
+├ ƒ /api/leaderboard/[challengeId]
+├ ƒ /api/leaderboard/status
+├ ƒ /api/living-dungeon/freeplay
+├ ƒ /api/living-dungeon/interpret
+├ ƒ /api/living-dungeon/journey
+├ ƒ /api/living-dungeon/mind
+├ ƒ /api/living-dungeon/plan
+├ ƒ /api/living-dungeon/shape
+├ ƒ /api/living-dungeon/speak
+├ ƒ /api/living-dungeon/transcribe
+├ ƒ /api/onchain-leaderboard
+├ ƒ /challenge
+├ ƒ /challenge/[challengeId]
+├ ƒ /challenge/[challengeId]/leaderboard
+├ ○ /concept
+├ ○ /icon.svg
+├ ○ /living-dungeon
+├ ○ /living-dungeon/adventure
+├ ○ /living-dungeon/classic
+├ ○ /living-dungeon/expedition
+├ ○ /living-dungeon/freeplay
+├ ○ /living-dungeon/journeys
+├ ○ /living-dungeon/learn
+├ ○ /living-dungeon/room-preview
+├ ○ /living-dungeon/side-trip
+├ ○ /living-dungeon/tutorial
+├ ○ /manifest.webmanifest
+├ ○ /onchain
+├ ƒ /onchain/leaderboard
+├ ○ /onchain/opengraph-image.png
+├ ○ /opengraph-image
+├ ƒ /play
+└ ○ /practice
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

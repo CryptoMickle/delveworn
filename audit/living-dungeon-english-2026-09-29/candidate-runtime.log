@@ -1,0 +1,8 @@
+Vercel CLI 59.23.2 (Node.js 24.19.0)
+Resolving deployment "dpl_5Sh5Hou7BM7UAsuVYsDuhmwaC9Yt"
+Fetching project "prj_A47ZXzXxlaZxAucvGourGGnYr1a5"
+Fetching logs...
+TIME         HOST                                          LEVEL
+06:54:39.22  delveworn-iy05b62cr-crypto-mickle.vercel.app  info   λ POST /api/living-dungeon/journey
+
+Fetched 1 logs for crypto-mickle/delveworn-app

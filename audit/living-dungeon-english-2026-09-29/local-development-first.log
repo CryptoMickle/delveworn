@@ -1,0 +1,54 @@
+
+Running 13 tests using 1 worker
+
+(node:16669) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [small-iphone-webkit] › tests/e2e/journey-continuation.spec.ts:24:5 › continue places and rings the already-built lure after archive packing and reload (7.0s)
+  ✓   2 [small-iphone-webkit] › tests/e2e/journey-continuation.spec.ts:32:5 › a correction places only; a later short request triggers only the same item (15.4s)
+  ✓   3 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:20:5 › a short clarification has an empty answer field and retains the original request through inspection (2.2s)
+  ✓   4 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:35:5 › changing approach restores the original idea or keeps an already-written replacement (1.2s)
+  ✓   5 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:44:5 › inspecting while Tilly thinks keeps the sent reference and commits the reply only once (1.7s)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:55:5 › a cancelled late reply cannot replace the new idea or spend a turn (1.5s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 320×568 (2.0s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 390×844 (2.1s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 844×390 (2.0s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 932×430 with large text (2.2s)
+  ✘  11 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content (3.5s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 676.1
+    Received:   679
+
+      27 |  const at=(stage:string)=>chain.events.find(e=>e.stage===stage)!.ms;
+      28 |  for(const [a,b] of [['send','transcribe:start'],['transcribe:ready','journey:start'],['journey:ready','save'],['save','speak:start'],['speak:first-chunk','audio:first-sound']])expect(at(b)).toBeGreaterThanOrEqual(at(a));
+    > 29 |  expect(summary.transcriptionMs).toBeGreaterThanOrEqual(110);expect(summary.interpretationMs).toBeGreaterThanOrEqual(170);expect(summary.sendToRoomMs).toBeLessThan(summary.sendToFirstScheduledSoundMs!);
+         |                                                                                                                                                        ^
+      30 |  expect(JSON.stringify(chain)).not.toMatch(/Gary|Milo|guarding|transcript|satchel|base64/);expect(restoreSave(JSON.parse((await saved(page))!))!.turn).toBe(1);
+      31 |  await writeFile(info.outputPath('timing.json'),JSON.stringify({summary,chain},null,2));await preserved(page);
+      32 | });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-timing.spec.ts:29:152
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-english-webkit/journey-voice-timing-voice-1de31-und-without-storing-content-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-english-webkit/journey-voice-timing-voice-1de31-und-without-storing-content-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-english-webkit/journey-voice-timing-voice-1de31-und-without-storing-content-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-english-webkit/journey-voice-timing-voice-1de31-und-without-storing-content-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content
+  2 did not run
+  10 passed (41.8s)
+  1 error was not a part of any test, see above for details
