@@ -24,3 +24,12 @@ test('an unreadable provider error still reports only its status',async()=>{
  const body=await(await handleJourney(request(),{env,authorize:async()=> 'allowed',fetchImpl:async()=>new Response('private malformed body',{status:502})})).json();
  assert.deepEqual(body.providerFailure,{status:502,code:'other'});assert.equal(body.proposal,null);assert.doesNotMatch(JSON.stringify(body),/private|malformed/);
 });
+
+test('a provider failure during structural repair is classified as provider, not the earlier schema failure',async()=>{
+ journeyAiInternals.clearCache();let calls=0;
+ const body=await(await handleJourney(request(),{env,authorize:async()=> 'allowed',fetchImpl:async()=>++calls===1
+  ? Response.json({status:'completed',output_text:JSON.stringify({status:'ready',effects:[]})})
+  : Response.json({error:{code:'server_is_overloaded'}},{status:503})})).json();
+ assert.equal(calls,2);assert.equal(body.failureCode,'provider');assert.equal(body.proposal,null);
+ assert.deepEqual(body.providerFailure,{status:503,code:'server_is_overloaded'});
+});

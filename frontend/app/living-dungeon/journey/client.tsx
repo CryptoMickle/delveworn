@@ -42,6 +42,7 @@ import { currentGoal, epilogue } from "./presentation";
 import { JourneyEndingView } from "./ending-view";
 
 type Reviewed = { proposal: Proposal; snapshot: string };
+type FailedIdea = { text: string; context: ConversationContext; snapshot: string; message: string; retryAt: number };
 const exampleWords = ["Fight Gary with my sword.", "Disarm Gary so his attacks are less dangerous.", "Soak the cloak with water, then use it to smother the torch. Leave Gary alone for now.", "Wrap the bell in the cloak so I can carry it quietly.", "Ask Gary why he is guarding Milo, and listen to his answer.", "Ask Gary to lend me his key. I promise to return it before we leave.", "Build a screen from the planks and cloak, so I can use it to hide what I do next."];
 const placeName = (place: string) => ({ player: "Your satchel", gary: "Gary carries", kevin: "Kevin carries", witness: "Witness carries", echo: "Echo carries", milo: "Milo carries", entry: "Entrance", table: "Worktable", gate: "Exit gate" }[place] ?? place);
 export default function JourneyClient({ learning = false, sidePractice = false, expanded = false }: { learning?: boolean; sidePractice?: boolean; expanded?: boolean }) {
@@ -63,6 +64,17 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const [guideOpen, setGuideOpen] = useState(learning);
   const [save, setSave] = useState<Save | null>(null), [words, setWords] = useState("");
   const [review, setReview] = useState<Reviewed | null>(null), [busy, setBusy] = useState(false), [message, setMessage] = useState("");
+  const [failedIdea, setFailedIdea] = useState<FailedIdea | null>(null);
+  const [ideaRetryIn, setIdeaRetryIn] = useState(0);
+  useEffect(() => {
+    if (!failedIdea) return;
+    const timer = setInterval(() => {
+      const seconds = Math.max(0, Math.ceil((failedIdea.retryAt - Date.now()) / 1000));
+      setIdeaRetryIn(seconds);
+      if (seconds === 0) clearInterval(timer);
+    }, 250);
+    return () => clearInterval(timer);
+  }, [failedIdea]);
   const [moment, setMoment] = useState<RoomTurn | null>(null);
   useEffect(() => {
     if (!moment) return;
@@ -77,9 +89,10 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const request = useRef<{ generation: number; controller: AbortController | null }>({ generation: 0, controller: null });
   const panel = useRef<HTMLDivElement>(null);
   function stop(message = "Stopped waiting. Your words and room are unchanged.") {
+    setFailedIdea(null);
     request.current.generation++; request.current.controller?.abort(); request.current.controller = null; setBusy(false); setMessage(message);
   }
-  function edit(value: string) { cancelConversationRef.current(); voice.stop(); voiceMode.current = false; setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
+  function edit(value: string) { setFailedIdea(null); cancelConversationRef.current(); voice.stop(); voiceMode.current = false; setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
   const dictation = useDictation(text => {
     const combined = [words.trim(), text].filter(Boolean).join(" ");
     if (combined.length > 1000) { setExtraDictation(text); return; }
@@ -94,6 +107,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }
   function navigate(next: MobilePanel | null) { dictation.cancel(); dismissVoice(); setActivePanel(next); }
   function startConversation() {
+    setFailedIdea(null); setMessage("");
     dictation.cancel(); voice.stop(); voice.unlock(); voiceMode.current = true;
     setSpokenEnabled(true); setVoiceOpen(true); setActivePanel(null); void conversationMic.start();
   }
@@ -101,7 +115,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   function voiceDetails() { setShowLastOutcome(true); dismissVoice(); setActivePanel("rook"); if (!mobile) requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }
   function openVoice() {
     dictation.cancel(); setActivePanel(null); setVoiceOpen(true); voiceMode.current = true;
-    if (review && world) { setSpokenCaption(spokenClarification(world, review.proposal)); setSpokenPhase("proposal"); }
+    if (failedIdea) { setSpokenCaption(""); setSpokenPhase("idea"); }
+    else if (review && world) { setSpokenCaption(spokenClarification(world, review.proposal)); setSpokenPhase("proposal"); }
     else if (result.length) { setSpokenCaption(spokenOutcome(result)); setSpokenPhase("outcome"); }
     else { setSpokenCaption(message); setSpokenPhase("idea"); }
   }
@@ -114,7 +129,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }
   function openWriting() {
     closeVoice(); setShowLastOutcome(false); setActivePanel("rook");
-    if (!world || !opponents(world).length || review) requestAnimationFrame(()=>document.getElementById("journey-words")?.focus());
+    if (!failedIdea && (!world || !opponents(world).length || review)) requestAnimationFrame(()=>document.getElementById("journey-words")?.focus());
   }
   function beginDictation() { closeVoice(); void dictation.start(); }
 
@@ -180,6 +195,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       const staged = stageRoomTurn(now, action.proposal, outcome);
       const next: Save = { ...latest, version: latest.version >= 4 ? latest.version : 3, entries: [...latest.entries, { proposal: action.proposal, roll, ...(!memoryOnly ? { scene: staged.positions! } : {}) }] };
       if (!persist(next)) return false;
+      setFailedIdea(null);
       if (memoryOnly) { setMemoryNotice(outcome.changes.join(" ")); return true; }
       const lines = [outcome.success ? (action.proposal.effects.every(e=>e.kind==="reflect") ? "Tilly replies." : isConversation(action.proposal) ? "You talked." : "It worked.") : now.living ? "The plan was interrupted." : "It did not work this time.", ...outcome.changes];
       setResult(lines);
@@ -209,7 +225,16 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     closeVoice(); dictation.cancel(); stop(""); setResult([]);
     act({ proposal: combatProposal(kind, target), snapshot: binding(save) });
   }
-  async function ask(text = words, spoken = false) {
+  function retryIdea(spoken = false) {
+    if (!failedIdea || ideaRetryIn > 0 || request.current.controller) return;
+    if (!current.current || actionBinding(current.current) !== failedIdea.snapshot) {
+      setFailedIdea(null); setMessage("The room changed. Check your idea before sending it again."); return;
+    }
+    voiceMode.current = spoken;
+    if (spoken) voice.unlock();
+    void ask(failedIdea.text, spoken, failedIdea.context);
+  }
+  async function ask(text = words, spoken = false, context: ConversationContext = { ...conversation, selected }) {
     if (!save || !world || request.current.controller || dictation.active || conflict || !text.trim() || world.won || journeyLost(world) || world.turn >= turnLimit(world)) return;
     if (save.entries.length + (save.archive?.events.length ?? 0) >= MAX_JOURNAL_EVENTS) { setStorageNotice(JOURNAL_FULL); return; }
     if (!spoken) { cancelConversationRef.current(); voiceMode.current = false; setVoiceOpen(false); }
@@ -218,11 +243,21 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
 
     const snapshot = actionBinding(save), generation = ++request.current.generation, requestId = crypto.randomUUID();
     const controller = new AbortController(); request.current.controller = controller;
-    setBusy(true); setReview(null); setMessage(""); setResult([]); setMoment(null);
+    setBusy(true); setFailedIdea(null); setIdeaRetryIn(0); setReview(null); setMessage(""); setResult([]); setMoment(null);
+    const keepIdea = (note: string, retrySeconds = 0) => {
+      if (request.current.generation !== generation || !current.current || actionBinding(current.current) !== snapshot) return;
+      const seconds = Number.isFinite(retrySeconds) ? Math.max(0, Math.min(86400, Math.ceil(retrySeconds))) : 0;
+      setFailedIdea({ text, context, snapshot, message: note, retryAt: Date.now() + seconds * 1000 });
+      setIdeaRetryIn(seconds); setMessage("");
+      if (spoken) setSpokenCaption("");
+    };
     const timeout = setTimeout(() => controller.abort(), 21000);
     try {
-      const response = await fetch("/api/living-dungeon/journey", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ text, save, requestId, conversation: { ...conversation, selected } }) });
-      if (!response.ok) throw new Error("request");
+      const response = await fetch("/api/living-dungeon/journey", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ text, save, requestId, conversation: context }) });
+      if (!response.ok) {
+        keepIdea("Tilly’s reply was interrupted. Your idea is kept here; nothing happened in the room.", Number(response.headers.get("retry-after")));
+        return;
+      }
       const reply = await response.json() as Reply;
       if (request.current.generation !== generation || !current.current || actionBinding(current.current) !== snapshot) return;
       if (reply.runId !== save.runId || reply.revision !== world.turn || reply.requestId !== requestId) throw new Error("stale reply");
@@ -232,12 +267,14 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
         else {
           setReview(ready);
           setWords("");
-          setConversation(c => ({ selected, turns: [...c.turns, { attempt: text, question: reply.proposal!.reason || reply.proposal!.understanding }].slice(-4) }));
+          setConversation(() => ({ selected: context.selected, turns: [...context.turns, { attempt: text, question: reply.proposal!.reason || reply.proposal!.understanding }].slice(-4) }));
           if (spoken && voiceMode.current) { const caption = spokenClarification(world, reply.proposal); setSpokenCaption(caption); setSpokenPhase("proposal"); void voice.say(caption); }
           else requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
         }
-      } else { const note = reply.message || "Tilly has no proposal yet. Nothing happened."; setMessage(note); if (spoken) setSpokenCaption(note); }
-    } catch { if (request.current.generation === generation) { const note = "Tilly could not finish considering that idea. Your words and room are unchanged."; setMessage(note); if (spoken) setSpokenCaption(note); } }
+      } else {
+        keepIdea(reply.message || "Tilly could not reply. Your idea is kept here; nothing happened in the room.", reply.providerFailure?.retryAfterSeconds);
+      }
+    } catch { keepIdea("Tilly’s reply was interrupted. Your idea is kept here; nothing happened in the room."); }
     finally { clearTimeout(timeout); if (request.current.generation === generation) { setBusy(false); request.current.controller = null; } }
   }
   const conversationMic = useDictation(text => {
@@ -275,6 +312,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   if (!world) return <main className={styles.page}><p>Opening your expedition…</p></main>;
   const room = roomDefinition(world.room);
   const available = here(world);
+  const ideaReference = failedIdea ? failedIdea.context.selected : selected;
   const connections = roomConnections(world);
   const nextTravel = checkProposal(world, travelProposal(world, connections[0].destination));
 
@@ -297,13 +335,20 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
           {journeyLost(world) ? <><p className={styles.eyebrow}>JOURNEY ENDED</p><h2>{vitality(world, "player").health === 0 ? "You fell in the dungeon." : "Milo did not make it out."}</h2><p>Your journal is kept. Try another approach with what you learned.</p>{confirmReset ? <><p>Replace only this {learning ? "practice" : "journey"}?</p><button onClick={restart}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</> : world.won ? <>{replay && <JourneyEndingView world={world} memory={replay.memory} onJournal={() => { setFullHistoryRequest(n => n + 1); if (mobile) navigate("journal"); }} />}{learning && <Link href="/living-dungeon/journeys">Choose your main expedition →</Link>}</>
           : review ? <><p className={styles.eyebrow}>TILLY NEEDS A DETAIL · NOTHING HAS HAPPENED</p><h2>One thing to work out.</h2><p>{review.proposal.understanding}</p>{review.proposal.assumption && <p><b>I’m assuming:</b> {review.proposal.assumption}</p>}<p>{review.proposal.status === "clarify" ? review.proposal.reason : checkProposal(world, review.proposal).reason}</p>
             <label htmlFor="journey-words">Describe your action and what you hope it will do.</label><p className={styles.small}>Your request: {conversation.turns.at(-1)?.attempt}</p><textarea id="journey-words" value={words} onChange={e=>setWords(e.target.value)} maxLength={1000} rows={3} placeholder="Answer Tilly’s question in a few words."/><button className={styles.primary} disabled={!words.trim()||conflict} onClick={()=>void ask()}>Try this</button><button onClick={() => { setReview(null);setWords(value=>value.trim()?value:conversation.turns.at(-1)?.attempt ?? "");setConversation(emptyConversation()); requestAnimationFrame(() => document.getElementById("journey-words")?.focus()); }}>Change my approach</button></>
-          : busy ? <><p className={styles.eyebrow}>YOUR IDEA</p><p>{words}</p><p role="status">Tilly is considering your idea…</p><button onClick={() => stop()}>Stop waiting</button></> : <><p className={styles.eyebrow}>MAKE YOUR OWN OPENING</p><h2>What do you try?</h2><label htmlFor="journey-words">Describe your action and what you hope it will do.</label><div className={styles.voiceControls}>
+          : busy ? <><p className={styles.eyebrow}>YOUR IDEA</p><p>{words}</p><p role="status">Tilly is considering your idea…</p><button onClick={() => stop()}>Stop waiting</button></> : failedIdea ? <>
+            <h2>No reply this time</h2><p role="alert" className={styles.notice}>{failedIdea.message}</p>
+            <button className={styles.primary} disabled={dictation.active || conflict || world.turn >= turnLimit(world) || ideaRetryIn > 0} onClick={() => retryIdea()}>{ideaRetryIn > 0 ? `Retry in ${ideaRetryIn}s` : "Retry this idea"}</button>
+            {ideaReference && available.some(t => t.id === ideaReference) && <p className={styles.reference}>About {available.find(t => t.id === ideaReference)!.name} <button onClick={() => { setFailedIdea(null); setSelected(null); }} aria-label="Clear selected reference">×</button></p>}
+            <label htmlFor="journey-words">Describe your action and what you hope it will do.</label>
+            <textarea id="journey-words" value={words} maxLength={1000} onChange={e => edit(e.target.value)} rows={2} disabled={conflict} />
+            <p className={styles.small}>Retry keeps the same idea and who you meant. Edit to change it.</p>
+          </> : <><p className={styles.eyebrow}>MAKE YOUR OWN OPENING</p><h2>What do you try?</h2><label htmlFor="journey-words">Describe your action and what you hope it will do.</label><div className={styles.voiceControls}>
 
               {dictation.status === "idle" ? <button onClick={beginDictation} disabled={busy || Boolean(extraDictation) || conflict || world.turn >= turnLimit(world)}>🎙 Dictate your idea</button> : <><p role="status">{dictation.status === "permission" ? "Allow microphone access to begin…" : dictation.status === "recording" ? `Listening · ${dictation.seconds}s / 60s` : "Turning your voice into text…"}</p>{dictation.status === "recording" && <button className={styles.primary} onClick={dictation.stop}>Stop and transcribe</button>}<button onClick={dictation.cancel}>Cancel dictation</button></>}
 
               {dictation.error && <p role="alert" className={styles.notice}>{dictation.error}</p>}{dictation.canRetry && <button onClick={dictation.retry} disabled={dictation.retryIn > 0}>{dictation.retryIn ? `Retry in ${dictation.retryIn}s` : "Retry sending recording"}</button>}
               {extraDictation && <div className={styles.notice}><p>Your draft is full. Your new dictation is kept here so you can choose what to use:</p><p>{extraDictation}</p><button onClick={() => { edit(extraDictation); setExtraDictation(""); }}>Replace draft with dictation</button><button onClick={() => setExtraDictation("")}>Keep original draft</button></div>}
-            </div>{selected && available.some(t => t.id === selected) && <p className={styles.reference}>About {available.find(t => t.id === selected)!.name} <button onClick={() => setSelected(null)} aria-label="Clear selected reference">×</button></p>}<textarea id="journey-words" value={words} maxLength={1000} onChange={e => edit(e.target.value)} placeholder={room.example} rows={mobile ? 3 : 5} disabled={dictation.active || conflict || world.turn >= turnLimit(world)} /><p className={styles.small}>“Try this” sends your action to Tilly and carries it out. She asks if something is unclear.</p><details className={styles.privacy}><summary>What is sent and saved?</summary><p>Your words, room, carried belongings and earlier outcomes go to OpenAI when you ask. Interpretations, outcomes and dialogue are saved on this device and inform the next answer. Raw audio is not stored in the game.</p></details>
+            </div>{ideaReference && available.some(t => t.id === ideaReference) && <p className={styles.reference}>About {available.find(t => t.id === ideaReference)!.name} <button onClick={() => { setFailedIdea(null); setSelected(null); }} aria-label="Clear selected reference">×</button></p>}<textarea id="journey-words" value={words} maxLength={1000} onChange={e => edit(e.target.value)} placeholder={room.example} rows={mobile ? 3 : 5} disabled={dictation.active || conflict || world.turn >= turnLimit(world)} /><p className={styles.small}>“Try this” sends your action to Tilly and carries it out. She asks if something is unclear.</p><details className={styles.privacy}><summary>What is sent and saved?</summary><p>Your words, room, carried belongings and earlier outcomes go to OpenAI when you ask. Interpretations, outcomes and dialogue are saved on this device and inform the next answer. Raw audio is not stored in the game.</p></details>
             {busy ? <><p role="status">Tilly is considering your idea…</p><button onClick={() => stop()}>Stop waiting</button></> : <button className={styles.primary} disabled={dictation.active || !words.trim() || conflict || world.turn >= turnLimit(world)} onClick={() => void ask()}>Try this</button>}
             {world.turn >= turnLimit(world) && <p>This expedition has reached 120 attempts. Start again to explore another approach.</p>}
             <details className={styles.examples}><summary>Need a starting idea?</summary><p>These fill the box. Edit them or write something entirely different.</p>{[room.example, ...(world.room === 0 ? exampleWords : [])].filter(line => !line.startsWith("Soak") || available.some(t => (t.water ?? 0) > 0) && available.some(t => t.id === "cloth")).map(line => <button key={line} disabled={dictation.active} onClick={() => edit(line)}>{line}</button>)}</details></>}
@@ -373,7 +418,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       disabled={conflict || world.won || journeyLost(world) || world.turn >= turnLimit(world)}
       busy={busy} recording={conversationMic.status} seconds={conversationMic.seconds} audio={voice.status}
       inputError={Boolean(conversationMic.error)} canRetry={conversationMic.canRetry} retryIn={conversationMic.retryIn} onRetry={conversationMic.retry}
-      caption={spokenCaption} error={conversationMic.error || voice.error} transcript={spokenEnabled ? words : ""}
+      caption={spokenCaption} error={conversationMic.error || voice.error} transcript={failedIdea?.text ?? (spokenEnabled ? words : "")}
+      ideaFailure={failedIdea ? { message: failedIdea.message, retryIn: ideaRetryIn } : null} onRetryIdea={() => retryIdea(true)}
       phase={spokenPhase}
       onOpen={openVoice} onClose={closeVoice} onRecord={startConversation} onSend={conversationMic.stop}
       onCancel={() => { conversationMic.cancel(); voice.stop(); if (busy) stop(""); }}
