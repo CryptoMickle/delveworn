@@ -1,0 +1,82 @@
+
+Running 2 tests using 1 worker
+
+(node:1106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser (44.8s)
+(node:1175) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser (41.9s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 40000ms exceeded while waiting on the predicate
+
+      14 | async function open(page:Page){await page.goto('/living-dungeon/learn');await page.getByRole('button',{name:'Speak with Tilly',exact:true}).click();}
+      15 | async function send(page:Page){await bubble(page).getByRole('button',{name:/^(Start talking|Speak again)$/}).click();await expect(bubble(page).getByRole('button',{name:'Send to Tilly',exact:true})).toBeVisible();await bubble(page).getByRole('button',{name:'Send to Tilly',exact:true}).click();}
+    > 16 | async function finished(page:Page,index=0){await expect.poll(async()=>{const c=(await voiceTimings(page))[index];return !!c&&c.blocks>0&&c.ended===c.blocks&&c.events.some(e=>e.stage==='speak:done');},{timeout:40000}).toBe(true);}
+         |                                                                                                                                                                                                                          ^
+      17 | async function mocked(page:Page){
+      18 |  await installVoiceTiming(page,fixture());
+      19 |  await page.route('**/api/living-dungeon/transcribe',async r=>{await new Promise(resolve=>setTimeout(resolve,120));await r.fulfill({json:{text:question}});});
+        at finished (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-timing.spec.ts:16:218)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-timing.spec.ts:55:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living25-live-final/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living25-live-final/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living25-live-final/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living25-live-final/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 40000ms exceeded while waiting on the predicate
+
+      14 | async function open(page:Page){await page.goto('/living-dungeon/learn');await page.getByRole('button',{name:'Speak with Tilly',exact:true}).click();}
+      15 | async function send(page:Page){await bubble(page).getByRole('button',{name:/^(Start talking|Speak again)$/}).click();await expect(bubble(page).getByRole('button',{name:'Send to Tilly',exact:true})).toBeVisible();await bubble(page).getByRole('button',{name:'Send to Tilly',exact:true}).click();}
+    > 16 | async function finished(page:Page,index=0){await expect.poll(async()=>{const c=(await voiceTimings(page))[index];return !!c&&c.blocks>0&&c.ended===c.blocks&&c.events.some(e=>e.stage==='speak:done');},{timeout:40000}).toBe(true);}
+         |                                                                                                                                                                                                                          ^
+      17 | async function mocked(page:Page){
+      18 |  await installVoiceTiming(page,fixture());
+      19 |  await page.route('**/api/living-dungeon/transcribe',async r=>{await new Promise(resolve=>setTimeout(resolve,120));await r.fulfill({json:{text:question}});});
+        at finished (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-timing.spec.ts:16:218)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-timing.spec.ts:55:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living25-live-final/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living25-live-final/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living25-live-final/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living25-live-final/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser 
+    [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser 

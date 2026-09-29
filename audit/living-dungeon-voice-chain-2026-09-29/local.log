@@ -1,0 +1,21 @@
+[WebServer] (node:98162) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:98163) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:98165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:98166) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content (3.7s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:33:5 › cancelled speech interpretation has no save or audio; the next recording gets its own clock (3.5s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:42:5 › readback retry adds only a speech request to the original clock (3.6s)
+(node:98188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content (4.0s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:33:5 › cancelled speech interpretation has no save or audio; the next recording gets its own clock (3.7s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:42:5 › readback retry adds only a speech request to the original clock (4.1s)
+
+  6 passed (28.5s)

@@ -1,0 +1,20 @@
+✔ a doomed split exchange is repaired before the player gives anything away (815.648ms)
+✔ a second doomed interpretation is not executed or cached (1337.862208ms)
+✔ actual advice stays free, is saved as an answer, and a cache hit has no provider timing (14.155333ms)
+✔ a repeated addressed question stays a fresh NPC conversation: Ask Gary why he is guarding Milo. (107.383333ms)
+✔ a repeated addressed question stays a fresh NPC conversation: Spør Gary hvorfor han vokter Milo. (115.879625ms)
+✔ a repeated wrong reply is rejected without caching or inventing NPC dialogue (113.198292ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: What did Gary say? (45.299208ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Why is Gary guarding Milo? (46.9385ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Should I ask Gary why he is guarding Milo? (46.000459ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Spør Gary hvorfor han vokter Milo, men bare forklar meg først. (44.651583ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Gary why he is guarding Milo. Actually just remind me. (46.382417ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Kevin why he guards the stores. (44.997583ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3114.313084

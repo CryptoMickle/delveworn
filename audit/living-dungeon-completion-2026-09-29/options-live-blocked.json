@@ -1,0 +1,17 @@
+[
+  {
+    "text": "Forklar to muligheter: ringe bjella der den står, eller flytte den til inngangen og ringe den der. Bare råd.",
+    "status": 200,
+    "ms": 1775,
+    "timing": "journey;dur=976, replay;dur=0, authorization;dur=29, context;dur=74, provider_1;dur=869",
+    "reply": {
+      "revision": 0,
+      "runId": "a575909c-e481-4a14-88b8-061bf196e836",
+      "requestId": "d9e7a6e1-d7df-4387-bc3e-aaae4b6433b8",
+      "source": "unavailable",
+      "proposal": null,
+      "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+      "failureCode": "provider"
+    }
+  }
+]

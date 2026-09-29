@@ -71,7 +71,9 @@ for(const [width,height,large] of [[320,568,false],[390,844,false],[844,390,fals
  await page.route('**/api/living-dungeon/journey',route=>route.fulfill({json:reply(route,advice)}));await compose(page,'Hva gjør jeg nå?');await finishAction(page);
  const outcome=page.getByRole('button',{name:'Room outcome',exact:true});await expect(outcome).toBeInViewport({ratio:1});
  for(const name of ['Write to Tilly','Things','Journal','Speak with Tilly'])await expect(page.getByRole('button',{name,exact:true})).toBeInViewport({ratio:1});
- const before=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);await page.screenshot({path:info.outputPath(`visible-${width}.png`)});
+ const before=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);
+ // The resize assertions finish before the room/portrait art may reach WebKit.
+ await page.waitForLoadState('networkidle');await page.screenshot({path:info.outputPath(`visible-${width}.png`)});
  await outcome.click();await expect(page.getByText('Keep the bell quiet until you are ready. Gary is still watching Milo.',{exact:false}).last()).toBeVisible();
  await expect(field(page)).toHaveValue('');await closePanel(page);await expect(outcome).toBeInViewport({ratio:1});
  expect(await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY)).toBe(before);await preserved(page);

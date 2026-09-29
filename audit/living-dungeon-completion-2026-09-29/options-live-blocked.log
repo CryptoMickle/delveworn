@@ -1,0 +1,43 @@
+
+Running 1 test using 1 worker
+
+(node:1604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [small-iphone-webkit] › tests/e2e/journey-options-live.spec.ts:7:5 › real Norwegian options survive selection, why, inspection and walking before do it (3.4s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-options-live.spec.ts:7:5 › real Norwegian options survive selection, why, inspection and walking before do it 
+
+    Error: {"revision":0,"runId":"a575909c-e481-4a14-88b8-061bf196e836","requestId":"d9e7a6e1-d7df-4387-bc3e-aaae4b6433b8","source":"unavailable","proposal":null,"message":"Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.","failureCode":"provider"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "ready"
+    Received: undefined
+
+      17 |   await compose(page,text);const r=await response,b=await r.json();results.push({text,status:r.status(),ms:Date.now()-last,timing:r.headers()['server-timing'],reply:b});
+      18 |   await writeFile(info.outputPath('synthetic-conversation.json'),JSON.stringify(results,null,2));
+    > 19 |   expect(r.status()).toBe(200);expect(b.proposal?.status,JSON.stringify(b)).toBe('ready');await finishAction(page);return b.proposal as Proposal;
+         |                                                                             ^
+      20 |  }
+      21 |  for(const text of ['Forklar to muligheter: ringe bjella der den står, eller flytte den til inngangen og ringe den der. Bare råd.','Det andre, men ikke gjør noe ennå.','Hvorfor?']){
+      22 |   const p=await ask(text);expect(p.effects.every(e=>e.kind==='reflect')).toBe(true);expect((await read()).turn).toBe(0);expect((await read()).lastSound).toBeNull();
+        at ask (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-options-live.spec.ts:19:77)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-options-live.spec.ts:22:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-final-options/journey-options-live-real--79ade-on-and-walking-before-do-it-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-final-options/journey-options-live-real--79ade-on-and-walking-before-do-it-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-final-options/journey-options-live-real--79ade-on-and-walking-before-do-it-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-final-options/journey-options-live-real--79ade-on-and-walking-before-do-it-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-options-live.spec.ts:7:5 › real Norwegian options survive selection, why, inspection and walking before do it 

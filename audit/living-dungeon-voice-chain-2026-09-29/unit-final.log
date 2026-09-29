@@ -1,0 +1,40 @@
+✔ saved advice survives walking, note edits, compaction and reload without changing outcomes (842.808583ms)
+✔ an intervening attempt is not represented as a successful outcome or more advice (2.83825ms)
+✔ save commit accepts the exact journal boundary and rejects overflow without mutating it (7304.647375ms)
+✔ save commit rejects invalid and oversized representations before persistence (4.888875ms)
+✔ idea: a late provider response is discarded and its stream closed (53.829584ms)
+✔ idea: deadline cancels a stalled provider body (42.041584ms)
+✔ idea: authorization belongs to the timeout and late permission cannot start a provider (37.532958ms)
+✔ idea: cancellation during authorization returns immediately and prevents later work (13.20175ms)
+✔ idea: an already cancelled request never starts authorization (0.695792ms)
+✔ transcription: a late provider response is discarded and its stream closed (54.577166ms)
+✔ transcription: deadline cancels a stalled provider body (42.09225ms)
+✔ transcription: authorization belongs to the timeout and late permission cannot start a provider (40.806208ms)
+✔ transcription: cancellation during authorization returns immediately and prevents later work (13.843625ms)
+✔ transcription: an already cancelled request never starts authorization (1.38675ms)
+✔ writing directions are caught without banning real dialogue or altering historical replay (10.595167ms)
+✔ dialogue repair cannot change mechanics, consent or the player's speech (0.434833ms)
+✔ one bounded AI rewrite turns the reported bug into speech before preview, with no game mutation (55.565833ms)
+✔ bad or mechanically different rewrites remain unplayable and are not cached (37.599709ms)
+✔ the AI endpoint accepts a walking journal and sees the actual floor position without advancing time (10.859083ms)
+✔ Witness permission in dialogue cannot contradict the actual success branch or change saved history (84.437708ms)
+✔ a doomed split exchange is repaired before the player gives anything away (1389.301ms)
+✔ a second doomed interpretation is not executed or cached (1835.365209ms)
+✔ actual advice stays free, is saved as an answer, and a cache hit has no provider timing (24.017042ms)
+✔ a repeated addressed question stays a fresh NPC conversation: Ask Gary why he is guarding Milo. (141.429875ms)
+✔ a repeated addressed question stays a fresh NPC conversation: Spør Gary hvorfor han vokter Milo. (137.727ms)
+✔ a repeated wrong reply is rejected without caching or inventing NPC dialogue (134.877791ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: What did Gary say? (54.152208ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Why is Gary guarding Milo? (66.693542ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Should I ask Gary why he is guarding Milo? (71.559166ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Spør Gary hvorfor han vokter Milo, men bare forklar meg først. (67.980791ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Gary why he is guarding Milo. Actually just remind me. (70.570667ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Kevin why he guards the stores. (72.3665ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8798.993709

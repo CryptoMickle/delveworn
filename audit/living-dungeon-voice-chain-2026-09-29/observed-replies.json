@@ -1,0 +1,153 @@
+[
+  {
+    "phase": "before",
+    "browser": "chromium",
+    "syntheticRequest": "Ask Gary why he is guarding Milo.",
+    "reply": {
+      "revision": 0,
+      "runId": "71112a4a-3e7e-4043-932e-160b0baea8f5",
+      "requestId": "24d215be-b130-4abd-9ad1-f2386810e998",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Gary why he is keeping Milo chained.",
+        "assumption": "Gary can answer from the gate.",
+        "reason": "This is only a question; nothing changes hands or opens.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Why are you guarding Milo?"
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Orders. Milo stays put, and I keep this gate shut. My supervisor notices mistakes."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "phase": "before",
+    "browser": "chromium",
+    "syntheticRequest": "Ask Gary why he is guarding Milo.",
+    "reply": {
+      "revision": 1,
+      "runId": "71112a4a-3e7e-4043-932e-160b0baea8f5",
+      "requestId": "052893c0-165c-434b-bf2d-41748a6f7c35",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Gary why he is guarding Milo.",
+        "assumption": "Gary can answer from across the Watch Room.",
+        "reason": "He is following orders and fears his supervisor noticing a mistake.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Gary says Milo is held on orders, and he fears his supervisor noticing a mistake."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "phase": "intermediate",
+    "browser": "chromium",
+    "syntheticRequest": "Ask Gary why he is guarding Milo.",
+    "reply": {
+      "revision": 0,
+      "runId": "28ba31c8-5346-4f67-97cd-7be26780fece",
+      "requestId": "957939e5-32dc-46eb-af15-77ad46708408",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Gary why he is keeping Milo chained at the gate.",
+        "assumption": "Gary can answer from across the Watch Room.",
+        "reason": "This is only a question; it changes no deals or permissions.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Why are you guarding Milo?"
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Orders. Nobody leaves my post without a proper arrangement, and I am not losing that key to a prisoner."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "phase": "intermediate",
+    "browser": "chromium",
+    "syntheticRequest": "Ask Gary why he is guarding Milo.",
+    "reply": {
+      "revision": 1,
+      "runId": "28ba31c8-5346-4f67-97cd-7be26780fece",
+      "requestId": "8302d3df-0a62-4797-930d-e5b8a30ec629",
+      "source": "ai",
+      "proposal": null,
+      "message": "You asked to speak to Gary, but Tilly has only recalled an earlier answer. Ask them directly with your question and their own reply."
+    }
+  },
+  {
+    "phase": "intermediate",
+    "browser": "webkit",
+    "syntheticRequest": "Ask Gary why he is guarding Milo.",
+    "reply": {
+      "revision": 0,
+      "runId": "42a81bc7-5c86-411c-8ed1-548789854dfe",
+      "requestId": "48fa92af-7d65-488f-8ce4-f15dff1ca396",
+      "source": "unavailable",
+      "proposal": null,
+      "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+      "failureCode": "timeout"
+    }
+  }
+]

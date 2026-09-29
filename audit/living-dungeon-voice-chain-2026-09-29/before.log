@@ -1,0 +1,44 @@
+
+Running 2 tests using 1 worker
+
+(node:98316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser (42.3s)
+(node:98432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser (42.1s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      54 |    if(i){await page.getByRole('button',{name:'Speak with Tilly',exact:true}).click();}
+      55 |    await send(page);await finished(page,i);
+    > 56 |    const state=restoreSave(JSON.parse((await saved(page))!))!;expect(state.turn).toBe(i+1);expect(state.room).toBe(0);expect(state.things.find(t=>t.id==='milo')!.tags).toContain('bound');
+         |                                                                                  ^
+      57 |    const chain=(await voiceTimings(page))[i],summary=summarizeVoice(chain);expect(summary.requests).toEqual({transcription:1,interpretation:1,speech:1});expect(summary.commits).toBe(1);expect(summary.audioWasRunning).toBe(true);
+      58 |    expect(chain.events.filter(e=>e.stage.endsWith(':headers')).every(e=>e.status===200)).toBe(true);
+      59 |    await page.screenshot({path:info.outputPath(`voice-round-${i+1}.png`),fullPage:false});
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-timing.spec.ts:56:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living25-live/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living25-live/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living25-live/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living25-live/journey-voice-timing-real--75a4e-d-round-in-the-same-browser-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser 
+  1 passed (1.5m)

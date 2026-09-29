@@ -1,0 +1,46 @@
+{
+  "measurement": "Synthetic prerecorded input through production STT, interpretation and PCM; scheduled first non-silent samples, not acoustic phone latency. First browser visit is not a proven cold provider.",
+  "summaries": [
+    {
+      "chain": 1,
+      "sendToRoomMs": null,
+      "sendToFirstScheduledSoundMs": null,
+      "transcriptionMs": 1030,
+      "interpretationMs": null,
+      "speechRequestToFirstScheduledSoundMs": null,
+      "audioWasRunning": false,
+      "requests": {
+        "transcription": 1,
+        "interpretation": 0,
+        "speech": 0
+      },
+      "commits": 0
+    }
+  ],
+  "chains": [
+    {
+      "id": 1,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "transcribe:start",
+          "ms": 5
+        },
+        {
+          "stage": "transcribe:headers",
+          "ms": 1034,
+          "status": 502
+        },
+        {
+          "stage": "transcribe:ready",
+          "ms": 1035
+        }
+      ],
+      "blocks": 0,
+      "ended": 0
+    }
+  ]
+}
