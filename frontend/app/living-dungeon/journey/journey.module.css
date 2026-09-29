@@ -382,3 +382,13 @@
 .travelRoute + .travelRoute{margin-top:14px;padding-top:10px;border-top:1px solid #66765055}
 .travelConsequence{border-left:3px solid #c7ac71;padding:8px 12px;background:#ac894415;color:#e9d8a4;font-size:.86rem;line-height:1.55}
 .travelConsequence ul{margin:6px 0 0;padding-left:18px}
+
+/* A stopped plan must remain readable after Done, including on narrow screens. */
+.momentLabel[data-interrupted]{width:80%;max-width:380px;font-size:clamp(12px,1.2vw,15px);padding:10px 12px;text-align:left}
+.momentControls[data-interrupted]{flex-wrap:wrap;align-items:flex-start}
+.momentControls[data-interrupted]>span{flex:1 1 100%;display:block;overflow:visible;-webkit-line-clamp:unset;font-size:.85rem;line-height:1.45}
+.momentControls[data-interrupted]>span strong{display:block;color:#f0e8cc;margin-bottom:3px}
+.momentControls[data-interrupted]>div{margin-left:auto}
+
+/* Room popovers stay beneath the fixed conversation and action controls. */
+.room{isolation:isolate}

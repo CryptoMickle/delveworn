@@ -35,16 +35,16 @@ export function RoomMoment({ beat, world }: { beat: RoomBeat; world: World }) {
     {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{beat.name}</b><q>{beat.text}</q></div>
       : <>
         {beat.item && ["transfer", "craft"].includes(beat.kind) && <div className={styles.momentItem} style={motion}><LoosePropArt thing={beat.item} world={world} /></div>}
-        {beat.kind !== "approach" && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
-        <div className={styles.momentLabel} data-moving={beat.kind === "approach" || undefined} style={textPoint}><span>{beat.text}</span></div>
+        {!(["approach", "interrupted"].includes(beat.kind)) && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
+        <div className={styles.momentLabel} data-moving={beat.kind === "approach" || undefined} data-interrupted={beat.kind === "interrupted" || undefined} style={beat.kind === "interrupted" ? {left:"50%",top:"34%"} : textPoint}>{beat.kind === "interrupted" && <b>Plan stopped</b>}<span>{beat.text}</span></div>
         {beat.kind === "wet" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m50 60-25-20m25 20 28-28m-28 28 7-41m-7 41-30 2m30-2 29 9" fill="none" stroke="#bbdce3" strokeWidth="4" strokeLinecap="round" /></svg>}
         {beat.kind === "damage" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m20 75 60-60M35 88 58 32" fill="none" stroke="#f0b392" strokeWidth="5" /></svg>}
       </>}
   </div>;
 }
 export function RoomMomentControls({ moment, playback }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback> }) {
-  return <div className={styles.momentControls} aria-label="Room playback">
-    <span>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${playback.beat.name} speaks` : playback.beat.text}` : `Turn ${moment.turn} · Finished`}</span>
+  return <div className={styles.momentControls} aria-label="Room playback" data-interrupted={!playback.beat && !!moment.interruption || undefined}>
+    <span role={!playback.beat ? "status" : undefined}>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${playback.beat.name} speaks` : playback.beat.text}` : moment.interruption ? <><strong>Turn {moment.turn} · Plan stopped</strong>{moment.interruption}</> : `Turn ${moment.turn} · Finished`}</span>
     <div><button aria-label="Playback speed" onClick={()=>playback.setSpeed(playback.speed===1?2:1)}>{playback.speed}×</button>{playback.beat ? <><button onClick={playback.pause}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
   </div>;
 }

@@ -8,12 +8,12 @@ import { walkDuration } from "./navigation";
 import { reportRules, reportIntroduction } from "./report-delivery";
 
 export type RoomBeat = {
-  kind: "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice";
+  kind: "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice" | "interrupted";
   target: string; name: string; text: string; point: Point; from?: Point; item?: Thing;
   route?: Point[]; frame?: World; face?: Record<string, Point>;
   condition?: { tag: Tag; enabled: boolean };
 };
-export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[]; positions?: Record<string, Point> };
+export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[]; interruption?: string; positions?: Record<string, Point> };
 export function roomTurn(before: World, proposal: Proposal, outcome: { world: World; changes: string[]; success: boolean }): RoomTurn {
   const after = outcome.world, oldLayout = roomLayout(before), layout = roomLayout(after), room = roomDefinition(after.room);
   const beats: RoomBeat[] = [], visible = here(after), earlier = here(before);
@@ -86,4 +86,4 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
   if (!beats.length) add("notice", "player", outcome.changes[0] ?? "One turn passes.");
   return { id: `${after.runId}:${after.turn}`, room: after.room, turn: after.turn, beats };
 }
-export const beatDuration = (beat: RoomBeat) => beat.route ? walkDuration(beat.route)+160 : beat.kind === "speech" ? Math.min(9000, Math.max(3500, beat.text.length * 38)) : 1800;
+export const beatDuration = (beat: RoomBeat) => beat.route ? walkDuration(beat.route)+160 : (beat.kind === "speech" || beat.kind === "interrupted") ? Math.min(9000, Math.max(3500, beat.text.length * 38)) : 1800;

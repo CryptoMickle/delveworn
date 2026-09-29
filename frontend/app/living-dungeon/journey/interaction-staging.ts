@@ -42,25 +42,43 @@ export function approachRoute(world: World, actor: string, focus: Point, distanc
 }
 
 export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {
+  const staged = stageResolvedTurn(before, proposal, outcome);
+  if (outcome.success) return staged;
+  // A blocked next step has no resolved segment. Keep its actual explanation
+  // after every committed frame, without staging an action that never happened.
+  const specific = outcome.changes.find(line => /^(You fall\.|Milo has fallen\.)/.test(line))
+    ?? outcome.changes.find(line => line.startsWith("The remaining plan stops:"))
+    ?? outcome.changes.find(line => line.endsWith("; later steps did not run."));
+  const interruption = specific?.replace(/^The remaining plan stops:\s*/, "")
+    ?? (outcome.world.turn > before.turn ? "This attempt did not succeed. Time still passed." : "This attempt could not be carried out. The room has not changed.");
+  if (!specific) return { ...staged, interruption };
+  const frame = copy(outcome.world);
+  frame.actors = copy(staged.positions);
+  const stop: RoomBeat = { kind: "interrupted", target: "player", name: "Plan stopped", text: interruption,
+    point: roomLayout(frame).pointFor("player"), frame };
+  return { ...staged, interruption, beats: [...staged.beats, stop] };
+}
+
+function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {
   if(outcome.segments?.length) {
     const beats:RoomBeat[]= [];let actors=before.actors;
     for(const segment of outcome.segments) {
-      const staged=stageRoomTurn(contactRules(segment.before) ? segment.before : {...segment.before,actors},segment.proposal,segment.result);beats.push(...staged.beats);actors=staged.positions;
+      const staged=stageResolvedTurn(contactRules(segment.before) ? segment.before : {...segment.before,actors},segment.proposal,segment.result);beats.push(...staged.beats);actors=staged.positions;
     }
     return {id:`${outcome.world.runId}:${outcome.world.turn}`,room:outcome.world.room,turn:outcome.world.turn,beats,positions:actors};
   }
   if(outcome.companyBefore) {
-    const primary = stageRoomTurn(before,proposal,{...outcome,world:outcome.companyBefore,companyBefore:undefined,companyBeats:undefined});
+    const primary = stageResolvedTurn(before,proposal,{...outcome,world:outcome.companyBefore,companyBefore:undefined,companyBeats:undefined});
     const beats=(outcome.companyBeats ?? []).map(beat=>({...beat,frame:beat.frame ? {...beat.frame,actors:{...primary.positions,milo:roomLayout(beat.frame).pointFor("milo")}} : undefined}));
     return {...primary,beats:[...primary.beats,...beats],positions:{...primary.positions,milo:roomLayout(outcome.world).pointFor("milo")}};
   }
   if(outcome.helperBefore) {
-    const primary = stageRoomTurn(before, proposal, {...outcome, world:outcome.helperBefore, helperBefore:undefined, helperBeats:undefined});
+    const primary = stageResolvedTurn(before, proposal, {...outcome, world:outcome.helperBefore, helperBefore:undefined, helperBeats:undefined});
     const helperBeats = (outcome.helperBeats ?? []).map(beat => ({...beat, frame:beat.frame ? {...beat.frame, actors:{...primary.positions, milo:roomLayout(beat.frame).pointFor("milo")}} : undefined}));
     return {...primary, beats:[...primary.beats,...helperBeats], positions:{...primary.positions, milo:roomLayout(outcome.world).pointFor("milo")}};
   }
   if(outcome.reportBefore) {
-    const primary=stageRoomTurn(before,proposal,{...outcome,world:outcome.reportBefore,reportBefore:undefined,reportBeats:undefined});
+    const primary=stageResolvedTurn(before,proposal,{...outcome,world:outcome.reportBefore,reportBefore:undefined,reportBeats:undefined});
     const reportBeats=(outcome.reportBeats??[]).map(beat=>({...beat,frame:beat.frame?{...beat.frame,actors:{...primary.positions,...(beat.frame.room===2?{witness:beat.frame.courier!.point}:{})}}:undefined}));
     return {...primary,beats:[...primary.beats,...reportBeats],positions:{...primary.positions,...(outcome.world.room===2?{witness:outcome.world.courier!.point}:{})}};
   }
