@@ -5,7 +5,7 @@ import { agreementRules, ITEM_AGREEMENT_INSTRUCTIONS } from "./item-agreements";
 import { reportRules } from "./report-delivery";
 import { helperRules } from "./milo-help";
 import { groundedContext, readJourney, MEMORY_INSTRUCTIONS, type JourneyMemory } from "./journal-memory";
-import { currentRules } from "./world-rules";
+import { currentRules, characterCapabilities } from "./world-rules";
 import { contactRules } from "./physical-contact";
 import { materialRules } from "./material-reach";
 import { requestDeadline } from "./request-deadline";
@@ -51,7 +51,7 @@ connect(target metal sound-maker,materials:[flexible cord]): attaches a real cor
 repair(target stores-door,materials:[wooden boards]): requires a carried metal tool; repairs the collapsed ramp and opens the onward route. Can be safe with real materials.
 climb(target stores-door,materials:[flexible line]): bold alternative to repairing the collapsed ramp. Success secures the route for Milo too. Ordinary open effects cannot bypass the collapsed ramp.
 rest(target kevin): Kevin uses his one set of bandages to restore up to8 health, only if friendly and no fighting. No healing elsewhere.
-reflect(text): Tilly answers a direct question about remembered preferences, actual past events or advice. Use ready, safe, one reflect effect, target player, with her actual concise answer in text. The player hears effects[0].text, not reason: put the actual answer there first. Write one or two COMPLETE short sentences, aiming for 190 characters or fewer within the 240-character limit. Summarize the answer before adding context. Never spend the space on a chronology then trail off with a dash, ellipsis, or unfinished clause. If asked for alternatives, one complete useful option is enough. Rewrite shorter before returning the JSON. This costs no turn and changes no room facts. Never invent a person named Tilly in world.things, and never return ready with empty effects. Do not use clarify just to deliver a known answer.
+reflect(text): Tilly answers a question addressed to HER about remembered preferences, actual past events or advice. An explicit request to ask or speak to an NPC is a fresh conversation, even when that question was answered earlier: use say(player,question), say(NPC,answer), allowing the NPC to acknowledge the repetition. Never substitute Tilly recalling the answer for actually asking that NPC. A recap such as What did Gary say is still free reflection. Use ready, safe, one reflect effect, target player, with her actual concise answer in text. The player hears effects[0].text, not reason: put the actual answer there first. Write one or two COMPLETE short sentences, aiming for 190 characters or fewer within the 240-character limit. Summarize the answer before adding context. Never spend the space on a chronology then trail off with a dash, ellipsis, or unfinished clause. If asked for alternatives, one complete useful option is enough. Rewrite shorter before returning the JSON. This costs no turn and changes no room facts. Never invent a person named Tilly in world.things, and never return ready with empty effects. Do not use clarify just to deliver a known answer.
 remember(text): store an explicitly stated player preference/correction (max240 chars), not invented facts. forget(target saved note id): remove a preference. These are separate no-turn requests and cannot be mixed with physical acts. Player notes are wishes, not proof that an action happened. Use durable facts and notes as well as recent history; the player can correct notes.
 promise(target NPC,name condition,materials optional item): uncertain/bold offer with tracked terms. Conditions return-item or bring-item require one real named portable item, due before escape; no-fire forbids new ignition until escape; spare forbids attacking that NPC. These apply to any present free NPC. Use move for a transfer/loan, and the explicit ownership rules below for permanent gifts when available. Use friendly/open for actual accepted cooperation. Mere questions about a deal grant nothing. Never claim a gift or contact without matching effects. Gary's original formal agreements remain supported separately.
 Kevin wants his stock used sensibly and can explain the damaged ramp. Witness wants a truthful account and can ask for real materials in exchange for cooperation. Milo is an opinionated cartographer: he explains routes and concrete material possibilities from facts, not unseen items. Echo counters only delivered reports; point to those actual preparations. If asked for advice, make it useful, short and specific to the current state.
@@ -165,14 +165,14 @@ export async function interpret(text: string, save: Save, world: World, requestI
             break;
           }
           if (hasDialogueDirection(parsed) || hasUnsupportedPassageClaim(world,parsed) || hasUnsupportedOutcomeClaim(world,parsed)) { dialogueIssue = hasDialogueDirection(parsed) ? "dialogue-direction" : "unsupported-passage"; draft = parsed; continue; }
-          const issue = freshProposalIssue(world,parsed);
+          const issue = freshProposalIssue(world,parsed,text);
           if (issue && attempt === 0) { mechanicalIssue=issue; draft=parsed; continue; }
           p = parsed;
           break;
         }
         if (!p) return { ...unavailable("Tilly could not get a clear spoken reply. Nothing happened. Please try again."), failureCode: "schema", validationIssues: [dialogueIssue] };
         if (p.status === "ready") {
-          const issue = freshProposalIssue(world,p);
+          const issue = freshProposalIssue(world,p,text);
           if (issue) return { ...base, source: "ai" as const, proposal: null, message: issue };
         }
         if (controller.signal.aborted) throw new Error("cancelled");
@@ -187,11 +187,23 @@ export async function interpret(text: string, save: Save, world: World, requestI
 /** Only new interpretations are checked here; historical replay is unchanged.
  * A nominally valid sequence can still be deterministically blocked after its
  * first step (for example giving food before an unpermitted key transfer). */
-function freshProposalIssue(world:World,p:Proposal):string {
+function freshProposalIssue(world:World,p:Proposal,text:string):string {
   if(p.status!=="ready")return "";
+  const addressed=explicitQuestionRecipient(world,text);
+  if(addressed && p.effects.every(e=>e.kind==="reflect"))return `You asked to speak to ${addressed.name}, but Tilly has only recalled an earlier answer. Ask them directly with your question and their own reply.`;
   const checked=checkProposal(world,p);if(!checked.ok)return checked.reason;
   const best=resolve(world,p,0);
   return best.success ? "" : best.changes.at(-1) || "The later step cannot happen yet.";
+}
+
+/** A narrow safeguard for an explicit, single NPC question. Ambiguous/corrected
+ * requests stay with the interpreter; this is not a general intent classifier. */
+function explicitQuestionRecipient(world:World,text:string) {
+  if(/[;\n"“”]|\b(but|instead|actually|never mind|just explain|just tell|men|heller|bare forklar|bare si|ikke)\b/i.test(text))return undefined;
+  const match=text.trim().match(/^(?:tilly[, :]\s*)?(?:please\s+)?(?:ask|spør)\s+(?:the\s+)?([\p{L}-]+)\s+(?:why|what|where|when|how|whether|if|hvorfor|hva|hvor|når|hvordan|om)\b[^.!?]*[.!?]?$/iu);
+  if(!match)return undefined;
+  const name=match[1].toLowerCase();
+  return world.things.find(t=>t.kind==="person" && t.id!=="player" && (t.room===world.room || t.room==="party") && (t.id===name || t.name.toLowerCase()===name) && characterCapabilities(world,t.id).canSpeak);
 }
 
 export async function handleJourney(request: Request, options: Options = {}): Promise<Response> {

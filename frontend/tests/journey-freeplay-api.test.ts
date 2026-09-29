@@ -34,3 +34,34 @@ test('actual advice stays free, is saved as an answer, and a cache hit has no pr
  const first=await handleJourney(make(),options);assert.deepEqual((await first.json()).proposal,advice);
  assert.equal(resolve(restoreSave(s)!,advice,0).world.turn,0);const second=await handleJourney(make(),options);assert.equal(calls,1);assert.doesNotMatch(second.headers.get('Server-Timing')!,/provider_/);
 });
+
+const npcReply=p([e({target:'player',text:'Why are you guarding Milo?'}),e({target:'gary',text:'I told you: orders. I must keep watch here.'})]);
+const recalled=p([e({kind:'reflect',target:'player',text:'Gary said he is following orders.'})]);
+function followupRequest(text:string){
+ const save=newExpandedSave();save.entries.push({proposal:npcReply,roll:0});
+ return new Request(request().url,{method:'POST',headers:request().headers,body:JSON.stringify({save,text,requestId:'addressed-question'})});
+}
+for(const text of ['Ask Gary why he is guarding Milo.','Spør Gary hvorfor han vokter Milo.'])test(`a repeated addressed question stays a fresh NPC conversation: ${text}`,async()=>{
+ journeyAiInternals.clearCache();let calls=0;
+ const r=await handleJourney(followupRequest(text),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
+  const body=JSON.parse(String(init!.body)),context=JSON.parse(body.input[0].content[0].text);calls++;
+  assert.equal(context.world.turn,1);
+  if(calls===2)assert.match(body.instructions,/REPAIR the interpretation once: You asked to speak to Gary/);
+  return reply(calls===1?recalled:npcReply);
+ }});
+ const b=await r.json();assert.equal(calls,2);assert.deepEqual(b.proposal,npcReply);
+ const save=newExpandedSave();save.entries.push({proposal:npcReply,roll:0},{proposal:b.proposal,roll:0});assert.equal(restoreSave(save)!.turn,2);
+});
+test('a repeated wrong reply is rejected without caching or inventing NPC dialogue',async()=>{
+ journeyAiInternals.clearCache();let calls=0;
+ for(let i=0;i<2;i++){
+  const b=await(await handleJourney(followupRequest('Ask Gary why he is guarding Milo.'),{env,authorize:async()=> 'allowed',fetchImpl:async()=>{calls++;return reply(recalled);}})).json();
+  assert.equal(b.proposal,null);assert.match(b.message,/only recalled an earlier answer/);
+ }
+ assert.equal(calls,4);
+});
+for(const text of ['What did Gary say?','Why is Gary guarding Milo?','Should I ask Gary why he is guarding Milo?','Spør Gary hvorfor han vokter Milo, men bare forklar meg først.','Ask Gary why he is guarding Milo. Actually just remind me.','Ask Kevin why he guards the stores.'])test(`advice, revisions and absent NPCs are not forced into conversation: ${text}`,async()=>{
+ journeyAiInternals.clearCache();let calls=0;
+ const b=await(await handleJourney(followupRequest(text),{env,authorize:async()=> 'allowed',fetchImpl:async()=>{calls++;return reply(recalled);}})).json();
+ assert.equal(calls,1);assert.deepEqual(b.proposal,recalled);
+});
