@@ -315,6 +315,16 @@ Den korte resultatvisningen viser siste faktiske utfall fremfor en tidligere del
 
 Bevis: [kontrollrapport](audit/living-dungeon-clarity-2026-09-29/REPORT.md).
 
+## Gjennomføring – ombestemmelse og nøkkelbeskrivelse, trettitredje pakke, 29. september
+
+**Publisert:** `a70f583`, Ready-deployment `dpl_4khtMwqhC6HAt37h91rQnYVZUyfE`, promotert og etterkontrollert på **delveworn.app**.
+
+Et nytt ekte engelsk AI-forløp returnerte Kevins hammer, lånte forsyningsnøkkelen og omgjorde deretter bare nøkkellånet til gave. Eierskap, bærer, innfridd hammerløfte og opphevet nøkkelløfte stemte gjennom serialisering, reise til forsyningsnisjen, retur og reload. Visuell kontroll avdekket at nøkkelbeskrivelsen likevel fortsatt hevdet at den skulle lånes og returneres. Denne teksten beskriver nå bruksområdet; faktisk eierskap og aktuelle løfter vises fra spilltilstanden.
+
+**Kontroll:** To ekte AI-primærforespørsler i syntetisk lagring. Åtte lokale Chromium/WebKit-tilfeller og to offentlige etterkontroller består; motstriden ble først reprodusert som feilet regresjon på produksjon. De mottatte AI-planene brukes i nettlesertesten uten nye modellkall. TypeScript, ESLint, diff-kontroll og produksjonsbygg består. Mobilens gaveinspeksjon er visuelt kontrollert. Ingen endringer i spillregler, lagringsformat, AI-prompt, Marin, modeller eller kvoter.
+
+Bevis: [kontrollrapport](audit/living-dungeon-ownership-followup-2026-09-29/REPORT.md). Første av de tre avgrensede videre forløpene er ferdig. Materialgjenbruk/Milo og Witness/Echo gjenstår; automatisk oppfølging fortsetter.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -515,13 +525,13 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september: pakke 32 er publisert og offentlig etterkontrollert.** Brukerens nye «Fortsett. Ikke stopp» gir en videre, avgrenset gjennomgang av fri spilling. Tidligere ferdigmeldte pakker skal ikke gjentas eller gamle norske testpunkter prioriteres. Spillet, nye forespørsler, dialoger og tester er på engelsk; rapporter kan være norske.
+**29. september kl. 21:30: pakke 33 er publisert og offentlig etterkontrollert.** Brukerens nye «Fortsett. Ikke stopp» gir en videre, avgrenset gjennomgang av fri spilling. Tidligere ferdigmeldte pakker skal ikke gjentas eller gamle norske testpunkter prioriteres. Spillet, nye forespørsler, dialoger og tester er på engelsk; rapporter kan være norske.
 
-1. **Avtaler og ombestemmelse:** Prøv en ny sammenhengende engelsk samtale om lån/gave/handel med en rettelse etterpå. Sammenlign eierskap, bærer, posisjon og løfter før/etter handling, romskifte og reload. Rett påviste brudd, ikke hypotetiske nye spillregler.
-2. **Gjenbruk og Milos hjelp:** Følg et faktisk materiale fra bruk til frigjøring og ny bruk, med Milo, avbrudd og ny beskjed. Kontroller at samme ting ikke dobbeltbrukes, og at tilgjengelighet, posisjon og synlig utfall stemmer.
+1. **Ferdig – avtaler og ombestemmelse:** Ekte engelsk returnert hammer → nytt nøkkellån → ombestemmelse til gave er kontrollert med faktiske eiere og løfter, romskifte, retur og reload. Motstridende nøkkelbeskrivelse er rettet og publisert i pakke 33. Ikke gjenta dette forløpet uten ny relevant feil.
+2. **Neste – gjenbruk og Milos hjelp:** Følg et faktisk materiale fra bruk til frigjøring og ny bruk, med Milo, avbrudd og ny beskjed. Kontroller at samme ting ikke dobbeltbrukes, og at tilgjengelighet, posisjon og synlig utfall stemmer.
 3. **Witness til Echo:** Gjennomfør et nytt forløp med konkret rapport underveis, stengt/åpnet conduit og senere strategi hos Echo. Bare faktisk leverte opplysninger skal påvirke hva Echo vet og hvordan tidligere taktikk møtes.
 
-Bruk passende deterministiske regresjoner og visuell kontroll; begrens første ekte AI-prøve til høyst seks primærforespørsler samlet over disse forløpene. Ekstra forespørsler skal bare gjenskape eller kontrollere en dokumentert feil, og telles i rapporten. Ingen taleprøver trengs uten endring eller konkret mistanke i talekjeden. Behold Marin, modeller og kvoter.
+Bruk passende deterministiske regresjoner og visuell kontroll; begrens første ekte AI-prøve til høyst seks primærforespørsler samlet over disse forløpene. **2 av 6 primærforespørsler er brukt i pakke 33; 4 gjenstår for punkt 2–3.** Ingen ekstra feilreparasjonskall eller talekall er brukt. Ekstra forespørsler skal bare gjenskape eller kontrollere en dokumentert feil, og telles i rapporten. Ingen taleprøver trengs uten endring eller konkret mistanke i talekjeden. Behold Marin, modeller og kvoter.
 
 Oppdater denne listen med faktisk fremdrift etter hver leveranse. Publiser bare ferdig kontrollerte endringer, bevar alle brukerlagringer og stopp ikke mellom pakkene for å vente på et nytt «fortsett». Eksisterende heartbeat `living-dungeon-nattutvikling-til-08-35` er bekreftet **ACTIVE**, med oppfølging hvert 20. minutt. Når de tre forløpene og eventuelle påviste feil er ferdig behandlet, avsluttes denne gjennomgangen fremfor å utvide den til en endeløs ønskeliste.
 

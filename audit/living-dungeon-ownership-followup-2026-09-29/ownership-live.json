@@ -1,0 +1,461 @@
+{
+  "base": "https://delveworn.app",
+  "save": {
+    "version": 13,
+    "scenario": "journey-alcove-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "ownership-549881c9-c201-42a8-aec3-1f0a89701fda",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before leaving here. No fires on your journey, either."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": [
+            "return-key",
+            "no-fire"
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to Kevin’s Stores.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "promise",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "hammer"
+              ],
+              "name": "return-item",
+              "traits": [],
+              "text": "I will return your hammer."
+            },
+            {
+              "kind": "move",
+              "target": "hammer",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 40,
+            "top": 40
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Return Kevin’s hammer, then borrow his supply key with a promise to bring it back after the alcove.",
+          "assumption": "Kevin is within reach and willing to take back his hammer and lend the key.",
+          "reason": "You return the hammer first, then take the key as a loan.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "hammer",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "kevin",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "promise",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "supply-key"
+              ],
+              "name": "return-item",
+              "traits": [],
+              "text": "I will return your supply key after visiting the alcove."
+            },
+            {
+              "kind": "move",
+              "target": "supply-key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Fair enough. Bring it back intact when you’re done in the alcove."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 40,
+            "top": 40
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Ask Kevin to give you the supply key permanently instead of lending it.",
+          "assumption": "Kevin may agree, releasing your promise to return the key.",
+          "reason": "The key remains Kevin’s until he accepts it as a gift.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "agreement",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "supply-key"
+              ],
+              "name": "gift",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 40,
+            "top": 40
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "text": "Kevin, actually I don't need the hammer. Take it back, and lend me your supply key instead. I'll return that after visiting the alcove.",
+      "status": 200,
+      "ms": 7716,
+      "reply": {
+        "revision": 8,
+        "runId": "ownership-549881c9-c201-42a8-aec3-1f0a89701fda",
+        "requestId": "09e2968a-020d-47c1-8d97-1d5ee4c8df69",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Return Kevin’s hammer, then borrow his supply key with a promise to bring it back after the alcove.",
+          "assumption": "Kevin is within reach and willing to take back his hammer and lend the key.",
+          "reason": "You return the hammer first, then take the key as a loan.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "hammer",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "kevin",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "promise",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "supply-key"
+              ],
+              "name": "return-item",
+              "traits": [],
+              "text": "I will return your supply key after visiting the alcove."
+            },
+            {
+              "kind": "move",
+              "target": "supply-key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Fair enough. Bring it back intact when you’re done in the alcove."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Kevin’s spare hammer → kevin.",
+          "Promise kept: Return Kevin’s spare hammer intact to Quartermaster Kevin before escaping.",
+          "You promise Quartermaster Kevin: Return Supply key intact to Quartermaster Kevin before escaping.",
+          "Supply key → your satchel.",
+          "Quartermaster Kevin: “Fair enough. Bring it back intact when you’re done in the alcove.”"
+        ]
+      }
+    },
+    {
+      "text": "Actually, may I keep this one as a gift instead? Leave everything else as it is.",
+      "status": 200,
+      "ms": 4217,
+      "reply": {
+        "revision": 12,
+        "runId": "ownership-549881c9-c201-42a8-aec3-1f0a89701fda",
+        "requestId": "29a8eadb-d7d9-4a07-9fb2-e4208af09048",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Ask Kevin to give you the supply key permanently instead of lending it.",
+          "assumption": "Kevin may agree, releasing your promise to return the key.",
+          "reason": "The key remains Kevin’s until he accepts it as a gift.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "agreement",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "supply-key"
+              ],
+              "name": "gift",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "outcome": {
+        "success": true,
+        "changes": [
+          "Quartermaster Kevin releases you from this promise: Return Supply key intact to Quartermaster Kevin before escaping.",
+          "Quartermaster Kevin gives you Supply key. It is yours to keep."
+        ]
+      }
+    }
+  ]
+}
