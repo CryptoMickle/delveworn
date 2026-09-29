@@ -25,6 +25,7 @@ import { MobileSheet, useMobileJourney, type MobilePanel } from "./mobile-sheet"
 import { MobileActionDock } from "./mobile-action-dock";
 import { TillyBubble } from "./tilly-bubble";
 import { useTillyVoice } from "./use-tilly-voice";
+import { visibleOutcome } from "./outcome-summary";
 import { spokenClarification, spokenOutcome } from "./voice-copy";
 import { useDictation } from "./use-dictation";
 import { type Point } from "./navigation";
@@ -404,13 +405,13 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     <div className={styles.layout}>
       <section className={styles.world} aria-label="Room and belongings"><JourneyScene walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
         {!mobile && <>{health}{inspection}{belongings}</>}
-        {result.length > 0 && !mobile && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{spokenOutcome(result)}</p><button onClick={voiceDetails}>Full details</button></div>}
+        {result.length > 0 && !mobile && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{visibleOutcome(world,result)}</p><button onClick={voiceDetails}>Full details</button></div>}
       </section>
       {!mobile && <section className={styles.decisions} aria-label="Your next attempt">{attempt}{travel}{journal}</section>}
     </div>
     {mobile ? <>
       <MobileActionDock>
-        {result.length > 0 && <button className={`${styles.roomOutcome} ${styles.dockOutcome}`} aria-label="Room outcome" onClick={voiceDetails}><b>{result[0] === "Tilly replies." ? "TILLY’S REPLY" : "LATEST OUTCOME"} <small>Full details →</small></b><span>{spokenOutcome(result[0] === "Tilly replies." ? result.slice(1) : result)}</span></button>}
+        {result.length > 0 && <button className={`${styles.roomOutcome} ${styles.dockOutcome}`} aria-label="Room outcome" onClick={voiceDetails}><b>{result[0] === "Tilly replies." ? "TILLY’S REPLY" : "LATEST OUTCOME"} <small>Full details →</small></b><span>{visibleOutcome(world,result)}</span></button>}
         <button className={styles.rookAction} onClick={openWriting} disabled={conflict}><Image src={ROOK_PORTRAIT} alt="" width={36} height={36} /><span>{world.won ? "Your ending" : busy ? "Tilly is thinking…" : review ? "Clarify with Tilly" : opponents(world).length ? "Fight or write" : "Write to Tilly"}</span></button>
         <button onClick={() => navigate("things")}>Things</button><button onClick={() => navigate("journal")}>Journal</button>
       </MobileActionDock>

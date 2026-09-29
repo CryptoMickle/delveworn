@@ -392,3 +392,8 @@
 
 /* Room popovers stay beneath the fixed conversation and action controls. */
 .room{isolation:isolate}
+
+/* A landscape room may be narrower than the phone breakpoint suggests. */
+.painting[data-compact-labels=true] .workspace .roomProp>small{display:none}
+.painting[data-compact-labels=true] .workspace .roomProp[aria-pressed=true]>small{display:block;background:#102018e6;padding:2px 4px}
+.workspace:has(.roomProp[aria-pressed=true]) .zoneTable{visibility:hidden}

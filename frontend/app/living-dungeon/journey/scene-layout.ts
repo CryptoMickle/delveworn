@@ -16,7 +16,7 @@ const preferred: Record<string, Record<string, Point>> = {
   table: { player: { left: 20, top: 56 }, milo: { left: 68, top: 63 }, npc: { left: 52, top: 40 } },
   gate: { player: { left: 87, top: 77 }, milo: { left: 64, top: 79 }, npc: { left: 70, top: 52 } },
 };
-type Box = { left: number; right: number; top: number; bottom: number };
+export type Box = { left: number; right: number; top: number; bottom: number };
 const overlaps = (a: Box, b: Box) => a.left < b.right + 1 && a.right > b.left - 1 && a.top < b.bottom + 1 && a.bottom > b.top - 1;
 const box = (p: Point, width: number, height: number, above = 0, below = 0): Box => ({ left: p.left - width / 2, right: p.left + width / 2, top: p.top - height - above, bottom: p.top + below });
 const inside = (b: Box) => b.left >= 3 && b.right <= 97 && b.top >= 2 && b.bottom <= 88;
@@ -118,26 +118,36 @@ export function sceneLocation(world: World, thing: Thing): string {
 
 /** Name labels have their own collision layout; saved feet never move to make
  * room for text. Coordinates use the painting, not each actor's small box. */
-export function characterLabels(world: World, focus: string | null = null, visible?: Map<string, Point & { height: number }>) {
+export function characterLabels(world: World, focus: string | null = null, visible?: Map<string, Point & { height: number }>, geometry?: {
+  sizes: Map<string, {width:number; height:number}>; obstacles: Box[];
+  objects?: Map<string, Point & {width:number; height:number}>;
+}) {
   const layout = roomLayout(world), occupied: Box[] = layout.floor.filter(t=>t.position).map(t=>{
     const size=loosePropSize(t);return box(t.position!,Math.max(10,size.height*size.aspect/10),size.height/6.67,0,4);
   }), labels = new Map<string, Point>();
-  const people = [...layout.people].sort((a,b) => Number(b.id === focus) - Number(a.id === focus));
-  for (const person of people) {
-    const feet = visible?.get(person.id) ?? layout.pointFor(person.id), height = visible?.get(person.id)?.height ?? CHARACTER_SCALE[person.id as SceneCharacter].height / 6.67;
-    const status = combatStatus(world, person.id);
-    const extraLine = Boolean(status || person.tags.includes("bound"));
-    const width = Math.min(34, Math.max(status ? 31 : 13, shortName(person).length * 1.65 + 5));
-    const preferredTop = Math.max(6, feet.top - height - 6);
-    const candidates: Point[] = [];
-    for (const dy of [0,-7,7,-14,14,21]) for (const dx of [0,-14,14,-25,25]) {
-      const point = { left: Math.max(width/2+1,Math.min(99-width/2,feet.left+dx)), top: Math.max(4,Math.min(87,preferredTop+dy)) };
-      if (!candidates.some(p=>p.left===point.left&&p.top===point.top)) candidates.push(point);
+  if (geometry) occupied.push(...geometry.obstacles);
+  const captions = layout.people.map(person => {
+    const feet=visible?.get(person.id)??layout.pointFor(person.id), height=visible?.get(person.id)?.height??CHARACTER_SCALE[person.id as SceneCharacter].height/6.67;
+    const status=combatStatus(world,person.id), size=geometry?.sizes.get(person.id);
+    const captionHeight=size?.height??(status||person.tags.includes("bound")?12:6);
+    return {id:person.id,left:feet.left,top:Math.max(6,feet.top-height-(size?captionHeight/2+1.5:6)),
+      width:size?.width??Math.min(34,Math.max(status?31:13,shortName(person).length*1.65+5)),height:captionHeight};
+  });
+  for(const [id,caption] of geometry?.objects ?? []) captions.push({id,...caption});
+  captions.sort((a,b)=>Number(b.id===focus)-Number(a.id===focus));
+  for (const caption of captions) {
+    const {width,height}=caption, candidates:Point[]=[];
+    for(const dy of [0,-7,7,-14,14,21,-21,28,-28]) for(const dx of [0,-14,14,-25,25,-40,40]) {
+      const point={left:Math.max(width/2+1,Math.min(99-width/2,caption.left+dx)),top:Math.max(height/2+1,Math.min(99-height/2,caption.top+dy))};
+      if(!candidates.some(p=>p.left===point.left&&p.top===point.top))candidates.push(point);
     }
-    candidates.sort((a,b)=>Math.abs(a.left-feet.left)+Math.abs(a.top-preferredTop)*1.2-Math.abs(b.left-feet.left)-Math.abs(b.top-preferredTop)*1.2);
-    const bounds=(p:Point)=>({left:p.left-width/2,right:p.left+width/2,top:p.top-(extraLine ? 6 : 3),bottom:p.top+(extraLine ? 6 : 3)});
-    const position=candidates.find(p=>!occupied.some(b=>overlaps(bounds(p),b)))??candidates[0];
-    labels.set(person.id,position);occupied.push(bounds(position));
+    candidates.sort((a,b)=>Math.abs(a.left-caption.left)+Math.abs(a.top-caption.top)*1.2-Math.abs(b.left-caption.left)-Math.abs(b.top-caption.top)*1.2);
+    const bounds=(p:Point)=>({left:p.left-width/2,right:p.left+width/2,top:p.top-height/2,bottom:p.top+height/2});
+    const blocked=(p:Point)=>occupied.reduce((sum,b)=>{
+      const a=bounds(p);return sum+Math.max(0,Math.min(a.right,b.right+1)-Math.max(a.left,b.left-1))*Math.max(0,Math.min(a.bottom,b.bottom+1)-Math.max(a.top,b.top-1));
+    },0);
+    const position=candidates.find(p=>!occupied.some(b=>overlaps(bounds(p),b)))??[...candidates].sort((a,b)=>blocked(a)-blocked(b))[0];
+    labels.set(caption.id,position);occupied.push(bounds(position));
   }
   return labels;
 }

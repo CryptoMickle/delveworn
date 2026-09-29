@@ -81,14 +81,26 @@ test("the player caption follows a paused walk and a new destination", async ({ 
   await floor.scrollIntoViewIfNeeded();
   const tap = async (left: number, top: number) => { const r = (await floor.boundingBox())!; await page.mouse.click(r.x + r.width * left / 100, r.y + r.height * top / 100); };
   const pause = async (fraction: number) => player.evaluate(async (el, f) => { const a = el.getAnimations()[0]; await a.ready; a.pause(); a.currentTime = Number(a.effect!.getTiming().duration) * f; }, fraction);
+  // Captions may move aside to avoid a fixture. Their visible leader must
+  // still end at the current head, including a paused or retargeted walk.
+  const captionAnchor = () => floor.evaluate(el => {
+    const room=el.getBoundingClientRect(),body=el.querySelector('[data-person-id="player"]')!.getBoundingClientRect();
+    const text=el.querySelector('[data-label-for="player"]')!.getBoundingClientRect();
+    const path=el.querySelector('[data-label-leader="player"]')?.getAttribute('d')?.match(/-?\d+(?:\.\d+)?/g)?.map(Number);
+    const x=path?.length?room.x+path.at(-2)!/100*room.width:text.x+text.width/2;
+    const error=path?.length?Math.hypot(x-body.x-body.width/2,room.y+path.at(-1)!/100*room.height-body.y-room.height/100):Math.abs(x-body.x-body.width/2);
+    return {x,error};
+  });
   await tap(80, 85); await expect(player).toHaveAttribute("data-walking", "true");
-  await pause(.2); await expect.poll(async () => { const a = (await label.boundingBox())!, b = (await player.boundingBox())!; return Math.abs(a.x + a.width / 2 - b.x - b.width / 2); }).toBeLessThan(4);
-  const first = (await label.boundingBox())!;
-  await pause(.65); await expect.poll(async () => (await label.boundingBox())!.x - first.x).toBeGreaterThan(30);
+  await pause(.2); await expect.poll(async () => (await captionAnchor()).error).toBeLessThan(4);
+  const first=await captionAnchor();
+  await pause(.65); await expect.poll(async () => (await captionAnchor()).x-first.x).toBeGreaterThan(30);
+  await expect.poll(async () => (await captionAnchor()).error).toBeLessThan(4);
   const visible = await player.boundingBox();
   await tap(14, 77); await expect(player).toHaveAttribute("data-walking", "true"); await pause(.05);
-  const next = (await label.boundingBox())!;
-  expect(Math.abs(next.x + next.width / 2 - visible!.x - visible!.width / 2)).toBeLessThan(50);
+  await expect.poll(async () => (await captionAnchor()).error).toBeLessThan(4);
+  expect(Math.abs((await captionAnchor()).x-visible!.x-visible!.width/2)).toBeLessThan(50);
+  await expect(label).toBeVisible();
   await expect(player.locator("[data-avatar-facing]")).toHaveAttribute("data-avatar-facing", "left");
   expect(restoreSave(JSON.parse((await saved(page))!))!.turn).toBe(0);
 });
