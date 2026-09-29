@@ -66,3 +66,16 @@ test('correcting Gary’s reversed promise preserves the deal and displays his o
  const raw=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);expect(raw).not.toContain('I promise to return your key');
  await page.screenshot({path:info.outputPath('correct-speaker.png')});await preserved(page);
 });
+
+
+test('borrowing the key leaves rescue and gate opening for the player’s next request',async({page},info)=>{
+ const request='I accept those terms. Lend me the key so I can free Milo.';
+ const loan=p([e({kind:'move',target:'cheese',place:'gary'}),e({kind:'move',target:'key',place:'player'}),e({target:'gary',text:'Take my key. Bring it back before you leave.'})],{garyDecision:'accepts-deal',agreements:['return-key'],risk:'uncertain'});
+ const excessive={...loan,effects:[...loan.effects,e({kind:'tag',target:'milo',tag:'bound',enabled:false}),e({kind:'tag',target:'door',tag:'open',enabled:true})]};
+ let drafts=0;const trace=await interpreter(page,text=>text===request?++drafts===1?excessive:loan:rescue);await start(page);
+ await compose(page,request);await finishAction(page);const borrowed=(await read(page))!;
+ expect(trace.calls()).toBe(2);expect(borrowed.things.find(t=>t.id==='key')!.place).toBe('player');expect(itemOwner(borrowed,'key')).toBe('gary');expect(borrowed.things.find(t=>t.id==='milo')!.tags).toContain('bound');expect(borrowed.things.find(t=>t.id==='door')!.tags).not.toContain('open');
+ await page.screenshot({path:info.outputPath('loan-before-rescue.png')});
+ await compose(page,'Use the key to free Milo.');await finishAction(page);const freed=(await read(page))!;
+ expect(freed.things.find(t=>t.id==='milo')!.tags).not.toContain('bound');expect(freed.things.find(t=>t.id==='door')!.tags).not.toContain('open');expect(freed.turn).toBeGreaterThan(borrowed.turn);await preserved(page);
+});

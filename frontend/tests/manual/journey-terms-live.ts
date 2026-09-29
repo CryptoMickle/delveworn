@@ -1,4 +1,4 @@
-/** Two authorized requests in one synthetic journey. Never opens browser saves. */
+/** Bounded authorized requests in a synthetic journey, or one resumed follow-up. Never opens browser saves. */
 import assert from 'node:assert/strict';
 import {hasReversedKeyPromise} from '../../app/living-dungeon/journey/dialogue';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -22,7 +22,7 @@ async function main(){
   assert.equal(response.status,200);assert.equal(reply.source,'ai');const proposal=reply.proposal as Proposal;assert.equal(proposal?.status,'ready');assert.equal(hasReversedKeyPromise(proposal),false,'Gary must not speak the player’s promise');
   const before=restoreSave(save)!;assert.equal(checkProposal(before,proposal).ok,true);const outcome=resolve(before,proposal,roll);
   record.outcome={success:outcome.success,changes:outcome.changes,turn:outcome.world.turn,agreements:outcome.world.agreements,permission:outcome.world.garyPermission};save=placementStep(save,proposal,roll);persist();
-  assert.equal(outcome.success,true);console.log(`PASS (${record.ms}ms): ${text}`);return {proposal,world:restoreSave(save)!};
+  assert.equal(outcome.success,true);console.log(`Resolved (${record.ms}ms): ${text}`);return {proposal,world:restoreSave(save)!};
  }
  if(!resume){
  const question=await ask('Gary, what would you want in exchange for freeing Milo? I am asking about your terms, not accepting a deal yet.',99);
@@ -32,5 +32,7 @@ async function main(){
  const accepted=await ask('I accept those terms. Lend me the key so I can free Milo.',0);
  assert.equal(accepted.world.garyPermission,true);assert.ok(accepted.world.agreements.length>0);assert.equal(accepted.world.things.find(t=>t.id==='key')!.place,'player');
  assert.ok(accepted.world.things.find(t=>t.id==='milo')!.tags.includes('bound'),'borrowing the key does not silently free Milo');
+ assert.ok(!accepted.world.things.find(t=>t.id==='door')!.tags.includes('open'),'borrowing the key does not silently open the gate');
+ console.log('PASS: accepted loan, correct promise speaker, Milo still bound, gate still closed.');
 }
 void main().catch(error=>{console.error(error instanceof Error?error.message:error);process.exitCode=1;});

@@ -68,3 +68,28 @@ test('speaker guard keeps player promises and genuine quoted instructions',()=>{
  assert.equal(hasReversedKeyPromise({...reversed,effects:[e({target:'gary',text:'I’ll bring your key back before I leave.'})]}),true);
  assert.equal(hasReversedKeyPromise({...reversed,agreements:['no-fire']}),false);
 });
+
+const overextended={...corrected,effects:[...corrected.effects,e({kind:'tag',target:'milo',tag:'bound',enabled:false}),e({kind:'tag',target:'door',tag:'open',enabled:true})]};
+test('borrowing a key for a later rescue repairs the loan without performing that rescue',async()=>{
+ for(const text of ['I accept those terms. Lend me the key so I can free Milo.','Gary, could you lend me your key?','Borrow the key so we can rescue Milo.']){
+  journeyAiInternals.clearCache();let calls=0;const save=newExpandedSave(),before=JSON.stringify(save);
+  const b=await(await handleJourney(request(save,text),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
+   calls++;assert.match(JSON.parse(String(init!.body)).instructions,/This request asks only to borrow the key/);
+   return Response.json({status:'completed',output_text:JSON.stringify(calls===1?overextended:corrected)});
+  }})).json();
+  assert.equal(calls,2);assert.deepEqual(b.proposal,corrected);assert.equal(JSON.stringify(save),before);
+  const world=resolve(restoreSave(save)!,b.proposal,0).world;
+  assert.equal(world.things.find(t=>t.id==='key')!.place,'player');assert.ok(world.things.find(t=>t.id==='milo')!.tags.includes('bound'));assert.ok(!world.things.find(t=>t.id==='door')!.tags.includes('open'));
+ }
+});
+test('a repeated loan overreach becomes an empty clarification, not a silently shortened action',async()=>{
+ journeyAiInternals.clearCache();let calls=0;
+ const b=await(await handleJourney(request(newExpandedSave(),'Lend me the key so I can free Milo.'),{env,authorize:async()=> 'allowed',fetchImpl:async()=>{calls++;return Response.json({status:'completed',output_text:JSON.stringify(overextended)});}})).json();
+ assert.equal(calls,2);assert.equal(b.proposal.status,'clarify');assert.match(b.proposal.reason,/separate request/);assert.deepEqual(b.proposal.effects,[]);assert.deepEqual(b.proposal.agreements,[]);
+});
+test('an explicit compound rescue still executes, and historical loan proposals retain their outcome',async()=>{
+ journeyAiInternals.clearCache();let calls=0;const save=newExpandedSave();
+ const b=await(await handleJourney(request(save,'Borrow the key, then free Milo and open the gate.'),{env,authorize:async()=> 'allowed',fetchImpl:async()=>{calls++;return Response.json({status:'completed',output_text:JSON.stringify(overextended)});}})).json();
+ assert.equal(calls,1);assert.deepEqual(b.proposal,overextended);
+ const world=resolve(restoreSave(save)!,overextended,0).world;assert.ok(!world.things.find(t=>t.id==='milo')!.tags.includes('bound'));assert.ok(world.things.find(t=>t.id==='door')!.tags.includes('open'));
+});
