@@ -24,7 +24,7 @@ test('a doomed split exchange is repaired before the player gives anything away'
 test('a second doomed interpretation is not executed or cached',async()=>{
  journeyAiInternals.clearCache();let calls=0;const req=request(),text=await req.text();const make=()=>new Request(req.url,{method:'POST',headers:req.headers,body:text});
  const options={env,authorize:async()=> 'allowed' as const,fetchImpl:async()=>{calls++;return reply(split);}};
- for(let i=0;i<2;i++){const r=await(await handleJourney(make(),options)).json();assert.equal(r.proposal,null);assert.match(r.message,/Taking from an unwilling/);}
+ for(let i=0;i<2;i++){const r=await(await handleJourney(make(),options)).json();assert.equal(r.proposal.status,"clarify");assert.deepEqual(r.proposal.effects,[]);assert.match(r.proposal.reason,/Taking from an unwilling/);}
  assert.equal(calls,4);
 });
 test('actual advice stays free, is saved as an answer, and a cache hit has no provider timing',async()=>{
@@ -57,7 +57,7 @@ test('a repeated wrong reply is rejected without caching or inventing NPC dialog
  journeyAiInternals.clearCache();let calls=0;
  for(let i=0;i<2;i++){
   const b=await(await handleJourney(followupRequest('Ask Gary why he is guarding Milo.'),{env,authorize:async()=> 'allowed',fetchImpl:async()=>{calls++;return reply(recalled);}})).json();
-  assert.equal(b.proposal,null);assert.match(b.message,/only recalled an earlier answer/);
+  assert.equal(b.proposal.status,"clarify");assert.deepEqual(b.proposal.effects,[]);assert.match(b.proposal.reason,/only recalled an earlier answer/);
  }
  assert.equal(calls,4);
 });
