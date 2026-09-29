@@ -533,7 +533,7 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 9. **Lagring:** Gamle v1–v3-fixtures, eksisterende v4, ny versjon, korrupt data, lange journaler og alle kapasitetsgrenser. Ingen ugyldig save overskriver en gyldig.
 10. **Spillforståelse:** Minst fem førstegangstestere forsøker egne ideer uten muntlig hjelp. Registrer hvor de stopper og hva de tror skjedde. Målet er at minst fire kan forklare første utfall og velge neste handling; et lite utvalg er veiledende, ikke statistisk bevis.
 
-## Neste konkrete oppgave
+## Sluttstatus for den avgrensede gjennomgangen
 
 **29. september: de tre avgrensede videre forløpene er ferdig kontrollert.** Seneste publiserte spillendring er fortsatt pakke 33, `a70f583`. Gjennomgangen utvides ikke til nye oppgaver. Spillet, forespørslene, dialogen og regresjonstestene er på engelsk.
 
@@ -546,3 +546,13 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 Automatisk oppfølging `living-dungeon-nattutvikling-til-08-35` er bekreftet **PAUSED** i appen etter ferdig dokumentasjons- og skjermbildekontroll. Ingen ny utviklingsoppgave er nødvendig for å fullføre denne avgrensede bestillingen.
 
 **Gjenstår manuelt:** Fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver, samt fem førstegangstestere, er fortsatt **uutført**. Dette krever faktisk utstyr/mennesker og kan ikke erstattes av automatiske tester. Ingen invitasjoner er sendt. Tidligere historiske restpunkter skal ikke starte på nytt uten at senere ferdigmeldinger leses først.
+
+## Neste konkrete oppgave – lengre ekspedisjon
+
+Brukeren har etter sluttkontrollen påpekt at tre–fire rom er for kort når spillet er lært, og bedt om en plan for veien videre. Ny prioritering er dokumentert i [Living Dungeon – veien videre](LIVING_DUNGEON_VEIEN_VIDERE_2026-09-29.md). Dette er en ny innholdsutvidelse, ikke en gjenåpning av ferdigmeldte feilpakker.
+
+Planen går fra dagens fem håndlagde rom til åtte, deretter elleve. Første leveranse gir Echo et kapittelvalg, to alternative nye rom og en felles heis med en fullverdig avslutning. Hver gren skal fungere alene. Gamle reiser og oppfylte/brutte løfter bevares; erfarne spillere får en eksplisitt, beskyttet fortsettelse.
+
+**Første implementeringssteg:** frys representative v13-forløp, skill eksplisitte utganger og scenarioruter fra `ROOMS.length`, og bygg deretter Flooded Works som første del av det nye kapittelet. Det nye området publiseres først når begge grener og heisavslutningen er spillbare.
+
+**Status:** Kun planlegging er utført for denne utvidelsen. Ingen runtime-kode eller produksjon er endret, ingen nye API-prøver er brukt, og eksisterende natt-automatisering forblir PAUSED. Det tidligere budsjettet på 6/6 tilhører den avsluttede kontrollen. Videre testbudsjett og akseptkrav står i den nye planen.

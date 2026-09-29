@@ -1,0 +1,182 @@
+# The Living Dungeon – veien videre
+
+Dato: 29. september 2026. Status: **utviklingsplan, ikke implementert**. Utgangspunkt: publisert spillkode `a70f583`, med gjennomførte regresjonskontroller dokumentert til `1e6b3d6`.
+
+Brukerens problem: Når spilleren har forstått hvordan spillet fungerer, er tre–fire rom for kort. Neste hovedprioritet er derfor en lengre, variert og sammenhengende reise. Den tidligere feilgjennomgangen er avsluttet; ferdige funksjoner skal gjenbrukes.
+
+## 1. Målet
+
+Bygg en kampanje med **11 håndlagde rom totalt**, der en direkte full gjennomspilling besøker **8 forskjellige rom**, og utforsking kan gi 9–11. Dagens korte avslutning beholdes som et legitimt valg. Spilleren skal kunne ta en pause og fortsette uten å starte med redningen av Milo igjen.
+
+Første publiserbare utvidelse har **8 rom totalt**: dagens fire hovedrom, forsyningsnisjen og tre nye rom. En spiller som fortsetter etter Echo besøker minst seks forskjellige rom; nisjen og den andre grenen er valgfrie. Dette er første leveranse, ikke hele sluttmålet.
+
+Målet for den ferdige kampanjen er 30–60 minutters aktiv førstegangsspilling, fordelt over én eller flere økter. Dette er et testmål, ikke målt spilletid eller et krav om å holde spilleren igjen. En god idé kan gi en raskere vei. Lengden skal komme fra interessante valg, oppdagelser og konsekvenser.
+
+**Spillerløftet:** Du og Tilly kan forsøke egne løsninger. Verden husker det som faktisk skjedde, og tidligere valg gir nye muligheter eller problemer lenger nede.
+
+## 2. Behold det som allerede virker
+
+Dagens spill har fire hovedrom og Supply Alcove, frie tekst-/stemmeforsøk, fysisk samhandling, kamp, gjenbrukbare materialer, konstruksjoner, eierskap og avtaler. Milo kan hente, holde, følge og vente. Witness leverer faktiske rapporter, og Echo reagerer på leverte opplysninger. Gjenstander og endringer blir igjen på riktig sted, og tidligere rom kan besøkes på nytt.
+
+Dette er fundamentet. Tilly, Marin-stemmen, den malte romstilen, fri gange og direkte utførelse av vanlige handlinger videreføres. All spillertekst, dialog og nye spilltester er på **engelsk**. Historiske lagringer skal bevares.
+
+Nytt arbeid: kapittelprogresjon, flere faktiske veier, nye situasjoner og et lite antall gjenbrukbare mekanismer. Nye rom skal ikke alle bestå av en vakt foran en låst dør.
+
+## 3. Kampanjens form
+
+```mermaid
+flowchart TD
+    W[The Watch Room] --> K[Kevin’s Stores]
+    K <--> S[The Supply Alcove · optional]
+    K --> A[The Listening Archive]
+    A --> E[Echo’s Threshold]
+    E --> O[Reach the surface · finish]
+    E --> F[The Flooded Works]
+    E --> B[The Beast Pens]
+    F --> L[The Old Lift]
+    B --> L
+    L --> R[Return to the surface · finish]
+    L --> H[The Broken Foundry]
+    L --> V[The Overseer’s Office]
+    H --> D[The Dungeon Heart]
+    V --> D
+```
+
+Pilene viser fremdrift, ikke automatisk enveis ferdsel. Returveier registreres eksplisitt der de er fysisk mulige. Spilleren kan utforske begge grener via et kjent knutepunkt, men trenger bare én. Overflaten er et avslutningsvalg, ikke et tolvte spillrom.
+
+| Del | Rom | Hva spilleren gjør |
+| --- | --- | --- |
+| Kapittel 1: redningen | Watch Room, Kevin, valgfri Supply Alcove, Archive, Echo | Lærer friheten gjennom å redde Milo og finne en vei ut. |
+| Kapittel 2: under porten | Flooded Works **eller** Beast Pens → Old Lift | Velger fysisk problemløsning eller samhandling med en skapning; tar konsekvensene med til heisen. |
+| Kapittel 3: hvem styrer dungeon? | Broken Foundry **eller** Overseer’s Office → Dungeon Heart | Skaffer fysisk tilgang eller innsikt/avtaler og bestemmer hva som skal skje med stedet. |
+
+Echo avslutter første kapittel. Milo peker på tegn på at flere fortsatt er fanget nedenfor; spilleren kan velge å undersøke og åpne en vei for dem. Dette er en motivasjon, ikke en tvungen redningsoppgave eller et krav om å være snill.
+
+Etter Echo er «Reach the surface» en fullført kort reise. «Continue deeper» beholder skader, følget, materialer, eiere, aktive løfter og faktiske minner. Det må være tydelig hvilket mål spilleren velger å forfølge videre.
+
+I første utgivelse slutter kapittel 2 ved en fungerende vei tilbake til overflaten. Det skal ikke vises en falsk, spillbar vei inn i rom som ennå ikke finnes. Kapittel 3 blir tilgjengelig først når hele det området er ferdig.
+
+## 4. Første utvidelse: tre rom som henger sammen
+
+Navn og fortelling nedenfor er arbeidsnavn. Funksjonen til hvert rom er styrende.
+
+| Rom | Problem og synlig tilstand | Eksempler på egne løsninger | Varig konsekvens |
+| --- | --- | --- | --- |
+| **The Flooded Works** | Vannet dekker en passasje. En pumpe og en sluse påvirker både vannstanden her og mekanikken ved heisen. | Reparer pumpen med medbrakt verktøy; avled vann med en konstruksjon; få Milo til å holde en mekanisme mens du bruker en annen; finn en fysisk annen vei. | Vannet flytter seg synlig, en rute åpnes eller stenges, og heisen får eller mister drivkraft. Materialer som blir igjen som støtte er fortsatt opptatt. |
+| **The Beast Pens** | En innestengt skapning forsvarer plassen sin. Den trenger en konkret grunn til å stole på deg eller flytte seg. | Undersøk behovet dens; tilby noe som faktisk overleveres; løsne fangenskapet; lokk den forbi en barriere; snik deg rundt eller kjemp. | Skapningen blir frigitt, hjelper i rommet, forblir fanget eller blir skadet. Spilleren kan hente en fysisk **Hauling Harness** som gir en manuell løsning ved heisen. |
+| **The Old Lift** | Heisens tilstand avhenger av valgt vei og tidligere handlinger. Målet er å få følget trygt videre eller tilbake. | Bruk drivkraft fra pumpeverket; sett opp et manuelt trekk med Hauling Harness; gjenbruk tau og støtte; fordel en konkret oppgave mellom spilleren og Milo. | Heisen beveger seg, medbrakte ting følger med, og etterlatte ting blir igjen. Spilleren får en reell avslutning eller et senere kapittelvalg. |
+
+Begge hovedgrener skal være selvstendige veier videre. Hauling Harness fra Beast Pens gir en manuell løsning, mens pumpeverket kan gi drivkraft. Heisen har dessuten en langsommere lokal reparasjonsmulighet med faktiske rester og en tydelig kostnad. Det krever ikke at spilleren beholdt tauet fra første rom, og skaper ikke nye materialer fra ingenting. Heisen må aldri kreve én nøkkeldel fra hver gren.
+
+For skapningen velges en passende figur fra Delveworns eksisterende monstergrafikk, med eget navn, motiv og nærbilde. Første leveranse bruker hjelp i det aktuelle rommet; et tredje permanent gruppemedlem er ikke nødvendig. En enkelt hyggelig replikk skal ikke automatisk gi varig lojalitet. Skapningen får få, synlige tilstander — frightened, wary, calm og hostile — med konkrete årsaker. Fjernet trussel, faktisk overlevert mat/vann eller løsnet vondt bånd kan hjelpe; ny vold eller støy kan gjøre den redd igjen. Evne til menneskelig tale bestemmes av figuren, ikke av at spilleren ber den snakke.
+
+**Avgrenset mekanikk i første omgang:**
+
+1. Betjene og holde en mekanisme med en registrert tilstand: pumpe, sluse eller trekk. Milo gjenbruker sitt eksisterende oppgavesystem; avbrudd slipper faktisk grepet.
+2. En avgrenset miljøtilstand som påvirker sikt, fremkommelighet og en koblet maskin: for eksempel tørt, grunt eller oversvømt. Ingen generell væskefysikk er nødvendig.
+3. Skapningens lokale reaksjonstilstand, knyttet til fysisk behandling og de eksisterende reglene for kontakt, mat, lyd og kamp. Ingen generell ny følgesvenn-AI.
+
+Frie formuleringer kan kombinere disse med eksisterende flytting, støtte, bygging, handel, lyd, kamp og samtale. Et rom skal støtte minst tre vesentlig forskjellige fremgangsmåter, dokumentert med faktiske motorutfall.
+
+## 5. Konsekvenser på tvers av rom
+
+Disse kjedene er konkrete design- og testkrav:
+
+- Kevins hammer lånes eller gis → brukes til pumpen → eier og returplikt er fortsatt riktige → avslutningen skiller et oppfylt løfte fra et brutt løfte.
+- Milo holder slusen → spilleren endrer mening → grepet og vannstanden endres → samme tau kan hentes og brukes ved heisen, men aldri samtidig begge steder.
+- Skapningen får mat eller blir frigitt → faktisk tilgang/hjelp åpnes → Hauling Harness bæres videre → heisen kan repareres uten å måtte løse pumpeverket også.
+- Vann ledes mot maskineriet → heisen blir drevet, men en alternativ returpassasje kan bli oversvømt → den endringen vises og huskes ved gjenbesøk.
+- Et råd fra Tilly blir korrigert → neste plan tar hensyn til rettelsen og den faktiske tilgjengelige utrustningen. Hun forklarer relevante tidligere hendelser når spilleren spør.
+
+Milo kan ikke holde et trekk, hente en gjenstand og sitte i heisen samtidig. En manuell løsning trenger en lås/støtte eller en annen faktisk bemanning før reisen.
+
+Endringer skal komme fra utførte handlinger. AI-dialog alene kan ikke gi bort en gjenstand, helbrede en person, åpne en rute eller gjøre en skapning vennlig.
+
+## 6. Andre utvidelse: tre rom til og en større avslutning
+
+Denne delen starter først etter at den første forgreningen fungerer som et helt spillforløp.
+
+| Rom | Egen rolle | Hva det gir til avslutningen |
+| --- | --- | --- |
+| **The Broken Foundry** | Et ødelagt anlegg hvor spilleren kan reparere, bygge om eller sabotere en konkret funksjon. Eksisterende materialer og verktøy får nye bruksområder. | Lag ett nyttig verktøy av endelige ressurser, eksempelvis Heat Guard eller Heavy Pry Bar, med en implementert funksjon ved Heart. Drivkraft/kjøling fra pumpeverket påvirker arbeidet. Lånt hammer brukes som redskap uten å bli forbrukt som materiale. |
+| **The Overseer’s Office** | Motstridende interesser, dokumenterte løfter og informasjon om anlegget. Samtale, avtale, bedrag, tyveri eller makt kan gi ulike utfall. | En faktisk Control Seal, en registrert ordre eller endret kontrollmekanisme gir en annen vei til Heart. En påstand teller ikke som bevis. |
+| **The Dungeon Heart** | Et sted spilleren kan forandre med det som faktisk er oppnådd. Ingen obligatorisk større versjon av Gary ved en port. | Velg å åpne fluktveier, stanse en del av anlegget eller forlate stedet med det du har sikret. Hvilke muligheter som finnes følger forløpet. |
+
+En fysisk Foundry-rute og en sosial/informasjonsbasert Office-rute skal begge kunne føre til et fullverdig utfall. Spilleren trenger ikke gjøre begge. Slutten viser konsekvenser for personer, skapninger, gjenstander og dungeon, med ord og romtilstand som stemmer overens. Office og Heart kjenner ikke automatisk Witness-rapportene: nye mottakere må ha en faktisk rapportvei, et fysisk dokument eller en registrert beskjed. En rapport levert til Echo gjør ikke alle senere personer allvitende.
+
+## 7. Progresjon som passer det frie spillet
+
+Progresjon betyr først og fremst flere muligheter: nyttig utstyr, gjenbrukbare konstruksjoner, personer som faktisk vil hjelpe, nye forbindelser og kunnskap om hvordan verden virker. Utstyret fra første kapittel skal fortsatt være nyttig senere.
+
+Tilly får bedre grunnlag gjennom spillerens erfaringer og rettelser. Nye mekaniske evner må være tydelig registrert og demonstrert; hun skal ikke bare påstå at hun har lært en kraft. Milo får mer krevende bruk av eksisterende hjelp, med synlig oppgave, posisjon og avbrudd.
+
+Helse, begrenset behandling og forbruksvarer må balanseres for en lengre reise. Kevin har allerede begrenset behandling; ikke legg på flere obligatoriske kamper uten å prøve et sammenhengende forløp fra lav helse. Flukt, forhandling og omveier må være reelle. Ingen automatisk full helbredelse eller nytt utstyr bare fordi et kapittel starter.
+
+Pause og gjenopptak skal være lett. Et tryggere hvilested kan være et godt stoppunkt, men det skal ikke innføre gjentatt ressursproduksjon. Skill et **lagret stoppunkt** fra helbredelse, tilbakespoling eller en optimalisering av journalen.
+
+Gjenbesøk bevarer endringer. Vanlig mislykket eksperimentering skal gi forståelige alternativer eller retrett; dersom spilleren bevisst ødelegger alle muligheter, må et eventuelt nederlag være tydelig og journalen bevares.
+
+## 8. Teknisk grunnlag før flere rom
+
+Dette er et nødvendig, avgrenset forarbeid, ikke en omskriving av hele spillet.
+
+| Arbeid | Hvorfor det trengs | Ferdig når |
+| --- | --- | --- |
+| **Versjonert romkart og eksplisitte utganger** | Dagens motor bruker `ROOMS.length` som fluktmål, nummer 4 betyr overflaten i historiske reiser, og Supply Alcove har nummer 5. Flere rader i den samme romlisten kan endre gamle utfall. | Nye scenarier har egne rom/ruter/utganger. Gamle startverdener, reiser og verdenshasher er identiske. Romnummer i UI er uavhengig av lagrede ID-er. |
+| **Kapittelgrense** | `won` avslutter nå handlinger og behandler løfter som ved slutten av hele reisen. | Echo kan fullføres uten at reisen avsluttes. Bare faktisk avslutning vurderer løfter som gjelder hele reisen; nye løfter kan ha en tydelig hendelsesfrist. |
+| **Trygg fortsettelse av eksisterende reise** | Erfarne spillere skal kunne nå det nye innholdet uten å miste historien eller tvinges gjennom alt på nytt. | En eksplisitt fortsettelseskopi gjenspiller kildens historikk med gamle regler og starter en dokumentert ny etappe. Originalsave beholdes. Allerede avgjorte løfter fra en historisk avslutning vekkes ikke til live igjen. |
+| **Nye personer og gjenstander** | Bærere, NPC-er, grafikk, kontakt, motiver og kamp har registreringer knyttet til dagens personer. | Ny figur kan inspiseres, reagere, eie/motta ting og eventuelt kjempe med riktige mål og bilder. Ingen usynlig gjenstandsoverføring eller tomt portrett. |
+| **AI og minner** | Instruksjoner beskriver fortsatt fire rom og kjenner dagens slutt. | AI får autoritative ruter, kapittel, lokale ting og relevante faktiske minner. Gamle personer kan ikke snakke fra et annet rom. Nye løsninger bruker implementerte handlinger. |
+| **Lengre journal** | Moderne Living-reiser har allerede fri turlengde, men 10 000 hendelser, bytegrenser og kostnaden ved full replay finnes fortsatt. | Representative reiser på 120, 500 og 1000 handlinger er målt på nytt, og måltelefon prøves separat. Eldre viktige løfter og gjenstander huskes; reload og sending stopper ikke opp. Ingen validering fjernes for å få bedre måletall. |
+
+Utvidelsen får egen scenario-/lagringsversjon. Eksakt nummer bestemmes ved implementering. Etablerte lagringsnøkler, aktive reiser, separate øvinger og avsluttede historiske ekspedisjoner overskrives aldri automatisk.
+
+En fullføring i den gamle versjonen forblir fullført. Hvis den brukes som opphav til en ny etappe, må etappens start forklares som en fortsettelse etter den registrerte avslutningen. Ikke omskriv historien til at spilleren aldri var ute.
+
+Kapitler skal kunne fortsettes uten stor rekonstruksjon i hodet: kort faktisk oppsummering, aktuelt mål og synlige ruter. Før eventuell teknisk checkpoint-cache må vi dokumentere integritet og replay. Mer omfattende lagringsoptimalisering legges bare inn hvis målte representative reiser trenger det.
+
+## 9. Leveranserekkefølge
+
+| Leveranse | Konkret innhold | Kontroll før neste steg |
+| --- | --- | --- |
+| **A. Ruter og fortsettelse** | Versjonert romkart, kapittel/avslutning, beskyttet lagring og fortsettelseskopi. Ny mål- og rutevisning. | Identisk historisk replay, samme gamle slutt, ingen berørte brukerlagringer, reload ved kapittelgrensen. |
+| **B. Første spillbare nye rom** | Flooded Works, pumpe/sluse, Milos holdeoppgave og en synlig konsekvens ved den fremtidige heisen. | Tre forskjellige metoder, faktiske tilstander, avbrudd/gjenbruk og retur. Arbeidsversjon, ikke en offentlig blindvei. |
+| **C. Hele kapittel 2** | Beast Pens, Old Lift, begge ruter, kort slutt, romkunst, dialog, kamp/balanse og mobil. | Komplett åtteromsinnhold fra en ny reise og en eksisterende fortsettelse. Begge grener fører videre uten å kreve den andre. **Første offentlige utvidelse.** |
+| **D. Gjennomspilling og justering** | Egne ideer fra erfarne og nye spillere; rett faktiske brudd i sammenheng, vanskelig forståelige utfall og uheldig ressursbalanse. | Ingen alvorlige progresjons-/lagringsfeil. Dokumenter faktisk spilltid og hvordan veivalgene oppfattes. |
+| **E. Hele kapittel 3** | Foundry, Office og Heart, ett nytt veivalg og en avslutning med konsekvenser fra hele reisen. | To fullverdige veier gjennom det nye området og flere ulike sluttutfall. **Andre offentlige utvidelse: 11 rom.** |
+
+Arbeidet deles i små kontrollerbare endringer, men publisering skal gi hele spillbare forløp. Ikke bruk første utvidelse på en stor ny motor, et tredje permanent gruppemedlem, prosedyregenerering eller et nytt nivå-/loot-system.
+
+## 10. Kontrollkrav og aksept
+
+- **Ruter:** Ny lang reise, kort avslutning ved Echo, begge kapittel-2-grener, begge senere grener, retur, gjenbesøk, lagret fortsettelse og kapittelavslutning testes. Ingen rute peker til et rom som ikke finnes.
+- **Frihet:** Minst tre vesentlig forskjellige metoder i hvert nytt utfordringsrom. Et tydelig sosialt, et konstruksjonsbasert og et kamp-/omgåelsesbasert forløp skal kunne nå et sluttpunkt uten én fasitsetning.
+- **Sammenheng:** Minst én konkret tidligere handling påvirker hvert nytt rom. Åpning, skade, avtale og overlevering er synlige og har riktig årsak. Test avbrudd, endret mening og gjenbruk etter hvert større steg.
+- **Feil og retrett:** Test tom vannbeholder, brukt bandasje, bundet/ødelagt verktøy, Milo opptatt eller ventende, fiendtlig skapning og mislykket risikoforsøk. Hver ikke-avsluttet, normal spilltilstand må ha en forståelig vei videre eller tilbake. Kjør også deterministiske feilkast og delvise utfall; suksesskast alene dokumenterer ikke balanse.
+- **Ingen dobbeltbruk:** Materialer, lånte ting og hjelpearbeid har én fysisk tilstand. Samme reservedel, tau eller bandasje kan ikke brukes to ganger gjennom romskifte eller reload.
+- **Lagring:** Historiske fixtures gir identiske verdener; ny fortsettelse berører ikke kilden. Annen fane, korrupt data, blokkerte writes og kapasitetsgrenser testes relevant for endringen.
+- **AI:** Test engelske frie formuleringer, referanser som «use that here instead», rettelser og råd uten handling. Skill gyldig JSON fra faktisk måloppnåelse. Fang mottatte planer og gjenbruk dem i regresjoner.
+- **API-budsjett:** Ingen betalte prøver i planarbeidet. Ved implementering lages et nytt, avgrenset prøvebudsjett per leveranse; start med inntil seks primærforespørsler for kapittel 2 etter deterministiske kontroller. Sett i tillegg et tak på **12 provider-kall inkludert eventuelle interne reparasjonsforsøk** for denne første prøverunden, og tell begge nivåer. Seks spillerforespørsler er ikke nødvendigvis seks betalende modellkall. Feilundersøkelser må passe innen det førte budsjettet; videre prøver krever et nytt dokumentert kontrollbehov. Marin, modeller og kvoter beholdes.
+- **Mobil:** 320/390 stående, 844/932 liggende og større tekst. Kartet åpnes ved behov og viser kjente ruter; ukjente forbindelser røpes ikke som fasit. Nye rom får egne gangflater, figurproporsjoner, kontaktpunkter og ikke-overlappende etiketter. Siste viktige utfall er forståelig uten journalen.
+- **Lyd:** Relevante regresjoner for rekkefølge, oppstart og avbrudd når kapittel-/resultatvisning endres. Ingen nye stemmeinnstillinger som del av romutvidelsen.
+- **Menneskelig kontroll:** Erfarne spillere starter fra Echo, førstegangsspillere fra starten. Undersøk når de blir nysgjerrige, hva de velger, og om det fortsatt er interessant etter at de mestrer kontrollene. Fysisk iPhone, mikrofon, hørbar tale og VoiceOver må merkes uutført inntil de faktisk er prøvd.
+
+Foreløpig kvalitativt mål: fire av fem førstegangstestere forstår et nytt utfall og velger neste handling uten muntlig fasit; minst tre erfarne spillere prøver fortsettelsen og kan beskrive et meningsfullt veivalg og en konsekvens fra et tidligere rom. Små utvalg gir designinnsikt, ikke statistisk bevis. Ingen testere kontaktes automatisk.
+
+## 11. Første konkrete arbeidsøkt når implementeringen starter
+
+1. Fang representative nåværende v13-lagringer ved Echo, ferdig avslutning og forsyningsnisje; fastslå forventede verdenstilstander.
+2. Skill scenarioets romkart og avslutninger fra `ROOMS.length`, og skriv regresjoner for de gamle reisene før nytt innhold legges til.
+3. Definer tilstandene og tre spillbare løsninger i Flooded Works. Bygg den minste sammenhengende kjeden: Milo holder slusen → spilleren bruker pumpen → ny vannstand → riktig senere heistilstand.
+
+Planleggingen gjenaktiverer ikke den avsluttede natt-automatiseringen. Ingen spillkode, brukerlagring, modell, kvote eller publisert utgave er endret av dette dokumentet.
+
+## Kodegrunnlag for planen
+
+- `frontend/app/living-dungeon/journey/rooms.ts`: fire hovedrom, Supply Alcove og startgjenstander.
+- `frontend/app/living-dungeon/journey/side-trip.ts`: gjeldende scenarier, ruter og nisjeregler.
+- `frontend/app/living-dungeon/journey/engine.ts`: reise, avslutning, validering og historisk replay.
+- `frontend/app/living-dungeon/journey/save-keys.ts`, `save-archive.ts`, `save-commit.ts`: separate lagringer og kapasitetsvern.
+- `frontend/app/living-dungeon/journey/client.tsx`, `ending.ts`, `ai.server.ts`: inngang, slutt, progresjon og AI-beskrivelse.
+- [Tidligere arbeidsplan og fullførte pakker](LIVING_DUNGEON_ARBEIDSPLAN_2026-09-23.md).
+- [Eksisterende manuell prøveplan](audit/living-dungeon-completion-2026-09-29/MANUELL_PROVEPLAN.md).
