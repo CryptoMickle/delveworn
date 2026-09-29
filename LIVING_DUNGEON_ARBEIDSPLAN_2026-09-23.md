@@ -303,6 +303,18 @@ Visuell kontroll avdekket også at materialmenyen kunne ligge over og fange tryk
 
 [Rapport og kontrollbevis](audit/living-dungeon-interruption-2026-09-29/REPORT.md).
 
+## Gjennomføring – tydelig romtekst og sluttutfall, trettiandre pakke, 29. september
+
+**Publisert:** `e54207d`, Ready-deployment `dpl_PR5ejSrama6qLCFpryg264bPaqSw`, promotert og etterkontrollert på **delveworn.app**.
+
+Navn og objektstatus unngår hverandre og figurene ved hjelp av målte tekst-/figurflater og forbindelseslinjer. «CLOSED» blandes ikke lenger med «You» eller ser ut som Garys tilstand. Arbeidsbenkens etiketter følger rommets faktiske bredde i stående og liggende visning; valgt objekt beholder sin etikett. Bevegelse, pause og retargeting beholder riktige figurankre og lagrede posisjoner.
+
+Den korte resultatvisningen viser siste faktiske utfall fremfor en tidligere del av planen. Hvis Gary lukker porten før siste trinn, står nettopp dette i kvitteringen. Hvis et senere trinn åpner den igjen, vises dette. Ren samtale viser figurens svar; full detaljvisning og opplesning beholder hele rekkefølgen.
+
+**Kontroll:** 47 enhetstester, 42 ulike lokale Chromium/WebKit-tilfeller og 18 offentlige etterkontroller består. De 16 berørte tilfellene er kontrollert på nytt etter siste etikettendring. Opprinnelig overlapp ble reprodusert før retting. TypeScript, ESLint, diff-kontroll og produksjonsbygg består. Gary, Kevin, Witness og Echo samt stående/liggende mobil er visuelt kontrollert. Ingen nye AI-/talekall, modell-/kvoteendringer eller save-endringer i denne pakken. Fysisk iPhone og menneskelig sluttprøve gjenstår.
+
+Bevis: [kontrollrapport](audit/living-dungeon-clarity-2026-09-29/REPORT.md).
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -503,9 +515,14 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september kl. 20:45 Europe/Oslo: pakken for synlige planavbrudd er publisert og offentlig etterkontrollert.** Tidligere engelsk-, retry-, avtale-, avreise- og referansepakker er fortsatt ferdige. Siste avgrensede oppfølging retter manglende romforklaring når senere plantrinn blir blokkert, og en materialmeny som kunne overlappe mobilknappene ved større tekst. Alle berørte automatiske kontroller består; ingen grunn til å repetere dem uten en ny endring eller konkret feil. Sporadiske provider-feil er fortsatt ikke bevist borte; denne pakken endrer ikke AI-/taleoppsett.
+**29. september: pakke 32 er publisert og offentlig etterkontrollert.** Brukerens nye «Fortsett. Ikke stopp» gir en videre, avgrenset gjennomgang av fri spilling. Tidligere ferdigmeldte pakker skal ikke gjentas eller gamle norske testpunkter prioriteres. Spillet, nye forespørsler, dialoger og tester er på engelsk; rapporter kan være norske.
 
-1. Gjennomfør manuell engelsk prøve på fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
-2. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.
+1. **Avtaler og ombestemmelse:** Prøv en ny sammenhengende engelsk samtale om lån/gave/handel med en rettelse etterpå. Sammenlign eierskap, bærer, posisjon og løfter før/etter handling, romskifte og reload. Rett påviste brudd, ikke hypotetiske nye spillregler.
+2. **Gjenbruk og Milos hjelp:** Følg et faktisk materiale fra bruk til frigjøring og ny bruk, med Milo, avbrudd og ny beskjed. Kontroller at samme ting ikke dobbeltbrukes, og at tilgjengelighet, posisjon og synlig utfall stemmer.
+3. **Witness til Echo:** Gjennomfør et nytt forløp med konkret rapport underveis, stengt/åpnet conduit og senere strategi hos Echo. Bare faktisk leverte opplysninger skal påvirke hva Echo vet og hvordan tidligere taktikk møtes.
 
-De gjennomførbare, avgrensede kode- og publiseringsoppgavene er avsluttet. **Menneskelig/akustisk sluttverifisering av A–H gjenstår.** Heartbeat `living-dungeon-nattutvikling-til-08-35` forblir PAUSED med engelsk språkavgrensning. Ingen norskstøtte prioriteres. Alle hoved-, øvings-, sidegren- og historiske brukerlagringer er bevart.
+Bruk passende deterministiske regresjoner og visuell kontroll; begrens første ekte AI-prøve til høyst seks primærforespørsler samlet over disse forløpene. Ekstra forespørsler skal bare gjenskape eller kontrollere en dokumentert feil, og telles i rapporten. Ingen taleprøver trengs uten endring eller konkret mistanke i talekjeden. Behold Marin, modeller og kvoter.
+
+Oppdater denne listen med faktisk fremdrift etter hver leveranse. Publiser bare ferdig kontrollerte endringer, bevar alle brukerlagringer og stopp ikke mellom pakkene for å vente på et nytt «fortsett». Eksisterende heartbeat `living-dungeon-nattutvikling-til-08-35` er bekreftet **ACTIVE**, med oppfølging hvert 20. minutt. Når de tre forløpene og eventuelle påviste feil er ferdig behandlet, avsluttes denne gjennomgangen fremfor å utvide den til en endeløs ønskeliste.
+
+Fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver, samt fem førstegangstestere, er fortsatt **uutført**. Dette kan ikke erstattes av automatiske tester, og ingen invitasjoner er sendt.
