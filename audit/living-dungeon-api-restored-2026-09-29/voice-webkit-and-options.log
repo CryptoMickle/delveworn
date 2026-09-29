@@ -1,0 +1,9 @@
+
+Running 2 tests using 1 worker
+
+(node:14415) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [small-iphone-webkit] › tests/e2e/journey-options-live.spec.ts:7:5 › real Norwegian options survive selection, why, inspection and walking before do it (53.3s)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser (42.7s)
+
+  2 passed (1.6m)

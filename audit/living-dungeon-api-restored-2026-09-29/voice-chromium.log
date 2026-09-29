@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+(node:14258) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:49:5 › real voice chain measures first visit and a second round in the same browser (44.0s)
+
+  1 passed (44.8s)

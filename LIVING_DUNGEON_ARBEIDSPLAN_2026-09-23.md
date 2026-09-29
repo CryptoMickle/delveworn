@@ -231,6 +231,12 @@ Publisert med `972c33f` + `13bf1dc`, aktiv utgave `dpl_E3AWAKQsHGNp9E3cHrZhQV4ga
 
 [Samlet sluttrapport](audit/living-dungeon-completion-2026-09-29/REPORT.md), [dekning av A–H og de ti scenariene](audit/living-dungeon-completion-2026-09-29/PLAN-COVERAGE.md), [manuell prøveplan](audit/living-dungeon-completion-2026-09-29/MANUELL_PROVEPLAN.md) og [talemålingens bevis](audit/living-dungeon-voice-chain-2026-09-29/REPORT.md) beskriver det som er gjort og det som faktisk gjenstår. Automatiseringen pauses fordi videre sluttverifisering nå krever ekstern API-tilgang eller mennesker, ikke fordi hele spillet er erklært feilfritt.
 
+## Etterkontroll – API-tilgangen tilbake, 29. september
+
+Etter brukerens beskjed om gjenopprettet API-tilgang er de to tidligere blokkerte forløpene kontrollert mot uendret produksjon. **Tre tester består:** hele STT → AI → Marin-kjeden to ganger i Chromium og to ganger i liten iPhone-WebKit, samt den femleddede norske alternativkjeden i liten iPhone-WebKit. Alle 17 reelle app-forespørsler svarer HTTP 200. Gjentatte spørsmål til Gary utføres én gang hver, og «det andre → hvorfor → inspeksjon/gange → gjør det» beholder riktig idé frem til utførelsen. Oppsummering og reload er kontrollert.
+
+Planlagt første lyd måles til 5,17–8,33 sekunder i fire runder, uten påstand om akustisk iPhone-måling. Representative desktop- og mobilbilder er visuelt kontrollert. Ingen kode, publisering, Marin, modell, kvote, budsjett eller faktisk spillersave er endret. Aktiv kilde er fortsatt `13bf1dc`, deployment `dpl_E3AWAKQsHGNp9E3cHrZhQV4gafFd` Ready. [Bevis og avgrensninger](audit/living-dungeon-api-restored-2026-09-29/REPORT.md).
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -431,10 +437,9 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september: automatisk utviklingsøkt avsluttet ved ekstern API-sperre.** Pakkene 1–25 og sluttgjennomgangen er dokumentert ovenfor. De lokale og simulerte offentlige regresjonene er grønne. Ikke gjenta historiske restpunkter som senere pakker har levert, og ikke bruk nye kjøringer på å gjenta samme kontosperre.
+**29. september kl. 06:38 Europe/Oslo: API-etterkontrollene er fullført.** De tidligere blokkerte hele talerundene og den norske alternativkjeden består på uendret produksjon; se siste etterkontroll ovenfor. Historiske sperrer og mislykkede prøver beholdes som bevis, men er ikke lenger gjeldende restpunkter.
 
-1. Brukeren må ta stilling til den bekreftede prosjektgrensen/kredittsaldoen i OpenAI-portalen. Betaling eller økning/fjerning av hardgrense er **ikke utført eller autorisert** av nattbestillingen. Ikke endre Marin, modeller eller kvoter for å omgå sperren.
-2. Etter gjenopprettet API-tilgang: kjør én avgrenset ny hel talekjede i isolert øving (`journey-voice-timing.spec.ts`) og den femleddede norske alternativkjeden (`journey-options-live.spec.ts`). Sistnevnte stoppet på første provider-feil; den er ikke bestått. Bruk en syntetisk taleprøve, ikke brukerens opptak eller produksjonsreise. Rett konkrete reproduksjoner dersom de oppstår.
-3. Gjennomfør den lagrede manuelle prøveplanen på fysisk iPhone med mikrofon, akustisk opplesning, tastatur, rotasjon, skjermlås og VoiceOver, deretter fem førstegangstestere. Ingen invitasjoner er sendt. Ingen automatisk test erstatter dette.
+1. Gjennomfør den lagrede manuelle prøveplanen på fysisk iPhone med mikrofon, akustisk opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
+2. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.
 
-De gjennomførbare kodeleveransene og dokumentkontrollene er avsluttet innen avgrensningen; **sluttverifisering av hele A–H er fortsatt ufullstendig** av de konkrete grunnene over. Heartbeat `living-dungeon-nattutvikling-til-08-35` settes PAUSED. Ingen ny ønskeliste eller ny planlagt kjøring opprettes. Alle hoved-, øvings-, sidegren- og historiske lagringer er bevart.
+Alle gjennomførbare, avgrensede kodeleveranser og automatiske sluttkontroller er nå avsluttet. **Full menneskelig/akustisk sluttverifisering av A–H gjenstår.** Heartbeat `living-dungeon-nattutvikling-til-08-35` forblir PAUSED. Ingen ny ønskeliste, pengedisposisjon eller automatisk prøveserie opprettes. Alle hoved-, øvings-, sidegren- og historiske brukerlagringer er bevart.

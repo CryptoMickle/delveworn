@@ -1,5 +1,9 @@
 # Sluttrapport for den autoriserte nattøkten
 
+**Oppdatert 29. september kl. 06:38:** API-tilgangen fungerer igjen i de faktiske kontrollene. Fire hele talerunder i Chromium/WebKit og den femleddede norske samtalen består mot uendret produksjon. [Etterkontroll og bevis](../living-dungeon-api-restored-2026-09-29/REPORT.md). De tekniske sluttprøvene er fullført; fysisk iPhone, mikrofon, VoiceOver og førstegangstestere gjenstår. Avsnittene om kontosperren nedenfor beskriver nattens tidligere stopp, ikke gjeldende status.
+
+## Opprinnelig nattstatus
+
 29. september 2026. Den avgrensede kode-/regresjonsgjennomgangen er ferdig. **Planen er ikke erklært fullt sluttverifisert:** ekte AI-/taleetterkontroller ble blokkert av en bekreftet OpenAI-kontosperre, og fysiske/menneskelige kontroller gjenstår. Automatiseringen pauses fordi videre sluttverifisering krever gjenopprettet ekstern API-tilgang eller brukeren.
 
 ## Aktiv publisering
@@ -27,7 +31,7 @@ Den allerede innloggede OpenAI-portalen viste at API-kall blokkeres fordi prosje
 
 Den første målerunden fullførte fire faktiske STT → AI → Marin-kjeder: planlagt første lyd etter 5,74–7,68 sekunder; én av dem avslørte en semantisk feil. Etter rettelsen fikk en hel kjede ikke full lyd på grunn av tjenestefeil. Den nye norske prøven «det andre → hvorfor → inspeksjon/gange → gjør det» stoppet ved første provider-feil. Begge står som **uutført/ikke bestått etterkontroll**, ikke som bekreftede fungerende sluttforløp.
 
-## Neste konkrete arbeid etter gjenopprettet tilgang
+## Opprinnelig restliste ved nattens stopp (API-prøvene senere fullført)
 
 1. Bekreft API-tilgang/budsjett i [OpenAI-portalen](https://platform.openai.com/home). Brukeren avgjør eventuell kreditt eller justering av prosjektgrense. Ingen automatisk endring er gjort.
 2. Kjør én ny avgrenset ekte talekjedetest og den femleddede norske oppfølgingsprøven. Rett bare eventuelle reproduserte spillfeil; behold save-fixtures og den publiserte utgaven til noe annet er kontrollert.

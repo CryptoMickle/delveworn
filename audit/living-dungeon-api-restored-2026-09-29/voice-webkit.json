@@ -1,0 +1,195 @@
+{
+  "measurement": "Synthetic prerecorded input through production STT, interpretation and PCM; scheduled first non-silent samples, not acoustic phone latency. First browser visit is not a proven cold provider.",
+  "summaries": [
+    {
+      "chain": 1,
+      "sendToRoomMs": 5403,
+      "sendToFirstScheduledSoundMs": 6354.9,
+      "transcriptionMs": 1104,
+      "interpretationMs": 4024,
+      "speechRequestToFirstScheduledSoundMs": 1080.8999999999996,
+      "audioWasRunning": true,
+      "requests": {
+        "transcription": 1,
+        "interpretation": 1,
+        "speech": 1
+      },
+      "commits": 1
+    },
+    {
+      "chain": 2,
+      "sendToRoomMs": 4236,
+      "sendToFirstScheduledSoundMs": 5169.6,
+      "transcriptionMs": 790,
+      "interpretationMs": 3213,
+      "speechRequestToFirstScheduledSoundMs": 1039.6000000000004,
+      "audioWasRunning": true,
+      "requests": {
+        "transcription": 1,
+        "interpretation": 1,
+        "speech": 1
+      },
+      "commits": 1
+    }
+  ],
+  "chains": [
+    {
+      "id": 1,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "transcribe:start",
+          "ms": 5
+        },
+        {
+          "stage": "transcribe:headers",
+          "ms": 1109,
+          "status": 200
+        },
+        {
+          "stage": "transcribe:ready",
+          "ms": 1109
+        },
+        {
+          "stage": "journey:start",
+          "ms": 1109
+        },
+        {
+          "stage": "journey:headers",
+          "ms": 5133,
+          "status": 200,
+          "serverTiming": "journey;dur=3863, replay;dur=0, authorization;dur=10, context;dur=64, provider_1;dur=3051"
+        },
+        {
+          "stage": "journey:ready",
+          "ms": 5133
+        },
+        {
+          "stage": "save",
+          "ms": 5274
+        },
+        {
+          "stage": "speak:start",
+          "ms": 5274
+        },
+        {
+          "stage": "room:paint",
+          "ms": 5403
+        },
+        {
+          "stage": "speak:headers",
+          "ms": 5825,
+          "status": 200,
+          "serverTiming": "voice_upload;dur=0.3, voice_authorization;dur=23.0, voice_headers;dur=365.6, voice_first_audio;dur=0.5, voice_audio;dur=0.1, voice_response;dur=389.5",
+          "attempts": 1
+        },
+        {
+          "stage": "speak:first-chunk",
+          "ms": 5832
+        },
+        {
+          "stage": "audio:first-block",
+          "ms": 6335,
+          "audioState": "running"
+        },
+        {
+          "stage": "audio:first-sound",
+          "ms": 6354.9,
+          "audioState": "running"
+        },
+        {
+          "stage": "speak:done",
+          "ms": 8233
+        },
+        {
+          "stage": "audio:finished",
+          "ms": 14337
+        }
+      ],
+      "blocks": 25,
+      "ended": 25
+    },
+    {
+      "id": 2,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "transcribe:start",
+          "ms": 5
+        },
+        {
+          "stage": "transcribe:headers",
+          "ms": 795,
+          "status": 200
+        },
+        {
+          "stage": "transcribe:ready",
+          "ms": 795
+        },
+        {
+          "stage": "journey:start",
+          "ms": 795
+        },
+        {
+          "stage": "journey:headers",
+          "ms": 4008,
+          "status": 200,
+          "serverTiming": "journey;dur=3043, replay;dur=89, authorization;dur=9, context;dur=22, provider_1;dur=2892"
+        },
+        {
+          "stage": "journey:ready",
+          "ms": 4008
+        },
+        {
+          "stage": "save",
+          "ms": 4130
+        },
+        {
+          "stage": "speak:start",
+          "ms": 4130
+        },
+        {
+          "stage": "room:paint",
+          "ms": 4236
+        },
+        {
+          "stage": "speak:headers",
+          "ms": 4614,
+          "status": 200,
+          "serverTiming": "voice_upload;dur=0.3, voice_authorization;dur=9.0, voice_headers;dur=309.5, voice_first_audio;dur=0.3, voice_audio;dur=0.0, voice_response;dur=319.2",
+          "attempts": 1
+        },
+        {
+          "stage": "speak:first-chunk",
+          "ms": 4621
+        },
+        {
+          "stage": "audio:first-block",
+          "ms": 4997,
+          "audioState": "running"
+        },
+        {
+          "stage": "audio:first-sound",
+          "ms": 5169.6,
+          "audioState": "running"
+        },
+        {
+          "stage": "speak:done",
+          "ms": 6273
+        },
+        {
+          "stage": "audio:finished",
+          "ms": 13498
+        }
+      ],
+      "blocks": 26,
+      "ended": 26
+    }
+  ]
+}

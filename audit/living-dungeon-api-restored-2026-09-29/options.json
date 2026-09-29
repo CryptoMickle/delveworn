@@ -1,0 +1,188 @@
+[
+  {
+    "text": "Forklar to muligheter: ringe bjella der den står, eller flytte den til inngangen og ringe den der. Bare råd.",
+    "status": 200,
+    "ms": 3492,
+    "timing": "journey;dur=2724, replay;dur=0, authorization;dur=26, context;dur=41, provider_1;dur=2649",
+    "reply": {
+      "revision": 0,
+      "runId": "7f06eb7b-dadf-438d-9842-d685d6437d43",
+      "requestId": "f3c4ac77-aaf4-42e2-8197-243a5df93e4d",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You want advice only about where to ring the bell.",
+        "assumption": "Gary is watching the gate; the bell is still on the table.",
+        "reason": "Ringing it in place draws Gary to the table. Moving it to the entrance first would draw him away from the gate, likely making the gate easier to approach.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Ring it on the table to pull Gary there. At the entrance, it pulls him farther from the gate—better if you plan to slip past or work on the gate."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Det andre, men ikke gjør noe ennå.",
+    "status": 200,
+    "ms": 2996,
+    "timing": "journey;dur=2532, replay;dur=1, authorization;dur=21, context;dur=29, provider_1;dur=2474",
+    "reply": {
+      "revision": 0,
+      "runId": "7f06eb7b-dadf-438d-9842-d685d6437d43",
+      "requestId": "72f53565-962a-4820-b8e7-7aabfd752fa1",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You choose the entrance as the better bell position, but want no action yet.",
+        "assumption": "Nothing is moved or rung.",
+        "reason": "Place the bell by the entrance later to draw Gary away from the gate.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "The entrance is the better spot: ringing there would pull Gary farther from the gate. Nothing happens yet."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Hvorfor?",
+    "status": 200,
+    "ms": 3031,
+    "timing": "journey;dur=2664, replay;dur=3, authorization;dur=22, context;dur=33, provider_1;dur=2599",
+    "reply": {
+      "revision": 0,
+      "runId": "7f06eb7b-dadf-438d-9842-d685d6437d43",
+      "requestId": "66f5ce05-296a-436e-881c-761250f15082",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask why the entrance is better for ringing the bell.",
+        "assumption": "Gary is guarding the gate and has not agreed to let you pass.",
+        "reason": "A bell at the entrance draws him away from the gate, leaving more space to act near Milo or the latch.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "At the entrance, the bell would draw Gary away from the gate, leaving you room to work near Milo or the latch."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Gjør det.",
+    "status": 200,
+    "ms": 6182,
+    "timing": "journey;dur=5451, replay;dur=3, authorization;dur=24, context;dur=35, provider_1;dur=3875",
+    "reply": {
+      "revision": 0,
+      "runId": "7f06eb7b-dadf-438d-9842-d685d6437d43",
+      "requestId": "83b362e7-eb83-4f02-a85a-ffdea277e00e",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You place the bell at the entrance and ring it to draw Gary away from the gate.",
+        "assumption": "Gary can hear the bell from the entrance.",
+        "reason": "The bell may distract him for your next attempt.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "move",
+            "target": "bell",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "entry",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "sound",
+            "target": "bell",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Hva gjorde vi nå?",
+    "status": 200,
+    "ms": 3104,
+    "timing": "journey;dur=2465, replay;dur=178, authorization;dur=21, context;dur=46, provider_1;dur=2212",
+    "reply": {
+      "revision": 2,
+      "runId": "7f06eb7b-dadf-438d-9842-d685d6437d43",
+      "requestId": "885ebecf-4e37-4e10-8a98-8650b94e0bee",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask what we just did.",
+        "assumption": "The bell’s ringing distracted Gary at the entrance.",
+        "reason": "I’ll recap the completed action.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "We moved the brass bell to the entrance and rang it. Gary is distracted there for your next move."
+          }
+        ]
+      },
+      "message": ""
+    }
+  }
+]

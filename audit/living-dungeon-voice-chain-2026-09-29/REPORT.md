@@ -1,5 +1,7 @@
 # Hele talekjeden og uttrykkelige NPC-spørsmål
 
+**Senere etterkontroll 29. september:** Tilgangen er gjenopprettet i de kontrollerte API-kanalene. Fire hele talerunder med gjentatt Gary-spørsmål og den norske alternativkjeden består nå på samme kilde `13bf1dc`. [Ny rapport og målinger](../living-dungeon-api-restored-2026-09-29/REPORT.md). Tjenestefeilene nedenfor beholdes som historiske bevis. Fysisk/akustisk kontroll gjenstår.
+
 29. september 2026. Kilde: `972c33f` + `13bf1dc`. Publisert og bekreftet Ready på delveworn.app som `dpl_E3AWAKQsHGNp9E3cHrZhQV4gafFd`, `https://delveworn-h6lk8ut6u-crypto-mickle.vercel.app`.
 
 ## Endring
