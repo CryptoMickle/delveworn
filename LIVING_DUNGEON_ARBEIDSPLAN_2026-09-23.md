@@ -291,6 +291,18 @@ Et nytt, bekreftet konteksttap er rettet: ved et oppfølgingsspørsmål manglet 
 
 Rapport og bevis: [`audit/living-dungeon-references-2026-09-29/REPORT.md`](audit/living-dungeon-references-2026-09-29/REPORT.md). Gamle klientforespørsler godtas, ingen lagringsmigrering er innført, og engelsk språk, modeller, Marin og kvoter er beholdt.
 
+## Gjennomføring – synlige planavbrudd, trettiførste pakke, 29. september
+
+**Publisert:** `a046a07`, Ready-deployment `dpl_1226kkruMCS7xx1xUTGgqbe3GtFP`, promotert og etterkontrollert på **delveworn.app**.
+
+Et bekreftet brudd i romavspillingen er rettet: Gary kunne lukke porten før et senere trinn skulle støtte den, men avspillingen viste «Finished» og utelot hvorfor trinnet ble blokkert. Rommet viser nå «Plan stopped» med den faktiske forklaringen etter de gjennomførte hendelsene. Beskjeden blir stående etter «Done». Mislykkede byggesekvenser forklarer om gjenstanden ligger i vesken eller der den ble plassert; en ny vellykket plan viser vanlig ferdigstatus. Ingen ekstra handlinger, bevegelser eller turer er innført.
+
+Visuell kontroll avdekket også at materialmenyen kunne ligge over og fange trykk på mobilmenyen ved stor tekst. Rommets grafiske lag er nå avgrenset under den faste menyen.
+
+**Kontroll:** 56 enhetstester, 18 lokale Chromium/WebKit-tilfeller og ti offentlige etterkontroller består. Fire regresjonstester og en mobiltest feilet før retting. TypeScript, ESLint, diff-kontroll og produksjonsbygg består; mobilportrett, landskap og større tekst er visuelt kontrollert. Replay/reload bevarer lagring, figurenes sluttposisjoner og turbruk. Ingen ekte AI-/talekall eller endring av modeller, Marin, kvoter eller lagringsformat. Fysisk iPhone og menneskelig sluttprøve gjenstår.
+
+[Rapport og kontrollbevis](audit/living-dungeon-interruption-2026-09-29/REPORT.md).
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -491,7 +503,7 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september ca. kl. 14:00 Europe/Oslo: referansepakken er publisert og offentlig etterkontrollert.** Tidligere engelsk-, retry-, avtale- og avreisepakker er fortsatt ferdige. Etter brukerens nye «fortsett» er konteksttap ved inspeksjon midt i en avklaring rettet, og spørsmålet er synlig før automatisk tekstfeltfokus kan skjule det på mobil. Skriftlig og muntlig oppfølging, uttrykkelig ny retning og tre faktiske AI-tolkninger er kontrollert. Sporadiske provider-feil er fortsatt ikke bevist borte; denne pakken endrer ikke taleoppsett eller kvoter. Ingen grunn til å repetere beståtte tilfeller uten en ny endring eller konkret feil.
+**29. september kl. 20:45 Europe/Oslo: pakken for synlige planavbrudd er publisert og offentlig etterkontrollert.** Tidligere engelsk-, retry-, avtale-, avreise- og referansepakker er fortsatt ferdige. Siste avgrensede oppfølging retter manglende romforklaring når senere plantrinn blir blokkert, og en materialmeny som kunne overlappe mobilknappene ved større tekst. Alle berørte automatiske kontroller består; ingen grunn til å repetere dem uten en ny endring eller konkret feil. Sporadiske provider-feil er fortsatt ikke bevist borte; denne pakken endrer ikke AI-/taleoppsett.
 
 1. Gjennomfør manuell engelsk prøve på fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
 2. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.
