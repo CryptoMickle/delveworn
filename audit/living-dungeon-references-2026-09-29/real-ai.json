@@ -1,0 +1,164 @@
+{
+  "base": "https://delveworn-4k2m3g4kn-crypto-mickle.vercel.app",
+  "records": [
+    {
+      "name": "earlier-gary",
+      "text": "What would you want in exchange for releasing the prisoner?",
+      "conversation": {
+        "selected": "milo",
+        "turns": [
+          {
+            "attempt": "Ask him a question.",
+            "question": "What would you like to ask?",
+            "selected": "gary"
+          }
+        ]
+      },
+      "ms": 10039,
+      "reply": {
+        "revision": 0,
+        "runId": "reference-396eb48b-2d9b-481d-9f3f-e18aa642bab6",
+        "requestId": "fc024786-34ae-4abd-81c3-d980390697c3",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "counteroffer",
+          "status": "ready",
+          "understanding": "You ask Gary what he wants for Milo’s release.",
+          "assumption": "Gary is guarding the gate and holds the key.",
+          "reason": "He names his terms without agreeing to anything yet.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "What would you want in exchange for releasing Milo?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before you leave, and promise no fires or ropes around me. Then I’ll lend it to free Milo and let you use the gate."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "error": ""
+    },
+    {
+      "name": "explicit-correction",
+      "text": "Actually ask Milo what he was doing when he got caught.",
+      "conversation": {
+        "selected": "milo",
+        "turns": [
+          {
+            "attempt": "Ask him a question.",
+            "question": "What would you like to ask?",
+            "selected": "gary"
+          }
+        ]
+      },
+      "ms": 7539,
+      "reply": {
+        "revision": 0,
+        "runId": "reference-1405b191-3f53-4edb-b83b-66efd9cdcb1a",
+        "requestId": "a714bbf5-236a-47fe-b5e9-103d6ec72ef6",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Ask Milo what he was doing when Gary caught him.",
+          "assumption": "Milo can answer from the chain by the gate.",
+          "reason": "This is a simple question.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Milo, what were you doing when Gary caught you?"
+            },
+            {
+              "kind": "say",
+              "target": "milo",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Mapping a shortcut through Kevin’s stores. I took a wrong turn, found Gary’s post, and he decided my map made me suspicious."
+            }
+          ]
+        },
+        "message": ""
+      },
+      "error": ""
+    },
+    {
+      "name": "new-cord-old-bell",
+      "text": "Use this one.",
+      "conversation": {
+        "selected": "rope",
+        "turns": [
+          {
+            "attempt": "Tie a cord to it so I can ring it from farther away.",
+            "question": "Which cord should I use?",
+            "selected": "bell"
+          }
+        ]
+      },
+      "ms": 8432,
+      "reply": {
+        "revision": 0,
+        "runId": "reference-9a632807-4a2c-4600-a01a-acd53f4a5bb0",
+        "requestId": "8bb32b78-6cb0-404e-8256-c7410c4e37ea",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You tie the coil of rope to the brass bell for a remote pull.",
+          "assumption": "The bell and rope are loose on the table and within reach.",
+          "reason": "The cord is attached, but ringing it is a separate action.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "connect",
+              "target": "bell",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "rope"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      },
+      "error": ""
+    }
+  ]
+}

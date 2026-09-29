@@ -281,6 +281,16 @@ Hver utgang har sin egen hindringstekst, så sidegangen og arkivrampen ikke blan
 
 45 enhetstester, 32 ulike lokale nettleserkombinasjoner samlet, ti offentlige etterkontroller, TypeScript, ESLint og produksjonsbygg består. Mobilbildene er visuelt kontrollert. Ingen ekte AI- eller talekall i denne pakken. [Rapport med kontrollbevis og rettede testoppsettfeil](audit/living-dungeon-departure-2026-09-29/REPORT.md). Spillregler, historiske lagringer, Marin og kvoter er uendret. Den manuelle iPhone-/akustikk- og førstegangskontrollen gjenstår.
 
+## Gjennomføring – referanser og ombestemmelse, trettiende pakke, 29. september
+
+**Publisert:** `2ee8ad9`, Ready-deployment `dpl_2XfFaeXhJ4631goqLGVCaeMUZApJ`, promotert og etterkontrollert på **delveworn.app**.
+
+Et nytt, bekreftet konteksttap er rettet: ved et oppfølgingsspørsmål manglet det hva spilleren pekte på da den opprinnelige forespørselen ble sendt. Hvert uavklart forsøk beholder nå sin egen referanse, mens en ny inspeksjon fortsatt kan brukes i et nytt svar. «Change my approach» starter fortsatt en ny tilnærming. Mobilpanelet viser spørsmålet først når spilleren vender tilbake fra inspeksjon, uten å åpne tastaturet automatisk.
+
+**Kontroll:** 37 enhetstester og 36 ulike lokale Chromium/WebKit-tilfeller bestod. De 22 berørte samtaletilfellene ble kjørt på nytt etter siste fokusrettelse. Tolv offentlige tilfeller bestod etter publisering; mobil- og skrivebordsbilder er visuelt gjennomgått. Tre begrensede ekte AI-prøver bestod: behold Gary etter inspeksjon av Milo, bytt uttrykkelig til Milo, og knytt nyvalgt tau til bjellen fra tidligere forespørsel. Typekontroll, lint, diff-kontroll og produksjonsbygg bestod. Mikrofon/opplesning i nettlesertestene var simulert; ingen ekte STT/TTS-kall eller akustisk kontroll her.
+
+Rapport og bevis: [`audit/living-dungeon-references-2026-09-29/REPORT.md`](audit/living-dungeon-references-2026-09-29/REPORT.md). Gamle klientforespørsler godtas, ingen lagringsmigrering er innført, og engelsk språk, modeller, Marin og kvoter er beholdt.
+
 ## Anbefaling
 
 Fortsett med dagens frie Living Dungeon. Kjernen er riktig: spilleren kommer med en idé, Tilly hjelper med å forstå den, og personer og ting i rommet reagerer. Neste store løft er **at samtalen, verdensreglene og det spilleren ser alltid henger sammen**. Flere rom bør komme etter dette.
@@ -481,7 +491,7 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september ca. kl. 13:39 Europe/Oslo: avreisepakken er publisert og offentlig etterkontrollert.** Engelsk-, retry- og avtalepakkene er fortsatt ferdige. Etter brukerens nye «fortsett» er avreise fra nøkkellånet og løftenes frister gjennomgått: forestående løftebrudd og hindringer vises ved riktig knapp, og mobilpanelet prioriterer reisevalgene. De avgrensede automatiske sluttkontrollene består. Sporadiske provider-feil er fortsatt ikke bevist borte; denne pakken endrer ikke AI eller tale. Ingen grunn til å repetere beståtte tilfeller uten en ny endring eller konkret feil.
+**29. september ca. kl. 14:00 Europe/Oslo: referansepakken er publisert og offentlig etterkontrollert.** Tidligere engelsk-, retry-, avtale- og avreisepakker er fortsatt ferdige. Etter brukerens nye «fortsett» er konteksttap ved inspeksjon midt i en avklaring rettet, og spørsmålet er synlig før automatisk tekstfeltfokus kan skjule det på mobil. Skriftlig og muntlig oppfølging, uttrykkelig ny retning og tre faktiske AI-tolkninger er kontrollert. Sporadiske provider-feil er fortsatt ikke bevist borte; denne pakken endrer ikke taleoppsett eller kvoter. Ingen grunn til å repetere beståtte tilfeller uten en ny endring eller konkret feil.
 
 1. Gjennomfør manuell engelsk prøve på fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
 2. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.
