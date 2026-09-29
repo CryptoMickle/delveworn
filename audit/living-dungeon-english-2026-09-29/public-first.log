@@ -1,0 +1,55 @@
+
+Running 12 tests using 1 worker
+
+(node:19525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:20:5 › a short clarification has an empty answer field and retains the original request through inspection (3.7s)
+  ✓   2 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:35:5 › changing approach restores the original idea or keeps an already-written replacement (1.3s)
+  ✓   3 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:44:5 › inspecting while Tilly thinks keeps the sent reference and commits the reply only once (2.0s)
+  ✓   4 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:55:5 › a cancelled late reply cannot replace the new idea or spend a turn (1.4s)
+  ✓   5 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 320×568 (1.9s)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 390×844 (2.1s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 844×390 (2.6s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-conversation-ux.spec.ts:69:113 › latest reply stays visible at 932×430 with large text (2.1s)
+  ✘   9 [small-iphone-webkit] › tests/e2e/journey-options-live.spec.ts:7:5 › real English options survive selection, why, inspection and walking before do it (26.1s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-options-live.spec.ts:7:5 › real English options survive selection, why, inspection and walking before do it
+
+    Error: {"revision":0,"runId":"00035c3f-4f90-42c8-9485-8902e0a1b730","requestId":"6fed33a6-b37f-40cc-9ca3-6957d77de59c","source":"unavailable","proposal":null,"message":"Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.","failureCode":"provider"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "ready"
+    Received: undefined
+
+      17 |   await compose(page,text);const r=await response,b=await r.json();results.push({text,status:r.status(),ms:Date.now()-last,timing:r.headers()['server-timing'],reply:b});
+      18 |   await writeFile(info.outputPath('synthetic-conversation.json'),JSON.stringify(results,null,2));
+    > 19 |   expect(r.status()).toBe(200);expect(b.proposal?.status,JSON.stringify(b)).toBe('ready');await finishAction(page);return b.proposal as Proposal;
+         |                                                                             ^
+      20 |  }
+      21 |  for(const text of ['Explain two options: ring the bell where it is, or move it to the entrance and ring it there. Just advice.','The second one, but do not do anything yet.','Why?']){
+      22 |   const p=await ask(text);expect(p.effects.every(e=>e.kind==='reflect')).toBe(true);expect((await read()).turn).toBe(0);expect((await read()).lastSound).toBeNull();
+        at ask (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-options-live.spec.ts:19:77)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-options-live.spec.ts:22:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-english-resumed-public/journey-options-live-real--aee9f-on-and-walking-before-do-it-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-english-resumed-public/journey-options-live-real--aee9f-on-and-walking-before-do-it-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-english-resumed-public/journey-options-live-real--aee9f-on-and-walking-before-do-it-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-english-resumed-public/journey-options-live-real--aee9f-on-and-walking-before-do-it-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-options-live.spec.ts:7:5 › real English options survive selection, why, inspection and walking before do it
+  3 did not run
+  8 passed (45.0s)
+  1 error was not a part of any test, see above for details

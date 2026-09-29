@@ -247,7 +247,15 @@ Etter brukerens presisering er engelsk eneste prioriterte spillspråk. Kilde `e8
 
 973 enhetstester, TypeScript, ESLint, produksjonsbygg og 26 relevante lokale nettleserkombinasjoner består. Stående og liggende mobil med stor tekst er visuelt kontrollert. `949cb94` retter bare en måleassert: parallell romvisning og lydstart må ikke kreve en bestemt rekkefølge på separate nettleserklokker. Ingen endring av Marin eller avspillingslogikken.
 
-**Ikke publisert på delveworn.app:** kandidat `dpl_5Sh5Hou7BM7UAsuVYsDuhmwaC9Yt` er Ready, men ekte engelsk «Continue.» fikk provider-feil. Samme feil er kontrollert mot eksisterende produksjon. OpenAI-portalen viste oppbrukt kredittsaldo ved den nye kontrollen. Videre betalte prøver er stoppet, og kandidaten er ikke promotert. Produksjon er fortsatt `dpl_E3AWAKQsHGNp9E3cHrZhQV4gafFd`, kilde `13bf1dc`. [Kontrollrapport, bevis og neste prøve](audit/living-dungeon-english-2026-09-29/REPORT.md).
+**Første kontroll, før gjenopptakelsen nedenfor – ikke publisert:** kandidat `dpl_5Sh5Hou7BM7UAsuVYsDuhmwaC9Yt` er Ready, men ekte engelsk «Continue.» fikk provider-feil. Samme feil er kontrollert mot eksisterende produksjon. OpenAI-portalen viste oppbrukt kredittsaldo ved den nye kontrollen. Videre betalte prøver er stoppet, og kandidaten er ikke promotert. Produksjon er fortsatt `dpl_E3AWAKQsHGNp9E3cHrZhQV4gafFd`, kilde `13bf1dc`. [Kontrollrapport, bevis og neste prøve](audit/living-dungeon-english-2026-09-29/REPORT.md).
+
+## Etterkontroll – engelskpakke publisert, 29. september
+
+**Ferdig ca. 07:20 Europe/Oslo.** De fem engelske kandidattilfellene og hele den offentlige femleddede alternativkjeden består. Konstruksjonsminne, rettelse, senere utløsning, utilgjengelige gjenstander, gratis råd, inspeksjon/gange mellom råd og utførelse, oppsummering og reload er kontrollert med virkelige AI-svar.
+
+To provider-feil inntraff underveis selv om kreditten var tilgjengelig. `344c276` legger derfor til avgrenset, tillatt HTTP-status/feilkode/Retry-After i tekniske feilsvar, uten rå providertekst, samtalelogging eller automatisk retry. Feilens eksakte årsak er ikke bekreftet; senere gjenspilling og full samtale består. 18 målrettede enhetstester, typer, lint, produksjonsbygg og samlet 12 relevante offentlige nettlesertilfeller består. Fysisk/akustisk iPhone er fortsatt ikke testet.
+
+**Aktiv produksjon:** `dpl_C7tRHt4hafzKoZ1LR9hFthJZoH6o`, kilde `344c276`, bekreftet Ready på delveworn.app. Totalt 17 ekte AI-app-forespørsler i denne runden, 15 gyldige AI-svar og to provider-feil; ingen ny ekte taleprøve. [Full publiseringsrapport](audit/living-dungeon-english-2026-09-29/RELEASE.md) skiller første feil fra siste beståtte forløp. Marin, modeller, kvoter, konto og faktiske lagringer er beholdt.
 
 ## Anbefaling
 
@@ -449,11 +457,9 @@ Størrelsene angir relativt omfang, ikke tidsløfter. Publiser små ferdigkontro
 
 ## Neste konkrete oppgave
 
-**29. september kl. 07:01 Europe/Oslo: engelskpakken er ferdig lokalt, ekte kandidatkontroll er blokkert.** Den tidligere vellykkede API-etterkontrollen er historisk bevis. Senere får både kandidat og eksisterende produksjon provider-feil, og den oppfriskede OpenAI-portalen viser oppbrukt kredittsaldo. Ingen nye betalte prøver eller kontodisposisjoner utføres uten gjenopprettet tilgang.
+**29. september kl. 07:20 Europe/Oslo: engelskpakken er publisert og de avgrensede ekte AI-sluttkontrollene består.** Kreditten er tilgjengelig igjen. Det kreves ikke flere automatiske omkjøringer av beståtte tilfeller. Sporadiske provider-feil ble observert og dokumentert; eventuelle nye feil må undersøkes ut fra den nye status-/kodediagnostikken, ikke automatisk tilskrives tom kreditt.
 
-1. Etter bekreftet API-tilgang: kjør den avgrensede engelske `journey-followup-live.ts` mot Ready-kandidat `dpl_5Sh5Hou7BM7UAsuVYsDuhmwaC9Yt` (kilde `949cb94`). Den dekker fortsettelse etter avbrudd/journalpakking, endret mening, senere utløsning og utilgjengelige gjenstander. Ikke kjør de 973 lokale testene på nytt uten ny kodeendring eller et nytt relevant funn.
-2. Når kandidaten er kontrollert: promoter den til delveworn.app og kjør engelske `journey-options-live.spec.ts` i isolert liten iPhone-WebKit-øving. Fem spørsmål dekker alternativvalg, «Why?», inspeksjon/gange, «Do it.» og korrekt oppsummering. Bevar hovedlagring og eksisterende øving.
-3. Gjennomfør manuell engelsk prøve på fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
-4. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.
+1. Gjennomfør manuell engelsk prøve på fysisk iPhone med mikrofon, hørbar opplesning, tastatur, rotasjon, skjermlås og VoiceOver. Automatiske WebKit-tester erstatter ikke dette.
+2. La fem førstegangstestere prøve egne ideer uten hjelp og registrer hva de forstår og hvor de stopper. Ingen invitasjoner er sendt; kapasitet for en bredere prøve er ikke lasttestet.
 
-De gjennomførbare kodeendringene i denne avgrensningen er ferdige. **Ekte engelsk kandidatkontroll/publisering og menneskelig/akustisk sluttverifisering av A–H gjenstår.** Heartbeat `living-dungeon-nattutvikling-til-08-35` forblir PAUSED med engelsk språkavgrensning. Ingen norskstøtte prioriteres. Alle hoved-, øvings-, sidegren- og historiske brukerlagringer er bevart.
+De gjennomførbare, avgrensede kode- og publiseringsoppgavene er avsluttet. **Menneskelig/akustisk sluttverifisering av A–H gjenstår.** Heartbeat `living-dungeon-nattutvikling-til-08-35` forblir PAUSED med engelsk språkavgrensning. Ingen norskstøtte prioriteres. Alle hoved-, øvings-, sidegren- og historiske brukerlagringer er bevart.

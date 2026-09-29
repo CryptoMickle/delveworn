@@ -1,0 +1,190 @@
+[
+  {
+    "text": "Explain two options: ring the bell where it is, or move it to the entrance and ring it there. Just advice.",
+    "status": 200,
+    "ms": 2832,
+    "timing": "journey;dur=2352, replay;dur=0, authorization;dur=52, context;dur=60, provider_1;dur=2233",
+    "reply": {
+      "revision": 0,
+      "runId": "09b234ef-ebb9-4270-981e-58feb23950a0",
+      "requestId": "de89e61d-e7ca-4af4-906a-27c56a5e6057",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You want advice comparing two bell distractions.",
+        "assumption": "Gary can hear the bell from either spot.",
+        "reason": "Ringing it at the table draws Gary there; placing it at the entrance first draws him away from Milo and the gate.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Ring it where it is to pull Gary toward the table. Put it at the entrance first to draw him farther from Milo and the gate."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "The second one, but do not do anything yet.",
+    "status": 200,
+    "ms": 3394,
+    "timing": "journey;dur=3042, replay;dur=1, authorization;dur=23, context;dur=52, provider_1;dur=2958",
+    "reply": {
+      "revision": 0,
+      "runId": "09b234ef-ebb9-4270-981e-58feb23950a0",
+      "requestId": "511a5fd0-a612-4b15-aee2-404aab4fcf63",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You choose putting the bell at the entrance as the better distraction, but only want it noted for now.",
+        "assumption": "Nothing changes yet; the bell remains on the table.",
+        "reason": "When you are ready, placing the bell at the entrance can draw Gary away from Milo and the gate.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "The second option is to place the bell at the entrance before ringing it. I will not do anything yet."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Why?",
+    "status": 200,
+    "ms": 2794,
+    "timing": "journey;dur=2353, replay;dur=2, authorization;dur=22, context;dur=39, provider_1;dur=2283",
+    "reply": {
+      "revision": 0,
+      "runId": "09b234ef-ebb9-4270-981e-58feb23950a0",
+      "requestId": "0f9ae41d-4c02-460b-9af7-8999703335f1",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask why placing the bell at the entrance is better.",
+        "assumption": "This is a request for my advice, not an action.",
+        "reason": "The entrance is farther from Milo and the gate, so Gary would be drawn away from both.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "It pulls Gary farther from Milo and the gate, giving you more space to act there."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Do it.",
+    "status": 200,
+    "ms": 11525,
+    "timing": "journey;dur=10792, replay;dur=3, authorization;dur=23, context;dur=55, provider_1;dur=4883, provider_2;dur=4635",
+    "reply": {
+      "revision": 0,
+      "runId": "09b234ef-ebb9-4270-981e-58feb23950a0",
+      "requestId": "471b90a4-1c50-4e21-9689-f2c2dd738460",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You place the bell at the entrance beside you, then ring it to draw Gary away from Milo and the gate.",
+        "assumption": "Gary may investigate the loud bell at the entrance.",
+        "reason": "The bell is placed beside you at the entrance before it is rung.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "place",
+            "target": "bell",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "player"
+            ],
+            "name": "near",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "sound",
+            "target": "bell",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "What did we just do?",
+    "status": 200,
+    "ms": 2275,
+    "timing": "journey;dur=1718, replay;dur=203, authorization;dur=22, context;dur=24, provider_1;dur=1463",
+    "reply": {
+      "revision": 2,
+      "runId": "09b234ef-ebb9-4270-981e-58feb23950a0",
+      "requestId": "283f92ed-8548-41d5-9c1b-87cf7dc61cde",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You want a recap of the last action.",
+        "assumption": "",
+        "reason": "",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "You placed the brass bell by the entrance and rang it. Gary is distracted there, away from Milo and the gate."
+          }
+        ]
+      },
+      "message": ""
+    }
+  }
+]

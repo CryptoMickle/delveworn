@@ -1,0 +1,87 @@
+[
+  {
+    "text": "Explain two options: ring the bell where it is, or move it to the entrance and ring it there. Just advice.",
+    "status": 200,
+    "ms": 3070,
+    "timing": "journey;dur=2504, replay;dur=0, authorization;dur=20, context;dur=37, provider_1;dur=2439",
+    "reply": {
+      "revision": 0,
+      "runId": "00035c3f-4f90-42c8-9485-8902e0a1b730",
+      "requestId": "56b45272-809b-4d37-87f2-1cd7311b475e",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You want advice comparing two bell distractions.",
+        "assumption": "Gary can hear the bell from either spot.",
+        "reason": "At the table, Gary is drawn away from the gate; at the entrance, he is drawn across the room toward you.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Ring it at the table to pull Gary off the gate. Move it to the entrance first if you want him drawn farther from Milo and the key."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "The second one, but do not do anything yet.",
+    "status": 200,
+    "ms": 4245,
+    "timing": "journey;dur=2809, replay;dur=1, authorization;dur=23, context;dur=32, provider_1;dur=2746",
+    "reply": {
+      "revision": 0,
+      "runId": "00035c3f-4f90-42c8-9485-8902e0a1b730",
+      "requestId": "4d8fe533-c4cf-4096-a1c8-51c10bb9f3ac",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You mean the second suggestion: move the bell to the entrance first, but only as advice for now.",
+        "assumption": "Nothing happens yet.",
+        "reason": "Place the bell by the entrance later, then ring it to draw Gary away from Milo and the gate.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Place the bell at the entrance later, then ring it to draw Gary farther from Milo and the gate. Nothing happens now."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Why?",
+    "status": 200,
+    "ms": 909,
+    "timing": "journey;dur=548, replay;dur=2, authorization;dur=27, context;dur=30, provider_1;dur=487",
+    "reply": {
+      "revision": 0,
+      "runId": "00035c3f-4f90-42c8-9485-8902e0a1b730",
+      "requestId": "6fed33a6-b37f-40cc-9ca3-6957d77de59c",
+      "source": "unavailable",
+      "proposal": null,
+      "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+      "failureCode": "provider"
+    }
+  }
+]

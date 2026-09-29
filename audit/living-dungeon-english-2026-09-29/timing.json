@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "chain": 1,
+    "sendToRoomMs": 623,
+    "sendToFirstScheduledSoundMs": 659.1,
+    "transcriptionMs": 128,
+    "interpretationMs": 186,
+    "speechRequestToFirstScheduledSoundMs": 168.10000000000002,
+    "audioWasRunning": true,
+    "requests": {
+      "transcription": 1,
+      "interpretation": 1,
+      "speech": 1
+    },
+    "commits": 1
+  },
+  "chain": {
+    "id": 1,
+    "events": [
+      {
+        "stage": "send",
+        "ms": 0
+      },
+      {
+        "stage": "transcribe:start",
+        "ms": 3
+      },
+      {
+        "stage": "transcribe:headers",
+        "ms": 130,
+        "status": 200
+      },
+      {
+        "stage": "transcribe:ready",
+        "ms": 131
+      },
+      {
+        "stage": "journey:start",
+        "ms": 131
+      },
+      {
+        "stage": "journey:headers",
+        "ms": 317,
+        "status": 200,
+        "serverTiming": "journey;dur=180, provider_1;dur=140"
+      },
+      {
+        "stage": "journey:ready",
+        "ms": 317
+      },
+      {
+        "stage": "save",
+        "ms": 490
+      },
+      {
+        "stage": "speak:start",
+        "ms": 491
+      },
+      {
+        "stage": "speak:headers",
+        "ms": 595,
+        "status": 200,
+        "serverTiming": "voice_response;dur=100",
+        "attempts": 1
+      },
+      {
+        "stage": "speak:first-chunk",
+        "ms": 596
+      },
+      {
+        "stage": "audio:first-block",
+        "ms": 659,
+        "audioState": "running"
+      },
+      {
+        "stage": "audio:first-sound",
+        "ms": 659.1,
+        "audioState": "running"
+      },
+      {
+        "stage": "speak:done",
+        "ms": 600
+      },
+      {
+        "stage": "room:paint",
+        "ms": 623
+      },
+      {
+        "stage": "audio:finished",
+        "ms": 1602
+      }
+    ],
+    "blocks": 1,
+    "ended": 1
+  }
+}

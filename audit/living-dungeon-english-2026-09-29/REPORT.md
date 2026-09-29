@@ -1,5 +1,7 @@
 # Engelsk spillspråk og videre samtalekontroll
 
+**Oppdatert 29. september kl. 07:20:** Engelskpakken og sikker API-feildiagnostikk er publisert. De fem kandidattilfellene og den offentlige engelske samtalen består etter undersøkte provider-feil. [Publisering, kontrollbevis og avgrensninger](RELEASE.md). Avsnittene nedenfor bevarer statusen før denne etterkontrollen.
+
 29. september 2026. Brukeren presiserte at spillet skal være på engelsk og ikke trenger norskstøtte. Arbeidsplanen og den eksisterende pausede automasjonen er oppdatert med denne avgrensningen. Utviklingsrapportene til brukeren kan fortsatt være på norsk.
 
 ## Endret

@@ -1,0 +1,26 @@
+✔ a doomed split exchange is repaired before the player gives anything away (817.189167ms)
+✔ a second doomed interpretation is not executed or cached (1460.88475ms)
+✔ actual advice stays free, is saved as an answer, and a cache hit has no provider timing (15.215834ms)
+✔ a repeated addressed question stays a fresh NPC conversation: Ask Gary why he is guarding Milo. (123.743875ms)
+✔ a repeated addressed question stays a fresh NPC conversation: Please ask Gary whether he is guarding Milo. (128.076ms)
+✔ a repeated wrong reply is rejected without caching or inventing NPC dialogue (141.4895ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: What did Gary say? (61.981333ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Why is Gary guarding Milo? (59.0345ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Should I ask Gary why he is guarding Milo? (77.875542ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Gary why he is guarding Milo, but just explain to me first. (56.020708ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Gary why he is guarding Milo. Actually just remind me. (86.559708ms)
+✔ advice, revisions and absent NPCs are not forced into conversation: Ask Kevin why he guards the stores. (87.69675ms)
+✔ provider rate_limit_exceeded stays unavailable, uncached and does not trigger automatic retries (76.643542ms)
+✔ provider credit_balance_exhausted stays unavailable, uncached and does not trigger automatic retries (29.6595ms)
+✔ provider project_spend_limit_exceeded stays unavailable, uncached and does not trigger automatic retries (23.776334ms)
+✔ provider server_is_overloaded stays unavailable, uncached and does not trigger automatic retries (23.780125ms)
+✔ unknown provider text and invalid retry headers cannot escape in diagnostics (12.665834ms)
+✔ an unreadable provider error still reports only its status (13.505667ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3451.996958

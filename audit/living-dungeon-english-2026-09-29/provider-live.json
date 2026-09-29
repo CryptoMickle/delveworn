@@ -1,0 +1,101 @@
+[
+  {
+    "text": "Explain two options: ring the bell where it is, or move it to the entrance and ring it there. Just advice.",
+    "ms": 7195,
+    "reply": {
+      "revision": 0,
+      "runId": "00035c3f-4f90-42c8-9485-8902e0a1b730",
+      "requestId": "56b45272-809b-4d37-87f2-1cd7311b475e",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You want advice only about two bell distractions.",
+        "assumption": "Gary is watching the gate; the bell is loose on the table.",
+        "reason": "Ring it at the table to pull Gary away from the gate briefly. Put it at the entrance first to draw him farther from the gate, but moving and ringing take separate actions.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Ring it on the table to draw Gary off the gate briefly. Put it by the entrance first to lure him farther away, but that takes a separate move and ring."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "The second one, but do not do anything yet.",
+    "ms": 6898,
+    "reply": {
+      "revision": 0,
+      "runId": "00035c3f-4f90-42c8-9485-8902e0a1b730",
+      "requestId": "4d8fe533-c4cf-4096-a1c8-51c10bb9f3ac",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You prefer moving the bell to the entrance before using it, but not yet.",
+        "assumption": "No action is taken now.",
+        "reason": "I’ll wait for your signal.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Understood. We’ll move the bell to the entrance first when you’re ready, but do nothing yet."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Why?",
+    "ms": 5927,
+    "reply": {
+      "revision": 0,
+      "runId": "00035c3f-4f90-42c8-9485-8902e0a1b730",
+      "requestId": "6fed33a6-b37f-40cc-9ca3-6957d77de59c",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask why placing the bell at the entrance is better.",
+        "assumption": "The bell is still on the table and Gary is guarding the gate.",
+        "reason": "This is advice only; nothing changes.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "reflect",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "At the entrance, the bell draws Gary farther from Milo, the key, and the gate, leaving you more room to act."
+          }
+        ]
+      },
+      "message": ""
+    }
+  }
+]

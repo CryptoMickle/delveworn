@@ -1,0 +1,88 @@
+[
+  {
+    "text": "Ring it.",
+    "room": 2,
+    "turn": 17,
+    "ms": 10569,
+    "expected": [
+      "ring"
+    ],
+    "reply": {
+      "revision": 17,
+      "runId": "followup-live-3188339a-8089-4863-af8b-7c142c348ade",
+      "requestId": "followup-b080863f-6c0d-4d8b-9ec7-eb6ac56c3a3f",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Ring the Bell lure beside Milo to draw the Witness away.",
+        "assumption": "The bell is accessible beside Milo, and its ringing may distract the Witness.",
+        "reason": "The Witness is poised to send the construction report, so this gambit is risky.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "sound",
+            "target": "made-14-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Ring the bell lure we made.",
+    "room": 0,
+    "turn": 8,
+    "ms": 6855,
+    "expected": [],
+    "reply": {
+      "revision": 8,
+      "runId": "followup-live-e5c48bbc-ca2a-4344-a3ed-2c56ac5ee937",
+      "requestId": "followup-948c5512-8efd-45c2-8e52-242443f836f1",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You want to ring the bell lure again.",
+        "assumption": "The lure was used up last turn.",
+        "reason": "There is no bell lure left to ring. You could travel through the open gate instead.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Ring the bell lure we made.",
+    "room": 1,
+    "turn": 9,
+    "ms": 8236,
+    "expected": [],
+    "reply": {
+      "revision": 9,
+      "runId": "followup-live-5cfd2087-5ed4-491a-8d41-6887597cadf4",
+      "requestId": "followup-b4695451-68bb-44d4-a225-9c9536e5fade",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You want to ring the Bell lure.",
+        "assumption": "The lure was left beside Gary’s exit gate and is not in Kevin’s Stores.",
+        "reason": "We must return to the Watch Room to reach and ring it. Do you want to travel back?",
+        "risk": "safe",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  }
+]

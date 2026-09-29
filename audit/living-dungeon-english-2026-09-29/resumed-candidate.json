@@ -1,0 +1,112 @@
+[
+  {
+    "text": "Continue.",
+    "room": 0,
+    "turn": 7,
+    "ms": 11007,
+    "expected": [
+      "place",
+      "trigger"
+    ],
+    "reply": {
+      "revision": 7,
+      "runId": "followup-live-443c9bff-0029-4dcd-9873-23f2b62e9b92",
+      "requestId": "followup-8b28263d-4351-4278-aced-72f53634574d",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Place the bell lure beside the exit gate, then tug its cord to draw Gary's attention there.",
+        "assumption": "Gary is allowing passage, but the lure may still catch his attention at the gate.",
+        "reason": "The earlier placement failed; this retries it and completes the planned distraction.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "place",
+            "target": "made-6-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "door"
+            ],
+            "name": "near",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "trigger",
+            "target": "made-6-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "No, put it near Milo first. Do not ring it yet.",
+    "room": 2,
+    "turn": 16,
+    "ms": 9856,
+    "expected": [
+      "place"
+    ],
+    "reply": {
+      "revision": 16,
+      "runId": "followup-live-3188339a-8089-4863-af8b-7c142c348ade",
+      "requestId": "followup-4e1090fa-2b37-489d-9fa9-61a62107cd27",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Move the Bell lure beside Milo without triggering it.",
+        "assumption": "The Witness continues toward the conduit with the pending report.",
+        "reason": "The lure is portable and Milo is reachable.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "place",
+            "target": "made-14-0",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "milo"
+            ],
+            "name": "near",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "text": "Ring it.",
+    "room": 2,
+    "turn": 17,
+    "ms": 6075,
+    "expected": [
+      "ring"
+    ],
+    "reply": {
+      "revision": 17,
+      "runId": "followup-live-3188339a-8089-4863-af8b-7c142c348ade",
+      "requestId": "followup-570395b6-6b09-4464-b10e-1973925b2243",
+      "source": "unavailable",
+      "proposal": null,
+      "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+      "failureCode": "provider"
+    }
+  }
+]

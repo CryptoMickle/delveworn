@@ -1,0 +1,107 @@
+{
+  "summary": {
+    "chain": 1,
+    "sendToRoomMs": 602,
+    "sendToFirstScheduledSoundMs": 1087.1,
+    "transcriptionMs": 124,
+    "interpretationMs": 185,
+    "speechRequestToFirstScheduledSoundMs": 608.0999999999999,
+    "audioWasRunning": true,
+    "requests": {
+      "transcription": 1,
+      "interpretation": 1,
+      "speech": 2
+    },
+    "commits": 1
+  },
+  "chain": {
+    "id": 1,
+    "events": [
+      {
+        "stage": "send",
+        "ms": 0
+      },
+      {
+        "stage": "transcribe:start",
+        "ms": 3
+      },
+      {
+        "stage": "transcribe:headers",
+        "ms": 127,
+        "status": 200
+      },
+      {
+        "stage": "transcribe:ready",
+        "ms": 127
+      },
+      {
+        "stage": "journey:start",
+        "ms": 127
+      },
+      {
+        "stage": "journey:headers",
+        "ms": 312,
+        "status": 200,
+        "serverTiming": "journey;dur=180, provider_1;dur=140"
+      },
+      {
+        "stage": "journey:ready",
+        "ms": 312
+      },
+      {
+        "stage": "save",
+        "ms": 478
+      },
+      {
+        "stage": "speak:start",
+        "ms": 479
+      },
+      {
+        "stage": "speak:headers",
+        "ms": 548,
+        "status": 503
+      },
+      {
+        "stage": "room:paint",
+        "ms": 602
+      },
+      {
+        "stage": "retry-audio",
+        "ms": 1020
+      },
+      {
+        "stage": "speak:start",
+        "ms": 1020
+      },
+      {
+        "stage": "speak:headers",
+        "ms": 1024,
+        "status": 200
+      },
+      {
+        "stage": "speak:first-chunk",
+        "ms": 1024
+      },
+      {
+        "stage": "audio:first-block",
+        "ms": 1087,
+        "audioState": "running"
+      },
+      {
+        "stage": "audio:first-sound",
+        "ms": 1087.1,
+        "audioState": "running"
+      },
+      {
+        "stage": "speak:done",
+        "ms": 1027
+      },
+      {
+        "stage": "audio:finished",
+        "ms": 2031
+      }
+    ],
+    "blocks": 1,
+    "ended": 1
+  }
+}
