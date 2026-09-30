@@ -77,6 +77,14 @@ test('emergency consequences fit narrow and landscape screens with larger text',
 
 test('Foundry patch, blank and tongs have distinct visible material illustrations',async({page},info)=>{
  test.setTimeout(180_000);await install(page,heartSave(9));
+ // Public assets can arrive after the controls. Capture the actual room once
+ // its background and SVG-backed characters have decoded, not a loading frame.
+ await page.getByRole('group',{name:/^Room floor/}).evaluate(async floor=>{
+  const background=getComputedStyle(floor).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+  const sources=[background,...Array.from(floor.querySelectorAll<SVGImageElement>('image'),image=>image.href.baseVal)].filter((src):src is string=>!!src);
+  await Promise.all([...new Set(sources)].map(async src=>{const image=new Image();image.src=src;await image.decode();}));
+  await Promise.all(Array.from(floor.querySelectorAll('img'),image=>image.decode()));
+ });
  for(const [name,id]of [['Forge patch plate','foundry-patch'],['Spare iron blank','foundry-metal']]){
   const item=page.getByRole('button',{name:`Inspect ${name}`,exact:true});await expect(item).toBeVisible();
   await expect(item.locator(`svg[data-prop-shape="${id}"]`)).toBeVisible();
