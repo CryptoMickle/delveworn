@@ -1,7 +1,8 @@
 import { PROMISES, type World } from "./engine";
 import type { JourneyMemory, JournalEvent } from "./journal-memory";
 import { alcoveSupplies } from "./alcove-supplies";
-import { sideTrip, SIDE_SCENARIO } from "./side-trip";
+import { deeperJourney,sideTrip, SIDE_SCENARIO } from "./side-trip";
+import {worksPowered} from './deep-rules';
 import { ROOMS } from "./rooms";
 export type EndingChapter = { id: string; title: string; summary: string; details: string[] };
 const unique = (lines: string[]) => [...new Set(lines)];
@@ -19,6 +20,10 @@ export function journeyEnding(w: World, memory: JourneyMemory) {
   const methods = [...made, ...battle, ...routes];
   if (methods.length) chapters.push({ id: "methods", title: "The way you made", summary: describe(methods[0]), details: unique(methods.slice(1).map(describe)) });
   if (sideTrip(w)) chapters.push({ id: "detour", title: "The optional detour", summary: w.visited.includes(5) ? "You explored the Supply Alcove and returned to Kevin’s stores." : "You reached the surface without visiting the Supply Alcove.", details: alcoveSupplies(w).map(t => `${t.name}: ${t.status}.`) });
+  if(deeperJourney(w)&&w.visited.some(n=>n===6||n===7||n===8)){
+    const thud=w.things.find(t=>t.id==='thud')!,harness=w.things.find(t=>t.id==='pens-harness')!;
+    chapters.push({id:'below',title:'Below Echo’s gate',summary:w.visited.includes(8)?`You returned by the Old Lift ${worksPowered(w)?'with water power':'using its manual winch'}.`:'You found a route below Echo.',details:[w.visited.includes(6)?`The Flooded Works: ${worksPowered(w)?'the repaired pump and open sluice still power the lift':'water power is no longer running'}.`:'You did not enter the Flooded Works.',w.visited.includes(7)?`Thud: ${thud.tags.includes('bound')?'still bound':'freed'}; ${thud.tags.includes('friendly')?'willing to help':'not allied'}; harness ${harness.place==='thud'?'still with him':`left with ${harness.place}`}.`:'You did not enter the Beast Pens.']});
+  }
   const promises = [...w.agreements.map(a => ({ ...a, person: "gary", text: PROMISES[a.condition] })), ...(w.living?.debts ?? [])];
   const broken = unique(events.filter(e => e.kind === "promise" && e.key.endsWith(":broken")).map(e => e.key));
   const breaches = Math.max(broken.length, promises.filter(p => p.status === "broken").length);

@@ -10,6 +10,7 @@ export function LoosePropArt({ thing: t, world }: { thing: Thing; world?: Pick<W
   const id = useId(), functions = world?.living?.functions[t.id] ?? [], shape = displayPropShape(t, functions);
   if (t.water !== undefined) return <WaterJugArtwork />;
   if (t.id === "bell") return <AtlasSprite part="bell" />;
+  if (["works-pump","works-sluice","lift-winch","pens-harness","pens-bar","lift-salvage"].includes(t.id)) return <DeepPropArt thing={t} id={id} />;
   const cloth = t.tags.includes("cloth") || functions.includes("screen");
   return <svg viewBox="0 0 120 100" aria-hidden="true" data-prop-shape={shape} data-prop-condition={t.tags.includes("broken") ? "broken" : "intact"}>
     <defs>
@@ -48,6 +49,25 @@ export function LoosePropArt({ thing: t, world }: { thing: Thing; world?: Pick<W
     : <><path d="M34 23q25 10 53-1l-9 21q33 32 14 43-35 13-66-2-14-12 16-42Z" fill={`url(#${id}-cloth)`} stroke="#3b3124" strokeWidth="3" /><path d="m39 41 41 2m-36 9-10 27m39-25 8 23" stroke="#ac8c57" strokeWidth="4" /></>}
     </g>
     <ConditionArt thing={t} covered={world?.attachments.some(a=>a.target===t.id&&a.mode==="smother")} />
+  </svg>;
+}
+
+/** Fixed chapter-two machines and their actual finite parts. Their state is visible on the room art. */
+function DeepPropArt({thing:t,id}:{thing:Thing;id:string}) {
+  const broken=t.tags.includes("broken"),open=t.tags.includes("open");
+  return <svg viewBox="0 0 120 100" aria-hidden="true" data-prop-shape={t.id} data-prop-condition={broken?"broken":open?"open":"intact"}>
+    <defs>
+      <linearGradient id={`${id}-iron`} x2="1" y2="1"><stop stopColor="#b6a487"/><stop offset=".3" stopColor="#565d59"/><stop offset=".7" stopColor="#263230"/><stop offset="1" stopColor="#85918a"/></linearGradient>
+      <linearGradient id={`${id}-bronze`} x2="1" y2="1"><stop stopColor="#dfc48a"/><stop offset=".45" stopColor="#8a6740"/><stop offset="1" stopColor="#3c3026"/></linearGradient>
+      <linearGradient id={`${id}-leather`} x2="1" y2="1"><stop stopColor="#c6a06c"/><stop offset=".5" stopColor="#68432c"/><stop offset="1" stopColor="#2b241e"/></linearGradient>
+    </defs>
+    <ellipse cx="60" cy="92" rx="52" ry="6" fill="#091713a0"/>
+    {t.id==="works-pump"&&<g stroke="#282a25" strokeLinejoin="round"><path d="M10 79h26V32q0-13 11-13h23v13H53q-4 0-4 5v39h60v11H10Z" fill={`url(#${id}-iron)`} strokeWidth="3"/><path d="M48 42h38v31H48Z" fill={`url(#${id}-bronze)`} strokeWidth="3"/><circle cx="67" cy="57" r="10" fill="#2d3936" stroke="#b29766" strokeWidth="3"/><path d="M60 54h13m-8-5v17" stroke="#c5b495" strokeWidth="2"/>{broken?<path d="m80 43-9 11 7 8-10 11" stroke="#171b18" strokeWidth="5" fill="none"/>:<path d="M48 70h38" stroke="#b6d0b9" strokeWidth="3"/>}</g>}
+    {t.id==="works-sluice"&&<g strokeLinejoin="round"><path d="M15 82h90v8H15Z" fill={`url(#${id}-iron)`} stroke="#262b29" strokeWidth="3"/><path d="M37 77V38h46v39" fill="#344444" stroke="#b3a27d" strokeWidth="5"/><path d={open?"M39 55h42v17H39Z":"M39 36h42v40H39Z"} fill={`url(#${id}-iron)`} stroke="#2d302a" strokeWidth="3"/><circle cx="61" cy="31" r="20" fill="#26302d" stroke={`url(#${id}-bronze)`} strokeWidth="7"/><circle cx="61" cy="31" r="5" fill="#d4c399"/>{[0,45,90,135].map(angle=><path key={angle} d="M42 31h38" transform={`rotate(${angle} 61 31)`} stroke="#c0a779" strokeWidth="3"/>)}<path d="M20 81q17-7 34 0 16-7 30 0 13-6 22 0" fill="none" stroke="#6ba6a2" strokeWidth="3" opacity={open ? 0.5 : 0.9}/></g>}
+    {t.id==="lift-winch"&&<g stroke="#252b28" strokeLinejoin="round"><path d="M12 80h96v9H12Z" fill={`url(#${id}-iron)`} strokeWidth="3"/><path d="m28 79 7-50h51l8 50" fill="none" stroke={`url(#${id}-bronze)`} strokeWidth="10"/><path d="M36 43q24-9 49 0v23q-25 10-49 0Z" fill={`url(#${id}-iron)`} strokeWidth="4"/><path d="M40 47q23 10 42 0m-42 8q23 10 42 0m-42 8q23 10 42 0" fill="none" stroke="#ba9b6e" strokeWidth="3"/><circle cx="89" cy="38" r="11" fill="#42504c" stroke="#b89e74" strokeWidth="5"/><path d={broken?"m88 39 15-18":"m89 37 17-15"} stroke={broken?"#793e36":"#bdad85"} strokeWidth="6"/></g>}
+    {t.id==="pens-harness"&&<g fill="none" strokeLinejoin="round"><path d="M30 19 20 78l18 7 17-39 23 40 18-9-23-58" stroke={`url(#${id}-leather)`} strokeWidth="12"/><path d="M29 27q31 14 61 1M20 66q43 13 74 0" stroke="#b28a55" strokeWidth="8"/><path d="m18 65 16 5m43-1 17-5" stroke="#d4c399" strokeWidth="3"/><circle cx="57" cy="44" r="9" fill="#373c35" stroke="#d2b576" strokeWidth="5"/></g>}
+    {t.id==="pens-bar"&&<g transform="rotate(-24 60 50)" strokeLinejoin="round"><path d="M52 13h13v72H52Z" fill={`url(#${id}-iron)`} stroke="#242b29" strokeWidth="3"/><path d="M49 13Q45 5 56 5h23v9H64q-3 0-3 7" fill={`url(#${id}-iron)`} stroke="#242b29" strokeWidth="3"/><path d="m51 80 15 4-5 10-11-4Z" fill="#a1a99c" stroke="#242b29" strokeWidth="2"/></g>}
+    {t.id==="lift-salvage"&&<g stroke="#242b28"><circle cx="42" cy="55" r="25" fill={`url(#${id}-iron)`} strokeWidth="4"/><circle cx="42" cy="55" r="10" fill="#25312f" stroke="#b9a77e" strokeWidth="4"/><path d="M22 36 11 25l8-8 12 10m30 4 14-12 8 10-12 13m-49 31L10 85l10 7 11-13m27-4 13 14 10-9-12-14" fill={`url(#${id}-bronze)`} strokeWidth="2"/><path d="m70 55 31 18-7 12-35-12Z" fill={`url(#${id}-iron)`} strokeWidth="3"/></g>}
   </svg>;
 }
 

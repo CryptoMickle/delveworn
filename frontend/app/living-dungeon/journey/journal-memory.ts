@@ -18,7 +18,7 @@ const chronological = (a: Evidence, b: Evidence) => {
 };
 const name = (w: World, id: string) => w.things.find(t => t.id === id)?.name ?? id;
 const place = (w: World, id: string) => ({ player: "your satchel", milo: "Milo’s belongings", entry: "the entrance", table: "the workspace", gate: "the gate" }[id] ?? name(w,id));
-const npc = (id: string) => ["gary", "kevin", "witness", "echo"].includes(id);
+const npc = (id: string) => ["gary", "kevin", "witness", "echo", "thud"].includes(id);
 
 function rescueMethod(w: World, p: Proposal) {
   const key = here(w).find(t => t.id === "key" && !t.tags.includes("broken") && ["player","milo"].includes(t.place));

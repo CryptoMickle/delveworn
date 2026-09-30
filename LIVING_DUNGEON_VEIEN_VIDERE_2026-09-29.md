@@ -1,6 +1,6 @@
 # The Living Dungeon – veien videre
 
-Dato: 29. september 2026. Status: **utviklingsplan, ikke implementert**. Utgangspunkt: publisert spillkode `a70f583`, med gjennomførte regresjonskontroller dokumentert til `1e6b3d6`.
+Dato: 29. september 2026. Status 30. september: **første åtteromsutvidelse under lokal implementering og kontroll; ikke publisert**. Utgangspunkt: publisert spillkode `a70f583`, med gjennomførte regresjonskontroller dokumentert til `1e6b3d6`.
 
 Brukerens problem: Når spilleren har forstått hvordan spillet fungerer, er tre–fire rom for kort. Neste hovedprioritet er derfor en lengre, variert og sammenhengende reise. Den tidligere feilgjennomgangen er avsluttet; ferdige funksjoner skal gjenbrukes.
 
@@ -180,3 +180,13 @@ Planleggingen gjenaktiverer ikke den avsluttede natt-automatiseringen. Ingen spi
 - `frontend/app/living-dungeon/journey/client.tsx`, `ending.ts`, `ai.server.ts`: inngang, slutt, progresjon og AI-beskrivelse.
 - [Tidligere arbeidsplan og fullførte pakker](LIVING_DUNGEON_ARBEIDSPLAN_2026-09-23.md).
 - [Eksisterende manuell prøveplan](audit/living-dungeon-completion-2026-09-29/MANUELL_PROVEPLAN.md).
+
+## Implementeringslogg 30. september 2026
+
+**Pågående lokal leveranse C, ennå ikke publisert.** Nytt scenario `journey-deeper-v1` (save v14) har egen lagringsnøkkel og stabilt romkart. Originale fire rom og alcove beholder lagrede ID-er. Eksisterende v11/v13-reiser som er ved Echo, også en allerede avsluttet reise, kan kopieres til en ny lang reise; originalen røres ikke. Echo tilbyr direkte overflate eller Flooded Works/Beast Pens, som begge fører til Old Lift. Nye bakgrunner, Thud fra Delveworns monstergrafikk, egne maskinillustrasjoner, fysisk utstyr og tilstand for vannkraft/heis er lagt inn. Tilly får scenarioavhengige ruter og maskinregler. Ingen endring av stemme, modell eller kvoter.
+
+**Kontroll hittil:** Eksakt v13-verdenshash ved alcove, Echo og kort slutt er identisk med isolert HEAD-baseline; ny og kopiert v14 replay, ruter, begge grener, finite reservedeler og avbrutt Milo-hold består enhetstester. Playwright på desktop og liten WebKit-mobil gjennomfører Echo-kopi, Flooded Works → Old Lift og Beast Pens → Old Lift. En mobilfeil der kopibekreftelsen bare lå i skjult panel ble rettet og testen kjørt på nytt. Visuell kontroll viste maskiner delvis bak arbeidsbenken; de er flyttet. Å ta ut en montert reservedel stopper maskinen igjen. Lastmåling på syntetisk ny v14-reise: 120/500/1000 turer gir replay ca. 0,27/0,65/1,40 s, journal 0,18/0,68/1,77 s og lagringskontroll 0,16/0,66/1,23 s på utviklingsmaskinen; alle tre godtas av kapasitetssperren. Dette er ikke en måling på fysisk telefon.
+
+**AI-budsjett:** Tre virkelige primærforespørsler og tre provider-kall brukt i separate syntetiske reiser; ingen brukerlagring ble rørt. Flooded Works ga reparasjon med faktisk tømmer, Beast Pens ga en handling med Thud og dialog, og Old Lift ga én gyldig reparasjon med lokal salvage. Grense fra planen: høyst seks primærforespørsler og tolv provider-kall inkludert reparasjonsforsøk. Mock-provider-kontroll viser riktig rutebeskrivelse uten den gamle fire-romsbegrensningen.
+
+**Siste lokal kontroll:** Alle **1021/1021** enhetstester består etter retting av en historisk v8-hash: en gammel Milo-journalsetning hadde fått ordet «mechanism» i stedet for «gate». Eldre porter bruker nå eksakt gammel ordlyd. TypeScript, målrettet lint og produksjonsbygg består. Seks nye Playwright-forløp består på desktop Chrome og liten iPhone WebKit: kopiering av avsluttet Echo-save med urørt original, komplett Works → Lift og komplett Pens → Lift. Eksisterende inngangstest avslørte at ny knappetekst også var gitt til gammel avslutning; gamle reiser har fått tilbake «Leave for the surface», mens den nye har den tydeligere teksten. Eldre sosial avslutning og full journal består deretter på både desktop Chrome og liten iPhone WebKit. Skjermbilder er kontrollert på begge skjermtyper; pumpen, slusen, Thud, heisen og etikettene er synlige og uten horisontal overflyt. Neste konkrete oppgave: publisering av kapittel 2 og offentlig kontroll, så gjennomspilling og balansearbeid før kapittel 3. Fysisk iPhone, mikrofon, hørbar tale, VoiceOver og eksterne førstegangstestere er ikke utført her.

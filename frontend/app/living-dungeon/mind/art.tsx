@@ -29,6 +29,7 @@ export function CastSprite({ character, orientation = "north", walking = false, 
   if (character === "gary") return <EnemySprite type={1} room={1} />;
   if (character === "witness") return <EnemySprite type={0} room={11} />;
   if (character === "echo") return <EnemySprite type={3} room={31} />;
+  if (character === "thud") return <EnemySprite type={2} room={1} />;
   if (character === "kevin") return <MerchantSprite />;
   if (character === "player") return <svg viewBox={orientation === "north" ? "140 90 1060 1080" : "175 65 1030 1110"} style={{ transform: facing === "left" ? "scaleX(-1)" : undefined, transformOrigin: "50% 50%" }} data-avatar-facing={facing} aria-hidden="true"><svg width="1230" height="1278" style={{ width: 1230, height: 1278 }}><AvatarSprite orientation={orientation} walking={walking} /></svg></svg>;
   const source = { milo: [MILO_SPRITE, "190 20 850 1210"], nell: [NELL_SPRITE, "275 0 700 1245"], "last-witness": [LAST_WITNESS_SPRITE, "355 0 550 1240"] }[character];

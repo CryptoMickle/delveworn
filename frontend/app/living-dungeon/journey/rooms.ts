@@ -6,14 +6,23 @@ export const ROOMS = [
   { name: "The Listening Archive", art: "/living-dungeon/archive-room-v1.webp", watcher: "witness", door: "archive-door", torch: "archive-torch", goal: "Find a way through. Decide what Echo gets to learn.", story: "The witness records visible tricks. Reports take two further turns to reach Echo through the conduit. A closed or broken conduit stops undelivered reports.", example: "Ask the witness why they send reports, and what would persuade them to let us pass." },
   { name: "Echo’s Threshold", art: "/living-dungeon/echo-room-v1.webp", watcher: "echo", door: "echo-door", torch: "echo-torch", goal: "Get yourself and Milo through the final gate.", story: "Echo prepares for the tricks that were actually reported. Talk, bluff, build, distract or change your approach. Tilly remembers how you got here.", example: "Look at what Echo learned about us. Help me use a different approach to get Milo and me out." },
 ] as const;
+/** New rooms have stable IDs after the legacy surface destination (4) and alcove (5). */
+export const WORKS_ROOM = 6;
+export const PENS_ROOM = 7;
+export const LIFT_ROOM = 8;
+export const DEEPER_ROOMS = {
+  [WORKS_ROOM]: {name:"The Flooded Works",art:"/living-dungeon/flooded-works-v1.webp",watcher:null,door:"works-exit",torch:"works-torch",goal:"Make a way to the old lift while the water is rising.",story:"A broken waterworks and a sluice stand between you and the old lift. Pump, redirect or work around the water; what you change here reaches the lift.",example:"Look at the pump and sluice. What can Milo and I actually do with the tools we carry?"},
+  [PENS_ROOM]: {name:"The Beast Pens",art:"/living-dungeon/beast-pens-v1.webp",watcher:"thud",door:"pens-exit",torch:"pens-torch",goal:"Find another way to the old lift.",story:"The dungeon calls this a beast pen. Thud, the captive orc, objects. His hauling harness could work the lift, but it is his to give or defend.",example:"Ask Thud why he is held here, and what he would accept for the harness."},
+  [LIFT_ROOM]: {name:"The Old Lift",art:"/living-dungeon/old-lift-v1.webp",watcher:null,door:"lift-exit",torch:"lift-torch",goal:"Get yourself and Milo safely back to the surface.",story:"The lift can be powered or worked by hand. What you brought and changed below determines your choices.",example:"Inspect the lift and tell me which way we could raise it with what we actually have."},
+} as const;
 export const ALCOVE_ROOM = 5;
 export const ALCOVE = {name:"The Supply Alcove",art:"/living-dungeon/overgrown-room-v1.webp",watcher:null,door:"alcove-return",torch:"alcove-torch",goal:"Choose what to take, then return to Kevin’s stores.",story:"A forgotten supply nook. Cord, fabric and slats wait on the floor. Take what helps your idea, ask Milo to carry something, or leave it for later. The hatch leads back to Kevin.",example:"Ask Milo to bring me the spare cord, then return together to Kevin’s stores."};
 export function roomDefinition(index: number) {
-  const room = index === ALCOVE_ROOM ? ALCOVE : ROOMS[index];
+  const room = index === ALCOVE_ROOM ? ALCOVE : DEEPER_ROOMS[index as keyof typeof DEEPER_ROOMS] ?? ROOMS[index];
   if (!room) throw new Error("That room is not connected to this journey.");
   return room;
 }
-export const isWallTorch = (id: string) => ROOMS.some(r=>r.torch===id) || id===ALCOVE.torch;
+export const isWallTorch = (id: string) => ROOMS.some(r=>r.torch===id) || id===ALCOVE.torch || Object.values(DEEPER_ROOMS).some(r=>r.torch===id);
 export function startingThings(): Thing[] {
   const first: Thing[] = INITIAL.map(t => ({ ...t, tags: [...t.tags], room: t.id === "player" || t.id === "milo" || t.place === "player" ? "party" : 0 }));
   first.find(t => t.id === "door")!.description = "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.";

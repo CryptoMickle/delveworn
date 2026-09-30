@@ -1,4 +1,4 @@
-import { SIDE_SCENARIO, EXPEDITION_SCENARIO, type JourneyScenario, seedSideTrip, seedExpandedJourney, roomConnections, validateHatch, syncHatch } from "./side-trip";
+import { SIDE_SCENARIO, EXPEDITION_SCENARIO, DEEPER_SCENARIO, DEEP_ECHO_STORY, type JourneyScenario, seedSideTrip, seedExpandedJourney, seedDeeperJourney, extendDeeperJourney, deeperJourney, roomConnections, validateHatch, syncHatch } from "./side-trip";
 import { npcMotives } from "./npc-motives";
 import { hasCraftReferences, validateCraftReferences, bindCraftEffect } from "./craft-results";
 import { preparePlacement, applyPlacement, clearHeldPositions, respondToPlacedSound } from "./object-placement";
@@ -17,12 +17,13 @@ import { combatEffect, combatBonus, combatContext, isAttack, journeyLost, oppone
 import { ROOMS, roomDefinition, isWallTorch, startingThings } from "./rooms";
 import { walkRoute, floorPlace, validPoint, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
-export { SAVE_KEY, GUIDE_SAVE_KEY } from "./save-keys";
+import {afterDeepEffect,applyDeepEffect,deepContext,liftReady,maintainDeepState,validateDeepEffect,worksPassable} from "./deep-rules";
+export { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY } from "./save-keys";
 export const TAGS = ["wooden", "metal", "cloth", "flexible", "portable", "edible", "burning", "wet", "broken", "open", "bound", "distracted", "friendly", "disguised", "quiet", "tool", "barrier"] as const;
 export type Tag = typeof TAGS[number];
-export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo"] as const;
+export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo", "thud"] as const;
 export type Place = typeof PLACES[number];
-export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; position?: Point };
+export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; operatedAt?: number; position?: Point };
 export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
@@ -35,7 +36,7 @@ export type Agreement = { id: string; condition: Condition; status: "active" | "
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point; company?: CompanyPosition };
-export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13; scenario?: JourneyScenario; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
+export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14; scenario?: JourneyScenario; origin?: Save; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
 export type World = { scenario?: JourneyScenario; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
@@ -68,7 +69,7 @@ export function relationship(world: World): string {
 export const here = (w: World) => w.things.filter(t => t.room === w.room || t.room === "party");
 export const watcher = (w: World) => here(w).find(t => t.id === roomDefinition(w.room).watcher && (currentRules(w) ? characterCapabilities(w,t.id).canWatch : !subdued(w, t.id)));
 const door = (w: World) => w.things.find(t => t.id === roomDefinition(w.room).door)!;
-const npcHolder = (place: string) => ["gary", "kevin", "witness", "echo"].includes(place);
+const npcHolder = (place: string) => ["gary", "kevin", "witness", "echo", "thud"].includes(place);
 const carried = (t: Thing) => t.place === "player" || t.place === "milo";
 const intactLoose = (w: World, t: Thing) => !t.tags.some(tag => tag === "broken" || tag === "burning") && !w.attachments.some(a => a.material === t.id || a.target === t.id);
 const getHere = (w: World, id: string) => { const t = here(w).find(t => t.id === id); if (!t) throw new Error("That person or object is not in this room or travelling with you."); return t; };
@@ -249,6 +250,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
     interruptHelper(next, e, changes);
     if (applyHelper(next, e, proposal, changes)) continue;
     validateHatch(next, e, proposal);
+    validateDeepEffect(next,e,proposal);
     validateLivingEffect(next, e);
     if (currentRules(next)) { const minimum = physicalRisk(next, [e]); if (minimum === "bold" && proposal.risk !== "bold" || minimum === "uncertain" && proposal.risk === "safe") throw new Error(minimum === "bold" ? "Opening Milo’s chain without the key needs a bold attempt with a suitable tool." : "Moving burning material is risky. Extinguish it first, or allow for the danger."); }
     const placement = e.kind === "place" ? preparePlacement(next, e, preparations, changes, requestedPlayer) : undefined;
@@ -263,10 +265,11 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
       continue;
     }
     if (applyItemAgreement(next, e, proposal, changes)) continue;
+    if (applyDeepEffect(next,e,proposal,changes)) { afterLivingEffect(prior,next,e,changes); continue; }
     if (applyLivingEffect(next, e, proposal, changes)) { afterLivingEffect(prior,next,e,changes); continue; }
     if (next.living && e.kind === "detach" && next.living.links.some(a => a.material === e.target)) { next.living.links = next.living.links.filter(a => { if(a.material !== e.target)return true; if(currentRules(next))releaseLivingMaterial(next,a); const person=next.things.find(t=>t.id===a.target); if(person?.id==="stores-door" && a.kind==="tether")person.tags=[...person.tags.filter(t=>t!=="open"),"broken"]; if(person && a.kind!=="tether")person.tags=person.tags.filter(t=>t!==(a.kind==="disguise"?"disguised":"bound")); return false; }); changes.push("The material is released from its current use."); collectDetached(next, e.target, changes); continue; }
     if (combatEffect(next, e, proposal.risk, changes)) { afterLivingEffect(prior,next,e,changes); continue; }
-    if (materialEffect(next, e, proposal.risk, changes)) { followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes); continue; }
+    if (materialEffect(next, e, proposal.risk, changes)) { followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes); afterDeepEffect(prior,next,e,changes); continue; }
     if (e.kind === "craft") {
       if (!e.name.trim() || !e.text.trim() || !e.materials.length || new Set(e.materials).size !== e.materials.length || next.things.length >= 64) throw new Error("A construction needs available, distinct materials and a description.");
       const inputs = e.materials.map(get);
@@ -338,9 +341,10 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
         changes.push(`${t.name} will burn out after two more attempts. It will be damaged beyond use.`);
       }
       t.tags = e.enabled ? [...t.tags, e.tag] : t.tags.filter(tag => tag !== e.tag);
+      if(deeperJourney(next)&&t.id==='works-sluice'&&e.tag==='open'&&e.enabled)t.operatedAt=world.turn+1;
       changes.push(`${t.name}: ${e.enabled ? "now " : "no longer "}${e.tag}.`);
     }
-    followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes);
+    followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes); afterDeepEffect(prior,next,e,changes);
   }
   clearHeldPositions(next);
   return { world: next, changes, ...(contactRules(world) ? { approaches } : {}), ...(materialRules(world) ? { preparations, completion } : {}) };
@@ -406,7 +410,7 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
     result.reportBefore = clone(result.world);
     result.reportBeats = advanceReports(world, result.world, result.changes, courierResponds && (soundResponseRules(world) || result.world.things.find(t => t.id === result.world.lastSound?.source)?.position) ? result.world.lastSound?.source : undefined);
   }
-  if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push("You and Milo pass Echo and reach the surface together. Your choices brought you here."); }
+  if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push(world.room===8&&deeperJourney(world)?"You and Milo raise the old lift and reach the surface together. Your choices brought you here.":"You and Milo pass Echo and reach the surface together. Your choices brought you here."); }
   maintainLivingLinks(result.world,result.changes);
   livingAfterTurn(world,result.world,p,success,result.changes);
   if (activeHelper(result.world)) {
@@ -419,6 +423,7 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
   if (activeCompany(result.world)) {
     result.companyBefore = clone(result.world); result.companyBeats = advanceCompany(result.world, result.changes);
   }
+  maintainDeepState(world,result.world,result.changes);
   clearHeldPositions(result.world);
   return result;
 }
@@ -460,9 +465,9 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    const fields = ["version", "runId", "entries", ...(s.version >= 12 ? ["scenario"] : []), ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : [])];
-    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
-    if(s.version>=12 && (s.scenario!==(s.version===12?SIDE_SCENARIO:EXPEDITION_SCENARIO) || [s.legacyEntries,s.contactEntries,s.materialEntries,s.helperEntries,s.reportEntries,s.soundEntries,s.spacingEntries].some(n=>n!==0)))return null;
+    const fields = ["version", "runId", "entries", ...(s.version >= 12 ? ["scenario"] : []), ...(s.version === 14 && "origin" in s ? ["origin"] : []), ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : [])];
+    if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
+    if(s.version>=12 && (s.scenario!==(s.version===12?SIDE_SCENARIO:s.version===13?EXPEDITION_SCENARIO:DEEPER_SCENARIO) || [s.legacyEntries,s.contactEntries,s.materialEntries,s.helperEntries,s.reportEntries,s.soundEntries,s.spacingEntries].some(n=>n!==0)))return null;
     if(s.archive && s.version<4)return null;
     const entries=[...(s.archive?expandArchive(s.archive):[]),...s.entries];
     if(entries.length>10000)return null;
@@ -473,9 +478,15 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if (s.version >= 9 && (!Number.isInteger(s.reportEntries) || s.reportEntries! < s.helperEntries! || s.reportEntries! > entries.length)) return null;
     if (s.version >= 10 && (!Number.isInteger(s.soundEntries) || s.soundEntries! < s.reportEntries! || s.soundEntries! > entries.length)) return null;
     if (s.version >= 11 && (!Number.isInteger(s.spacingEntries) || s.spacingEntries! < s.soundEntries! || s.spacingEntries! > entries.length)) return null;
-    let w = s.version >= 4 ? beginLiving(initialWorld(s.runId)) : initialWorld(s.runId);
-    if(s.version===12)w=seedSideTrip(w);
-    if(s.version===13)w=seedExpandedJourney(w);
+    const origin=s.version===14?s.origin:undefined;
+    if(origin && (!Number.isInteger(origin.version) || ![11,13].includes(origin.version) || origin.runId===s.runId || entries.length+(origin.entries?.length??0)+(origin.archive?.events.length??0)>10000))return null;
+    const originWorld=origin?restoreSave(origin,observeReplay):null;
+    if(origin && (!originWorld || originWorld.room!==3 || journeyLost(originWorld)))return null;
+    let w = originWorld ? extendDeeperJourney(clone(originWorld)) : s.version >= 4 ? beginLiving(initialWorld(s.runId)) : initialWorld(s.runId);
+    if(originWorld){w.won=false;w.runId=s.runId;if(originWorld.won)w.memories=[...w.memories,"You reached the surface after Echo, then returned to look below the gate."].slice(-20);}
+    else if(s.version===12)w=seedSideTrip(w);
+    else if(s.version===13)w=seedExpandedJourney(w);
+    else if(s.version===14)w=seedDeeperJourney(w);
     for (const [index,e] of entries.entries()) {
       if (s.version >= 5 && index === s.legacyEntries) adoptCurrentRules(w);
       if (s.version >= 6 && index === s.contactEntries) w.living!.rules = 6;
@@ -502,7 +513,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
           // using a later layout, or reinterpret speech as a game effect.
           w.actors = clone(e.scene);
         }
-        observeReplay?.(index, before, e.proposal, result);
+        observeReplay?.(index+(origin ? origin.entries.length+(origin.archive?.events.length??0) : 0), before, e.proposal, result);
       }
     }
     if (s.version >= 5 && s.legacyEntries === entries.length) adoptCurrentRules(w);
@@ -577,6 +588,16 @@ function saveWalkPosition(save: Save, walked: World, target: Point): Save {
 }
 export const binding = (s: Save) => JSON.stringify(s); // Exact local snapshot, not an authentication claim.
 export function newLivingSave(): Save { return { version: 11, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, soundEntries: 0, spacingEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
+/** The old journal is immutable evidence. This new save owns only subsequent actions. */
+export function continueDeeperSave(source: Save): Save {
+  if(![11,13].includes(source.version))throw new Error("Continue a current expedition, not a practice or legacy draft.");
+  const world=restoreSave(source);
+  if(!world || world.room!==3 || journeyLost(world))throw new Error("Reach Echo’s Threshold before continuing below it.");
+  const copy=clone(source);
+  const next:Save={version:14,scenario:DEEPER_SCENARIO,origin:copy,legacyEntries:0,contactEntries:0,materialEntries:0,helperEntries:0,reportEntries:0,soundEntries:0,spacingEntries:0,runId:crypto.randomUUID(),entries:[]};
+  if(!restoreSave(next))throw new Error("The continuation could not be made without changing your earlier journey.");
+  return next;
+}
 /** Upgrade only the future. Raw historical saves still replay their original rules. */
 export function upgradeLivingSave(save: Save): Save {
   if (save.version !== 4 && save.version !== 5 && save.version !== 6 && save.version !== 7 && save.version !== 8 && save.version !== 9 && save.version !== 10) return save;
@@ -592,7 +613,7 @@ export const turnLimit = (w: World) => w.living ? Infinity : MAX_TURNS;
 export function newSave(): Save { return { version: 1, runId: crypto.randomUUID(), entries: [] }; }
 
 export function travelProposal(world: World, destination: number): Proposal {
-  return { status: "ready", garyDecision: "none", agreements: [], understanding: destination === ROOMS.length ? "Leave together through the final gate." : `Travel together to ${destination === 5 ? roomDefinition(5).name : ROOMS[destination]?.name ?? "an unknown room"}.`, assumption: "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.", reason: "Walking between connected rooms costs one turn. Pending reports and fires still progress.", risk: "safe", effects: [{ kind: "travel", target: String(destination), tag: "quiet", enabled: false, place: "entry", materials: [], name: "", traits: [], text: "" }] };
+  return { status: "ready", garyDecision: "none", agreements: [], understanding: destination === ROOMS.length ? deeperJourney(world) ? "Leave together for the surface." : "Leave together through the final gate." : `Travel together to ${roomDefinition(destination).name}.`, assumption: "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.", reason: "Walking between connected rooms costs one turn. Pending reports and fires still progress.", risk: "safe", effects: [{ kind: "travel", target: String(destination), tag: "quiet", enabled: false, place: "entry", materials: [], name: "", traits: [], text: "" }] };
 }
 function travel(world: World, proposal: Proposal): { world: World; changes: string[] } {
   if (proposal.effects.length !== 1 || proposal.agreements.length || proposal.risk !== "safe") throw new Error("Review travel separately from other actions, with safe risk.");
@@ -603,6 +624,8 @@ function travel(world: World, proposal: Proposal): { world: World; changes: stri
   if (world.things.find(t => t.id === "milo")!.tags.includes("bound")) throw new Error("Free Milo before travelling together.");
   if (world.things.find(t => t.id === "player")!.tags.includes("bound")) throw new Error("Free yourself before travelling.");
   if (connection.door && !world.things.find(t=>t.id===connection.door)?.tags.includes("open")) throw new Error(connection.optional ? "Open the supply hatch before visiting the alcove." : world.room===5 ? "Lift the inside latch before returning to Kevin’s stores." : "Open this room’s onward gate before travelling.");
+  if(deeperJourney(world)&&world.room===6&&destination===8&&!worksPassable(world)&&!world.attachments.some(a=>a.target==='works-exit'&&a.mode==='brace'))throw new Error('The water has risen across the works exit. Hold or brace the sluice, or secure a safety line before crossing.');
+  if(deeperJourney(world)&&world.room===8&&destination===4&&!liftReady(world))throw new Error('The old lift has no power. Repair the winch or restore water power before travelling to the surface.');
   checkCompanyTravel(world);
   const next = clone(world), changes: string[] = [];
   if (world.room === 0 && destination === 1) {
@@ -656,7 +679,7 @@ function sendReports(world: World, changes: string[]) {
 }
 /** Only current-room objects are actionable. Earlier outcomes/obligations remain explicit context. */
 export function aiContext(world: World) {
-  return { ...world, ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, description:reportDescription(world,t.id) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...roomDefinition(world.room), ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}) }, connections: world.scenario ? { routes: roomConnections(world).map(c=>({...c,name:c.destination===4?"the surface":roomDefinition(c.destination).name})), previous: world.room===5?1:world.room>0?world.room-1:null, next:world.room===5?null:world.room+1 } : { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
+  return { ...world, ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), deepRules:deepContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, description:reportDescription(world,t.id) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...roomDefinition(world.room), ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}), ...(deeperJourney(world) && world.room === 3 ? {story:DEEP_ECHO_STORY} : {}) }, connections: world.scenario ? { routes: roomConnections(world).map(c=>({...c,name:c.destination===4?"the surface":roomDefinition(c.destination).name})), previous: deeperJourney(world)?null:world.room===5?1:world.room>0?world.room-1:null, next: deeperJourney(world)?null:world.room===5?null:world.room+1 } : { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
 }
 
 /** Each physical step takes time. One conversational exchange is one step.

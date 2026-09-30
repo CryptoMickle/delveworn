@@ -1,6 +1,8 @@
 import { here, echoKnowledge, type World } from "./engine";
 import { journeyLost, opponents, vitality } from "./combat";
 import { roomDefinition } from "./rooms";
+import {deeperJourney} from './side-trip';
+import {liftReady,worksPassable,worksCrossing,worksPowered,sluiceHeld} from './deep-rules';
 
 export function currentGoal(w: World): string {
   if (w.won) return "You and Milo reached the surface. Your journey is complete.";
@@ -9,6 +11,10 @@ export function currentGoal(w: World): string {
   if (w.things.find(t => t.id === "milo")?.tags.includes("bound")) return "Free Milo and find a way past Gary.";
   if (w.company?.status === "waiting" && here(w).find(t => t.id === roomDefinition(w.room).door)?.tags.includes("open")) return "The gate is open. Call Milo back before leaving together.";
   if(w.scenario && w.room===5)return "Choose what to take, then return to Kevin with Milo.";
+  if(deeperJourney(w)&&w.room===3&&here(w).find(t=>t.id==='echo-door')?.tags.includes('open'))return 'Echo’s gate is open. Reach the surface now, or choose the Flooded Works or Beast Pens below.';
+  if(deeperJourney(w)&&w.room===6)return worksPassable(w)?w.attachments.some(a=>a.target==='works-sluice')||sluiceHeld(w)?'The sluice is held open. The passage is clear; open the exit when you are ready.':'The water has lowered for now. Open the exit before the sluice springs back.':worksCrossing(w)?'Your safety line crosses the flood. Open the exit to the Old Lift when you are ready.':'Redirect the water, secure a crossing, or return to Echo and try the pens.';
+  if(deeperJourney(w)&&w.room===7)return 'Thud holds a hauling harness. Free him, earn his trust, take your chances, or pass him and find another way.';
+  if(deeperJourney(w)&&w.room===8)return liftReady(w)?`The lift can move${worksPowered(w)?' with water power':' by its manual winch'}. Open the lift exit when you are ready.`:'Restore water power or repair the manual winch using a real part. You can return to either branch.';
   if (here(w).find(t => t.id === roomDefinition(w.room).door)?.tags.includes("open"))
     return w.room === 3 ? "The final gate is open. Lead Milo to the surface." : "The gate is open. Choose what to take, then go together.";
   if(w.scenario && w.room===1)return "Explore the supply alcove, or continue to the archive.";

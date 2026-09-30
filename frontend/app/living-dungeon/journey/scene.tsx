@@ -9,6 +9,8 @@ import { activeCompany, following } from "./milo-company";
 import { here, itemCondition, roomConditions, type Thing, type World, type WalkMotion } from "./engine";
 import { currentGoal } from "./presentation";
 import { roomDefinition } from "./rooms";
+import { deeperJourney } from "./side-trip";
+import { liftReady, worksCrossing, worksPassable, worksPowered } from "./deep-rules";
 import { CHARACTER_SCALE, CHARACTER_ART_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
 import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
 import { CrossingArt, EchoPreparations } from "./world-art";
@@ -148,7 +150,13 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
         const step = delta[event.key]; if (!step) return;
         event.preventDefault(); const position = currentPosition(); go({ left: position.left + step[0], top: position.top + step[1] });
       }}>
-      <div className={styles.atmosphere} aria-hidden="true" /><CrossingArt world={world} onSelect={onSelect} /><EchoPreparations world={world} />
+      <div className={styles.atmosphere} aria-hidden="true" />
+      {deeperJourney(world) && world.room===6 && <svg className={styles.worksWater} viewBox="0 0 1000 667" role="img" aria-label={worksPassable(world)?"The water has drained from the passage":"Floodwater covers the passage to the old lift"} data-water-state={worksPassable(world)?"drained":"flooded"}>
+        <defs><linearGradient id="works-water-fade" x1="0" x2="1"><stop stopColor="#2c7684" stopOpacity="0"/><stop offset=".6" stopColor="#2c7684" stopOpacity=".2"/><stop offset="1" stopColor="#2c7684" stopOpacity=".62"/></linearGradient></defs>
+        <path d={worksPassable(world)?"M780 230Q900 210 1000 232V574Q865 562 735 550Z":"M680 209Q862 177 1000 210V591Q838 579 657 532Z"} fill="url(#works-water-fade)"/>
+        <path d={worksPassable(world)?"M860 267Q930 258 1000 266":"M765 247Q882 235 1000 250"} fill="none" stroke="#b6d6d0" strokeWidth="3" opacity={worksPassable(world)?".25":".55"}/>
+      </svg>}
+      <CrossingArt world={world} onSelect={onSelect} /><EchoPreparations world={world} />
       <div className={styles.workspace} style={{ left: `${BENCH_POSITION.left}%`, top: `${BENCH_POSITION.top}%`, width: `${WORKBENCH_WIDTH / 10}%`, aspectRatio: String(WORKBENCH_ASPECT), zIndex: Math.round(BENCH_POSITION.top * 10) }} role="group" aria-label="Worktable">
         <WorkbenchArtwork />{layout.bench.map((t, i) => materials.bench.includes(t) ? renderProp(t, i) : null)}
         <span data-room-landmark="workspace" className={styles.zoneTable}>WORKSPACE</span>
@@ -174,6 +182,8 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
       onSelect("kevin");
       if (!compact) requestAnimationFrame(() => {const card=document.getElementById("journey-npc-motive");card?.focus({preventScroll:true});card?.scrollIntoView({block:"center",behavior:"instant"});});
     }}>See his offer</button></div>}
+    {deeperJourney(world) && world.room===6 && <p className={styles.deepStatus} role="status">{worksPassable(world)?"The water has lowered":worksCrossing(world)?"A safety line crosses the flood":"Floodwater blocks the passage"} · {worksPowered(world)?"Water power reaches the Old Lift":"The Old Lift has no water power"}</p>}
+    {deeperJourney(world) && world.room===8 && <p className={styles.deepStatus} role="status">Old Lift: {liftReady(world)?"ready to rise":"needs water power or a repaired winch"}</p>}
     <ReportStatus world={world} onSelect={onSelect} onWait={onHelperAction?()=>onHelperAction("wait"):undefined} disabled={helperDisabled} />
     {activeHelper(world) && <section className={styles.helperStatus} aria-label={activeHold(world) ? "Milo’s support" : "Milo's errand"}>
       <p role="status"><b>Milo:</b> {helperStatus(world)}</p>

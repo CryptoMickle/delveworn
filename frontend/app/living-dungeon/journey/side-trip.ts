@@ -1,13 +1,16 @@
 import type { Effect, Proposal, Save, World } from "./engine";
 import { looseMaterial } from "./world-rules";
-import { ALCOVE_ROOM, ROOMS, roomDefinition } from "./rooms";
+import { ALCOVE_ROOM, WORKS_ROOM, PENS_ROOM, LIFT_ROOM, ROOMS, DEEPER_ROOMS, roomDefinition } from "./rooms";
 
 export const SIDE_SCENARIO = "stores-alcove-v1";
 export const EXPEDITION_SCENARIO = "journey-alcove-v1";
+export const DEEPER_SCENARIO = "journey-deeper-v1";
+export const DEEP_ECHO_STORY = "Echo knows only what actually reached him. Beyond his gate, daylight is one choice. The flooded works and beast pens offer a way to learn what lies below.";
 export { EXPEDITION_SAVE_KEY, SIDE_SAVE_KEY } from "./save-keys";
-export type JourneyScenario = typeof SIDE_SCENARIO | typeof EXPEDITION_SCENARIO;
+export type JourneyScenario = typeof SIDE_SCENARIO | typeof EXPEDITION_SCENARIO | typeof DEEPER_SCENARIO;
 export const HATCH_POSITION = { left: 12, top: 35 };
-export const sideTrip = (w: World) => (w.scenario === SIDE_SCENARIO || w.scenario === EXPEDITION_SCENARIO);
+export const sideTrip = (w: World) => (w.scenario === SIDE_SCENARIO || w.scenario === EXPEDITION_SCENARIO || w.scenario === DEEPER_SCENARIO);
+export const deeperJourney = (w: World) => w.scenario === DEEPER_SCENARIO;
 export const isHatch = (id: string) => id === "supply-hatch" || id === "alcove-return";
 export function newSideSave(): Save {
   return {version:12,scenario:SIDE_SCENARIO,legacyEntries:0,contactEntries:0,materialEntries:0,helperEntries:0,reportEntries:0,soundEntries:0,spacingEntries:0,runId:crypto.randomUUID(),entries:[]};
@@ -15,9 +18,39 @@ export function newSideSave(): Save {
 export function newExpandedSave(): Save {
   return {...newSideSave(),version:13,scenario:EXPEDITION_SCENARIO};
 }
+export function newDeeperSave(): Save {
+  return {...newExpandedSave(),version:14,scenario:DEEPER_SCENARIO};
+}
 export function seedExpandedJourney(w: World): World {
   w.scenario=EXPEDITION_SCENARIO;
   return addAlcoveThings(w);
+}
+/** Only the new scenario gets these places and finite materials. */
+export function seedDeeperJourney(w: World): World {
+  seedExpandedJourney(w);
+  return extendDeeperJourney(w);
+}
+/** Adds the new chapter after a complete replay of an older expedition. */
+export function extendDeeperJourney(w: World): World {
+  if(!w.things.some(t=>t.id==="supply-hatch"))addAlcoveThings(w);
+  w.scenario=DEEPER_SCENARIO;
+  if(w.living)w.living.suspicion=Array.from({length:9},(_,i)=>w.living!.suspicion[i]??0);
+  for(const [number,room] of Object.entries(DEEPER_ROOMS)){
+    w.things.push({id:room.door,name:number===String(LIFT_ROOM)?"Lift to the surface":"Passage to the old lift",kind:"object",place:"gate",room:Number(number),tags:["wooden"],description:"A physical passage. Open it before travelling with Milo."});
+    w.things.push({id:room.torch,name:"Wall torch",kind:"object",place:"table",room:Number(number),tags:["wooden","burning"],description:"An interactive wall flame. Water or wet cloth can put it out."});
+  }
+  w.things.push(
+    {id:"works-pump",name:"Broken water pump",kind:"object",place:"table",room:WORKS_ROOM,tags:["metal","broken"],description:"A damaged pump. Its repair and the sluice determine whether water power reaches the old lift."},
+    {id:"works-sluice",name:"Sluice wheel",kind:"object",place:"gate",room:WORKS_ROOM,tags:["metal"],description:"This wheel controls where the water runs. Turning it changes the flooded passage."},
+    {id:"works-timber",name:"Loose pump timber",kind:"object",place:"entry",room:WORKS_ROOM,tags:["wooden","portable"],description:"One sound length of timber. It could support a repair or another construction; there is no replacement."},
+    {id:"works-spar",name:"Loose bracing spar",kind:"object",place:"table",room:WORKS_ROOM,tags:["wooden","portable"],description:"One sturdy spar. Wedge the turned sluice with it, or take it for another purpose. It will not reappear."},
+    {id:"thud",name:"Thud",kind:"person",place:"gate",room:PENS_ROOM,tags:["bound"],description:"An orc imprisoned under a sign that calls him a beast. He can speak, refuses to be owned, and guards the hauling harness strapped beside him. He wants the painful clasp opened or a real act of trust before sharing it."},
+    {id:"pens-harness",name:"Thud’s hauling harness",kind:"object",place:"thud",room:PENS_ROOM,tags:["cloth","flexible","portable"],description:"Thud's strong harness. It can run the old lift's manual winch. It remains his until he gives it away."},
+    {id:"pens-bar",name:"Loose iron pry bar",kind:"object",place:"entry",room:PENS_ROOM,tags:["metal","tool","portable"],description:"A short iron bar left beside the pen. It can open the restraint clasp or fit metal salvage into the lift winch."},
+    {id:"lift-winch",name:"Lift winch",kind:"object",place:"table",room:LIFT_ROOM,tags:["metal","broken"],description:"A manual winch for the lift. It needs a real repair or a source of power."},
+    {id:"lift-salvage",name:"Lift salvage",kind:"object",place:"entry",room:LIFT_ROOM,tags:["metal","portable"],description:"One small cache of salvage. It can make a slower local repair if both routes below failed."},
+  );
+  return w;
 }
 /** A separate starting situation, never an insertion into a historical expedition. */
 export function seedSideTrip(w: World): World {
@@ -41,6 +74,12 @@ function addAlcoveThings(w: World): World {
 }
 export type RoomConnection = { destination: number; door: string | null; optional?: boolean };
 export function roomConnections(w: World): RoomConnection[] {
+  if (deeperJourney(w)) {
+    if(w.room===3)return [{destination:4,door:"echo-door"},{destination:WORKS_ROOM,door:"echo-door"},{destination:PENS_ROOM,door:"echo-door"},{destination:2,door:null}];
+    if(w.room===WORKS_ROOM)return [{destination:LIFT_ROOM,door:"works-exit"},{destination:3,door:null}];
+    if(w.room===PENS_ROOM)return [{destination:LIFT_ROOM,door:"pens-exit"},{destination:3,door:null}];
+    if(w.room===LIFT_ROOM)return [{destination:4,door:"lift-exit"},{destination:WORKS_ROOM,door:null},{destination:PENS_ROOM,door:null}];
+  }
   if (sideTrip(w) && w.room===ALCOVE_ROOM) return [{destination:1,door:"alcove-return"}];
   return [{destination:w.room+1,door:roomDefinition(w.room).door},...(w.room>0?[{destination:w.room-1,door:null}]:[]),...(sideTrip(w)&&w.room===1?[{destination:ALCOVE_ROOM,door:"supply-hatch",optional:true}]:[])];
 }
@@ -77,6 +116,12 @@ The alcove has exactly the visible finite spares: cord, fabric and slats. These 
 `;
 
 export function sideTripInstructions(w: World): string {
+  if(w.scenario===DEEPER_SCENARIO)return SIDE_TRIP_INSTRUCTIONS.replace(
+    "This separate practice uses scenario stores-alcove-v1. It STARTS with you and a free Milo in Kevin's stores; do not invent an earlier rescue or earned favour.",
+    "This is a longer expedition, scenario journey-deeper-v1. It starts in the Watch Room with Milo bound. Room 3 Echo offers a real choice: destination 4 is the surface and ENDS this run; destinations 6 Flooded Works and 7 Beast Pens continue below, and each independently connects to room 8 Old Lift. Room 8 can return to the surface through destination 4. world.connections.routes is the authoritative graph. Never infer a route by adding room numbers. Only actual history proves any rescue or promise."
+  ).replace("Destination 4 remains escape ONLY from room 3.","Destination 4 is the surface from Echo or Old Lift, following the exact route listed in world.connections.routes.").replace("No branch is required to finish the main journey.","The lower branches are optional; either branch can reach the Old Lift. Never require parts from both.") + `
+In Flooded Works, works-sluice controls the water. tag(works-sluice,open,true) turns it; without a wooden brace or Milo actively holding it, it springs back on the following turn. brace(works-sluice,materials:[one loose wooden support]) fixes it open. A repaired works-pump plus open sluice powers the Old Lift; repair(works-pump,materials:[one loose wooden part]) needs a carried metal tool or working lever. The wooden part remains installed. An open or broken sluice clears the works passage. A bold climb(works-exit,materials:[one loose flexible safety line]) can cross floodwater without draining it, anchoring the line. Opening the works door without either is impossible. Milo can hold the sluice using help(milo,name:hold,materials:[loose rope or wood id,works-sluice],place:gate); his grip is temporary and leaving releases it. In Beast Pens, Thud the orc is bound by an iron clasp. He can talk, fight and own items. Release needs an actual carried metal tool or lever; a real food handover or freeing him can win trust. His harness belongs to him until given, bargained for or taken boldly. A polite line alone does not transfer it. The Old Lift rises with power from the works OR repair(lift-winch,materials:[one flexible harness or metal salvage]); metal salvage also needs a carried metal tool. A repair part stays fitted. The local lift salvage makes a fallback route even if both lower branches were abandoned. Open lift-exit only when powered or repaired. These facts are visible in world.deepRules and the actual objects. Do not claim an unperformed repair, transfer or opened route.
+`;
   if(w.scenario===EXPEDITION_SCENARIO)return SIDE_TRIP_INSTRUCTIONS.replace(
     "This separate practice uses scenario stores-alcove-v1. It STARTS with you and a free Milo in Kevin's stores; do not invent an earlier rescue or earned favour.",
     "This is a full expedition, scenario journey-alcove-v1. It STARTS in the Watch Room with Milo bound and Gary guarding him. Only the actual journal and current state prove a rescue, a loan, a gift or a promise. Never describe the start as Kevin's practice. Kevin and his supply key are in room 1, not available to speak or transfer from the Watch Room. The optional alcove exists later in the same journey; it is not a separate practice once reached. Every effect still needs a person or material physically present."

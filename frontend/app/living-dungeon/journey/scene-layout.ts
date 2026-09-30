@@ -26,10 +26,15 @@ export const shortName = (t: Thing) => t.id === "milo" ? "Milo" : t.id === "kevi
 /** Presentation only: actual locations and the saved simulation are never changed. */
 export function roomLayout(world: World) {
   const things = world.things.filter(t => t.room === world.room || t.room === "party"), room = roomDefinition(world.room);
-  const points = new Map<string, Point>([[room.torch, WALL_TORCH_POSITION], [room.door, EXIT_POSITION], ["conduit", CONDUIT_POSITION]]);
+  const scenic: Record<string, Point> = world.scenario === "journey-deeper-v1" ? world.room === 6 ? {
+    "works-pump": {left:17,top:47}, "works-sluice": {left:77,top:47},
+  } : world.room === 8 ? {"lift-winch":{left:77,top:47}} : {} : {};
+  const exitPoint: Point = world.scenario === "journey-deeper-v1" && world.room === 8 ? {left:50,top:32} : world.scenario === "journey-deeper-v1" && world.room === 7 ? {left:83,top:34} : world.scenario === "journey-deeper-v1" && world.room === 6 ? {left:92,top:46} : EXIT_POSITION;
+  const torchPoint: Point = world.scenario === "journey-deeper-v1" && [6,7,8].includes(world.room) ? {left:8,top:26} : WALL_TORCH_POSITION;
+  const points = new Map<string, Point>([[room.torch, torchPoint], [room.door, exitPoint], ["conduit", CONDUIT_POSITION], ...Object.entries(scenic)]);
   if(sideTrip(world)&&world.room===1)points.set("supply-hatch",HATCH_POSITION);
   const people = things.filter(t => t.kind === "person");
-  const fixtures = [box(EXIT_POSITION, 13, 20, 0, 5)];
+  const fixtures = [box(exitPoint, 13, 20, 0, 5)];
   if (things.some(t => t.id === "conduit")) fixtures.push(box(CONDUIT_POSITION, 11, 24, 0, 5));
   if(sideTrip(world)&&world.room===1)fixtures.push(box(HATCH_POSITION,13,20,0,5));
   const occupied: Box[] = [];
@@ -53,16 +58,16 @@ export function roomLayout(world: World) {
   const floorOccupied = [...bodies, ...fixtures];
   floorOccupied.push(box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67, 7, 5));
   const loose = things.filter(t => t.kind === "object" && zones.includes(t.place) && t.id !== room.torch && t.id !== room.door && t.id !== "conduit" && t.id !== "supply-hatch" && !world.attachments.some(a => a.material === t.id));
-  const positioned = loose.filter(t => t.position);
-  for (const t of positioned) { points.set(t.id,t.position!); floorOccupied.push(box(t.position!,12,14,0,6)); }
-  const bench = loose.filter(t => !t.position && onWorkbench(t));
+  const positioned = loose.filter(t => t.position || scenic[t.id]);
+  for (const t of positioned) { const point=t.position ?? scenic[t.id]; points.set(t.id,point); floorOccupied.push(box(point,12,14,0,6)); }
+  const bench = loose.filter(t => !t.position && !scenic[t.id] && onWorkbench(t));
   bench.forEach((t, i) => {
     const x = [26, 60, 86][i];
     if (x !== undefined) points.set(t.id, { left: BENCH_POSITION.left - WORKBENCH_WIDTH / 20 + x / 100 * WORKBENCH_WIDTH / 10, top: BENCH_POSITION.top - WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67 * (1 - (24 + i * 5) / 100) });
   });
   // Existing placements also validate saved walks. Keep them identical, then fill gaps with small materials.
-  const legacyFloor = loose.filter(t => !t.position && !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
-  const floor = [...legacyFloor, ...loose.filter(t => !t.position && !onWorkbench(t) && !legacyFloor.includes(t))];
+  const legacyFloor = loose.filter(t => !t.position && !scenic[t.id] && !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
+  const floor = [...legacyFloor, ...loose.filter(t => !t.position && !scenic[t.id] && !onWorkbench(t) && !legacyFloor.includes(t))];
   const renderedFloor: Thing[] = [...positioned];
   for (const t of floor) {
     const columns = t.place === "entry" ? [8, 36, 24] : t.place === "gate" ? [90, 76, 65] : [38, 48, 60, 72];
@@ -95,7 +100,7 @@ export function roomLayout(world: World) {
   const sound = world.lastSound;
   const soundPoint = sound?.point ?? (sound ? placeFor(sound.source) === sound.place ? pointFor(sound.source)
     : sound.place === "entry" ? { left: 10, top: 76 } : sound.place === "gate" ? EXIT_POSITION : BENCH_POSITION : null);
-  return { navigationFloor: renderedFloor.filter(t => t.position || legacyFloor.includes(t)), soundPoint, people, bench: bench.slice(0, 3), floor: renderedFloor, omitted: floor.length + positioned.length - renderedFloor.length + Math.max(0, bench.length - 3), points, pointFor };
+  return { navigationFloor: renderedFloor.filter(t => t.position || scenic[t.id] || legacyFloor.includes(t)), soundPoint, people, bench: bench.slice(0, 3), floor: renderedFloor, omitted: floor.length + positioned.length - renderedFloor.length + Math.max(0, bench.length - 3), points, pointFor };
 }
 
 export function sceneLocation(world: World, thing: Thing): string {

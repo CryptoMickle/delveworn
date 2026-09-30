@@ -5,6 +5,7 @@ import type { RoomBeat } from "./room-events";
 import { contactRoute, clearContact } from "./physical-contact";
 import { opponents } from "./combat";
 import { roomDefinition } from "./rooms";
+import {deeperJourney} from './side-trip';
 import { courierCanCloseGate } from "./report-delivery";
 import { characterCapabilities } from "./world-rules";
 import { roomLayout, type Point } from "./scene-layout";
@@ -30,8 +31,9 @@ export function canMiloFetch(w: World, item: Thing) {
 export const activeHold = (w: World) => activeHelper(w) && w.helper!.kind === "hold";
 export function canMiloHold(w: World, item: Thing, target: string = roomDefinition(w.room).door) {
   const gate = local(w, target);
+  const mechanism=deeperJourney(w)&&w.room===6&&target==='works-sluice';
   return helperRules(w) && characterCapabilities(w,"milo").canMove && !opponents(w).length
-    && !!gate && gate.id === roomDefinition(w.room).door && !gate.tags.some(t => t === "broken" || t === "burning")
+    && !!gate && (gate.id === roomDefinition(w.room).door || mechanism) && !gate.tags.some(t => t === "broken" || t === "burning")
     && !w.attachments.some(a => a.target === target && a.mode === "brace")
     && freeItem(w,item) && (item.place === "player" || permission(w,item)) && item.tags.some(t => t === "flexible" || t === "wooden")
     && !(activeHold(w) && w.helper!.item === item.id && w.helper!.target === target);
@@ -51,7 +53,7 @@ function invalidHold(w: World): string | null {
   return null;
 }
 export function holdingGate(w: World) {
-  return activeHold(w) && w.helper!.phase === "holding" && !invalidHold(w) && !!local(w,w.helper!.target!)?.tags.includes("open");
+  return activeHold(w) && w.helper!.target===roomDefinition(w.room).door && w.helper!.phase === "holding" && !invalidHold(w) && !!local(w,w.helper!.target!)?.tags.includes("open");
 }
 export function maintainHold(w: World, changes: string[]) {
   const reason=invalidHold(w); if (reason) cancelHelper(w,reason,changes);
@@ -59,6 +61,7 @@ export function maintainHold(w: World, changes: string[]) {
 export function helperStatus(w: World): string {
   const task=w.helper!, item=local(w,task.item)?.name ?? "your item";
   if(task.status === "blocked") return task.message;
+  if(task.kind === "hold" && task.target === "works-sluice") return task.phase === "holding" ? local(w,"works-sluice")?.tags.includes("open") ? `Holding the sluice open with ${item}. Leaving releases the water.` : `Ready at the sluice with ${item}. Turn the wheel when you are ready.` : task.phase === "collecting" ? `Fetching ${item} for the sluice.` : `Taking ${item} to the sluice.`;
   if(task.kind === "hold") return task.phase === "holding" ? holdingGate(w) ? `Holding the gate open with ${item}.` : "Ready at the gate. Open it and Milo will hold it." : task.phase === "collecting" ? `Fetching ${item} for the gate.` : `Taking ${item} to the gate.`;
   return `${task.phase === "collecting" ? "Fetching" : "Bringing you"} ${item}.`;
 }
@@ -96,9 +99,9 @@ export function applyHelper(w: World, e: Effect, p: Proposal, changes: string[])
   }
   if (e.name === "hold") {
     const item=local(w,e.materials[0]), gate=local(w,e.materials[1]);
-    if(e.materials.length !== 2 || e.place !== "gate" || !item || !gate || !canMiloHold(w,item,gate.id)) throw new Error("A free Milo can hold this room's intact gate with one available rope or wooden support. Choose the material and gate; end any fight first. This does not repair a collapsed ramp or open a closed gate.");
-    cancelHelper(w,"Milo leaves his previous task to support the gate.",changes);
-    w.helper={kind:"hold",target:gate.id,item:item.id,room:w.room,phase:item.place==="milo"?"positioning":"collecting",status:"working",started:w.turn+1,message:`Milo agrees to hold ${gate.name} with ${item.name}. He must collect it and reach the gate first.`};
+    if(e.materials.length !== 2 || e.place !== "gate" || !item || !gate || !canMiloHold(w,item,gate.id)) throw new Error("A free Milo can hold this room's intact gate, or the works sluice, with one available rope or wooden support. Choose the support and mechanism; end any fight first.");
+    cancelHelper(w,`Milo leaves his previous task to support ${gate.id==='works-sluice'?'the sluice':'the gate'}.`,changes);
+    w.helper={kind:"hold",target:gate.id,item:item.id,room:w.room,phase:item.place==="milo"?"positioning":"collecting",status:"working",started:w.turn+1,message:`Milo agrees to hold ${gate.name} with ${item.name}. He must collect it and reach the ${gate.id==='works-sluice'?'sluice':'gate'} first.`};
     changes.push(w.helper.message);return true;
   }
   if (!characterCapabilities(w, "milo").canMove) throw new Error("Free Milo before asking him to fetch something.");
@@ -107,7 +110,7 @@ export function applyHelper(w: World, e: Effect, p: Proposal, changes: string[])
   if (item?.place === "player") throw new Error("You already carry that item.");
   if (!item || !freeItem(w, item) || !permission(w, item)) throw new Error("Milo can fetch a loose, intact item here, or one its owner has agreed to share. Release attached materials first.");
   if (activeHelper(w) && w.helper!.kind !== "hold" && w.helper!.item === item.id) throw new Error("Milo is already fetching that. Keep acting, wait, or ask him to stop.");
-  cancelHelper(w, activeHold(w) ? "Milo releases the gate for his new errand." : "Milo leaves his previous errand for the new one.", changes);
+  cancelHelper(w, activeHold(w) ? `Milo releases the ${w.helper!.target==='works-sluice'?'sluice':'gate'} for his new errand.` : "Milo leaves his previous errand for the new one.", changes);
   w.helper = { item: item.id, room: w.room, phase: item.place === "milo" ? "returning" : "collecting", status: "working", started: w.turn + 1, message: `Milo agrees to bring you ${item.name}. He moves after each action until he delivers it or you stop him.` };
   changes.push(w.helper.message); return true;
 }
@@ -145,7 +148,11 @@ export function advanceHelper(w: World, changes: string[]): RoomBeat[] {
     const reason=invalidHold(w);if(reason)return cancel(reason);
     if(task.phase === "holding") {
       const message=holdingGate(w) ? `Milo holds ${local(w,task.target!)!.name} open with ${item!.name}. Letting go removes his support.` : "Milo is ready at the closed gate. Open it and he will hold it.";
-      if(task.message !== message){task.message=message;changes.push(message);notice(message);}return beats;
+    if(task.target==='works-sluice') {
+      const sluiceMessage=local(w,'works-sluice')?.tags.includes('open')?'Milo holds the sluice against the water. He will release it when the party leaves.':'Milo is ready at the sluice. Turn it, and he will hold it.';
+      if(task.message!==sluiceMessage){task.message=sluiceMessage;changes.push(sluiceMessage);notice(sluiceMessage);}return beats;
+    }
+    if(task.message !== message){task.message=message;changes.push(message);notice(message);}return beats;
     }
   }
   if (w.room !== task.room || w.won) return cancel("Milo stops the errand as you leave together.");
@@ -158,11 +165,11 @@ export function advanceHelper(w: World, changes: string[]): RoomBeat[] {
   const target = positioning ? task.target! : returning ? "player" : holder?.kind === "person" ? holder.id : item.id;
   const route = positioning ? holdRoute(w,target) : contactRoute(w, "milo", target, returning || holder?.kind === "person" ? "contact" : "object");
   if (route === null || returning && local(w, "player")!.tags.includes("bound")) {
-    const message = returning && local(w, "player")!.tags.includes("bound") ? "Milo is waiting for you to free your hands." : `Milo cannot reach ${positioning ? "the gate" : returning ? "you" : item.name}. Clear a path; he will try again after your next action.`;
+    const message = returning && local(w, "player")!.tags.includes("bound") ? "Milo is waiting for you to free your hands." : `Milo cannot reach ${positioning ? task.target==='works-sluice'?'the sluice':'the gate' : returning ? "you" : item.name}. Clear a path; he will try again after your next action.`;
     if (task.status !== "blocked" || task.message !== message) { task.status = "blocked"; task.message = message; changes.push(message); notice(message); }
     return beats;
   }
-  task.status = "working"; task.message = positioning ? `Milo carries ${item.name} to the gate.` : returning ? `Milo is bringing ${item.name} to you.` : `Milo is going to fetch ${item.name}.`;
+  task.status = "working"; task.message = positioning ? `Milo carries ${item.name} to the ${task.target==='works-sluice'?'sluice':'gate'}.` : returning ? `Milo is bringing ${item.name} to you.` : `Milo is going to fetch ${item.name}.`;
   if (route.length) {
     const portion = shortRoute(route), end = portion.at(-1)!;
     beats.push({ kind: "approach", target: "milo", name: "Milo", text: task.message, from: portion[0], point: end, route: portion, face: { milo: point(w, target) }, frame: copy(w) });
@@ -170,19 +177,19 @@ export function advanceHelper(w: World, changes: string[]): RoomBeat[] {
     if (floorDistance(end, route.at(-1)!) > .01) { changes.push(task.message); return beats; }
   }
   if(positioning) {
-    task.phase="holding";task.message=holdingGate(w) ? `Milo holds ${local(w,task.target!)!.name} open with ${item.name}. Letting go removes his support.` : "Milo is ready at the closed gate. Open it and he will hold it.";
+    task.phase="holding";task.message=task.target==='works-sluice'?(local(w,task.target)?.tags.includes('open')?'Milo holds the sluice against the water.':'Milo is ready at the sluice. Turn it, and he will hold it.'):holdingGate(w) ? `Milo holds ${local(w,task.target!)!.name} open with ${item.name}. Letting go removes his support.` : "Milo is ready at the closed gate. Open it and he will hold it.";
     changes.push(task.message);notice(task.message);return beats;
   }
   const from = point(w, item.id);
   item.place = returning ? "player" : "milo"; item.room = "party";
   task.phase = task.kind === "hold" ? "positioning" : "returning"; task.status = returning ? "done" : "working";
-  task.message = returning ? `Milo hands you ${item.name}. His errand is complete.` : task.kind === "hold" ? `Milo picks up ${item.name} to support the gate.` : `Milo picks up ${item.name}. He will bring it to you next.`;
+  task.message = returning ? `Milo hands you ${item.name}. His errand is complete.` : task.kind === "hold" ? `Milo picks up ${item.name} to support the ${task.target==='works-sluice'?'sluice':'gate'}.` : `Milo picks up ${item.name}. He will bring it to you next.`;
   changes.push(task.message);
   beats.push({ kind: "transfer", target: item.id, name: item.name, text: task.message, from, point: point(w, item.place), item: copy(item), frame: copy(w) });
   return beats;
 }
 export function holdProposal(item: string, gate: string): Proposal {
-  return {...helperProposal("bring",item),understanding:"Ask Milo to hold the gate open with this material.",assumption:"He must reach the gate first. Open it normally; Milo does not grant passage or fix broken routes.",effects:[{kind:"help",target:"milo",name:"hold",materials:[item,gate],place:"gate",tag:"quiet",enabled:false,traits:[],text:""}]};
+  return {...helperProposal("bring",item),understanding:gate==='works-sluice'?"Ask Milo to hold the sluice with this material.":"Ask Milo to hold the gate open with this material.",assumption:gate==='works-sluice'?"He must reach the wheel first. Turn it normally; his grip releases when you leave.":"He must reach the gate first. Open it normally; Milo does not grant passage or fix broken routes.",effects:[{kind:"help",target:"milo",name:"hold",materials:[item,gate],place:"gate",tag:"quiet",enabled:false,traits:[],text:""}]};
 }
 export function helperProposal(name: "bring" | "cancel" | "wait", item = ""): Proposal {
   return { status: "ready", garyDecision: "none", agreements: [], understanding: name === "wait" ? "Wait while Milo works." : name === "cancel" ? "Ask Milo to stop his errand." : "Ask Milo to bring me this item.", assumption: "Milo can stop or change errands. Anything he has already picked up stays with him.", reason: "", risk: "safe", effects: [{ kind: name === "wait" ? "wait" : "help", target: name === "wait" ? "" : "milo", name: name === "wait" ? "" : name, materials: item ? [item] : [], place: "player", tag: "quiet", enabled: false, traits: [], text: "" }] };

@@ -5,7 +5,7 @@ import type { Effect, Proposal, World } from "./engine";
 export type Combat = { health: Record<string, number>; disarmed: string[]; engaged: string[]; surrendered: string[]; openingTurn: number | null };
 const STATS: Record<string, { health: number; damage: number }> = {
   player: { health: 24, damage: 5 }, gary: { health: 12, damage: 3 }, milo: { health: 10, damage: 1 },
-  kevin: { health: 20, damage: 4 }, witness: { health: 14, damage: 3 }, echo: { health: 24, damage: 6 },
+  kevin: { health: 20, damage: 4 }, witness: { health: 14, damage: 3 }, echo: { health: 24, damage: 6 }, thud: { health: 18, damage: 5 },
 };
 export const combatKinds = ["strike", "defend", "disarm", "retreat"] as const;
 export const isCombatEffect = (e: Effect) => (combatKinds as readonly string[]).includes(e.kind);

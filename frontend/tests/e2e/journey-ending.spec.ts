@@ -17,7 +17,7 @@ for(const slot of ["new","earlier","expanded","both"] as const)test(`home enters
  await expect(page.getByRole("button",{name:label,exact:true})).toBeVisible();const before=await storage(page);
  if(slot==="both")await expect(page.getByRole("link",{name:"Continue earlier journey →",exact:true})).toHaveAttribute("href","/living-dungeon");
  if(slot==="new"||slot==="both"){await page.getByRole("button",{name:label,exact:true}).scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath(`entry-${slot}.png`),fullPage:true});}
- await page.getByRole("button",{name:label,exact:true}).click();await expect(page).toHaveURL(slot==="earlier"?/\/living-dungeon$/:/\/living-dungeon\/adventure$/);
+ await page.getByRole("button",{name:label,exact:true}).click();await expect(page).toHaveURL(slot==="earlier"?/\/living-dungeon$/:slot==="new"?/\/living-dungeon\/deeper$/:/\/living-dungeon\/adventure$/);
  await expect(page.getByLabel("The room as it is now")).toBeVisible();expect(await storage(page)).toEqual(before);
 });
 test("entry updates for another tab and preserves an unreadable saved journey",async({page})=>{
