@@ -364,6 +364,10 @@
 
 .companyStatus{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-top:1px solid #73835f40;color:#c4d2b8;font-size:.85rem;line-height:1.4}
 .companyStatus span{min-width:0}.page .companyStatus button{flex:0 0 auto;min-height:44px;margin:0;padding:8px 12px;font-size:.85rem}
+.emergencyExit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-top:1px solid #88a77d80;background:#193629;color:#dce8cc;font-size:.85rem;line-height:1.4}
+.emergencyExit>div:first-child{flex:1 1 200px;min-width:0}.emergencyExit b,.emergencyExit span{display:block}.emergencyExit span{margin-top:2px;color:#bdcfb4}
+.page .emergencyExit button{flex:0 1 auto;min-height:44px;max-width:100%;margin:0;padding:8px 12px;font-size:.85rem;white-space:normal;overflow-wrap:anywhere}
+.escapeNote{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}.escapeNote:empty{display:none}.escapeNote p{margin:0}.escapeNote ul{margin:5px 0 0;padding-left:20px}
 
 .npcMotive{clear:both;border-top:1px solid #73835f50;margin-top:12px;padding-top:4px;overflow-wrap:anywhere}
 .npcOffer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid #73835f50;color:#dce5c9}

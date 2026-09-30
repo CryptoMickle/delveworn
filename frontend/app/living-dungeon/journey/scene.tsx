@@ -29,14 +29,18 @@ import { activeHelper, activeHold, holdingGate, helperStatus } from "./milo-help
 import { MiloHoldArt } from "./milo-hold-art";
 import { CarriedReport, ReportCourierArt } from "./report-courier-art";
 import { ReportStatus } from "./report-status";
+import { emergencyExitFeedback } from "./travel-feedback";
 import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments";
 import { useActorMotion } from "./use-actor-motion";
-export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children, onHelperAction, helperDisabled = false }: { walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
+export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children, onHelperAction, onEmergencyEscape, helperDisabled = false }: { walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; onEmergencyEscape?: () => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
   const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment);
   const world = playback.beat?.frame ?? resolvedWorld;
   const figures = useRef(new Map<string,HTMLButtonElement>());
   const descriptionPrefix = useId();
+  // Playback may show a historical frame; only the resolved world can authorise
+  // departure, and the current room action must finish before this shortcut runs.
+  const emergencyExit = emergencyExitFeedback(resolvedWorld);
   const painting = useRef<HTMLDivElement>(null);
   const acting = useActorMotion(playback.beat,playback.key,playback.paused,figures,playback.speed);
   const [companionWalk,setCompanionWalk] = useState<{room:number;turn:number;key:number;beat:NonNullable<RoomTurn["beats"][number]> | null} | null>(null);
@@ -189,6 +193,14 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
     {heartJourney(world) && world.room===10 && <p className={styles.deepStatus} role="status">Heart authority: {sealAuthority(world)?"actual seal or wired order":"no seal or registered order"}</p>}
     {heartJourney(world) && world.room===11 && <p className={styles.deepStatus} role="status">Escape routes: {escapeRoutesOpen(world)?"open":"closed"} · Machinery: {heartStopped(world)?"stopped":"running"}</p>}
     {deeperJourney(world) && world.room===8 && <p className={styles.deepStatus} role="status">Old Lift: {liftReady(world)?"ready to rise":"needs water power or a repaired winch"}</p>}
+    {emergencyExit && onEmergencyEscape && <section className={styles.emergencyExit} aria-label="Emergency exit">
+      <div><b>Emergency route open</b><span id={`${descriptionPrefix}-escape-summary`}>Opened from the Heart. Leaving finishes this journey.</span></div>
+      <div id={`${descriptionPrefix}-escape-note`} className={styles.escapeNote}>
+        {emergencyExit.blocked && <p>{emergencyExit.blocked}</p>}
+        {emergencyExit.brokenPromises.length > 0 && <><p>Leaving now breaks {emergencyExit.brokenPromises.length === 1 ? "this promise" : "these promises"}:</p><ul>{emergencyExit.brokenPromises.map(promise => <li key={promise}>{promise}</li>)}</ul></>}
+      </div>
+      <button onClick={onEmergencyEscape} disabled={helperDisabled || !!playback.beat || !!emergencyExit.blocked} aria-describedby={`${descriptionPrefix}-escape-summary${emergencyExit.blocked || emergencyExit.brokenPromises.length ? ` ${descriptionPrefix}-escape-note` : ""}`}>Leave via emergency route</button>
+    </section>}
     <ReportStatus world={world} onSelect={onSelect} onWait={onHelperAction?()=>onHelperAction("wait"):undefined} disabled={helperDisabled} />
     {activeHelper(world) && <section className={styles.helperStatus} aria-label={activeHold(world) ? "Milo’s support" : "Milo's errand"}>
       <p role="status"><b>Milo:</b> {helperStatus(world)}</p>
