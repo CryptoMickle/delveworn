@@ -17,7 +17,7 @@ import { combatEffect, combatBonus, combatContext, isAttack, journeyLost, oppone
 import { ROOMS, roomDefinition, isWallTorch, startingThings } from "./rooms";
 import { walkRoute, floorPlace, validPoint, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
-import {afterDeepEffect,applyDeepEffect,deepContext,liftReady,maintainDeepState,validateDeepEffect,worksPassable} from "./deep-rules";
+import {afterDeepEffect,afterDeepFailure,applyDeepEffect,deepContext,liftReady,maintainDeepState,validateDeepEffect,worksPassable} from "./deep-rules";
 export { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY } from "./save-keys";
 export const TAGS = ["wooden", "metal", "cloth", "flexible", "portable", "edible", "burning", "wet", "broken", "open", "bound", "distracted", "friendly", "disguised", "quiet", "tool", "barrier"] as const;
 export type Tag = typeof TAGS[number];
@@ -378,6 +378,7 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
       for (const e of p.effects) { if(activeHold(result.world)) interruptHelper(result.world,e,result.changes); if(e.kind === "place") { interruptHelper(result.world,e,result.changes); preparePlacement(result.world,e,result.preparations ?? [],result.changes,requestedPlayer); } prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
     }
     provoke(result.world, p, result.changes);
+    afterDeepFailure(result.world,p,result.changes);
     // Attempting violence breaks a promise to spare someone even when it misses.
     for (const e of p.effects.filter(isAttack)) afterLivingEffect(world, result.world, e, result.changes);
   }

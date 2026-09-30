@@ -55,6 +55,14 @@ export function afterDeepEffect(before:World,after:World,e:Effect,changes:string
   changes.push('Thud sees you take his harness. He resists; the harness is physically yours, but this is no agreement or gift.');
  }
 }
+export function afterDeepFailure(w:World,p:Proposal,changes:string[]){
+ if(!deeperJourney(w)||w.room!==7||!p.effects.some(e=>e.kind==='move'&&e.target==='pens-harness'&&['player','milo'].includes(e.place)))return;
+ const thud=thing(w,'thud');
+ if(!thud||thud.tags.includes('friendly')||w.combat?.surrendered.includes('thud'))return;
+ w.combat??={health:{},engaged:[],disarmed:[],surrendered:[],openingTurn:null};
+ if(!w.combat.engaged.includes('thud'))w.combat.engaged.push('thud');
+ changes.push(thud.tags.includes('bound')?'Thud catches you reaching for his harness. The clasp holds him, but he will resist if freed.':'Thud catches you reaching for his harness and moves to stop you.');
+}
 /** Returns true only for a fully modelled physical effect; generic engine rules handle everything else. */
 export function applyDeepEffect(w:World,e:Effect,p:Proposal,changes:string[]):boolean {
  if(!deeperJourney(w))return false;

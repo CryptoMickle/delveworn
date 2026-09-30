@@ -76,3 +76,19 @@ test('the Beast Pens offer a complete social route through Thud and his finite h
   await expect(page.getByText('Old Lift: ready to rise')).toBeVisible();
   expect(await raw(page,EXPEDITION_SAVE_KEY)).toBe(sourceRaw);
 });
+
+test('new rooms keep their controls and route readable at narrow and landscape sizes',async({page},info)=>{
+  test.setTimeout(120_000);
+  let save:Save=continueDeeperSave(expandedSave('echo',false));
+  save=expandedStep(save,open('echo-door'));
+  save=expandedStep(save,travelProposal(restoreSave(save)!,6));
+  await page.addInitScript(({key,value})=>localStorage.setItem(key,value),{key:DEEPER_SAVE_KEY,value:JSON.stringify(save)});
+  await page.goto('/living-dungeon/deeper');
+  for(const size of [{width:320,height:700},{width:390,height:844},{width:844,height:390},{width:932,height:430}]){
+    await page.setViewportSize(size);
+    await expect(page.getByLabel('The room as it is now')).toBeVisible();
+    await expect(page.getByRole('button',{name:'Open journey'})).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await page.getByLabel('The room as it is now').screenshot({path:info.outputPath(`works-${size.width}x${size.height}.png`)});
+  }
+});
