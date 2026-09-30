@@ -7,7 +7,7 @@ import { roomLayout, BENCH_POSITION } from "./scene-layout";
 import { floorDistance, type Point } from "./navigation";
 import { roomDefinition } from "./rooms";
 
-export type FunctionKind = "screen" | "lever" | "lure" | "brace";
+export type FunctionKind = "screen" | "lever" | "lure" | "brace" | "heat-guard" | "heavy-pry";
 export type LivingState = {
   rules?: 5 | 6 | 7 | 8 | 9 | 10 | 11; updates?: string[];
   suspicion: number[]; notes: { id: string; text: string; turn: number }[];
@@ -59,7 +59,7 @@ export function afterLivingEffect(before:World,next:World,e:Effect,changes:strin
   const l=next.living;if(!l)return;
   if(e.kind==="craft") {
     const made=next.things.find(t=>!before.things.some(b=>b.id===t.id));
-    if(made){l.functions[made.id]=functionsFor(e.materials.map(id=>get(before,id)));changes.push(`${made.name} can ${l.functions[made.id].map(f=>({screen:"block a line of sight when placed on the floor",lever:"pry open a gate or release a chain",lure:"make a sound you can trigger remotely",brace:"support a damaged ramp or hold a gate"}[f])).join("; ")||"be used according to its materials"}.`);}
+    if(made){l.functions[made.id]=functionsFor(e.materials.map(id=>get(before,id)));changes.push(`${made.name} can ${l.functions[made.id].map(f=>({screen:"block a line of sight when placed on the floor",lever:"pry open a gate or release a chain",lure:"make a sound you can trigger remotely",brace:"support a damaged ramp or hold a gate","heat-guard":"protect your hands at hot controls","heavy-pry":"break heavy machinery"}[f])).join("; ")||"be used according to its materials"}.`);}
   }
   if(e.kind==="tag"&&e.enabled&&e.tag==="disguised") {
     const cloth=currentRules(before)?personalMaterial(before,e):local(before).find(t=>held(t)&&t.tags.includes("cloth")&&available(before,t));

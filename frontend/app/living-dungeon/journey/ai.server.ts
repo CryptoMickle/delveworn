@@ -12,6 +12,7 @@ import { requestDeadline } from "./request-deadline";
 import { livingKinds } from "./living-world";
 import { emptyConversation, validConversation, conversationFor, type ConversationContext } from "./conversation";
 import { COMBAT_INSTRUCTIONS } from "./combat-prompt";
+import {heartJourney} from "./heart-rooms";
 import { deeperJourney, sideTripInstructions } from "./side-trip";
 import { journeyLost } from "./combat";
 import { createHash } from "node:crypto";
@@ -39,11 +40,12 @@ const instructions = "You are Tilly, a female fairy companion in The Living Dung
 /** Keep the historical prompt byte-for-byte for older saves. */
 export function scenarioInstructions(world: World) {
   if (!deeperJourney(world)) return instructions;
-  return instructions
+  const expanded = instructions
     .replace("There are four connected rooms, indexed 0 Watch Room (Gary), 1 Kevin's Stores, 2 Listening Archive (Witness), 3 Echo's Threshold. Exit destination 4 ends the expedition.", "There are eight authored rooms in this scenario. Rooms 0–3 are the original route; room 5 is the optional Supply Alcove; room 6 is Flooded Works, room 7 Beast Pens, room 8 Old Lift. Destination 4 is the surface, not a room. Only world.connections.routes gives legal exits from the current room. The player can finish at Echo or explore below before returning to the surface.")
     .replace("Adjacent rooms only. Milo must be free; forward travel needs the current onward door open. Backtracking is allowed to the previous room.", "Use ONLY a listed route in world.connections.routes. Milo must be free and ready; a route with a door needs that real door open. Backtracking uses an explicit listed route. Never invent an adjacent room by arithmetic.")
     .replace("Destination4 from room3 through open echo-door ends the journey.", "Destination 4 from Echo or the Old Lift through the appropriate open exit ends the journey. Choosing room 6 or 7 at Echo continues the same journey.")
     .replace("Treat the four room goals as invitations, not a single prescribed solution.", "Treat every room goal as an invitation, not a single prescribed solution.");
+  return heartJourney(world) ? expanded.replace("There are eight authored rooms in this scenario.", "There are eleven authored rooms in this scenario; rooms 9 Broken Foundry and 10 Overseer’s Office independently connect the Old Lift to room 11 Dungeon Heart.").replace("Destination 4 from Echo or the Old Lift", "Destination 4 from Echo, the Old Lift or the Dungeon Heart") : expanded;
 }
 const PASSAGE_INSTRUCTIONS = `
 Every player-facing field must use plain, in-world language. Say "The Witness is still guarding the closed gate", not "not marked willing", "cooperative passage state", "friendly tag", "flag" or other implementation terminology. Describe what the characters actually do and why. Percentages and uncertainty are fine when useful; internal state labels are not.

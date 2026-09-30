@@ -4,7 +4,7 @@ import { agreementRules, kevinThankYouOffer, itemOwner } from "./item-agreements
 export type NpcMotive = { wants: string; evidence: string[]; offer: "thanks-gift" | null };
 /** Present people only; their own agreements and observable work, not global trust. */
 export function npcMotive(w: World, id: string): NpcMotive | null {
-  if (!agreementRules(w) || !w.things.some(t => t.id === id && t.room === w.room) || !["gary", "kevin", "witness", "thud"].includes(id)) return null;
+  if (!agreementRules(w) || !w.things.some(t => t.id === id && t.room === w.room) || !["gary", "kevin", "witness", "thud", "overseer"].includes(id)) return null;
   const debts = w.living!.debts.filter(d => d.person === id);
   const evidence: string[] = [];
   if (debts.some(d => d.status === "broken") || id === "gary" && w.agreements.some(d => d.status === "broken")) evidence.push("A promise to this person was broken. Later favours do not erase it.");
@@ -22,6 +22,12 @@ export function npcMotive(w: World, id: string): NpcMotive | null {
     else evidence.push(`${ramp?.tags.includes("open") ? "The route through his stores is open." : "The onward gate is closed."} Returning borrowed equipment honours your agreement; it does not give you ownership.`);
     return {wants:"Usable equipment, a working loading ramp and borrowed tools returned.",evidence,offer:kevinThankYouOffer(w)?"thanks-gift":null};
   }
+  if(id==='overseer'){
+    const seal=w.things.find(t=>t.id==='control-seal')!;
+    evidence.push(`His seal is physically with ${seal.place}; this alone proves no gift.`);
+    evidence.push('He has no delivery path for reports sent to Echo. He knows only events here and what is actually told or brought to him.');
+    return {wants:'Keep the machinery controlled and receive a real negotiated reason to share authority.',evidence,offer:null};
+  }
   if(id==='thud'){
     const thud=w.things.find(t=>t.id==='thud')!,harness=w.things.find(t=>t.id==='pens-harness')!;
     evidence.push(thud.tags.includes('bound')?'His iron clasp still holds him.':'His clasp has been opened.');
@@ -36,7 +42,7 @@ export function npcMotive(w: World, id: string): NpcMotive | null {
   return {wants:"Keep an accurate record of what they witness and control passage through the archive.",evidence,offer:null};
 }
 export function npcMotives(w: World) {
-  return Object.fromEntries(["gary", "kevin", "witness", "thud"].flatMap(id => {const motive=npcMotive(w,id);return motive?[[id,motive]]:[];}));
+  return Object.fromEntries(["gary", "kevin", "witness", "thud", "overseer"].flatMap(id => {const motive=npcMotive(w,id);return motive?[[id,motive]]:[];}));
 }
 export const NPC_MOTIVE_INSTRUCTIONS = `
 world.npcMotives gives present NPCs' motives and factual evidence. Use these to make replies specific to that person, not a generic helpful narrator. They know their own agreements and what they can observe locally, not Tilly's private notes or unseen events elsewhere. Distinguish a wish, an offer and an already completed favour. No one grants a gift, passage or forgiveness just by saying so. Motives are optional opportunities, not mandatory quests: creative alternatives and ordinary gift negotiations remain available.

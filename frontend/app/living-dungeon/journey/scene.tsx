@@ -9,6 +9,8 @@ import { activeCompany, following } from "./milo-company";
 import { here, itemCondition, roomConditions, type Thing, type World, type WalkMotion } from "./engine";
 import { currentGoal } from "./presentation";
 import { roomDefinition } from "./rooms";
+import {heartJourney} from "./heart-rooms";
+import {forgeReady,foundryCooled,escapeRoutesOpen,heartStopped,sealAuthority} from "./heart-rules";
 import { deeperJourney } from "./side-trip";
 import { liftReady, worksCrossing, worksPassable, worksPowered } from "./deep-rules";
 import { CHARACTER_SCALE, CHARACTER_ART_SCALE, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
@@ -183,6 +185,9 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
       if (!compact) requestAnimationFrame(() => {const card=document.getElementById("journey-npc-motive");card?.focus({preventScroll:true});card?.scrollIntoView({block:"center",behavior:"instant"});});
     }}>See his offer</button></div>}
     {deeperJourney(world) && world.room===6 && <p className={styles.deepStatus} role="status">{worksPassable(world)?"The water has lowered":worksCrossing(world)?"A safety line crosses the flood":"Floodwater blocks the passage"} · {worksPowered(world)?"Water power reaches the Old Lift":"The Old Lift has no water power"}</p>}
+    {heartJourney(world) && world.room===9 && <p className={styles.deepStatus} role="status">Forge: {forgeReady(world)?"ready to shape equipment":foundryCooled(world)?"cooled · needs a patch":"hot · needs cooling and repair"}</p>}
+    {heartJourney(world) && world.room===10 && <p className={styles.deepStatus} role="status">Heart authority: {sealAuthority(world)?"actual seal or wired order":"no seal or registered order"}</p>}
+    {heartJourney(world) && world.room===11 && <p className={styles.deepStatus} role="status">Escape routes: {escapeRoutesOpen(world)?"open":"closed"} · Machinery: {heartStopped(world)?"stopped":"running"}</p>}
     {deeperJourney(world) && world.room===8 && <p className={styles.deepStatus} role="status">Old Lift: {liftReady(world)?"ready to rise":"needs water power or a repaired winch"}</p>}
     <ReportStatus world={world} onSelect={onSelect} onWait={onHelperAction?()=>onHelperAction("wait"):undefined} disabled={helperDisabled} />
     {activeHelper(world) && <section className={styles.helperStatus} aria-label={activeHold(world) ? "Milo’s support" : "Milo's errand"}>
@@ -209,8 +214,8 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
 }
 
 export function JourneyPortrait({ person }: { person: Thing }) {
-  const art = person.id === "gary" ? getEnemyArt(1,1) : person.id === "echo" ? getEnemyArt(3,31) : person.id === "witness" ? WITNESS_ART : null;
+  const art = person.id === "gary" ? getEnemyArt(1,1) : person.id === "echo" ? getEnemyArt(3,31) : person.id === "witness" ? WITNESS_ART : person.id === "thud" ? getEnemyArt(2,1) : person.id === "overseer" ? getEnemyArt(3,21) : null;
   const src = art?.src ?? (person.id === "kevin" ? "/characters/merchant-quartermaster-kevin.webp" : person.id === "milo" ? MILO_PORTRAIT : "/dungeon/adventurer-south.webp");
-  const box = person.id === "gary" ? "205 25 330 330" : person.id === "echo" ? "650 45 400 400" : person.id === "kevin" ? "585 85 280 280" : person.id === "witness" ? WITNESS_FACE : person.id === "milo" ? "0 0 1254 1254" : "155 15 195 195";
+  const box = person.id === "gary" ? "205 25 330 330" : person.id === "echo" ? "650 45 400 400" : person.id === "kevin" ? "585 85 280 280" : person.id === "witness" ? WITNESS_FACE : person.id === "thud" ? "675 135 350 350" : person.id === "overseer" ? "620 40 360 360" : person.id === "milo" ? "0 0 1254 1254" : "155 15 195 195";
   return <svg className={styles.portrait} viewBox={box} role="img" aria-label={`Portrait of ${person.name}`}><image href={src} width={art?.width ?? (person.id === "kevin" ? 1672 : person.id === "player" ? 480 : 1254)} height={art?.height ?? (person.id === "kevin" ? 941 : person.id === "player" ? 499 : 1254)} /></svg>;
 }

@@ -1,0 +1,134 @@
+[
+  {
+    "text": "Make a heat guard from the spare iron blank and insulating cloth. Use my hammer as a tool, not as a material, and carry the result.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Forge a Heat guard from the iron blank and insulating cloth, using the hammer only as a shaping tool.",
+      "assumption": "The repaired, cooled forge is ready for this work.",
+      "reason": "The hammer remains in your satchel; only the blank and cloth are consumed.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "craft",
+          "target": "",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [
+            "foundry-metal",
+            "foundry-cloth"
+          ],
+          "name": "Heat guard",
+          "traits": [
+            "metal",
+            "cloth",
+            "portable",
+            "tool"
+          ],
+          "text": "A shaped iron heat guard lined with insulating cloth."
+        }
+      ]
+    }
+  },
+  {
+    "text": "Ask the Overseer to give me his control seal as a permanent gift. If he agrees, actually hand it over. I am not asking for a loan or making a new promise.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You ask the Overseer to permanently give you his control seal, with no loan or promise attached.",
+      "assumption": "He may refuse; the seal changes hands only if he accepts this request.",
+      "reason": "The Overseer wants a real reason to share control, so this is uncertain.",
+      "risk": "uncertain",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "agreement",
+          "target": "overseer",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "control-seal"
+          ],
+          "name": "gift",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "target": "overseer",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "Very well. Take the seal—but use it to keep this place under control."
+        }
+      ]
+    }
+  },
+  {
+    "text": "Use my heat guard to open the emergency escape routes, then stop the Heart machinery without breaking the governor. Leave the route home open.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Open the emergency routes with the Heat guard, then shut down the Heart without damaging it.",
+      "assumption": "The Heat guard protects you at both hot controls.",
+      "reason": "The escape routes stay open while the governor is closed.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "tag",
+          "target": "heart-manifold",
+          "tag": "open",
+          "enabled": true,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "tag",
+          "target": "heart-governor",
+          "tag": "open",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "text": "Actually, restart the machinery, but keep the emergency escape routes open. Use the same heat guard. Do not break anything.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Restart the Heart while leaving the emergency routes open.",
+      "assumption": "The Heat guard lets you operate the governor safely; the open manifold is left untouched.",
+      "reason": "You reopen the governor without damaging it.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "tag",
+          "target": "heart-governor",
+          "tag": "open",
+          "enabled": true,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  }
+]

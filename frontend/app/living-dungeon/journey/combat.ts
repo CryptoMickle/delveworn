@@ -5,7 +5,7 @@ import type { Effect, Proposal, World } from "./engine";
 export type Combat = { health: Record<string, number>; disarmed: string[]; engaged: string[]; surrendered: string[]; openingTurn: number | null };
 const STATS: Record<string, { health: number; damage: number }> = {
   player: { health: 24, damage: 5 }, gary: { health: 12, damage: 3 }, milo: { health: 10, damage: 1 },
-  kevin: { health: 20, damage: 4 }, witness: { health: 14, damage: 3 }, echo: { health: 24, damage: 6 }, thud: { health: 18, damage: 5 },
+  kevin: { health: 20, damage: 4 }, witness: { health: 14, damage: 3 }, echo: { health: 24, damage: 6 }, thud: { health: 18, damage: 5 }, overseer: { health: 20, damage: 4 },
 };
 export const combatKinds = ["strike", "defend", "disarm", "retreat"] as const;
 export const isCombatEffect = (e: Effect) => (combatKinds as readonly string[]).includes(e.kind);
@@ -114,7 +114,7 @@ export function combatContext(w: World) {
 }
 
 export function combatProposal(kind: typeof combatKinds[number], target = "player"): Proposal {
-  const name = { gary: "Gary", witness: "the Witness", echo: "Echo", kevin: "Kevin", milo: "Milo", thud: "Thud" }[target] ?? target;
+  const name = { gary: "Gary", witness: "the Witness", echo: "Echo", kevin: "Kevin", milo: "Milo", thud: "Thud", overseer: "the Overseer" }[target] ?? target;
   const purpose = { strike: `Strike ${name} with your sword.`, disarm: `Try to disarm ${name}.`, defend: "Guard against the next blow, then look for an opening.", retreat: "Break away from the fight and return to the entrance." }[kind];
   return { status: "ready", garyDecision: "none", agreements: [], understanding: purpose, assumption: "", reason: "Wounds carry into later rooms. Check both outcomes before committing.", risk: kind === "defend" ? "safe" : "uncertain", effects: [{ kind, target, tag: "quiet", enabled: false, place: "entry", materials: [], name: "", traits: [], text: "" }] };
 }

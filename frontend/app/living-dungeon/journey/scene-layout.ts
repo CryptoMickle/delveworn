@@ -26,11 +26,11 @@ export const shortName = (t: Thing) => t.id === "milo" ? "Milo" : t.id === "kevi
 /** Presentation only: actual locations and the saved simulation are never changed. */
 export function roomLayout(world: World) {
   const things = world.things.filter(t => t.room === world.room || t.room === "party"), room = roomDefinition(world.room);
-  const scenic: Record<string, Point> = world.scenario === "journey-deeper-v1" ? world.room === 6 ? {
+  const scenic: Record<string, Point> = ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") ? world.room === 6 ? {
     "works-pump": {left:17,top:47}, "works-sluice": {left:77,top:47},
-  } : world.room === 8 ? {"lift-winch":{left:77,top:47}} : {} : {};
-  const exitPoint: Point = world.scenario === "journey-deeper-v1" && world.room === 8 ? {left:50,top:32} : world.scenario === "journey-deeper-v1" && world.room === 7 ? {left:83,top:34} : world.scenario === "journey-deeper-v1" && world.room === 6 ? {left:92,top:46} : EXIT_POSITION;
-  const torchPoint: Point = world.scenario === "journey-deeper-v1" && [6,7,8].includes(world.room) ? {left:8,top:26} : WALL_TORCH_POSITION;
+  } : world.room === 8 ? {"lift-winch":{left:77,top:47}} : world.room === 9 ? {"foundry-forge":{left:22,top:41},"foundry-basin":{left:73,top:47}} : world.room===10 ? {"office-register":{left:22,top:40}} : world.room===11 ? {"heart-manifold":{left:20,top:45},"heart-governor":{left:74,top:44}} : {} : {};
+  const exitPoint: Point = world.scenario === "journey-heart-v1" && [9,10,11].includes(world.room) ? {left:88,top:44} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 8 ? {left:50,top:32} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 7 ? {left:83,top:34} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 6 ? {left:92,top:46} : EXIT_POSITION;
+  const torchPoint: Point = ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && [6,7,8,9,10,11].includes(world.room) ? {left:8,top:26} : WALL_TORCH_POSITION;
   const points = new Map<string, Point>([[room.torch, torchPoint], [room.door, exitPoint], ["conduit", CONDUIT_POSITION], ...Object.entries(scenic)]);
   if(sideTrip(world)&&world.room===1)points.set("supply-hatch",HATCH_POSITION);
   const people = things.filter(t => t.kind === "person");

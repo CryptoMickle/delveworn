@@ -1,5 +1,6 @@
 "use client";
-import { newSideSave, newExpandedSave, newDeeperSave, DEEPER_SCENARIO, DEEP_ECHO_STORY, EXPEDITION_SAVE_KEY, EXPEDITION_SCENARIO, SIDE_SAVE_KEY, SIDE_SCENARIO, sideTrip, roomConnections, destinationName, deeperJourney } from "./side-trip";
+import {HEART_SCENARIO,heartJourney} from "./heart-rooms";
+import { newSideSave, newExpandedSave, newDeeperSave, newHeartSave, DEEPER_SCENARIO, DEEP_ECHO_STORY, EXPEDITION_SAVE_KEY, EXPEDITION_SCENARIO, SIDE_SAVE_KEY, SIDE_SCENARIO, sideTrip, roomConnections, destinationName, deeperJourney } from "./side-trip";
 import { alcoveSupplies } from "./alcove-supplies";
 import { activeCompany, canFollow, following, companyProposal } from "./milo-company";
 import { reportRules, reportDescription, reportIntroduction, reportStatus } from "./report-delivery";
@@ -11,7 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ROOK_PORTRAIT } from "../mind/art";
-import { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, turnLimit, upgradeLivingSave, newLivingSave, continueDeeperSave, walkingStep, checkpointCompanyWalk, type WalkMotion, here, travelProposal, echoKnowledge, itemCondition, PROMISES, relationship, binding, checkProposal, resolve, restoreSave, type Proposal, type Save } from "./engine";
+import { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, turnLimit, upgradeLivingSave, newLivingSave, continueDeeperSave, continueHeartSave, walkingStep, checkpointCompanyWalk, type WalkMotion, here, travelProposal, echoKnowledge, itemCondition, PROMISES, relationship, binding, checkProposal, resolve, restoreSave, type Proposal, type Save } from "./engine";
 import { combatProposal, combatStatus, journeyLost, opponents, subdued, vitality } from "./combat";
 import { isConversation } from "./dialogue";
 import type { Reply } from "./ai.server";
@@ -46,8 +47,8 @@ import { JourneyEndingView } from "./ending-view";
 type Reviewed = { proposal: Proposal; snapshot: string };
 type FailedIdea = { text: string; context: ConversationContext; snapshot: string; message: string; retryAt: number };
 const exampleWords = ["Fight Gary with my sword.", "Disarm Gary so his attacks are less dangerous.", "Soak the cloak with water, then use it to smother the torch. Leave Gary alone for now.", "Wrap the bell in the cloak so I can carry it quietly.", "Ask Gary why he is guarding Milo, and listen to his answer.", "Ask Gary to lend me his key. I promise to return it before we leave.", "Build a screen from the planks and cloak, so I can use it to hide what I do next."];
-const placeName = (place: string) => ({ player: "Your satchel", gary: "Gary carries", kevin: "Kevin carries", witness: "Witness carries", echo: "Echo carries", thud:"Thud carries", milo: "Milo carries", entry: "Entrance", table: "Worktable", gate: "Exit gate" }[place] ?? place);
-export default function JourneyClient({ learning = false, sidePractice = false, expanded = false, deeper = false }: { learning?: boolean; sidePractice?: boolean; expanded?: boolean; deeper?: boolean }) {
+const placeName = (place: string) => ({ player: "Your satchel", gary: "Gary carries", kevin: "Kevin carries", witness: "Witness carries", echo: "Echo carries", thud:"Thud carries", overseer:"Overseer carries", milo: "Milo carries", entry: "Entrance", table: "Worktable", gate: "Exit gate" }[place] ?? place);
+export default function JourneyClient({ learning = false, sidePractice = false, expanded = false, deeper = false, heart = false }: { learning?: boolean; sidePractice?: boolean; expanded?: boolean; deeper?: boolean; heart?: boolean }) {
   const [fullHistoryRequest, setFullHistoryRequest] = useState(0);
   const mobile = useMobileJourney();
   const [activePanel, setActivePanel] = useState<MobilePanel | null>(null);
@@ -57,7 +58,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const voiceMode = useRef(false);
   const cancelConversationRef = useRef<() => void>(() => {});
   const voice = useTillyVoice();
-  const saveKey = deeper ? DEEPER_SAVE_KEY : expanded ? EXPEDITION_SAVE_KEY : sidePractice ? SIDE_SAVE_KEY : learning ? GUIDE_SAVE_KEY : SAVE_KEY;
+  const longer=deeper||heart;
+  const saveKey = heart ? HEART_SAVE_KEY : deeper ? DEEPER_SAVE_KEY : expanded ? EXPEDITION_SAVE_KEY : sidePractice ? SIDE_SAVE_KEY : learning ? GUIDE_SAVE_KEY : SAVE_KEY;
   const [continuation, setContinuation] = useState<{key:string;name:string}|null>(null);
   const [continuationNotice,setContinuationNotice]=useState("");
   const [showLastOutcome,setShowLastOutcome]=useState(false);
@@ -149,15 +151,15 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     try {
       const raw = localStorage.getItem(saveKey); storedRaw.current = raw;
       const parsed: unknown = raw !== null ? JSON.parse(raw) : null;
-      if (raw !== null && (!restoreSave(parsed) || (deeper ? (parsed as Save).scenario !== DEEPER_SCENARIO : expanded ? (parsed as Save).scenario !== EXPEDITION_SCENARIO : sidePractice ? (parsed as Save).scenario !== SIDE_SCENARIO : Boolean((parsed as Save).scenario)))) throw new Error("invalid");
+      if (raw !== null && (!restoreSave(parsed) || (heart ? (parsed as Save).scenario !== HEART_SCENARIO : deeper ? (parsed as Save).scenario !== DEEPER_SCENARIO : expanded ? (parsed as Save).scenario !== EXPEDITION_SCENARIO : sidePractice ? (parsed as Save).scenario !== SIDE_SCENARIO : Boolean((parsed as Save).scenario)))) throw new Error("invalid");
       if (raw !== null) loaded = upgradeLivingSave(parsed as Save);
-      else loaded = (deeper ? newDeeperSave() : expanded ? newExpandedSave() : sidePractice ? newSideSave() : newLivingSave());
-      if (deeper && raw === null) {
-        for (const [key,name] of [[EXPEDITION_SAVE_KEY,"expanded journey"],[SAVE_KEY,"earlier journey"]]) {
-          try { const sourceRaw=localStorage.getItem(key); if (!sourceRaw) continue; const source=JSON.parse(sourceRaw) as Save; const earlier=restoreSave(source); if (earlier?.room===3 && !journeyLost(earlier) && [11,13].includes(source.version)) { setContinuation({key,name}); break; } } catch { /* Keep the original unreadable save untouched. */ }
+      else loaded = (heart ? newHeartSave() : deeper ? newDeeperSave() : expanded ? newExpandedSave() : sidePractice ? newSideSave() : newLivingSave());
+      if (longer && raw === null) {
+        for (const [key,name] of (heart ? [[DEEPER_SAVE_KEY,"longer journey"]] : [[EXPEDITION_SAVE_KEY,"expanded journey"],[SAVE_KEY,"earlier journey"]])) {
+          try { const sourceRaw=localStorage.getItem(key); if (!sourceRaw) continue; const source=JSON.parse(sourceRaw) as Save; const earlier=restoreSave(source); if (earlier?.room===(heart?8:3) && !journeyLost(earlier) && (heart?[14]:[11,13]).includes(source.version)) { setContinuation({key,name}); break; } } catch { /* Keep the original unreadable save untouched. */ }
         }
       }
-    } catch { loaded = (deeper ? newDeeperSave() : expanded ? newExpandedSave() : sidePractice ? newSideSave() : newLivingSave()); canSave.current = false; setStorageNotice("This room is running for this visit only: its saved data could not be read. Existing data has been left untouched."); }
+    } catch { loaded = (heart ? newHeartSave() : deeper ? newDeeperSave() : expanded ? newExpandedSave() : sidePractice ? newSideSave() : newLivingSave()); canSave.current = false; setStorageNotice("This room is running for this visit only: its saved data could not be read. Existing data has been left untouched."); }
     current.current = loaded; setSave(loaded);
     });
     const changed = (event: StorageEvent) => {
@@ -165,7 +167,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     };
     window.addEventListener("storage", changed);
     return () => { cancelAnimationFrame(initialize); pendingRequest.generation++; pendingRequest.controller?.abort(); window.removeEventListener("storage", changed); };
-  }, [saveKey, sidePractice, expanded, deeper]);
+  }, [saveKey, sidePractice, expanded, deeper, heart, longer]);
   const replay = useMemo(() => save ? readJourney(save) : null, [save]);
   const world = replay?.world ?? null;
   const inspected = world ? here(world).find(t => t.id === selected) : undefined;
@@ -319,13 +321,13 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       return motion;
     } catch { return null; }
   }
-  function restart() { closeVoice(); setSpokenCaption(""); dictation.cancel(); setActivePanel(null); stop(""); if (persist((deeper ? newDeeperSave() : expanded ? newExpandedSave() : sidePractice ? newSideSave() : newLivingSave()))) { setMoment(null); setReview(null); setWords(""); setResult([]); setSelected(null); setConfirmReset(false); setExtraDictation(""); setConversation(emptyConversation()); setMemoryDraft(""); setMemoryNotice(""); setEditingNote(null); setContinuation(null); setContinuationNotice(""); } }
+  function restart() { closeVoice(); setSpokenCaption(""); dictation.cancel(); setActivePanel(null); stop(""); if (persist((heart ? newHeartSave() : deeper ? newDeeperSave() : expanded ? newExpandedSave() : sidePractice ? newSideSave() : newLivingSave()))) { setMoment(null); setReview(null); setWords(""); setResult([]); setSelected(null); setConfirmReset(false); setExtraDictation(""); setConversation(emptyConversation()); setMemoryDraft(""); setMemoryNotice(""); setEditingNote(null); setContinuation(null); setContinuationNotice(""); } }
   function continueExisting() {
-    if (!deeper || !continuation || !save || save.entries.length || save.origin || conflict || !canSave.current) return;
+    if (!longer || !continuation || !save || save.entries.length || save.origin || conflict || !canSave.current) return;
     try {
       const raw=localStorage.getItem(continuation.key);
       if (!raw) throw new Error("That earlier journey is no longer on this device.");
-      const next=continueDeeperSave(JSON.parse(raw) as Save);
+      const next=(heart?continueHeartSave:continueDeeperSave)(JSON.parse(raw) as Save);
       if (persist(next)) { setContinuation(null); setSelected(null); setReview(null); setResult([]); setContinuationNotice("Your earlier journey is copied here. The original remains untouched."); }
     } catch(error) { setMessage(error instanceof Error ? error.message : "The earlier journey could not be copied."); }
   }
@@ -378,7 +380,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
         </div></>;
   const travel = <>{!world.won && !journeyLost(world) && <section className={styles.travel} aria-label="Travel between rooms">
     {!mobile && <p className={styles.eyebrow}>{world.room===5?"OPTIONAL DETOUR · RETURN THE WAY YOU CAME":"TAKE YOUR CHOICES WITH YOU"}</p>}
-    <h2>{world.room===5?"Back to Kevin’s stores":deeperJourney(world)&&world.room===3?"Leave now or explore below":world.room===3?"The way to the surface":deeperJourney(world)&&world.room===8?"The lift and the way home":"Beyond this room"}</h2>
+    <h2>{world.room===5?"Back to Kevin’s stores":deeperJourney(world)&&world.room===3?"Leave now or explore below":world.room===3?"The way to the surface":deeperJourney(world)&&world.room===8?heartJourney(world)?"Go home or explore the Heart":"The lift and the way home":"Beyond this room"}</h2>
     {sideTrip(world)&&world.room===1&&<p>The supply alcove is optional. Its hatch is separate from the loading ramp to the archive. Ask Kevin about his key, try a tool, or skip the detour.</p>}
     {connections.map((c,i)=><div key={c.destination} className={styles.travelRoute} role="group" aria-label={`Travel to ${destinationName(c.destination)}`}>
       {c.feedback.blocked ? <p id={`travel-note-${c.destination}`} className={styles.small}>{c.feedback.blocked}</p> : c.feedback.brokenPromises.length > 0 && <div id={`travel-note-${c.destination}`} className={styles.travelConsequence} role="note"><b>{c.feedback.brokenPromises.length === 1 ? "Leaving now breaks a promise" : "Leaving now breaks these promises"}</b><ul>{c.feedback.brokenPromises.map((text,index)=><li key={index}>{text}</li>)}</ul></div>}
@@ -409,17 +411,17 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     <p>{reportRules(world)&&world.room===2?reportIntroduction:story}</p><p><Link href={learning ? "/living-dungeon" : "/living-dungeon/learn"}>{learning ? "Return to your expedition" : "Learn by trying · separate practice"}</Link></p>
 <footer className={styles.footer}><div><b>{sidePractice || expanded ? "An optional detour. Your own way onward." : "Your own way through four rooms."}</b><p>Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.</p><details><summary>Older expeditions</summary><p>These versions use different rules and separate saves.</p><p><Link href="/living-dungeon/classic">Continue your original expedition</Link> · <Link href="/living-dungeon/expedition">Earlier six-room expedition</Link> · <Link href="/living-dungeon/freeplay">Your single-room free play</Link></p></details></div><div>{confirmReset ? <><p>Replace only this {learning ? "learning practice" : "free expedition"}?</p><button onClick={restart} disabled={conflict}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</div></footer></>;
   return <main className={`${styles.page} ${mobile ? styles.mobilePage : ""}`}>
-    {mobile ? <header className={styles.mobileHeader}><div><Link href={expanded || deeper ? "/living-dungeon/journeys" : learning ? "/living-dungeon" : "/"}>{expanded || deeper ? "← Your journeys" : learning ? "← Expedition · Separate practice" : "← Delveworn"}</Link><h1>The Living Dungeon</h1></div><button aria-label="Open journey" onClick={() => navigate("travel")}>{world.room === 5 ? "Detour" : deeper ? `Ch ${world.room <= 3 ? 1 : 2}` : `${world.room + 1}/4`}</button><button aria-label="Help and options" onClick={() => navigate("menu")}>⋯</button></header> : <>    <nav className={styles.nav}><Link href={expanded || deeper ? "/living-dungeon/journeys" : "/"}>{expanded || deeper ? "← Your journeys" : "← Delveworn"}</Link><span>{learning ? "LEARN BY TRYING · SEPARATE PRACTICE" : "THE LIVING DUNGEON"}</span><Link href={learning ? "/living-dungeon" : "/living-dungeon/learn"}>{learning ? "Return to your expedition" : "Learn by trying"}</Link></nav>
+    {mobile ? <header className={styles.mobileHeader}><div><Link href={expanded || longer ? "/living-dungeon/journeys" : learning ? "/living-dungeon" : "/"}>{expanded || longer ? "← Your journeys" : learning ? "← Expedition · Separate practice" : "← Delveworn"}</Link><h1>The Living Dungeon</h1></div><button aria-label="Open journey" onClick={() => navigate("travel")}>{world.room === 5 ? "Detour" : longer ? `Ch ${world.room >= 9 ? 3 : world.room <= 3 || world.room===5 ? 1 : 2}` : `${world.room + 1}/4`}</button><button aria-label="Help and options" onClick={() => navigate("menu")}>⋯</button></header> : <>    <nav className={styles.nav}><Link href={expanded || longer ? "/living-dungeon/journeys" : "/"}>{expanded || longer ? "← Your journeys" : "← Delveworn"}</Link><span>{learning ? "LEARN BY TRYING · SEPARATE PRACTICE" : "THE LIVING DUNGEON"}</span><Link href={learning ? "/living-dungeon" : "/living-dungeon/learn"}>{learning ? "Return to your expedition" : "Learn by trying"}</Link></nav>
     <header className={styles.header}><div><p className={styles.eyebrow}>YOUR IDEAS CHANGE THE JOURNEY</p><h1>{sidePractice ? "A detour worth trying." : learning ? "Try something of your own." : "The Living Dungeon"}</h1><p>{world.won ? "You and Milo reached the surface." : reportRules(world)&&world.room===2?reportIntroduction:story}</p></div><Image src={ROOK_PORTRAIT} alt="Tilly, your fairy companion" width={92} height={92} /></header>
     <p className={styles.intro}>Tell Tilly what you try, then watch the room respond. The things you carry and the promises you make follow you.</p>
-    <ol className={styles.roomTrail} aria-label="Your journey">{(deeper ? world.visited : ROOMS.map((_,i)=>i)).map((i,index) => <li key={i} aria-current={world.room === i ? "step" : undefined}><span>{index + 1}</span>{roomDefinition(i).name}{world.visited.includes(i) && i !== world.room && <small>Visited</small>}</li>)}</ol>
+    <ol className={styles.roomTrail} aria-label="Your journey">{(longer ? world.visited : ROOMS.map((_,i)=>i)).map((i,index) => <li key={i} aria-current={world.room === i ? "step" : undefined}><span>{index + 1}</span>{roomDefinition(i).name}{world.visited.includes(i) && i !== world.room && <small>Visited</small>}</li>)}</ol>
     <p><Link href="/living-dungeon/journeys">Your journeys · start or continue</Link></p>
     <div className={styles.guideToggle}><button onClick={() => setGuideOpen(!guideOpen)}>{guideOpen ? "Hide guidance" : "Show guidance"}</button>{learning && <span>Separate practice. Your expedition is unchanged.</span>}</div>
     {guideOpen && <JourneyGuidance world={world} selected={Boolean(selected)} needsDetail={Boolean(review)} learning={learning} />}
 </>}
     {storageNotice && <div className={styles.notice}><p role="status">{storageNotice}</p><button onClick={downloadJourney}>Download journey</button></div>}
     {continuationNotice && <p className={styles.notice} role="status">{continuationNotice}</p>}
-    {deeper && continuation && !save?.origin && !save?.entries.length && !conflict && <section className={styles.notice} aria-label="Continue an earlier journey"><h2>Already reached Echo?</h2><p>Copy your {continuation.name} from Echo into this longer journey. Your earlier save and its ending stay exactly as they are.</p><button onClick={continueExisting}>Continue from Echo</button><p>Or start at the Watch Room below and find your own way here.</p></section>}
+    {longer && continuation && !save?.origin && !save?.entries.length && !conflict && <section className={styles.notice} aria-label="Continue an earlier journey"><h2>{heart?"Already reached the Old Lift?":"Already reached Echo?"}</h2><p>Copy your {continuation.name} from {heart?"the Old Lift":"Echo"} into this longer journey. Your earlier save and its ending stay exactly as they are.</p><button onClick={continueExisting}>{heart?"Continue from the Old Lift":"Continue from Echo"}</button><p>Or start at the Watch Room below and find your own way here.</p></section>}
     {conflict && <div role="alert" className={styles.notice}><p>This journey changed in another tab.</p><button onClick={() => window.location.reload()}>Reload the updated room</button></div>}
     <section data-finished={world.won||undefined} className={styles.arrival} aria-live="polite"><b>{world.won ? "You found your way." : currentGoal(world)}</b>{world.won ? <p>{epilogue(world)[0]}</p> : <p>{reportRules(world)&&world.room===2?reportIntroduction:story}</p>}{livingAdvice(world).map(line=><p key={line}>{line}</p>)}</section>
     <div className={styles.layout}>
@@ -439,7 +441,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
         {conflict && <p role="alert" className={styles.notice}>Another tab changed this journey. Close this panel and reload the updated room.</p>}
         {activePanel === "rook" ? attempt : activePanel === "inspect" ? inspection : activePanel === "things" ? <div className={styles.thingList}>{["Your satchel", "People", "In the room", "Carried by others"].map(group=><section key={group}><h3>{group}</h3>{available.filter(t=>group==="People"?t.kind==="person":t.kind==="object"&&(group==="Your satchel"?t.place==="player":group==="In the room"?["entry","table","gate"].includes(t.place):!["player","entry","table","gate"].includes(t.place))).map(t=><button key={t.id} onClick={()=>selectThing(t.id)}><b>{t.name}</b><small>{sceneLocation(world,t)}{itemCondition(world,t)&&` · ${itemCondition(world,t)}`}</small>{world.living?.functions[t.id]&&<small>{world.living.functions[t.id].join(" · ")}</small>}</button>)}</section>)}</div> : activePanel === "journal" ? journal : activePanel === "travel" ? travel : activePanel === "menu" ? menu : null}
       </MobileSheet>
-    </> : <footer className={styles.footer}><div><b>{deeper ? "A longer journey, shaped by what you do." : sidePractice || expanded ? "An optional detour. Your own way onward." : "Your own way through four rooms."}</b><p>Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.</p><details><summary>Older expeditions</summary><p>These versions use different rules and separate saves.</p><p><Link href="/living-dungeon/classic">Continue your original expedition</Link> · <Link href="/living-dungeon/expedition">Earlier six-room expedition</Link> · <Link href="/living-dungeon/freeplay">Your single-room free play</Link></p></details></div><div>{confirmReset ? <><p>Replace only this {learning ? "learning practice" : "journey"}?</p><button onClick={restart} disabled={conflict}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</div></footer>}
+    </> : <footer className={styles.footer}><div><b>{longer ? "A longer journey, shaped by what you do." : sidePractice || expanded ? "An optional detour. Your own way onward." : "Your own way through four rooms."}</b><p>Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.</p><details><summary>Older expeditions</summary><p>These versions use different rules and separate saves.</p><p><Link href="/living-dungeon/classic">Continue your original expedition</Link> · <Link href="/living-dungeon/expedition">Earlier six-room expedition</Link> · <Link href="/living-dungeon/freeplay">Your single-room free play</Link></p></details></div><div>{confirmReset ? <><p>Replace only this {learning ? "learning practice" : "journey"}?</p><button onClick={restart} disabled={conflict}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</div></footer>}
     <TillyBubble open={voiceOpen} hidden={mobile && activePanel !== null} enabled={spokenEnabled}
       disabled={conflict || world.won || journeyLost(world) || world.turn >= turnLimit(world)}
       busy={busy} recording={conversationMic.status} seconds={conversationMic.seconds} audio={voice.status}

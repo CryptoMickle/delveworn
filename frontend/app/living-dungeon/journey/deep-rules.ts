@@ -18,7 +18,7 @@ export const worksPowered=(w:World)=>!!thing(w,'works-pump')&&!thing(w,'works-pu
 export const liftReady=(w:World)=>worksPowered(w)||!!thing(w,'lift-winch')&&!thing(w,'lift-winch')!.tags.includes('broken');
 export function deepContext(w:World){
  if(!deeperJourney(w))return undefined;
- return {chapter: w.room<=3||w.room===5?1:2,works:{passable:worksPassable(w)||worksCrossing(w),waterDrained:worksPassable(w),crossingAnchored:worksCrossing(w),pumpRepaired:!thing(w,'works-pump')?.tags.includes('broken'),sluiceHeld:sluiceHeld(w),sluiceBraced:attached(w,'works-sluice'),powerReachesLift:worksPowered(w)},lift:{ready:liftReady(w),winchRepaired:!thing(w,'lift-winch')?.tags.includes('broken')}};
+ return {chapter: w.room>=9?3:w.room<=3||w.room===5?1:2,works:{passable:worksPassable(w)||worksCrossing(w),waterDrained:worksPassable(w),crossingAnchored:worksCrossing(w),pumpRepaired:!thing(w,'works-pump')?.tags.includes('broken'),sluiceHeld:sluiceHeld(w),sluiceBraced:attached(w,'works-sluice'),powerReachesLift:worksPowered(w)},lift:{ready:liftReady(w),winchRepaired:!thing(w,'lift-winch')?.tags.includes('broken')}};
 }
 export function validateDeepEffect(w:World,e:Effect,p:Proposal){
  if(!deeperJourney(w))return;

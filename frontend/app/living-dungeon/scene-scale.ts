@@ -9,6 +9,7 @@ export const CHARACTER_SCALE = {
   "last-witness": { height: 178, aspect: 550 / 1240 },
   echo: { height: 270, aspect: 970 / 885 },
   thud: { height: 205, aspect: 590 / 635 },
+  overseer: { height: 198, aspect: 900 / 930 },
 } as const;
 // Keep CHARACTER_SCALE's historic placement footprint for saved walking routes.
 // Artwork can have a different silhouette without rearranging the room or its obstacles.
