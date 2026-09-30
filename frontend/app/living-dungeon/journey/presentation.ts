@@ -5,26 +5,38 @@ import {deeperJourney} from './side-trip';
 import {heartJourney} from './heart-rooms';
 import {forgeReady,foundryCooled,sealAuthority,escapeRoutesOpen,heartStopped} from './heart-rules';
 import {liftReady,worksPassable,worksCrossing,worksPowered,sluiceHeld} from './deep-rules';
+import {chapterItemLocation} from './chapter-description';
 
 export function currentGoal(w: World): string {
   if (w.won) return "You and Milo reached the surface. Your journey is complete.";
   if (journeyLost(w)) return "Your journey has ended. Your journal remembers what happened.";
   if (opponents(w).length) return "Find an opening, disarm your opponent or retreat.";
-  if (w.things.find(t => t.id === "milo")?.tags.includes("bound")) return "Free Milo and find a way past Gary.";
+  if (w.things.find(t => t.id === "milo")?.tags.includes("bound")) return w.room===0 ? "Free Milo and find a way past Gary." : "Free Milo before travelling together.";
   if (w.company?.status === "waiting" && here(w).find(t => t.id === roomDefinition(w.room).door)?.tags.includes("open")) return "The gate is open. Call Milo back before leaving together.";
   if(w.scenario && w.room===5)return "Choose what to take, then return to Kevin with Milo.";
   if(deeperJourney(w)&&w.room===3&&here(w).find(t=>t.id==='echo-door')?.tags.includes('open'))return 'Echo’s gate is open. Reach the surface now, or choose the Flooded Works or Beast Pens below.';
-  if(deeperJourney(w)&&w.room===6)return worksPassable(w)?w.attachments.some(a=>a.target==='works-sluice')||sluiceHeld(w)?'The sluice is held open. The passage is clear; open the exit when you are ready.':'The water has lowered for now. Open the exit before the sluice springs back.':worksCrossing(w)?'Your safety line crosses the flood. Open the exit to the Old Lift when you are ready.':'Redirect the water, secure a crossing, or return to Echo and try the pens.';
-  if(deeperJourney(w)&&w.room===7)return 'Thud holds a hauling harness. Free him, earn his trust, take your chances, or pass him and find another way.';
+  if(deeperJourney(w)&&w.room===6){
+    const exit=w.things.find(t=>t.id==='works-exit')?.tags.includes('open') ? 'The exit to the Old Lift is open.' : 'Open the exit to the Old Lift when you are ready.';
+    if(worksCrossing(w))return `Your safety line crosses the flood. ${exit}`;
+    if(w.things.find(t=>t.id==='works-sluice')?.tags.includes('broken'))return `The damaged sluice drains the passage. ${exit}`;
+    if(worksPassable(w))return w.attachments.some(a=>a.target==='works-sluice'&&a.mode==='brace')||sluiceHeld(w)
+      ? `The sluice is held open. ${exit}`
+      : 'The water has lowered for now. Hold or wedge the sluice before it springs back, or secure a crossing.';
+    return 'Redirect the water, secure a crossing, or return to Echo and try the pens.';
+  }
+  if(deeperJourney(w)&&w.room===7){
+    const bound=w.things.find(t=>t.id==='thud')?.tags.includes('bound');
+    return `${bound ? 'Thud is still bound.' : 'Thud is free of restraints.'} ${chapterItemLocation(w,'pens-harness','The hauling harness')} ${bound ? 'You can help him or find your own way onward.' : 'Choose what to do here, or continue to the Old Lift.'}`;
+  }
   if(deeperJourney(w)&&w.room===8){
     if(!liftReady(w))return 'Restore water power or repair the manual winch using a real part. You can return to either branch.';
     if(heartJourney(w))return here(w).find(t=>t.id==='lift-exit')?.tags.includes('open')
       ? 'The lift exit is open. Choose the surface, the Broken Foundry or the Overseer’s Office.'
       : 'The lift can move. Open its exit before choosing the surface, the Broken Foundry or the Overseer’s Office.';
-    return `The lift can move${worksPowered(w)?' with water power':' by its manual winch'}. Open the lift exit when you are ready.`;
+    return `The lift can move${worksPowered(w)?' with water power':' by its manual winch'}. ${here(w).find(t=>t.id==='lift-exit')?.tags.includes('open') ? 'Its exit is open; you can head to the surface.' : 'Open the lift exit when you are ready.'}`;
   }
-  if(heartJourney(w)&&w.room===9)return forgeReady(w)?'The cooled forge works. Shape a heat guard or heavy pry bar, reuse materials, or take the passage to the Heart.':foundryCooled(w)?'The fittings are cooled. Patch the forge with a loose metal part and a carried tool, or take another approach.':'Cool and repair the forge, explore another use for the materials, or continue without crafting.';
-  if(heartJourney(w)&&w.room===10)return sealAuthority(w)?'The actual control seal gives you authority at the Heart. Decide what to ask of it.':'The Overseer owns the seal. Negotiate, deceive, risk taking it, or find another route.';
+  if(heartJourney(w)&&w.room===9)return forgeReady(w)?'The cooled forge works. Use any remaining loose materials, reuse what you made, or explore the Heart.':foundryCooled(w)?'The fittings are cooled. Patch the forge with a loose metal part and a carried tool, or take another approach.':'Cool and repair the forge, explore another use for the materials, or continue without crafting.';
+  if(heartJourney(w)&&w.room===10)return sealAuthority(w)?'The actual control seal gives you authority at the Heart. Decide what to ask of it.':`${chapterItemLocation(w,'control-seal','The control seal')} An intact seal must be carried or fitted to the working register to grant control. Other routes remain possible.`;
   if(heartJourney(w)&&w.room===11){
     const routes=escapeRoutesOpen(w)?'Emergency escape routes are open.':'Emergency escape routes are closed.';
     if(w.things.find(t=>t.id==='heart-governor')?.tags.includes('broken'))return `${routes} The machinery is permanently stopped. You can still change the escape routes or head home.`;

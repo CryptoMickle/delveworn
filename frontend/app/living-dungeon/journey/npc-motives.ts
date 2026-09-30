@@ -1,7 +1,15 @@
 import type { World } from "./engine";
 import { agreementRules, kevinThankYouOffer, itemOwner } from "./item-agreements";
+import {chapterItemLocation,chapterItemOwnership} from './chapter-description';
 
 export type NpcMotive = { wants: string; evidence: string[]; offer: "thanks-gift" | null };
+function localItemEvidence(w:World,id:string,label:string):string {
+  const item=w.things.find(t=>t.id===id);
+  // Tilly's journal may locate a remote part; the former holder did not see its use.
+  return item && item.room!==w.room && item.room!=='party'
+    ? `${label} is not here. This person has not witnessed its use elsewhere.`
+    : chapterItemLocation(w,id,label);
+}
 /** Present people only; their own agreements and observable work, not global trust. */
 export function npcMotive(w: World, id: string): NpcMotive | null {
   if (!agreementRules(w) || !w.things.some(t => t.id === id && t.room === w.room) || !["gary", "kevin", "witness", "thud", "overseer"].includes(id)) return null;
@@ -23,17 +31,18 @@ export function npcMotive(w: World, id: string): NpcMotive | null {
     return {wants:"Usable equipment, a working loading ramp and borrowed tools returned.",evidence,offer:kevinThankYouOffer(w)?"thanks-gift":null};
   }
   if(id==='overseer'){
-    const seal=w.things.find(t=>t.id==='control-seal')!;
-    evidence.push(`His seal is physically with ${seal.place}; this alone proves no gift.`);
+    evidence.push(chapterItemOwnership(w,'control-seal','The control seal'));
+    evidence.push(localItemEvidence(w,'control-seal','The control seal'));
     evidence.push('He has no delivery path for reports sent to Echo. He knows only events here and what is actually told or brought to him.');
     return {wants:'Keep the machinery controlled and receive a real negotiated reason to share authority.',evidence,offer:null};
   }
   if(id==='thud'){
-    const thud=w.things.find(t=>t.id==='thud')!,harness=w.things.find(t=>t.id==='pens-harness')!;
-    evidence.push(thud.tags.includes('bound')?'His iron clasp still holds him.':'His clasp has been opened.');
-    evidence.push(thud.tags.includes('friendly')?'He trusts the party enough to share his harness.':'He has not agreed to share the harness.');
-    evidence.push(harness.place==='thud'?'He still carries his harness.':`The harness is now with ${harness.place}; a transfer alone does not prove a gift.`);
-    return {wants:'Freedom from the painful clasp and control over his own hauling harness.',evidence,offer:null};
+    const thud=w.things.find(t=>t.id==='thud')!;
+    evidence.push(thud.tags.includes('bound')?'He is bound.':'He is free of restraints.');
+    evidence.push(thud.tags.includes('friendly')?'He trusts the party.':'He has not offered his trust.');
+    evidence.push(localItemEvidence(w,'pens-harness','The hauling harness'));
+    evidence.push(chapterItemOwnership(w,'pens-harness','The hauling harness'));
+    return {wants:thud.tags.includes('bound')?'Freedom from his restraints and the right to decide for himself.':'To remain free and decide for himself who to trust.',evidence:evidence.filter(Boolean),offer:null};
   }
   const sent = w.reports.filter(r => r.status === "sent").length, pending = w.reports.filter(r => r.status === "pending").length;
   if (pending) evidence.push(`${pending === 1 ? "One report is" : `${pending} reports are`} still pending. Echo has not received ${pending === 1 ? "it" : "them"}.`);
