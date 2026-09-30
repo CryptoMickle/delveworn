@@ -11,6 +11,7 @@ test('Tilly receives the authoritative lower-dungeon routes instead of the four-
   assert.match(chapter,/eight authored rooms/);
   assert.match(chapter,/Flooded Works/);
   assert.match(chapter,/Old Lift/);
+  assert.match(chapter,/Taking it boldly changes possession, not ownership/);
   assert.doesNotMatch(chapter,/There are four connected rooms/);
   assert.doesNotMatch(chapter,/Destination 4 remains escape ONLY from room 3/);
   assert.doesNotMatch(chapter,/Adjacent rooms only/);
@@ -27,6 +28,7 @@ test('Tilly receives the authoritative lower-dungeon routes instead of the four-
     calls++;const body=JSON.parse(String(init?.body));
     assert.match(body.instructions,/Flooded Works/);
     assert.match(body.instructions,/works-sluice/);
+    assert.match(body.instructions,/Taking it boldly changes possession, not ownership/);
     assert.doesNotMatch(body.instructions,/Destination 4 remains escape ONLY from room 3/);
     const input=JSON.parse(body.input[0].content[0].text);
     assert.deepEqual(input.world.connections.routes.map((r:{destination:number})=>r.destination),[1]);
