@@ -1,0 +1,55 @@
+[
+  {
+    "request": "Repair the loading ramp with the spare ramp boards and my Crooked lever. Do not use Kevin's hammer. Keep the lever.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Repair the collapsed loading ramp using Kevin\u2019s spare boards and your Crooked lever, leaving Kevin\u2019s hammer unused and keeping the lever afterward.",
+      "assumption": "Kevin makes the spare boards available for this practical repair.",
+      "reason": "The boards are fitted into the ramp; the lever is only used as the tool and remains yours.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "fit-repair",
+          "target": "stores-door",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "stores-boards",
+            "made-3-0"
+          ],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "request": "Tilly, what did we leave fitted to the ramp, and which tool did I use and keep?",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You ask what remains fitted to the ramp and which tool you retained.",
+      "assumption": "This is a recap of the completed repair.",
+      "reason": "The spare ramp boards remain fitted to the onward door; you used and kept the Crooked lever.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "reflect",
+          "target": "player",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "The Spare ramp boards are fitted to the loading ramp. You used the Crooked lever and kept it."
+        }
+      ]
+    }
+  }
+]
