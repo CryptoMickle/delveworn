@@ -43,6 +43,14 @@ async function reload(page:Page){
  for(const [key,value]of Object.entries(protectedSlots))expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBe(value);
  await showIdeas(page);
 }
+async function snapshot(page:Page,path:string){
+ await page.getByRole('group',{name:/^Room floor/}).evaluate(async room=>{
+  const background=getComputedStyle(room).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+  const sources=[background,...Array.from(room.querySelectorAll<SVGImageElement>('image'),image=>image.href.baseVal),...Array.from(document.images,image=>image.currentSrc||image.src)].filter((src):src is string=>!!src);
+  await Promise.all([...new Set(sources)].map(async src=>{const image=new Image();image.src=src;await image.decode();}));
+ });
+ await examples(page).scrollIntoViewIfNeeded();await page.screenshot({path});
+}
 
 test('working forge suggestions fill an editable draft without acting, then follow consumed materials and reload',async({page},info)=>{
  test.setTimeout(180_000);let save=heartSave(9);
@@ -62,7 +70,7 @@ test('working forge suggestions fill an editable draft without acting, then foll
  await expect(words(page)).toHaveAttribute('placeholder','What could we do with Heat guard? Give me ideas without acting.');
  await reload(page);await expect(examples(page)).toContainText('What could we do with Heat guard?');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
- await examples(page).scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('ideas-after-crafting.png')});
+ await snapshot(page,info.outputPath('ideas-after-crafting.png'));
 });
 
 test('office suggestions follow a real gift, fitted seal and pickup from the desk',async({page},info)=>{
@@ -78,7 +86,7 @@ test('office suggestions follow a real gift, fitted seal and pickup from the des
  await words(page).fill('Put the control seal on the desk.');await perform(page);
  await expect(words(page)).toHaveAttribute('placeholder','Pick up the control seal.');await expect(examples(page)).not.toContainText(ask);
  await reload(page);await expect(words(page)).toHaveAttribute('placeholder','Pick up the control seal.');
- await examples(page).scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('ideas-after-seal-drop.png')});
+ await snapshot(page,info.outputPath('ideas-after-seal-drop.png'));
 });
 
 test('Heart examples change after stopping and restarting machinery without silently changing escape routes',async({page})=>{
