@@ -402,3 +402,10 @@
 .painting[data-compact-labels=true] .workspace .roomProp>small{display:none}
 .painting[data-compact-labels=true] .workspace .roomProp[aria-pressed=true]>small{display:block;background:#102018e6;padding:2px 4px}
 .workspace:has(.roomProp[aria-pressed=true]) .zoneTable{visibility:hidden}
+
+/* Visible targets for overlapping artwork; no invisible floor hit areas. */
+.inspectionChoice{position:absolute;z-index:1300;bottom:8px;left:8px;right:8px;max-width:360px;margin:auto;background:#172a20f7;border:1px solid #adbf8b;border-radius:8px;padding:6px 10px 10px;box-shadow:0 5px 20px #0008;color:#eee4c5;cursor:default}
+.inspectionChoiceHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.85rem;font-weight:700}
+.page .inspectionChoiceHeading button{min-width:44px;min-height:44px;padding:3px;text-align:center;background:transparent;border-color:transparent;font-size:1.4rem;line-height:1}
+.inspectionOptions{display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow-y:auto;overscroll-behavior:contain}
+.page .inspectionOptions button{flex:1 1 110px;min-height:44px;padding:8px 12px;font-size:.85rem;line-height:1.25;text-align:center;background:#293f2d;border-color:#9daf7d;overflow-wrap:anywhere}

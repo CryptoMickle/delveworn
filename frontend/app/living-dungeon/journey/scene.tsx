@@ -32,6 +32,8 @@ import { ReportStatus } from "./report-status";
 import { emergencyExitFeedback } from "./travel-feedback";
 import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments";
 import { useActorMotion } from "./use-actor-motion";
+import {sceneInspectionTargets} from './scene-inspection';
+import {SceneInspectionChoice} from './scene-inspection-choice';
 export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, children, onHelperAction, onEmergencyEscape, helperDisabled = false }: { walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; onEmergencyEscape?: () => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
   const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment);
@@ -50,6 +52,22 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
   const player = useRef<HTMLButtonElement>(null), animation = useRef<Animation | null>(null);
   const directionFrame = useRef<number | null>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
+  const inspectionSerial=useRef(0);
+  const [inspectionChoice,setInspectionChoice]=useState<{world:World;ids:string[];trigger:HTMLButtonElement;key:number}|null>(null);
+  const choice=inspectionChoice?.world===world && !playback.beat ? inspectionChoice : null;
+  useEffect(()=>{
+    if(!choice)return;
+    const dismissOutside=(event:PointerEvent)=>{
+      if(event.target instanceof Node && !painting.current?.contains(event.target))setInspectionChoice(null);
+    };
+    document.addEventListener('pointerdown',dismissOutside,true);
+    return ()=>document.removeEventListener('pointerdown',dismissOutside,true);
+  },[choice]);
+  function dismissInspectionChoice(){
+    const trigger=choice?.trigger;
+    setInspectionChoice(null);
+    if(trigger?.isConnected)trigger.focus({preventScroll:true});
+  }
   const [heading, setHeading] = useState<{ facing: Facing; orientation: Orientation }>({ facing: "right", orientation: "north" });
   const [destination, setDestination] = useState<Point | null>(null), [walkHint, setWalkHint] = useState("");
   useEffect(() => () => {
@@ -127,7 +145,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
     const bench = benchIndex !== undefined, torch = t.id === room.torch, door = t.id === room.door || t.id === "supply-hatch";
     const spot = bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : layout.pointFor(t.id);
     const size = t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.wallTorch : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : t.id === "bell" ? PROP_SCALE.bell : displayPropSize(t,world.living?.functions[t.id]);
-    return <button key={t.id} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...sceneSize(size, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%`, zIndex: bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!torch && !door && t.id !== "conduit" && t.id !== "bell" && t.water === undefined || undefined}>
+    return <button key={t.id} data-scene-target={t.id} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...sceneSize(size, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%`, zIndex: bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!torch && !door && t.id !== "conduit" && t.id !== "bell" && t.water === undefined || undefined}>
       {t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : door || t.id === "conduit" ? <AtlasSprite part={door ? "exit" : "relay"} /> : <LoosePropArt thing={t} world={world} />}
       {door && !t.tags.includes("open") && <svg className={styles.closedGate} viewBox="0 0 100 100" role="img" aria-label={t.tags.includes("metal")?"Closed iron hatch":"Closed wooden gate"}><path d="M28 91V46Q29 22 53 15 77 22 78 44V91Z" fill={t.tags.includes("metal")?"#37413c":"#4b3826"} stroke="#967b4d" strokeWidth="2" /><path d="M39 30v61M52 18v73M65 29v62" stroke="#241d17" strokeWidth="2" /><path d="M28 48h50M28 78h50" stroke="#242b25" strokeWidth="6" /><circle cx="65" cy="61" r="5" fill="none" stroke="#c9ab70" strokeWidth="2" /></svg>}
       {(t.water !== undefined || torch || door || t.id === "conduit" || t.id === "bell") && <ConditionArt thing={t} covered={world.attachments.some(a => a.target === t.id && a.mode === "smother")} />}
@@ -143,9 +161,25 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
     <div ref={painting} className={`${styles.painting} ${onWalk ? styles.walkable : ""} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} style={{ backgroundImage: `url('${room.art}')` }} data-light={conditions.dark ? "dark" : "lit"} data-walking={!!destination || undefined}
       role={onWalk ? "group" : undefined} aria-label={onWalk ? "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused." : undefined} tabIndex={onWalk ? 0 : undefined}
       onPointerDown={event => { pointer.current = { x: event.clientX, y: event.clientY }; }} onPointerCancel={() => { pointer.current = null; }}
+      onClickCapture={event=>{
+        const target=(event.target as Element).closest<HTMLButtonElement>('button[data-scene-target]');
+        if(!target)return;
+        const start=pointer.current;pointer.current=null;
+        setInspectionChoice(null);
+        // Keyboard and assistive activation already identify an exact button.
+        if(event.detail===0 || playback.beat)return;
+        if(start && Math.hypot(event.clientX-start.x,event.clientY-start.y)>8){
+          event.preventDefault();event.stopPropagation();return;
+        }
+        const ids=sceneInspectionTargets(event.currentTarget,event.clientX,event.clientY).filter(id=>things.some(t=>t.id===id));
+        if(ids.length<2)return;
+        event.preventDefault();event.stopPropagation();
+        setInspectionChoice({world,ids,trigger:target,key:++inspectionSerial.current});
+      }}
       onClick={event => {
         if ((event.target as Element).closest("button, a, input, select, details") || !pointer.current) return;
         const start = pointer.current; pointer.current = null;
+        setInspectionChoice(null);
         if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) return;
         const bounds = event.currentTarget.getBoundingClientRect();
         go({ left: (event.clientX - bounds.left) / bounds.width * 100, top: (event.clientY - bounds.top) / bounds.height * 100 });
@@ -167,7 +201,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
         <WorkbenchArtwork />{layout.bench.map((t, i) => materials.bench.includes(t) ? renderProp(t, i) : null)}
         <span data-room-landmark="workspace" className={styles.zoneTable}>WORKSPACE</span>
       </div>
-      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter], walking=t.id === "player" && !!destination || acting.moving===t.id || companionMotion.moving===t.id, direction=t.id === "player" && (!visibleMoment || destination) ? heading : t.id === "milo" && companionBeat ? companionMotion.headingFor(t.id,spot) : acting.headingFor(t.id,spot); return <button key={t.id} ref={node=>{if(node)figures.current.set(t.id,node);else figures.current.delete(t.id);if(t.id==="player")player.current=node;}} data-person-id={t.id} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}>
+      {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter], walking=t.id === "player" && !!destination || acting.moving===t.id || companionMotion.moving===t.id, direction=t.id === "player" && (!visibleMoment || destination) ? heading : t.id === "milo" && companionBeat ? companionMotion.headingFor(t.id,spot) : acting.headingFor(t.id,spot); return <button key={t.id} data-scene-target={t.id} ref={node=>{if(node)figures.current.set(t.id,node);else figures.current.delete(t.id);if(t.id==="player")player.current=node;}} data-person-id={t.id} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: size.height * floorScale(spot) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${t.name}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}>
         <CharacterMotion thing={t} world={world} walking={walking} facing={direction.facing} reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}><CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} /><ConditionArt thing={t} /></CharacterMotion>{t.id === "witness" && <CarriedReport world={world} />}{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${t.name}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}
       </button>; })}
       <MiloHoldArt world={world} />
@@ -180,6 +214,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
       {soundPoint && <div className={styles.soundMark} style={{ left: `${soundPoint.left}%`, top: `${soundPoint.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`Last sound: ${sound?.name ?? "a moved or used-up object"}`}>◎</div>}
       {conditions.fires.map(id => { const t = things.find(t => t.id === id)!; const spot = layout.pointFor(t.id); return <div key={id} className={styles.fireMark} style={{ left: `${spot.left}%`, top: `${spot.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`${t.name}: burning`}><span />{t.name}</div>; })}
       {playback.beat && <RoomMoment key={playback.key} beat={playback.beat} world={world} />}
+      {choice && <SceneInspectionChoice key={choice.key} things={choice.ids.flatMap(id=>things.find(t=>t.id===id)??[])} onDismiss={dismissInspectionChoice} onSelect={id=>{setInspectionChoice(null);onSelect(id);}} />}
     </div>
     </div>
     <div className={styles.sceneInfo}>
