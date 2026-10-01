@@ -4,6 +4,7 @@ import {deeperJourney} from './side-trip';
 import {LIFT_ROOM, WORKS_ROOM} from './rooms';
 import {activeHold} from './milo-help';
 import {looseMaterial} from './world-rules';
+import {tyingMaterial,tiedOpenMaterial} from './tied-support';
 
 const thing=(w:World,id:string)=>w.things.find(t=>t.id===id);
 const local=(w:World,id:string)=>w.things.find(t=>t.id===id&&(t.room===w.room||t.room==='party'));
@@ -82,9 +83,12 @@ export function applyDeepEffect(w:World,e:Effect,p:Proposal,changes:string[]):bo
  }
  if(w.room===WORKS_ROOM&&e.kind==='brace'&&e.target==='works-sluice'){
   const sluice=local(w,'works-sluice'),material=e.materials.length===1?local(w,e.materials[0]):null;
-  if(!sluice?.tags.includes('open')||!material||!available(w,material)||!material.tags.some(t=>t==='wooden'||t==='barrier'))throw new Error('Turn the sluice first, then wedge it with one loose wooden support or a real barrier.');
+  const tied=!!material&&tyingMaterial(w,material);
+  if(!sluice?.tags.includes('open')||!material||!available(w,material)||!(tied||material.tags.some(t=>t==='wooden'||t==='barrier')))throw new Error('Turn the sluice first, then hold it with one loose wooden support, barrier or flexible line.');
+  if((tied||tiedOpenMaterial(w,sluice.id))&&attached(w,sluice.id))throw new Error('The sluice already has a support. Remove it before fitting another.');
+  if(tied&&sluice.tags.includes('burning'))throw new Error('Extinguish the sluice before tying a line to it.');
   material.place=sluice.place;material.room=sluice.room;w.attachments.push({material:material.id,target:sluice.id,mode:'brace'});
-  changes.push(`${material.name} holds the sluice against the water. The passage stays shallow after you leave.`);
+  changes.push(tied ? `${material.name} ties the sluice wheel in place. The passage stays drained after you leave; the line stays fastened here.` : `${material.name} holds the sluice against the water. The passage stays shallow after you leave.`);
   if(worksPowered(w))changes.push('The repaired pump now powers the old lift.');
   return true;
  }

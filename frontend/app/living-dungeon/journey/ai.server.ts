@@ -74,7 +74,8 @@ Use contact(target person, name touch|handshake|hold-hands|hug) for a physical g
 Never say the player touched someone or received an item unless a checked contact/move effect actually models it. If asked to attack, strike/disarm models melee, not a ranged weapon; obstacles constrain both the player and retaliation. Approaching is part of the attempted step, not an extra turn.
 `;
 
-const MATERIAL_INSTRUCTIONS = `
+import {TIED_SUPPORT_INSTRUCTIONS} from "./tied-support";
+const MATERIAL_INSTRUCTIONS = TIED_SUPPORT_INSTRUCTIONS + `
 For this journey, gathering reachable loose materials is included in pour/smother/muffle/brace/connect/repair/climb/craft/consume and direct restraints. Use the real source ids in materials. The player actually collects those materials, walks to the target or workbench, works, and carries a construction to its requested place. Do not add redundant move-to-player steps just to access these loose materials. Taking an NPC-owned item still needs a separate permitted move before using it. A failed attempt can leave already collected materials in the satchel, without using them up or completing the intended effect. A blocked route changes nothing. Do not invent material or a remotely used tool. Detach requires reaching the actual anchor, including a restrained person, and puts the removed material in the player’s satchel; a connected bell can still be triggered remotely. Hands must be free to work. No extra confirmation or extra turn for approach and gathering. These rules replace older no-automatic-collection wording only for materials needed for an explicit attempt.
 `;
 

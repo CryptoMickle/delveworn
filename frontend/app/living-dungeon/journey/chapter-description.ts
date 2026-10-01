@@ -4,6 +4,7 @@ import {heartJourney} from './heart-rooms';
 import {roomDefinition} from './rooms';
 import {itemOwner} from './item-agreements';
 import {sluiceHeld, worksPowered} from './deep-rules';
+import {tiedOpenMaterial} from './tied-support';
 import {foundryCooled, forgeReady, sealAuthority, heartStopped, escapeRoutesOpen} from './heart-rules';
 
 const thing = (w:World, id:string) => w.things.find(t => t.id === id);
@@ -49,10 +50,11 @@ export function chapterDescription(w:World, t:Thing):string | null {
         : 'The pump is repaired, but no water power reaches the lift. The sluice must stay turned to drive it.';
     case 'works-sluice':
       if (t.tags.includes('broken')) return 'The damaged sluice drains the passage. It can no longer be turned to send power to the lift.';
-      if (!t.tags.includes('open')) return 'The sluice is closed. Floodwater fills the passage. Turn it to drain the route; a wedge or Milo’s help can hold it there.';
+      if (!t.tags.includes('open')) return 'The sluice is closed. Floodwater fills the passage. Turn it to drain the route; a wedge, a tied line or Milo’s help can hold it there.';
+      if (tiedOpenMaterial(w,t.id)) return 'The sluice wheel is tied in place. The passage stays drained, and a repaired pump can power the lift. Untying the line removes this support.';
       return fitted(w,t.id) ? 'The sluice is wedged open. The passage stays drained, and a repaired pump can power the lift.'
         : sluiceHeld(w) ? 'Milo is holding the sluice open. The passage stays drained while he keeps holding it.'
-        : 'The sluice is turned and the water is lowering. It will spring back after this turn unless it is held or wedged.';
+        : 'The sluice is turned and the water is lowering. It will spring back after this turn unless it is held, wedged or tied in place.';
     case 'lift-winch':
       return t.tags.includes('broken')
         ? `The manual winch is broken. Repair it with a strong flexible part, or metal salvage and a carried tool.${worksPowered(w) ? ' Water power already drives the lift.' : ''}`

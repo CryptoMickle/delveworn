@@ -24,6 +24,8 @@ import { walkRoute, floorPlace, validPoint, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
 import {afterDeepEffect,afterDeepFailure,applyDeepEffect,deepContext,liftReady,maintainDeepState,validateDeepEffect,worksPassable} from "./deep-rules";
 export { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY } from "./save-keys";
+import {tyingMaterial,tiedOpenMaterial} from "./tied-support";
+
 export const TAGS = ["wooden", "metal", "cloth", "flexible", "portable", "edible", "burning", "wet", "broken", "open", "bound", "distracted", "friendly", "disguised", "quiet", "tool", "barrier"] as const;
 export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo", "thud", "overseer"] as const;
@@ -186,8 +188,11 @@ function materialEffect(world: World, e: Effect, risk: Proposal["risk"], changes
     if (!material.tags.includes("cloth") || !target.tags.includes("metal") || target.tags.includes("burning") || target.tags.includes("quiet")) throw new Error("Muffle an unmuffled metal object with available cloth.");
     target.tags.push("quiet"); changes.push(`${material.name} muffles ${target.name}. It can be moved quietly but will not create a ringing distraction.`);
   } else if (e.kind === "brace") {
-    if (target.id !== roomDefinition(world.room).door || !target.tags.includes("open") || !material.tags.some(t => t === "wooden" || t === "barrier")) throw new Error("Open the gate first, then support it with available wood or a constructed barrier.");
-    changes.push(`${material.name} holds the gate open. The watcher cannot shut it while this support remains intact.`);
+    const tied = tyingMaterial(world,material);
+    if (target.id !== roomDefinition(world.room).door || !target.tags.includes("open") || !(tied || material.tags.some(t => t === "wooden" || t === "barrier"))) throw new Error("Open the gate first, then hold it with loose wood, a barrier or a flexible line.");
+    if(tied && target.id === "works-exit") throw new Error("A line at the flooded steps must secure a crossing. Use it as a safety line rather than tying the doorway.");
+    if(tied && target.tags.includes("burning")) throw new Error("Extinguish the gate before tying a line to it.");
+    changes.push(tied ? `${material.name} ties the gate open. The line stays here until you untie it; the watcher cannot shut the gate while it holds.` : `${material.name} holds the gate open. The watcher cannot shut it while this support remains intact.`);
   }
   material.place = target.place; material.room = target.room;
   world.attachments.push({ material: material.id, target: target.id, mode: e.kind as Attachment["mode"] });
@@ -256,6 +261,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
     if (applyHelper(next, e, proposal, changes)) continue;
     validateHatch(next, e, proposal);
     validateDeepEffect(next,e,proposal);
+    if(e.kind === "tag" && e.tag === "open" && !e.enabled && tiedOpenMaterial(next,e.target)) throw new Error("Untie the supporting line before closing it.");
     validateHeartEffect(next,e,proposal);
     validateLivingEffect(next, e);
     if (currentRules(next)) { const minimum = physicalRisk(next, [e]); if (minimum === "bold" && proposal.risk !== "bold" || minimum === "uncertain" && proposal.risk === "safe") throw new Error(minimum === "bold" ? "Opening Milo’s chain without the key needs a bold attempt with a suitable tool." : "Moving burning material is risky. Extinguish it first, or allow for the danger."); }

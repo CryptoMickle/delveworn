@@ -5,6 +5,7 @@ import { here, type World } from "./engine";
 import { characterLabels, roomLayout, shortName, type Point, type Box } from "./scene-layout";
 import { LoosePropArt } from "./prop-art";
 import { roomMaterials } from "./scene-details";
+import {tiedOpenSupports} from "./tied-support";
 import styles from "./journey.module.css";
 
 /** Read displayed feet, including paused/retargeted WAAPI motion. Updating these
@@ -21,7 +22,7 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
   const ends = useRef(new Map<string, HTMLButtonElement>());
   const layout = roomLayout(world), initialLabels = characterLabels(world, focus);
   const things = here(world);
-  const tethers = (world.living?.links ?? []).filter(l => l.kind === "tether" && things.some(t => t.id === l.target));
+  const tethers = [...(world.living?.links ?? []).filter(l => l.kind === "tether"), ...tiedOpenSupports(world)].filter(l => things.some(t => t.id === l.target));
   useLayoutEffect(() => {
     let frame = 0;
     const update = () => {
@@ -76,8 +77,7 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
         if(leader && feet && preferred)leader.setAttribute("d",Math.hypot(point.left-preferred.left,point.top-preferred.top)>5
           ? `M${point.left} ${point.top+2} L${feet.left} ${feet.top-feet.height*(object ? .5 : 1)+1}`:"");
       }
-      for (const link of world.living?.links ?? []) {
-        if (link.kind !== "tether") continue;
+      for (const link of [...(world.living?.links ?? []).filter(l => l.kind === "tether"), ...tiedOpenSupports(world)]) {
         const target = world.things.find(t => t.id === link.target);
         const spot = visible.get(link.target) ?? visible.get(target?.place ?? "");
         const feet = spot ?? roomLayout(world).pointFor(link.target);
