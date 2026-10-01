@@ -1,0 +1,45 @@
+import type { Proposal, World } from "./engine";
+import { materialRules } from "./material-reach";
+
+export const RELEASE_INSTRUCTIONS = `
+Read the actual restraint before interpreting a release. Milo's original captivity is a locked iron chain: use his Iron key or a bold attempt with a suitable metal tool or lever. A later world.livingRules.links entry with kind restraint names the actual material binding its target. To untie that binding, use detach with the MATERIAL id, not the person's id. The player approaches the captive, releases the binding and keeps that real material; no key is needed for a rope knot. Do not invent, consume or unlock a second chain. A request to cut or destroy a material is different from untying it; preserve the requested method and apply its real tool and damage requirements.
+`;
+
+/** Canonicalize only fresh interpretations, never stored actions. A release of
+ * an existing rope binding uses the same physical action as detaching its rope.
+ * Earlier edits to that binding need the interpreter's full sequence instead. */
+export function groundedRelease(world: World, proposal: Proposal, request = ""): Proposal {
+  if (!materialRules(world) || proposal.status !== "ready") return proposal;
+  // A destructive method must go through its own material/tool validation.
+  // Conservatively leave even negated mentions to the interpreter's repair.
+  if (/\b(?:cut|slice|sever|burn|break|snap|saw|force|smash|melt|chop|tear|shatter)\b/i.test(
+    [request, proposal.understanding, proposal.assumption, proposal.reason].join(" "))) return proposal;
+  const touched = new Set<string>();
+  let changed = false, travelled = false;
+  const effects = proposal.effects.map(effect => {
+    let next = effect;
+    const release = effect.kind === "tag" && effect.tag === "bound" && !effect.enabled
+      || effect.kind === "detach";
+    if (!travelled && release) {
+      const person = world.things.find(t => t.id === effect.target && t.kind === "person" && t.tags.includes("bound")
+        && (t.room === world.room || t.room === "party"));
+      const links = world.living?.links.filter(link => link.kind === "restraint" && link.target === person?.id) ?? [];
+      const link = links.length === 1 ? links[0] : undefined;
+      const material = world.things.find(t => t.id === link?.material && t.kind === "object" && t.tags.includes("flexible")
+        && !t.tags.some(tag => tag === "broken" || tag === "burning"));
+      if (person && link && material && !touched.has(person.id) && !touched.has(material.id)
+        && effect.materials.every(id => id === material.id)) {
+        next = { ...effect, kind: "detach", target: material.id, materials: [] };
+        changed = true;
+      }
+    }
+    if (!["say", "reflect", "remember", "forget"].includes(effect.kind)) {
+      touched.add(effect.target);
+      for (const id of effect.materials) touched.add(id);
+      touched.add(next.target);
+    }
+    if (effect.kind === "travel") travelled = true;
+    return next;
+  });
+  return changed ? { ...proposal, effects } : proposal;
+}

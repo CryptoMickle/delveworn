@@ -51,7 +51,9 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   for (const prior of before.things) {
     const now = after.things.find(t=>t.id===prior.id);
     if (!now) continue;
-    const direct = result.success && p.effects.some(e=>e.target===prior.id && !["say","reflect"].includes(e.kind));
+    const detachedRestraint = result.success ? before.living?.links.find(link => link.kind === "restraint" && link.target === prior.id
+      && p.effects.some(e => e.kind === "detach" && e.target === link.material)) : undefined;
+    const direct = !!detachedRestraint || result.success && p.effects.some(e=>e.target===prior.id && !["say","reflect"].includes(e.kind));
     if (prior.kind === "object" && prior.place !== now.place && result.success && p.effects.some(e=>e.kind==="move"&&e.target===prior.id||e.kind==="agreement"&&e.name==="gift"&&e.materials[0]===prior.id)) {
       add("transfer",[prior.id,prior.place,now.place],`You moved ${prior.name} from ${place(before,prior.place)} to ${place(after,now.place)}.`,npc(prior.place)||npc(now.place),`transfer:${prior.id}:${prior.place}:${now.place}`,"player");
     }
@@ -59,8 +61,8 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       const was = prior.tags.includes(tag), is = now.tags.includes(tag);
       if (was === is) continue;
       if (prior.id === "milo" && tag === "bound" && !is) {
-        const release = direct && p.effects.some(e=>e.kind==="tag"&&e.tag==="bound"&&!e.enabled);
-        const method = release ? rescueMethod(before,p) : null;
+        const release = !!detachedRestraint || direct && p.effects.some(e=>e.kind==="tag"&&e.tag==="bound"&&!e.enabled);
+        const method = detachedRestraint ? {text:`by untying ${name(before,detachedRestraint.material)}`,subjects:[detachedRestraint.material]} : release ? rescueMethod(before,p) : null;
         add("rescue",["player","milo",...(method?.subjects??[])],release ? `You freed Milo Wrongturn ${method!.text}.` : "Milo Wrongturn became free when his restraints were released.",true,"rescue:milo",release?"player":"world");
       } else {
         const phrase = ({ bound: is?"was bound":"was freed from restraints", friendly: is?"became willing to help":"stopped offering help", broken:is?"became broken":"was repaired", open:is?"opened":"closed", burning:is?"caught fire":"was extinguished or burned out", disguised:is?"put on a disguise":"lost the disguise" })[tag];
