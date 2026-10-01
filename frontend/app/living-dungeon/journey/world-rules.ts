@@ -16,6 +16,7 @@ export function personalMaterial(w: World, e: Effect): Thing | undefined {
 }
 /** Hazard floors used by validation and by per-step execution. */
 export function physicalRisk(w: World, effects: Effect[]): "safe" | "uncertain" | "bold" {
+  if (effects.some(e => e.kind === "unshackle" && e.materials[0] !== "key")) return "bold";
   if (effects.some(e => e.kind === "tag" && e.target === "milo" && e.tag === "bound" && !e.enabled)
     && w.things.some(t => t.id === "milo" && t.tags.includes("bound"))
     && !w.things.some(t => t.id === "key" && !t.tags.includes("broken") && ["player", "milo"].includes(t.place) && (t.room === w.room || t.room === "party"))) return "bold";

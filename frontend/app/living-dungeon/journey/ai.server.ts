@@ -1,3 +1,4 @@
+import { chosenChainRelease, unspecifiedChainRelease } from "./unshackle";
 import { forgingKinds } from "./construction";
 import { groundedRelease, RELEASE_INSTRUCTIONS } from "./release-interpretation";
 import { NPC_MOTIVE_INSTRUCTIONS } from "./npc-motives";
@@ -103,7 +104,7 @@ export const schema = { type: "object", additionalProperties: false, required: [
 function schemaFor(world: World, addressedQuestion = false) {
   const available = world.room === 0 ? CONDITIONS.filter(c => !world.agreements.some(a => a.condition === c && a.status === "active")) : [];
   return { ...schema, properties: { ...schema.properties,
-    effects: { ...schema.properties.effects, items: { ...schema.properties.effects.items, properties: { ...schema.properties.effects.items.properties, kind: { type: "string", enum: [...schema.properties.effects.items.properties.kind.enum, ...(world.living ? livingKinds : []), ...(contactRules(world) ? ["contact"] : []), ...(helperRules(world) ? ["help"] : []), ...(agreementRules(world) ? ["agreement"] : []), ...(placementRules(world) ? ["place"] : []), ...(heartJourney(world) ? forgingKinds : [])].filter(kind => !addressedQuestion || kind !== "reflect") } } } },
+    effects: { ...schema.properties.effects, items: { ...schema.properties.effects.items, properties: { ...schema.properties.effects.items.properties, kind: { type: "string", enum: [...schema.properties.effects.items.properties.kind.enum, ...(world.living ? livingKinds : []), ...(contactRules(world) ? ["contact"] : []), ...(helperRules(world) ? ["help"] : []), ...(agreementRules(world) ? ["agreement"] : []), ...(placementRules(world) ? ["place"] : []), ...(heartJourney(world) ? forgingKinds : []), ...(materialRules(world) ? ["unshackle"] : [])].filter(kind => !addressedQuestion || kind !== "reflect") } } } },
     garyDecision: { type: "string", enum: world.room !== 0 ? ["none"] : available.length ? ["none", "accepts-deal", "counteroffer"] : ["none", "counteroffer"] },
     agreements: { ...schema.properties.agreements, maxItems: available.length, items: { type: "string", enum: available.length ? available : CONDITIONS } },
   } };
@@ -188,7 +189,7 @@ export async function interpret(text: string, save: Save, world: World, requestI
             if(attempt===0){mechanicalIssue=`Invalid structure: ${issues.join(", ")}. Use the available effect kinds. A ready reply needs at least one effect; a clarification has no effects.`;draft=null;continue;}
             return { ...unavailable("Tilly could not turn that idea into a clear proposal. Nothing happened. Try a shorter description."), failureCode, validationIssues: issues };
           }
-          const parsed = groundedRelease(world, candidate, text);
+          const parsed = chosenChainRelease(world, groundedRelease(world, candidate, text));
           if (draft && !mechanicalIssue) {
             p = repairDialogue(draft, parsed);
             if (p && (hasUnsupportedPassageClaim(world,p)||hasUnsupportedOutcomeClaim(world,p))) p = null;
@@ -230,7 +231,8 @@ function freshProposalIssue(world:World,p:Proposal,text:string):string {
   if(p.status!=="ready")return "";
   if (world.room === 0 && requestsKeyLoanOnly(text) && p.effects.some(e =>
     e.kind === "tag" && (e.target === "milo" && e.tag === "bound" && !e.enabled || e.target === "door" && e.tag === "open" && e.enabled)
-    || e.kind === "travel")) return "You asked to borrow the key. Freeing Milo or opening the gate needs a separate request; keep this attempt to the loan and the terms you accepted.";
+    || e.kind === "unshackle" || e.kind === "travel")) return "You asked to borrow the key. Freeing Milo or opening the gate needs a separate request; keep this attempt to the loan and the terms you accepted.";
+  if (unspecifiedChainRelease(world,p)) return "Opening Milo's iron chain needs a specific key or suitable tool; an actual rope binding must be untied. Keep the requested method instead of substituting another item.";
   const addressed=explicitQuestionRecipient(world,text);
   if(addressed && p.effects.every(e=>e.kind==="reflect"))return `You asked to speak to ${addressed.name}, but Tilly has only recalled an earlier answer. Ask them directly with your question and their own reply.`;
   const checked=checkProposal(world,p);if(!checked.ok)return checked.reason;

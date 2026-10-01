@@ -89,7 +89,10 @@ test('a repeated loan overreach becomes an empty clarification, not a silently s
 });
 test('an explicit compound rescue still executes, and historical loan proposals retain their outcome',async()=>{
  journeyAiInternals.clearCache();let calls=0;const save=newExpandedSave();
- const b=await(await handleJourney(request(save,'Borrow the key, then free Milo and open the gate.'),{env,authorize:async()=> 'allowed',fetchImpl:async()=>{calls++;return Response.json({status:'completed',output_text:JSON.stringify(overextended)});}})).json();
- assert.equal(calls,1);assert.deepEqual(b.proposal,overextended);
- const world=resolve(restoreSave(save)!,overextended,0).world;assert.ok(!world.things.find(t=>t.id==='milo')!.tags.includes('bound'));assert.ok(world.things.find(t=>t.id==='door')!.tags.includes('open'));
+ const explicit={...overextended,effects:overextended.effects.map(effect=>effect.kind==='tag'&&effect.target==='milo'?e({kind:'unshackle',target:'milo',materials:['key']}):effect)};
+ const b=await(await handleJourney(request(save,'Borrow the key, then free Milo and open the gate.'),{env,authorize:async()=> 'allowed',fetchImpl:async()=>{calls++;return Response.json({status:'completed',output_text:JSON.stringify(explicit)});}})).json();
+ assert.equal(calls,1);assert.deepEqual(b.proposal,explicit);
+ const world=resolve(restoreSave(save)!,b.proposal,0).world, historical=resolve(restoreSave(save)!,overextended,0).world;
+ assert.deepEqual(world.things,historical.things);assert.deepEqual(world.agreements,historical.agreements);assert.equal(world.turn,historical.turn);
+ assert.ok(!world.things.find(t=>t.id==='milo')!.tags.includes('bound'));assert.ok(world.things.find(t=>t.id==='door')!.tags.includes('open'));
 });

@@ -22,6 +22,8 @@ const place = (w: World, id: string) => ({ player: "your satchel", milo: "Miloâ€
 const npc = (id: string) => ["gary", "kevin", "witness", "echo", "thud", "overseer"].includes(id);
 
 function rescueMethod(w: World, p: Proposal) {
+  const chosen = p.effects.find(e => e.kind === "unshackle" && e.target === "milo")?.materials[0];
+  if (chosen) return { text: `${chosen === "key" ? "by unlocking his shackle" : "by forcing his chain open"} with ${name(w, chosen)}`, subjects: [chosen] };
   const key = here(w).find(t => t.id === "key" && !t.tags.includes("broken") && ["player","milo"].includes(t.place));
   const tools = here(w).filter(t => !t.tags.includes("broken") && !npc(t.place) && (t.tags.includes("metal") && t.tags.includes("tool") || w.living?.functions[t.id]?.includes("lever")) && (!currentRules(w) || looseMaterial(w,t)));
   if (key && (p.risk!=="bold" || !tools.length)) return { text: `using ${key.name}`, subjects: [key.id] };
@@ -61,7 +63,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       const was = prior.tags.includes(tag), is = now.tags.includes(tag);
       if (was === is) continue;
       if (prior.id === "milo" && tag === "bound" && !is) {
-        const release = !!detachedRestraint || direct && p.effects.some(e=>e.kind==="tag"&&e.tag==="bound"&&!e.enabled);
+        const release = !!detachedRestraint || direct && p.effects.some(e=>e.kind==="unshackle"||e.kind==="tag"&&e.tag==="bound"&&!e.enabled);
         const method = detachedRestraint ? {text:`by untying ${name(before,detachedRestraint.material)}`,subjects:[detachedRestraint.material]} : release ? rescueMethod(before,p) : null;
         add("rescue",["player","milo",...(method?.subjects??[])],release ? `You freed Milo Wrongturn ${method!.text}.` : "Milo Wrongturn became free when his restraints were released.",true,"rescue:milo",release?"player":"world");
       } else {

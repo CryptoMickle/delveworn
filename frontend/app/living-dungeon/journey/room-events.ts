@@ -62,7 +62,9 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
         ["disguised", "disguised", "Disguised", "notice", "Disguise removed"],
       ];
       for (const [tag, gained, label, removed, undo] of changes) if (old.tags.includes(tag) !== t.tags.includes(tag) && !(tag === "open" && t.id === room.door && outcome.changes.some(line => line.includes("shuts the unbraced gate.")))) {
-        add(t.tags.includes(tag) ? gained : removed, t.id, t.tags.includes(tag) ? label : undo);
+        const chosen = tag === "bound" && !t.tags.includes(tag) && outcome.success ? proposal.effects.find(e => e.kind === "unshackle" && e.target === t.id)?.materials[0] : undefined;
+        const tool = chosen ? earlier.find(item => item.id === chosen) : undefined;
+        add(t.tags.includes(tag) ? gained : removed, t.id, tool ? `${chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool.name}` : t.tags.includes(tag) ? label : undo);
         if ((before.living?.rules ?? 0) >= 7) beats.at(-1)!.condition = { tag, enabled: t.tags.includes(tag) };
       }
     }
