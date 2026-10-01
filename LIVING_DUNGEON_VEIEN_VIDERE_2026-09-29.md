@@ -4,6 +4,20 @@ Dato: 29. september 2026. Status 30. september: **første åtteromsutvidelse und
 
 Brukerens problem: Når spilleren har forstått hvordan spillet fungerer, er tre–fire rom for kort. Neste hovedprioritet er derfor en lengre, variert og sammenhengende reise. Den tidligere feilgjennomgangen er avsluttet; ferdige funksjoner skal gjenbrukes.
 
+## Styrende prinsipp – bekreftet av brukeren 1. oktober 2026
+
+**«Vi må passe på at spillerens kreativitet forblir sentral også.»**
+
+Dette styrer videre utvikling og vurderingen av nye rom, mekanikker, AI-svar og grensesnitt. Flere rom eller flere ferdige forslag er verdifulle når de gir spillerens egne ideer større spillerom. Implementeringsloggen nederst angir faktisk leveransestatus; historiske prioriteringer om antall rom overstyrer ikke dette prinsippet.
+
+- Spilleren skal kunne formulere et eget mål og forsøke en egen fremgangsmåte. Tilly skal tolke hensikten og bevare den gjennom spørsmål og rettelser.
+- Forslag og tutorial skal hjelpe spilleren i gang og gjøre mulighetene forståelige. De skal være valgfrie, redigerbare eksempler, og ikke utvikle seg til en nødvendig oppskrift gjennom spillet.
+- Prioriter gjenbrukbare egenskaper og samspill mellom materialer, personer og omgivelser. En uventet løsning som følger verdens regler skal kunne lykkes selv om den omgår den planlagte løsningen eller gjør reisen kortere.
+- Egne ideer skal gi synlige, varige og forståelige virkninger i rommet og senere møter. Nye formuleringer av samme replikk er ikke alene større handlefrihet.
+- Når en idé ikke kan utføres, skal spillet forklare den konkrete begrensningen og bevare spillerens mål i en mulig videre tilnærming. Ikke hevde at noe skjedde uten et faktisk spillutfall. Gjentatte rimelige ideer som motoren ikke støtter er grunnlag for å vurdere mekanikken på nytt.
+
+**Kontrollspørsmål før en ny leveranse:** Hva kan spilleren nå finne på selv som gir en meningsfull forskjell? Kontroller vesentlig ulike fremgangsmåter og minst ett eget forsøk som ikke er hentet fra spillets startforslag. Dokumenter faktiske utfall og begrensninger; ikke likestill flere eksempelknapper med større kreativ frihet.
+
 ## 1. Målet
 
 Bygg en kampanje med **11 håndlagde rom totalt**, der en direkte full gjennomspilling besøker **8 forskjellige rom**, og utforsking kan gi 9–11. Dagens korte avslutning beholdes som et legitimt valg. Spilleren skal kunne ta en pause og fortsette uten å starte med redningen av Milo igjen.
