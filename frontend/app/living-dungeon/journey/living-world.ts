@@ -1,3 +1,4 @@
+import { isConstruction } from "./construction";
 /** Versioned living-world rules; the replay boundary preserves historical outcomes. */
 import { itemOwner, type GiftDeed } from "./item-agreements";
 import { currentRules, looseMaterial, personalMaterial, characterCapabilities, investigateSound } from "./world-rules";
@@ -45,19 +46,19 @@ export function validateLivingEffect(w:World,e:Effect) {
   if(!["trigger","detach","place"].includes(e.kind)&&e.materials.some(id=>w.living!.links.some(a=>(a.material===id || currentRules(w)&&a.target===id))))throw new Error("That material is already in use. Detach it before using it for something else.");
   if(e.kind==="move"&&w.living.links.some(a=>a.material===e.target))throw new Error("Detach that material before moving it separately.");
   if(currentRules(w) && e.kind==="tag" && e.enabled && ["bound","disguised"].includes(e.tag) && !get(w,e.target).tags.includes(e.tag) && !personalMaterial(w,e))throw new Error(e.tag==="bound"?"Restraints need available loose rope. Detach occupied material before reusing it.":"A disguise needs loose clothing in your satchel. Detach occupied clothing first.");
-  if(e.kind==="craft") {
+  if(isConstruction(e)) {
     const inputs=e.materials.map(id=>get(w,id)), fs=functionsFor(inputs);
     if(e.traits.includes("barrier")&&!fs.includes("screen")&&!fs.includes("brace"))throw new Error("A barrier needs sturdy wood, or cloth supported by wood. Food cannot support a screen.");
     if(e.traits.includes("tool")&&!inputs.some(t=>t.tags.includes("metal")||t.tags.includes("wooden")))throw new Error("A usable tool needs a rigid metal or wooden component.");
   }
-  if(["consume","craft"].includes(e.kind)&&w.living.links.some(a=>(e.kind==="craft"?e.materials:[e.target]).includes(a.material)))throw new Error("Release that material from its current use before consuming it.");
+  if((e.kind==="consume"||isConstruction(e))&&w.living.links.some(a=>(isConstruction(e)?e.materials:[e.target]).includes(a.material)))throw new Error("Release that material from its current use before consuming it.");
   if(currentRules(w) && e.kind==="consume" && w.living.links.some(a=>a.target===e.target))throw new Error("Detach the connected material before using up its target.");
   if(e.kind==="tag"&&e.enabled&&e.tag==="disguised"&&e.target!=="player")throw new Error("Dress yourself using a carried cloak; dressing another person needs their cooperation first.");
   if(e.kind==="tag"&&e.enabled&&e.tag==="open"&&e.target==="stores-door"&&get(w,e.target).tags.includes("broken"))throw new Error("The loading ramp has collapsed. Repair it with boards and a metal tool, or attempt a rope-assisted climb.");
 }
 export function afterLivingEffect(before:World,next:World,e:Effect,changes:string[]) {
   const l=next.living;if(!l)return;
-  if(e.kind==="craft") {
+  if(isConstruction(e)) {
     const made=next.things.find(t=>!before.things.some(b=>b.id===t.id));
     if(made){l.functions[made.id]=functionsFor(e.materials.map(id=>get(before,id)));changes.push(`${made.name} can ${l.functions[made.id].map(f=>({screen:"block a line of sight when placed on the floor",lever:"pry open a gate or release a chain",lure:"make a sound you can trigger remotely",brace:"support a damaged ramp or hold a gate","heat-guard":"protect your hands at hot controls","heavy-pry":"break heavy machinery"}[f])).join("; ")||"be used according to its materials"}.`);}
   }

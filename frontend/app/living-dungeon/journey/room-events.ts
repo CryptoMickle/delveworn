@@ -1,3 +1,4 @@
+import { isConstruction } from "./construction";
 import { isGiftAgreement } from "./item-agreements";
 /** Visual receipts of a resolved turn. Never used for previews or to change the simulation. */
 import { vitality } from "./combat";
@@ -66,7 +67,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       }
     }
     for (const old of earlier.filter(t => t.kind === "object" && !visible.some(next => next.id === t.id))) {
-      if (!proposal.effects.some(e => e.kind === "craft" && e.materials.includes(old.id))) add("notice", old.id, `${old.name} used up`, old);
+      if (!proposal.effects.some(e => isConstruction(e) && e.materials.includes(old.id))) add("notice", old.id, `${old.name} used up`, old);
     }
     if (!before.garyPermission && after.garyPermission) add("friendly", "gary", "Gary agrees to help");
     if (before.garyPermission && !after.garyPermission) add("notice", "gary", "Gary withdraws his help");

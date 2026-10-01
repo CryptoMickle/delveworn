@@ -1,3 +1,4 @@
+import { isConstruction } from "./construction";
 /** Request-local bindings only. Saved proposals replay these references against
  * actual successful crafts; they never confer ownership or bypass physics. */
 import type { Effect, Proposal, World } from "./engine";
@@ -13,10 +14,10 @@ export function validateCraftReferences(w: World, p: Proposal) {
   for (const effect of p.effects) {
     for (const id of [effect.target, ...effect.materials].filter(reference)) {
       const match = /^\$craft:([1-6])$/.exec(id);
-      if (!match || Number(match[1]) > completed || effect.kind === "craft" && id === effect.target)
+      if (!match || Number(match[1]) > completed || isConstruction(effect) && id === effect.target)
         throw new Error("A later step can use only a construction built earlier in this same attempt.");
     }
-    if (effect.kind === "craft") completed++;
+    if (isConstruction(effect)) completed++;
   }
 }
 

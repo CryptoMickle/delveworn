@@ -1,3 +1,4 @@
+import { isForging } from "./construction";
 import type {Effect,Proposal,Thing,World} from './engine';
 import {heartJourney,FOUNDRY_ROOM,OFFICE_ROOM,HEART_ROOM} from './heart-rooms';
 import {worksPowered} from './deep-rules';
@@ -8,7 +9,7 @@ const thing=(w:World,id:string)=>w.things.find(t=>t.id===id);
 const local=(w:World,id:string)=>w.things.find(t=>t.id===id&&(t.room===w.room||t.room==='party'));
 const intact=(t:Thing)=>!t.tags.some(tag=>tag==='broken'||tag==='burning');
 const carried=(w:World,t:Thing)=>t.room==='party'&&['player','milo'].includes(t.place)&&intact(t)&&looseMaterial(w,t);
-const tool=(w:World)=>w.things.some(t=>carried(w,t)&&(t.tags.includes('metal')&&t.tags.includes('tool')||w.living?.functions[t.id]?.includes('lever')));
+const tool=(w:World,excluded:string[]=[])=>w.things.some(t=>!excluded.includes(t.id)&&carried(w,t)&&(t.tags.includes('metal')&&t.tags.includes('tool')||w.living?.functions[t.id]?.includes('lever')));
 export const foundryCooled=(w:World)=>worksPowered(w)||!!thing(w,'foundry-basin')?.tags.includes('wet');
 export const forgeReady=(w:World)=>!!thing(w,'foundry-forge')&&!thing(w,'foundry-forge')!.tags.includes('broken')&&foundryCooled(w);
 export const sealAuthority=(w:World)=>{
@@ -23,14 +24,15 @@ export function heartContext(w:World){
  if(!heartJourney(w))return undefined;
  return {chapter:w.room>=9?3:w.room>=6?2:1,foundry:{cooled:foundryCooled(w),ready:forgeReady(w)},controls:{authority:sealAuthority(w),heatGuardCarried:heatGuard(w),heavyPryCarried:heavyPry(w),waterCooling:worksPowered(w)},heart:{escapeRoutesOpen:escapeRoutesOpen(w),machineryStopped:heartStopped(w),permanentDamage:!!thing(w,'heart-governor')?.tags.includes('broken')},overseerKnowledge:'Local events and directly delivered words or objects only. Reports sent to Echo have no delivery path to this office.'};
 }
-const construction=(e:Effect)=>e.kind==='craft'&&['heat guard','heavy pry bar'].includes(e.name.trim().toLowerCase());
+const ability=(e:Effect):FunctionKind|undefined=>e.kind==='forge-guard'?'heat-guard':e.kind==='forge-pry'?'heavy-pry':e.kind==='craft'?(e.name.trim().toLowerCase()==='heat guard'?'heat-guard':e.name.trim().toLowerCase()==='heavy pry bar'?'heavy-pry':undefined):undefined;
 export function validateHeartEffect(w:World,e:Effect,p:Proposal){
+ if(isForging(e)&&(!heartJourney(w)||e.target!=='foundry-forge'))throw new Error('Shape forged equipment at the actual Foundry forge. Its name alone gives it no function.');
  if(!heartJourney(w))return;
- if(construction(e)){
-  if(w.room!==FOUNDRY_ROOM||!forgeReady(w)||!tool(w))throw new Error('Shape this equipment at the repaired, cooled forge with a carried metal tool. Other ordinary constructions still work elsewhere.');
+ if(ability(e)){
+  if(w.room!==FOUNDRY_ROOM||!forgeReady(w)||!tool(w,isForging(e)?e.materials:[]))throw new Error('Shape this equipment at the repaired, cooled forge with a carried metal tool. Other ordinary constructions still work elsewhere.');
   const inputs=e.materials.map(id=>local(w,id));
   if(inputs.some(t=>!t||!intact(t)||t.kind!=='object'||!t.tags.includes('portable')||!looseMaterial(w,t)))throw new Error('Use actual intact loose materials, not an occupied part or borrowed tool as an invented component.');
-  const guard=e.name.trim().toLowerCase()==='heat guard';
+  const guard=ability(e)==='heat-guard';
   if(guard?(inputs.length!==2||!inputs.some(t=>t!.tags.includes('metal'))||!inputs.some(t=>t!.tags.includes('cloth'))):(inputs.length!==1||!inputs[0]!.tags.includes('metal')))throw new Error(guard?'A heat guard needs one metal component and one insulating cloth.':'A heavy pry bar needs one real metal blank.');
   if(!e.traits.includes('portable')||!e.traits.includes('tool'))throw new Error('For this forged equipment, craft traits must include portable and tool. Put the result at player to carry it; the hammer is a tool, not a consumed material.');
  }
@@ -73,13 +75,13 @@ export function applyHeartEffect(w:World,e:Effect,p:Proposal,changes:string[]):b
 }
 export function afterHeartEffect(before:World,after:World,e:Effect,changes:string[]){
  if(!heartJourney(after))return;
- if(construction(e)){
+ if(ability(e)){
   const made=after.things.find(t=>!before.things.some(b=>b.id===t.id));
   if(made){
-   const ability:FunctionKind=e.name.trim().toLowerCase()==='heat guard'?'heat-guard':'heavy-pry';
-   after.living!.functions[made.id]=[ability];
+   const forged=ability(e)!;
+   after.living!.functions[made.id]=[forged];
    const generic=changes.findIndex(line=>line.startsWith(`${made.name} can `));if(generic>=0)changes.splice(generic,1);
-   changes.push(ability==='heat-guard'?'This fitted heat guard protects your hands at the Heart’s hot controls. Carry it to use it.':'This forged pry bar can break the Heart’s heavy governor in a bold attempt. Carry it to use it.');
+   changes.push(isForging(e)?`${made.name} can ${forged==='heat-guard'?'protect your hands at the Heart’s hot controls':'break the Heart’s heavy governor in a bold attempt'}. Carry it to use it.`:forged==='heat-guard'?'This fitted heat guard protects your hands at the Heart’s hot controls. Carry it to use it.':'This forged pry bar can break the Heart’s heavy governor in a bold attempt. Carry it to use it.');
   }
  }
  if(e.kind==='detach'&&before.attachments.some(a=>a.material===e.target&&a.target==='foundry-forge')){
@@ -98,7 +100,7 @@ export function afterHeartFailure(w:World,p:Proposal,changes:string[]){
 }
 export const HEART_INSTRUCTIONS = `
 This scenario continues beyond the Old Lift: routes lead to room 9 Broken Foundry or room 10 Overseer's Office, independently leading to room 11 Dungeon Heart. Destination 4 still means the surface. The lift must be actually ready, not just described as repaired. The two new branches are alternatives; never require both. world.connections.routes and world.heartRules are authoritative.
-Foundry: repaired pump plus open sluice in the works provides cooling. Alternatively pour(target:foundry-basin,materials:[actual water flask id]) spends one measure and leaves the basin wet. repair(foundry-forge,materials:[one loose metal patch]) requires cooling and a carried intact metal tool. The patch stays attached and the tool is NOT consumed. Take local foundry-tongs as a tool if needed. At the working cooled forge, craft a portable tool named 'Heat guard' using one metal item and one cloth; or 'Heavy pry bar' using one metal blank. Set actual craft traits, not just the description: Heat guard traits:[metal,cloth,portable,tool], Heavy pry bar traits:[metal,portable,tool]. place:player carries the result. materials contains ONLY the actual consumed components; do not add the hammer or tongs, which are working tools and remain intact. These actual constructions gain a checked function. Other constructions still follow ordinary material rules. A clever name elsewhere does not grant heat protection. Do not consume borrowed equipment as a component when it is only needed as a tool.
+Foundry: repaired pump plus open sluice in the works provides cooling. Alternatively pour(target:foundry-basin,materials:[actual water flask id]) spends one measure and leaves the basin wet. repair(foundry-forge,materials:[one loose metal patch]) requires cooling and a carried intact metal tool. The patch stays attached and the tool is NOT consumed. Take local foundry-tongs as a tool if needed. At the working cooled forge, use forge-guard(target:foundry-forge) to shape hand protection from one metal component and one cloth; use forge-pry(target:foundry-forge) to shape a heavy levering tool from one metal blank. Keep the player's own requested name and physical design in name/text (for example Ember mitt or Crooked crow). Function comes from the checked forging action and real materials, never a password-like object name. Do not rename their invention to a canonical recipe. Choose the forging action only when its function matches the player's intent; a metal ornament remains an ordinary craft, not protective equipment. Set actual traits, not just the description: Heat guard traits:[metal,cloth,portable,tool], Heavy pry bar traits:[metal,portable,tool]. forge-guard and forge-pry count as constructions for $craft:1 references in later steps. Ordinary craft target remains empty. place:player carries the result. materials contains ONLY the actual consumed components; do not add the hammer or tongs, which are working tools and remain intact. These actual constructions gain a checked function. Other constructions still follow ordinary material rules. A clever name elsewhere does not grant heat protection. Do not consume borrowed equipment as a component when it is only needed as a tool.
 Office: The Overseer initially owns control-seal. Current item ownership and location override this starting situation; gifts and transfers persist. A successful gift/trade agreement changes ownership and hands it over; ordinary taking without trust is bold theft, and detected attempts cause resistance. Speech alone does neither. Persuasion, distraction, restraint, combat or retreat use existing rules. The seal works when carried, or fit it to office-register with brace(materials:[control-seal]); this actually sends an order through the wired register and leaves the seal occupied in the office. Detaching it revokes that registered authority. The Overseer does not know reports delivered to Echo: there is no delivery route to him. He knows local observations and actual words/items delivered here.
 Heart: the route home starts open and needs no combat or compulsory mechanism. tag(heart-manifold,open,true) opens emergency escape routes, requiring carried Heat guard OR actual seal authority OR cooling from the working waterworks. This does not release restraints or teleport captives. tag(heart-governor,open,false) stops machinery reversibly with carried Heat guard OR real seal authority; open,true restarts it if intact. tag(heart-governor,broken,true) permanently shuts it down and requires a carried forged Heavy pry bar and bold risk. Water cooling alone is insufficient to operate the governor. Opening the manifold adds actual surface routes from Flooded Works, Beast Pens, Foundry and Office. Closing it removes those routes again. Opening routes and stopping machinery are independent choices, both physically visible and preserved on return/reload. Leaving without changing either is valid. Never narrate a dungeon-wide rescue or machinery shutdown from dialogue alone.
 `;

@@ -1,3 +1,4 @@
+import { isConstruction } from "./construction";
 import { SIDE_SCENARIO, EXPEDITION_SCENARIO, DEEPER_SCENARIO, DEEP_ECHO_STORY, type JourneyScenario, seedSideTrip, seedExpandedJourney, seedDeeperJourney, seedHeartJourney, extendDeeperJourney, deeperJourney, roomConnections, validateHatch, syncHatch } from "./side-trip";
 import { HEART_SCENARIO, heartJourney, extendHeartJourney } from './heart-rooms';
 import {validateHeartEffect,applyHeartEffect,afterHeartEffect,afterHeartFailure,heartContext} from './heart-rules';
@@ -31,7 +32,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo", "thud", "overseer"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; operatedAt?: number; position?: Point };
-export type Effect = { kind: "tag" | "move" | "craft" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -65,7 +66,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["tag", "move", "craft", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["tag", "move", "craft", "forge-guard", "forge-pry", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -128,7 +129,7 @@ export function itemCondition(world: World, thing: Thing): string {
   const support = world.attachments.filter(a => a.target === thing.id);
   const linked=world.living?.links.find(a=>a.material===thing.id);
   const helper = activeHold(world) && ["milo",world.helper!.item,world.helper!.target].includes(thing.id) ? `Milo: ${helperStatus(world)} Stop or change his task to release the material.` : "";
-  return [agreementDescription(world, thing.id), helper, linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" && deeperJourney(world) && ["works-pump","lift-winch","foundry-forge","office-register"].includes(thing.id) ? "Fitted with" : `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by`} ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
+  return [agreementDescription(world, thing.id), helper, linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>f==='heat-guard'?'Protects your hands at hot controls while carried.':f==='heavy-pry'?'Can break heavy machinery in a bold attempt while carried.':`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" && deeperJourney(world) && ["works-pump","lift-winch","foundry-forge","office-register"].includes(thing.id) ? "Fitted with" : `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by`} ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
 }
 function releaseAttachment(world: World, attachment: Attachment, changes: string[]) {
   world.attachments = world.attachments.filter(a => a !== attachment);
@@ -283,7 +284,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
     if (next.living && e.kind === "detach" && next.living.links.some(a => a.material === e.target)) { next.living.links = next.living.links.filter(a => { if(a.material !== e.target)return true; if(currentRules(next))releaseLivingMaterial(next,a); const person=next.things.find(t=>t.id===a.target); if(person?.id==="stores-door" && a.kind==="tether")person.tags=[...person.tags.filter(t=>t!=="open"),"broken"]; if(person && a.kind!=="tether")person.tags=person.tags.filter(t=>t!==(a.kind==="disguise"?"disguised":"bound")); return false; }); changes.push("The material is released from its current use."); collectDetached(next, e.target, changes); continue; }
     if (combatEffect(next, e, proposal.risk, changes)) { afterLivingEffect(prior,next,e,changes); continue; }
     if (materialEffect(next, e, proposal.risk, changes)) { followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes); afterDeepEffect(prior,next,e,changes); afterHeartEffect(prior,next,e,changes); continue; }
-    if (e.kind === "craft") {
+    if (isConstruction(e)) {
       if (!e.name.trim() || !e.text.trim() || !e.materials.length || new Set(e.materials).size !== e.materials.length || next.things.length >= (heartJourney(next)?96:64)) throw new Error("A construction needs available, distinct materials and a description.");
       const inputs = e.materials.map(get);
       if (inputs.some(t => t.tags.includes("broken") || (t.water ?? 0) > 0 || next.attachments.some(a => a.material === t.id || a.target === t.id))) throw new Error("Craft with intact, loose materials. Empty water containers and detach attached materials first.");
@@ -695,7 +696,7 @@ function observe(before: World, next: World, proposal: Proposal, success: boolea
     const visible = !roomConditions(at).dark && !roomConditions(at).smoke && !screened(at);
     if (visible && isAttack(e)) observations.push({ kind: "violence", detail: "You attacked someone. Echo can prepare for your strikes and disarms." });
     else if (e.kind === "tag" && e.tag === "burning" && e.enabled) observations.push({ kind: "fire", detail: `You lit ${here(before).find(t => t.id === e.target)?.name ?? "a material"}.` });
-    else if (visible && e.kind === "craft") observations.push({ kind: "construction", detail: `You built ${e.name}.` });
+    else if (visible && isConstruction(e)) observations.push({ kind: "construction", detail: `You built ${e.name}.` });
     else if (visible && e.kind === "tag" && e.tag === "bound" && e.enabled) observations.push({ kind: "restraint", detail: "You used restraints on someone." });
     else if (visible && e.kind === "move" && npcHolder(here(at).find(t => t.id === e.target)?.place ?? "") && e.place === "player") {
       const item = getHere(at, e.target), owner = getHere(at, item.place);
@@ -758,7 +759,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
       all=false;break;
     }
     if (linked && effects.some(e => e.kind === "move" && e.target === "player")) requestedPlayer = roomLayout(next).pointFor("player");
-    if (linked && effects.some(e => e.kind === "craft")) {
+    if (linked && effects.some(e => isConstruction(e))) {
       const made = next.things.find(t => !prior.things.some(old => old.id === t.id));
       if (!made) { changes.push("The remaining plan stops: the construction was not completed."); all=false; break; }
       crafted.push(made.id);

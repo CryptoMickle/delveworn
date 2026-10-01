@@ -1,3 +1,4 @@
+import { isConstruction, isForging } from "./construction";
 /** Rule 7: gathering, work and placement are ordered parts of one attempt. */
 import type { Effect, Proposal, Thing, World } from "./engine";
 import { approachForEffect, type ContactMotion } from "./physical-contact";
@@ -31,7 +32,7 @@ export function collectDetached(w: World, id: string, changes: string[]) {
 
 export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: MaterialStep[], changes: string[]) {
   if (!materialRules(w)) return;
-  const physical = ["craft", "pour", "smother", "muffle", "brace", "detach", "sound", "consume", "repair", "climb", "connect"].includes(e.kind)
+  const physical = isConstruction(e) || [ "pour", "smother", "muffle", "brace", "detach", "sound", "consume", "repair", "climb", "connect"].includes(e.kind)
     || e.kind === "tag" && !["friendly", "distracted"].includes(e.tag);
   if (!physical) return;
   if (get(w, "player").tags.includes("bound")) throw new Error("Free your hands before working with materials.");
@@ -58,7 +59,7 @@ export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: Materi
   if (e.kind === "sound") { reach(e.target); return; }
   if (e.kind === "consume") { gather(e.target); return; }
   const inputs = [...e.materials];
-  const target = e.kind === "craft" ? undefined : get(w, e.target);
+  const target = isConstruction(e) && !isForging(e) ? undefined : get(w, e.target);
   const pick = (predicate: (t: Thing) => boolean) => local(w).find(t => predicate(t) && looseMaterial(w, t));
   if (e.kind === "tag" && target && target.tags.includes(e.tag) === e.enabled) return;
   if (e.kind === "tag" && ["bound", "disguised"].includes(e.tag) && e.enabled) {
@@ -74,13 +75,13 @@ export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: Materi
     if (tool) inputs.push(tool.id);
   }
   for (const id of new Set(inputs)) gather(id);
-  if (e.kind === "craft") reach(BENCH_POSITION);
+  if (isConstruction(e) && !isForging(e)) reach(BENCH_POSITION);
   else if (target) reach(target.id);
 }
 
 /** The result is built at the workspace, then carried to its requested place. */
 export function completeMaterials(w: World, e: Effect, motions: ContactMotion[]) {
-  if (!materialRules(w) || e.kind !== "craft" || e.place === "player") return;
+  if (!materialRules(w) || !isConstruction(e) || e.place === "player") return;
   const made = w.things.at(-1)!;
   approachForEffect(w, "player", made.id, "object", motions);
 }

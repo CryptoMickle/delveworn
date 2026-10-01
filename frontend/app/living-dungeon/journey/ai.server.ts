@@ -1,3 +1,4 @@
+import { forgingKinds } from "./construction";
 import { NPC_MOTIVE_INSTRUCTIONS } from "./npc-motives";
 import { craftResultRules, CRAFT_RESULT_INSTRUCTIONS } from "./craft-results";
 import { companyRules } from "./milo-company";
@@ -101,7 +102,7 @@ export const schema = { type: "object", additionalProperties: false, required: [
 function schemaFor(world: World, addressedQuestion = false) {
   const available = world.room === 0 ? CONDITIONS.filter(c => !world.agreements.some(a => a.condition === c && a.status === "active")) : [];
   return { ...schema, properties: { ...schema.properties,
-    effects: { ...schema.properties.effects, items: { ...schema.properties.effects.items, properties: { ...schema.properties.effects.items.properties, kind: { type: "string", enum: [...schema.properties.effects.items.properties.kind.enum, ...(world.living ? livingKinds : []), ...(contactRules(world) ? ["contact"] : []), ...(helperRules(world) ? ["help"] : []), ...(agreementRules(world) ? ["agreement"] : []), ...(placementRules(world) ? ["place"] : [])].filter(kind => !addressedQuestion || kind !== "reflect") } } } },
+    effects: { ...schema.properties.effects, items: { ...schema.properties.effects.items, properties: { ...schema.properties.effects.items.properties, kind: { type: "string", enum: [...schema.properties.effects.items.properties.kind.enum, ...(world.living ? livingKinds : []), ...(contactRules(world) ? ["contact"] : []), ...(helperRules(world) ? ["help"] : []), ...(agreementRules(world) ? ["agreement"] : []), ...(placementRules(world) ? ["place"] : []), ...(heartJourney(world) ? forgingKinds : [])].filter(kind => !addressedQuestion || kind !== "reflect") } } } },
     garyDecision: { type: "string", enum: world.room !== 0 ? ["none"] : available.length ? ["none", "accepts-deal", "counteroffer"] : ["none", "counteroffer"] },
     agreements: { ...schema.properties.agreements, maxItems: available.length, items: { type: "string", enum: available.length ? available : CONDITIONS } },
   } };

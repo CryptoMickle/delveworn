@@ -1,3 +1,4 @@
+import { isConstruction } from "./construction";
 /** Derived only from validated replay. Never persisted in World or used as a
  * mechanical input: historical saves keep their exact outcomes and hashes. */
 import { aiContext, here, PROMISES, restoreSave, type Proposal, type ReplayObserver, type Resolution, type World } from "./engine";
@@ -93,7 +94,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       if(e.kind==="retreat") add("combat",["player"],"You retreated from the fight.",false,"retreat","player");
     }
     for (const made of after.things.filter(t=>!before.things.some(b=>b.id===t.id))) {
-      const craft = p.effects.find(e=>e.kind==="craft"&&e.name.trim()===made.name);
+      const craft = p.effects.find(e=>isConstruction(e)&&e.name.trim()===made.name);
       if (craft) add("construction",[made.id,...craft.materials],`You built ${made.name} from ${craft.materials.map(id=>name(before,id)).join(" and ")}.`,true,`construction:${made.id}`,"player");
     }
     for (const e of p.effects.filter(e=>e.kind==="repair"||e.kind==="climb")) if (before.things.find(t=>t.id===e.target)?.tags.includes("broken") && !after.things.find(t=>t.id===e.target)?.tags.includes("broken")) {

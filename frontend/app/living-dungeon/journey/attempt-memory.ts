@@ -1,3 +1,4 @@
+import { isConstruction } from "./construction";
 /** A bounded account of actual execution, derived during validated save replay.
  * These are historical intentions and outcomes, never a runnable action queue. */
 import type { Effect, Proposal, Resolution, World } from './engine';
@@ -27,7 +28,7 @@ export function recordAttempt(index: number, before: World, p: Proposal, result:
   ...(e.target ? {target:reference(e.target)} : {}),
   ...(e.materials.length ? {materials:e.materials.map(reference)} : {}),
   ...(e.name ? {name:e.name} : {}),
-  ...(['move','craft'].includes(e.kind) ? {place:e.place} : {}),
+  ...((e.kind==='move'||isConstruction(e)) ? {place:e.place} : {}),
   ...(e.kind==='tag' ? {tag:e.tag,enabled:e.enabled} : {}),
   ...(e.traits.length ? {traits:[...e.traits]} : {}),
   ...(e.text ? {text:e.text} : {})
@@ -41,7 +42,7 @@ export function recordAttempt(index: number, before: World, p: Proposal, result:
  for (const segment of result.segments ?? [{before,proposal:p,result}]) {
   const created = segment.result.success ? segment.result.world.things.filter(t=>!segment.before.things.some(old=>old.id===t.id)) : [];
   const unused = [...created];
-  for (const e of ordered.slice(consumed,consumed+segment.proposal.effects.length)) if (e.kind==='craft') {
+  for (const e of ordered.slice(consumed,consumed+segment.proposal.effects.length)) if (isConstruction(e)) {
    ordinal++;
    const at=unused.findIndex(t=>t.name===e.name.trim());
    if(at>=0) bindings.set(ordinal,unused.splice(at,1)[0].id);

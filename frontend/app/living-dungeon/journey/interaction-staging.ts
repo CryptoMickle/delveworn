@@ -1,3 +1,4 @@
+import { isConstruction, isForging } from "./construction";
 import { currentRules, characterCapabilities } from "./world-rules";
 import { contactRules, type ContactMotion } from "./physical-contact";
 import { materialRules } from "./material-reach";
@@ -205,8 +206,9 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       else move(old.id,walkRoute(frame,destinationLayout.pointFor(old.id),point(old.id),old.id) ?? approachRoute(frame,old.id,destinationLayout.pointFor(old.id),"object"),`${shortName(old)} moves to the ${next.place}.`);
     } else if (beat.kind==="craft") {
       // Use the worktable, and approach loose materials first when necessary.
-      for (const e of proposal.effects.filter(e=>e.kind==="craft")) for (const id of e.materials) if(find(id) && !["player","milo"].includes(find(id)!.place)) approach("player",id,"object");
-      approach("player",BENCH_POSITION,"object");
+      for (const e of proposal.effects.filter(e=>isConstruction(e))) for (const id of e.materials) if(find(id) && !["player","milo"].includes(find(id)!.place)) approach("player",id,"object");
+      const forge = proposal.effects.find(e=>isForging(e) && e.name.trim()===beat.item?.name);
+      approach("player",forge?.target ?? BENCH_POSITION,"object");
     } else if (beat.kind==="damage") {
       const attacker=beat.target==="player" ? proposal.effects.find(e=>["strike","disarm"].includes(e.kind))?.target ?? roomDefinition(frame.room).watcher : "player";
       if (attacker && beat.target!=="player") approach("player",beat.target,"contact");
@@ -243,7 +245,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       if(beat.kind==="damage" || beat.kind==="notice") frame.combat=copy(after.combat ?? frame.combat ?? undefined);
     }
     if(beat.kind==="craft" && next) {
-      const materials=proposal.effects.filter(e=>e.kind==="craft").flatMap(e=>e.materials);
+      const materials=proposal.effects.filter(e=>isConstruction(e)).flatMap(e=>e.materials);
       const made=copy(next);made.place="player";made.room="party";
       frame.things=frame.things.filter(t=>!materials.includes(t.id));frame.things.push(made);
       // Reveal the actual recipe at creation, including during replay.
