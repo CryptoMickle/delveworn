@@ -12,9 +12,24 @@ import { chosenReleaseSave, releaseWith } from "./fixtures/chosen-release";
 import { expandedStep } from "./fixtures/expanded-journey";
 import { ropeBoundSave } from "./fixtures/rope-release";
 import { effect as e, proposal as p, loan } from "./fixtures/journey";
+import live from "./fixtures/chosen-release-live.json";
 
 const milo = (w: World) => w.things.find(t => t.id === "milo")!;
 const legacy = (id?: string) => p([e({kind:"tag",target:"milo",tag:"bound",enabled:false,materials:id?[id]:[]})]);
+
+test("captured actual AI preserves the chosen tool and recalls it without an extra turn",()=>{
+  let save=chosenReleaseSave();const before=restoreSave(save)!;
+  const tool=before.things.find(t=>t.name==="Crooked lever")!;
+  for(const reply of live){assert.ok(validProposal(reply.proposal));save=expandedStep(save,reply.proposal);}
+  const after=restoreSave(save)!;assert.equal(after.turn,before.turn+1);
+  assert.ok(!milo(after).tags.includes("bound"));
+  assert.equal(after.things.find(t=>t.id===tool.id)!.place,"player");
+  assert.equal(after.things.find(t=>t.id==="key")!.place,"player");
+  const memory=readJourney(save)!.memory;
+  assert.match(memory.events.find(e=>e.kind==="rescue")!.text,/forcing his chain open with Crooked lever/);
+  assert.match(memory.words.at(-1)!.text,/Crooked lever.*satchel/);
+  assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(compactSave(save)))),after);
+});
 
 test("a selected lever stays risky with a key in the satchel, reaches Milo and records only that tool", () => {
   const save=chosenReleaseSave(),before=restoreSave(save)!,original=JSON.stringify(save);

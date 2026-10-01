@@ -1,0 +1,54 @@
+[
+  {
+    "request": "Force Milo's chain open using my Crooked lever. Do not use the Iron key. Keep the lever afterwards.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Force Milo\u2019s locked chain with the Crooked lever and keep it afterward.",
+      "assumption": "The lever is a suitable metal tool, and Milo is within reach.",
+      "reason": "Forcing the iron shackle is a bold attempt; the lever is not consumed if it works.",
+      "risk": "bold",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "unshackle",
+          "target": "milo",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "made-3-0"
+          ],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "request": "Tilly, what did I actually use to free Milo just now? Where is that tool?",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You want to recall how Milo was freed and where the tool is now.",
+      "assumption": "This is a question for me, not a new action.",
+      "reason": "I can recall the completed rescue.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "reflect",
+          "target": "player",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "You forced Milo\u2019s chain with the Crooked lever. It is in your satchel now."
+        }
+      ]
+    }
+  }
+]
