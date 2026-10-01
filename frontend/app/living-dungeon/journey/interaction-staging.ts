@@ -142,7 +142,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
   // would make the automatic layout choose different positions for them.
   const destinationLayout=roomLayout(after);
   if(outcome.success && proposal.effects.some(e=>e.kind==="retreat")) move("player",walkRoute(frame,{left:15,top:83},point("player")),"You fall back towards the entrance.");
-  if(outcome.success) for(const e of proposal.effects.filter(e=>["brace","detach","consume","repair","climb","connect","rest"].includes(e.kind))) {
+  if(outcome.success) for(const e of proposal.effects.filter(e=>["brace","detach","consume","repair","fit-repair","climb","connect","rest"].includes(e.kind))) {
     if(find(e.target)) approach("player",e.target,"object");
     if (!materialRules(before)) frame.attachments=copy(after.attachments);
   }
@@ -236,7 +236,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     // captivity and ownership must not change on screen before the approach.
     if (old && next) {
       if (beat.kind==="move" || beat.kind==="transfer") { old.place=next.place;old.room=next.room; if(next.position) old.position=copy(next.position); else delete old.position; }
-      if (materialRules(before) && (beat.kind === "transfer" || beat.condition || tagKinds[beat.kind] || beat.kind === "notice" && proposal.effects.some(e=>e.target===beat.target && ["connect","brace","detach","repair"].includes(e.kind)))) revealConnections();
+      if (materialRules(before) && (beat.kind === "transfer" || beat.condition || tagKinds[beat.kind] || beat.kind === "notice" && proposal.effects.some(e=>e.target===beat.target && ["connect","brace","detach","repair","fit-repair"].includes(e.kind)))) revealConnections();
       const tag=beat.condition?.tag ?? tagKinds[beat.kind];
       if(tag) old.tags=next.tags.includes(tag) ? [...new Set([...old.tags,tag])] : old.tags.filter(t=>t!==tag);
       if(tag && ["wet","open","burning","quiet"].includes(tag)) frame.attachments=copy(after.attachments);

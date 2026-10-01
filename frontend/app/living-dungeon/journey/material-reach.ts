@@ -32,7 +32,7 @@ export function collectDetached(w: World, id: string, changes: string[]) {
 
 export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: MaterialStep[], changes: string[]) {
   if (!materialRules(w)) return;
-  const physical = isConstruction(e) || [ "unshackle", "pour", "smother", "muffle", "brace", "detach", "sound", "consume", "repair", "climb", "connect"].includes(e.kind)
+  const physical = isConstruction(e) || [ "fit-repair", "unshackle", "pour", "smother", "muffle", "brace", "detach", "sound", "consume", "repair", "climb", "connect"].includes(e.kind)
     || e.kind === "tag" && !["friendly", "distracted"].includes(e.tag);
   if (!physical) return;
   if (get(w, "player").tags.includes("bound")) throw new Error("Free your hands before working with materials.");

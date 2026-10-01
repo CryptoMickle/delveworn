@@ -1,3 +1,4 @@
+import { repairName } from "./chosen-repair";
 import { isConstruction } from "./construction";
 /** Derived only from validated replay. Never persisted in World or used as a
  * mechanical input: historical saves keep their exact outcomes and hashes. */
@@ -101,8 +102,11 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       const craft = p.effects.find(e=>isConstruction(e)&&e.name.trim()===made.name);
       if (craft) add("construction",[made.id,...craft.materials],`You built ${made.name} from ${craft.materials.map(id=>name(before,id)).join(" and ")}.`,true,`construction:${made.id}`,"player");
     }
-    for (const e of p.effects.filter(e=>e.kind==="repair"||e.kind==="climb")) if (before.things.find(t=>t.id===e.target)?.tags.includes("broken") && !after.things.find(t=>t.id===e.target)?.tags.includes("broken")) {
-      add("route",[e.target,...e.materials],`You ${e.kind==="repair"?"repaired the loading ramp":"secured a climbing route"} with ${e.materials.map(id=>name(before,id)).join(" and ")}.`,true,`route:${e.target}`,"player");
+    for (const e of p.effects.filter(e=>e.kind==="repair"||e.kind==="fit-repair"||e.kind==="climb")) if (before.things.find(t=>t.id===e.target)?.tags.includes("broken") && !after.things.find(t=>t.id===e.target)?.tags.includes("broken")) {
+      const part = name(before,e.materials[0]);
+      const text = e.kind === "fit-repair" ? `You repaired ${repairName(before,e.target)} with ${part}${e.materials[1] ? `, using ${name(before,e.materials[1])}` : " by hand"}. The part stays fitted${e.materials[1] ? "; you keep the tool" : ""}.`
+        : `You ${e.kind==="repair"?`repaired ${repairName(before,e.target)}`:"secured a climbing route"} with ${e.materials.map(id=>name(before,id)).join(" and ")}.`;
+      add("route",[e.target,...e.materials],text,true,`route:${e.target}`,"player");
     }
   }
   for (const [item, deed] of Object.entries(after.living?.gifts ?? {})) {

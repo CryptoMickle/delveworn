@@ -15,6 +15,7 @@ import { reportRules, soundResponseRules, prepareCourier, advanceReports, courie
 import type { RoomBeat } from "./room-events";
 import { contactRules, prepareContact, contactContext, CONTACT_GESTURES, type ContactMotion } from "./physical-contact";
 import { materialRules, prepareMaterials, completeMaterials, collectDetached, type MaterialStep } from "./material-reach";
+import { applyChosenRepair, chosenRepairInputs } from "./chosen-repair";
 import { applyUnshackle, unshackleTool } from "./unshackle";
 import { currentRules, personalMaterial, physicalRisk, characterCapabilities, investigateSound, looseMaterial } from "./world-rules";
 import { expandArchive, type JournalArchive } from "./save-archive";
@@ -34,7 +35,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo", "thud", "overseer"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; operatedAt?: number; position?: Point };
-export type Effect = { kind: "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -68,7 +69,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -268,6 +269,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
     validateHeartEffect(next,e,proposal);
     validateLivingEffect(next, e);
     if (e.kind === "unshackle") unshackleTool(next, e);
+    if (e.kind === "fit-repair") chosenRepairInputs(next, e);
     if (currentRules(next)) { const minimum = physicalRisk(next, [e]); if (minimum === "bold" && proposal.risk !== "bold" || minimum === "uncertain" && proposal.risk === "safe") throw new Error(minimum === "bold" ? (e.kind === "unshackle" ? "Forcing Milo’s chain with the chosen tool needs a bold attempt, even if you also carry the key." : "Opening Milo’s chain without the key needs a bold attempt with a suitable tool.") : "Moving burning material is risky. Extinguish it first, or allow for the danger."); }
     const placement = e.kind === "place" ? preparePlacement(next, e, preparations, changes, requestedPlayer) : undefined;
     prepareMaterials(next, e, proposal, preparations, changes);
@@ -280,6 +282,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
       changes.push(`You ${CONTACT_GESTURES[e.name as keyof typeof CONTACT_GESTURES]} ${get(e.target).name}.`);
       continue;
     }
+    if (applyChosenRepair(next, e, proposal, changes)) { afterLivingEffect(prior, next, e, changes); continue; }
     if (applyUnshackle(next, e, changes)) { afterLivingEffect(prior, next, e, changes); continue; }
     if (applyItemAgreement(next, e, proposal, changes)) continue;
     if (applyDeepEffect(next,e,proposal,changes)) { afterLivingEffect(prior,next,e,changes); continue; }
