@@ -5,6 +5,7 @@ import { WaterJugArtwork } from "../item-art";
 import type { Thing, World } from "./engine";
 import { displayPropShape } from "./prop-shape";
 import {heartProp,HeartPropArt} from './heart-prop-art';
+import {hasLockedChain} from './restraint-description';
 
 /** Material-based silhouettes: no claim that an arbitrary AI name has bespoke artwork. */
 export function LoosePropArt({ thing: t, world }: { thing: Thing; world?: Pick<World,"living"|"attachments"> }) {
@@ -75,9 +76,22 @@ function DeepPropArt({thing:t,id}:{thing:Thing;id:string}) {
   </svg>;
 }
 
-export function ConditionArt({ thing: t, covered = false }: { thing: Thing; covered?: boolean }) {
-  return <svg viewBox="0 0 100 100" className="condition-art" aria-hidden="true" data-condition-art={t.tags.filter(tag => ["bound", "wet", "quiet", "broken", "disguised", "distracted", "friendly"].includes(tag)).join(" ")}>
-    {t.tags.includes("bound") && <g fill="none" stroke="#baa476" strokeWidth="3"><path d="M20 59q30 20 60 0M19 64q31 20 62 0M22 70q29 20 56 0" /><path d="m47 63 10 13-10 8-7-12Z" /></g>}
+export function ConditionArt({ thing: t, world, covered = false }: { thing: Thing; world?: Pick<World, "living">; covered?: boolean }) {
+  const chained = hasLockedChain(world ?? {}, t);
+  return <svg viewBox="0 0 100 100" className="condition-art" aria-hidden="true" data-restraint-art={t.tags.includes("bound") ? chained ? "locked-chain" : "rope" : undefined} data-condition-art={t.tags.filter(tag => ["bound", "wet", "quiet", "broken", "disguised", "distracted", "friendly"].includes(tag)).join(" ")}>
+    {chained ? <g strokeLinecap="round" strokeLinejoin="round">
+      <path d="M26 57q24 20 49 0" fill="none" stroke="#171d1b" strokeWidth="7" />
+      {[{x:29,y:59,a:26},{x:39,y:64,a:14},{x:50,y:67,a:0},{x:61,y:64,a:-14},{x:71,y:59,a:-26}].map(({x,y,a}) =>
+        <g key={x} transform={`rotate(${a} ${x} ${y})`} fill="none">
+          <ellipse cx={x} cy={y} rx="7" ry="3.5" stroke="#303935" strokeWidth="4" />
+          <ellipse cx={x} cy={y-0.5} rx="7" ry="3.5" stroke="#b2b4a2" strokeWidth="1.8" />
+        </g>)}
+      <path d="M44 70v-6a6 6 0 0 1 12 0v6" fill="none" stroke="#18201b" strokeWidth="6" />
+      <path d="M44 70v-6a6 6 0 0 1 12 0v6" fill="none" stroke="#c4c3a8" strokeWidth="3" />
+      <rect x="40" y="68" width="20" height="17" rx="3" fill="#6b705d" stroke="#1c2620" strokeWidth="2.5" />
+      <path d="M43 71h14" stroke="#d2cba4" strokeWidth="2" />
+      <circle cx="50" cy="76" r="2.5" fill="#152019" /><path d="M50 77v4" stroke="#152019" strokeWidth="2.5" />
+    </g> : t.tags.includes("bound") && <g fill="none" stroke="#baa476" strokeWidth="3"><path d="M20 59q30 20 60 0M19 64q31 20 62 0M22 70q29 20 56 0" /><path d="m47 63 10 13-10 8-7-12Z" /></g>}
     {(t.kind === "object" && t.tags.includes("quiet") || covered) && <path d="M16 48q33 14 68 0l6 34q-35 16-79 0Z" fill="#665d42dc" stroke="#ac9970" strokeWidth="2" />}
     {t.tags.includes("disguised") && <path d="M25 30q25-25 50 0l4 15-57 1Z" fill="#524632" stroke="#b49b6f" strokeWidth="2" />}
     {t.tags.includes("wet") && <g fill="#a8d6dd" stroke="#437986" strokeWidth="1">{[20,48,77].map((x,i)=><path key={x} d={`M${x} ${35+i*12}q-10 16 0 16t0-16Z`} />)}</g>}
