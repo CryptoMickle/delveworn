@@ -1,0 +1,52 @@
+[
+  {
+    "text": "Untie Milo and keep the rope.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Untie Milo and recover the rope.",
+      "assumption": "The rope is the actual restraint around Milo and you can reach him.",
+      "reason": "You loosen the knot and keep the rope.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "detach",
+          "target": "rope",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "text": "Tilly, how did I just free Milo this time, and where is the material now?",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You ask how Milo was freed and where the rope is now.",
+      "assumption": "Milo was released by untying the rope restraint.",
+      "reason": "The rope is in your satchel.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "reflect",
+          "target": "player",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "You untied the rope from Milo. The coil is now in your satchel."
+        }
+      ]
+    }
+  }
+]

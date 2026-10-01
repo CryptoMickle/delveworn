@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {newLivingSave,restoreSave,checkProposal,resolve,type World} from "../app/living-dungeon/journey/engine";
+import {newLivingSave,restoreSave,checkProposal,resolve,validProposal,type World} from "../app/living-dungeon/journey/engine";
+import live from "./fixtures/rope-release-live.json";
 import {groundedRelease} from "../app/living-dungeon/journey/release-interpretation";
 import {handleJourney,journeyAiInternals} from "../app/living-dungeon/journey/ai.server";
 import {readJourney} from "../app/living-dungeon/journey/journal-memory";
@@ -72,10 +73,31 @@ test("a fresh AI release is grounded without a paid repair and its context descr
   const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
     calls++;const body=JSON.parse(String(init?.body)),context=JSON.parse(body.input[0].content[0].text).world;
     assert.match(body.instructions,/use detach with the MATERIAL id/);
+    assert.match(body.instructions,/An actual rope restraint instead uses detach/);
+    assert.ok(!body.instructions.includes("Releasing Milo without the key requires"));
     assert.match(context.things.find((t:{id:string})=>t.id==="milo").description,/does not need the Iron key/);
     return Response.json({status:"completed",output_text:JSON.stringify(freePerson())});
   }});
   const reply=await response.json();assert.equal(reply.source,"ai");assert.equal(reply.proposal.status,"ready");
   assert.equal(reply.proposal.effects[0].kind,"detach");assert.equal(reply.proposal.effects[0].target,"rope");
   assert.equal(calls,1);assert.equal(checkProposal(restoreSave(save)!,reply.proposal).ok,true);
+});
+
+test("the actual AI release and its later recollection replay without an extra turn or invented resources",()=>{
+  let save=ropeBoundSave();const before=restoreSave(save)!,source=JSON.stringify(save);
+  for(const reply of live) {
+    assert.ok(validProposal(reply.proposal));
+    save=expandedStep(save,reply.proposal);
+  }
+  const after=restoreSave(save)!;
+  assert.equal(after.turn,before.turn+1);
+  assert.equal(after.things.find(t=>t.id==="key")!.place,"gary");
+  assert.equal(after.things.find(t=>t.id==="rope")!.place,"player");
+  assert.equal(after.things.filter(t=>t.id==="rope").length,1);
+  assert.ok(!after.things.find(t=>t.id==="milo")!.tags.includes("bound"));
+  const memory=readJourney(save)!.memory;
+  assert.match(memory.events.filter(e=>e.kind==="rescue").at(-1)!.text,/untying Coil of rope/);
+  assert.match(memory.words.at(-1)!.text,/coil is now in your satchel/);
+  assert.notEqual(JSON.stringify(save),source);
+  assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(compactSave(save)))),after);
 });
