@@ -35,7 +35,11 @@ export function currentGoal(w: World): string {
       : 'The lift can move. Open its exit before choosing the surface, the Broken Foundry or the Overseer’s Office.';
     return `The lift can move${worksPowered(w)?' with water power':' by its manual winch'}. ${here(w).find(t=>t.id==='lift-exit')?.tags.includes('open') ? 'Its exit is open; you can head to the surface.' : 'Open the lift exit when you are ready.'}`;
   }
-  if(heartJourney(w)&&w.room===9)return forgeReady(w)?'The cooled forge works. Use any remaining loose materials, reuse what you made, or explore the Heart.':foundryCooled(w)?'The fittings are cooled. Patch the forge with a loose metal part and a carried tool, or take another approach.':'Cool and repair the forge, explore another use for the materials, or continue without crafting.';
+  if(heartJourney(w)&&w.room===9){
+    if(forgeReady(w))return 'The cooled forge works. Use any remaining loose materials, reuse what you made, or explore the Heart.';
+    if(!w.things.find(t=>t.id==='foundry-forge')?.tags.includes('broken'))return 'The forge is repaired, but it needs cooling. Restore water power or pour water into the basin, or continue without crafting.';
+    return foundryCooled(w)?'The fittings are cooled. Patch the forge with a loose metal part and a carried tool, or take another approach.':'Cool and repair the forge, explore another use for the materials, or continue without crafting.';
+  }
   if(heartJourney(w)&&w.room===10)return sealAuthority(w)?'The actual control seal gives you authority at the Heart. Decide what to ask of it.':`${chapterItemLocation(w,'control-seal','The control seal')} An intact seal must be carried or fitted to the working register to grant control. Other routes remain possible.`;
   if(heartJourney(w)&&w.room===11){
     const routes=escapeRoutesOpen(w)?'Emergency escape routes are open.':'Emergency escape routes are closed.';

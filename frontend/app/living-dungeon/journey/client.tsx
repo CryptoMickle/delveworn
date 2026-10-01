@@ -5,6 +5,7 @@ import { alcoveSupplies } from "./alcove-supplies";
 import { activeCompany, canFollow, following, companyProposal } from "./milo-company";
 import { reportRules, reportDescription, reportIntroduction, reportStatus } from "./report-delivery";
 import {chapterDescription,chapterRoomStory} from './chapter-description';
+import {chapterStartingIdeas} from './chapter-ideas';
 import { canMiloFetch, canMiloHold, helperProposal, holdProposal } from "./milo-help";
 import { connectedThings } from "./scene-details";
 import { JourneyGuidance, practiceHint } from "./guidance";
@@ -336,6 +337,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const room = roomDefinition(world.room);
   const story = chapterRoomStory(world) ?? (deeperJourney(world) && world.room===3 ? DEEP_ECHO_STORY : room.story);
   const available = here(world);
+  const startingIdeas = chapterStartingIdeas(world) ?? [room.example, ...(world.room === 0 ? exampleWords : [])].filter(line => !line.startsWith("Soak") || available.some(t => (t.water ?? 0) > 0) && available.some(t => t.id === "cloth"));
   const ideaReference = failedIdea ? failedIdea.context.selected : selected;
   const clarificationReference = available.find(t => t.id === conversation.turns.at(-1)?.selected);
   const connections = roomConnections(world).map(connection => ({...connection, feedback: travelFeedback(world, connection.destination)}));
@@ -372,10 +374,10 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
 
               {dictation.error && <p role="alert" className={styles.notice}>{dictation.error}</p>}{dictation.canRetry && <button onClick={dictation.retry} disabled={dictation.retryIn > 0}>{dictation.retryIn ? `Retry in ${dictation.retryIn}s` : "Retry sending recording"}</button>}
               {extraDictation && <div className={styles.notice}><p>Your draft is full. Your new dictation is kept here so you can choose what to use:</p><p>{extraDictation}</p><button onClick={() => { edit(extraDictation); setExtraDictation(""); }}>Replace draft with dictation</button><button onClick={() => setExtraDictation("")}>Keep original draft</button></div>}
-            </div>{ideaReference && available.some(t => t.id === ideaReference) && <p className={styles.reference}>About {available.find(t => t.id === ideaReference)!.name} <button onClick={() => { setFailedIdea(null); setSelected(null); }} aria-label="Clear selected reference">×</button></p>}<textarea id="journey-words" value={words} maxLength={1000} onChange={e => edit(e.target.value)} placeholder={room.example} rows={mobile ? 3 : 5} disabled={dictation.active || conflict || world.turn >= turnLimit(world)} /><p className={styles.small}>“Try this” sends your action to Tilly and carries it out. She asks if something is unclear.</p><details className={styles.privacy}><summary>What is sent and saved?</summary><p>Your words, room, carried belongings and earlier outcomes go to OpenAI when you ask. Interpretations, outcomes and dialogue are saved on this device and inform the next answer. Raw audio is not stored in the game.</p></details>
+            </div>{ideaReference && available.some(t => t.id === ideaReference) && <p className={styles.reference}>About {available.find(t => t.id === ideaReference)!.name} <button onClick={() => { setFailedIdea(null); setSelected(null); }} aria-label="Clear selected reference">×</button></p>}<textarea id="journey-words" value={words} maxLength={1000} onChange={e => edit(e.target.value)} placeholder={startingIdeas[0]} rows={mobile ? 3 : 5} disabled={dictation.active || conflict || world.turn >= turnLimit(world)} /><p className={styles.small}>“Try this” sends your action to Tilly and carries it out. She asks if something is unclear.</p><details className={styles.privacy}><summary>What is sent and saved?</summary><p>Your words, room, carried belongings and earlier outcomes go to OpenAI when you ask. Interpretations, outcomes and dialogue are saved on this device and inform the next answer. Raw audio is not stored in the game.</p></details>
             {busy ? <><p role="status">Tilly is considering your idea…</p><button onClick={() => stop()}>Stop waiting</button></> : <button className={styles.primary} disabled={dictation.active || !words.trim() || conflict || world.turn >= turnLimit(world)} onClick={() => void ask()}>Try this</button>}
             {world.turn >= turnLimit(world) && <p>This expedition has reached 120 attempts. Start again to explore another approach.</p>}
-            <details className={styles.examples}><summary>Need a starting idea?</summary><p>These fill the box. Edit them or write something entirely different.</p>{[room.example, ...(world.room === 0 ? exampleWords : [])].filter(line => !line.startsWith("Soak") || available.some(t => (t.water ?? 0) > 0) && available.some(t => t.id === "cloth")).map(line => <button key={line} disabled={dictation.active} onClick={() => edit(line)}>{line}</button>)}</details></>}
+            <details className={styles.examples}><summary>Need a starting idea?</summary><p>These fill the box. Edit them or write something entirely different.</p>{startingIdeas.map(line => <button key={line} disabled={dictation.active} onClick={() => { edit(line); if(mobile) requestAnimationFrame(() => document.getElementById("journey-words")?.scrollIntoView({block:"center"})); }}>{line}</button>)}</details></>}
           {message && <p role="status" className={styles.notice}>{message}</p>}
 
         </div></>;
