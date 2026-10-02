@@ -1,0 +1,20 @@
+import {test,expect} from '@playwright/test';
+import {legacyMiloWaitSave} from '../fixtures/milo-wait';
+import {EXPEDITION_SAVE_KEY} from '../../app/living-dungeon/journey/side-trip';
+import {SAVE_KEY,restoreSave,departureProposal} from '../../app/living-dungeon/journey/engine';
+import {roomLayout} from '../../app/living-dungeon/journey/scene-layout';
+import {compose,finishAction,closePanel,travelTo} from './journey-navigation';
+for(const input of ['request','button'] as const)test(`old waiting save can leave via ${input} without a new wait order or extra turn`,async({page},info)=>{
+ test.setTimeout(120000);const save=legacyMiloWaitSave(),raw=JSON.stringify(save),before=restoreSave(save)!,spot=roomLayout(before).pointFor('milo');let calls=0;const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(({key,raw,main})=>{if(!localStorage.getItem(key))localStorage.setItem(key,raw);localStorage.setItem(main,'unrelated-journey-untouched');},{key:EXPEDITION_SAVE_KEY,raw,main:SAVE_KEY});
+ await page.route('**/api/living-dungeon/journey',async route=>{calls++;const b=route.request().postDataJSON(),w=restoreSave(b.save)!;expect(b.save.miloWaitEntries).toBe(save.entries.length);expect(w.miloWaiting?.room).toBe(1);await route.fulfill({json:{source:'ai',runId:w.runId,revision:w.turn,requestId:b.requestId,proposal:departureProposal(w,2)}});});
+ await page.goto('/living-dungeon/adventure');const room=page.getByRole('group',{name:/^Room floor/}),milo=room.locator('[data-person-id="milo"]');await expect(milo).toBeVisible();await expect(page.getByLabel("Milo's company")).toContainText('Milo is waiting here.');await expect(page.getByLabel('Room conditions')).not.toContainText('Call Milo back');expect(await page.evaluate(key=>localStorage.getItem(key),EXPEDITION_SAVE_KEY)).toBe(raw);
+ if(input==='request')await compose(page,'go back to witness');else await travelTo(page,'Go to The Listening Archive');
+ await finishAction(page);await closePanel(page);await expect(room.getByRole('button',{name:'Inspect Miss Morgue (Witness)',exact:true})).toBeVisible();await expect(milo).toHaveCount(0);await expect(page.getByLabel("Milo's company")).toContainText('waiting in Kevin');
+ let value=await page.evaluate(key=>localStorage.getItem(key),EXPEDITION_SAVE_KEY),next=JSON.parse(value!);expect(next.entries.slice(0,save.entries.length)).toEqual(save.entries);expect(next.entries.length).toBe(save.entries.length+1);expect(restoreSave(next)!.turn).toBe(before.turn+1);
+ await page.reload();await expect(milo).toHaveCount(0);await expect(page.getByLabel("Milo's company")).toContainText('waiting in Kevin');expect(await page.evaluate(key=>localStorage.getItem(key),EXPEDITION_SAVE_KEY)).toBe(value);
+ await travelTo(page,'Return to Kevin’s Stores');await finishAction(page);await closePanel(page);await expect(milo).toBeVisible();value=await page.evaluate(key=>localStorage.getItem(key),EXPEDITION_SAVE_KEY);next=JSON.parse(value!);expect(roomLayout(restoreSave(next)!).pointFor('milo')).toEqual(spot);
+ await room.evaluate(async node=>{const bg=getComputedStyle(node).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];await Promise.all([...new Set([...Array.from(node.querySelectorAll<SVGImageElement>('image'),i=>i.href.baseVal),...(bg?[bg]:[])])].map(async src=>{const image=new Image();image.src=src;await image.decode();}));await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));});
+ if(input==='button')await page.screenshot({path:info.outputPath('old-wait-now-independent.png')});
+ expect(calls).toBe(input==='request'?1:0);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe('unrelated-journey-untouched');expect(errors).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});

@@ -1,11 +1,22 @@
 import type { Proposal, World } from "./engine";
 import type { Point } from "./navigation";
 import { roomDefinition } from "./rooms";
+import { roomLayout } from "./scene-layout";
 
 export type MiloWaiting = { room: number; point: Point };
 export const travelsAlone = (w: World) => !!(w.miloHome || w.miloWaiting);
 export const miloIsPresent = (w: World) => w.things.some(t => t.id === "milo" && (t.room === "party" || t.room === w.room));
 export const waitingMessage = (w: World, nameRoom = false) => `Milo is waiting ${!nameRoom && !w.won && w.miloWaiting?.room === w.room ? "here" : `in ${roomDefinition(w.miloWaiting!.room).name}`}.`;
+
+/** Adopt an existing waiting order only at a recorded replay boundary. No turn,
+ * new instruction or movement is introduced; the earlier journal stays exact. */
+export const hasLegacyWait = (w: World) => (w.living?.rules ?? 0) >= 9 && !w.won && !w.miloHome && !w.miloWaiting && w.company?.status === "waiting" && w.company.room === w.room && miloIsPresent(w);
+export function adoptLegacyWait(w: World) {
+  if (!hasLegacyWait(w)) throw new Error("There is no waiting instruction to continue here.");
+  w.miloWaiting = {room:w.room,point:{...roomLayout(w).pointFor("milo")}};
+  w.company!.message = "Milo is waiting here. You can explore other rooms and return for him.";
+  syncWaitingMilo(w);
+}
 
 /** New wait-here orders own this state. Historical stay orders replay unchanged. */
 export function syncWaitingMilo(w: World) {
