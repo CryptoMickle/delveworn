@@ -1,0 +1,25 @@
+{
+  "text": "rearm gary",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Help the friendly, disarmed Gary ready his own gear again.",
+    "assumption": "Gary is close enough and willing to accept the help.",
+    "reason": "Gary regains his normal ability to fight, but remains injured.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "rearm",
+        "target": "gary",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  }
+}

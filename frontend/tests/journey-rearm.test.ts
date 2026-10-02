@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkProposal, resolve, restoreSave, newSave, aiContext, type World, type Proposal } from "../app/living-dungeon/journey/engine";
+import { checkProposal, resolve, restoreSave, newSave, aiContext, type World, type Proposal, validProposal } from "../app/living-dungeon/journey/engine";
 import { vitality, combatProposal, opponents } from "../app/living-dungeon/journey/combat";
 import { contactRoute } from "../app/living-dungeon/journey/physical-contact";
 import { roomLayout } from "../app/living-dungeon/journey/scene-layout";
@@ -12,6 +12,7 @@ import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey
 import { rearmSave, rearmGary, rearmConversation } from "./fixtures/rearm";
 import { placementStep } from "./fixtures/object-placement";
 import { effect, proposal } from "./fixtures/journey";
+import live from "./fixtures/rearm-live.json";
 const world = () => restoreSave(rearmSave())!;
 
 test("rearming friendly Gary costs one turn, approaches, restores strength and keeps wounds, belongings and allegiance", () => {
@@ -104,4 +105,15 @@ test("the AI route advertises rearm and accepts the exact short request despite 
     }) as typeof fetch,
   });
   const reply=await response.json();assert.equal(reply.source,"ai");assert.deepEqual(reply.proposal as Proposal,rearmGary);assert.equal(calls,1);assert.equal(JSON.stringify(save),raw);
+});
+
+
+test("the captured real AI rearm reply resolves and reloads with original wounds and friendship",()=>{
+  const save=rearmSave(),before=restoreSave(save)!;assert.ok(validProposal(live.proposal));
+  const p=live.proposal;assert.ok(checkProposal(before,p).ok);
+  const updated=placementStep(save,p),after=restoreSave(updated)!;
+  assert.ok(!after.combat!.disarmed.includes("gary"));assert.equal(after.turn,before.turn+1);
+  assert.deepEqual(after.combat!.health,before.combat!.health);assert.deepEqual(after.things,before.things);
+  assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(updated))),after);
+  assert.ok(readJourney(updated)!.memory.events.some(e=>e.key==="rearmed:gary"));
 });

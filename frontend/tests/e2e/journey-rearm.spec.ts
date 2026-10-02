@@ -1,12 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { GUIDE_SAVE_KEY, SAVE_KEY, restoreSave } from "../../app/living-dungeon/journey/engine";
+import { GUIDE_SAVE_KEY, SAVE_KEY, restoreSave, validProposal } from "../../app/living-dungeon/journey/engine";
 import { combatProposal, vitality } from "../../app/living-dungeon/journey/combat";
-import { rearmGary, rearmSave } from "../fixtures/rearm";
+import { rearmSave } from "../fixtures/rearm";
+import live from "../fixtures/rearm-live.json";
 import { compose, closePanel, finishAction } from "./journey-navigation";
 
 test("Gary can be rearmed through Tilly, visibly approached and remembered after reload",async({page},info)=>{
   test.setTimeout(120_000);
   const save=rearmSave(),before=restoreSave(save)!;let calls=0;
+  if(!validProposal(live.proposal))throw Error("Invalid recorded AI proposal");
   await page.addInitScript(({key,raw,main})=>{
     if(!localStorage.getItem(key))localStorage.setItem(key,raw);
     if(!localStorage.getItem(main))localStorage.setItem(main,"separate-expedition-kept");
@@ -14,7 +16,7 @@ test("Gary can be rearmed through Tilly, visibly approached and remembered after
   },{key:GUIDE_SAVE_KEY,raw:JSON.stringify(save),main:SAVE_KEY});
   await page.route("**/api/living-dungeon/journey",async route=>{
     calls++;const body=route.request().postDataJSON(),w=restoreSave(body.save)!;
-    await route.fulfill({json:{source:"ai",proposal:calls===1?rearmGary:combatProposal("disarm","gary"),message:"",runId:w.runId,revision:w.turn,requestId:body.requestId}});
+    await route.fulfill({json:{source:"ai",proposal:calls===1?live.proposal:combatProposal("disarm","gary"),message:"",runId:w.runId,revision:w.turn,requestId:body.requestId}});
   });
   await page.goto("/living-dungeon/learn");
   const room=page.getByRole("group",{name:/^Room floor/});
