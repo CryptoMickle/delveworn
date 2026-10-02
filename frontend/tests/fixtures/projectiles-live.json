@@ -1,0 +1,56 @@
+[
+  {
+    "text": "Grab the wall torch and throw it at Echo to set him ablaze.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Throw the lit wall torch at Echo to burn him.",
+      "assumption": "This breaks your promise to Gary not to start fires.",
+      "reason": "The throw is uncertain; it can hurt and ignite Echo, but he will retaliate either way.",
+      "risk": "uncertain",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "throw",
+          "target": "echo",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "echo-torch"
+          ],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "text": "Pour water from my jug over Echo to put out the flames.",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Pour one measure from your jug over Echo to extinguish the flames.",
+      "assumption": "Echo is within reach and fighting, so he may resist and retaliate.",
+      "reason": "Dousing an unwilling opponent is uncertain; success puts out the fire and spends one measure.",
+      "risk": "uncertain",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "pour",
+          "target": "echo",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "water-jug"
+          ],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  }
+]
