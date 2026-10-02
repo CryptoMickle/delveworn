@@ -91,7 +91,7 @@ export function interruptHelper(w: World, e: Effect, changes: string[]) {
 }
 export function applyHelper(w: World, e: Effect, p: Proposal, changes: string[]): boolean {
   if (e.kind !== "help") return false;
-  if (!local(w,"milo")) throw new Error("Milo is not here. He cannot help from home.");
+  if (!local(w,"milo")) throw new Error("Milo is not here. Return to him before asking for help.");
   if (!helperRules(w)) throw new Error("Milo's errands need a current journey.");
   if (e.target !== "milo" || p.risk !== "safe" || p.agreements.length || !["bring", "hold", "cancel"].includes(e.name)) throw new Error("Ask Milo to fetch an item, hold a gate, or stop his task, as a safe request.");
   if (e.name === "cancel") {

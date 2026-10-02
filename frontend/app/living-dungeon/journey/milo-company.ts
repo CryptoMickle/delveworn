@@ -1,5 +1,6 @@
 /** Voluntary company is opt-in. Old journals without these orders keep their
  * exact behaviour; following never advances errands, reports or room time. */
+import { miloIsPresent, rejoinMilo } from "./milo-wait";
 import type { Effect, Proposal, World } from "./engine";
 import type { RoomBeat } from "./room-events";
 import { activeHelper, cancelHelper } from "./milo-help";
@@ -16,12 +17,13 @@ export type CompanyPosition = { point: Point; blocked: boolean };
 export const companyRules = (w: World) => (w.living?.rules ?? 0) >= 9;
 export const activeCompany = (w: World) => !!w.company && w.company.status !== "ended";
 export const following = (w: World) => w.company?.status === "following" || w.company?.status === "blocked";
-export const canFollow = (w: World) => companyRules(w) && !w.miloHome && !w.won && characterCapabilities(w,"milo").canMove && characterCapabilities(w,"player").canMove && !opponents(w).length;
+export const canFollow = (w: World) => companyRules(w) && miloIsPresent(w) && !w.miloHome && !w.won && characterCapabilities(w,"milo").canMove && characterCapabilities(w,"player").canMove && !opponents(w).length;
 const followingMessage = "Milo is following you. Walking together costs no turn.";
 const blockedMessage = "Milo cannot reach you. He waits here until you clear a path or come closer.";
 
 function end(w: World, message: string, changes: string[]) {
   if (!activeCompany(w)) return;
+  rejoinMilo(w);
   w.company!.status = "ended"; w.company!.message = message; changes.push(message);
 }
 export function interruptCompany(w: World, e: Effect, changes: string[]) {
@@ -30,12 +32,22 @@ export function interruptCompany(w: World, e: Effect, changes: string[]) {
   else if (e.kind === "move" && e.target === "milo") end(w,"Milo ends his previous instruction and goes where you asked.",changes);
 }
 export function applyCompany(w: World, e: Effect, p: Proposal, changes: string[]): boolean {
-  if (e.kind !== "help" || !["follow","stay"].includes(e.name) && !(e.name === "cancel" && activeCompany(w) && !activeHelper(w))) return false;
+  if (e.kind !== "help" || !["follow","stay","wait-here"].includes(e.name) && !(e.name === "cancel" && activeCompany(w) && !activeHelper(w))) return false;
   if (!companyRules(w) || e.target !== "milo" || p.risk !== "safe" || p.agreements.length || e.materials.length) throw new Error("Ask Milo to follow you or wait here as a safe request, without materials.");
+  if (!miloIsPresent(w)) throw new Error("Return to Milo before changing his instructions. He cannot hear you from another room.");
+  if (e.name === "cancel" && w.miloWaiting) { end(w,"Milo rejoins your travelling party.",changes); return true; }
   if (e.name === "cancel") { end(w,"Milo stops following and stays where he is. He is still part of your travelling party.",changes); return true; }
   if (!canFollow(w)) throw new Error("Free Milo and yourself, and end any fight before asking him to follow or wait.");
   if (e.name === "follow" && w.company?.status === "following" || e.name === "stay" && w.company?.status === "waiting") throw new Error(e.name === "follow" ? "Milo is already following you." : "Milo is already waiting here.");
+  if (e.name === "wait-here" && w.miloWaiting) throw new Error("Milo is already waiting here. You can leave and return for him.");
+  if (e.name !== "wait-here") rejoinMilo(w);
   cancelHelper(w,"Milo stops his errand to follow your new instruction.",changes);
+  if (e.name === "wait-here") {
+    w.miloWaiting = {room:w.room,point:{...roomLayout(w).pointFor("milo")}};
+    for (const t of w.things.filter(t=>t.id==="milo" || t.kind==="object"&&t.place==="milo")) t.room=w.room;
+    w.company={status:"waiting",room:w.room,started:w.turn+1,message:"Milo is waiting here. You can explore other rooms and return for him."};
+    changes.push(w.company.message); return true;
+  }
   w.company = { status:e.name === "follow" ? "following" : "waiting", room:w.room, started:w.turn+1, message:e.name === "follow" ? followingMessage : "Milo is waiting here. Ask him to follow before leaving this room together." };
   changes.push(w.company.message); return true;
 }
@@ -58,7 +70,7 @@ export function applyCompanyPosition(w: World, position: CompanyPosition) {
 
 /** Keep company after an action too, with an explicit, playable approach. */
 export function advanceCompany(w: World, changes: string[]): RoomBeat[] {
-  if (!activeCompany(w)) return [];
+  if (!activeCompany(w) || w.miloWaiting) return [];
   if (!canFollow(w)) { end(w,w.won ? "Milo leaves with you; your following agreement is complete." : "Milo stops following or waiting because the party can no longer move safely. Ask him again when it is safe.",changes); return []; }
   if (w.company!.room !== w.room) { w.company!.room=w.room;changes.push("Milo comes through with you and keeps following in this room."); }
   if (!following(w)) return [];
@@ -71,6 +83,7 @@ export function advanceCompany(w: World, changes: string[]): RoomBeat[] {
   return beats;
 }
 export function checkCompanyTravel(w: World) {
+  if (w.miloWaiting) return;
   if (w.company?.status === "waiting") throw new Error("Milo is waiting here. Ask him to follow before leaving this room together.");
   if (following(w) && contactRoute(w,"milo","player") === null) throw new Error("Milo cannot reach you to leave together. Clear a path or come closer.");
 }

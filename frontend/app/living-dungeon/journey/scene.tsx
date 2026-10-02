@@ -1,4 +1,5 @@
 "use client";
+import { miloIsPresent, waitingMessage } from "./milo-wait";
 import { characterName } from "../character-identity";
 import { isMountedTorch, isWallTorch } from "./rooms";
 import { useEffect, useImperativeHandle, useId, useRef, useState, type ReactNode, type RefObject } from "react";
@@ -247,7 +248,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
       <p role="status"><b>Milo:</b> {helperStatus(world)}</p>
       {onHelperAction && activeHelper(resolvedWorld) && <div><button disabled={helperDisabled} onClick={() => onHelperAction("cancel")}>Stop Milo</button><button disabled={helperDisabled} title="Take a turn while Milo continues his errand" onClick={() => onHelperAction("wait")}>{activeHold(world) && world.helper!.phase === "holding" ? "Wait a turn" : "Wait for Milo"}</button></div>}
     </section>}
-    {activeCompany(world) && <div className={styles.companyStatus} aria-label="Milo's company"><span role="status">{world.company!.status === "waiting" ? "Milo waits here. Call him before leaving." : world.company!.status === "blocked" ? "Milo’s path is blocked. Come closer or clear the way." : "Milo is following you."}</span>{onHelperAction && activeCompany(resolvedWorld) && <button disabled={helperDisabled} aria-label={following(resolvedWorld) ? "Milo, wait here" : "Milo, follow me"} onClick={()=>onHelperAction(following(resolvedWorld) ? "stay" : "follow")}>{following(resolvedWorld) ? "Wait here" : "Follow me"}</button>}</div>}
+    {activeCompany(world) && <div className={styles.companyStatus} aria-label="Milo's company"><span role="status">{world.miloWaiting ? waitingMessage(world) : world.company!.status === "waiting" ? "Milo waits here. Call him before leaving." : world.company!.status === "blocked" ? "Milo’s path is blocked. Come closer or clear the way." : "Milo is following you."}</span>{onHelperAction && miloIsPresent(resolvedWorld) && activeCompany(resolvedWorld) && <button disabled={helperDisabled} aria-label={following(resolvedWorld) ? "Milo, wait here" : "Milo, follow me"} onClick={()=>onHelperAction(following(resolvedWorld) ? "stay" : "follow")}>{following(resolvedWorld) ? "Wait here" : "Follow me"}</button>}</div>}
     <div className={styles.roomTools}>
     {onWalk && !visibleMoment && <div className={styles.walkStatus} aria-live="polite">{walkingDisabled ? world.won ? "Your journey is complete." : "Walking is unavailable right now." : walkHint || "Tap clear floor to walk · no turn spent."}</div>}
       <RoomMaterials world={world} onSelect={onSelect} />

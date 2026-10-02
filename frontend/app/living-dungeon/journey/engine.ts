@@ -1,3 +1,4 @@
+import { travelsAlone, miloIsPresent, syncWaitingMilo, waitingMessage, type MiloWaiting } from "./milo-wait";
 import { applyMiloHome, miloHomeContext, miloIsHere, type MiloHome } from "./milo-home";
 import { characterName } from "../character-identity";
 import { operationTag, validateOperation, applyOperation, operationContext } from "./npc-operation";
@@ -55,7 +56,7 @@ export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions }
 export type Save = { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15; scenario?: JourneyScenario; origin?: Save; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
-export type World = { miloHome?: MiloHome; scenario?: JourneyScenario; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
+export type World = { miloWaiting?: MiloWaiting; miloHome?: MiloHome; scenario?: JourneyScenario; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -275,7 +276,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
       followPromises(next, tag, changes); afterLivingEffect(prior, next, tag, changes); afterDeepEffect(prior, next, tag, changes); afterHeartEffect(prior, next, tag, changes);
       continue;
     }
-    if (next.miloHome && e.place === "milo" && (e.kind === "move" || isConstruction(e))) throw new Error("Milo is at home. Keep the item yourself or leave it here; you cannot hand it to him remotely.");
+    if (!miloIsPresent(next) && e.place === "milo" && (e.kind === "move" || isConstruction(e))) throw new Error("Milo is not here. Keep the item yourself or leave it here; you cannot hand it to him remotely.");
     if (applyMiloHome(next, e, proposal, changes, approaches)) continue;
     const detachHeld = activeHold(next) && e.kind === "detach" && e.target === next.helper!.item;
     interruptCompany(next, e, changes);
@@ -457,7 +458,7 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
     result.reportBefore = clone(result.world);
     result.reportBeats = advanceReports(world, result.world, result.changes, courierResponds && (soundResponseRules(world) || result.world.things.find(t => t.id === result.world.lastSound?.source)?.position) ? result.world.lastSound?.source : undefined);
   }
-  if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push(world.miloHome ? "You reach the surface. Milo is already safe at home. Your journey is complete." : heartJourney(world)&&[6,7,9,10].includes(world.room)?"You and Milo take the opened emergency route to the surface. Your choices at the Heart made this route available.":world.room===11&&heartJourney(world)?"You and Milo leave the Heart and reach the surface together. The machinery reflects the choices you actually made.":world.room===8&&deeperJourney(world)?"You and Milo raise the old lift and reach the surface together. Your choices brought you here.":"You and Milo pass Echo and reach the surface together. Your choices brought you here."); }
+  if (result.world.won) { finishPromises(result.world, result.changes); result.changes.push(world.miloWaiting ? `You reach the surface alone. ${waitingMessage(world,true)} You can return to collect him.` : world.miloHome ? "You reach the surface. Milo is already safe at home. Your journey is complete." : heartJourney(world)&&[6,7,9,10].includes(world.room)?"You and Milo take the opened emergency route to the surface. Your choices at the Heart made this route available.":world.room===11&&heartJourney(world)?"You and Milo leave the Heart and reach the surface together. The machinery reflects the choices you actually made.":world.room===8&&deeperJourney(world)?"You and Milo raise the old lift and reach the surface together. Your choices brought you here.":"You and Milo pass Echo and reach the surface together. Your choices brought you here."); }
   maintainLivingLinks(result.world,result.changes);
   livingAfterTurn(world,result.world,p,success,result.changes);
   if (activeHelper(result.world)) {
@@ -467,7 +468,8 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
       followPromises(result.world, transfer, result.changes); afterLivingEffect(result.helperBefore, result.world, transfer, result.changes);
     }
   }
-  if (activeCompany(result.world)) {
+  syncWaitingMilo(result.world);
+  if (activeCompany(result.world) && !result.world.miloWaiting) {
     result.companyBefore = clone(result.world); result.companyBeats = advanceCompany(result.world, result.changes);
   }
   maintainDeepState(world,result.world,result.changes);
@@ -479,7 +481,7 @@ export function checkProposal(world: World, p: Proposal): { ok: boolean; reason:
     if (!validProposal(p) || p.status !== "ready") throw new Error("Tilly needs a clearer attempt first.");
     if (journeyLost(world)) throw new Error("This journey has ended in defeat. Your journal is kept; start a new approach to play again.");
     if (isSurfaceReturn(world, p)) return {ok:true,reason:"",changes:[surfaceReturnText(world)],failureChanges:[],chance:100};
-    if (world.won) throw new Error("Milo is already out. Start another separate attempt to try a different approach.");
+    if (world.won) throw new Error(world.miloWaiting ? "You are at the surface. Return to the dungeon to collect Milo or keep exploring." : "Milo is already out. Start another separate attempt to try a different approach.");
     if (world.turn >= turnLimit(world)) throw new Error("This expedition has reached 120 attempts. Start another journey to continue.");
     const departure=departureParts(world,p);
     if(departure) {
@@ -572,6 +574,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
           // Visual positions, recorded once. Never recalculate old choreography
           // using a later layout, or reinterpret speech as a game effect.
           w.actors = clone(e.scene);
+          syncWaitingMilo(w);
         }
         observeReplay?.(index+(origin ? saveEventCount(origin) : 0), before, e.proposal, result);
       }
@@ -649,9 +652,9 @@ function saveWalkPosition(save: Save, walked: World, target: Point): Save {
 export const binding = (s: Save) => JSON.stringify(s); // Exact local snapshot, not an authentication claim.
 export function newLivingSave(): Save { return { version: 11, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, soundEntries: 0, spacingEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
 export function canReturnFromSurface(world: World): boolean {
-  return world.won && deeperJourney(world) && !journeyLost(world) && roomConnections(world).some(c=>c.destination!==4);
+  return world.won && (deeperJourney(world) || !!world.miloWaiting) && !journeyLost(world) && roomConnections(world).some(c=>c.destination!==4);
 }
-const surfaceReturnText=(world:World)=>`${world.miloHome ? "You returned alone" : "You and Milo returned"} from the surface to ${roomDefinition(world.room).name}. Your earlier escape remains in the journal; health, belongings and consequences are unchanged.`;
+const surfaceReturnText=(world:World)=>`${travelsAlone(world) ? "You returned alone" : "You and Milo returned"} from the surface to ${roomDefinition(world.room).name}. Your earlier escape remains in the journal; health, belongings and consequences are unchanged.`;
 /** Local journey control, not a new ability that Tilly can invent mid-attempt. */
 export function returnFromSurfaceProposal(): Proposal {
   return {status:"ready",garyDecision:"none",agreements:[],understanding:"Return from the surface and keep exploring.",assumption:"Keep the completed escape and every consequence in the journal.",reason:"Reopen the saved exit without spending a turn or resetting anything.",risk:"safe",effects:[{kind:"travel",target:"return-from-surface",tag:"quiet",enabled:false,place:"entry",materials:[],name:"",traits:[],text:""}]};
@@ -711,6 +714,7 @@ export function travelProposal(world: World, destination: number): Proposal {
 export function departureProposal(world:World,destination:number):Proposal {
   const p=travelProposal(world,destination);
   if(world.miloHome) {p.understanding=destination===4?"Leave for the surface. Milo is already safe at home.":`Travel alone to ${roomDefinition(destination).name}.`;p.assumption="Milo stays safely home. Only your carried belongings come with you.";}
+  if(world.miloWaiting) {p.understanding=destination===4?"Leave for the surface alone.":`Travel alone to ${roomDefinition(destination).name}.`;p.assumption=`${waitingMessage(world)} He and his belongings stay behind.`;}
   const connection=roomConnections(world).find(c=>c.destination===destination);
   const door=world.things.find(t=>t.id===connection?.door);
   if(!materialRules(world)||!door||door.tags.includes("open"))return p;
@@ -722,7 +726,7 @@ function travel(world: World, proposal: Proposal): { world: World; changes: stri
   const destination = Number(proposal.effects[0].target);
   const connection=roomConnections(world).find(c=>c.destination===destination);
   if (!Number.isInteger(destination) || String(destination) !== proposal.effects[0].target || !connection) throw new Error("Travel only to the next or previous connected room.");
-  if (miloIsHere(world) && world.things.find(t => t.id === "milo")!.tags.includes("bound")) throw new Error("Free Milo before travelling together.");
+  if (!travelsAlone(world) && miloIsHere(world) && world.things.find(t => t.id === "milo")!.tags.includes("bound")) throw new Error("Free Milo before travelling together.");
   if (world.things.find(t => t.id === "player")!.tags.includes("bound")) throw new Error("Free yourself before travelling.");
   if (connection.door && !world.things.find(t=>t.id===connection.door)?.tags.includes("open")) throw new Error(connection.optional ? "Open the supply hatch before visiting the alcove." : world.room===5 ? "Lift the inside latch before returning to Kevin’s stores." : "Open this room’s onward gate before travelling.");
   if(deeperJourney(world)&&world.room===6&&destination===8&&!worksPassable(world)&&!world.attachments.some(a=>a.target==='works-exit'&&a.mode==='brace'))throw new Error('The water has risen across the works exit. Hold or brace the sluice, or secure a safety line before crossing.');
@@ -735,15 +739,16 @@ function travel(world: World, proposal: Proposal): { world: World; changes: stri
       settle(next, a, key?.place === "gary" && !key.tags.includes("broken") ? "kept" : "broken", changes);
     }
   }
-  const belongings = here(world).filter(t => t.kind === "object" && carried(t));
+  const belongings = here(world).filter(t => t.kind === "object" && carried(t) && (t.place !== "milo" || !travelsAlone(world)));
+  if(world.miloWaiting) changes.push(`${waitingMessage(world)} He and his belongings stay behind.`);
   changes.push(belongings.length ? `You bring: ${belongings.map(t => t.name).join(", ")}.` : "You bring no loose belongings.");
   const left = here(world).filter(t => t.kind === "object" && t.tags.includes("portable") && !carried(t) && !npcHolder(t.place));
   if (left.length) changes.push(`Left in ${roomDefinition(world.room).name}: ${left.map(t => t.name).join(", ")}. ${destination === ROOMS.length ? "They remain behind when you escape." : "You can return for them."}`);
   if (destination === ROOMS.length) { next.won = true; return { world: next, changes }; }
   next.room = destination; next.visited = [...new Set([...next.visited, destination])]; next.lastSound = null;
   delete next.navigation;
-  here(next).filter(t => t.id === "player" || t.id === "milo").forEach(t => { t.place = "entry"; });
-  changes.push(`${world.miloHome ? "You enter" : "You and Milo enter"} ${roomDefinition(destination).name}. ${roomDefinition(destination).goal}`);
+  here(next).filter(t => t.id === "player" || t.id === "milo" && !travelsAlone(world)).forEach(t => { t.place = "entry"; });
+  changes.push(`${travelsAlone(world) ? "You enter" : "You and Milo enter"} ${roomDefinition(destination).name}. ${world.miloWaiting ? currentGoal(next) : roomDefinition(destination).goal}`);
   if (next.agreements.some(a => a.status === "active")) changes.push("Your outstanding promises still apply in this room.");
   if (next.reports.some(r => r.status === "pending")) changes.push("A witness report is still on its way. Travelling does not erase it.");
   return { world: next, changes };
@@ -782,7 +787,7 @@ function sendReports(world: World, changes: string[]) {
 /** Only current-room objects are actionable. Earlier outcomes/obligations remain explicit context. */
 export function aiContext(world: World) {
   const currentIdeas=chapterStartingIdeas(world);
-  return { ...world, miloDeparture:miloHomeContext(world), npcOperations:operationContext(world), ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), deepRules:deepContext(world), heartRules:heartContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, name:characterName(t), description:restraintDescription(world,t) ?? reportDescription(world,t.id) ?? chapterDescription(world,t) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...roomDefinition(world.room), ...(currentIdeas ? {example:currentIdeas[0]} : {}), ...(chapterRoomStory(world) ? {story:chapterRoomStory(world),goal:currentGoal(world)} : {}), ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}), ...(deeperJourney(world) && world.room === 3 ? {story:DEEP_ECHO_STORY} : {}), ...(world.miloHome ? {goal:currentGoal(world)} : {}) }, connections: world.scenario ? { routes: roomConnections(world).map(c=>({...c,name:c.destination===4?"the surface":roomDefinition(c.destination).name})), previous: deeperJourney(world)?null:world.room===5?1:world.room>0?world.room-1:null, next: deeperJourney(world)?null:world.room===5?null:world.room+1 } : { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
+  return { ...world, miloDeparture:miloHomeContext(world), npcOperations:operationContext(world), ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), deepRules:deepContext(world), heartRules:heartContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, name:characterName(t), description:restraintDescription(world,t) ?? reportDescription(world,t.id) ?? chapterDescription(world,t) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...roomDefinition(world.room), ...(currentIdeas ? {example:currentIdeas[0]} : {}), ...(chapterRoomStory(world) ? {story:chapterRoomStory(world),goal:currentGoal(world)} : {}), ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}), ...(deeperJourney(world) && world.room === 3 ? {story:DEEP_ECHO_STORY} : {}), ...(travelsAlone(world) ? {goal:currentGoal(world)} : {}) }, connections: world.scenario ? { routes: roomConnections(world).map(c=>({...c,name:c.destination===4?"the surface":roomDefinition(c.destination).name})), previous: deeperJourney(world)?null:world.room===5?1:world.room>0?world.room-1:null, next: deeperJourney(world)?null:world.room===5?null:world.room+1 } : { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
 }
 
 /** Each physical step takes time. One conversational exchange is one step.

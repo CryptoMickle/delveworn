@@ -46,6 +46,7 @@ export function applyMiloHome(w: World, e: Effect, p: Proposal, changes: string[
   if (items.length) changes.push(`Milo sets down ${items.map(t => t.name).join(", ")} before leaving. They remain here for you; ownership and promises are unchanged.`);
   cancelHelper(w, "Milo stops his errand to go home.", changes);
   approachForEffect(w, "milo", passage.target, "object", approaches);
+  delete w.miloWaiting;
   w.things.find(t => t.id === "milo")!.room = 4;
   w.miloHome = { from: w.room, turn: w.turn + 1 };
   if (w.actors) delete w.actors.milo;
@@ -56,7 +57,7 @@ export function applyMiloHome(w: World, e: Effect, p: Proposal, changes: string[
 export function miloHomeContext(w: World) {
   if (!companyRules(w)) return undefined;
   try { const passage = homePassage(w); return { status: "with-you", canGoHome: true, passage: passage.name }; }
-  catch (error) { return { status: w.miloHome ? "safe-at-home" : "with-you", canGoHome: false, reason: (error as Error).message }; }
+  catch (error) { return { status: w.miloHome ? "safe-at-home" : w.miloWaiting ? "waiting-in-room" : "with-you", canGoHome: false, reason: (error as Error).message }; }
 }
 
 export const MILO_HOME_INSTRUCTIONS = `

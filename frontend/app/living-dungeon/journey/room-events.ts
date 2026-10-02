@@ -1,3 +1,4 @@
+import { travelsAlone, waitingMessage } from "./milo-wait";
 import { burningPerson } from "./projectiles";
 import { isConstruction } from "./construction";
 import { isGiftAgreement } from "./item-agreements";
@@ -26,13 +27,13 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       point: visible.some(t => t.id === id) ? layout.pointFor(id) : before.room === after.room && thing ? oldLayout.pointFor(id) : layout.pointFor("player") });
   };
   if (before.room !== after.room || after.won) {
-    add("notice", "player", after.won ? after.miloHome ? "You reach the surface. Milo is already safe at home." : "You and Milo reach the surface." : `${after.miloHome ? "You enter" : "You and Milo enter"} ${room.name}. ${reportRules(after)&&after.room===2?reportIntroduction:room.story}`);
+    add("notice", "player", after.won ? after.miloWaiting ? `You reach the surface alone. ${waitingMessage(after)}` : after.miloHome ? "You reach the surface. Milo is already safe at home." : "You and Milo reach the surface." : `${travelsAlone(after) ? "You enter" : "You and Milo enter"} ${room.name}. ${reportRules(after)&&after.room===2?reportIntroduction:room.story}`);
   } else {
     // Only dialogue accepted by the engine can appear above a speaker.
     for (const e of proposal.effects) {
       const t = earlier.find(t => t.id === e.target);
       if (e.kind === "throw") { const item=visible.find(t=>t.id===e.materials[0]); if(item?.position) add("throw",item.id,`${item.name} ${outcome.success ? "hits" : "misses"} ${t?.name ?? "the target"}.`,item); }
-      if (e.kind === "help" && t && outcome.success) add("notice", "milo", outcome.changes.find(line => e.name === "follow" ? line.startsWith("Milo is following") : e.name === "stay" ? line.startsWith("Milo is waiting") : e.name !== "cancel" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops") || line.startsWith("Milo lets go")) ?? "Milo heard your request.");
+      if (e.kind === "help" && t && outcome.success) add("notice", "milo", outcome.changes.find(line => e.name === "follow" ? line.startsWith("Milo is following") : (e.name === "stay" || e.name === "wait-here") ? line.startsWith("Milo is waiting") : e.name !== "cancel" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops") || line.startsWith("Milo lets go")) ?? "Milo heard your request.");
       if (e.kind === "agreement" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.includes(isGiftAgreement(e) || e.name === "trade" ? "yours to keep" : "releases you")) ?? "The agreement changed.");
       if (e.kind === "contact" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.startsWith("You ")) ?? "Within reach");
       if (!proposal.effects.some(x=>x.kind==="operate") && e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);

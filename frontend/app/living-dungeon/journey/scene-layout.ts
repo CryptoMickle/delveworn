@@ -80,6 +80,7 @@ export function roomLayout(world: World) {
     const point = candidates.find(p => inside(bounds(p)) && !floorOccupied.some(b => overlaps(bounds(p), b)));
     if (point) { points.set(t.id, point); floorOccupied.push(bounds(point)); renderedFloor.push(t); }
   }
+  if (world.miloWaiting?.room === world.room) points.set("milo",world.miloWaiting.point);
   if (world.navigation) points.set("player", world.navigation.point);
   for (const person of people) if (world.actors?.[person.id]) points.set(person.id, world.actors[person.id]);
   const pointFor = (id: string, visited = new Set<string>()): Point => {

@@ -1,3 +1,4 @@
+import { waitingMessage } from "./milo-wait";
 import { PROMISES, type World } from "./engine";
 import type { JourneyMemory, JournalEvent } from "./journal-memory";
 import { alcoveSupplies } from "./alcove-supplies";
@@ -15,7 +16,7 @@ export function journeyEnding(w: World, memory: JourneyMemory) {
   const describe = (e: JournalEvent) => e.key.startsWith("health:") && e.key.endsWith(":defeated") ? `${w.things.find(t => t.id === e.subjects[0])?.name ?? e.subjects[0]} was defeated.` : e.text;
   const rescue = events.find(e => e.kind === "rescue");
   const rescueHistory = rescue ? events.slice(0, events.indexOf(rescue)).filter(e => e.subjects.includes("gary") && (e.kind === "promise" || e.key.startsWith("trade:") || e.key.startsWith("yielded:") || e.key.startsWith("disarmed:") || e.key === "health:gary:defeated")) : [];
-  const chapters: EndingChapter[] = [{ id: "rescue", title: "Bringing Milo home", summary: rescue?.text ?? (w.scenario === SIDE_SCENARIO ? "Milo was already free when this practice began." : "You and Milo reached the surface together."), details: unique(rescueHistory.map(e => `Before the rescue: ${describe(e)}`)) }];
+  const chapters: EndingChapter[] = [{ id: "rescue", title: w.miloWaiting ? "Milo is still in the dungeon" : "Bringing Milo home", summary: w.miloWaiting ? `You reached the surface alone. ${waitingMessage(w,true)} Return to collect him when you are ready.` : rescue?.text ?? (w.scenario === SIDE_SCENARIO ? "Milo was already free when this practice began." : "You and Milo reached the surface together."), details: unique(rescueHistory.map(e => `Before the rescue: ${describe(e)}`)) }];
   const made = events.filter(e => e.kind === "construction");
   const battle = events.filter(e => e.kind === "combat" && (e.key.startsWith("yielded:") || e.key.startsWith("disarmed:") || e.key.endsWith(":defeated")));
   const routes = events.filter(e => e.kind === "route");

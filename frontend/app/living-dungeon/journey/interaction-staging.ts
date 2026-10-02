@@ -1,3 +1,4 @@
+import { travelsAlone } from "./milo-wait";
 import { isConstruction, isForging } from "./construction";
 import { currentRules, characterCapabilities } from "./world-rules";
 import { contactRules, type ContactMotion } from "./physical-contact";
@@ -146,8 +147,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     const exit=before.scenario && passage?.door ? point(passage.door) : proposal.effects[0]?.kind==="travel" && Number(proposal.effects[0].target)<before.room ? {left:15,top:86} : point(roomDefinition(before.room).door);
     const exitName=before.scenario&&passage?.door ? find(passage.door)?.name : proposal.effects[0]?.kind==="travel"&&Number(proposal.effects[0].target)<before.room ? "the entrance" : find(roomDefinition(before.room).door)?.name;
     approach("player",exit,"object",exitName);
-    if(materialRules(before)) approach("milo",exit,"object",exitName);
-    else approach("milo",point("player"),"contact");
+    if(!travelsAlone(before)) {
+      if(materialRules(before)) approach("milo",exit,"object",exitName);
+      else approach("milo",point("player"),"contact");
+    }
     frame=copy(after); frame.actors=positions(after);
     for (const beat of raw.beats) emit({...beat,point:roomLayout(frame).pointFor(beat.target)});
     return {...raw,beats,positions:frame.actors};

@@ -1,3 +1,4 @@
+import { travelsAlone, waitingMessage } from "./milo-wait";
 import {burningPerson} from "./projectiles";
 import {isMountedTorch} from "./rooms";
 import { repairName } from "./chosen-repair";
@@ -142,9 +143,9 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
     if (!prior || prior.status !== r.status) add("report",["witness","echo"],`${r.kind} report ${r.status==='sent'?'reached Echo':r.status==='stopped'?'was stopped before delivery':'is on its way to Echo'}.`,true,`report:${r.id}:${r.status}`,r.physical?"witness":"world",r.physical?2:before.room);
   }
   if(after.courier && before.courier?.phase!==after.courier.phase && after.reports.some(r=>r.physical&&r.status==="pending")) add("interaction",["witness","conduit","echo"],after.courier.message,false,`courier:${after.turn}:${after.courier.phase}`,"witness",2);
-  if (before.room !== after.room) add("travel",after.miloHome?["player"]:["player","milo"],`${after.miloHome ? "You entered alone" : "You and Milo entered"} ${roomDefinition(after.room).name}.`,true,`travel:${after.room}`,"player");
-  if (!before.won && after.won) add("ending",["player","milo"],after.miloHome ? "You escaped. Milo was already safe at home." : "You and Milo escaped together.",true,"ending","player");
-  if (before.won && !after.won) add("travel",after.miloHome?["player"]:["player","milo"],`${after.miloHome ? "You returned alone" : "You and Milo returned"} from the surface to ${roomDefinition(after.room).name} to keep exploring. The earlier escape and its consequences still happened.`,true,`return:${after.room}`,"player");
+  if (before.room !== after.room) add("travel",travelsAlone(after)?["player"]:["player","milo"],`${travelsAlone(after) ? "You entered alone" : "You and Milo entered"} ${roomDefinition(after.room).name}.`,true,`travel:${after.room}`,"player");
+  if (!before.won && after.won) add("ending",["player","milo"],after.miloWaiting ? `You escaped alone. ${waitingMessage(after,true)}` : after.miloHome ? "You escaped. Milo was already safe at home." : "You and Milo escaped together.",true,"ending","player");
+  if (before.won && !after.won) add("travel",travelsAlone(after)?["player"]:["player","milo"],`${travelsAlone(after) ? "You returned alone" : "You and Milo returned"} from the surface to ${roomDefinition(after.room).name} to keep exploring. The earlier escape and its consequences still happened.`,true,`return:${after.room}`,"player");
 }
 
 export function memoryObserver(memory: JourneyMemory): ReplayObserver {

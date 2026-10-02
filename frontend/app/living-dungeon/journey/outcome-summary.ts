@@ -5,7 +5,7 @@ import {spokenOutcome} from "./voice-copy";
 /** The small visual receipt starts with the final consequence. Speech and the
  * full journal retain their chronological exchanges. Only committed lines count. */
 export function visibleOutcome(world:World, changes:string[]):string {
-  const ended=changes.find(line=>/^(You fall\.|Milo has fallen\.|You and Milo pass Echo and reach the surface together\.)/.test(line));
+  const ended=changes.find(line=>/^(You fall\.|Milo has fallen\.|You and Milo pass Echo and reach the surface together\.|You reach the surface alone\.)/.test(line));
   if(ended)return spokenOutcome([ended]);
   const stopped=changes.find(line=>line.startsWith("The remaining plan stops:"))
     ?? changes.find(line=>line.endsWith("; later steps did not run."));
@@ -23,7 +23,7 @@ export function visibleOutcome(world:World, changes:string[]):string {
     // This exact engine rejection follows a closed gate; put the cause first.
     return `Plan stopped. ${gate && explanation.startsWith("Open the gate first,") ? `${gate.text} ` : ""}${explanation}`;
   }
-  const journey=changes.findLast(line=>line.startsWith("You and Milo enter "));
+  const journey=changes.findLast(line=>/^You(?: and Milo)? enter(?: alone)? /.test(line));
   if(journey)return journey;
   const dialogue=changes.filter(line=>/^[^:\r\n]+: “/.test(line) && !line.startsWith("You: “"));
   const facts=changes.filter(line=>!/: “/.test(line) && !/^(It worked\.|You talked\.|Tilly replies\.)$/.test(line));

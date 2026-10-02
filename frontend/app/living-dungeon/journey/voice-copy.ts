@@ -22,6 +22,8 @@ export function spokenOutcome(changes: string[]): string {
   // Never hide a lost journey behind a successful individual action.
   const ended = changes.find(line => /^(You fall\.|Milo has fallen\.)/.test(line));
   if (ended) return short(ended, 280);
+  const solo = changes.find(line => /^You reach the surface alone\./.test(line));
+  if (solo) return solo;
   const victory = changes.find(line => /^You and Milo pass Echo and reach the surface together\./.test(line));
   if (victory) return "You and Milo reached the surface. You found your way home together.";
   const priority = (line: string) => /later steps did not run|remaining plan stops/.test(line) ? 110 : /The plan was interrupted|This step fails/.test(line) ? 100 : /^You: “/.test(line) ? -20 : /: “/.test(line) ? 10
@@ -30,7 +32,7 @@ export function spokenOutcome(changes: string[]): string {
     : /→ your satchel|→ player/.test(line) ? 90
     : /now open|shuts |Report stopped|Echo received|queues a report|is now on the floor|sounds remotely|investigates the actual sound/.test(line) ? 85
     : /Promise broken|withdraws/.test(line) ? 80
-    : /You and Milo enter/.test(line) ? 75
+    : /You(?: and Milo)? enter(?: alone)?/.test(line) ? 75
     : /yours to keep|releases you/.test(line) ? 85
     : /→|covers|extinguish|holds|muffles|soaks|made/.test(line) ? 60
     : /^You:/.test(line) ? -20 : /: “/.test(line) ? 10 : /promise/i.test(line) ? 20 : 40;

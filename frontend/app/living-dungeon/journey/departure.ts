@@ -1,3 +1,4 @@
+import { travelsAlone } from "./milo-wait";
 import { miloIsHere } from "./milo-home";
 import type { Proposal, World } from "./engine";
 import { materialRules } from "./material-reach";
@@ -21,7 +22,7 @@ export function departureParts(world:World,p:Proposal) {
 export function validateDepartureReach(world:World,p:Proposal) {
   const route=roomConnections(world).find(c=>String(c.destination)===p.effects[0].target);
   const target=route?.door??{left:15,top:86};
-  for(const actor of (miloIsHere(world)?["player","milo"]:["player"])) if(contactRoute(world,actor,target,"object")===null)throw new Error(`${actor==="player"?"You":"Milo"} cannot reach the passage. Clear a path before leaving.`);
+  for(const actor of (!travelsAlone(world)&&miloIsHere(world)?["player","milo"]:["player"])) if(contactRoute(world,actor,target,"object")===null)throw new Error(`${actor==="player"?"You":"Milo"} cannot reach the passage. Clear a path before leaving.`);
 }
 export const DEPARTURE_INSTRUCTIONS = `
 In current journeys a single request can include preparing a passage and entering it. "Open and enter the alcove" means tag(open,true,supply-hatch) then travel(target=5), using the real supply key or an explicitly chosen feasible method. Never ask to split opening and travel into separate requests or to confirm the ordinary turn cost. Use exactly one travel as the LAST effect after the requested current-room actions and any current-room dialogue. Every preparation keeps its actual risk/cost; the final travel itself is safe and costs one turn. Earlier successful steps remain if a later step fails. The engine rechecks the actual door, Milo, fighting, flooding, lift power, promises and carried belongings before departing. Missing keys, a damaged route, a blocked companion or an ambiguous destination are real obstacles; ask about those instead of inventing a new permission requirement. Ordinary named travel through an intact, safely openable door includes opening it; omit opening if already open. Do not silently force locks, steal keys, attack guards, repair machines, collect extra materials or choose between multiple exits. A request only to open a door does not authorize travel. A request naming an NPC opener uses operate with that NPC before the final travel. Do not add effects or speech in the unseen destination room.
