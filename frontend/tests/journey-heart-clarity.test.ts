@@ -35,8 +35,8 @@ test('waiting or bound companions block the room shortcut; closing the manifold 
  assert.match(emergencyExitFeedback(waiting)!.blocked,/Milo is waiting/);assert.deepEqual(emergencyExitFeedback(waiting)!.brokenPromises,[]);
  const following=resolve(waiting,companyProposal('follow'),0).world;assert.equal(emergencyExitFeedback(following)!.blocked,'');
  const bound=structuredClone(w);bound.things.find(t=>t.id==='milo')!.tags.push('bound');assert.match(emergencyExitFeedback(bound)!.blocked,/Free Milo/);
- assert.match(travelFeedback(w,11).blocked,/Open this room/);
- // Foundry's ordinary gate stays closed: return through the Office instead.
+ assert.equal(travelFeedback(w,11).blocked,'');assert.equal(travelFeedback(w,11).opensDoor,true);
+ // Direct historical travel still requires opening first; return through the Office here.
  w=resolve(w,travelProposal(w,8),0).world;w=resolve(w,travelProposal(w,10),0).world;w=resolve(w,travelProposal(w,11),0).world;
  w=resolve(w,p([e({kind:'tag',target:'heart-manifold',tag:'open',enabled:false})]),0).world;
  w=resolve(w,travelProposal(w,9),0).world;assert.equal(emergencyExitFeedback(w),null);

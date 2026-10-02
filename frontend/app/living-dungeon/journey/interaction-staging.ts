@@ -98,13 +98,13 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     emit({kind:"approach",target:actor,name:shortName(t),text,point:route.at(-1)!,from:route[0],route});
     frame.actors![actor]=route.at(-1)!;
   };
-  const approach = (actor: string, focus: string | Point, distance: Distance) => {
+  const approach = (actor: string, focus: string | Point, distance: Distance, label?: string) => {
     if (materialRules(before) && actor === "player" && before.room === after.room && !after.won) return;
     // Version 6 uses the engine's checked contact/speech routes. Never invent a
     // second approach while showing the already resolved physical effect.
     if (contactRules(before) && (distance !== "object" || proposal.effects.some(e => e.kind === "move" && find(e.target)?.kind === "object"))) return;
     const target = typeof focus === "string" ? point(focus) : focus;
-    const name = typeof focus === "string" ? find(focus)?.name ?? "the worktable" : "the worktable";
+    const name = label ?? (typeof focus === "string" ? find(focus)?.name ?? "the worktable" : "the worktable");
     move(actor,approachRoute(frame,actor,target,distance),`${actor === "player" ? "You approach" : `${find(actor)?.name} approaches`} ${name}.`);
     face[actor]=target;
     if (typeof focus === "string" && find(focus)?.kind === "person") face[focus]=point(actor);
@@ -132,7 +132,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
   if (before.room !== after.room || after.won) {
     const passage=roomConnections(before).find(c=>c.destination===after.room);
     const exit=before.scenario && passage?.door ? point(passage.door) : proposal.effects[0]?.kind==="travel" && Number(proposal.effects[0].target)<before.room ? {left:15,top:86} : point(roomDefinition(before.room).door);
-    approach("player",exit,"object"); approach("milo",point("player"),"contact");
+    const exitName=before.scenario&&passage?.door ? find(passage.door)?.name : proposal.effects[0]?.kind==="travel"&&Number(proposal.effects[0].target)<before.room ? "the entrance" : find(roomDefinition(before.room).door)?.name;
+    approach("player",exit,"object",exitName);
+    if(materialRules(before)) approach("milo",exit,"object",exitName);
+    else approach("milo",point("player"),"contact");
     frame=copy(after); frame.actors=positions(after);
     for (const beat of raw.beats) emit({...beat,point:roomLayout(frame).pointFor(beat.target)});
     return {...raw,beats,positions:frame.actors};

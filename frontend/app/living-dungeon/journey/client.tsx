@@ -16,7 +16,7 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState, type KeyboardEven
 import Link from "next/link";
 import Image from "next/image";
 import { ROOK_PORTRAIT } from "../mind/art";
-import { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, turnLimit, upgradeLivingSave, newLivingSave, continueDeeperSave, continueHeartSave, walkingStep, checkpointCompanyWalk, type WalkMotion, here, travelProposal, echoKnowledge, itemCondition, PROMISES, relationship, binding, checkProposal, resolve, restoreSave, type Proposal, type Save } from "./engine";
+import { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, turnLimit, upgradeLivingSave, newLivingSave, continueDeeperSave, continueHeartSave, walkingStep, checkpointCompanyWalk, type WalkMotion, here, departureProposal, echoKnowledge, itemCondition, PROMISES, relationship, binding, checkProposal, resolve, restoreSave, type Proposal, type Save } from "./engine";
 import { combatProposal, combatStatus, journeyLost, opponents, subdued, vitality } from "./combat";
 import { isConversation } from "./dialogue";
 import type { Reply } from "./ai.server";
@@ -337,7 +337,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }, []);
   function prepareTravel(destination: number) {
     if (!world || !save || conflict) return;
-    closeVoice(); dictation.cancel(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); act({ proposal: travelProposal(world, destination), snapshot: binding(save) });
+    closeVoice(); dictation.cancel(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); act({ proposal: departureProposal(world, destination), snapshot: binding(save) });
   }
   function walk(target: Point, from?: Point, miloFrom?: Point): WalkMotion | null {
     const latest = current.current;
@@ -442,6 +442,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     {sideTrip(world)&&world.room===1&&<p>The supply alcove is optional. Its hatch is separate from the loading ramp to the archive. Ask Kevin about his key, try a tool, or skip the detour.</p>}
     {connections.map((c,i)=><div key={c.destination} className={styles.travelRoute} role="group" aria-label={`Travel to ${destinationName(c.destination)}`}>
       {c.feedback.blocked ? <p id={`travel-note-${c.destination}`} className={styles.small}>{c.feedback.blocked}</p> : c.feedback.brokenPromises.length > 0 && <div id={`travel-note-${c.destination}`} className={styles.travelConsequence} role="note"><b>{c.feedback.brokenPromises.length === 1 ? "Leaving now breaks a promise" : "Leaving now breaks these promises"}</b><ul>{c.feedback.brokenPromises.map((text,index)=><li key={index}>{text}</li>)}</ul></div>}
+      {c.feedback.opensDoor && <p className={styles.small}>You open the passage, then walk through with Milo.</p>}
       <button onClick={()=>prepareTravel(c.destination)} disabled={conflict} aria-describedby={c.feedback.blocked || c.feedback.brokenPromises.length ? `travel-note-${c.destination}` : undefined}>{c.optional ? "Visit the supply alcove" : c.destination===4 ? deeperJourney(world) ? "Leave for the surface · finish this journey" : "Leave for the surface" : deeperJourney(world) ? `${world.visited.includes(c.destination)?"Return to":"Explore"} ${destinationName(c.destination)}` : world.room===5||i>0 ? `Return to ${destinationName(c.destination)}` : `Go to ${destinationName(c.destination)}`}</button>
     </div>)}
     {sideTrip(world)&&world.room===1&&<p className={styles.small}>{world.visited.includes(5)?"You have visited the alcove. Anything left there is still there.":"The alcove has a few spare materials. You decide whether they are worth a visit."}</p>}

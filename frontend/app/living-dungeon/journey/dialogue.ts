@@ -16,7 +16,8 @@ export function passageFacts(world: World) {
  * success branch. This is deliberately narrow, not a natural-language rules engine. */
 export function hasUnsupportedPassageClaim(world: World, proposal: Proposal): boolean {
   if (proposal.status !== "ready" || !checkProposal(world, proposal).ok) return false;
-  const facts = passageFacts(resolve(world, proposal, 0).world);
+  const result=resolve(world,proposal,0);
+  const facts = passageFacts(result.segments?.find(s=>s.proposal.effects.some(e=>e.kind==="travel"))?.before ?? result.world);
   return proposal.effects.some(e => {
     if (e.kind !== "say" || e.target !== facts.watcher) return false;
     return (e.text.match(/[^.!?;]+[.!?;]?/g) ?? []).some(line => {

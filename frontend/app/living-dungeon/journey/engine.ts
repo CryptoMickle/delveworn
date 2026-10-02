@@ -1,4 +1,5 @@
 import { operationTag, validateOperation, applyOperation, operationContext } from "./npc-operation";
+import { departureParts, validateDepartureReach } from "./departure";
 import { advanceBurns, extinguishPerson, landThrow, fireThrow } from "./projectiles";
 import { isConstruction } from "./construction";
 import { SIDE_SCENARIO, EXPEDITION_SCENARIO, DEEPER_SCENARIO, DEEP_ECHO_STORY, type JourneyScenario, seedSideTrip, seedExpandedJourney, seedDeeperJourney, seedHeartJourney, extendDeeperJourney, deeperJourney, roomConnections, validateHatch, syncHatch } from "./side-trip";
@@ -476,6 +477,14 @@ export function checkProposal(world: World, p: Proposal): { ok: boolean; reason:
     if (isSurfaceReturn(world, p)) return {ok:true,reason:"",changes:[surfaceReturnText(world)],failureChanges:[],chance:100};
     if (world.won) throw new Error("Milo is already out. Start another separate attempt to try a different approach.");
     if (world.turn >= turnLimit(world)) throw new Error("This expedition has reached 120 attempts. Start another journey to continue.");
+    const departure=departureParts(world,p);
+    if(departure) {
+      const ready=checkProposal(world,departure.preparation);
+      if(!ready.ok)throw new Error(ready.reason);
+      const preview=resolveLivingSequence(world,p,0);
+      if(!preview.success)throw new Error(preview.changes.at(-1)?.replace(/^The remaining plan stops: /,"")||"The passage is blocked.");
+      return {ok:true,reason:"",changes:preview.changes,failureChanges:resolveLivingSequence(world,p,99).changes,chance:ready.chance};
+    }
     if (hasCraftReferences(p)) {
       validateCraftReferences(world, p);
       validateCombat(world, p);
@@ -693,6 +702,14 @@ export function newSave(): Save { return { version: 1, runId: crypto.randomUUID(
 export function travelProposal(world: World, destination: number): Proposal {
   return { status: "ready", garyDecision: "none", agreements: [], understanding: destination === ROOMS.length ? deeperJourney(world) ? "Leave together for the surface." : "Leave together through the final gate." : `Travel together to ${roomDefinition(destination).name}.`, assumption: "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.", reason: "Walking between connected rooms costs one turn. Pending reports and fires still progress.", risk: "safe", effects: [{ kind: "travel", target: String(destination), tag: "quiet", enabled: false, place: "entry", materials: [], name: "", traits: [], text: "" }] };
 }
+/** Fresh navigation only; historical travelProposal and saved entries retain
+ * their original meaning. Do not force a guarded or locked route implicitly. */
+export function departureProposal(world:World,destination:number):Proposal {
+  const p=travelProposal(world,destination),connection=roomConnections(world).find(c=>c.destination===destination);
+  const door=world.things.find(t=>t.id===connection?.door);
+  if(!materialRules(world)||!door||door.tags.includes("open"))return p;
+  return {...p,understanding:`Open ${door.name}, then ${destination===4?"leave for the surface":`enter ${roomDefinition(destination).name}`}.`,reason:"Opening the passage and walking through it each take one turn.",effects:[{...p.effects[0],kind:"tag",target:door.id,tag:"open",enabled:true},...p.effects]};
+}
 function travel(world: World, proposal: Proposal): { world: World; changes: string[] } {
   if (proposal.effects.length !== 1 || proposal.agreements.length || proposal.risk !== "safe") throw new Error("Review travel separately from other actions, with safe risk.");
   if (opponents(world).length) throw new Error("An enemy is fighting you. Retreat, distract, persuade or subdue them before travelling.");
@@ -765,6 +782,22 @@ export function aiContext(world: World) {
 /** Each physical step takes time. One conversational exchange is one step.
  * Successful earlier steps persist when a later step encounters a complication. */
 function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolution {
+  const departure=departureParts(world,p);
+  if(departure) {
+    const prepared=resolveLivingSequence(world,departure.preparation,roll);
+    let next=prepared.world,success=prepared.success;
+    const changes=[...prepared.changes],segments=[...(prepared.segments??[])];
+    if(success&&!journeyLost(next)&&!next.won) {
+      try {
+        applyEffects(next,departure.travel);
+        validateDepartureReach(next,departure.travel);
+        const prior=next,result=outcome(prior,departure.travel,true);
+        next=result.world;changes.push(...result.changes);segments.push({before:prior,proposal:departure.travel,result:{...result,success:true}});
+      } catch(error) {success=false;changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the passage is blocked"}`);}
+    } else success=false;
+    next.memories=[...world.memories,`Turn ${next.turn}, ${roomDefinition(world.room).name}. ${p.understanding} ${success?"Succeeded":"Partly completed or interrupted"}. ${changes.join(" ")}`].slice(-20);
+    return {world:next,success,changes,segments};
+  }
   const notesOnly=p.effects.every(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect");
   if(notesOnly){const r=applyEffects(world,p);return {...r,success:true};}
   const units: Effect[][]=[];
