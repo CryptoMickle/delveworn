@@ -39,6 +39,16 @@ Common direction: isolated, painted fantasy dungeon game prop in Delveworn's est
 - Generic crafted constructions and other schematic props remain candidates for a subsequent art pass.
 
 
+## S: Iron key (2 October)
+
+Generated with the built-in imagegen tool, not the CLI or game API. One generation. Original: `/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-a1104f94-9df4-40eb-a481-0ebb6635ad20.png` (1254 × 1254 RGBA). Runtime asset: `frontend/public/living-dungeon/items/iron-key-v1.webp` (512 × 512, 36,080 bytes, WebP quality 88 / alpha quality 100). The generated transparency, including the opening through the bow, is preserved. No background removal or synthetic redrawing.
+
+The existing shared `LoosePropArt` component uses this exact image for Iron key in the room, inspection, material list and transfer animation. Render dimensions and collision geometry stay unchanged; the Supply key remains a separate item. Actual wet, covered or broken conditions retain their existing overlays. No rules, ownership, lock compatibility or saved game state changed.
+
+Final prompt:
+> Use case: stylized-concept. Asset type: one transparent item sprite for the painted dark-fantasy dungeon game Delveworn. Primary request: a convincing old iron key for a prisoner's locked iron shackle. Subject: ONE modest hand-forged medieval warded key, oval open bow with a generous genuinely transparent hole, stout straight shaft, two clearly separated square ward teeth at the far end. Composition: complete key lying diagonally from upper left bow to lower right teeth, slightly elevated three-quarter view, centered, filling about 82 percent of a square canvas, clean readable silhouette even as a small game item. Style: detailed hand-painted fantasy game prop, tactile dimensional beveled edges and hammered iron, like realistic painted medieval dungeon equipment. Materials: dark gunmetal iron with worn pale silver edges, subtle brown oxidation in recesses, restrained warm torchlight from upper left and cooler grey fill. Clearly iron, not gold or brass. Constraints: genuinely transparent background and transparent hole; no floor or wall, no cast shadow outside the key, no frame, no text, no labels, no glow, no gems, no skull decoration, no hands, no chain, no extra objects, no flat vector symbol, no emoji. Preserve readable distinct bow, shaft and functional teeth.
+
+
 ## Q: Kastbar fakkel (2. oktober)
 
 Innebygd imagegen, ikke API/CLI. Kildereferanse: `frontend/public/living-dungeon/items/wall-torch-lit-v1.webp`. Referansen er inspisert før redigering. To genereringer, begge med ekte alfa og dimensjoner 1024 × 1536, kontrollert og konvertert til WebP uten bakgrunnsfjerning. Grafikken viser en løs fakkel uten veggbeslaget. Slukket variant beholder skaft og vikling. Gulvplassering og kastretning gjøres i rendereren.

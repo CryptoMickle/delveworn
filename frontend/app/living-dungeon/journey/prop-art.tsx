@@ -15,6 +15,10 @@ export function LoosePropArt({ thing: t, world }: { thing: Thing; world?: Pick<W
   if (isWallTorch(t.id)) return <HandTorchArtwork lit={t.tags.includes("burning")} fallen={!!t.position} />;
   if (t.water !== undefined) return <WaterJugArtwork />;
   if (t.id === "bell") return <AtlasSprite part="bell" />;
+  if (t.id === "key") return <svg viewBox="0 0 120 100" aria-hidden="true" data-prop-shape="key" data-item-art="iron-key" data-prop-condition={t.tags.includes("broken")?"broken":"intact"}>
+    <image href="/living-dungeon/items/iron-key-v1.webp" x="10" width="100" height="100" />
+    <ConditionArt thing={t} covered={world?.attachments.some(a=>a.target===t.id&&a.mode==="smother")} />
+  </svg>;
   if(heartProp(t))return <HeartPropArt thing={t} id={id}/>;
   if(functions.includes('heat-guard'))return <svg viewBox="0 0 120 100" aria-hidden="true" data-prop-shape="heat-guard"><path d="m22 75 10-53 28-10 27 11 11 52-39 16Z" fill="#5a6a5c" stroke="#222f25" strokeWidth="4"/><path d="M34 30q26 10 50 0L90 69q-30 12-60 0Z" fill="#a79062" stroke="#d3bb83" strokeWidth="3"/><path d="m43 35-4 29m23-24v28m13-31 6 27" stroke="#645536" strokeWidth="3"/></svg>;
   if(functions.includes('heavy-pry'))return <DeepPropArt thing={{...t,id:'pens-bar'}} id={id}/>;
