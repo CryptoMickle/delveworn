@@ -1,3 +1,4 @@
+import { operationTag, validateOperation, applyOperation, operationContext } from "./npc-operation";
 import { advanceBurns, extinguishPerson, landThrow, fireThrow } from "./projectiles";
 import { isConstruction } from "./construction";
 import { SIDE_SCENARIO, EXPEDITION_SCENARIO, DEEPER_SCENARIO, DEEP_ECHO_STORY, type JourneyScenario, seedSideTrip, seedExpandedJourney, seedDeeperJourney, seedHeartJourney, extendDeeperJourney, deeperJourney, roomConnections, validateHatch, syncHatch } from "./side-trip";
@@ -36,7 +37,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo", "thud", "overseer"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; operatedAt?: number; position?: Point };
-export type Effect = { kind: "rearm" | "throw" | "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "operate" | "rearm" | "throw" | "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -70,7 +71,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["rearm", "throw", "tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["operate", "rearm", "throw", "tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -260,6 +261,17 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
   let foodOffered = false;
   const consent = (person = watcher(next)) => !person || subdued(next, person.id) || person.tags.some(tag => ["friendly", "distracted", "bound"].includes(tag));
   for (const [i, e] of proposal.effects.entries()) {
+    if (e.kind === "operate") {
+      const tag = operationTag(e);
+      validateOperation(next, e, proposal);
+      validateHatch(next, tag, proposal); validateDeepEffect(next, tag, proposal); validateHeartEffect(next, tag, proposal); validateLivingEffect(next, tag);
+      if (!e.enabled && tiedOpenMaterial(next, e.target)) throw new Error("Untie the supporting line before closing it.");
+      const prior = clone(next);
+      interruptHelper(next, tag, changes);
+      applyOperation(next, e, proposal, changes, approaches);
+      followPromises(next, tag, changes); afterLivingEffect(prior, next, tag, changes); afterDeepEffect(prior, next, tag, changes); afterHeartEffect(prior, next, tag, changes);
+      continue;
+    }
     const detachHeld = activeHold(next) && e.kind === "detach" && e.target === next.helper!.item;
     interruptCompany(next, e, changes);
     if (applyCompany(next, e, proposal, changes)) continue;
@@ -747,7 +759,7 @@ function sendReports(world: World, changes: string[]) {
 /** Only current-room objects are actionable. Earlier outcomes/obligations remain explicit context. */
 export function aiContext(world: World) {
   const currentIdeas=chapterStartingIdeas(world);
-  return { ...world, ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), deepRules:deepContext(world), heartRules:heartContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, description:restraintDescription(world,t) ?? reportDescription(world,t.id) ?? chapterDescription(world,t) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...roomDefinition(world.room), ...(currentIdeas ? {example:currentIdeas[0]} : {}), ...(chapterRoomStory(world) ? {story:chapterRoomStory(world),goal:currentGoal(world)} : {}), ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}), ...(deeperJourney(world) && world.room === 3 ? {story:DEEP_ECHO_STORY} : {}) }, connections: world.scenario ? { routes: roomConnections(world).map(c=>({...c,name:c.destination===4?"the surface":roomDefinition(c.destination).name})), previous: deeperJourney(world)?null:world.room===5?1:world.room>0?world.room-1:null, next: deeperJourney(world)?null:world.room===5?null:world.room+1 } : { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
+  return { ...world, npcOperations:operationContext(world), ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), deepRules:deepContext(world), heartRules:heartContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, description:restraintDescription(world,t) ?? reportDescription(world,t.id) ?? chapterDescription(world,t) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...roomDefinition(world.room), ...(currentIdeas ? {example:currentIdeas[0]} : {}), ...(chapterRoomStory(world) ? {story:chapterRoomStory(world),goal:currentGoal(world)} : {}), ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}), ...(deeperJourney(world) && world.room === 3 ? {story:DEEP_ECHO_STORY} : {}) }, connections: world.scenario ? { routes: roomConnections(world).map(c=>({...c,name:c.destination===4?"the surface":roomDefinition(c.destination).name})), previous: deeperJourney(world)?null:world.room===5?1:world.room>0?world.room-1:null, next: deeperJourney(world)?null:world.room===5?null:world.room+1 } : { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
 }
 
 /** Each physical step takes time. One conversational exchange is one step.
@@ -763,7 +775,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
   // Incidental gathering/building must not redefine "between me and the guard".
   // An explicit move by the player establishes a new anchor for later steps.
   let requestedPlayer = linked ? roomLayout(world).pointFor("player") : undefined;
-  if(p.effects.some(e=>["strike","disarm","defend","retreat","throw","rearm"].includes(e.kind)))units.splice(0,units.length,p.effects);
+  if(p.effects.some(e=>["strike","disarm","defend","retreat","throw","rearm","operate"].includes(e.kind)))units.splice(0,units.length,p.effects);
   let next=clone(world), all=true;const changes:string[]=[],segments:NonNullable<Resolution["segments"]>=[];
   for(const [i,rawEffects] of units.entries()) {
     let effects = rawEffects;

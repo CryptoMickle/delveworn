@@ -13,7 +13,7 @@ import { CONTACT_GESTURES } from "./physical-contact";
 
 export type EventKind = "rescue" | "transfer" | "construction" | "route" | "condition" | "interaction" | "promise" | "report" | "combat" | "travel" | "ending" | "attempt";
 type Evidence = { id: string; turn: number; room: number; subjects: string[]; text: string };
-export type JournalEvent = Evidence & { source: "outcome"; kind: EventKind; important: boolean; key: string; actor: "player" | "world" | "milo" | "witness" };
+export type JournalEvent = Evidence & { source: "outcome"; kind: EventKind; important: boolean; key: string; actor: string };
 export type JournalWords = Evidence & { source: "statement" | "advice"; speaker: string };
 export type JourneyMemory = { events: JournalEvent[]; words: JournalWords[]; recentAttempts?: AttemptRecord[] };
 const chronological = (a: Evidence, b: Evidence) => {
@@ -75,7 +75,8 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
         add("rescue",["player","milo",...(method?.subjects??[])],release ? `You freed Milo Wrongturn ${method!.text}.` : "Milo Wrongturn became free when his restraints were released.",true,"rescue:milo",release?"player":"world");
       } else {
         const phrase = ({ bound: is?"was bound":"was freed from restraints", friendly: is?"became willing to help":"stopped offering help", broken:is?"became broken":"was repaired", open:is?"opened":"closed", burning:is?"caught fire":"was extinguished or burned out", disguised:is?"put on a disguise":"lost the disguise" })[tag];
-        add("condition",[prior.id],`${prior.name} ${phrase}.`,["bound","friendly","broken","burning"].includes(tag),`condition:${prior.id}:${tag}:${is}`,direct?"player":"world");
+        const operation=tag==="open"&&result.success?p.effects.find(e=>e.kind==="operate"&&e.target===prior.id):undefined;
+        add("condition",operation?[operation.name,prior.id]:[prior.id],operation?`${name(before,operation.name)} ${is?"opened":"closed"} ${prior.name}.`:`${prior.name} ${phrase}.`,!!operation||["bound","friendly","broken","burning"].includes(tag),`condition:${prior.id}:${tag}:${is}`,operation?.name??(direct?"player":"world"));
       }
     }
     if (prior.kind === "person") {

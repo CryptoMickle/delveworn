@@ -1,3 +1,4 @@
+import { unsupportedOperatorClaim } from "./npc-operation";
 import { checkProposal, resolve, type Proposal, type World } from "./engine";
 import { roomDefinition } from "./rooms";
 import { contactRules } from "./physical-contact";
@@ -67,6 +68,7 @@ export function repairDialogue(original: Proposal, rewritten: Proposal): Proposa
  * offers remain language, never inferred ownership changes. */
 export function hasUnsupportedOutcomeClaim(world: World, proposal: Proposal): boolean {
   if(!world.living || proposal.status!=="ready" || !checkProposal(world,proposal).ok)return false;
+  if(unsupportedOperatorClaim(world,proposal))return true;
   const after=resolve(world,proposal,0).world;
   return proposal.effects.some(e=>e.kind==="say" && e.target!=="player" && (e.text.match(/[^.!?;]+[.!?;]?/g)??[]).some(line=>{
     if(line.trim().endsWith("?")||/\b(?:if|whether|unless|until|would|could)\b/i.test(line))return false;

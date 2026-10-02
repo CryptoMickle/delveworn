@@ -180,7 +180,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     }
     if (beat.kind==="speech") {
       const listener=beat.target==="player" ? partner : beat.target;
-      if (listener && !calling) approach("player",listener,closeConversation ? "contact" : "conversation");
+      if (listener && !calling && !proposal.effects.some(e=>e.kind==="operate")) approach("player",listener,closeConversation ? "contact" : "conversation");
       if (listener) { face.player=point(listener);face[listener]=point("player"); }
     } else if (beat.kind==="transfer" && old && next) {
       // A carried gift comes from its holder; a loose thing is collected where
@@ -219,7 +219,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       else if(attacker) approach(attacker,"player","contact");
     } else if (beat.kind==="miss") {
       const attempt=proposal.effects.find(e=>e.kind!=="say" && e.target);
-      if (attempt && find(attempt.target) && !["wait","travel","defend","retreat"].includes(attempt.kind)) {
+      if (attempt && find(attempt.target) && !["wait","travel","defend","retreat","operate"].includes(attempt.kind)) {
         const target=find(attempt.target)!,holder=find(target.place),focus=holder?.kind==="person" ? holder : target;
         approach("player",focus.id,focus.kind!=="person" ? "object" : attempt.kind==="tag" && ["friendly","distracted"].includes(attempt.tag) && !closeConversation ? "conversation" : "contact");
       }
@@ -227,10 +227,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       approach("player",beat.target,closeConversation ? "contact" : "conversation");
     } else if (["free","bound","wet","open","dark","fire","broken","quiet"].includes(beat.kind)) {
       // Expiring fire and automatic reactions are not player interactions.
-      if (beat.target!=="player" && proposal.effects.some(e=>e.target===beat.target && e.kind!=="say")) approach("player",beat.target,old?.kind==="person" ? "contact" : "object");
+      if (beat.target!=="player" && proposal.effects.some(e=>e.target===beat.target && !["say","operate"].includes(e.kind))) approach("player",beat.target,old?.kind==="person" ? "contact" : "object");
     } else if (beat.kind==="closed") {
       if (outcome.changes.some(line=>line.includes("shuts the unbraced gate.")) && roomDefinition(frame.room).watcher) approach(roomDefinition(frame.room).watcher!,beat.target,"object");
-      else approach("player",beat.target,"object");
+      else if(!proposal.effects.some(e=>e.kind==="operate"&&e.target===beat.target)) approach("player",beat.target,"object");
     } else if(beat.kind==="notice" && proposal.effects.some(e=>e.target===beat.target && (e.kind==="disarm" || e.kind==="rearm"))) {
       approach("player",beat.target,"contact");
     }
