@@ -1,15 +1,18 @@
 "use client";
 import { useId } from "react";
 import { AtlasSprite } from "../mind/art";
-import { WaterJugArtwork } from "../item-art";
+import { WaterJugArtwork, HandTorchArtwork } from "../item-art";
 import type { Thing, World } from "./engine";
 import { displayPropShape } from "./prop-shape";
 import {heartProp,HeartPropArt} from './heart-prop-art';
+import { isWallTorch } from "./rooms";
+import { burningPerson } from "./projectiles";
 import {hasLockedChain} from './restraint-description';
 
 /** Material-based silhouettes: no claim that an arbitrary AI name has bespoke artwork. */
 export function LoosePropArt({ thing: t, world }: { thing: Thing; world?: Pick<World,"living"|"attachments"> }) {
   const id = useId(), functions = world?.living?.functions[t.id] ?? [], shape = displayPropShape(t, functions);
+  if (isWallTorch(t.id)) return <HandTorchArtwork lit={t.tags.includes("burning")} fallen={!!t.position} />;
   if (t.water !== undefined) return <WaterJugArtwork />;
   if (t.id === "bell") return <AtlasSprite part="bell" />;
   if(heartProp(t))return <HeartPropArt thing={t} id={id}/>;
@@ -78,9 +81,10 @@ function DeepPropArt({thing:t,id}:{thing:Thing;id:string}) {
   </svg>;
 }
 
-export function ConditionArt({ thing: t, world, covered = false }: { thing: Thing; world?: Pick<World, "living">; covered?: boolean }) {
+export function ConditionArt({ thing: t, world, covered = false }: { thing: Thing; world?: Pick<World, "living" | "combat">; covered?: boolean }) {
   const chained = hasLockedChain(world ?? {}, t);
   return <svg viewBox="0 0 100 100" className="condition-art" aria-hidden="true" data-restraint-art={t.tags.includes("bound") ? chained ? "locked-chain" : "rope" : undefined} data-condition-art={t.tags.filter(tag => ["bound", "wet", "quiet", "broken", "disguised", "distracted", "friendly"].includes(tag)).join(" ")}>
+    {world && burningPerson(world,t.id) && <g data-burning-person={t.id} className="person-flames">{[15,38,60].map((x,i)=><svg key={x} x={x} y={31+i%2*13} width="30" height="53" viewBox="345 30 320 520"><image href="/living-dungeon/items/wall-torch-lit-v1.webp" width="1024" height="1536"/></svg>)}</g>}
     {chained ? <g strokeLinecap="round" strokeLinejoin="round">
       <path d="M26 57q24 20 49 0" fill="none" stroke="#171d1b" strokeWidth="7" />
       {[{x:29,y:59,a:26},{x:39,y:64,a:14},{x:50,y:67,a:0},{x:61,y:64,a:-14},{x:71,y:59,a:-26}].map(({x,y,a}) =>

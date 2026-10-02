@@ -3,7 +3,7 @@ import { combatStatus } from "./combat";
 import { CHARACTER_SCALE, PROP_SCALE, type SceneCharacter } from "../scene-scale";
 import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-layout";
 import type { Thing, World } from "./engine";
-import { roomDefinition } from "./rooms";
+import { roomDefinition, isMountedTorch } from "./rooms";
 import { loosePropSize } from "./prop-shape";
 
 export type Point = { left: number; top: number };
@@ -31,7 +31,8 @@ export function roomLayout(world: World) {
   } : world.room === 8 ? {"lift-winch":{left:77,top:47}} : world.room === 9 ? {"foundry-forge":{left:22,top:41},"foundry-basin":{left:73,top:47}} : world.room===10 ? {"office-register":{left:22,top:40}} : world.room===11 ? {"heart-manifold":{left:20,top:45},"heart-governor":{left:74,top:44}} : {} : {};
   const exitPoint: Point = world.scenario === "journey-heart-v1" && [9,10,11].includes(world.room) ? {left:88,top:44} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 8 ? {left:50,top:32} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 7 ? {left:83,top:34} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 6 ? {left:92,top:46} : EXIT_POSITION;
   const torchPoint: Point = ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && [6,7,8,9,10,11].includes(world.room) ? {left:8,top:26} : WALL_TORCH_POSITION;
-  const points = new Map<string, Point>([[room.torch, torchPoint], [room.door, exitPoint], ["conduit", CONDUIT_POSITION], ...Object.entries(scenic)]);
+  const points = new Map<string, Point>([[room.door, exitPoint], ["conduit", CONDUIT_POSITION], ...Object.entries(scenic)]);
+  if(things.some(t=>t.id===room.torch && isMountedTorch(t))) points.set(room.torch,torchPoint);
   if(sideTrip(world)&&world.room===1)points.set("supply-hatch",HATCH_POSITION);
   const people = things.filter(t => t.kind === "person");
   const fixtures = [box(exitPoint, 13, 20, 0, 5)];
@@ -57,7 +58,7 @@ export function roomLayout(world: World) {
   // Small floor props can sit beside a figure without reserving the entire name caption.
   const floorOccupied = [...bodies, ...fixtures];
   floorOccupied.push(box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67, 7, 5));
-  const loose = things.filter(t => t.kind === "object" && zones.includes(t.place) && t.id !== room.torch && t.id !== room.door && t.id !== "conduit" && t.id !== "supply-hatch" && !world.attachments.some(a => a.material === t.id));
+  const loose = things.filter(t => t.kind === "object" && zones.includes(t.place) && !isMountedTorch(t) && t.id !== room.door && t.id !== "conduit" && t.id !== "supply-hatch" && !world.attachments.some(a => a.material === t.id));
   const positioned = loose.filter(t => t.position || scenic[t.id]);
   for (const t of positioned) { const point=t.position ?? scenic[t.id]; points.set(t.id,point); floorOccupied.push(box(point,12,14,0,6)); }
   const bench = loose.filter(t => !t.position && !scenic[t.id] && onWorkbench(t));
@@ -108,7 +109,7 @@ export function sceneLocation(world: World, thing: Thing): string {
   if (attached) return `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}`;
   if (thing.id === "supply-hatch") return "Left passage · to the supply alcove";
   if (thing.id === "alcove-return") return "Return passage · to Kevin’s stores";
-  if (thing.id === roomDefinition(world.room).torch) return "Back wall";
+  if (isMountedTorch(thing)) return "Back wall";
   if (thing.position && zones.includes(thing.place)) { const p=thing.position; return `On the floor · ${p.top < 40 ? "back" : p.top > 72 ? "front" : "middle"} ${p.left < 33 ? "left" : p.left > 67 ? "right" : "centre"}`; }
   const actual = world.actors?.[thing.id] ?? (thing.id === "player" ? world.navigation?.point : undefined);
   if (thing.kind === "person" && actual) {

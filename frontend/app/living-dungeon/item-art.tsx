@@ -20,3 +20,9 @@ export function WorkbenchArtwork() {
     <image href="/living-dungeon/items/workbench-v1.webp" width="1942" height="809" />
   </svg>;
 }
+
+/** Portable counterpart: no wall hardware follows the thrown object. */
+export function HandTorchArtwork({lit,fallen=false}:{lit:boolean;fallen?:boolean}) {
+  if(fallen) return <svg viewBox="0 0 1420 440" aria-hidden="true" data-hand-torch={lit?"lit":"unlit"}><g transform="translate(1420 0) rotate(90)"><svg width="440" height="1420" viewBox="300 30 440 1420"><image href={`/living-dungeon/items/hand-torch-${lit?"lit":"unlit"}-v1.webp`} width="1024" height="1536"/></svg></g></svg>;
+  return <svg viewBox="300 30 440 1420" aria-hidden="true" data-hand-torch={lit?"lit":"unlit"}><image href={`/living-dungeon/items/hand-torch-${lit?"lit":"unlit"}-v1.webp`} width="1024" height="1536"/></svg>;
+}

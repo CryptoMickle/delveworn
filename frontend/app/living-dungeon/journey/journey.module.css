@@ -412,3 +412,12 @@
 
 .queueStatus{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.6rem 1rem;background:#172b20;border:1px solid #455542;font-size:.8rem}
 .queueStatus button{min-height:44px;padding:.35rem .6rem}
+
+/* Thrown props keep the same painted art while following a visible arc. */
+.roomMoment .momentItem[data-projectile]{width:6%;aspect-ratio:.3;transform:translate(-50%,-90%) rotate(65deg)}
+@media(prefers-reduced-motion:no-preference){
+ .roomMoment .momentItem[data-projectile]{animation:projectileFlight 1.25s ease-in-out both}
+ .figure :global(.person-flames){animation:burnFlicker .75s ease-in-out infinite alternate}
+}
+@keyframes projectileFlight{from{left:var(--from-left);top:var(--from-top);transform:translate(-50%,-90%) rotate(-55deg);opacity:1}50%{transform:translate(-50%,-190%) rotate(20deg)}to{transform:translate(-50%,-90%) rotate(65deg);opacity:1}}
+@keyframes burnFlicker{from{opacity:.8;transform:translateY(1px)}to{opacity:1;transform:translateY(-1px)}}

@@ -1,3 +1,4 @@
+import { burningPerson } from "./projectiles";
 import { isConstruction } from "./construction";
 import { isGiftAgreement } from "./item-agreements";
 /** Visual receipts of a resolved turn. Never used for previews or to change the simulation. */
@@ -9,7 +10,7 @@ import { walkDuration } from "./navigation";
 import { reportRules, reportIntroduction } from "./report-delivery";
 
 export type RoomBeat = {
-  kind: "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice" | "interrupted";
+  kind: "throw" | "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice" | "interrupted";
   target: string; name: string; text: string; point: Point; from?: Point; item?: Thing;
   route?: Point[]; frame?: World; face?: Record<string, Point>;
   condition?: { tag: Tag; enabled: boolean };
@@ -30,6 +31,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     // Only dialogue accepted by the engine can appear above a speaker.
     for (const e of proposal.effects) {
       const t = earlier.find(t => t.id === e.target);
+      if (e.kind === "throw") { const item=visible.find(t=>t.id===e.materials[0]); if(item?.position) add("throw",item.id,`${item.name} ${outcome.success ? "hits" : "misses"} ${t?.name ?? "the target"}.`,item); }
       if (e.kind === "help" && t && outcome.success) add("notice", "milo", outcome.changes.find(line => e.name === "follow" ? line.startsWith("Milo is following") : e.name === "stay" ? line.startsWith("Milo is waiting") : e.name !== "cancel" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops") || line.startsWith("Milo lets go")) ?? "Milo heard your request.");
       if (e.kind === "agreement" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.includes(isGiftAgreement(e) || e.name === "trade" ? "yours to keep" : "releases you")) ?? "The agreement changed.");
       if (e.kind === "contact" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.startsWith("You ")) ?? "Within reach");
@@ -49,11 +51,12 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       if (!old) { if (t.id.startsWith("made-")) add("craft", t.id, `${t.name} made · ${sceneLocation(after, t)}`, t); continue; }
       if (t.kind === "person") {
         const lost = vitality(before, t.id).health - vitality(after, t.id).health;
+        if (burningPerson(before,t.id) !== burningPerson(after,t.id)) add(burningPerson(after,t.id) ? "fire" : "notice",t.id,burningPerson(after,t.id) ? "Caught fire · water can put it out" : "Flames out · injuries remain");
         if (lost > 0) add("damage", t.id, `−${lost} health · ${vitality(after, t.id).health}/${vitality(after, t.id).max} left`);
         if (!before.combat?.disarmed.includes(t.id) && after.combat?.disarmed.includes(t.id)) add("notice", t.id, "Disarmed");
         if (!before.combat?.surrendered.includes(t.id) && after.combat?.surrendered.includes(t.id)) add("notice", t.id, "Yields the fight");
       }
-      if (old.place !== t.place || t.kind === "object" && JSON.stringify(old.position)!==JSON.stringify(t.position)) add(t.kind === "person" ? "move" : "transfer", t.id, `${t.name} · ${sceneLocation(after, t)}`, t.kind === "object" ? t : undefined, oldLayout.pointFor(t.id));
+      if (!proposal.effects.some(e=>e.kind === "throw" && e.materials[0] === t.id) && (old.place !== t.place || t.kind === "object" && JSON.stringify(old.position)!==JSON.stringify(t.position))) add(t.kind === "person" ? "move" : "transfer", t.id, `${t.name} · ${sceneLocation(after, t)}`, t.kind === "object" ? t : undefined, oldLayout.pointFor(t.id));
       const changes: Array<["bound" | "wet" | "open" | "burning" | "quiet" | "friendly" | "distracted" | "broken" | "disguised", RoomBeat["kind"], string, RoomBeat["kind"], string]> = [
         ["bound", "bound", "Bound", "free", "Freed"], ["wet", "wet", "Soaked", "notice", "No longer wet"],
         ["open", "open", "Opened", "closed", "Closed"], ["burning", "fire", "Alight", "dark", "Flame out"],

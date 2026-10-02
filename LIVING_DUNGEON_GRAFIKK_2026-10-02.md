@@ -37,3 +37,22 @@ Common direction: isolated, painted fantasy dungeon game prop in Delveworn's est
 - Cord and fabric use the same art in the room, inspection and transfer animation.
 - Rope binding overlays are separate from Milo's locked chain and disappear when the bound condition ends.
 - Generic crafted constructions and other schematic props remain candidates for a subsequent art pass.
+
+
+## Q: Kastbar fakkel (2. oktober)
+
+Innebygd imagegen, ikke API/CLI. Kildereferanse: `frontend/public/living-dungeon/items/wall-torch-lit-v1.webp`. Referansen er inspisert før redigering. To genereringer, begge med ekte alfa og dimensjoner 1024 × 1536, kontrollert og konvertert til WebP uten bakgrunnsfjerning. Grafikken viser en løs fakkel uten veggbeslaget. Slukket variant beholder skaft og vikling. Gulvplassering og kastretning gjøres i rendereren.
+
+Filer:
+- `frontend/public/living-dungeon/items/hand-torch-lit-v1.webp`
+- `frontend/public/living-dungeon/items/hand-torch-unlit-v1.webp`
+
+Originaler i `/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/`:
+- `exec-3bec37bb-24c0-4df0-8178-799fd4b4bd51.png`
+- `exec-4e07fbff-c953-40b9-a6dd-1c5560627776.png`
+
+Prompt tent fakkel:
+> Use case: precise-object-edit. Asset type: transparent fantasy game prop sprite for Delveworn. Input image is the edit target. Remove ALL iron wall mounting plate, rivets and holding bracket from this torch, leaving only the complete wooden handheld torch with its wrapped combustible head and orange flame. Preserve the painterly realistic dark-fantasy style, scale, vertical orientation, full wooden shaft, warm fire and textured wood. Center the single handheld torch on a genuinely transparent canvas, isolated with generous margins. No wall, no hand, no text, no ground, no iron hardware. One torch only.
+
+Prompt slukket variant (tent løs fakkel som redigeringsreferanse):
+> Use case: precise-object-edit. Asset type: transparent fantasy game sprite. Edit only the flame state of the reference handheld torch: extinguish every flame, glow and spark. Preserve precisely the wooden shaft, wrapped head, position, dimensions, painterly texture and framing. Charred dark cloth head with faint neutral highlights, no ember glow. Absolutely no wall bracket or other hardware. Transparent background with preserved alpha. Single complete unlit handheld torch, no text.

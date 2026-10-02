@@ -31,3 +31,6 @@ export const PROP_SCALE = {
 export function sceneSize(size: { height: number; aspect: number }, containerWidth = 1000) {
   return { width: `${size.height * size.aspect / containerWidth * 100}%`, aspectRatio: String(size.aspect) };
 }
+
+/** Perspective cap for artwork only: tall actors keep their heads inside the room. */
+export const visibleActorHeight = (height: number, feetTop: number) => Math.min(height, Math.max(1,feetTop-3)*6.67);

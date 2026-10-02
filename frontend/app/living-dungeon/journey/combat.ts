@@ -1,15 +1,16 @@
+import { throwMaterial, landThrow, burningPerson } from "./projectiles";
 import { currentRules, looseMaterial } from "./world-rules";
 import { approachForEffect, contactRules, type ContactMotion } from "./physical-contact";
 /** Combat is journalled through ordinary proposals; old journeys acquire no new state until a fight. */
 import type { Effect, Proposal, World } from "./engine";
-export type Combat = { health: Record<string, number>; disarmed: string[]; engaged: string[]; surrendered: string[]; openingTurn: number | null };
+export type Combat = { health: Record<string, number>; disarmed: string[]; engaged: string[]; surrendered: string[]; openingTurn: number | null; burns?: Record<string, {litAt:number}> };
 const STATS: Record<string, { health: number; damage: number }> = {
   player: { health: 24, damage: 5 }, gary: { health: 12, damage: 3 }, milo: { health: 10, damage: 1 },
   kevin: { health: 20, damage: 4 }, witness: { health: 14, damage: 3 }, echo: { health: 24, damage: 6 }, thud: { health: 18, damage: 5 }, overseer: { health: 20, damage: 4 },
 };
 export const combatKinds = ["strike", "defend", "disarm", "retreat"] as const;
-export const isCombatEffect = (e: Effect) => (combatKinds as readonly string[]).includes(e.kind);
-export const isAttack = (e: Effect) => e.kind === "strike" || e.kind === "disarm";
+export const isCombatEffect = (e: Effect) => e.kind === "throw" || (combatKinds as readonly string[]).includes(e.kind);
+export const isAttack = (e: Effect) => e.kind === "strike" || e.kind === "disarm" || e.kind === "throw";
 export function vitality(w: World, id: string) {
   const max = STATS[id]?.health ?? 10;
   return { health: w.combat?.health[id] ?? max, max };
@@ -17,7 +18,7 @@ export function vitality(w: World, id: string) {
 export const subdued = (w: World, id: string) => vitality(w, id).health === 0 || Boolean(w.combat?.surrendered.includes(id));
 export const journeyLost = (w: World) => vitality(w, "player").health === 0 || vitality(w, "milo").health === 0;
 export function combatStatus(w: World, id: string): string {
-  return vitality(w, id).health === 0 ? "Defeated" : w.combat?.surrendered.includes(id) ? "Yielded" : w.combat?.disarmed.includes(id) ? "Disarmed" : opponents(w).some(t => t.id === id) ? "Fighting" : "";
+  return vitality(w, id).health === 0 ? "Defeated" : burningPerson(w,id) ? "Burning" : w.combat?.surrendered.includes(id) ? "Yielded" : w.combat?.disarmed.includes(id) ? "Disarmed" : opponents(w).some(t => t.id === id) ? "Fighting" : "";
 }
 /** Only enemies currently able and willing to strike. Distraction buys one attempt. */
 export const opponents = (w: World) => w.things.filter(t => (t.room === w.room || t.room === "party") && w.combat?.engaged.includes(t.id) && !subdued(w, t.id) && !t.tags.some(tag => ["bound", "friendly", "distracted"].includes(tag)));
@@ -39,6 +40,7 @@ export function validateCombat(w: World, p: Proposal) {
   }
   const target = w.things.find(t => t.id === e.target && t.kind === "person" && (t.room === w.room || t.room === "party"));
   if (!target || target.id === "player" || vitality(w, target.id).health === 0) throw new Error("Choose someone in this room who has not been defeated.");
+  if (e.kind === "throw") { throwMaterial(w,e); return; }
   if (e.kind === "disarm" && w.combat?.disarmed.includes(e.target)) throw new Error("They are already disarmed. Try a different move.");
   if (e.materials.length > 1) throw new Error("Choose your equipped sword or one improvised weapon.");
   if (e.materials.length) {
@@ -57,6 +59,7 @@ export function provoke(w: World, p: Proposal, changes: string[]) {
 }
 export function combatEffect(w: World, e: Effect, risk: Proposal["risk"], changes: string[]): boolean {
   if (!isCombatEffect(e)) return false;
+  if (e.kind === "throw") { landThrow(w,e,true,changes); return true; }
   const c = ensure(w);
   if (e.kind === "defend") {
     c.openingTurn = w.turn + 1;
@@ -72,16 +75,17 @@ export function combatEffect(w: World, e: Effect, risk: Proposal["risk"], change
       c.disarmed.push(target.id);
       changes.push(`${target.name} is disarmed. Their blows deal only 1 damage from now on; they can still guard the gate.`);
     } else {
-      const before = vitality(w, target.id), damage = risk === "bold" ? 7 : 5;
-      c.health[target.id] = Math.max(0, before.health - damage);
-      changes.push(`You hit ${target.name} for ${Math.min(before.health, damage)} damage. Health: ${before.health} → ${c.health[target.id]}/${before.max}.`);
-      if (c.health[target.id] === 0) changes.push(`${target.name} is defeated and cannot attack, guard or report.`);
-      else if (c.health[target.id] <= 3 && !["echo", "milo"].includes(target.id)) {
-        c.surrendered.push(target.id); changes.push(`${target.name} yields. They stop fighting and no longer block you or send reports.`);
-      }
+      damagePerson(w,target.id,risk === "bold" ? 7 : 5,changes,`You hit ${target.name}`);
     }
   }
   return true;
+}
+export function damagePerson(w: World, id: string, damage: number, changes: string[], lead: string) {
+  const c = ensure(w), target = w.things.find(t=>t.id===id)!, before = vitality(w,id);
+  c.health[id] = Math.max(0,before.health-damage);
+  changes.push(`${lead} for ${Math.min(before.health,damage)} damage. Health: ${before.health} → ${c.health[id]}/${before.max}.`);
+  if (c.health[id] === 0) changes.push(`${target.name} is defeated and cannot attack, guard or report.`);
+  else if (c.health[id] <= 3 && !["echo","milo","player"].includes(id) && !c.surrendered.includes(id)) { c.surrendered.push(id); changes.push(`${target.name} yields. They stop fighting and no longer block you or send reports.`); }
 }
 export function combatBonus(w: World, p: Proposal): { bonus: number; reason: string } | null {
   const attack = p.effects.find(isAttack); if (!attack) return null;
@@ -110,7 +114,7 @@ export function retaliation(w: World, p: Proposal, success: boolean, changes: st
   if (journeyLost(w)) changes.push(vitality(w, "player").health === 0 ? "You fall. This journey is over; your journal is kept. Start a new approach when ready." : "Milo has fallen. You can no longer bring him out; this journey is over. Your journal is kept.");
 }
 export function combatContext(w: World) {
-  return { equippedWeapon: "Your sword: 5 damage on an uncertain hit, 7 on a bold hit. It is equipped combat gear, not a loose crafting material or a key.", people: w.things.filter(t => t.kind === "person" && (t.room === w.room || t.room === "party")).map(t => ({ id: t.id, ...vitality(w, t.id), status: combatStatus(w, t.id), retaliation: w.combat?.disarmed.includes(t.id) ? 1 : STATS[t.id]?.damage ?? 3 })), activeOpponents: opponents(w).map(t => t.id), defeated: journeyLost(w) };
+  return { equippedWeapon: "Your sword: 5 damage on an uncertain hit, 7 on a bold hit. It is equipped combat gear, not a loose crafting material or a key.", people: w.things.filter(t => t.kind === "person" && (t.room === w.room || t.room === "party")).map(t => ({ id: t.id, ...vitality(w, t.id), status: combatStatus(w, t.id), ...(w.combat?.burns?.[t.id] ? {burnActionsRemaining:Math.max(0,w.combat.burns[t.id].litAt+2-w.turn)} : {}), retaliation: w.combat?.disarmed.includes(t.id) ? 1 : STATS[t.id]?.damage ?? 3 })), activeOpponents: opponents(w).map(t => t.id), defeated: journeyLost(w) };
 }
 
 export function combatProposal(kind: typeof combatKinds[number], target = "player"): Proposal {

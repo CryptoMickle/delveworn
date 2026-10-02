@@ -1,3 +1,4 @@
+import { prepareThrow } from "./projectiles";
 import { isConstruction, isForging } from "./construction";
 /** Rule 7: gathering, work and placement are ordered parts of one attempt. */
 import type { Effect, Proposal, Thing, World } from "./engine";
@@ -32,6 +33,7 @@ export function collectDetached(w: World, id: string, changes: string[]) {
 
 export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: MaterialStep[], changes: string[]) {
   if (!materialRules(w)) return;
+  if (e.kind === "throw") { prepareThrow(w,e,steps,changes); return; }
   const physical = isConstruction(e) || [ "fit-repair", "unshackle", "pour", "smother", "muffle", "brace", "detach", "sound", "consume", "repair", "climb", "connect"].includes(e.kind)
     || e.kind === "tag" && !["friendly", "distracted"].includes(e.tag);
   if (!physical) return;

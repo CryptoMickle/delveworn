@@ -1,3 +1,5 @@
+import {burningPerson} from "./projectiles";
+import {isMountedTorch} from "./rooms";
 import { repairName } from "./chosen-repair";
 import { isConstruction } from "./construction";
 /** Derived only from validated replay. Never persisted in World or used as a
@@ -48,9 +50,13 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if(after.helper && (before.helper?.started !== after.helper.started || before.helper?.status !== after.helper.status || after.helper.kind === "hold" && (before.helper?.phase !== after.helper.phase || before.helper?.message !== after.helper.message))) add("interaction",["milo",after.helper.item,...(after.helper.target?[after.helper.target]:[])],after.helper.message,true,`helper:${after.helper.started}:${after.helper.status}${after.helper.kind === "hold" ? ":"+after.helper.phase+":"+after.helper.message : ""}`,"milo");
   for(const beat of result.helperBeats ?? []) if(beat.kind === "transfer") add("transfer",["milo",beat.target,"player"],beat.text,true,`helper-transfer:${after.helper?.started}:${beat.target}:${beat.frame?.helper?.status}`,"milo");
   const gathered = result.preparations?.filter(s => s.kind === "gather") ?? [];
-  for (const step of gathered) add("transfer", [step.item.id, step.item.place, "player"], `You collected ${step.item.name} from ${place(before,step.item.place)} for this attempt.`, false, `gather:${step.item.id}`, "player");
-  if (!result.success) add("attempt", p.effects.map(e=>e.target).filter(Boolean), `The attempt involving ${[...new Set(p.effects.map(e=>name(before,e.target)).filter(Boolean))].join(" and ")||"the room"} failed. ${gathered.length ? "Collected materials remain with you, but the intended effect failed;" : "Its proposed effects did not happen;"} time and automatic reactions still progressed.`, false);
+  for (const step of gathered) add("transfer", [step.item.id, step.item.place, "player"], `You collected ${step.item.name} from ${p.effects.some(e=>e.kind==="throw"&&e.materials[0]===step.item.id)&&before.things.some(t=>t.id===step.item.id&&isMountedTorch(t)) ? "the wall bracket" : place(before,step.item.place)} for this attempt.`, false, `gather:${step.item.id}`, "player");
+  if (!result.success && !p.effects.some(e=>e.kind==="throw")) add("attempt", p.effects.map(e=>e.target).filter(Boolean), `The attempt involving ${[...new Set(p.effects.map(e=>name(before,e.target)).filter(Boolean))].join(" and ")||"the room"} failed. ${gathered.length ? "Collected materials remain with you, but the intended effect failed;" : "Its proposed effects did not happen;"} time and automatic reactions still progressed.`, false);
 
+  for (const e of p.effects.filter(e=>e.kind==="throw")) {
+    const item=after.things.find(t=>t.id===e.materials[0]);
+    if(item?.position) add("combat",[e.target,item.id],`You threw ${name(before,item.id)} at ${name(before,e.target)} and ${result.success?"hit":"missed"}. ${item.name} landed on the floor${item.tags.includes("burning")?", still burning":""}.`,true,`throw:${after.turn}:${item.id}`,"player");
+  }
   for (const prior of before.things) {
     const now = after.things.find(t=>t.id===prior.id);
     if (!now) continue;
@@ -73,6 +79,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       }
     }
     if (prior.kind === "person") {
+      if(burningPerson(before,prior.id)!==burningPerson(after,prior.id)) add("condition",[prior.id],burningPerson(after,prior.id)?`${prior.name} caught fire; water can extinguish the flames.`:`The flames on ${prior.name} went out; injuries remained.`,true,`fire:${prior.id}:${burningPerson(after,prior.id)}`);
       const hpBefore = vitality(before,prior.id).health, hpAfter = vitality(after,prior.id).health;
       if (hpBefore !== hpAfter) add("combat",[prior.id],`${prior.name}: health ${hpBefore} → ${hpAfter}.${hpAfter===0?" Defeated.":""}`,hpAfter===0,`health:${prior.id}:${hpAfter===0?"defeated":"changed"}`);
       const yieldedBefore = before.combat?.surrendered.includes(prior.id), yieldedAfter = after.combat?.surrendered.includes(prior.id);

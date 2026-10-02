@@ -1,3 +1,4 @@
+import { isWallTorch } from "./rooms";
 import type { Thing } from "./engine";
 import type { FunctionKind } from "./living-world";
 export function propShape(t: Thing) {
@@ -11,7 +12,7 @@ export function propShape(t: Thing) {
   if (t.tags.includes("edible")) return "food";
   return "bundle";
 }
-export const loosePropSize = (t: Thing) => ["works-pump","works-sluice","lift-winch","foundry-forge","foundry-basin","office-register","heart-manifold","heart-governor"].includes(t.id) ? {height:92,aspect:1.25} : t.id === "pens-harness" ? {height:72,aspect:1.05} : propShape(t) === "screen" ? { height: 92, aspect: 1.2 } : propShape(t) === "wood" ? { height: 38, aspect: 2 } : { height: 42, aspect: 1.1 };
+export const loosePropSize = (t: Thing) => isWallTorch(t.id) ? t.position ? {height:24,aspect:3.23} : {height:65,aspect:.31} : ["works-pump","works-sluice","lift-winch","foundry-forge","foundry-basin","office-register","heart-manifold","heart-governor"].includes(t.id) ? {height:92,aspect:1.25} : t.id === "pens-harness" ? {height:72,aspect:1.05} : propShape(t) === "screen" ? { height: 92, aspect: 1.2 } : propShape(t) === "wood" ? { height: 38, aspect: 2 } : { height: 42, aspect: 1.1 };
 
 /** Artwork only. The historical silhouettes above also place navigation
  * obstacles, so changing their sizes would change saved walks. */

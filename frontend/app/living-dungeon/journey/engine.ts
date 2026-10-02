@@ -1,3 +1,4 @@
+import { advanceBurns, extinguishPerson, landThrow, fireThrow } from "./projectiles";
 import { isConstruction } from "./construction";
 import { SIDE_SCENARIO, EXPEDITION_SCENARIO, DEEPER_SCENARIO, DEEP_ECHO_STORY, type JourneyScenario, seedSideTrip, seedExpandedJourney, seedDeeperJourney, seedHeartJourney, extendDeeperJourney, deeperJourney, roomConnections, validateHatch, syncHatch } from "./side-trip";
 import { HEART_SCENARIO, heartJourney, extendHeartJourney } from './heart-rooms';
@@ -22,7 +23,7 @@ import { expandArchive, type JournalArchive } from "./save-archive";
 import { maintainLivingLinks, releaseLivingMaterial, adoptCurrentRules, beginLiving, validateLivingEffect, applyLivingEffect, afterLivingEffect, livingAfterTurn, screened, livingContext, type LivingState } from "./living-world";
 /** Free expedition v1. Released practice engines remain frozen. */
 import { combatEffect, combatBonus, combatContext, isAttack, journeyLost, opponents, provoke, retaliation, subdued, validateCombat, vitality, type Combat } from "./combat";
-import { ROOMS, roomDefinition, isWallTorch, startingThings } from "./rooms";
+import { ROOMS, roomDefinition, isMountedTorch, startingThings } from "./rooms";
 import { walkRoute, floorPlace, validPoint, type Point } from "./navigation";
 import { roomLayout } from "./scene-layout";
 import {afterDeepEffect,afterDeepFailure,applyDeepEffect,deepContext,liftReady,maintainDeepState,validateDeepEffect,worksPassable} from "./deep-rules";
@@ -35,7 +36,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo", "thud", "overseer"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; operatedAt?: number; position?: Point };
-export type Effect = { kind: "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "throw" | "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -69,7 +70,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["throw", "tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -107,7 +108,7 @@ function followPromises(world: World, effect: Effect, changes: string[]) {
     changes.push("You have taken the key again. Your promise to return it still applies.");
   }
   for (const a of world.agreements.filter(a => a.status === "active")) {
-    if (a.condition === "no-fire" && effect.kind === "tag" && effect.tag === "burning" && effect.enabled) settle(world, a, "broken", changes);
+    if (a.condition === "no-fire" && (effect.kind === "tag" && effect.tag === "burning" && effect.enabled || fireThrow(world,effect))) settle(world, a, "broken", changes);
     if (a.condition === "spare-gary" && effect.kind === "tag" && effect.target === "gary" && effect.tag === "bound" && effect.enabled) settle(world, a, "broken", changes);
     if (a.condition === "return-key") {
       const key = world.things.find(t => t.id === "key");
@@ -125,14 +126,14 @@ function finishPromises(world: World, changes: string[]) {
 }
 export function roomConditions(world: World) {
   const flames = here(world).filter(t => t.tags.includes("burning"));
-  return { dark: flames.length === 0, smoke: flames.some(t => !isWallTorch(t.id)), fires: flames.filter(t => !isWallTorch(t.id)).map(t => t.id), braced: world.attachments.some(a => a.target === roomDefinition(world.room).door && a.mode === "brace") || holdingGate(world), water: here(world).reduce((sum, t) => sum + (t.water ?? 0), 0) };
+  return { dark: flames.length === 0, smoke: flames.some(t => !isMountedTorch(t)), fires: flames.filter(t => !isMountedTorch(t)).map(t => t.id), braced: world.attachments.some(a => a.target === roomDefinition(world.room).door && a.mode === "brace") || holdingGate(world), water: here(world).reduce((sum, t) => sum + (t.water ?? 0), 0) };
 }
 export function itemCondition(world: World, thing: Thing): string {
   const attached = world.attachments.find(a => a.material === thing.id);
   const support = world.attachments.filter(a => a.target === thing.id);
   const linked=world.living?.links.find(a=>a.material===thing.id);
   const helper = activeHold(world) && ["milo",world.helper!.item,world.helper!.target].includes(thing.id) ? `Milo: ${helperStatus(world)} Stop or change his task to release the material.` : "";
-  return [hasLockedChain(world, thing) ? "Locked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt." : "", agreementDescription(world, thing.id), helper, linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>f==='heat-guard'?'Protects your hands at hot controls while carried.':f==='heavy-pry'?'Can break heavy machinery in a bold attempt while carried.':`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" && deeperJourney(world) && ["works-pump","lift-winch","foundry-forge","office-register"].includes(thing.id) ? "Fitted with" : `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by`} ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
+  return [world.combat?.burns?.[thing.id] ? `On fire: 2 damage after each of the next ${Math.max(0,world.combat.burns[thing.id].litAt+2-world.turn)} room actions. Water puts it out; existing injuries remain.` : "", hasLockedChain(world, thing) ? "Locked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt." : "", agreementDescription(world, thing.id), helper, linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>f==='heat-guard'?'Protects your hands at hot controls while carried.':f==='heavy-pry'?'Can break heavy machinery in a bold attempt while carried.':`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" && deeperJourney(world) && ["works-pump","lift-winch","foundry-forge","office-register"].includes(thing.id) ? "Fitted with" : `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by`} ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
 }
 function releaseAttachment(world: World, attachment: Attachment, changes: string[]) {
   world.attachments = world.attachments.filter(a => a !== attachment);
@@ -177,6 +178,7 @@ function materialEffect(world: World, e: Effect, risk: Proposal["risk"], changes
   if (e.kind === "pour") {
     if (target.kind === "person" && target.id !== "player" && target.id !== "milo" && risk === "safe") throw new Error("Pouring water over an unwilling person is uncertain, not guaranteed.");
     if (!material.water || target.tags.includes("wet") && !target.tags.includes("burning")) throw new Error("You need water remaining and something that is not already soaked.");
+    extinguishPerson(world,target.id,changes);
     material.water--; target.tags = [...new Set([...target.tags.filter(t => t !== "burning"), "wet" as const])]; delete target.litAt;
     changes.push(`One measure from ${material.name} soaks ${target.name} and extinguishes any flame on it. ${material.water} measures remain.`);
     return true;
@@ -203,7 +205,7 @@ function materialEffect(world: World, e: Effect, risk: Proposal["risk"], changes
   return true;
 }
 function passageOfTime(before: World, next: World, changes: string[], distractedThisTurn: boolean) {
-  for (const t of next.things.filter(t => !isWallTorch(t.id) && t.tags.includes("burning"))) {
+  for (const t of next.things.filter(t => !isMountedTorch(t) && t.tags.includes("burning"))) {
     if (next.turn >= (t.litAt ?? next.turn) + 2) {
       t.tags = [...new Set([...t.tags.filter(tag => tag !== "burning"), "broken" as const])]; delete t.litAt;
       changes.push(`${t.name} burns out, damaged beyond use. Its smoke clears.`);
@@ -289,6 +291,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
     if (applyHeartEffect(next,e,proposal,changes)) { afterLivingEffect(prior,next,e,changes); afterHeartEffect(prior,next,e,changes); continue; }
     if (applyLivingEffect(next, e, proposal, changes)) { afterLivingEffect(prior,next,e,changes); continue; }
     if (next.living && e.kind === "detach" && next.living.links.some(a => a.material === e.target)) { next.living.links = next.living.links.filter(a => { if(a.material !== e.target)return true; if(currentRules(next))releaseLivingMaterial(next,a); const person=next.things.find(t=>t.id===a.target); if(person?.id==="stores-door" && a.kind==="tether")person.tags=[...person.tags.filter(t=>t!=="open"),"broken"]; if(person && a.kind!=="tether")person.tags=person.tags.filter(t=>t!==(a.kind==="disguise"?"disguised":"bound")); return false; }); changes.push("The material is released from its current use."); collectDetached(next, e.target, changes); continue; }
+    if (e.kind === "throw") followPromises(next,e,changes);
     if (combatEffect(next, e, proposal.risk, changes)) { afterLivingEffect(prior,next,e,changes); continue; }
     if (materialEffect(next, e, proposal.risk, changes)) { followPromises(next, e, changes); afterLivingEffect(prior,next,e,changes); afterDeepEffect(prior,next,e,changes); afterHeartEffect(prior,next,e,changes); continue; }
     if (isConstruction(e)) {
@@ -358,7 +361,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
         changes.push(`${restraint.name} is used as restraints; it is no longer available for other uses.`);
       }
       if (e.tag === "disguised" && e.enabled && !(currentRules(next) ? personalMaterial(next,e) : here(next).some(o => o.tags.includes("cloth") && !o.tags.some(tag => tag === "broken" || tag === "burning") && o.place === "player" && !next.attachments.some(a => a.material === o.id || a.target === o.id)))) throw new Error("A disguise needs intact, loose clothing in your satchel.");
-      if (e.tag === "burning" && e.enabled && !isWallTorch(t.id)) {
+      if (e.tag === "burning" && e.enabled && !isMountedTorch(t)) {
         t.litAt = world.turn + 1;
         changes.push(`${t.name} will burn out after two more attempts. It will be damaged beyond use.`);
       }
@@ -387,7 +390,7 @@ export function preparation(world: World, p: Proposal): { bonus: number; reason:
 export function counterPenalty(world: World, p: Proposal): number {
   if (world.room !== 3) return 0;
   const known = echoKnowledge(world);
-  return p.effects.some(e => known.includes("violence") && isAttack(e) && e.target === "echo" || known.includes("restraint") && e.kind === "tag" && e.target === "echo" && e.tag === "bound" && e.enabled || known.includes("theft") && e.kind === "move" && here(world).find(t => t.id === e.target)?.place === "echo") ? 15 : 0;
+  return p.effects.some(e => (known.includes("violence") && isAttack(e) || known.includes("fire") && fireThrow(world,e)) && e.target === "echo" || known.includes("restraint") && e.kind === "tag" && e.target === "echo" && e.tag === "bound" && e.enabled || known.includes("theft") && e.kind === "move" && here(world).find(t => t.id === e.target)?.place === "echo") ? 15 : 0;
 }
 export function chance(world: World, p: Proposal): number {
   return p.risk === "safe" ? 100 : Math.min(95, Math.max(25, (p.risk === "uncertain" ? 80 : 55) - world.alert * 5 + preparation(world, p).bonus + (world.living?.opening ? 10 : 0) - counterPenalty(world, p)));
@@ -400,6 +403,7 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
       for (const e of p.effects) { if(activeHold(result.world)) interruptHelper(result.world,e,result.changes); if(e.kind === "place") { interruptHelper(result.world,e,result.changes); preparePlacement(result.world,e,result.preparations ?? [],result.changes,requestedPlayer); } prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
     }
     provoke(result.world, p, result.changes);
+    for (const e of p.effects.filter(e=>e.kind === "throw")) { followPromises(result.world,e,result.changes); landThrow(result.world,e,false,result.changes); }
     afterDeepFailure(result.world,p,result.changes);
     afterHeartFailure(result.world,p,result.changes);
     // Attempting violence breaks a promise to spare someone even when it misses.
@@ -425,6 +429,8 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
     if(soundResponseRules(world)) for(let i=0;i<result.changes.length;i++) result.changes[i]=result.changes[i].replace("The Witness investigates there through your next attempt.","The Witness hears the sound.");
   }
   if (!courierResponds) respondToPlacedSound(world,result.world,p,success,result.responses ?? [],result.changes);
+  advanceBurns(result.world,result.changes);
+  if(result.world.combat?.burns && journeyLost(result.world)) result.world.won=false;
   retaliation(result.world, p, success, result.changes, result.responses);
   prepareCourier(world, result.world, p, success);
   maintainHold(result.world, result.changes);
@@ -701,6 +707,7 @@ function observe(before: World, next: World, proposal: Proposal, success: boolea
     const witness = at.things.find(t => t.id === "witness")!, conduit = at.things.find(t => t.id === "conduit")!;
     if (subdued(at, "witness") || witness.tags.some(t => ["friendly", "bound", "distracted"].includes(t)) || !conduit.tags.includes("open") || conduit.tags.includes("broken")) continue;
     const visible = !roomConditions(at).dark && !roomConditions(at).smoke && !screened(at);
+    if (fireThrow(at,e)) observations.push({kind:"fire",detail:"You threw a flaming torch. Echo can prepare to avoid catching fire."});
     if (visible && isAttack(e)) observations.push({ kind: "violence", detail: "You attacked someone. Echo can prepare for your strikes and disarms." });
     else if (e.kind === "tag" && e.tag === "burning" && e.enabled) observations.push({ kind: "fire", detail: `You lit ${here(before).find(t => t.id === e.target)?.name ?? "a material"}.` });
     else if (visible && isConstruction(e)) observations.push({ kind: "construction", detail: `You built ${e.name}.` });
@@ -740,7 +747,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
   // Incidental gathering/building must not redefine "between me and the guard".
   // An explicit move by the player establishes a new anchor for later steps.
   let requestedPlayer = linked ? roomLayout(world).pointFor("player") : undefined;
-  if(p.effects.some(e=>["strike","disarm","defend","retreat"].includes(e.kind)))units.splice(0,units.length,p.effects);
+  if(p.effects.some(e=>["strike","disarm","defend","retreat","throw"].includes(e.kind)))units.splice(0,units.length,p.effects);
   let next=clone(world), all=true;const changes:string[]=[],segments:NonNullable<Resolution["segments"]>=[];
   for(const [i,rawEffects] of units.entries()) {
     let effects = rawEffects;
@@ -748,7 +755,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
     catch (error) { changes.push(`The remaining plan stops: ${error instanceof Error ? error.message : "the construction is unavailable"}`); all=false; break; }
     let risk=p.risk;
     const e=effects[0], t=next.things.find(t=>t.id===e.target);
-    if(!(currentRules(next) && physicalRisk(next,effects)!=="safe") && (i>0 || !p.agreements.length && p.garyDecision==="none")&&!effects.some(x=>["strike","disarm","climb","trigger","promise"].includes(x.kind)) && (effects.every(x=>x.kind==="say")||e.kind==="move"&&t?.kind==="object"&&(["player","milo","table","entry","gate"].includes(t.place)||next.things.find(n=>n.id===t.place)?.tags.includes("friendly")||t.id==="key"&&next.garyPermission)||e.kind==="unshackle"&&e.materials[0]==="key"||e.kind==="tag"&&e.target==="milo"&&e.tag==="bound"&&!e.enabled||e.kind==="tag"&&e.target===roomDefinition(next.room).door&&e.tag==="open"&&e.enabled&&(!watcher(next)||watcher(next)!.tags.some(t=>["friendly","bound","distracted"].includes(t))||next.room===0&&next.garyPermission)))risk="safe";
+    if(!(currentRules(next) && physicalRisk(next,effects)!=="safe") && (i>0 || !p.agreements.length && p.garyDecision==="none")&&!effects.some(x=>["strike","disarm","throw","climb","trigger","promise"].includes(x.kind)) && (effects.every(x=>x.kind==="say")||e.kind==="move"&&t?.kind==="object"&&(["player","milo","table","entry","gate"].includes(t.place)||next.things.find(n=>n.id===t.place)?.tags.includes("friendly")||t.id==="key"&&next.garyPermission)||e.kind==="unshackle"&&e.materials[0]==="key"||e.kind==="tag"&&e.target==="milo"&&e.tag==="bound"&&!e.enabled||e.kind==="tag"&&e.target===roomDefinition(next.room).door&&e.tag==="open"&&e.enabled&&(!watcher(next)||watcher(next)!.tags.some(t=>["friendly","bound","distracted"].includes(t))||next.room===0&&next.garyPermission)))risk="safe";
     const unit:Proposal={...p,risk,effects,agreements:i===0?p.agreements:[],garyDecision:i===0?p.garyDecision:"none"};
     try { applyEffects(next,unit,requestedPlayer); } catch(error) { changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the room has changed"}`);all=false;break; }
     const draw=roll===0?0:roll===99?99:(roll+i*37)%100,success=draw<chance(next,unit);

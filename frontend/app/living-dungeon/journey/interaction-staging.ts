@@ -119,7 +119,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     if (step.kind === "approach") checkedMoves([step.motion]);
     else {
       const item = find(step.item.id);
-      if (item) { item.place = "player"; item.room = "party"; delete item.position; }
+      if (item) { if(proposal.effects.some(e=>e.kind === "throw" && e.materials[0] === item.id)) Object.assign(item,copy(step.item)); item.place = "player"; item.room = "party"; delete item.position; }
       emit({ kind: "transfer", target: step.item.id, name: step.item.name, text: `${step.item.name} collected for this attempt.`, item: copy(item), from: step.from, point: step.point });
     }
   }
@@ -174,6 +174,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     const beat={...original}, old=find(beat.target), next=here(after).find(t=>t.id===beat.target);
     if (!(outcome.success && proposal.effects.some(e=>e.kind === "place" && e.target === beat.target)) && materialRules(before) && beat.kind === "transfer" && old?.place === next?.place && outcome.preparations?.some(s => s.kind === "gather" && s.item.id === beat.target)) continue;
     const source=old ? point(old.id) : beat.from;
+    if (beat.kind === "throw" && old && next) {
+      beat.from=point("player"); beat.point=next.position!; face.player=beat.point;
+      emit(beat); Object.assign(old,copy(next)); continue;
+    }
     if (beat.kind==="speech") {
       const listener=beat.target==="player" ? partner : beat.target;
       if (listener && !calling) approach("player",listener,closeConversation ? "contact" : "conversation");
@@ -242,7 +246,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       if(tag && ["wet","open","burning","quiet"].includes(tag)) frame.attachments=copy(after.attachments);
       if(beat.kind==="friendly" && beat.target==="gary")frame.garyPermission=after.garyPermission;
       if(beat.kind==="wet") { old.water=next.water; for(const t of frame.things) if(t.water!==undefined) t.water=after.things.find(n=>n.id===t.id)?.water; }
-      if(beat.kind==="damage" || beat.kind==="notice") frame.combat=copy(after.combat ?? frame.combat ?? undefined);
+      if(beat.kind==="damage" || beat.kind==="notice" || beat.kind === "fire") frame.combat=copy(after.combat ?? frame.combat ?? undefined);
     }
     if(beat.kind==="craft" && next) {
       const materials=proposal.effects.filter(e=>isConstruction(e)).flatMap(e=>e.materials);

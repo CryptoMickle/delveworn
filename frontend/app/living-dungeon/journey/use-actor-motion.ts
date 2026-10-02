@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
-import { CHARACTER_ART_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
+import { CHARACTER_ART_SCALE, visibleActorHeight, sceneSize, type SceneCharacter } from "../scene-scale";
 import { floorDistance, floorScale, walkDuration } from "./navigation";
 import type { Point } from "./scene-layout";
 import type { RoomBeat } from "./room-events";
@@ -25,7 +25,7 @@ export function useActorMotion(beat: RoomBeat | null, key: string, paused: boole
     const offsets=lengths.map(n=>n/lengths.at(-1)!),size=CHARACTER_ART_SCALE[actor as SceneCharacter];
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const duration=reduced?1:walkDuration(route);
-    const animation=node.animate(route.map((p,i)=>({left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...size,height:size.height*floorScale(p)}).width,zIndex:String(Math.round(p.top*10)),offset:offsets[i]})),{duration,fill:"forwards",easing:"linear"});
+    const animation=node.animate(route.map((p,i)=>({left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...size,height:visibleActorHeight(size.height*floorScale(p),p.top)}).width,zIndex:String(Math.round(p.top*10)),offset:offsets[i]})),{duration,fill:"forwards",easing:"linear"});
     motion.current=animation;
     let raf=0,segment=-1;
     const tick=()=>{

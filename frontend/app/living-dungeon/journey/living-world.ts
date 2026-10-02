@@ -1,3 +1,4 @@
+import { fireThrow } from "./projectiles";
 import { isConstruction } from "./construction";
 /** Versioned living-world rules; the replay boundary preserves historical outcomes. */
 import { itemOwner, type GiftDeed } from "./item-agreements";
@@ -74,7 +75,7 @@ export function afterLivingEffect(before:World,next:World,e:Effect,changes:strin
   if(currentRules(next) && e.kind==="move") reopenLoan(next,e.target,changes);
   for(const d of l.debts.filter(d=>d.status==="active")) {
     const item=next.things.find(t=>t.id===d.item);
-    const broken=d.condition==="no-fire"&&e.kind==="tag"&&e.tag==="burning"&&e.enabled||d.condition==="spare"&&["strike","disarm"].includes(e.kind)&&e.target===d.person||["return-item","bring-item"].includes(d.condition)&&(!item||item.tags.includes("broken"));
+    const broken=d.condition==="no-fire"&&(e.kind==="tag"&&e.tag==="burning"&&e.enabled||fireThrow(before,e))||d.condition==="spare"&&["strike","disarm","throw"].includes(e.kind)&&e.target===d.person||["return-item","bring-item"].includes(d.condition)&&(!item||item.tags.includes("broken"));
     const kept=["return-item","bring-item"].includes(d.condition)&&item?.place===d.person&&e.kind==="move"&&e.target===d.item;
     if(broken||kept){d.status=broken?"broken":"kept";l.trust[d.person]=(l.trust[d.person]??0)+(kept?1:-1);changes.push(`Promise ${d.status}: ${d.text}`);if(broken){const person=next.things.find(t=>t.id===d.person);if(person)person.tags=person.tags.filter(t=>t!=="friendly");}}
   }

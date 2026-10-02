@@ -9,8 +9,8 @@ import { spacingRules, crowdingAt, chooseApproach } from "./approach-spacing";
 
 export const contactRules = (world: World) => (world.living?.rules ?? 0) >= 6;
 export type ContactMotion = { actor: string; route: Point[]; focus: Point };
-type Reach = "contact" | "object" | "conversation";
-const reach = { contact: 12, object: 11, conversation: 21 };
+type Reach = "contact" | "object" | "conversation" | "throw";
+const reach = { contact: 12, object: 11, conversation: 21, throw: 45 };
 const local = (w: World, id: string) => w.things.find(t => t.id === id && (t.room === w.room || t.room === "party"));
 const length = (route: Point[]) => route.slice(1).reduce((sum, p, i) => sum + floorDistance(route[i], p), 0);
 const inside = (b: ReturnType<typeof floorObstacles>[number], p: Point) => p.left > b.left && p.left < b.right && p.top > b.top && p.top < b.bottom;
@@ -18,6 +18,8 @@ const inside = (b: ReturnType<typeof floorObstacles>[number], p: Point) => p.lef
 export function clearContact(w: World, actor: string, target: string | Point, start: Point, kind: Reach = "contact", ignorePeople = false) {
   const focus = typeof target === "string" ? roomLayout(w).pointFor(target) : target;
   const obstacles = floorObstacles(w, actor).filter(b => b.id !== target
+    // A thrown object arcs over the low worktable; standing screens still block it.
+    && !(kind === "throw" && b.id === "workbench")
     // A maintained grip is not severed by another person's passing footprint.
     && !(ignorePeople && w.things.some(t => t.kind === "person" && t.id === b.id))
     // Reach onto a surface from its edge; people cannot reach through furniture.
@@ -90,7 +92,7 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
   if (e.kind === "say") {
     // Combat dialogue shares the maneuver's step. Do not walk away from the
     // melee target to stage a later line to another listener in that exchange.
-    if (p.effects.some(x => ["strike", "disarm", "defend", "retreat"].includes(x.kind))) return;
+    if (p.effects.some(x => ["strike", "disarm", "defend", "retreat", "throw"].includes(x.kind))) return;
     // Ordinary conversation may be called across the room; it does not grant contact.
     if (t?.kind === "person" && t.id !== "player" && !/\b(shout|yell|call across|from across|rop|roper)\b/i.test(p.understanding + " " + p.effects.filter(x => x.kind === "say" && x.target === "player").map(x => x.text).join(" "))) approach("player", t.id, "conversation", true);
     return;

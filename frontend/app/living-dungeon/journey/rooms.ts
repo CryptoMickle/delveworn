@@ -23,6 +23,7 @@ export function roomDefinition(index: number) {
   if (!room) throw new Error("That room is not connected to this journey.");
   return room;
 }
+export const isMountedTorch = (t: Thing) => isWallTorch(t.id) && !t.tags.includes("portable");
 export const isWallTorch = (id: string) => ROOMS.some(r=>r.torch===id) || id===ALCOVE.torch || [...Object.values(DEEPER_ROOMS),...Object.values(HEART_ROOMS)].some(r=>r.torch===id);
 export function startingThings(): Thing[] {
   const first: Thing[] = INITIAL.map(t => ({ ...t, tags: [...t.tags], room: t.id === "player" || t.id === "milo" || t.place === "player" ? "party" : 0 }));

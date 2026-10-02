@@ -1,11 +1,11 @@
 import { here, type Thing, type World } from "./engine";
 import { roomLayout } from "./scene-layout";
-import { roomDefinition } from "./rooms";
+import { roomDefinition, isMountedTorch } from "./rooms";
 import { activeHold } from "./milo-help";
 
 /** Display only. Do not change the layout used to replay old walks. */
 export function roomMaterials(world: World, layout = roomLayout(world)) {
-  const fixed = [roomDefinition(world.room).torch, roomDefinition(world.room).door, "conduit", "supply-hatch"] as string[];
+  const fixed = [...world.things.filter(isMountedTorch).map(t=>t.id), roomDefinition(world.room).door, "conduit", "supply-hatch"] as string[];
   const attached = new Set([...world.attachments, ...(world.living?.links ?? [])].map(a => a.material));
   const bench = layout.bench.filter(t => !attached.has(t.id));
   const floor = layout.floor.filter(t => !attached.has(t.id));
