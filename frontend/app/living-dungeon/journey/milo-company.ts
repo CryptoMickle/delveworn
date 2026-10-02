@@ -16,7 +16,7 @@ export type CompanyPosition = { point: Point; blocked: boolean };
 export const companyRules = (w: World) => (w.living?.rules ?? 0) >= 9;
 export const activeCompany = (w: World) => !!w.company && w.company.status !== "ended";
 export const following = (w: World) => w.company?.status === "following" || w.company?.status === "blocked";
-export const canFollow = (w: World) => companyRules(w) && !w.won && characterCapabilities(w,"milo").canMove && characterCapabilities(w,"player").canMove && !opponents(w).length;
+export const canFollow = (w: World) => companyRules(w) && !w.miloHome && !w.won && characterCapabilities(w,"milo").canMove && characterCapabilities(w,"player").canMove && !opponents(w).length;
 const followingMessage = "Milo is following you. Walking together costs no turn.";
 const blockedMessage = "Milo cannot reach you. He waits here until you clear a path or come closer.";
 

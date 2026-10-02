@@ -123,6 +123,18 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       emit({ kind: "transfer", target: step.item.id, name: step.item.name, text: `${step.item.name} collected for this attempt.`, item: copy(item), from: step.from, point: step.point });
     }
   }
+  if (!before.miloHome && after.miloHome) {
+    const dropped = here(after).filter(t => t.kind === "object" && here(before).some(old => old.id === t.id && old.place === "milo"));
+    for (const item of dropped) {
+      Object.assign(find(item.id)!, copy(item));
+      emit({kind:"transfer",target:item.id,name:item.name,text:`Milo sets down ${item.name} before leaving.`,item:copy(item),from:point("milo"),point:roomLayout(frame).pointFor(item.id)});
+    }
+    checkedMoves(outcome.approaches);
+    frame = copy(after); frame.actors = positions(after);
+    emit({kind:"notice",target:"player",name:"Milo is safe",text:"Milo reaches the surface safely. You can continue alone.",point:point("player")});
+    for (const beat of raw.beats.filter(b => b.target !== "milo" && !dropped.some(t => t.id === b.target))) emit(beat);
+    return {...raw,beats,positions:frame.actors};
+  }
   if (contactRules(before)) checkedMoves(outcome.approaches);
   const contactWords = [proposal.understanding,...proposal.effects.filter(e=>e.kind==="say" && e.target==="player").map(e=>e.text)].join(" ");
   const closeConversation = /\b(?:hands?|handshake|hug|embrace|whisper|hånd|hånden|klem|hvisk)\b/i.test(contactWords);

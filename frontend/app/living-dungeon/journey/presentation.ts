@@ -8,11 +8,13 @@ import {liftReady,worksPassable,worksCrossing,worksPowered,sluiceHeld} from './d
 import {chapterItemLocation} from './chapter-description';
 
 export function currentGoal(w: World): string {
+  if (w.won && w.miloHome) return "You reached the surface. Milo is already safe at home. Your journey is complete.";
   if (w.won) return "You and Milo reached the surface. Your journey is complete.";
   if (journeyLost(w)) return "Your journey has ended. Your journal remembers what happened.";
   if (opponents(w).length) return "Find an opening, disarm your opponent or retreat.";
   if (w.things.find(t => t.id === "milo")?.tags.includes("bound")) return w.room===0 ? "Free Milo and find a way past Gary." : "Free Milo before travelling together.";
   if (w.company?.status === "waiting" && here(w).find(t => t.id === roomDefinition(w.room).door)?.tags.includes("open")) return "The gate is open. Call Milo back before leaving together.";
+  if(w.miloHome) return "Milo is safe at home. Explore further, revisit someone, or find your own way out.";
   if(w.scenario && w.room===5)return "Choose what to take, then return to Kevin with Milo.";
   if(deeperJourney(w)&&w.room===3&&here(w).find(t=>t.id==='echo-door')?.tags.includes('open'))return 'Echo’s gate is open. Reach the surface now, or choose the Flooded Works or Beast Pens below.';
   if(deeperJourney(w)&&w.room===6){
@@ -60,7 +62,7 @@ export function epilogue(w: World): string[] {
   const kept = w.agreements.filter(a => a.status === "kept").length, broken = w.agreements.filter(a => a.status === "broken").length;
   const scars = vitality(w, "player").max - vitality(w, "player").health;
   const made = w.things.filter(t => t.id.startsWith("made-") && ["player", "milo"].includes(t.place));
-  return ["Milo adds the way home to his map. For once, he lets you check the directions.",
+  return [w.miloHome ? "Milo reached home ahead of you. His rescue stayed safe while you continued exploring." : "Milo adds the way home to his map. For once, he lets you check the directions.",
     broken ? `Gary will remember ${broken} broken ${broken === 1 ? "promise" : "promises"}. Getting out did not erase your debts.` : kept ? "Gary has a story about an adventurer who kept their word." : w.agreements.some(a=>a.status==="released") ? "Gary agreed to release you from your remaining promise." : "You found a way through without borrowing Gary’s trust.",
     ...Array.from(new Set(w.living?.debts.map(d=>d.person)??[])).map(id=>{
       const debts=w.living!.debts.filter(d=>d.person===id);
@@ -70,5 +72,5 @@ export function epilogue(w: World): string[] {
     }),
     ...Object.entries(w.living?.gifts??{}).filter(([id])=>(!w.living?.gifts?.[id]?.to || w.living.gifts[id].to === "player") && w.things.some(t=>t.id===id&&["player","milo"].includes(t.place))).map(([id,g])=>g.exchangedFor ? `You traded for ${w.things.find(t=>t.id===id)!.name}. It is yours to keep.` : `${w.things.find(t=>t.id===g.from)?.name??g.from} let you keep ${w.things.find(t=>t.id===id)!.name}. You carry it as a gift.`),
     echoKnowledge(w).length ? `Echo prepared for ${echoKnowledge(w).join(", ")}. You found a way beyond those expectations.` : "Echo received no reports of your tricks. Your methods leave the dungeon with you.",
-    made.length ? `You bring ${made.map(t => t.name).join(" and ")} back into daylight — something that did not exist when you entered.` : scars ? "Your wounds tell part of the story. Bringing Milo home tells the rest." : "You and Milo step into daylight without wounds."];
+    made.length ? `You bring ${made.map(t => t.name).join(" and ")} back into daylight — something that did not exist when you entered.` : scars ? "Your wounds tell part of the story. Bringing Milo home tells the rest." : w.miloHome ? "You step into daylight without wounds. Milo is already safe at home." : "You and Milo step into daylight without wounds."];
 }

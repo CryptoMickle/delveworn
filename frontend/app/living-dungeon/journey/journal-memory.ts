@@ -46,6 +46,8 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if (result.success) for (const e of p.effects) {
     if (e.kind === "say" || e.kind === "reflect") memory.words.push({ ...base(), source: e.kind === "say" ? "statement" : "advice", speaker: e.kind === "say" ? e.target : "tilly", subjects: [e.target], text: e.text });
   }
+  if(!before.miloHome && after.miloHome) add("rescue",["milo"],"Milo went home through the open surface exit. He is safe; you stayed to continue exploring.",true,"milo-home","milo");
+  if(!before.miloHome && after.miloHome) for(const item of before.things.filter(t=>t.kind==="object"&&t.place==="milo")) { const now=after.things.find(t=>t.id===item.id); if(now&&now.place!=="milo") add("transfer",["milo",item.id],`Milo left ${item.name} on the floor before going home. It remains in ${roomDefinition(before.room).name}.`,true,`milo-home-item:${item.id}`,"milo"); }
   if(after.company && (before.company?.started !== after.company.started || before.company?.status !== after.company.status || before.company?.room !== after.company.room)) add("interaction",["milo","player"],after.company.message,true,`company:${after.company.started}:${after.company.status}:${after.company.room}`,"milo");
   if(after.helper && (before.helper?.started !== after.helper.started || before.helper?.status !== after.helper.status || after.helper.kind === "hold" && (before.helper?.phase !== after.helper.phase || before.helper?.message !== after.helper.message))) add("interaction",["milo",after.helper.item,...(after.helper.target?[after.helper.target]:[])],after.helper.message,true,`helper:${after.helper.started}:${after.helper.status}${after.helper.kind === "hold" ? ":"+after.helper.phase+":"+after.helper.message : ""}`,"milo");
   for(const beat of result.helperBeats ?? []) if(beat.kind === "transfer") add("transfer",["milo",beat.target,"player"],beat.text,true,`helper-transfer:${after.helper?.started}:${beat.target}:${beat.frame?.helper?.status}`,"milo");
@@ -140,9 +142,9 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
     if (!prior || prior.status !== r.status) add("report",["witness","echo"],`${r.kind} report ${r.status==='sent'?'reached Echo':r.status==='stopped'?'was stopped before delivery':'is on its way to Echo'}.`,true,`report:${r.id}:${r.status}`,r.physical?"witness":"world",r.physical?2:before.room);
   }
   if(after.courier && before.courier?.phase!==after.courier.phase && after.reports.some(r=>r.physical&&r.status==="pending")) add("interaction",["witness","conduit","echo"],after.courier.message,false,`courier:${after.turn}:${after.courier.phase}`,"witness",2);
-  if (before.room !== after.room) add("travel",["player","milo"],`You and Milo entered ${roomDefinition(after.room).name}.`,true,`travel:${after.room}`,"player");
-  if (!before.won && after.won) add("ending",["player","milo"],"You and Milo escaped together.",true,"ending","player");
-  if (before.won && !after.won) add("travel",["player","milo"],`You and Milo returned from the surface to ${roomDefinition(after.room).name} to keep exploring. The earlier escape and its consequences still happened.`,true,`return:${after.room}`,"player");
+  if (before.room !== after.room) add("travel",after.miloHome?["player"]:["player","milo"],`${after.miloHome ? "You entered alone" : "You and Milo entered"} ${roomDefinition(after.room).name}.`,true,`travel:${after.room}`,"player");
+  if (!before.won && after.won) add("ending",["player","milo"],after.miloHome ? "You escaped. Milo was already safe at home." : "You and Milo escaped together.",true,"ending","player");
+  if (before.won && !after.won) add("travel",after.miloHome?["player"]:["player","milo"],`${after.miloHome ? "You returned alone" : "You and Milo returned"} from the surface to ${roomDefinition(after.room).name} to keep exploring. The earlier escape and its consequences still happened.`,true,`return:${after.room}`,"player");
 }
 
 export function memoryObserver(memory: JourneyMemory): ReplayObserver {

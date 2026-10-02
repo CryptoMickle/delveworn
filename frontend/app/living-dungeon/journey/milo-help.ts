@@ -25,14 +25,14 @@ function permission(w: World, item: Thing) {
   return !!owner && characterCapabilities(w, owner.id).canSpeak && (owner.tags.includes("friendly") || owner.id === "gary" && item.id === "key" && w.garyPermission);
 }
 export function canMiloFetch(w: World, item: Thing) {
-  return helperRules(w) && characterCapabilities(w,"milo").canMove && freeItem(w,item) && permission(w,item)
+  return helperRules(w) && !!local(w,"milo") && characterCapabilities(w,"milo").canMove && freeItem(w,item) && permission(w,item)
     && item.place !== "player" && !(activeHelper(w) && w.helper!.kind !== "hold" && w.helper!.item === item.id);
 }
 export const activeHold = (w: World) => activeHelper(w) && w.helper!.kind === "hold";
 export function canMiloHold(w: World, item: Thing, target: string = roomDefinition(w.room).door) {
   const gate = local(w, target);
   const mechanism=deeperJourney(w)&&w.room===6&&target==='works-sluice';
-  return helperRules(w) && characterCapabilities(w,"milo").canMove && !opponents(w).length
+  return helperRules(w) && !!local(w,"milo") && characterCapabilities(w,"milo").canMove && !opponents(w).length
     && !!gate && (gate.id === roomDefinition(w.room).door || mechanism) && !gate.tags.some(t => t === "broken" || t === "burning")
     && !w.attachments.some(a => a.target === target && a.mode === "brace")
     && freeItem(w,item) && (item.place === "player" || permission(w,item)) && item.tags.some(t => t === "flexible" || t === "wooden")
@@ -91,6 +91,7 @@ export function interruptHelper(w: World, e: Effect, changes: string[]) {
 }
 export function applyHelper(w: World, e: Effect, p: Proposal, changes: string[]): boolean {
   if (e.kind !== "help") return false;
+  if (!local(w,"milo")) throw new Error("Milo is not here. He cannot help from home.");
   if (!helperRules(w)) throw new Error("Milo's errands need a current journey.");
   if (e.target !== "milo" || p.risk !== "safe" || p.agreements.length || !["bring", "hold", "cancel"].includes(e.name)) throw new Error("Ask Milo to fetch an item, hold a gate, or stop his task, as a safe request.");
   if (e.name === "cancel") {

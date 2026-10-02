@@ -26,7 +26,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       point: visible.some(t => t.id === id) ? layout.pointFor(id) : before.room === after.room && thing ? oldLayout.pointFor(id) : layout.pointFor("player") });
   };
   if (before.room !== after.room || after.won) {
-    add("notice", "player", after.won ? "You and Milo reach the surface." : `You and Milo enter ${room.name}. ${reportRules(after)&&after.room===2?reportIntroduction:room.story}`);
+    add("notice", "player", after.won ? after.miloHome ? "You reach the surface. Milo is already safe at home." : "You and Milo reach the surface." : `${after.miloHome ? "You enter" : "You and Milo enter"} ${room.name}. ${reportRules(after)&&after.room===2?reportIntroduction:room.story}`);
   } else {
     // Only dialogue accepted by the engine can appear above a speaker.
     for (const e of proposal.effects) {
