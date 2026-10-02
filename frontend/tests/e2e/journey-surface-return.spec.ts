@@ -33,6 +33,13 @@ test('the longer-journey entry reopens a completed Echo ending without resetting
   const continued=await read();expect(restoreSave(continued)?.room).toBe(6);
   expect(restoreSave(continued)?.turn).toBe(before.turn+1);
   await page.reload();await expect(page.getByLabel('The room as it is now')).toBeVisible();expect(await read()).toEqual(continued);
+  await page.getByRole('group',{name:/^Room floor/}).evaluate(async floor=>{
+    const sources=Array.from(floor.querySelectorAll<SVGImageElement>('image'),image=>image.href.baseVal);
+    const background=getComputedStyle(floor).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+    if(background)sources.push(background);
+    await Promise.all([...new Set(sources)].map(async src=>{const image=new Image();image.src=src;await image.decode();}));
+    await Promise.all(Array.from(floor.querySelectorAll('img'),image=>image.decode()));
+  });
   await page.getByLabel('The room as it is now').screenshot({path:info.outputPath('continued-below-echo.png')});
   await openPanel(page,'journal');
   await expect(page.getByRole('region',{name:'Your journey record'})).toContainText('returned from the surface');
