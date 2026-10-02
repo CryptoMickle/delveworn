@@ -1,0 +1,39 @@
+# Painted props — 2 October 2026
+
+Generated with the built-in imagegen tool, with transparent backgrounds. Packaged as WebP (quality 88, alpha quality 100); original PNGs remain in the Codex generated-images directory. No game rules, collision boundaries or saved positions are encoded in these pictures.
+
+## Final assets and source PNGs
+
+All runtime paths below are relative to `frontend/public/living-dungeon/items/`. Original PNG directory:
+`/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/`
+
+| Asset | Original PNG | Runtime dimensions |
+| --- | --- | --- |
+| loading-ramp-repaired-v1.webp | exec-e403799f-2fa6-4d8b-82ec-66e228356263.png | 640 × 427 |
+| loading-ramp-broken-v1.webp | exec-baa27928-d2ab-40c4-9124-68a767363366.png | 640 × 427 |
+| gate-wood-closed-v1.webp | exec-34387ab3-8b46-487e-8afc-7ee3110d05f6.png | 512 × 512 |
+| gate-iron-closed-v1.webp | exec-40850143-69bd-4e1b-9899-75d78a1a00b9.png | 512 × 512 |
+| cord-coil-v1.webp | exec-717b2054-d5e8-408d-b76c-11f07a762e2e.png | 384 × 256 |
+| folded-fabric-v1.webp | exec-62dbfb10-24a5-4512-bab9-07faeda1419a.png | 384 × 256 |
+| rope-restraint-v1.webp | exec-ffb922ff-e885-4e6e-ac84-54d3fd6fcd6f.png | 512 × 190 |
+
+## Prompt set / art direction
+
+Common direction: isolated, painted fantasy dungeon game prop in Delveworn's established style; material texture, dimensional edges and restrained warm highlights; readable at room scale; transparent background, no text, labels, decorative border or surrounding scene. Style references were the existing painted workbench and the original mind atlas.
+
+1. **Intact loading ramp:** weathered warm oak boards with iron brackets, elevated three-quarter game view, a small sturdy loading platform leading toward an exit. Five substantial planks and credible repair carpentry; preserve a clean silhouette and transparent surrounding space.
+2. **Broken ramp, precise edit of 1:** keep camera, frame, outer supports, lighting and dimensions. Snap the central planks with jagged ends and a visible gap. Preserve the intact outer frame so the two states occupy the same room footprint.
+3. **Closed wooden gate:** use the original atlas exit arch as the identity reference. Weathered stone arch and bronze keystone emblem, dark timber door, iron bands and ring handle. Transparent surroundings; no flat symbolic door overlay.
+4. **Closed iron hatch, precise edit of 3:** preserve the arch, camera, silhouette and lighting. Replace only the inner wooden leaf with worn dark iron plates, rivets, bands and a ring handle.
+5. **Spare cord:** a small oval coil of brown hemp cord, twisted fibres and a slightly frayed loose end, lying on the floor in elevated three-quarter view. Match the painted timber props.
+6. **Folded fabric:** a compact folded piece of muted olive linen with layered edges, stitched/frayed hems, tangible weave and soft folds. Match the cord's elevated floor view and restrained palette.
+7. **Rope restraint, using 5 as the material reference:** a transparent foreground overlay of three closely spaced hemp wraps across a humanoid waist and forearms. Curved front surfaces only, shallow U-shaped wraps, a knot near the right side with short loose ends, broad approximately 2.7:1 framing. Transparent gaps; no person, mannequin, ground, glow or vector bars.
+
+## State and placement
+
+- Ramp art follows actual brace/tether state. A climbing line leaves a broken ramp visible.
+- Closed doors use the appropriate timber/iron image; open doors retain the original Delveworn portal.
+- A broken ramp no longer paints a crack on its intact doorway or a repair board across that door.
+- Cord and fabric use the same art in the room, inspection and transfer animation.
+- Rope binding overlays are separate from Milo's locked chain and disappear when the bound condition ends.
+- Generic crafted constructions and other schematic props remain candidates for a subsequent art pass.

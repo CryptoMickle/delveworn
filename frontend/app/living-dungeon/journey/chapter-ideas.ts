@@ -1,4 +1,5 @@
 import {here,type World} from './engine';
+import {repairSupplies,loadingRampState} from './repair-description';
 import {deeperJourney} from './side-trip';
 import {roomDefinition} from './rooms';
 import {looseMaterial} from './world-rules';
@@ -12,6 +13,10 @@ const materials='What could we make from the loose materials still available her
 
 /** Editable invitations, not plans or promises of success. Never alter replayed data. */
 export function chapterStartingIdeas(w:World):string[]|null {
+  if(w.living&&w.room===1){
+    const state=loadingRampState(w);
+    return [state==='broken'?'How could we get past the collapsed ramp with the materials available here? Give me ideas without acting.':state==='rope'?'Explain what our climbing line is attached to and what happens if we take it back. Do not act yet.':'Explain which part supports the repaired ramp and what would happen if we reused it. Do not act yet.',materials,routes];
+  }
   if(!deeperJourney(w)||w.room<6)return null;
   const things=here(w),get=(id:string)=>things.find(t=>t.id===id);
   const loose=(id:string)=>{const t=get(id);return t&&t.tags.includes('portable')&&looseMaterial(w,t)?t:undefined;};
@@ -35,14 +40,17 @@ export function chapterStartingIdeas(w:World):string[]|null {
     : 'Look at the lift. Explain how our actual equipment and water power could get it moving. Do not act yet.',materials];
   if(w.room===9){
     const ideas:string[]=[];
-    const tongs=loose('foundry-tongs'),patch=loose('foundry-patch'),metal=loose('foundry-metal'),cloth=loose('foundry-cloth');
-    if(!carriedTool&&tongs)ideas.push('Pick up the forge tongs so I can work here.');
+    const tongs=loose('foundry-tongs'),metal=loose('foundry-metal'),cloth=loose('foundry-cloth');
+    const supplies=repairSupplies(w,'foundry-forge');
+    const patch=loose('foundry-patch')??supplies.parts.find(part=>supplies.tools.some(tool=>tool.id!==part.id));
+    const repairTool=supplies.tools.find(tool=>tool.id!==patch?.id);
+    if(!carriedTool&&tongs&&!get('foundry-forge')?.tags.includes('broken'))ideas.push('Pick up the forge tongs so I can work here.');
     if(!foundryCooled(w)){
       const water=things.find(t=>(t.water??0)>0&&looseMaterial(w,t));
       if(water&&get('foundry-basin'))ideas.push(`Pour one measure from ${water.name} into the cooling basin.`);
     }
-    if(foundryCooled(w)&&get('foundry-forge')?.tags.includes('broken')&&carriedTool&&patch)
-      ideas.push('Repair the forge with the loose patch plate. Keep my working tools.');
+    if(foundryCooled(w)&&get('foundry-forge')?.tags.includes('broken')&&repairTool&&patch)
+      ideas.push(`Repair the forge using ${patch.name} as the part and ${repairTool.name} as the tool. Keep the tool.`);
     if(forgeReady(w)&&carriedTool&&metal){
       if(cloth)ideas.push('Make a heat guard from the spare iron blank and insulating cloth. Keep my working tools and carry the guard.');
       ideas.push('Make a heavy pry bar from the spare iron blank. Keep my working tools and carry the bar.');

@@ -170,7 +170,7 @@ export function livingAfterTurn(before:World,after:World,p:Proposal,success:bool
 export function livingAdvice(w:World):string[] {
   if(!w.living||w.won)return [];
   const advice=[];
-  if(w.room===1&&get(w,"stores-door").tags.includes("broken"))advice.push("Milo: “The ramp has fallen. Kevin’s hammer and spare boards could mend it. Or we could rig a line and climb.”");
+  if(w.room===1&&get(w,"stores-door").tags.includes("broken"))advice.push("Milo: “The ramp has fallen. We could fit a loose wooden part with a separate metal tool and keep the tool. Or we could rig a line and climb.”");
   if(w.room===3){const kinds=w.reports.filter(r=>r.status==="sent").map(r=>r.kind);advice.push(kinds.length?`Echo has laid out counters to ${[...new Set(kinds)].join(", ")}. Try a different method.`:"Echo has received no reports. Your earlier tricks remain unknown.");advice.push("Echo sets his weight behind each blow. A direct exchange is dangerous: guard to create an opening, disarm him, or use the room.");}
   return advice;
 }

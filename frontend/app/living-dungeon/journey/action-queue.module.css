@@ -1,0 +1,9 @@
+.queue{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #465544;min-width:0}
+.queue p,.queue small{font-size:.85rem;line-height:1.5}
+.queue small{display:block;color:#bcc8af}
+.queue ol{padding-left:1.5rem}
+.queue li{padding:.65rem 0;border-bottom:1px solid #394536;overflow-wrap:anywhere}
+.queue li>div,.buttons{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+.queue button{min-height:44px}
+.queue textarea{width:100%;box-sizing:border-box;font-size:1rem}
+.queue label{display:block;margin-top:.8rem}

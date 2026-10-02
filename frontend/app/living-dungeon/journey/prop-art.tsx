@@ -16,6 +16,10 @@ export function LoosePropArt({ thing: t, world }: { thing: Thing; world?: Pick<W
   if(functions.includes('heat-guard'))return <svg viewBox="0 0 120 100" aria-hidden="true" data-prop-shape="heat-guard"><path d="m22 75 10-53 28-10 27 11 11 52-39 16Z" fill="#5a6a5c" stroke="#222f25" strokeWidth="4"/><path d="M34 30q26 10 50 0L90 69q-30 12-60 0Z" fill="#a79062" stroke="#d3bb83" strokeWidth="3"/><path d="m43 35-4 29m23-24v28m13-31 6 27" stroke="#645536" strokeWidth="3"/></svg>;
   if(functions.includes('heavy-pry'))return <DeepPropArt thing={{...t,id:'pens-bar'}} id={id}/>;
   if (["works-pump","works-sluice","lift-winch","pens-harness","pens-bar","lift-salvage"].includes(t.id)) return <DeepPropArt thing={t} id={id} />;
+  if(shape==='rope'||shape==='cloth')return <svg viewBox="100 110 1336 780" aria-hidden="true" data-prop-shape={shape} data-prop-condition={t.tags.includes('broken')?'broken':'intact'}>
+    <image href={`/living-dungeon/items/${shape==='rope'?'cord-coil':'folded-fabric'}-v1.webp`} width="1536" height="1024"/>
+    <svg x="100" y="110" width="1336" height="780" viewBox="0 0 100 100"><ConditionArt thing={t} covered={world?.attachments.some(a=>a.target===t.id&&a.mode==='smother')}/></svg>
+  </svg>;
   const cloth = t.tags.includes("cloth") || functions.includes("screen");
   return <svg viewBox="0 0 120 100" aria-hidden="true" data-prop-shape={shape} data-prop-condition={t.tags.includes("broken") ? "broken" : "intact"}>
     <defs>
@@ -45,8 +49,6 @@ export function LoosePropArt({ thing: t, world }: { thing: Thing; world?: Pick<W
       {cloth && <path d="m25 22 4 5m-5 9 4 5m-5 9 4 5m-5 9 4 5m65-48-4 6m5 7-4 6m5 8-4 6m5 8-4 6" stroke="#d2bc84" strokeWidth="2" fill="none" />}
       <path d="m16 86-9 7m17-8 7 7m67-5-5 5m9-4 12 4" stroke="#765b35" strokeWidth="5" />
     </> : shape === "wood" ? <g fill={`url(#${id}-wood)`} stroke="#382818" strokeWidth="2"><path d="m9 42 96-16 6 18-96 16ZM11 66l89-17 11 13-91 24ZM19 28l85-5 4 12-85 6Z" /><path d="m23 48 73-13M31 70l61-12M33 30l57-4" stroke="#d0ac6c66" strokeWidth="1.5" /></g>
-    : shape === "cloth" ? <><path d="M21 18q24-14 44 2l30-2 16 56-48 13-50-9 16-29Z" fill={`url(#${id}-cloth)`} stroke="#4c4130" strokeWidth="2" /><path d="m45 23-5 49m24-41 9 45m9-51 13 38M27 70l33 9" fill="none" stroke="#b19a7566" strokeWidth="3" /><path d="M31 19q15 13 31 1" fill="none" stroke="#c5a878" strokeWidth="2" /></>
-    : shape === "rope" ? <g fill="none" stroke="#45301c" strokeWidth="10"><ellipse cx="58" cy="57" rx="42" ry="22" /><ellipse cx="58" cy="53" rx="29" ry="15" /><path d="M24 62q-8 19 1 23l66 5" /><g stroke="#b49360" strokeWidth="6"><ellipse cx="58" cy="55" rx="42" ry="22" /><ellipse cx="58" cy="51" rx="29" ry="15" /><path d="M24 60q-8 19 1 23l66 5" /></g></g>
     : shape === "key" ? <g transform="rotate(-28 60 50)" fill={`url(#${id}-metal)`} stroke="#242825" strokeWidth="2"><circle cx="39" cy="37" r="17" /><circle cx="39" cy="37" r="8" fill="#15221a" /><path d="M37 52h9v29h16v-8h10v17H37Z" /></g>
     : shape === "tool" ? <><path d="m49 32 12 2-4 57-10-1Z" fill={`url(#${id}-wood)`} stroke="#382818" strokeWidth="2" /><path d="m24 22 57-4 10 6-2 19-60 3-6-8Z" fill={`url(#${id}-metal)`} stroke="#252c27" strokeWidth="3" /></>
     : shape === "chalk" ? <path d="m34 29 12-7 43 50-13 10-9-5Z" fill="#cdc5a7" stroke="#817a66" strokeWidth="3" />
@@ -91,7 +93,7 @@ export function ConditionArt({ thing: t, world, covered = false }: { thing: Thin
       <rect x="40" y="68" width="20" height="17" rx="3" fill="#6b705d" stroke="#1c2620" strokeWidth="2.5" />
       <path d="M43 71h14" stroke="#d2cba4" strokeWidth="2" />
       <circle cx="50" cy="76" r="2.5" fill="#152019" /><path d="M50 77v4" stroke="#152019" strokeWidth="2.5" />
-    </g> : t.tags.includes("bound") && <g fill="none" stroke="#baa476" strokeWidth="3"><path d="M20 59q30 20 60 0M19 64q31 20 62 0M22 70q29 20 56 0" /><path d="m47 63 10 13-10 8-7-12Z" /></g>}
+    </g> : t.tags.includes("bound") && <image href="/living-dungeon/items/rope-restraint-v1.webp" x="20" y="58" width="62" height="24"/>}
     {(t.kind === "object" && t.tags.includes("quiet") || covered) && <path d="M16 48q33 14 68 0l6 34q-35 16-79 0Z" fill="#665d42dc" stroke="#ac9970" strokeWidth="2" />}
     {t.tags.includes("disguised") && <path d="M25 30q25-25 50 0l4 15-57 1Z" fill="#524632" stroke="#b49b6f" strokeWidth="2" />}
     {t.tags.includes("wet") && <g fill="#a8d6dd" stroke="#437986" strokeWidth="1">{[20,48,77].map((x,i)=><path key={x} d={`M${x} ${35+i*12}q-10 16 0 16t0-16Z`} />)}</g>}

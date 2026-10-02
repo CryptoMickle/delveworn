@@ -1,11 +1,12 @@
 import type {Thing, World} from './engine';
+import {repairDescription} from './repair-description';
 import {deeperJourney} from './side-trip';
 import {heartJourney} from './heart-rooms';
 import {roomDefinition} from './rooms';
 import {itemOwner} from './item-agreements';
 import {sluiceHeld, worksPowered} from './deep-rules';
 import {tiedOpenMaterial} from './tied-support';
-import {foundryCooled, forgeReady, sealAuthority, heartStopped, escapeRoutesOpen} from './heart-rules';
+import {sealAuthority, heartStopped, escapeRoutesOpen} from './heart-rules';
 
 const thing = (w:World, id:string) => w.things.find(t => t.id === id);
 const fitted = (w:World, id:string) => w.attachments.some(a => a.target === id && a.mode === 'brace');
@@ -37,17 +38,13 @@ export function chapterItemOwnership(w:World, id:string, label:string):string {
 }
 
 export function chapterDescription(w:World, t:Thing):string | null {
+  const repair=repairDescription(w,t);if(repair)return repair;
   if (!deeperJourney(w)) return null;
   switch (t.id) {
     case 'thud':
       return `An orc the dungeon calls a beast. He values his freedom. ${t.tags.includes('bound') ? 'He is bound.' : 'He is free of restraints.'} ${chapterItemLocation(w,'pens-harness','The hauling harness')}`;
     case 'pens-harness':
       return 'A strong flexible hauling harness. It can repair the manual lift winch or serve another construction. A fitted harness must be detached before it can be reused.';
-    case 'works-pump':
-      return t.tags.includes('broken')
-        ? 'The pump is broken. Repair it with one loose wooden part and a carried metal tool or working lever.'
-        : worksPowered(w) ? 'The repaired pump is sending water power to the Old Lift.'
-        : 'The pump is repaired, but no water power reaches the lift. The sluice must stay turned to drive it.';
     case 'works-sluice':
       if (t.tags.includes('broken')) return 'The damaged sluice drains the passage. It can no longer be turned to send power to the lift.';
       if (!t.tags.includes('open')) return 'The sluice is closed. Floodwater fills the passage. Turn it to drain the route; a wedge, a tied line or Milo’s help can hold it there.';
@@ -55,20 +52,9 @@ export function chapterDescription(w:World, t:Thing):string | null {
       return fitted(w,t.id) ? 'The sluice is wedged open. The passage stays drained, and a repaired pump can power the lift.'
         : sluiceHeld(w) ? 'Milo is holding the sluice open. The passage stays drained while he keeps holding it.'
         : 'The sluice is turned and the water is lowering. It will spring back after this turn unless it is held, wedged or tied in place.';
-    case 'lift-winch':
-      return t.tags.includes('broken')
-        ? `The manual winch is broken. Repair it with a strong flexible part, or metal salvage and a carried tool.${worksPowered(w) ? ' Water power already drives the lift.' : ''}`
-        : 'The repaired manual winch can raise the lift without water power. Removing its fitted part stops it again.';
   }
   if (!heartJourney(w)) return null;
   switch (t.id) {
-    case 'foundry-forge':
-      if (t.tags.includes('broken')) return foundryCooled(w)
-        ? 'The forge is cracked, but its fittings are cool. Repair it with one loose metal patch and a carried metal tool. The patch stays fitted; the tool is not consumed.'
-        : 'The forge is cracked and its fittings are hot. Cool them with water from the working waterworks or a measure poured into the basin, then fit a loose metal patch with a carried metal tool.';
-      return forgeReady(w)
-        ? 'The forge is repaired and cool enough to work. With a carried metal tool and loose materials, you can shape a heat guard or heavy pry bar. Removing the fitted patch breaks the forge again.'
-        : 'The forge is repaired, but its fittings need cooling before you can work. Supply water from the works or pour a measure into the basin.';
     case 'foundry-basin':
       return `${t.tags.includes('wet') ? 'The basin holds cooling water. It keeps the forge’s fittings cool until the forge is damaged again.' : 'The basin is dry. One measure of water here will cool the forge’s fittings.'}${worksPowered(w) ? ' The working waterworks already supply cooling.' : ''}`;
     case 'foundry-water':
