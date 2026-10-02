@@ -92,7 +92,7 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
   if (e.kind === "say") {
     // Combat dialogue shares the maneuver's step. Do not walk away from the
     // melee target to stage a later line to another listener in that exchange.
-    if (p.effects.some(x => ["strike", "disarm", "defend", "retreat", "throw"].includes(x.kind))) return;
+    if (p.effects.some(x => ["strike", "disarm", "defend", "retreat", "throw", "rearm"].includes(x.kind))) return;
     // Ordinary conversation may be called across the room; it does not grant contact.
     if (t?.kind === "person" && t.id !== "player" && !/\b(shout|yell|call across|from across|rop|roper)\b/i.test(p.understanding + " " + p.effects.filter(x => x.kind === "say" && x.target === "player").map(x => x.text).join(" "))) approach("player", t.id, "conversation", true);
     return;
@@ -113,7 +113,7 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
     }
     return;
   }
-  if ((e.kind === "strike" || e.kind === "disarm") && t) approach("player", t.id);
+  if ((e.kind === "strike" || e.kind === "disarm" || e.kind === "rearm") && t) approach("player", t.id);
   if (e.kind === "tag" && t?.kind === "person" && ["bound", "disguised", "quiet"].includes(e.tag) && t.tags.includes(e.tag) !== e.enabled && t.id !== "player") approach("player", t.id);
   if (e.kind === "rest") approach("player", "kevin");
 }

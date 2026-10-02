@@ -231,7 +231,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     } else if (beat.kind==="closed") {
       if (outcome.changes.some(line=>line.includes("shuts the unbraced gate.")) && roomDefinition(frame.room).watcher) approach(roomDefinition(frame.room).watcher!,beat.target,"object");
       else approach("player",beat.target,"object");
-    } else if(beat.kind==="notice" && proposal.effects.some(e=>e.target===beat.target && e.kind==="disarm")) {
+    } else if(beat.kind==="notice" && proposal.effects.some(e=>e.target===beat.target && (e.kind==="disarm" || e.kind==="rearm"))) {
       approach("player",beat.target,"contact");
     }
 

@@ -54,6 +54,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
         if (burningPerson(before,t.id) !== burningPerson(after,t.id)) add(burningPerson(after,t.id) ? "fire" : "notice",t.id,burningPerson(after,t.id) ? "Caught fire · water can put it out" : "Flames out · injuries remain");
         if (lost > 0) add("damage", t.id, `−${lost} health · ${vitality(after, t.id).health}/${vitality(after, t.id).max} left`);
         if (!before.combat?.disarmed.includes(t.id) && after.combat?.disarmed.includes(t.id)) add("notice", t.id, "Disarmed");
+        if (before.combat?.disarmed.includes(t.id) && !after.combat?.disarmed.includes(t.id)) add("notice", t.id, "Rearmed · weapon ready");
         if (!before.combat?.surrendered.includes(t.id) && after.combat?.surrendered.includes(t.id)) add("notice", t.id, "Yields the fight");
       }
       if (!proposal.effects.some(e=>e.kind === "throw" && e.materials[0] === t.id) && (old.place !== t.place || t.kind === "object" && JSON.stringify(old.position)!==JSON.stringify(t.position))) add(t.kind === "person" ? "move" : "transfer", t.id, `${t.name} · ${sceneLocation(after, t)}`, t.kind === "object" ? t : undefined, oldLayout.pointFor(t.id));

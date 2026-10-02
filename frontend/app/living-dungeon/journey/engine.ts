@@ -36,7 +36,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo", "thud", "overseer"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; operatedAt?: number; position?: Point };
-export type Effect = { kind: "throw" | "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "rearm" | "throw" | "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -70,7 +70,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["throw", "tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["rearm", "throw", "tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -763,7 +763,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
   // Incidental gathering/building must not redefine "between me and the guard".
   // An explicit move by the player establishes a new anchor for later steps.
   let requestedPlayer = linked ? roomLayout(world).pointFor("player") : undefined;
-  if(p.effects.some(e=>["strike","disarm","defend","retreat","throw"].includes(e.kind)))units.splice(0,units.length,p.effects);
+  if(p.effects.some(e=>["strike","disarm","defend","retreat","throw","rearm"].includes(e.kind)))units.splice(0,units.length,p.effects);
   let next=clone(world), all=true;const changes:string[]=[],segments:NonNullable<Resolution["segments"]>=[];
   for(const [i,rawEffects] of units.entries()) {
     let effects = rawEffects;

@@ -84,6 +84,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       if (hpBefore !== hpAfter) add("combat",[prior.id],`${prior.name}: health ${hpBefore} → ${hpAfter}.${hpAfter===0?" Defeated.":""}`,hpAfter===0,`health:${prior.id}:${hpAfter===0?"defeated":"changed"}`);
       const yieldedBefore = before.combat?.surrendered.includes(prior.id), yieldedAfter = after.combat?.surrendered.includes(prior.id);
       if (!yieldedBefore && yieldedAfter) add("combat",[prior.id],`${prior.name} yielded.`,true,`yielded:${prior.id}`);
+      if (before.combat?.disarmed.includes(prior.id) && !after.combat?.disarmed.includes(prior.id)) add("combat",[prior.id],`You helped ${prior.name} ready their own weapon again. Injuries and allegiance were unchanged.`,true,`rearmed:${prior.id}`,"player");
       if (!before.combat?.disarmed.includes(prior.id) && after.combat?.disarmed.includes(prior.id)) add("combat",[prior.id],`${prior.name} was disarmed.`,true,`disarmed:${prior.id}`);
     }
   }

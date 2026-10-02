@@ -9,7 +9,7 @@ const STATS: Record<string, { health: number; damage: number }> = {
   kevin: { health: 20, damage: 4 }, witness: { health: 14, damage: 3 }, echo: { health: 24, damage: 6 }, thud: { health: 18, damage: 5 }, overseer: { health: 20, damage: 4 },
 };
 export const combatKinds = ["strike", "defend", "disarm", "retreat"] as const;
-export const isCombatEffect = (e: Effect) => e.kind === "throw" || (combatKinds as readonly string[]).includes(e.kind);
+export const isCombatEffect = (e: Effect) => e.kind === "throw" || e.kind === "rearm" || (combatKinds as readonly string[]).includes(e.kind);
 export const isAttack = (e: Effect) => e.kind === "strike" || e.kind === "disarm" || e.kind === "throw";
 export function vitality(w: World, id: string) {
   const max = STATS[id]?.health ?? 10;
@@ -31,6 +31,16 @@ export function validateCombat(w: World, p: Proposal) {
   if (maneuvers.length !== 1 || p.effects.some(e => !isCombatEffect(e) && e.kind !== "say") || p.garyDecision !== "none") throw new Error("Choose one combat move per turn. Prepare objects, make deals or collect belongings in a separate attempt.");
   if (w.things.find(t => t.id === "player")?.tags.includes("bound")) throw new Error("Free yourself before fighting or retreating.");
   const e = maneuvers[0];
+  if (e.kind === "rearm") {
+    if (!contactRules(w)) throw new Error("Rearming needs a current free expedition.");
+    const target = w.things.find(t => t.id === e.target && t.kind === "person" && (t.room === w.room || t.room === "party"));
+    if (!target || target.id === "player" || vitality(w, target.id).health === 0) throw new Error("Choose a living person here who can take up their weapon.");
+    if (!w.combat?.disarmed.includes(target.id)) throw new Error(`${target.name} is not disarmed. Their weapon is already ready.`);
+    if (target.tags.includes("bound")) throw new Error(`Free ${target.name}'s hands before rearming them.`);
+    if (e.materials.length || e.name || e.traits.length) throw new Error("Rearm restores their own combat equipment. It does not transfer, create or consume a loose item.");
+    if (p.risk === "safe" && !target.tags.includes("friendly") && target.id !== "milo" && !(target.id === "gary" && w.garyPermission) && !w.combat.surrendered.includes(target.id)) throw new Error(`${target.name} may refuse your approach. Rearming an unwilling person needs an uncertain or bold attempt.`);
+    return;
+  }
   if (e.kind !== "defend" && p.risk === "safe") throw new Error("An attack, disarm or retreat can fail. Choose uncertain or bold risk.");
   if (e.kind === "defend" || e.kind === "retreat") {
     if (e.target !== "player" || e.materials.length) throw new Error("Defend or retreat targets you (player). It needs no material.");
@@ -71,7 +81,10 @@ export function combatEffect(w: World, e: Effect, risk: Proposal["risk"], change
     changes.push("You break away to the entrance. The fight stops; injuries remain. Milo and the gate are unchanged.");
   } else {
     const target = w.things.find(t => t.id === e.target)!;
-    if (e.kind === "disarm") {
+    if (e.kind === "rearm") {
+      c.disarmed = c.disarmed.filter(id => id !== target.id);
+      changes.push(`You help ${target.name} ready their own weapon again. Their blows can deal ${STATS[target.id]?.damage ?? 3} damage again. Injuries and allegiance are unchanged.`);
+    } else if (e.kind === "disarm") {
       c.disarmed.push(target.id);
       changes.push(`${target.name} is disarmed. Their blows deal only 1 damage from now on; they can still guard the gate.`);
     } else {
@@ -114,7 +127,7 @@ export function retaliation(w: World, p: Proposal, success: boolean, changes: st
   if (journeyLost(w)) changes.push(vitality(w, "player").health === 0 ? "You fall. This journey is over; your journal is kept. Start a new approach when ready." : "Milo has fallen. You can no longer bring him out; this journey is over. Your journal is kept.");
 }
 export function combatContext(w: World) {
-  return { equippedWeapon: "Your sword: 5 damage on an uncertain hit, 7 on a bold hit. It is equipped combat gear, not a loose crafting material or a key.", people: w.things.filter(t => t.kind === "person" && (t.room === w.room || t.room === "party")).map(t => ({ id: t.id, ...vitality(w, t.id), status: combatStatus(w, t.id), ...(w.combat?.burns?.[t.id] ? {burnActionsRemaining:Math.max(0,w.combat.burns[t.id].litAt+2-w.turn)} : {}), retaliation: w.combat?.disarmed.includes(t.id) ? 1 : STATS[t.id]?.damage ?? 3 })), activeOpponents: opponents(w).map(t => t.id), defeated: journeyLost(w) };
+  return { equippedWeapon: "Your sword: 5 damage on an uncertain hit, 7 on a bold hit. It is equipped combat gear, not a loose crafting material or a key.", ...(contactRules(w) ? {rearming: "rearm restores a present disarmed person's own combat equipment after a reachable approach. No loose item is created or transferred; injuries, surrender and allegiance remain. Friendly or yielded people cooperate. Bound or defeated people cannot be rearmed."} : {}), people: w.things.filter(t => t.kind === "person" && (t.room === w.room || t.room === "party")).map(t => ({ id: t.id, ...vitality(w, t.id), status: combatStatus(w, t.id), ...(contactRules(w) ? {disarmed: !!w.combat?.disarmed.includes(t.id)} : {}), ...(w.combat?.burns?.[t.id] ? {burnActionsRemaining:Math.max(0,w.combat.burns[t.id].litAt+2-w.turn)} : {}), retaliation: w.combat?.disarmed.includes(t.id) ? 1 : STATS[t.id]?.damage ?? 3 })), activeOpponents: opponents(w).map(t => t.id), defeated: journeyLost(w) };
 }
 
 export function combatProposal(kind: typeof combatKinds[number], target = "player"): Proposal {
