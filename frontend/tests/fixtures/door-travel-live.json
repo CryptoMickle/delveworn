@@ -1,0 +1,296 @@
+[
+  {
+    "text": "open and enter alcove",
+    "save": {
+      "version": 12,
+      "scenario": "stores-alcove-v1",
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "reportEntries": 0,
+      "soundEntries": 0,
+      "spacingEntries": 0,
+      "runId": "departure-probe-7bd5c094-becc-47ef-aff4-78e26cfc707e",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "supply-key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        }
+      ]
+    },
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Unlock the supply hatch with Kevin\u2019s key and enter the Supply Alcove with Milo.",
+      "assumption": "The key is already in your satchel, and the hatch leads directly to the alcove.",
+      "reason": "You can open the hatch and travel through it in one request.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "tag",
+          "target": "supply-hatch",
+          "tag": "open",
+          "enabled": true,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "travel",
+          "target": "5",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "text": "Open the hatch and return to Kevin.",
+    "save": {
+      "version": 12,
+      "scenario": "stores-alcove-v1",
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "reportEntries": 0,
+      "soundEntries": 0,
+      "spacingEntries": 0,
+      "runId": "departure-probe-7bd5c094-becc-47ef-aff4-78e26cfc707e",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "supply-key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Unlock the supply hatch with Kevin\u2019s key and enter the Supply Alcove with Milo.",
+            "assumption": "The key is already in your satchel, and the hatch leads directly to the alcove.",
+            "reason": "You can open the hatch and travel through it in one request.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "supply-hatch",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "travel",
+                "target": "5",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "alcove-return",
+                "tag": "open",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "supply-key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.162674857624154,
+              "top": 61.68887892651275
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            }
+          }
+        }
+      ]
+    },
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Open the inside latch and return with Milo to Kevin\u2019s stores.",
+      "assumption": "The inside latch opens freely; Milo is ready to travel.",
+      "reason": "You can reopen the hatch from this side and head back to Kevin.",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "kind": "tag",
+          "target": "alcove-return",
+          "tag": "open",
+          "enabled": true,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        },
+        {
+          "kind": "travel",
+          "target": "1",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    }
+  }
+]

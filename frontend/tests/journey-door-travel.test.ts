@@ -1,6 +1,7 @@
 import test from 'node:test';
+import live from './fixtures/door-travel-live.json';
 import assert from 'node:assert/strict';
-import {checkProposal,departureProposal,resolve,restoreSave,newSave,type World} from '../app/living-dungeon/journey/engine';
+import {checkProposal,departureProposal,resolve,restoreSave,newSave,type World,type Save,type Proposal} from '../app/living-dungeon/journey/engine';
 import {newSideSave,newDeeperSave} from '../app/living-dungeon/journey/side-trip';
 import {stageRoomTurn} from '../app/living-dungeon/journey/interaction-staging';
 import {compactSave} from '../app/living-dungeon/journey/save-archive';
@@ -89,4 +90,13 @@ test('AI accepts the combined request despite the earlier separate-action advice
   env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;const body=JSON.parse(String(init?.body));assert.match(body.instructions,/Never ask to split opening and travel/);assert.doesNotMatch(body.instructions,/Travel is one safe effect on its own/);return Response.json({status:'completed',output_text:JSON.stringify(plan)});})as typeof fetch,
  });
  const result=await response.json();assert.equal(result.source,'ai');assert.deepEqual(result.proposal,plan);assert.equal(calls,1);
+});
+
+test('captured real AI opens and leaves in one request in both directions with exact reload',()=>{
+ for(const [index,record]of live.entries()){
+  const save=record.save as Save,plan=record.proposal as Proposal,w=restoreSave(save)!;
+  const checked=checkProposal(w,plan);assert.ok(checked.ok,checked.reason);
+  const result=resolve(w,plan,99);assert.ok(result.success);assert.equal(result.world.room,index===0?5:1);assert.equal(result.world.turn,w.turn+2);
+  const saved=placementStep(save,plan);assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(saved))),{...result.world,actors:stageRoomTurn(w,plan,result).positions});
+ }
 });

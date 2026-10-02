@@ -1,7 +1,8 @@
 import {test,expect,type Page} from '@playwright/test';
 import {SAVE_KEY,restoreSave,type Save} from '../../app/living-dungeon/journey/engine';
 import {SIDE_SAVE_KEY,newSideSave} from '../../app/living-dungeon/journey/side-trip';
-import {doorTravelSave,enterAlcove} from '../fixtures/door-travel';
+import {doorTravelSave} from '../fixtures/door-travel';
+import live from '../fixtures/door-travel-live.json';
 import {effect,proposal} from '../fixtures/journey';
 import {compose,finishAction,travelTo,closePanel} from './journey-navigation';
 const read=async(page:Page)=>restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),SIDE_SAVE_KEY))!))!;
@@ -13,7 +14,7 @@ test('one request opens and enters; navigation opens the return latch without an
  test.setTimeout(120000);const save=doorTravelSave(),before=restoreSave(save)!;let calls=0;const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/api/living-dungeon/journey',async route=>{
   const b=route.request().postDataJSON(),w=restoreSave(b.save)!;calls++;
-  await route.fulfill({json:{source:'ai',proposal:calls===1?enterAlcove():proposal([effect({kind:'tag',target:'alcove-return',tag:'open',enabled:false})]),runId:w.runId,revision:w.turn,requestId:b.requestId,message:''}});
+  await route.fulfill({json:{source:'ai',proposal:calls===1?live[0].proposal:proposal([effect({kind:'tag',target:'alcove-return',tag:'open',enabled:false})]),runId:w.runId,revision:w.turn,requestId:b.requestId,message:''}});
  });
  await setup(page,save);await compose(page,'open and enter alcove');
  const controls=page.getByLabel('Room playback'),room=page.getByRole('group',{name:/^Room floor/});
@@ -25,7 +26,12 @@ test('one request opens and enters; navigation opens the return latch without an
  await controls.getByRole('button',{name:'Next',exact:true}).click();await expect(room).toContainText('Milo Wrongturn approaches Supply hatch.');
  await finishAction(page);await expect(page.getByRole('button',{name:'Inspect Hatch to Kevin’s stores',exact:true})).toBeVisible();
  expect((await read(page)).room).toBe(5);expect((await read(page)).turn).toBe(before.turn+2);expect(calls).toBe(1);
- await room.evaluate(async node=>{await Promise.all([...new Set(Array.from(node.querySelectorAll<SVGImageElement>('image'),i=>i.href.baseVal))].map(async src=>{const i=new Image();i.src=src;await i.decode();}));});
+ await room.evaluate(async node=>{
+  const background=getComputedStyle(node).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+  const sources=[...Array.from(node.querySelectorAll<SVGImageElement>('image'),i=>i.href.baseVal),...(background?[background]:[])];
+  await Promise.all([...new Set(sources)].map(async src=>{const i=new Image();i.src=src;await i.decode();}));
+  await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+ });
  await room.screenshot({path:info.outputPath('arrived-in-alcove.png')});
  const arrived=await read(page);await page.reload();expect(await read(page)).toEqual(arrived);
  await compose(page,'Close the hatch.');await finishAction(page);await travelTo(page,'Return to Kevin’s Stores');await finishAction(page);await closePanel(page);
