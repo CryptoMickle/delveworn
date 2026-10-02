@@ -1,4 +1,6 @@
 import test from 'node:test';
+import live from './fixtures/milo-wait-upgrade-live.json';
+import type {Save,Proposal} from '../app/living-dungeon/journey/engine';
 import assert from 'node:assert/strict';
 import {restoreSave,upgradeLivingSave,departureProposal,walkingSave,continueDeeperSave,checkProposal} from '../app/living-dungeon/journey/engine';
 import {companyProposal} from '../app/living-dungeon/journey/milo-company';
@@ -35,4 +37,7 @@ test('malformed or misplaced adoption boundaries cannot reinterpret unrelated re
 });
 test('Milos carried materials remain in the stores on the first travel after adoption',()=>{
  let old=miloWaitSave();old=placementStep(old,p([e({kind:'move',target:'hammer',place:'milo'})]));old=placementStep(old,companyProposal('stay'));let save=upgradeLivingSave(old);assert.equal(restoreSave(save)!.things.find(t=>t.id==='hammer')!.room,1);save=placementStep(save,departureProposal(restoreSave(save)!,2));const w=restoreSave(save)!;assert.equal(w.things.find(t=>t.id==='hammer')!.room,1);assert.equal(w.things.find(t=>t.id==='hammer')!.place,'milo');assert.equal(checkProposal(w,p([e({kind:'move',target:'hammer',place:'player'})])).ok,false);
+});
+test('the actual AI answer leaves alone after an old wait with no duplicate instruction',()=>{
+ const save=live.save as unknown as Save,plan=live.proposal as Proposal,before=restoreSave(save)!;assert.ok(before.miloWaiting);assert.equal(plan.effects.length,1);assert.equal(plan.effects[0].kind,'travel');const next=placementStep(save,plan),after=restoreSave(next)!;assert.equal(after.turn,before.turn+1);assert.equal(after.room,2);assert.equal(after.miloWaiting?.room,1);assert.equal(after.things.find(t=>t.id==='milo')!.room,1);assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(next))),after);
 });

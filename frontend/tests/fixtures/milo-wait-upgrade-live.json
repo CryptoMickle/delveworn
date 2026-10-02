@@ -1,0 +1,390 @@
+{
+  "save": {
+    "version": 13,
+    "scenario": "journey-alcove-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "milo-wait-upgrade-61fde416-bf26-4074-a671-3e517a7b5999",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "uncertain",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Return my key before leaving here. No fires on your journey, either."
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": [
+            "return-key",
+            "no-fire"
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 58.91344560986456,
+            "top": 58.88485935289517
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "tag",
+              "target": "milo",
+              "tag": "bound",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 81.63603896932108,
+            "top": 48.541170960538125
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to Kevin\u2019s Stores.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "move",
+              "target": "hammer",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 40,
+            "top": 40
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Try our own approach.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "repair",
+              "target": "stores-door",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "stores-boards"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ],
+          "agreements": []
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 77.83732514237585,
+            "top": 45.311121073487236
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to The Listening Archive.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "2",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "witness": {
+            "left": 70,
+            "top": 52
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "understanding": "Travel together to Kevin\u2019s Stores.",
+          "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+          "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "travel",
+              "target": "1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "entry",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "status": "ready",
+          "garyDecision": "none",
+          "agreements": [],
+          "risk": "safe",
+          "understanding": "Milo, wait here until I call you.",
+          "assumption": "",
+          "reason": "",
+          "effects": [
+            {
+              "kind": "help",
+              "target": "milo",
+              "name": "stay",
+              "place": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "materials": [],
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      }
+    ],
+    "miloWaitEntries": 8
+  },
+  "text": "go back to witness",
+  "proposal": {
+    "garyDecision": "none",
+    "status": "ready",
+    "understanding": "Travel back alone to Miss Morgue in the Listening Archive, leaving Milo waiting in Kevin\u2019s Stores.",
+    "assumption": "Milo remains where he is until you return or ask him to follow.",
+    "reason": "The repaired onward door is open.",
+    "risk": "safe",
+    "agreements": [],
+    "effects": [
+      {
+        "kind": "travel",
+        "target": "2",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  }
+}
