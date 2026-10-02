@@ -14,9 +14,23 @@ import {handleJourney,journeyAiInternals} from "../app/living-dungeon/journey/ai
 import {operatorSave,garyOpensGate} from "./fixtures/npc-operation";
 import {placementStep} from "./fixtures/object-placement";
 import {effect,proposal} from "./fixtures/journey";
+import live from "./fixtures/npc-operation-live.json";
 const world=()=>restoreSave(operatorSave())!;
 const point=(w:World,id:string)=>roomLayout(w).pointFor(id);
 const open=(w:World,id="door")=>w.things.find(t=>t.id===id)!.tags.includes("open");
+
+test("both recorded real AI replies operate Gary's gate without moving the player, including reload",()=>{
+ let save=operatorSave();const before=restoreSave(save)!;
+ for(const [index,record]of live.cases.entries()){
+  const p=record.proposal as Proposal,w=restoreSave(save)!,checked=checkProposal(w,p);assert.ok(checked.ok,checked.reason);
+  assert.equal(requestedOperatorIssue(w,p,record.text),"");
+  assert.ok(p.effects.some(e=>e.kind==="operate"&&e.name==="gary"&&e.enabled===(index===0)));
+  save=placementStep(save,p);const after=restoreSave(save)!;
+  assert.equal(open(after),index===0);assert.equal(after.turn,before.turn+index+1);
+  assert.deepEqual(point(after,"player"),point(before,"player"));assert.deepEqual(after.combat,before.combat);
+  assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(save))),after);
+ }
+});
 
 test("Gary approaches and opens the gate in one turn, while the player stays put",()=>{
  const w=world(),raw=JSON.stringify(w);assert.ok(checkProposal(w,garyOpensGate).ok);assert.equal(JSON.stringify(w),raw);

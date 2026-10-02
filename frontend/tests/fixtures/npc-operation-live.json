@@ -1,0 +1,59 @@
+{
+  "source": "Two real AI replies from isolated synthetic candidate requests, 2026-10-02; no user saves.",
+  "cases": [
+    {
+      "text": "Ask Gary to open the exit gate.",
+      "providers": 1,
+      "ms": 6810,
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Ask Gary to open the exit gate.",
+        "assumption": "Gary is willing and can reach the gate.",
+        "reason": "Gary opens the gate for you.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "operate",
+            "target": "door",
+            "tag": "open",
+            "enabled": true,
+            "place": "table",
+            "materials": [],
+            "name": "gary",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "text": "Ask Gary to close the exit gate.",
+      "providers": 1,
+      "ms": 4579,
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Gary to close the open exit gate.",
+        "assumption": "Gary is friendly and can operate the gate safely.",
+        "reason": "Gary can shut the gate from his post.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "operate",
+            "target": "door",
+            "tag": "open",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "gary",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      }
+    }
+  ]
+}
