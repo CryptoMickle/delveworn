@@ -1,4 +1,6 @@
 import test from 'node:test';
+import live from './fixtures/milo-wait-live.json';
+import type {Save,Proposal} from '../app/living-dungeon/journey/engine';
 import assert from 'node:assert/strict';
 import {aiContext,checkProposal,resolve,restoreSave,departureProposal,returnFromSurfaceProposal,canReturnFromSurface,here,type World} from '../app/living-dungeon/journey/engine';
 import {waitHereProposal} from '../app/living-dungeon/journey/milo-wait';
@@ -47,4 +49,10 @@ test('a present waiting Milo can go home through the actual open surface exit',(
 test('carried equipment stays with Milo, cannot be retrieved remotely, then travels with him after reunion',()=>{
  let w=restoreSave(miloWaitSave())!;item(w,'hammer').place='milo';item(w,'hammer').room='party';w=resolve(w,waitThenArchive,0).world;assert.equal(checkProposal(w,p([e({kind:'move',target:'hammer',place:'player'})])).ok,false);
  w=resolve(w,departureProposal(w,1),0).world;assert.equal(item(w,'hammer').place,'milo');assert.equal(item(w,'hammer').room,1);w=resolve(w,companyProposal('follow'),0).world;assert.equal(item(w,'hammer').room,'party');w=resolve(w,departureProposal(w,2),0).world;assert.ok(here(w).some(t=>t.id==='hammer'));assert.equal(item(w,'hammer').place,'milo');
+});
+test('captured real AI waiting and reunion replay after reload with the actual room membership',()=>{
+ for(const [i,c] of live.cases.entries()){
+  const save=c.save as unknown as Save,plan=c.proposal as Proposal,w=restoreSave(save)!;assert.ok(checkProposal(w,plan).ok);const next=placementStep(save,plan),after=restoreSave(next)!;assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(next))),after);
+  if(i===0){assert.equal(after.room,2);assert.equal(after.miloWaiting?.room,1);assert.ok(!here(after).some(t=>t.id==='milo'));}else{assert.equal(after.room,1);assert.ok(!after.miloWaiting);assert.equal(after.company?.status,'following');assert.equal(item(after,'milo').room,'party');}
+ }
 });
