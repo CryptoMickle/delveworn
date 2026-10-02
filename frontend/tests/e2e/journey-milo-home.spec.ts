@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
-import {miloHomeSave,homeThenWitness} from '../fixtures/milo-home';
+import live from '../fixtures/milo-home-live.json';
+import {miloHomeSave} from '../fixtures/milo-home';
 import {EXPEDITION_SAVE_KEY} from '../../app/living-dungeon/journey/side-trip';
 import {SAVE_KEY,restoreSave} from '../../app/living-dungeon/journey/engine';
 import {compose,finishAction,closePanel} from './journey-navigation';
@@ -7,7 +8,7 @@ import {compose,finishAction,closePanel} from './journey-navigation';
 test('Milo leaves visibly before the player returns alone; reload keeps him safely home',async({page},info)=>{
  test.setTimeout(120000);const save=miloHomeSave(),before=restoreSave(save)!;let calls=0;const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({key,value,main})=>{if(!localStorage.getItem(key))localStorage.setItem(key,value);localStorage.setItem(main,'unrelated-journey-untouched');},{key:EXPEDITION_SAVE_KEY,value:JSON.stringify(save),main:SAVE_KEY});
- await page.route('**/api/living-dungeon/journey',async route=>{calls++;const b=route.request().postDataJSON(),w=restoreSave(b.save)!;await route.fulfill({json:{source:'ai',runId:w.runId,revision:w.turn,requestId:b.requestId,proposal:homeThenWitness}});});
+ await page.route('**/api/living-dungeon/journey',async route=>{calls++;const b=route.request().postDataJSON(),w=restoreSave(b.save)!;await route.fulfill({json:{source:'ai',runId:w.runId,revision:w.turn,requestId:b.requestId,proposal:live.proposal}});});
  await page.goto('/living-dungeon/adventure');const room=page.getByRole('group',{name:/^Room floor/}),milo=room.locator('[data-person-id="milo"]');
  await expect(milo).toBeVisible();await compose(page,'tell milo to go home and return to witness');
  const controls=page.getByLabel('Room playback');await controls.getByRole('button',{name:'Pause',exact:true}).click();await closePanel(page);

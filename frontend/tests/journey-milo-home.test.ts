@@ -1,6 +1,7 @@
 import test from 'node:test';
+import live from './fixtures/milo-home-live.json';
 import assert from 'node:assert/strict';
-import {aiContext,checkProposal,resolve,restoreSave,departureProposal,returnFromSurfaceProposal,continueDeeperSave,here,type World} from '../app/living-dungeon/journey/engine';
+import {aiContext,checkProposal,resolve,restoreSave,departureProposal,returnFromSurfaceProposal,continueDeeperSave,here,type World,type Save,type Proposal} from '../app/living-dungeon/journey/engine';
 import {newDeeperSave,newHeartSave} from '../app/living-dungeon/journey/side-trip';
 import {stageRoomTurn} from '../app/living-dungeon/journey/interaction-staging';
 import {roomLayout} from '../app/living-dungeon/journey/scene-layout';
@@ -79,4 +80,10 @@ test('AI receives the new departure rule and accepts the old rejected request wi
  journeyAiInternals.clearCache();const save=miloHomeSave();let calls=0;
  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'tell milo to go home and return to witness',requestId:'milo-home-test',conversation:{selected:null,turns:[{attempt:'tell milo to go home and return to witness',question:'Milo cannot travel home alone. Should you both return to the Witness?',selected:null}]}})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;assert.match(JSON.parse(String(init?.body)).instructions,/Milo can leave independently/);return Response.json({status:'completed',output_text:JSON.stringify(homeThenWitness)});})as typeof fetch});
  const result=await response.json();assert.equal(result.source,'ai');assert.deepEqual(result.proposal,homeThenWitness);assert.equal(calls,1);
+});
+
+test('captured real AI sends Milo home and backtracks alone with exact journal replay',()=>{
+ const save=live.save as unknown as Save,plan=live.proposal as Proposal,w=restoreSave(save)!;assert.ok(checkProposal(w,plan).ok);
+ const next=placementStep(save,plan),after=restoreSave(next)!;assert.ok(after.miloHome);assert.equal(after.room,2);assert.equal(after.won,false);assert.equal(after.turn,w.turn+2);
+ assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(next))),after);assert.ok(!here(after).some(t=>t.id==='milo'));
 });
