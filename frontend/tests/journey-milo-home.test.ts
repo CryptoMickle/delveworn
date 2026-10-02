@@ -50,6 +50,10 @@ test('carried materials remain on the floor, before the departure animation, wit
  const beats=stageRoomTurn(w,sendMiloHome,r).beats;assert.ok(beats.findIndex(b=>b.kind==='transfer'&&b.target==='hammer')<beats.findIndex(b=>b.kind==='approach'&&b.target==='milo'));
  const moved=resolve(r.world,departureProposal(r.world,2),0).world;assert.equal(item(moved,'hammer').room,3);assert.ok(!here(moved).some(t=>t.id==='hammer'));
 });
+test('an unfinished fetch stops without claiming Milo kept the equipment he left behind',()=>{
+ const w=restoreSave(miloHomeSave())!;item(w,'hammer').place='milo';w.helper={item:'hammer',room:3,phase:'returning',status:'working',started:w.turn,message:'Bringing the hammer.'};
+ const r=resolve(w,sendMiloHome,0);assert.equal(r.world.helper!.status,'cancelled');assert.doesNotMatch(r.world.helper!.message,/keeps/);assert.notEqual(item(r.world,'hammer').place,'milo');assert.ok(r.world.miloHome);
+});
 test('absent Milo cannot be targeted, summoned, fetch, hold or follow; the player can finish alone',()=>{
  let w=resolve(restoreSave(miloHomeSave())!,sendMiloHome,0).world;assert.equal(canFollow(w),false);assert.equal(canMiloFetch(w,item(w,'bell')),false);assert.equal(canMiloHold(w,item(w,'rope')),false);
  for(const plan of [sendMiloHome,companyProposal('follow'),helperProposal('bring','bell'),p([e({kind:'say',target:'milo',text:'Come back.'})]),p([e({kind:'move',target:'milo',place:'entry'})]),p([e({kind:'move',target:'hammer',place:'milo'})])])assert.equal(checkProposal(w,plan).ok,false);

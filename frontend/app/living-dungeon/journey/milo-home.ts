@@ -37,7 +37,6 @@ export function applyMiloHome(w: World, e: Effect, p: Proposal, changes: string[
   if (e.kind !== "help" || e.name !== "home") return false;
   if (e.target !== "milo" || p.risk !== "safe" || p.agreements.length || e.materials.length) throw new Error("Ask Milo to go home as a safe request, without materials or new promises.");
   const passage = homePassage(w);
-  cancelHelper(w, "Milo stops his errand to go home.", changes);
   if (w.company) { w.company.status = "ended"; w.company.message = "Milo leaves for home. You continue alone."; }
   // No invisible inventory transfer or loss. He sets carried expedition items
   // down at his actual feet before walking out; ownership and loans remain.
@@ -45,6 +44,7 @@ export function applyMiloHome(w: World, e: Effect, p: Proposal, changes: string[
   const items = w.things.filter(t => t.kind === "object" && t.place === "milo" && (t.room === "party" || t.room === w.room));
   for (const item of items) { item.place = floorPlace(point); item.room = w.room; item.position = { ...point }; }
   if (items.length) changes.push(`Milo sets down ${items.map(t => t.name).join(", ")} before leaving. They remain here for you; ownership and promises are unchanged.`);
+  cancelHelper(w, "Milo stops his errand to go home.", changes);
   approachForEffect(w, "milo", passage.target, "object", approaches);
   w.things.find(t => t.id === "milo")!.room = 4;
   w.miloHome = { from: w.room, turn: w.turn + 1 };
