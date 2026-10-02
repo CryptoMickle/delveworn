@@ -1,3 +1,4 @@
+import { characterName } from "../character-identity";
 import { favorsStart } from "./campaign";
 import { FAMILY_COPY } from "./catalogue";
 import type { Entity, Family, Relationship, Room, Run } from "./types";
@@ -54,6 +55,7 @@ const companionCopy = new Map<string, string>([
 ]);
 export const displayName = (name: string) => aliases.get(name) ?? name;
 export function entityName(room: Room, entity: Entity): string {
+  if (entity.role === "echo" || entity.role === "observer") return characterName({id:entity.role === "echo" ? "echo" : "witness",name:entity.name});
   if (entity.role === "evidence" && room.goal === "evidence") return "The Missing Record";
   const cast = entity.role === "guardian" && guardianCast(room.family);
   if (isMiloEcho(room, entity)) return "Milo’s Echo";

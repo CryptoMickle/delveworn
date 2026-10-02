@@ -1,4 +1,5 @@
 "use client";
+import { characterName } from "../character-identity";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { beatDuration, type RoomBeat, type RoomTurn } from "./room-events";
 import type { World } from "./engine";
@@ -32,7 +33,7 @@ export function RoomMoment({ beat, world }: { beat: RoomBeat; world: World }) {
   const textPoint = { left: `${clamp(point.left, 43, 57)}%`, top: `${beat.kind === "speech" ? clamp(point.top - 55, 4, 22) : clamp(point.top + 7, 10, 70)}%` };
   const motion = { left: `${point.left}%`, top: `${point.top - 5}%`, "--from-left": `${beat.from?.left ?? point.left}%`, "--from-top": `${(beat.from?.top ?? point.top) - 5}%` } as CSSProperties;
   return <div className={styles.roomMoment} aria-label="Room action" role="status" aria-live="polite" data-room-event={beat.kind}>
-    {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{beat.name}</b><q>{beat.text}</q></div>
+    {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{characterName({id:beat.target,name:beat.name})}</b><q>{beat.text}</q></div>
       : <>
         {beat.item && ["transfer", "craft", "throw"].includes(beat.kind) && <div className={styles.momentItem} data-projectile={beat.kind === "throw" || undefined} style={motion}><LoosePropArt thing={beat.kind === "throw" ? {...beat.item,position:undefined} : beat.item} world={world} /></div>}
         {!(["approach", "interrupted"].includes(beat.kind)) && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
@@ -44,7 +45,7 @@ export function RoomMoment({ beat, world }: { beat: RoomBeat; world: World }) {
 }
 export function RoomMomentControls({ moment, playback }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback> }) {
   return <div className={styles.momentControls} aria-label="Room playback" data-interrupted={!playback.beat && !!moment.interruption || undefined}>
-    <span role={!playback.beat ? "status" : undefined}>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${playback.beat.name} speaks` : playback.beat.text}` : moment.interruption ? <><strong>Turn {moment.turn} · Plan stopped</strong>{moment.interruption}</> : `Turn ${moment.turn} · Finished`}</span>
+    <span role={!playback.beat ? "status" : undefined}>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${characterName({id:playback.beat.target,name:playback.beat.name})} speaks` : playback.beat.text}` : moment.interruption ? <><strong>Turn {moment.turn} · Plan stopped</strong>{moment.interruption}</> : `Turn ${moment.turn} · Finished`}</span>
     <div><button aria-label="Playback speed" onClick={()=>playback.setSpeed(playback.speed===1?2:1)}>{playback.speed}×</button>{playback.beat ? <><button onClick={playback.pause}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
   </div>;
 }

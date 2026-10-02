@@ -1,4 +1,5 @@
 "use client";
+import { characterIdentity } from "../character-identity";
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { combatStatus, vitality } from "./combat";
 import { here, type World } from "./engine";
@@ -104,8 +105,8 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
     <svg className={styles.labelLeaders} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {things.map(t => <path key={t.id} data-label-leader={t.id} ref={node => { if (node) leaders.current.set(t.id, node); else leaders.current.delete(t.id); }} vectorEffect="non-scaling-stroke" />)}
     </svg>
-    {layout.people.map(t => { const spot = initialLabels.get(t.id)!; return <span key={t.id} ref={node => { if (node) labels.current.set(t.id, node); else labels.current.delete(t.id); }} className={styles.actorLabel} data-label-for={t.id} aria-hidden="true" data-selected={selected === t.id || undefined} style={{ left: `${spot.left}%`, top: `${spot.top}%` }}>
-      {shortName(t)}{combatStatus(world, t.id) ? <small>{combatStatus(world, t.id)} · {vitality(world, t.id).health}/{vitality(world, t.id).max}</small> : t.tags.includes("bound") ? <small>{restraintLabel(world, t)}</small> : null}
+    {layout.people.map(t => { const spot = initialLabels.get(t.id)!, identity=characterIdentity(t.id); return <span key={t.id} ref={node => { if (node) labels.current.set(t.id, node); else labels.current.delete(t.id); }} className={styles.actorLabel} data-label-for={t.id} aria-hidden="true" data-selected={selected === t.id || undefined} style={{ left: `${spot.left}%`, top: `${spot.top}%` }}>
+      {identity ? <>{identity.name}<small>({identity.role})</small></> : shortName(t)}{combatStatus(world, t.id) ? <small>{combatStatus(world, t.id)} · {vitality(world, t.id).health}/{vitality(world, t.id).max}</small> : t.tags.includes("bound") ? <small>{restraintLabel(world, t)}</small> : null}
     </span>; })}
     <svg className={styles.materialLines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {tethers.map(link => <path key={link.material} ref={node => { if (node) lines.current.set(link.material, node); else lines.current.delete(link.material); }} data-link-material={link.material} data-link-target={link.target} vectorEffect="non-scaling-stroke" />)}

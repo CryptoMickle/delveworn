@@ -43,9 +43,9 @@ export function operationContext(w:World) {
  * creative instructions remain with the interpreter, never a keyword executor. */
 export function requestedOperatorIssue(w:World,p:Proposal,text:string) {
   if(!materialRules(w)||p.status!=="ready")return "";
-  const match=text.trim().match(/^(?:please\s+)?(?:ask\s+)?(?:the\s+)?(gary|milo|kevin|witness|echo|thud|overseer)(?:[,:]\s*|\s+)(?:(?:to|please|can you|could you|would you)\s+)*(open|close)\s+(?:(?:the|this|exit|onward|final)\s+)*(?:gate|door)[.!?]?$/i);
+  const match=text.trim().match(/^(?:please\s+)?(?:ask\s+)?(?:the\s+)?(gary|milo|kevin|witness|echo|thud|overseer|miss\s+morgue(?:\s*\(witness\))?|chairman(?:\s+below)?(?:\s*\(echo\))?)(?:[,:]\s*|\s+)(?:(?:to|please|can you|could you|would you)\s+)*(open|close)\s+(?:(?:the|this|exit|onward|final)\s+)*(?:gate|door)[.!?]?$/i);
   if(!match)return "";
-  const actor=match[1].toLowerCase(),enabled=match[2].toLowerCase()==="open",gate=roomDefinition(w.room).door;
+  const addressed=match[1].toLowerCase(),actor=addressed.startsWith("miss")?"witness":addressed.startsWith("chairman")?"echo":addressed,enabled=match[2].toLowerCase()==="open",gate=roomDefinition(w.room).door;
   if(p.effects.some(e=>e.kind==="tag"&&e.target===gate&&e.tag==="open") || p.effects.some(e=>e.kind==="operate"&&(e.name!==actor||e.target!==gate||e.enabled!==enabled)))return `The player asked ${actor} to ${enabled?"open":"close"} the gate. Use operate with that NPC as name; do not substitute the player or another NPC. If they cannot act, explain that without changing the gate.`;
   return "";
 }

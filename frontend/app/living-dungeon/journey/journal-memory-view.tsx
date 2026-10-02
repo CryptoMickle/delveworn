@@ -1,3 +1,4 @@
+import { characterName } from "../character-identity";
 import { useEffect, useRef, useState } from "react";
 import { recall, type JourneyMemory } from "./journal-memory";
 import { roomDefinition } from "./rooms";
@@ -37,7 +38,7 @@ export function JournalMemoryView({ memory, fullHistoryRequest = 0 }: { memory: 
     <details>
       <summary>Words and advice</summary>
       <p>What was said is separate from what happened. An offer or a claim does not transfer an item or fulfil a promise.</p>
-      {words.map(w=><p key={w.id}><span className={styles.small}>Turn {w.turn} · {w.source==="advice"?"Tilly’s advice":`${({player:"You",milo:"Milo",gary:"Gary",kevin:"Kevin",witness:"The Witness",echo:"Echo"}[w.speaker]??w.speaker)} said`}</span><br/>“{w.text}”</p>)}
+      {words.map(w=><p key={w.id}><span className={styles.small}>Turn {w.turn} · {w.source==="advice"?"Tilly’s advice":`${characterName({id:w.speaker,name:({player:"You",milo:"Milo",gary:"Gary",kevin:"Kevin"}[w.speaker]??w.speaker)})} said`}</span><br/>“{w.text}”</p>)}
       {!words.length && <p>No conversation yet.</p>}
     </details>
     <details ref={fullHistory}>
@@ -49,7 +50,7 @@ export function JournalMemoryView({ memory, fullHistoryRequest = 0 }: { memory: 
     <details>
       <summary>All words and advice · {memory.words.length} {memory.words.length === 1 ? "entry" : "entries"}</summary>
       <p>These are statements, not proof that an action happened.</p>
-      {memory.words.slice(0,spoken).map(w=><p key={w.id}><span className={styles.small}>Turn {w.turn} · {w.source === "advice" ? "Tilly" : ({player:"You",gary:"Gary",milo:"Milo",kevin:"Kevin",witness:"The Witness",echo:"Echo"}[w.speaker]??w.speaker)}</span><br/>“{w.text}”</p>)}
+      {memory.words.slice(0,spoken).map(w=><p key={w.id}><span className={styles.small}>Turn {w.turn} · {w.source === "advice" ? "Tilly" : characterName({id:w.speaker,name:({player:"You",milo:"Milo",gary:"Gary",kevin:"Kevin"}[w.speaker]??w.speaker)})}</span><br/>“{w.text}”</p>)}
       {spoken < memory.words.length && <button onClick={()=>setSpoken(n=>n+20)}>Show next {Math.min(20,memory.words.length-spoken)} statements</button>}
     </details>
   </section>;

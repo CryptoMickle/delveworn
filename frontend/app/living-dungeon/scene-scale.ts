@@ -16,6 +16,7 @@ export const CHARACTER_SCALE = {
 export const CHARACTER_ART_SCALE = {
   ...CHARACTER_SCALE,
   witness: { height: 180, aspect: 605 / 887 },
+  echo: { height: 270, aspect: 1206 / 1245 },
 } as const;
 export type SceneCharacter = keyof typeof CHARACTER_SCALE;
 export const PROP_SCALE = {

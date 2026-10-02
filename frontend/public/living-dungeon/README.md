@@ -43,3 +43,7 @@ Use case: background-extraction. Edit target: this eight-sprite Delveworn game a
 ## Motion and delivery
 
 No idle animation loop, continuous particles, video or WebGL. Movement uses existing bounded transitions; attack, Storm and interaction flashes finish after 650 ms. Reduced-motion mode disables those flashes and transitions. Static health bars, protection, hidden-state rings, chains, line-of-sight and report routes remain available. No additional OpenAI request is needed to display the graphics. Built-in image generation charges are not exposed by the tool and have not been estimated as API usage.
+
+## Chairman sprite restoration — 2026-10-02
+
+`/monsters/boss-4-chairman-below-sprite-v2.webp` is a transparent extraction/restoration made with the built-in imagegen tool using the original `/monsters/boss-4-chairman-below.webp` painting as the reference. It preserves the Chairman, costume, pose, staff and goblet; removes background between crown points; and completes cape areas obscured by furniture. Native generated PNG: 1216 × 1294 RGBA; WebP encoding quality 95, alpha quality 100. Original portrait remains unchanged. Sprite viewBox: `4 9 1206 1245`. This is a restored raster rendition, not a claim of a pixel-identical mask. Historical collision footprints are unchanged; only the displayed silhouette aspect is updated.
