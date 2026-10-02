@@ -66,7 +66,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
     const detachedRestraint = result.success ? before.living?.links.find(link => link.kind === "restraint" && link.target === prior.id
       && p.effects.some(e => e.kind === "detach" && e.target === link.material)) : undefined;
     const direct = !!detachedRestraint || result.success && p.effects.some(e=>e.target===prior.id && !["say","reflect"].includes(e.kind));
-    if (prior.kind === "object" && prior.place !== now.place && result.success && p.effects.some(e=>e.kind==="move"&&e.target===prior.id||e.kind==="agreement"&&e.name==="gift"&&e.materials[0]===prior.id)) {
+    if (prior.kind === "object" && prior.place !== now.place && result.success && p.effects.some(e=>e.kind==="move"&&e.target===prior.id||e.kind==="agreement"&&["gift","handover"].includes(e.name)&&e.materials[0]===prior.id)) {
       add("transfer",[prior.id,prior.place,now.place],`You moved ${prior.name} from ${place(before,prior.place)} to ${place(after,now.place)}.`,npc(prior.place)||npc(now.place),`transfer:${prior.id}:${prior.place}:${now.place}`,"player");
     }
     for (const tag of ["bound","friendly","broken","open","burning","disguised"] as const) {

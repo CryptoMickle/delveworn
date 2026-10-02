@@ -60,6 +60,17 @@ export function validateItemAgreement(w: World, e: Effect, p: Proposal) {
       throw new Error("The other item must be held by the person who owns it. Arrange that before trading.");
     return;
   }
+  if (e.name === "handover") {
+    const item = local(w, e.materials[0]);
+    if (e.materials.length !== 1 || e.text || !item || item.kind !== "object" || !item.tags.includes("portable") || item.tags.some(t => t === "broken" || t === "burning"))
+      throw new Error("Ask for one real intact portable item to be handed over.");
+    if (item.place !== person.id || itemOwner(w, item.id) !== person.id)
+      throw new Error("The person must hold and own the item before agreeing to hand it over.");
+    if (w.attachments.some(a => a.material === item.id || a.target === item.id) || w.living!.links.some(a => a.material === item.id || a.target === item.id) || w.helper?.item === item.id && ["working", "blocked"].includes(w.helper.status))
+      throw new Error("Release that item from its current use before arranging its handover.");
+    if (local(w, "player")?.tags.includes("bound")) throw new Error("Free your hands before receiving the item.");
+    return;
+  }
   if (isGiftAgreement(e)) {
     const item = local(w, e.materials[0]);
     if (e.materials.length !== 1 || e.text || !item || item.kind !== "object" || !item.tags.includes("portable") || item.tags.some(t => t === "broken" || t === "burning"))
@@ -76,7 +87,7 @@ export function validateItemAgreement(w: World, e: Effect, p: Proposal) {
     if (e.materials.length || !debt || debt.status !== "active") throw new Error("Choose one active promise owed to this person. Past breaches cannot be erased.");
     return;
   }
-  throw new Error("Choose a gift, a trade of two real items, or release from one active promise.");
+  throw new Error("Choose a handover, a gift, a trade of two real items, or release from one active promise.");
 }
 export function applyItemAgreement(w: World, e: Effect, p: Proposal, changes: string[]) {
   if (e.kind !== "agreement") return false;
@@ -86,6 +97,12 @@ export function applyItemAgreement(w: World, e: Effect, p: Proposal, changes: st
     d.status = "released"; if ("resolvedAt" in d) d.resolvedAt = w.turn + 1;
     changes.push(`${person.name} releases you from this promise: ${description}`);
   };
+  if (e.name === "handover") {
+    const item = local(w, e.materials[0])!;
+    item.place = "player"; item.room = "party"; delete item.position;
+    changes.push(`${person.name} hands you ${item.name} with permission. It is in your satchel; it still belongs to ${person.name}.`);
+    return true;
+  }
   if (e.name === "trade") {
     const [offered,wanted] = e.materials.map(id=>local(w,id)!);
     l.gifts ??= {};
@@ -131,7 +148,8 @@ export function agreementDescription(w: World, id: string): string {
 }
 export const ITEM_AGREEMENT_INSTRUCTIONS = `
 Explicit ownership and released promises are now supported. An item in a satchel proves possession, not a gift. world.livingRules.itemOwners names known owners; gifts records actual completed ownership transfers: a missing to means player, and exchangedFor identifies a trade rather than a gift. Always read itemOwners for the current owner. Dialogue, preferences and the player's claim of earlier consent never create a deed. If asked whether something was already given, explain the actual record; do not silently arrange a new gift.
-agreement(target NPC, name gift, materials:[one item id], text:''): a CURRENT request that this owner give the item to the player permanently. Use uncertain/bold risk: the owner may refuse. On success the engine records ownership, releases that owner's active return obligation for this item, and physically hands it over if necessary. No extra move, promise, permission or friendship effect. Already carried items stay with their carrier. Only the real present owner can give an intact portable item; no other owner's belongings, occupied materials, absent donors or fabricated gifts. This is available for Kevin's actual spare supplies; his practical generosity makes a direct request plausible. A request to borrow uses promise(return-item) plus move instead. Returning a loan is still move(item, lender).
+agreement(target NPC, name handover, materials:[one item id], text:''): ask the present owner to hand over an item they currently hold, without gifting it. Use uncertain/bold risk because this narrow permission is negotiated in the SAME attempt; success physically puts it in the satchel, failure leaves it with the owner. No extra move, friendly tag, door permission or invented return promise. This is suitable for taking the Overseer's control seal with his cooperation; he may share use without giving away ownership. A plain "take seal from overseer" can attempt this peaceful handover unless the player explicitly asks for theft or force. Never claim prior permission from dialogue alone. Actual theft remains a bold move, not a handover. A question about terms is still speech only. An accepted explicit return-item promise may precede the handover atomically. Returning it later uses move(item,owner).
+agreement(target NPC, name gift, materials:[one item id], text:''): a CURRENT request that this owner give the item to the player permanently. Use uncertain/bold risk: the owner may refuse. On success the engine records ownership, releases that owner's active return obligation for this item, and physically hands it over if necessary. No extra move, promise, permission or friendship effect. Already carried items stay with their carrier. Only the real present owner can give an intact portable item; no other owner's belongings, occupied materials, absent donors or fabricated gifts. This is available for Kevin's actual spare supplies; his practical generosity makes a direct request plausible. A request to borrow uses an explicit return-item promise plus handover instead; do not add a promise unless the player offers or accepts it. Gary’s formal key loan remains available. Returning a loan is still move(item, lender).
 agreement(target NPC, name trade, materials:[item offered from your satchel, item currently held by that owner], text:''): negotiate ONE exchange with uncertain/bold risk. On success both items change hands and ownership together, within physical reach; on failure both keep their items. The offered item must be yours or unowned and have no outstanding item promise. Neither item may be occupied, broken or burning. This replaces separate food-giving and key-taking for cheese-for-key barter. Do not add move effects, friendship, gate permission, new promises or a second gift. It grants the key itself, not passage. Use no Gary formal agreements. A question about a possible trade does not execute it.
 agreement(target NPC, name release, materials:[], text:EXACT active debt.id): ask this creditor to release ONE existing promise, uncertain/bold. It ends that obligation without transferring ownership, granting passage, restoring trust or erasing breaches. Never add release for a merely hypothetical question. Broken/kept/released promises cannot be rewritten. A gift cancels only the giver's active return promise for that item, not obligations to other people or no-fire/spare terms. Past kept or broken outcomes remain history. Released promises do not count as kept or broken. A gifted item does not automatically become a loan when moved later. A new explicit return promise is a new obligation.
 Put a matching in-character acceptance after the agreement effect, if useful. Do not promise a gift or release with say alone. If this request cannot be accepted, give a concrete refusal or alternative, without a false ownership change. Keep every explanation short and end reason/assumption with a complete sentence within 240 characters.

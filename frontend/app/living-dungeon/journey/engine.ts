@@ -304,7 +304,15 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
     }
     if (applyChosenRepair(next, e, proposal, changes)) { afterLivingEffect(prior, next, e, changes); continue; }
     if (applyUnshackle(next, e, changes)) { afterLivingEffect(prior, next, e, changes); continue; }
-    if (applyItemAgreement(next, e, proposal, changes)) continue;
+    if (applyItemAgreement(next, e, proposal, changes)) {
+      if (e.name === "handover") {
+        // Custody changes still honour existing loan terms. Unlike a gift,
+        // this agreement does not forgive or replace a return obligation.
+        const transfer: Effect = {...e, kind: "move", target: e.materials[0], place: "player"};
+        followPromises(next, transfer, changes); afterLivingEffect(prior, next, transfer, changes);
+      }
+      continue;
+    }
     if (applyDeepEffect(next,e,proposal,changes)) { afterLivingEffect(prior,next,e,changes); continue; }
     if (applyHeartEffect(next,e,proposal,changes)) { afterLivingEffect(prior,next,e,changes); afterHeartEffect(prior,next,e,changes); continue; }
     if (applyLivingEffect(next, e, proposal, changes)) { afterLivingEffect(prior,next,e,changes); continue; }

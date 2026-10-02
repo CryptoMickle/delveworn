@@ -223,7 +223,7 @@ export async function interpret(text: string, save: Save, world: World, requestI
             // The interpreter replied, but the proposed action cannot happen.
             // Keep this in the conversation so a short correction has context;
             // never expose the rejected effects as an executable fallback.
-            const clarification: Proposal = { status: "clarify", understanding: p.understanding, assumption: "", reason: issue.slice(0, 240), risk: "safe", garyDecision: "none", effects: [], agreements: [] };
+            const clarification: Proposal = { status: "clarify", understanding: "That attempt cannot happen as proposed.", assumption: "", reason: issue.slice(0, 240), risk: "safe", garyDecision: "none", effects: [], agreements: [] };
             return { ...base, source: "ai" as const, proposal: clarification, message: "" };
           }
         }

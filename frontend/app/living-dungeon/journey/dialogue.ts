@@ -80,6 +80,13 @@ export function hasUnsupportedOutcomeClaim(world: World, proposal: Proposal): bo
       const named=items.filter(t=>[t.id,t.name,t.name.split(/\s+/).at(-1)!].some(n=>line.toLowerCase().includes(n.toLowerCase())));
       const referenced=named.length?named:items.filter(t=>proposal.effects.some(x=>(isGiftAgreement(x)&&x.materials[0]===t.id || x.kind==="agreement"&&x.name==="trade"&&x.materials[1]===t.id))||world.living?.gifts?.[t.id]?.from===e.target||world.living?.debts.some(d=>d.item===t.id&&d.person===e.target&&d.status==="active"));
       if(gift && (!referenced.length || referenced.some(t=>itemOwner(after,t.id)!=="player"))) return true;
+      // Item-specific permission must agree with the checked world. Speech
+      // alone cannot authorize taking a neutral owner's belongings later.
+      const permission = /\byou (?:can|may|have (?:my )?permission to) (?:take|borrow|use)\b/i.test(line);
+      if (permission && named.some(t => {
+        const now = after.things.find(item => item.id === t.id), owner = after.things.find(person => person.id === e.target);
+        return now?.place === e.target && !owner?.tags.includes("friendly") && !(e.target === "gary" && t.id === "key" && after.garyPermission);
+      })) return true;
       const specifiedRelease=proposal.effects.find(x=>x.kind==="agreement"&&x.target===e.target&&x.name==="release");
       const specificSucceeded=specifiedRelease && (after.living?.debts.some(d=>d.id===specifiedRelease.text&&d.status==="released") || after.agreements.some(d=>d.id===specifiedRelease.text&&d.status==="released"));
       if(released && !(specificSucceeded && !named.length && !/\b(?:all|anything|every)\b/i.test(line)) && (after.living?.debts.some(d=>d.person===e.target&&d.status==="active"&&(!named.length||named.some(t=>t.id===d.item))) || e.target==="gary"&&after.agreements.some(d=>d.status==="active"&&(!named.length||named.some(t=>t.id==="key")&&d.condition==="return-key")))) return true;

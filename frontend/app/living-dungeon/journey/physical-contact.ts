@@ -84,7 +84,7 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
     validateItemAgreement(w, e, p);
     const item = local(w, e.materials[0]);
     if (e.name === "trade") approach("player",e.target,"contact");
-    else if (isGiftAgreement(e) && item && !["player", "milo"].includes(item.place)) prepareContact(w, {...e,kind:"move",target:item.id,place:"player"},p,motions);
+    else if ((isGiftAgreement(e) || e.name === "handover") && item && !["player", "milo"].includes(item.place)) prepareContact(w, {...e,kind:"move",target:item.id,place:"player"},p,motions);
     else approach("player",e.target,"conversation",true);
     return;
   }
