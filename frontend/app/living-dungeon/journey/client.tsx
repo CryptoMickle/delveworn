@@ -49,6 +49,8 @@ import { livingAdvice } from "./living-world";
 import { currentGoal, epilogue } from "./presentation";
 import { travelFeedback } from "./travel-feedback";
 import { JourneyEndingView } from "./ending-view";
+import { canReturnFromSurface } from "./engine";
+import { commitSurfaceReturn } from "./return-journey";
 
 type Reviewed = { proposal: Proposal; snapshot: string };
 type FailedIdea = { text: string; context: ConversationContext; snapshot: string; message: string; retryAt: number };
@@ -350,6 +352,17 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       if (persist(next)) { queue.clear(); setContinuation(null); setSelected(null); setReview(null); setResult([]); setContinuationNotice("Your earlier journey is copied here. The original remains untouched."); }
     } catch(error) { setMessage(error instanceof Error ? error.message : "The earlier journey could not be copied."); }
   }
+  function returnToDungeon() {
+    if(conflict||!canSave.current||!storedRaw.current)return;
+    try {
+      const reopened=commitSurfaceReturn(localStorage,saveKey,storedRaw.current);
+      storedRaw.current=reopened.raw;current.current=reopened.save;setSave(reopened.save);
+      queue.clear();closeVoice();dictation.cancel();stop("");setReview(null);setResult([]);setMoment(null);setSelected(null);setWords("");setConversation(emptyConversation());
+      setContinuationNotice("You are back at your saved exit. Your completed ending is kept separately on this device; your earlier choices still stand.");
+      setActivePanel("travel");
+      if(!mobile)requestAnimationFrame(()=>document.querySelector('[aria-label="Travel between rooms"]')?.scrollIntoView({block:"center"}));
+    } catch(error) { setContinuationNotice(error instanceof Error?error.message:"This browser could not keep your completed ending safely. Nothing was reset; try freeing storage or download your journey."); }
+  }
   const playbackPending=!!moment && moment.room===world?.room && moment.id!==finishedMoment;
   const queueBlocked=conflict?'Reload the updated room first.':review?'Answer Tilly’s question first.':failedIdea?'Retry or change the interrupted idea first.':world&&(world.won||journeyLost(world)||world.turn>=turnLimit(world))?'This journey has ended.':null;
   const dispatchQueued=useEffectEvent(()=>{
@@ -458,6 +471,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
 </>}
     {storageNotice && <div className={styles.notice}><p role="status">{storageNotice}</p><button onClick={downloadJourney}>Download journey</button></div>}
     {continuationNotice && <p className={styles.notice} role="status">{continuationNotice}</p>}
+    {canReturnFromSurface(world) && <section className={styles.notice} aria-label="Keep exploring after your ending"><h2>{world.room===3?"There is more below Echo.":"Your way home is not the only way."}</h2><p>You chose the surface, so this journey has ended. Return to {room.name} to explore the other paths. Your health, belongings and earlier choices stay as they are.</p><button className={styles.primary} onClick={returnToDungeon} disabled={conflict||Boolean(storageNotice)}>Return to {room.name}</button><p className={styles.small}>Your completed ending is saved separately before you return. Returning does not spend a turn.</p><button onClick={downloadJourney}>Download this completed journey</button>{deeper&&!heart&&world.room===8&&<p><Link href="/living-dungeon/heart">Explore beyond the Old Lift in the Heart journey →</Link></p>}</section>}
     {longer && continuation && !save?.origin && !save?.entries.length && !conflict && <section className={styles.notice} aria-label="Continue an earlier journey"><h2>{heart?"Already reached the Old Lift?":"Already reached Echo?"}</h2><p>Copy your {continuation.name} from {heart?"the Old Lift":"Echo"} into this longer journey. Your earlier save and its ending stay exactly as they are.</p><button onClick={continueExisting}>{heart?"Continue from the Old Lift":"Continue from Echo"}</button><p>Or start at the Watch Room below and find your own way here.</p></section>}
     {conflict && <div role="alert" className={styles.notice}><p>This journey changed in another tab.</p><button onClick={() => window.location.reload()}>Reload the updated room</button></div>}
     <section data-finished={world.won||undefined} className={styles.arrival} aria-live="polite"><b>{world.won ? "You found your way." : currentGoal(world)}</b>{world.won ? <p>{epilogue(world)[0]}</p> : <p>{reportRules(world)&&world.room===2?reportIntroduction:story}</p>}{livingAdvice(world).map(line=><p key={line}>{line}</p>)}</section>

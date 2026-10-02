@@ -140,6 +140,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if(after.courier && before.courier?.phase!==after.courier.phase && after.reports.some(r=>r.physical&&r.status==="pending")) add("interaction",["witness","conduit","echo"],after.courier.message,false,`courier:${after.turn}:${after.courier.phase}`,"witness",2);
   if (before.room !== after.room) add("travel",["player","milo"],`You and Milo entered ${roomDefinition(after.room).name}.`,true,`travel:${after.room}`,"player");
   if (!before.won && after.won) add("ending",["player","milo"],"You and Milo escaped together.",true,"ending","player");
+  if (before.won && !after.won) add("travel",["player","milo"],`You and Milo returned from the surface to ${roomDefinition(after.room).name} to keep exploring. The earlier escape and its consequences still happened.`,true,`return:${after.room}`,"player");
 }
 
 export function memoryObserver(memory: JourneyMemory): ReplayObserver {

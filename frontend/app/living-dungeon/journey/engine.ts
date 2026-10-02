@@ -461,6 +461,7 @@ export function checkProposal(world: World, p: Proposal): { ok: boolean; reason:
   try {
     if (!validProposal(p) || p.status !== "ready") throw new Error("Tilly needs a clearer attempt first.");
     if (journeyLost(world)) throw new Error("This journey has ended in defeat. Your journal is kept; start a new approach to play again.");
+    if (isSurfaceReturn(world, p)) return {ok:true,reason:"",changes:[surfaceReturnText(world)],failureChanges:[],chance:100};
     if (world.won) throw new Error("Milo is already out. Start another separate attempt to try a different approach.");
     if (world.turn >= turnLimit(world)) throw new Error("This expedition has reached 120 attempts. Start another journey to continue.");
     if (hasCraftReferences(p)) {
@@ -480,6 +481,9 @@ export type Resolution = { world: World; changes: string[]; success: boolean; se
 export function resolve(world: World, p: Proposal, roll: number): Resolution {
   const checked = checkProposal(world, p);
   if (!checked.ok || !Number.isInteger(roll) || roll < 0 || roll > 99) throw new Error(checked.reason || "Invalid roll.");
+  // An explicit return reopens the saved exit, without healing, rewinding the
+  // escape turn, replaying reactions, or undoing settled obligations.
+  if (isSurfaceReturn(world,p)) { const next=clone(world);next.won=false;next.memories=[...next.memories,surfaceReturnText(world)].slice(-20);return {world:next,changes:checked.changes,success:true}; }
   if (world.living) return resolveLivingSequence(world,p,roll);
   const success = roll < checked.chance, result = outcome(world, p, success);
   if (world.actors) {
@@ -619,6 +623,18 @@ function saveWalkPosition(save: Save, walked: World, target: Point): Save {
 }
 export const binding = (s: Save) => JSON.stringify(s); // Exact local snapshot, not an authentication claim.
 export function newLivingSave(): Save { return { version: 11, legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, soundEntries: 0, spacingEntries: 0, runId: crypto.randomUUID(), entries: [] }; }
+export function canReturnFromSurface(world: World): boolean {
+  return world.won && deeperJourney(world) && !journeyLost(world) && roomConnections(world).some(c=>c.destination!==4);
+}
+const surfaceReturnText=(world:World)=>`You and Milo returned from the surface to ${roomDefinition(world.room).name}. Your earlier escape remains in the journal; health, belongings and consequences are unchanged.`;
+/** Local journey control, not a new ability that Tilly can invent mid-attempt. */
+export function returnFromSurfaceProposal(): Proposal {
+  return {status:"ready",garyDecision:"none",agreements:[],understanding:"Return from the surface and keep exploring.",assumption:"Keep the completed escape and every consequence in the journal.",reason:"Reopen the saved exit without spending a turn or resetting anything.",risk:"safe",effects:[{kind:"travel",target:"return-from-surface",tag:"quiet",enabled:false,place:"entry",materials:[],name:"",traits:[],text:""}]};
+}
+function isSurfaceReturn(world:World,p:Proposal):boolean {
+  const e=p.effects[0];
+  return canReturnFromSurface(world) && p.risk==="safe" && p.garyDecision==="none" && p.agreements.length===0 && p.effects.length===1 && e.kind==="travel" && e.target==="return-from-surface" && e.tag==="quiet" && !e.enabled && e.place==="entry" && !e.materials.length && !e.name && !e.traits.length && !e.text;
+}
 /** The old journal is immutable evidence. This new save owns only subsequent actions. */
 export function continueDeeperSave(source: Save): Save {
   if(![11,13].includes(source.version))throw new Error("Continue a current expedition, not a practice or legacy draft.");
