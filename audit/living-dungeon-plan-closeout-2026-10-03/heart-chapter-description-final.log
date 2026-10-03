@@ -1,0 +1,16 @@
+✔ returning to the Pens remembers freed Thud and the harness actually fitted at the Lift (38764.729125ms)
+✔ reused or destroyed harness does not crash Thud’s inspection or the AI projection (4299.681208ms)
+✔ repaired machines say fitted, while removing the harness makes the winch broken again (8804.974459ms)
+✔ actual seal gift, registration, detachment and drop keep location separate from ownership (29454.918667ms)
+✔ Foundry descriptions follow actual cooling, repair, empty flask and removal of its patch (34346.072ms)
+✔ Works guidance distinguishes an open exit, held water and a permanently damaged sluice (32102.316958ms)
+✔ Heart machinery text follows reversible and permanent state without claiming an automatic rescue (31673.873542ms)
+✔ older worlds keep their descriptions and bound Milo is not sent back to Gary from another room (23102.844375ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203317.828958

@@ -47,3 +47,10 @@ Den fokuserte filen `frontend/tests/journey-heart-personal.test.ts` dekker reell
 Fokusert sluttkontroll består **13/13** på 50,1 sekunder, inkludert ekte arkivkomprimering og lånt utkledning. Målrettet lint for alle eide kilde-/testfiler består uten feil eller advarsler. Se `heart-personal-tests.log`, `heart-personal-lint.log` og `heart-room-baseline.log`. En tidligere kontroll avdekket feil testgrunnlag for gangtype/initialisert kamp og hindringens side; disse er rettet. TypeScript fant tre nullable lokale ID-referanser etter alternativ-rute-endringen; de er rettet til de kontrollerte objekt-ID-ene. Endelig samlet TypeScript og integrert kontroll tilhører hovedleveransen og må bestå før publisering. Nettleserfixture `frontend/tests/fixtures/thud-home.ts` bygger begge ruter med faktiske kontrollerte journalhandlinger; ingen brukerlagring brukes.
 
 Det er brukt **0 nye betalte AI-/provider-/TTS-kall** i denne deloppgaven. Ingen modell, Marin-innstilling eller kvote er endret. Dette er kilde-, motor- og simulerte nettleserkontroller. Fysisk iPhone, mikrofon, hørbar tale, VoiceOver og menneskelige spillprøver er fortsatt uutført her. Romgjennomgangen eller nye automatiske tester beviser ikke menneskelig engasjement.
+
+
+## Integrasjonsfunn og retting 4. oktober
+
+Samlet regresjon fant at ny `currentGoal`-veiledning for en tilgjengelig Thud-avreise hadde utelatt den faktiske plasseringen til hans monterte seletøy. Den eksisterende regresjonen var riktig: frigjort Thud, den ferdige vinsjen og seletøyets plassering skal fortsatt fortelles sammen. Én visningslinje er rettet til å beholde `chapterItemLocation` før invitasjonen. Ingen forventninger, lagrede verdensverdier eller historiske hasher er endret.
+
+Hele eksisterende `journey-chapter-description.test.ts` består deretter **8/8**, inkludert nøyaktig den tidligere sviktende testen, på 203,3 sekunder. Målrettet lint består. Se `heart-chapter-description-final.log` og `heart-chapter-description-lint.log`.

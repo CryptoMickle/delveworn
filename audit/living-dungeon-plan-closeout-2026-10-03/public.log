@@ -1,0 +1,25 @@
+
+Running 16 tests using 1 worker
+
+(node:10885) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-echo-reserve.spec.ts:25:5 › delivered fire report leads to visible finite preparation and one actual extinguishing (21.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-echo-reserve.spec.ts:53:5 › stopped fire report leaves the same jug without giving Echo report knowledge (12.0s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-gate-toll.spec.ts:15:39 › conditional gate payment refuses without losing the item (5.5s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-gate-toll.spec.ts:15:39 › conditional gate payment succeeds together (5.9s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-heart-personal.spec.ts:10:5 › a real Heart choice becomes Thud’s visible departure and a truthful personal ending (40.3s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-milo-collaboration.spec.ts:14:30 › Milo helps at the ramp in the room (4.8s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-milo-collaboration.spec.ts:14:30 › Milo comes alongside before closure in the room (5.3s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again (4.3s)
+(node:11196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-echo-reserve.spec.ts:25:5 › delivered fire report leads to visible finite preparation and one actual extinguishing (20.3s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-echo-reserve.spec.ts:53:5 › stopped fire report leaves the same jug without giving Echo report knowledge (13.5s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-gate-toll.spec.ts:15:39 › conditional gate payment refuses without losing the item (7.5s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-gate-toll.spec.ts:15:39 › conditional gate payment succeeds together (8.1s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-heart-personal.spec.ts:10:5 › a real Heart choice becomes Thud’s visible departure and a truthful personal ending (47.8s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-milo-collaboration.spec.ts:14:30 › Milo helps at the ramp in the room (6.1s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-milo-collaboration.spec.ts:14:30 › Milo comes alongside before closure in the room (6.7s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again (5.5s)
+
+  16 passed (3.7m)

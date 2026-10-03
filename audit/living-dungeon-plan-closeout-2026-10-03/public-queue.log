@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:10956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-action-queue.spec.ts:19:5 › ideas wait for current reply and playback, then use fresh state and their original reference (3.5s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-action-queue.spec.ts:85:5 › an interrupted room attempt pauses the queue instead of sending the next idea (1.4s)
+(node:10981) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-action-queue.spec.ts:19:5 › ideas wait for current reply and playback, then use fresh state and their original reference (4.5s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-action-queue.spec.ts:85:5 › an interrupted room attempt pauses the queue instead of sending the next idea (2.1s)
+
+  4 passed (14.2s)

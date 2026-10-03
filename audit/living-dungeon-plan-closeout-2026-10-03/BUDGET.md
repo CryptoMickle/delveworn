@@ -1,6 +1,6 @@
 # Avgrenset ekte AI-kontroll for planavslutning
 
-Status: ikke startet. Brukerens tidligere fullmakt til begrensede ekte AI-prøver i syntetiske reiser gjelder. Tidligere spillerprøvebudsjetter forblir lukket.
+Status: avsluttet. **3 primærforespørsler / 3 provider-kall / 0 TTS**. Alle tre svarte gyldig på første provider-kall og ble faktisk utført med lagrede tilfeldige kast (1, 9 og 54). Ingen reparasjonskall eller omkast. Den reserverte fjerde forespørselen brukes ikke. Se live.json/live.log. Kandidat: c65c93a, dpl_7JF5TKNkjJPQJ9gfWSKtacKkHVmA. Brukerens tidligere fullmakt til begrensede ekte AI-prøver i syntetiske reiser gjelder. Tidligere spillerprøvebudsjetter forblir lukket.
 
 Konkrete kontrollbehov: den nye tolkekontrakten for Milo-hjelp med en ny engelsk formulering; sliring og nærhet under samtale; en lokal invitasjon til Thud om å bruke den faktiske Heart-utgangen. Mock-regresjoner beviser ikke at den faktiske modellen velger disse nye handlingene. Ingen TTS er nødvendig.
 

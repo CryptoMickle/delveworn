@@ -1,0 +1,150 @@
+{
+  "commit": "c65c93afdd7b9fa45fd94f922ff149bc82135a78",
+  "export": "/tmp/delveworn-plan-closeout-c65c93a",
+  "verifiedFiles": [
+    {
+      "path": "frontend/app/living-dungeon/journey/ai.server.ts",
+      "sha256": "314346e5ffc9a7abdc22527aeb1004f51c662d214b330736bd6e297e0cca0aef"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/chapter-description.ts",
+      "sha256": "8b13311ba03c26528bfd4f9823b042960d69d200ecb92e27364b63cef6e49119"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/client.tsx",
+      "sha256": "10dd8ff91685886cc50bd6dcaafabfb1c9faf02a4be2790bdccf8613d920c17e"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/combat.ts",
+      "sha256": "4997d45063c0c11f3c643637330152e854e85c9eabb18f69df001102b88b77be"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/ending-view.tsx",
+      "sha256": "54e3fec72f2208bc52072715aa8a913260bf6c1545f414ce66311bfcbca6f27c"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/engine.ts",
+      "sha256": "bf98d3a6a7a64a0cdbbcc124a76b220918498749ed13f7621de00ed7bfc810a9"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/gate-toll.ts",
+      "sha256": "c3c285e080e893455731015c404e54098fbe1cc29516d30c24776c99e8c8eebb"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/heart-personal.ts",
+      "sha256": "92536b2c9287b98b22772d4077786e1884302d95351ded631072b563bac69c10"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/interaction-staging.ts",
+      "sha256": "9fdc53c657d040f1b61a84ae312e1b7e862fff74218a2e3a7501f55d42a0e48f"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/journal-memory.ts",
+      "sha256": "225625df9827e25d1013431e0bb175cbd2cf73e39b3fe219c2e810a34e3272dc"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/milo-collaboration.ts",
+      "sha256": "c77d7f51334efc938b6f9654aa42fccac0b1652331744310536b0b7fa40ca067"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/milo-company.ts",
+      "sha256": "a73f8bd64ec23f28959362331a8fb05e6e93c454017bc70d6a62268d3ee33804"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/npc-motives.ts",
+      "sha256": "fdd77cbca102837fdd3cf221447fbf4997d3e14535ceb1f7514bbd27ac8c5f8f"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/npc-operation.ts",
+      "sha256": "ba637dd777c9b3e256d24ab24210fb62ef226d9c7837f65773cf206e1dd32f32"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/presentation.ts",
+      "sha256": "223ac2a035597d34848edc25891b09be682307465aec2fd7be18900b96f35069"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/room-events.ts",
+      "sha256": "973002deac3a7b734b784dc72cae6000a3f0c0774e95146287d97a08d606fdc8"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/rooms.ts",
+      "sha256": "d80c42f9de1c6d3dfc1cb94dc9338c9f1845552d398036a990a616a37c8af444"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/scene.tsx",
+      "sha256": "09bcaa7ba35aff4f2a8f1c198db856ce956b5dafc9dbb779f3d324476308aa48"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/sheathed-avatar.tsx",
+      "sha256": "980bf20009bb009d437664c129bcd90f70768e53ae5b1f8764ad35d47a2ceb5e"
+    },
+    {
+      "path": "frontend/app/living-dungeon/journey/sword-stance.ts",
+      "sha256": "5f819c4a786b6fcd7ffb57992646b1ef4ec52fad26b828e736e30439a3352f2d"
+    },
+    {
+      "path": "frontend/public/dungeon/adventurer-sheathed-v1.webp",
+      "sha256": "796f90d484e0be5f5e32e35d3358901988f96da6a07cad0b80a17c5eff40e379"
+    },
+    {
+      "path": "frontend/tests/e2e/journey-heart-personal.spec.ts",
+      "sha256": "c1902c641be468ec1588b7f84a27bf1a1a82f47470a9fa5a4ffb9aca1f5105d1"
+    },
+    {
+      "path": "frontend/tests/e2e/journey-milo-collaboration.spec.ts",
+      "sha256": "b97b9d543e8d8c0f32272984ece9c0a4b74a3dc19f31e5f8fdb401b54e6ff770"
+    },
+    {
+      "path": "frontend/tests/e2e/journey-sword-stance.spec.ts",
+      "sha256": "4482a4c6f9e92dc698cddde3cc35c70a4dcb6e873136b4e9e41b565120792fee"
+    },
+    {
+      "path": "frontend/tests/fixtures/plan-integrated.ts",
+      "sha256": "013c6190aae8334fbab67445a350a77de6310540c539c481e6ac2528b7b5f83c"
+    },
+    {
+      "path": "frontend/tests/fixtures/sword-stance-live.json",
+      "sha256": "6b3ae540fc9fb96b2dc02dced152af18924d9f1f656d19753027df5cee2693f2"
+    },
+    {
+      "path": "frontend/tests/fixtures/thud-home.ts",
+      "sha256": "9fe75e0fe82d7958e52beb1d2eb5442680fb33d7070d5a0e3c071faa4da01019"
+    },
+    {
+      "path": "frontend/tests/journey-echo-motive.test.ts",
+      "sha256": "43ccd7e2e272e8d0d8af5172ae3163b865921cafde940f9f4a4e32027e4b887e"
+    },
+    {
+      "path": "frontend/tests/journey-heart-personal.test.ts",
+      "sha256": "79570b1621646a16bbcde37ac53e670860bf1a487894376a183096bd64a81c1f"
+    },
+    {
+      "path": "frontend/tests/journey-milo-collaboration.test.ts",
+      "sha256": "a0c7aa0216aa7d9d393cfaca955cec7a513196ded7877a739d5d4ebaf8609479"
+    },
+    {
+      "path": "frontend/tests/journey-plan-combat-agenda.test.ts",
+      "sha256": "8fc4818fb11f5b16cc24be7853b9841daaf8b3b2030fdb4140822d9e714e68ee"
+    },
+    {
+      "path": "frontend/tests/journey-plan-integrated.test.ts",
+      "sha256": "5727b599859eeacce9339ee650d7da3c999263e5e60be459d2a50fe47c4f1e46"
+    },
+    {
+      "path": "frontend/tests/journey-plan-reliability.test.ts",
+      "sha256": "9f43a4d8ebe12774dca7a6b0b8407a8ab41e3355cf8a5315a4c0e6c5f08dd5af"
+    },
+    {
+      "path": "frontend/tests/journey-plan-review.test.ts",
+      "sha256": "614dcf500981a96db4eb64f42a5fd6cf67586a324a4ab366983c2f27887c4b8f"
+    },
+    {
+      "path": "frontend/tests/journey-sword-stance.test.ts",
+      "sha256": "28009968aa947def424b69b4a8abba193b12886081d12bf35782580dfa73ddd5"
+    },
+    {
+      "path": "frontend/tests/manual/journey-plan-closeout-live.ts",
+      "sha256": "13f733843dcd9e9006138a04d86f3b8f7cd6c9e4b916ce0ba396f455374915d3"
+    }
+  ]
+}

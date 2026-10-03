@@ -1,0 +1,9 @@
+{
+  "baseline": "audit/living-dungeon-echo-reserve-2026-10-03/historical-after.json",
+  "final": "historical-final.json",
+  "pairCount": 27,
+  "equalJson": true,
+  "equalBytes": true,
+  "sha256": "76872118f914499a2d9414e3bcd995df2178a1667c8f8e4cb55bad0756dc0cec",
+  "differences": []
+}

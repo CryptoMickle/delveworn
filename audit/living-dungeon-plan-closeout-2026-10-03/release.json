@@ -1,0 +1,63 @@
+{
+  "status": "published-and-checked",
+  "checkedAt": "2026-10-03T22:14:34.563988+00:00",
+  "runtimeSource": "c65c93afdd7b9fa45fd94f922ff149bc82135a78",
+  "deploymentId": "dpl_7JF5TKNkjJPQJ9gfWSKtacKkHVmA",
+  "candidate": "https://delveworn-kg6eycopu-crypto-mickle.vercel.app",
+  "production": "https://delveworn.app",
+  "ready": true,
+  "promoted": true,
+  "domainConfirmed": true,
+  "tests": {
+    "fullFirst": {
+      "passed": 866,
+      "total": 867,
+      "failure": "New Thud departure guidance omitted the harness fitted location; one presentation line fixed without changing tests or world semantics."
+    },
+    "affectedWholeFileAfterFix": {
+      "passed": 8,
+      "total": 8
+    },
+    "capturedRealAIReplays": {
+      "passed": 3,
+      "total": 3
+    },
+    "focusedLocalBrowser": {
+      "passed": 8,
+      "total": 8
+    },
+    "publicBrowser": {
+      "passed": 16,
+      "total": 16
+    },
+    "publicQueue": {
+      "passed": 4,
+      "total": 4
+    },
+    "historicalWorldMemoryPairsIdentical": 27,
+    "typescript": true,
+    "lint": true,
+    "productionBuild": true,
+    "runtimeErrorEntriesReturned": 0
+  },
+  "paidRequests": 3,
+  "providerCalls": 3,
+  "ttsCalls": 0,
+  "imageGenerationCalls": 1,
+  "budgetClosed": true,
+  "manualUnperformed": [
+    "physical iPhone",
+    "microphone",
+    "audible Marin speech",
+    "VoiceOver",
+    "human first-time and returning players"
+  ],
+  "conditionalNotSelected": [
+    "broader NPC combat tactics",
+    "two new starting variants",
+    "new partial-execution interruption engine"
+  ],
+  "remainingMandatoryTechnicalDeliveries": [],
+  "automation": "existing heartbeat verified PAUSED; no new automation",
+  "rollback": "Retain read support for new assist-repair, sword and Thud-home events; do not blindly downgrade existing saves to a build without those actions."
+}
