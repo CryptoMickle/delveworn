@@ -1,0 +1,29 @@
+{
+  "status": "local candidate; desktop Chromium and iPhone SE WebKit emulation; no paid calls or user saves",
+  "files": [
+    {
+      "path": "story-tests.log",
+      "source": "/tmp/ld-opening-story-tests.log",
+      "bytes": 852,
+      "sha256": "bc071fd193743fada994d8d1c911903b1cd879168c205c22614c306078f83ad0"
+    },
+    {
+      "path": "recovery-browser.log",
+      "source": "/tmp/delveworn-opening-recovery-browser.log",
+      "bytes": 1518,
+      "sha256": "e8bf9996a186e29d0e5545d75928d5cbbc20540c3976452115047755c2fcb22d"
+    },
+    {
+      "path": "recovery-lint.log",
+      "source": "/tmp/delveworn-opening-recovery-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "browser/original-data-export-phone.png",
+      "source": "/tmp/delveworn-opening-recovery-browser/journey-save-recovery-unre-66732-te-from-the-temporary-visit-small-iphone-webkit/separate-original-and-visit-exports.png",
+      "bytes": 262992,
+      "sha256": "e4aa38be15623e3e4436df78103bddddc6f09d7267beb34d286d3add465f6cd3"
+    }
+  ]
+}

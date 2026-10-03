@@ -1,0 +1,15 @@
+✔ a failed Gary attack speaks failure, injury and pending warning in their real order (129.811291ms)
+✔ Kevin warning remains audible without saying a failed theft already transferred the key (3268.444833ms)
+✔ the response does not repeat an expired warning and legacy readback stays unchanged (121.129041ms)
+✔ a multistep failed theft speaks final health at its actual point in the sequence (392.78375ms)
+✔ terminal loss takes priority and final health for different affected people stays in event order (128.1235ms)
+✔ Kevin warning excludes a hammer already collected before the failure (2849.04925ms)
+✔ simultaneous burning and retaliation retain both final health facts and the pending response window (2975.15ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10225.940458

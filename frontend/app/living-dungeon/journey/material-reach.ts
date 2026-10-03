@@ -1,3 +1,4 @@
+import { openingItemPermission } from './opening-rules';
 import { prepareThrow } from "./projectiles";
 import { isConstruction, isForging } from "./construction";
 /** Rule 7: gathering, work and placement are ordered parts of one attempt. */
@@ -47,6 +48,7 @@ export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: Materi
   };
   const gather = (id: string) => {
     const t = get(w, id); if (t.place === "player") return;
+    if (openingItemPermission(w,t) === false) throw new Error(`Obtain ${t.name} with permission or a separate risky attempt before using it as a material.`);
     if (!t.tags.includes("portable") || !["entry", "table", "gate", "milo"].includes(t.place)) throw new Error(`Obtain ${t.name} before using it as a material.`);
     if (w.attachments.some(a => a.material === id || a.target === id) || w.living?.links.some(a => a.material === id || a.target === id)) throw new Error(`Detach ${t.name} before gathering it for another use.`);
     reach(id);

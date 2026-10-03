@@ -1,0 +1,34 @@
+
+Running 24 tests using 1 worker
+
+(node:54807) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:17:5 › an empty device has one main journey starting in the Watch Room, with earlier routes available separately (2.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:33:40 › active main journey opens its actual state without replacing any saved slot (25.0s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:33:40 › completed main journey opens its actual state without replacing any saved slot (5.9s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:47:5 › all historical routes remain accessible and do not create a main journey or alter their sources (33.3s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:58:5 › unreadable main progress stays protected and the entry does not promise a fresh start (1.0s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:65:5 › blocked storage offers recovery wording instead of a promised new start (518ms)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:73:5 › choice cards fit larger text and narrow or landscape viewports (925ms)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:84:5 › desktop opening shows the room sooner and presents its story once (712ms)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-outcome-summary.spec.ts:6:5 › the compact outcome shows the final consequence and then the answer, while full details keep the sequence (3.7s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content (3.1s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:37:5 › cancelled speech interpretation has no save or audio; the next recording gets its own clock (3.4s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:46:5 › readback retry adds only a speech request to the original clock (3.7s)
+(node:55578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:17:5 › an empty device has one main journey starting in the Watch Room, with earlier routes available separately (1.9s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:33:40 › active main journey opens its actual state without replacing any saved slot (26.1s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:33:40 › completed main journey opens its actual state without replacing any saved slot (8.5s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:47:5 › all historical routes remain accessible and do not create a main journey or alter their sources (33.6s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:58:5 › unreadable main progress stays protected and the entry does not promise a fresh start (1.1s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:65:5 › blocked storage offers recovery wording instead of a promised new start (710ms)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:73:5 › choice cards fit larger text and narrow or landscape viewports (1.4s)
+  -  20 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:84:5 › desktop opening shows the room sooner and presents its story once
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-outcome-summary.spec.ts:6:5 › the compact outcome shows the final consequence and then the answer, while full details keep the sequence (5.4s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content (3.5s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:37:5 › cancelled speech interpretation has no save or audio; the next recording gets its own clock (4.1s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:46:5 › readback retry adds only a speech request to the original clock (4.7s)
+
+  1 skipped
+  23 passed (3.0m)

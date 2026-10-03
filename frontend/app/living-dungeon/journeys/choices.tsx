@@ -22,6 +22,12 @@ export default function JourneyChoices(){
         {saved.heart && <p className={styles.small}>A completed journey keeps its ending. Open it to review what happened and see your available next steps.</p>}
         {!saved.heart && saved.deeper && <p className={styles.small}>Already reached the Old Lift in your longer journey? The main journey also offers a separate continuation copy when that save is ready. Your original stays available below.</p>}
       </section>
+      <details className={styles.testOpening}>
+        <summary>Try a different opening</summary>
+        <p>A separate test journey with Milo, Gary and Kevin. People show what they intend to do; you choose how to respond.</p>
+        <Link className={styles.secondary} href="/living-dungeon/opening">Open the test opening</Link>
+        <p className={styles.small}>Starts in the Watch Room with its own save. Your main journey and earlier journeys stay where they are.</p>
+      </details>
       <details className={styles.earlier} open={saved.earlier || saved.expanded || saved.deeper || saved.unavailable}>
         <summary>Earlier journeys</summary>
         <p>Open an earlier journey to see its saved progress or ending. Each keeps its own belongings and history.</p>

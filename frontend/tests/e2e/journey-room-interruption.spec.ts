@@ -32,7 +32,7 @@ test('a blocked later step appears in the room, survives Done, and clears after 
  await setup(page,[interruptedGatePlan,correctedGatePlan]);
  await compose(page,'Open the gate, wait, then support it with the planks.');await reachStop(page);
  await expect(scene(page).getByLabel('Room action')).toContainText(blockedGateReason);
- await expect(scene(page).getByRole('img',{name:'Closed wooden gate',exact:true})).toBeVisible();
+ await expect(scene(page).getByRole('button',{name:'Inspect Exit gate',exact:true})).toHaveText('CLOSED');
  await page.screenshot({path:info.outputPath('room-stopped.png')});
  const stored=(await saved(page))!,world=restoreSave(JSON.parse(stored))!;
  expect(world.turn).toBe(2);expect(world.attachments).toEqual([]);

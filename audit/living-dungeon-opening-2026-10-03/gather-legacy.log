@@ -1,0 +1,11 @@
+✔ a loose item is collected, carried and visibly dropped even within the same zone (4656.05875ms)
+✔ a throw gathers the wall torch, hits, ignites and drops a single real object; preview is pure (311.547667ms)
+✔ a thrown loose hammer works without inventing fire or consuming the tool (60.506875ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5225.645292

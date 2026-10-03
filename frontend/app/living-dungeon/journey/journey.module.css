@@ -440,3 +440,22 @@
  .journeyTools .roomTrail li{flex:1 1 130px;padding:8px 10px}
  .journeyTools .guideToggle{flex-shrink:0;margin:0}
 }
+
+/* The test opening keeps one short situation visible on phones as well. */
+.openingDetail{margin:8px 0;padding:8px 12px;border:1px solid #65704e70;background:#17291f99;font-size:.85rem}
+.openingDetail summary{min-height:44px;padding:10px 0;cursor:pointer;color:#d7e8be}
+.openingDetail p{max-width:850px}
+.openingWarning{border-left:3px solid #d5b56f;padding:8px 14px;margin:8px 0;background:#382f1ee6;font-size:.85rem}
+.openingWarning p{margin:4px 0}
+.arrival .openingRemark{color:#e4dbb2}
+.mobilePage .arrival[data-opening=true]{display:block}
+.mobileHeader small{display:block;font-size:.64rem;color:#c6c38d}
+
+.arrival .openingDetail{margin:4px 0 0;padding:0;border:0;background:transparent}
+.arrival .openingDetail summary{min-height:32px;padding:3px 0}
+.openingGoal{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #65704e70}
+.openingGoal label{display:block;margin:8px 0}
+.openingGoal input{display:block;width:100%;max-width:100%;padding:10px;background:#102018;color:inherit;border:1px solid #73835f;font:inherit}
+.openingGoal button{margin:4px 8px 4px 0}
+.openingInlineWarning{padding:8px 10px;border-left:3px solid #d5b56f;background:#382f1ee6;font-size:.8rem}
+.openingDockWarning{flex:0 0 100%;padding:6px 9px;border-left:3px solid #d5b56f;background:#382f1ee6;color:#f0dfb6;font-size:.75rem;line-height:1.35}

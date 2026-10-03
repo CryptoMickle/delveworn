@@ -1,0 +1,25 @@
+{
+  "measurement": "Actual DOM bounding boxes in a new isolated WebKit iPhone SE context; all living-dungeon provider endpoints blocked. CSS pixels, device scale factor 2.",
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "room": {
+    "x": 0,
+    "y": 228.1875,
+    "width": 320,
+    "height": 406.828125
+  },
+  "opening": {
+    "x": 20,
+    "y": 88.625,
+    "width": 280,
+    "height": 135.5625
+  },
+  "dock": {
+    "x": 0,
+    "y": 497,
+    "width": 320,
+    "height": 71
+  }
+}

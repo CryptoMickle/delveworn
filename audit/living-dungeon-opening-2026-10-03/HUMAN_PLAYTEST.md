@@ -38,7 +38,7 @@ Utvid først når observasjoner viser selvvalgte ideer, forståtte konsekvenser 
 
 ## Separat fysisk kontroll ved LD19
 
-- Faktisk iPhone: stående/liggende, Safari-verktøylinjer, stor tekst, tastatur og gjenopptakelse etter skjermlås.
+- Faktisk iPhone: engelsk spill med norsk systemspråk, stående/liggende, Safari-verktøylinjer, stor tekst, tastatur og gjenopptakelse etter skjermlås.
 - Mikrofon: tillatelse, avbryt, korrekt kladd, mistet nett og gjenforsøk uten dobbel handling.
 - Hørbar Marin: første ord uten hakk, riktig replikkrekkefølge, uavbrutt setning, tydelig stemmevolum og at gamle svar avbrytes.
 - VoiceOver og tastatur: forståelig fokus ved Tilly/panel/resultat, alle viktige knapper tilgjengelige, redusert bevegelse og tekst uten lyd.

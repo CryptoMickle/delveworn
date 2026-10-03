@@ -62,6 +62,13 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
 }
 
 function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {
+  if (outcome.agendaBefore) {
+    const primary = stageResolvedTurn(before,proposal,{...outcome,world:outcome.agendaBefore,agendaBefore:undefined,agendaBeats:undefined});
+    const changed = Object.keys(outcome.world.opening ?? {}).filter(id => outcome.agendaBefore!.opening?.[id as "gary"|"kevin"].state !== outcome.world.opening?.[id as "gary"|"kevin"].state);
+    const actors = Object.fromEntries(changed.filter(id => here(outcome.world).some(t => t.id === id)).map(id => [id,roomLayout(outcome.world).pointFor(id)]));
+    const beats = (outcome.agendaBeats ?? []).map(beat => ({...beat,frame:beat.frame ? {...beat.frame,actors:{...primary.positions,...beat.frame.actors}} : undefined}));
+    return {...primary,beats:[...primary.beats,...beats],positions:{...primary.positions,...actors}};
+  }
   if(outcome.segments?.length) {
     const beats:RoomBeat[]= [];let actors=before.actors;
     for(const segment of outcome.segments) {

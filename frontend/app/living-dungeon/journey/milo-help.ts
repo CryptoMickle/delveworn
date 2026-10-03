@@ -1,3 +1,4 @@
+import { openingItemPermission, openingGateConsent } from './opening-rules';
 /** One explicit, interruptible job. Progress is driven by committed room turns,
  * never by playback, rendering, elapsed wall time or an AI reply alone. */
 import type { Effect, Proposal, Thing, World } from "./engine";
@@ -20,6 +21,7 @@ const copy = <T,>(v: T): T => structuredClone(v);
 const freeItem = (w: World, t: Thing) => t.kind === "object" && t.tags.includes("portable") && !t.tags.some(tag => ["burning", "broken"].includes(tag))
   && !w.attachments.some(a => a.material === t.id || a.target === t.id) && !w.living?.links.some(a => a.material === t.id || a.target === t.id);
 function permission(w: World, item: Thing) {
+  const scoped = openingItemPermission(w,item); if (scoped !== undefined) return scoped;
   if (["entry", "table", "gate", "milo"].includes(item.place)) return true;
   const owner = local(w, item.place);
   return !!owner && characterCapabilities(w, owner.id).canSpeak && (owner.tags.includes("friendly") || owner.id === "gary" && item.id === "key" && w.garyPermission);
@@ -76,7 +78,7 @@ export function cancelHelper(w: World, reason: string, changes: string[]) {
   if(w.helper!.kind === "hold" && (w.helper!.room !== w.room || w.won)) {
     const room=roomDefinition(w.helper!.room), gate=w.things.find(t=>t.id===w.helper!.target), guard=w.things.find(t=>t.id===room.watcher);
     if(gate?.tags.includes("open") && guard && characterCapabilities(w,guard.id).canWatch && guard.place === "gate"
-      && !guard.tags.some(t=>["friendly","bound","distracted"].includes(t)) && !(guard.id==="gary" && w.garyPermission)
+      && !(openingGateConsent(w,guard) ?? guard.tags.some(t=>["friendly","bound","distracted"].includes(t))) && !(guard.id==="gary" && w.garyPermission)
       && (guard.id!=="witness" || courierCanCloseGate(w)) && !w.attachments.some(a=>a.target===gate.id && a.mode==="brace")) {
       gate.tags=gate.tags.filter(t=>t!=="open");changes.push(`${guard.name} closes the gate after Milo releases it.`);
     }

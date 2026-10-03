@@ -23,6 +23,7 @@ export function newExpandedSave(): Save {
 export function newDeeperSave(): Save {
   return {...newExpandedSave(),version:14,scenario:DEEPER_SCENARIO};
 }
+export function newOpeningSave(): Save { return {...newDeeperSave(),version:16,scenario:HEART_SCENARIO}; }
 export function newHeartSave(): Save { return {...newDeeperSave(),version:15,scenario:HEART_SCENARIO}; }
 export function seedHeartJourney(w: World): World { return extendHeartJourney(seedDeeperJourney(w)); }
 export function seedExpandedJourney(w: World): World {
@@ -132,15 +133,17 @@ The alcove has exactly the visible finite spares: cord, fabric and slats. These 
 `;
 
 export function sideTripInstructions(w: World): string {
-  if(deeperJourney(w))return SIDE_TRIP_INSTRUCTIONS.replace(
+  const instructions = w.opening ? SIDE_TRIP_INSTRUCTIONS.replace(/While Kevin is friendly[\s\S]*?a willing gift uses agreement\./,
+    "This opt-in opening uses scoped permissions in world.openingRules. Kevin explicitly offers only hammer and stores-boards while his warning has not resolved as acted. supply-key, canvas and stores-water need an actual agreement(handover), gift or trade, even when he is friendly. Borrowing may use an explicitly accepted return-item promise plus handover; do not invent a promise. Dialogue or a promise alone never transfers an item. Gary friendship alone grants neither key nor passage. His formal deal grants those specified uses; requesting a separate service uses uncertain/bold operate even if he is friendly. Other rules stay unchanged.") : SIDE_TRIP_INSTRUCTIONS;
+  if(deeperJourney(w))return instructions.replace(
     "This separate practice uses scenario stores-alcove-v1. It STARTS with you and a free Milo in Kevin's stores; do not invent an earlier rescue or earned favour.",
     (heartJourney(w)?"This is an eleven-room expedition, scenario journey-heart-v1. It starts":"This is a longer expedition, scenario journey-deeper-v1. It starts")+" in the Watch Room with Milo bound. Room 3 Echo offers a real choice: destination 4 is the surface and ENDS this run; destinations 6 Flooded Works and 7 Beast Pens continue below, and each independently connects to room 8 Old Lift. Room 8 can return to the surface through destination 4. world.connections.routes is the authoritative graph. Never infer a route by adding room numbers. Only actual history proves any rescue or promise."
   ).replace("Destination 4 remains escape ONLY from room 3.","Destination 4 is the surface from Echo or Old Lift, following the exact route listed in world.connections.routes.").replace("No branch is required to finish the main journey.","The lower branches are optional; either branch can reach the Old Lift. Never require parts from both.") + `
 In Flooded Works, works-sluice controls the water. tag(works-sluice,open,true) turns it; without a wooden brace, a tied flexible line or Milo actively holding it, it springs back on the following turn. brace(works-sluice,materials:[one loose wooden support or flexible line]) fixes it open; a line stays attached until detached. A repaired works-pump plus open sluice powers the Old Lift; repair(works-pump,materials:[one loose wooden part]) needs a carried metal tool or working lever. The wooden part remains installed. An open or broken sluice clears the works passage. A bold climb(works-exit,materials:[one loose flexible safety line]) can cross floodwater without draining it, anchoring the line. Opening the works door without either is impossible. Milo can hold the sluice using help(milo,name:hold,materials:[loose rope or wood id,works-sluice],place:gate); his grip is temporary and leaving releases it. In Beast Pens, Thud the orc starts bound by an iron clasp. Read his current tags, item ownership and locations: earlier release, handover and repair persist on return. He can talk, fight and own items. Release needs an actual carried metal tool or lever; a real food handover or freeing him can win trust. His harness belongs to him until an actual gift or trade. Taking it boldly changes possession, not ownership. A polite line alone does not transfer it. The Old Lift rises with power from the works OR repair(lift-winch,materials:[one flexible harness or metal salvage]); metal salvage also needs a carried metal tool. A repair part stays fitted. The local lift salvage makes a fallback route even if both lower branches were abandoned. Open lift-exit only when powered or repaired. These facts are visible in world.deepRules and the actual objects. Do not claim an unperformed repair, transfer or opened route.
 ` + (heartJourney(w)?HEART_INSTRUCTIONS:"");
-  if(w.scenario===EXPEDITION_SCENARIO)return SIDE_TRIP_INSTRUCTIONS.replace(
+  if(w.scenario===EXPEDITION_SCENARIO)return instructions.replace(
     "This separate practice uses scenario stores-alcove-v1. It STARTS with you and a free Milo in Kevin's stores; do not invent an earlier rescue or earned favour.",
     "This is a full expedition, scenario journey-alcove-v1. It STARTS in the Watch Room with Milo bound and Gary guarding him. Only the actual journal and current state prove a rescue, a loan, a gift or a promise. Never describe the start as Kevin's practice. Kevin and his supply key are in room 1, not available to speak or transfer from the Watch Room. The optional alcove exists later in the same journey; it is not a separate practice once reached. Every effect still needs a person or material physically present."
   );
-  return SIDE_TRIP_INSTRUCTIONS;
+  return instructions;
 }

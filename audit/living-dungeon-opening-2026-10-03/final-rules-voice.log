@@ -1,0 +1,43 @@
+✔ opening is explicit v16, keeps the Heart world and cannot import or contaminate old saves (14.386667ms)
+✔ friendship is neither the key nor gate permission; a specific negotiation stays possible (583.635584ms)
+✔ Kevin offers exact finite stock; neither Milo nor crafting can bypass other held items (1737.593458ms)
+✔ Kevin warning gives a whole request before withdrawing only uncollected stock access (1744.128875ms)
+✔ warning can be answered with real cooperation, prevention or leaving; notes and invalid requests spend no window (193.063333ms)
+✔ a bound owner creates physical opportunity, never a gift or new permission (102.782625ms)
+✔ AI receives the v16 passage override and accepts a specific peaceful gate request without inventing friendship (1656.022208ms)
+✔ failed force at the supply hatch preserves the hammer collected earlier in the request (1345.696292ms)
+✔ failed specific Gary negotiations are refusals, not theft or force (1627.055333ms)
+✔ a failed ordinary hatch unlock with its actual borrowed key is not coercion (1346.086917ms)
+✔ a failed Gary attack speaks failure, injury and pending warning in their real order (314.672334ms)
+✔ Kevin warning remains audible without saying a failed theft already transferred the key (4093.434917ms)
+✔ the response does not repeat an expired warning and legacy readback stays unchanged (200.076375ms)
+✔ a multistep failed theft speaks final health at its actual point in the sequence (509.243084ms)
+✔ terminal loss takes priority and final health for different affected people stays in event order (174.56125ms)
+✔ Kevin warning excludes a hammer already collected before the failure (4031.532ms)
+✔ simultaneous burning and retaliation retain both final health facts and the pending response window (3628.800042ms)
+✔ the six captured AB outcomes explain the final state and material cost without changing the saved journey (9344.944208ms)
+✔ a later restart and route closure replace earlier successes in the same committed plan (2590.4115ms)
+✔ a failed later pump step leads with interruption instead of promising power (1600.21625ms)
+✔ loss and injury remain more important than a machine success (1196.08325ms)
+✔ later damage to a named invention does not leave its earlier protection claim in the short receipt (1496.730667ms)
+✔ machine words inside dialogue remain speech, and real exchanges keep their chronological order (996.56575ms)
+✔ pitch and synthesis rate together match the selected nominal tempo (1.765083ms)
+✔ PCM handles arbitrary byte boundaries without changing voiced samples (52.210334ms)
+✔ long pauses shorten to 180ms and short pauses to 80ms, regardless of network chunking (18.462583ms)
+✔ clarifications ask for missing details without a turn-cost confirmation (6.264709ms)
+✔ outcomes are spoken naturally and never conceal a lost journey (7.707334ms)
+✔ a blocked action explains the obstacle rather than claiming success (13.500416ms)
+✔ a short first network packet is held until there is a playable lead (4.238417ms)
+✔ a real stall refills once instead of playing a string of isolated syllables (15.078792ms)
+✔ a short complete reply and a final partial packet play without waiting for more bytes (2.944459ms)
+✔ coalescing tiny network packets preserves every sample and one ordered audio clock (26.431125ms)
+✔ speech omits speaker labels while preserving dialogue, names within lines and chronological order (2.290375ms)
+✔ a shortened reply retains the actual rescue without moving later dialogue ahead of earlier dialogue (1.456708ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17847.805791

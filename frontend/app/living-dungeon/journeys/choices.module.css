@@ -24,3 +24,5 @@
 .page footer a{display:inline-block;padding:10px 0;margin-right:24px;min-height:44px}
 .page a:hover{text-decoration:underline}
 @media(max-width:600px){.page{padding:18px}.page header{align-items:flex-start;margin:20px 0}.page header img{width:64px;height:64px}.mainJourney{padding:18px}.page nav span{display:none}}
+
+.testOpening{margin-top:18px;padding:10px 16px;border:1px solid #73835f55;background:#17291f77}.testOpening summary{min-height:44px;padding:10px 0;cursor:pointer;color:#d7e8be}

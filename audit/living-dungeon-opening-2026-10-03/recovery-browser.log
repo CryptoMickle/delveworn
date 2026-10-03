@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:64559) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-save-recovery.spec.ts:21:37 › unreadable malformed data can be exported exactly and stays separate from the temporary visit (2.7s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-save-recovery.spec.ts:21:37 › unreadable empty data can be exported exactly and stays separate from the temporary visit (2.4s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-save-recovery.spec.ts:21:37 › unreadable a valid save from another version can be exported exactly and stays separate from the temporary visit (1.9s)
+(node:64576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-save-recovery.spec.ts:21:37 › unreadable malformed data can be exported exactly and stays separate from the temporary visit (3.4s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-save-recovery.spec.ts:21:37 › unreadable empty data can be exported exactly and stays separate from the temporary visit (2.4s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-save-recovery.spec.ts:21:37 › unreadable a valid save from another version can be exported exactly and stays separate from the temporary visit (2.3s)
+
+  6 passed (18.5s)

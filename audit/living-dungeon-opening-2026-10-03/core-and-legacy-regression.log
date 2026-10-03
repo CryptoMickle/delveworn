@@ -1,0 +1,36 @@
+✔ Tilly gets eleven rooms, both Heart branches and physical authority without global report knowledge (78.338334ms)
+✔ a missing forged-tool trait is repaired without consuming the working hammer (37599.5355ms)
+✔ v9 agreement history stays exact: stores (679.526083ms)
+✔ v9 agreement history stays exact: active-loan (525.353958ms)
+✔ v9 agreement history stays exact: returned-loan (417.608125ms)
+✔ v9 agreement history stays exact: reborrowed (320.401791ms)
+✔ v9 agreement history stays exact: words-only-no-gift (317.035333ms)
+✔ v9 agreement history stays exact: repaired (535.742875ms)
+✔ loan becomes a real gift, survives movement and reload, and leaves no return debt at escape (11445.151583ms)
+✔ return then reborrow stays a loan; gifting after a completed return preserves that kept history (497.789417ms)
+✔ release ends exactly the named obligation without gifting property, granting help or restoring trust (266.834125ms)
+✔ failed negotiations leave both debt and ownership unchanged and spend one turn (1039.905ms)
+✔ old breaches remain evidence even when a later active debt is released (2612.704084ms)
+✔ speech, preferences and a transfer alone never establish a gift or forgiveness (341.316584ms)
+✔ ownership, current creditor and free consent are validated rather than inferred from claims (283.839041ms)
+✔ a gift in Kevin's hands uses the actual handover route and a visible receipt (285.765792ms)
+✔ Gary's formal key loan can be released by a gift without forgiving unrelated terms (386.841959ms)
+✔ gifts and releases survive packed journals without changing the earlier world (1510.498625ms)
+✔ AI receives explicit ownership and active obligations and can return a checked gift action (319.725ms)
+✔ releasing one promise does not require the NPC to pretend all other obligations ended (262.669083ms)
+✔ opening is explicit v16, keeps the Heart world and cannot import or contaminate old saves (8.144709ms)
+✔ friendship is neither the key nor gate permission; a specific negotiation stays possible (743.298625ms)
+✔ Kevin offers exact finite stock; neither Milo nor crafting can bypass other held items (2014.540875ms)
+✔ Kevin warning gives a whole request before withdrawing only uncollected stock access (1898.396292ms)
+✔ warning can be answered with real cooperation, prevention or leaving; notes and invalid requests spend no window (143.854333ms)
+✔ a bound owner creates physical opportunity, never a gift or new permission (41.828208ms)
+✔ AI receives the v16 passage override and accepts a specific peaceful gate request without inventing friendship (1525.272583ms)
+✔ failed force at the supply hatch preserves the hammer collected earlier in the request (1631.67275ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38276.574375

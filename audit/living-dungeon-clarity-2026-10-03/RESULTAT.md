@@ -11,3 +11,7 @@ Kandidat; publiseringsbevis føres separat etter faktisk kontroll.
 - Desktop og mobilvalg visuelt kontrollert. Egen tom lokal nettleserfane brukt; ingen produksjonslagring lest eller endret.
 
 Ingen nye betalte AI- eller talekall. Ingen modell-, Marin- eller kvoteendring. Fysisk iPhone, mikrofon, hørbar lyd, VoiceOver og menneskelig spillprøve er uutført. Disse testene beviser korrekt og raskere gjennomføring, ikke at spillet er mer spennende for mennesker.
+
+## Publisert kontroll
+
+Kilde `3f64e3c`, deployment `dpl_HhhovpzN947Udgyxu27FZ8HFa8Eg`, promotert til delveworn.app. Produksjonsbygg og typekontroll bestått; 23 nettlesertilfeller bestått, én kun-desktopkontroll utelatt på mobil. Reisevelgeren er også visuelt kontrollert i separat nettleserfane. Første bygg manglet audit-importen; baseline er flyttet inn som testfixture og ny kandidat bestod. Se release.json.

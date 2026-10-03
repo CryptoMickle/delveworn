@@ -1,3 +1,4 @@
+import { openingItemPermission } from './opening-rules';
 import { unsupportedOperatorClaim } from "./npc-operation";
 import { checkProposal, resolve, type Proposal, type World } from "./engine";
 import { roomDefinition } from "./rooms";
@@ -9,7 +10,7 @@ import { itemOwner, agreementRules, isGiftAgreement } from "./item-agreements";
 export function passageFacts(world: World) {
   const room = roomDefinition(world.room), guard = world.things.find(t => t.id === room.watcher);
   return { door: room.door, open: world.things.find(t => t.id === room.door)?.tags.includes("open") ?? false,
-    watcher: room.watcher, willing: !guard || guard.tags.includes("friendly") || guard.id === "gary" && world.garyPermission };
+    watcher: room.watcher, willing: !guard || (world.opening && guard.id === "gary" ? world.garyPermission : guard.tags.includes("friendly") || guard.id === "gary" && world.garyPermission) };
 }
 
 /** Catch explicit claims of permission/open gates that contradict the checked
@@ -85,7 +86,7 @@ export function hasUnsupportedOutcomeClaim(world: World, proposal: Proposal): bo
       const permission = /\byou (?:can|may|have (?:my )?permission to) (?:take|borrow|use)\b/i.test(line);
       if (permission && named.some(t => {
         const now = after.things.find(item => item.id === t.id), owner = after.things.find(person => person.id === e.target);
-        return now?.place === e.target && !owner?.tags.includes("friendly") && !(e.target === "gary" && t.id === "key" && after.garyPermission);
+        return !!now && (openingItemPermission(after,now) === false || openingItemPermission(after,now) === undefined && now.place === e.target && !owner?.tags.includes("friendly") && !(e.target === "gary" && t.id === "key" && after.garyPermission));
       })) return true;
       const specifiedRelease=proposal.effects.find(x=>x.kind==="agreement"&&x.target===e.target&&x.name==="release");
       const specificSucceeded=specifiedRelease && (after.living?.debts.some(d=>d.id===specifiedRelease.text&&d.status==="released") || after.agreements.some(d=>d.id===specifiedRelease.text&&d.status==="released"));

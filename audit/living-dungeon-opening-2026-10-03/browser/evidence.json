@@ -1,0 +1,58 @@
+{
+  "paidCalls": 0,
+  "userStorageAccessed": false,
+  "fullOpeningMatrix": {
+    "passed": 14,
+    "failed": 0,
+    "browsers": [
+      "desktop-chromium",
+      "small-iphone-webkit"
+    ]
+  },
+  "finalAffectedCasesAfterVisibleWarningAndGoalChange": {
+    "passed": 10,
+    "failed": 0,
+    "browsers": [
+      "desktop-chromium",
+      "small-iphone-webkit"
+    ]
+  },
+  "existingInterruptionSelectorRepair": {
+    "passed": 2,
+    "failed": 0
+  },
+  "images": [
+    {
+      "file": "browser/warning-pauses-queue-desktop.png",
+      "sha256": "06a6444a987a614b3a62278a66e08d587516e3bbfcdc964bc15fa4bc5a44142e"
+    },
+    {
+      "file": "browser/warning-pauses-queue-phone.png",
+      "sha256": "7209b44d7402a6295feb981142c7d72e378f94ba4445b5bba0d16cc8e3b5f67b"
+    },
+    {
+      "file": "browser/gary-acts-on-warning-desktop.png",
+      "sha256": "e8516d7577928ba244d39acabb2e31d2cdeded647157f9f62340676990e7e1f4"
+    },
+    {
+      "file": "browser/gary-acts-on-warning-phone.png",
+      "sha256": "f87abf3d2bb96c6adcf8666b57bbeac29f5bb826b20b8e0cc143783cfcccdb09"
+    },
+    {
+      "file": "browser/kevin-acts-on-warning-desktop.png",
+      "sha256": "2e9505072bd0d7b85242253954521a192cff757766b859758f6f3696ced91874"
+    },
+    {
+      "file": "browser/kevin-acts-on-warning-phone.png",
+      "sha256": "6c87a17f3c07067d2ac7cb4dbbefe4756dce0d14e07821a4065aed98c7f09f85"
+    },
+    {
+      "file": "browser/fresh-opening-desktop.png",
+      "sha256": "30a6793be141cef4d21a810fe243bc90adddc1833aa7deef8685494a711df34d"
+    },
+    {
+      "file": "browser/fresh-opening-phone.png",
+      "sha256": "ccf5083aee5bda30fe1e378b82d25600b4f093e06ba63eab4889dcb11f2e2f5a"
+    }
+  ]
+}

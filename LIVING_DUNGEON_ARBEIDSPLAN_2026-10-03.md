@@ -1,6 +1,6 @@
 # Living Dungeon arbeidsplan for videre utvikling
 
-Dato: 3. oktober 2026. Status: gjennomføring pågår etter «Kjør alt. No breaks». Denne planen samler videre anbefalt utvikling etter gjennomgangen av spilleglede. Den erstatter eldre prioriteringer for nytt arbeid, men beholder tidligere leveranselogger som bevis på hva som er ferdig. LD02–LD05 er teknisk kontrollert; se gjeldende leveransestatus nedenfor.
+Dato: 3. oktober 2026. Status: gjennomføring pågår etter «Kjør alt. No breaks». Denne planen samler videre anbefalt utvikling etter gjennomgangen av spilleglede. Den erstatter eldre prioriteringer for nytt arbeid, men beholder tidligere leveranselogger som bevis på hva som er ferdig. LD02–LD05 er publisert og teknisk kontrollert; se gjeldende leveransestatus nedenfor.
 
 **Styrende mål: Spillerens kreativitet skal forbli sentral.** En egen idé skal kunne endre situasjonen på en forståelig måte og gi spilleren lyst til å ta neste valg. En smart løsning kan omgå vårt tenkte hinder, oppnå begge sider av et dilemma eller forkorte reisen.
 
@@ -8,11 +8,13 @@ Arbeidet prioriteres etter tre spørsmål: Vil spilleren oppnå noe? Er det inte
 
 ## Gjeldende status og neste konkrete leveranse
 
-**Teknisk kandidat 3. oktober:** LD02–LD05 er implementert og kontrollert. LD02 har 56 fokuserte/eksisterende tester; samlet mock-tale/utfall består 8/8 i Chromium og WebKit. LD03 består 67 fysiske/avspillingsenhetstester, 15 aktør-/avbruddstester, 24 nettlesertilfeller og fire målekontroller. De tre lange AB-forløpene er målt 31,5–48,5 prosent kortere på desktop; beregnet 32,0–42,8 prosent. LD04 gir identiske verdens-/minnehasher i 18 syntetiske historikker; vekslende sammenligning av ni arkivtilfeller gir også identisk kontekst og 22–48 prosent lavere median i denne lokale prøven. LD05 har 53 forskjellige nettlesertilfeller og fire inngangstester bestått. Samlet typekontroll, målrettet lint og diffkontroll består. Publisering gjenstår ved dette checkpointet. Ingen betalte kall.
+**Publisert 3. oktober:** LD02–LD05 er implementert og kontrollert. LD02 har 56 fokuserte/eksisterende tester; samlet mock-tale/utfall består 8/8 i Chromium og WebKit. LD03 består 67 fysiske/avspillingsenhetstester, 15 aktør-/avbruddstester, 24 nettlesertilfeller og fire målekontroller. De tre lange AB-forløpene er målt 31,5–48,5 prosent kortere på desktop; beregnet 32,0–42,8 prosent. LD04 gir identiske verdens-/minnehasher i 18 syntetiske historikker; vekslende sammenligning av ni arkivtilfeller gir også identisk kontekst og 22–48 prosent lavere median i denne lokale prøven. LD05 har 53 forskjellige nettlesertilfeller og fire inngangstester bestått. Samlet typekontroll, målrettet lint og diffkontroll består. Publisert kilde `3f64e3c`, deployment `dpl_HhhovpzN947Udgyxu27FZ8HFa8Eg`, på delveworn.app. Produksjonskontroll: 23 beståtte nettlesertilfeller og én desktopkontroll utelatt på mobil. Første kandidat feilet fordi audit-mappen ikke lastes opp; testbaseline er nå en medfølgende fixture og det nye produksjonsbygget består. Ingen betalte kall.
 
-**Avgrensning:** To ekstra historiske avbruddsnettlesertester stopper i en foreldet bildeselektor før spillassertene. Eksisterende motor-/aktørtester består; disse to er ikke telt som bestått. Menneskelig grunnprøve og fysisk iPhone/mikrofon/hørbar tale/VoiceOver er uutført.
+**Avgrensning:** De to historiske avbruddsnettlesertestene er nå rettet til gjeldende semantisk dørknapp og består 2/2. Menneskelig grunnprøve og fysisk iPhone/mikrofon/hørbar tale/VoiceOver er uutført.
 
-**Neste avgrensede steg:** publiser kontrollert LD02–LD05-kandidat, fortsett direkte med LD06–LD10 i egen v16-lagring og valgfri prøveinngang. Gary og Kevin varsler etter et helt forsøk; spilleren får neste forsøk til å reagere. Menneskeprøven LD11 og fysisk LD19 er uutført; LD12–LD14 avventer faktisk LD11-resultat slik planen krever. Forberedt prøveopplegg: `audit/living-dungeon-opening-2026-10-03/HUMAN_PLAYTEST.md`.
+**Pågående kandidat, LD06–LD10:** Egen v16-lagring og valgfri prøveinngang er implementert. Gary og Kevin varsler etter et helt forsøk; spilleren får neste forsøk til å reagere. Tre forskjellige redningsforløp, endelig materialbruk/gjenbruk og arkiv består 5/5; 18 historiske verdens-/minnehasher er identiske. Full åpningsmatrise 14/14 og senere 10/10 berørte mobil-/måltilfeller består (overlappende kjøringer). Sluttgjennomgangen retter også avvist fredelig forhandling som feilaktig tyveri, sluttverdier i tale og eksport av urørt, uleselig originaldata. Kandidaten er ikke publisert ennå.
+
+**Neste avgrensede steg:** Ferdigstill kontroll og den budsjetterte, isolerte AI-prøven av kandidaten før publisering. Deretter kreves menneskeprøven LD11 og fysisk LD19; LD12–LD14 avventer faktisk LD11-resultat slik planen krever. Forberedt prøveopplegg: `audit/living-dungeon-opening-2026-10-03/HUMAN_PLAYTEST.md`.
 
 Kontrollbevis: `audit/living-dungeon-clarity-2026-10-03/RESULTAT.md` og `audit/living-dungeon-playback-2026-10-03/`. Arbeidsgrunnlaget før leveransen var repoets `ab57b61`, sist dokumenterte publiserte spillkode `ebc3add`. Ny release føres etter faktisk kandidat-/produksjonskontroll.
 
@@ -265,6 +267,8 @@ Kjør relevante kontroller for endringen og den nødvendige historikkbeskyttelse
 | Drift | Nettbrudd, timeout, kvotesvar og avbrudd bevarer utkast og gjeldende verden; ingen ukontrollert automatisk gjenforsøk. |
 
 ## Prøvebudsjett og dokumentasjon
+
+**Avgrenset LD06–LD10-prøve, budsjettert før kall 3. oktober:** maksimalt tre primærforespørsler / seks provider-kall inkludert automatisk reparasjon, null TTS. Én syntetisk v16-reise: spørsmål om den frivillige inspektørbløffen, ombestemmelse til eksplisitt nøkkellån/redning/retur/avreise, og konkret overlevering av Kevins nøkkel uten et nytt løfte. Formålet er å kontrollere at versjonsavhengige instruksjoner tolkes riktig i to sammenhengende rom. Ingen produksjonslagring brukes, og det gjøres ikke nye forsøk bare for å få et ønsket svar. Foreløpig forbruk: 0. Kjøring først på ferdig kontrollert kandidat.
 
 Planarbeidet og første gjenspilling av LD02 bruker null betalte kall. Ved senere implementering føres et nytt begrunnet budsjett før den relevante prøven. Et foreslått første tak for en avgrenset ny AI-pakke er tre primærforespørsler og seks provider-kall inkludert interne reparasjoner. Det er et tak, ikke et forbruksmål. Et større sammenhengende forløp trenger et eget dokumentert behov og budsjett; gamle AB-prøver gir ikke en ny ubegrenset kvote.
 

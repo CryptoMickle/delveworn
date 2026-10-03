@@ -1,0 +1,347 @@
+{
+  "method": "Three full validated local replays and context builds per synthetic history/representation. Historical v4, current v11, Heart v15. No network or player data. Wall clock includes other local work; not provider latency or a p95.",
+  "results": [
+    {
+      "version": 4,
+      "count": 120,
+      "representation": "raw",
+      "bytes": 50881,
+      "replay": {
+        "n": 3,
+        "medianMs": 138,
+        "maxMs": 141
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 1,
+        "maxMs": 7
+      },
+      "contextBytes": 6587,
+      "worldHash": "535f3b30aff3d714034133b443e04606f571fa73c2689f2000a7d27a04eb2a34",
+      "memoryHash": "dcba02589a0a9a90475ed2eacefb0332a5a6ffa9f31696795959d3facabdde29"
+    },
+    {
+      "version": 4,
+      "count": 120,
+      "representation": "archive",
+      "bytes": 19476,
+      "replay": {
+        "n": 3,
+        "medianMs": 164,
+        "maxMs": 193
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 1,
+        "maxMs": 2
+      },
+      "contextBytes": 6587,
+      "worldHash": "535f3b30aff3d714034133b443e04606f571fa73c2689f2000a7d27a04eb2a34",
+      "memoryHash": "dcba02589a0a9a90475ed2eacefb0332a5a6ffa9f31696795959d3facabdde29"
+    },
+    {
+      "version": 4,
+      "count": 500,
+      "representation": "raw",
+      "bytes": 211901,
+      "replay": {
+        "n": 3,
+        "medianMs": 489,
+        "maxMs": 490
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 1,
+        "maxMs": 2
+      },
+      "contextBytes": 6587,
+      "worldHash": "25d530cf96f21dfb27ae4ea28716bb05daf4a07e487cee7ae6232a4f1e4234f8",
+      "memoryHash": "a33f7a210ec381a405191c025676ea89fdbdf15c70cd3647c7171d3ebd8de836"
+    },
+    {
+      "version": 4,
+      "count": 500,
+      "representation": "archive",
+      "bytes": 42636,
+      "replay": {
+        "n": 3,
+        "medianMs": 439,
+        "maxMs": 454
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 1,
+        "maxMs": 2
+      },
+      "contextBytes": 6587,
+      "worldHash": "25d530cf96f21dfb27ae4ea28716bb05daf4a07e487cee7ae6232a4f1e4234f8",
+      "memoryHash": "a33f7a210ec381a405191c025676ea89fdbdf15c70cd3647c7171d3ebd8de836"
+    },
+    {
+      "version": 4,
+      "count": 1000,
+      "representation": "raw",
+      "bytes": 423752,
+      "replay": {
+        "n": 3,
+        "medianMs": 1573,
+        "maxMs": 1642
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 3,
+        "maxMs": 3
+      },
+      "contextBytes": 6591,
+      "worldHash": "9f7715cd18371e788dd5f99dc0964307335fad9e773eae580d5f877a6f1e43d1",
+      "memoryHash": "c5ff304f0c1ff321215c841a3bf79d1dbc5025742eb1548dbfbb8103b9e24600"
+    },
+    {
+      "version": 4,
+      "count": 1000,
+      "representation": "archive",
+      "bytes": 73087,
+      "replay": {
+        "n": 3,
+        "medianMs": 1621,
+        "maxMs": 1863
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 3,
+        "maxMs": 3
+      },
+      "contextBytes": 6591,
+      "worldHash": "9f7715cd18371e788dd5f99dc0964307335fad9e773eae580d5f877a6f1e43d1",
+      "memoryHash": "c5ff304f0c1ff321215c841a3bf79d1dbc5025742eb1548dbfbb8103b9e24600"
+    },
+    {
+      "version": 11,
+      "count": 120,
+      "representation": "raw",
+      "bytes": 51012,
+      "replay": {
+        "n": 3,
+        "medianMs": 291,
+        "maxMs": 400
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 34,
+        "maxMs": 107
+      },
+      "contextBytes": 8087,
+      "worldHash": "da12aea60b4fb22746ba5eb8a9ce3afc47bfb0e4979f57acd09a6a321e7c92f5",
+      "memoryHash": "dcba02589a0a9a90475ed2eacefb0332a5a6ffa9f31696795959d3facabdde29"
+    },
+    {
+      "version": 11,
+      "count": 120,
+      "representation": "archive",
+      "bytes": 19607,
+      "replay": {
+        "n": 3,
+        "medianMs": 248,
+        "maxMs": 264
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 23,
+        "maxMs": 24
+      },
+      "contextBytes": 8087,
+      "worldHash": "da12aea60b4fb22746ba5eb8a9ce3afc47bfb0e4979f57acd09a6a321e7c92f5",
+      "memoryHash": "dcba02589a0a9a90475ed2eacefb0332a5a6ffa9f31696795959d3facabdde29"
+    },
+    {
+      "version": 11,
+      "count": 500,
+      "representation": "raw",
+      "bytes": 212032,
+      "replay": {
+        "n": 3,
+        "medianMs": 932,
+        "maxMs": 973
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 21,
+        "maxMs": 22
+      },
+      "contextBytes": 8087,
+      "worldHash": "a448081ee1f97f4ea08ea47223303e0784fbe972508aa7e81f2fe75ad052d070",
+      "memoryHash": "a33f7a210ec381a405191c025676ea89fdbdf15c70cd3647c7171d3ebd8de836"
+    },
+    {
+      "version": 11,
+      "count": 500,
+      "representation": "archive",
+      "bytes": 42767,
+      "replay": {
+        "n": 3,
+        "medianMs": 1209,
+        "maxMs": 1222
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 23,
+        "maxMs": 32
+      },
+      "contextBytes": 8087,
+      "worldHash": "a448081ee1f97f4ea08ea47223303e0784fbe972508aa7e81f2fe75ad052d070",
+      "memoryHash": "a33f7a210ec381a405191c025676ea89fdbdf15c70cd3647c7171d3ebd8de836"
+    },
+    {
+      "version": 11,
+      "count": 1000,
+      "representation": "raw",
+      "bytes": 423883,
+      "replay": {
+        "n": 3,
+        "medianMs": 1723,
+        "maxMs": 1871
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 20,
+        "maxMs": 20
+      },
+      "contextBytes": 8091,
+      "worldHash": "a4ab1226ac04bb751575e0d62eba382612400f9032bba9accbfe7dcba2e32c13",
+      "memoryHash": "c5ff304f0c1ff321215c841a3bf79d1dbc5025742eb1548dbfbb8103b9e24600"
+    },
+    {
+      "version": 11,
+      "count": 1000,
+      "representation": "archive",
+      "bytes": 73218,
+      "replay": {
+        "n": 3,
+        "medianMs": 1682,
+        "maxMs": 1696
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 21,
+        "maxMs": 29
+      },
+      "contextBytes": 8091,
+      "worldHash": "a4ab1226ac04bb751575e0d62eba382612400f9032bba9accbfe7dcba2e32c13",
+      "memoryHash": "c5ff304f0c1ff321215c841a3bf79d1dbc5025742eb1548dbfbb8103b9e24600"
+    },
+    {
+      "version": 15,
+      "count": 120,
+      "representation": "raw",
+      "bytes": 51042,
+      "replay": {
+        "n": 3,
+        "medianMs": 386,
+        "maxMs": 398
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 22,
+        "maxMs": 26
+      },
+      "contextBytes": 8828,
+      "worldHash": "9d7395bbfe00caa5c2776ba7e9a7255ed291782eae3ba34c7817ed9e60f38fbb",
+      "memoryHash": "dcba02589a0a9a90475ed2eacefb0332a5a6ffa9f31696795959d3facabdde29"
+    },
+    {
+      "version": 15,
+      "count": 120,
+      "representation": "archive",
+      "bytes": 19637,
+      "replay": {
+        "n": 3,
+        "medianMs": 344,
+        "maxMs": 384
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 19,
+        "maxMs": 19
+      },
+      "contextBytes": 8828,
+      "worldHash": "9d7395bbfe00caa5c2776ba7e9a7255ed291782eae3ba34c7817ed9e60f38fbb",
+      "memoryHash": "dcba02589a0a9a90475ed2eacefb0332a5a6ffa9f31696795959d3facabdde29"
+    },
+    {
+      "version": 15,
+      "count": 500,
+      "representation": "raw",
+      "bytes": 212062,
+      "replay": {
+        "n": 3,
+        "medianMs": 1222,
+        "maxMs": 1632
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 17,
+        "maxMs": 24
+      },
+      "contextBytes": 8828,
+      "worldHash": "3aa3229067489c63b77af8275f2df74c9741af6390d804fe9dd06a4e9e2b92d3",
+      "memoryHash": "a33f7a210ec381a405191c025676ea89fdbdf15c70cd3647c7171d3ebd8de836"
+    },
+    {
+      "version": 15,
+      "count": 500,
+      "representation": "archive",
+      "bytes": 42797,
+      "replay": {
+        "n": 3,
+        "medianMs": 1327,
+        "maxMs": 1358
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 13,
+        "maxMs": 31
+      },
+      "contextBytes": 8828,
+      "worldHash": "3aa3229067489c63b77af8275f2df74c9741af6390d804fe9dd06a4e9e2b92d3",
+      "memoryHash": "a33f7a210ec381a405191c025676ea89fdbdf15c70cd3647c7171d3ebd8de836"
+    },
+    {
+      "version": 15,
+      "count": 1000,
+      "representation": "raw",
+      "bytes": 423913,
+      "replay": {
+        "n": 3,
+        "medianMs": 2789,
+        "maxMs": 2861
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 31,
+        "maxMs": 32
+      },
+      "contextBytes": 8832,
+      "worldHash": "8948e37f46f616876c3391b6d83c89c250367c2032828d9959987e5845d5f115",
+      "memoryHash": "c5ff304f0c1ff321215c841a3bf79d1dbc5025742eb1548dbfbb8103b9e24600"
+    },
+    {
+      "version": 15,
+      "count": 1000,
+      "representation": "archive",
+      "bytes": 73248,
+      "replay": {
+        "n": 3,
+        "medianMs": 2706,
+        "maxMs": 2833
+      },
+      "context": {
+        "n": 3,
+        "medianMs": 32,
+        "maxMs": 45
+      },
+      "contextBytes": 8832,
+      "worldHash": "8948e37f46f616876c3391b6d83c89c250367c2032828d9959987e5845d5f115",
+      "memoryHash": "c5ff304f0c1ff321215c841a3bf79d1dbc5025742eb1548dbfbb8103b9e24600"
+    }
+  ]
+}

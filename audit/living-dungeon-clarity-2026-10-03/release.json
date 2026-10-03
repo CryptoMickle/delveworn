@@ -1,0 +1,17 @@
+{
+  "source_commit": "3f64e3c",
+  "deployment_id": "dpl_HhhovpzN947Udgyxu27FZ8HFa8Eg",
+  "deployment_url": "https://delveworn-ipadn44x8-crypto-mickle.vercel.app",
+  "production_url": "https://delveworn.app",
+  "build": "READY; compile and TypeScript passed",
+  "candidate_routes": [
+    "/living-dungeon/journeys",
+    "/living-dungeon/heart"
+  ],
+  "public_browser": {
+    "passed": 23,
+    "skipped_desktop_only_on_mobile": 1
+  },
+  "paid_provider_calls": 0,
+  "physical_device_audio_human_tests": "not performed"
+}

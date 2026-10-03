@@ -1,0 +1,15 @@
+✔ opening scene is optional, version scoped and not repeated after declining or returning (2185.806958ms)
+✔ missing or defeated Milo gives no initiative, map quotation or offer of help (1.709083ms)
+✔ the water clue has two local sources without pretending to know present machinery condition (1121.3985ms)
+✔ remarks follow real rescue and original construction, never dialogue claims or routine waiting (398.666125ms)
+✔ material help describes a finite piece without ruling out another supply or creative substitute (1433.705208ms)
+✔ water clue payoff requires actual power, not the words in an outcome (0.347833ms)
+✔ resume uses recorded place and event; only an explicit saved player goal becomes a goal (1903.067291ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7616.800583

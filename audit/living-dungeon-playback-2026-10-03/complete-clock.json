@@ -1,0 +1,223 @@
+{
+  "paidCalls": 0,
+  "measurement": "Browser DOM timings with existing captured or synthetic proposals and mocked network; no human thinking or audible voice. Baseline comparison only on the same browser project. Calculated schedules are separate from browser observations.",
+  "measurements": [
+    {
+      "record": 1,
+      "reference": "captured action 1",
+      "project": "desktop-chromium",
+      "phase": "complete-clock",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 11576,
+      "historicalServerTiming": "journey;dur=8131, replay;dur=1849, authorization;dur=137, context;dur=18, provider_1;dur=4346",
+      "calculatedPlaybackMs": 8603.860798512986,
+      "measuredPlaybackMs": 8740.70000000298,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 56.20000000298023
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 56.29999999701977
+        },
+        {
+          "stage": "save",
+          "ms": 1122.2999999970198
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 1892.7000000029802
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 1892.7000000029802
+        },
+        {
+          "stage": "first-room-paint-opportunity",
+          "ms": 1917.7000000029802
+        },
+        {
+          "stage": "first-consequence-frame",
+          "ms": 2768.9000000059605
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 10633.40000000596
+        }
+      ],
+      "observedBeats": 8,
+      "worldHash": "e4ecefb37ba87dea43653bb116690a65b52feebef152546758a618e7adaec597"
+    },
+    {
+      "record": 7,
+      "reference": "short conversation",
+      "project": "desktop-chromium",
+      "phase": "complete-clock",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 7828.588387172208,
+      "measuredPlaybackMs": 7864.20000000298,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 67
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 67.20000000298023
+        },
+        {
+          "stage": "save",
+          "ms": 139.5
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 229.5
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 229.6000000089407
+        },
+        {
+          "stage": "first-room-paint-opportunity",
+          "ms": 256.5
+        },
+        {
+          "stage": "first-consequence-frame",
+          "ms": 1073
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 8093.70000000298
+        }
+      ],
+      "observedBeats": 3,
+      "worldHash": "992001f2426d67f7bff5c460762db51195ea3a7ec898c37eb4de8cee3d6a66c7"
+    },
+    {
+      "record": 10,
+      "reference": "report delivery",
+      "project": "desktop-chromium",
+      "phase": "complete-clock",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 3600,
+      "measuredPlaybackMs": 3630.1000000089407,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 74.29999999701977
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 74.3999999910593
+        },
+        {
+          "stage": "save",
+          "ms": 728.8999999910593
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 1206.699999988079
+        },
+        {
+          "stage": "first-consequence-frame",
+          "ms": 1206.7999999970198
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 1206.7999999970198
+        },
+        {
+          "stage": "first-room-paint-opportunity",
+          "ms": 1226.5
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 4836.79999999702
+        }
+      ],
+      "observedBeats": 2,
+      "worldHash": "fc8a55ff1eaabb33771d0b14b12bf318750b5ebc0e8d58babc2b4b045f1b7f0c"
+    },
+    {
+      "record": 11,
+      "reference": "room transition",
+      "project": "desktop-chromium",
+      "phase": "complete-clock",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 2931.226393623368,
+      "measuredPlaybackMs": 2964.0999999940395,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 57.6000000089407
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 57.70000000298023
+        },
+        {
+          "stage": "save",
+          "ms": 366.1000000089407
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 593.2000000029802
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 593.2999999970198
+        },
+        {
+          "stage": "first-room-paint-opportunity",
+          "ms": 626.6000000089407
+        },
+        {
+          "stage": "first-consequence-frame",
+          "ms": 1742.6000000089407
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 3557.2999999970198
+        }
+      ],
+      "observedBeats": 2,
+      "worldHash": "88a5adba85e143138768b9b69a75fd2583335c050a1f5d91df05a850c9cfc7db"
+    }
+  ],
+  "comparisons": [
+    {
+      "record": 1,
+      "project": "desktop-chromium",
+      "calculatedBeforeMs": 12643.860798512986,
+      "calculatedAfterMs": 8603.860798512986,
+      "calculatedReductionPercent": 31.952265723102037,
+      "measuredBeforeMs": 12747.89999999106,
+      "measuredAfterMs": 8740.70000000298,
+      "measuredReductionPercent": 31.434197004925434,
+      "sameWorld": true
+    }
+  ]
+}
