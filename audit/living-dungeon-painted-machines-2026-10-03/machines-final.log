@@ -1,0 +1,14 @@
+✔ repaired waterworks lose power when a real support is reclaimed; display never mutates replay (41787.774917ms)
+✔ registered authority is not confused with a carried seal; removing it changes the picture (5098.486625ms)
+✔ forge, water and repair parts describe independent physical states (5420.692167ms)
+✔ escape routes and reversible or permanent shutdown never share the same artwork state (136.084ms)
+✔ painted constructions follow real materials, keep player names and distinguish solid barriers (3040.893334ms)
+✔ damage on a basin remains explicit without inventing a loss of stored cooling (0.570916ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56131.992667

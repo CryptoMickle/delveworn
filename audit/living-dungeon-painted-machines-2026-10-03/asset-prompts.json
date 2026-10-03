@@ -1,0 +1,506 @@
+[
+  {
+    "name": "timber-planks",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-ea5a168c-75d1-4b00-b395-454d829ddc74.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. A small flat stack of three loose old oak boards, staggered, visible end grain and cracked ends, rusty nail holes, warm brown wood. Wide low silhouette.",
+    "runtime": "frontend/public/living-dungeon/items/timber-planks-v1.webp",
+    "bytes": 45692,
+    "dimensions": [
+      640,
+      266
+    ],
+    "alpha": true
+  },
+  {
+    "name": "smith-hammer",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-443e1ea4-c160-4b40-a472-4b352ceaadda.png",
+    "prompt": "Remove all floating light haze, background and glow surrounding the hammer. Retain only the exact hammer, its painted material, shape and highlights. Every pixel outside the hammer must be transparent. No other changes.",
+    "runtime": "frontend/public/living-dungeon/items/smith-hammer-v1.webp",
+    "bytes": 43330,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "improvised-screen",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-23b3d4c4-7c2f-4b99-8305-d6842666a158.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. A freestanding privacy screen made from a plain patched olive-brown cloak tied with cord between two rough wooden uprights with simple wooden feet, no symbols. The draped fabric is the main surface. The whole frame stands upright; three-quarter floor perspective.",
+    "runtime": "frontend/public/living-dungeon/items/improvised-screen-v1.webp",
+    "bytes": 86714,
+    "dimensions": [
+      640,
+      533
+    ],
+    "alpha": true
+  },
+  {
+    "name": "sluice-valve",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-3fe8d263-f457-4a89-bec6-106e60da5394.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. A dungeon sluice assembly: squat dark cast-iron water conduit, bronze spoked handwheel above, rectangular gate plate visibly CLOSED across the pipe outlet, aged rivets, mineral deposits. Compact freestanding machine sitting on a broad iron base. No water or floor outside the object.",
+    "runtime": "frontend/public/living-dungeon/items/sluice-valve-v1.webp",
+    "bytes": 99140,
+    "dimensions": [
+      640,
+      532
+    ],
+    "alpha": true
+  },
+  {
+    "name": "improvised-brace",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-b3fcdccb-426f-44ff-8330-6ad6a5bf989b.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. A sturdy improvised A-frame wooden support with a thick horizontal top beam, two splayed legs and a diagonal brace, tied securely with rope and iron pins. One small carpentry support for propping a door or mechanism.",
+    "runtime": "frontend/public/living-dungeon/items/improvised-brace-v1.webp",
+    "bytes": 85024,
+    "dimensions": [
+      640,
+      533
+    ],
+    "alpha": true
+  },
+  {
+    "name": "timber-barrier",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-bae6ae0d-1df8-4a56-a03a-f9091cee6d53.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One freestanding crude barricade of five vertical weathered oak planks nailed to two horizontal crossbars, triangular feet behind it, staggered tops. Opaque wooden surface, no cloth. Chest-high obstacle, whole object visible.",
+    "runtime": "frontend/public/living-dungeon/items/timber-barrier-v1.webp",
+    "bytes": 67764,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "smith-tongs",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-c69d352b-d8e8-469d-bfd6-82ac002587d5.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One pair of large medieval blacksmith tongs with worn dark iron scissor jaws and long handles, lying diagonally, partially open. No hammer, no other objects.",
+    "runtime": "frontend/public/living-dungeon/items/smith-tongs-v1.webp",
+    "bytes": 43422,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "iron-stock",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-b6072f2c-39cc-47ff-b247-09168c6ccea8.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One single short thick rectangular bar of forged dark iron stock, lying horizontally at a slight diagonal. Hammered facets, worn edges, warm highlights, compact ingot-like blank without markings.",
+    "runtime": "frontend/public/living-dungeon/items/iron-stock-v1.webp",
+    "bytes": 48942,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "repair-plate",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-22d52160-c98f-4db3-9a68-7d2737eb29d4.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One flat square iron repair patch with four round mounting holes near its corners, lying flat in three-quarter perspective. Beveled worn edges, uneven hammered surface, light rust, no symbols or writing.",
+    "runtime": "frontend/public/living-dungeon/items/repair-plate-v1.webp",
+    "bytes": 90650,
+    "dimensions": [
+      640,
+      620
+    ],
+    "alpha": true
+  },
+  {
+    "name": "pry-bar",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-5dcf9969-a3b1-4c50-abd2-de57623bc336.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. One worn forged iron crowbar with a hooked flattened head, long slightly bent shaft and wedge foot, diagonal on its side, thick practical hand tool.",
+    "runtime": "frontend/public/living-dungeon/items/pry-bar-v1.webp",
+    "bytes": 26350,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "leather-harness",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-f45e9ef8-4a93-423f-a4ff-32c46d92da01.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. One broad beast harness arranged folded on its side: thick dark brown leather shoulder straps, two large iron buckles and a heavy central ring, worn stitching. No animal, no decoration.",
+    "runtime": "frontend/public/living-dungeon/items/leather-harness-v1.webp",
+    "bytes": 72342,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "salvage-gear",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-37aa1b4b-35b3-4f51-a4af-19c1a0bb0cd4.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. One pile of useful mechanical salvage consisting of a thick iron cogwheel, a broken crank arm and two bolts. Compact coherent salvage object.",
+    "runtime": "frontend/public/living-dungeon/items/salvage-gear-v1.webp",
+    "bytes": 71318,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "control-seal",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-4e7ff366-34c1-4566-be3d-4c2c1629c381.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. One ornate but practical brass and iron authority seal stamp. Chunky octagonal stamp base and short carved dark wooden handle, warm brass collar and a simple relief geometric mark on one side. Lying slightly on its side so the whole object is visible.",
+    "runtime": "frontend/public/living-dungeon/items/control-seal-v1.webp",
+    "bytes": 46608,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "heat-guard",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-a86a981f-e8d9-43e5-b5f8-baa36ba21dbf.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. One improvised heat resistant hand protector: a folded quilted canvas mitt backed by a shaped hammered iron plate, tied with leather straps. Thick protective pad for gripping hot levers, no hand or character.",
+    "runtime": "frontend/public/living-dungeon/items/heat-guard-v1.webp",
+    "bytes": 85168,
+    "dimensions": [
+      640,
+      468
+    ],
+    "alpha": true
+  },
+  {
+    "name": "ration-cheese",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-9e2a51b5-fd26-4475-84ee-aaa265a37822.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. One modest wedge of yellow hard cheese with dark rind resting on a folded piece of rough brown cloth. A simple dungeon food ration, appetizing but weathered, no plate.",
+    "runtime": "frontend/public/living-dungeon/items/ration-cheese-v1.webp",
+    "bytes": 64402,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "chalk-stick",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-7f1d77ec-0807-48fd-952a-0f0a8aa6fc60.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. One short used piece of off-white chalk, irregular broken end, lying diagonally. Large readable silhouette and chalky texture, no marks on a floor, no other objects.",
+    "runtime": "frontend/public/living-dungeon/items/chalk-stick-v1.webp",
+    "bytes": 28034,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "material-bundle",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-e98f6615-9092-4a1c-956d-9f830da39b65.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. One small tied sack of miscellaneous dungeon supplies made of coarse brown linen, closed with a simple cord, worn seams and natural folds, resting on its side. No labels.",
+    "runtime": "frontend/public/living-dungeon/items/material-bundle-v1.webp",
+    "bytes": 66032,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "works-pump",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-0206c84c-79de-46b8-8290-534c6c072ac5.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One medieval dungeon water pump assembly: squat copper piston cylinder with bolted cast iron pipe bends, a small brass flywheel, short wooden service handle and dark iron base. Repaired intact version with one fitted leather patch at the housing seam. NO water, steam or motion; idle, no glow.",
+    "runtime": "frontend/public/living-dungeon/items/works-pump-v1.webp",
+    "bytes": 83228,
+    "dimensions": [
+      640,
+      533
+    ],
+    "alpha": true
+  },
+  {
+    "name": "lift-winch",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-c6f9e955-da23-4ac1-90f8-ce7bfc3038f7.png",
+    "prompt": "Remove all hazy brown lighting aura and all background outside this exact winch; make outside pixels truly transparent. Retain the exact mechanism, size and position. No other change.",
+    "runtime": "frontend/public/living-dungeon/items/lift-winch-v1.webp",
+    "bytes": 70620,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "foundry-forge",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-7fa9eab2-4a85-480b-884e-33c8a437338b.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One squat medieval forge built from soot-dark firebrick, iron-riveted arched front, large repaired iron patch on upper-right casing, recessed firebox containing dull red coals. Three-quarter front view, whole forge including stubby chimney. Fire contained entirely inside the arch, no exterior glow.",
+    "runtime": "frontend/public/living-dungeon/items/foundry-forge-v1.webp",
+    "bytes": 104726,
+    "dimensions": [
+      640,
+      530
+    ],
+    "alpha": true
+  },
+  {
+    "name": "cooling-basin",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-8da12666-529d-4081-b4a5-6aa9a0b46d95.png",
+    "prompt": "Remove all hazy lighting aura and all background outside this exact dry basin; make outside pixels truly transparent. Retain the exact basin and dry interior, size and position.",
+    "runtime": "frontend/public/living-dungeon/items/cooling-basin-v1.webp",
+    "bytes": 63790,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "emergency-register",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-4fc02f36-afcb-40ff-8b9d-dfc2a241b3f3.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One freestanding mechanical brass and dark iron emergency register on a low rectangular pedestal: tilted front panel with a prominent empty octagonal seal socket, lever at side, three small unlit glass indicator windows. Medieval industrial dungeon mechanism, no words or numbers. No glowing lights.",
+    "runtime": "frontend/public/living-dungeon/items/emergency-register-v1.webp",
+    "bytes": 89802,
+    "dimensions": [
+      640,
+      533
+    ],
+    "alpha": true
+  },
+  {
+    "name": "escape-manifold",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-7f5fb4be-bf20-4639-9ebc-af93b232fd42.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One squat dungeon pipe manifold: three stout bronze pipes joined to a cast-iron central housing, a large spoked iron valve wheel upright on the front, a small visible closed brass shutter, sturdy feet. Recognizably a plumbing control, not the same silhouette as a governor. Intact, closed, idle. No water or steam outside the object.",
+    "runtime": "frontend/public/living-dungeon/items/escape-manifold-v1.webp",
+    "bytes": 78318,
+    "dimensions": [
+      640,
+      499
+    ],
+    "alpha": true
+  },
+  {
+    "name": "heart-governor",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-83a2812e-a07b-4064-802e-bc7b7d4e8ec0.png",
+    "prompt": "Remove all hazy lighting aura and all background outside this exact governor; make outside pixels truly transparent. Retain this exact running mechanism with lever raised and arms splayed, same size and position.",
+    "runtime": "frontend/public/living-dungeon/items/heart-governor-v1.webp",
+    "bytes": 65042,
+    "dimensions": [
+      427,
+      640
+    ],
+    "alpha": true
+  },
+  {
+    "name": "improvised-lever",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-b5686c5e-5693-4a3b-933c-59d42230bc8a.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One improvised lever: a long stout weathered oak shaft with a hooked dark iron plate securely lashed to one end with cord, diagonal orientation, obvious wooden handle and iron fulcrum tip. Practical handmade dungeon tool.",
+    "runtime": "frontend/public/living-dungeon/items/improvised-lever-v1.webp",
+    "bytes": 33040,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "bell-lure",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-29f26567-88d5-4af5-a689-faa1f2abcf4f.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One small improvised noise lure: a weathered brass handbell firmly tied to a loop of coarse cord, a loose trailing coil next to it. Bell and cord are one compact construction. No frame, no writing.",
+    "runtime": "frontend/public/living-dungeon/items/bell-lure-v1.webp",
+    "bytes": 55064,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "supply-key",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-44a6daf4-4584-475e-8769-341e9cb97529.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One small old brass key, round bow with a circular open hole, simple long shaft and two square teeth, lying diagonally. Genuine worn metal, bronze-brown patina, no decoration.",
+    "runtime": "frontend/public/living-dungeon/items/supply-key-v1.webp",
+    "bytes": 34074,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "locked-chain",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-aade4cf7-c8f0-423c-bf51-b8598409f872.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. A short heavy iron chain hanging in a shallow U shape across a captive's waist, joined at the center by a heavy square iron padlock with visible keyhole. ONLY the chain and closed padlock, no person or cuffs, no body, no backdrop. Broad horizontal silhouette suitable as a transparent overlay, realistic iron links with strong clear highlights.",
+    "runtime": "frontend/public/living-dungeon/items/locked-chain-v1.webp",
+    "bytes": 32284,
+    "dimensions": [
+      640,
+      266
+    ],
+    "alpha": true
+  },
+  {
+    "name": "works-pump-broken",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-9e717eac-8c96-4e4f-a445-acc830541f9a.png",
+    "prompt": "Edit this same pump into its BROKEN state. Break the wooden operating handle off near the iron arm, leave a clearly splintered jagged stump. Remove the leather repair patch leaving a dark opening in the cylinder housing. Keep all other geometry, camera and scale identical. No water, no smoke. True transparent alpha, no aura or backdrop.",
+    "runtime": "frontend/public/living-dungeon/items/works-pump-broken-v1.webp",
+    "bytes": 68094,
+    "dimensions": [
+      640,
+      533
+    ],
+    "alpha": true
+  },
+  {
+    "name": "foundry-forge-broken",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-436fcda6-1c94-44f2-ac07-3e1639ab387e.png",
+    "prompt": "Edit this same forge into its CRACKED state. Remove the upper-right iron repair plate and reveal a large dark physical crack through those stones with a few chipped edges, visibly damaged casing. Retain dull red coals inside, same geometry, camera and scale, fully transparent exterior, no glow outside silhouette.",
+    "runtime": "frontend/public/living-dungeon/items/foundry-forge-broken-v1.webp",
+    "bytes": 92674,
+    "dimensions": [
+      640,
+      530
+    ],
+    "alpha": true
+  },
+  {
+    "name": "sluice-valve-open",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-e31a7641-99cc-4fbd-ac0a-6569f1274f3b.png",
+    "prompt": "Edit this exact sluice valve into OPEN state: raise its central rectangular gate plate upward along the screw mechanism, revealing a wide dark rectangular waterway beneath it with a small contained turquoise water surface in the opening. Make the raised gate versus closed gate visibly different at tiny size. Same object, camera, canvas, proportions, alpha background. No exterior water or aura.",
+    "runtime": "frontend/public/living-dungeon/items/sluice-valve-open-v1.webp",
+    "bytes": 89292,
+    "dimensions": [
+      640,
+      532
+    ],
+    "alpha": true
+  },
+  {
+    "name": "sluice-valve-broken",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-bcb045b3-90b1-46bc-81f3-37be09c93fba.png",
+    "prompt": "Edit this exact sluice valve into physically BROKEN state: central gate plate bent and torn apart, gaping dark hole in plate, wheel visibly cracked with one broken spoke. Waterway no longer blocked. Same object geometry and camera and canvas, transparent exterior, no glow.",
+    "runtime": "frontend/public/living-dungeon/items/sluice-valve-broken-v1.webp",
+    "bytes": 88688,
+    "dimensions": [
+      640,
+      532
+    ],
+    "alpha": true
+  },
+  {
+    "name": "emergency-register-active",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-0edc391d-640d-4211-bf7c-e1a930cf8297.png",
+    "prompt": "Edit this same register into AUTHORIZED state. Fit a short dark wooden-handled brass stamp firmly into the octagonal socket, handle visibly projecting forward; light the three little indicator windows with soft pale green light contained inside the windows. Pull lever down. Same geometry, canvas, camera, scale, fully transparent exterior. No writing, no aura.",
+    "runtime": "frontend/public/living-dungeon/items/emergency-register-active-v1.webp",
+    "bytes": 74066,
+    "dimensions": [
+      640,
+      533
+    ],
+    "alpha": true
+  },
+  {
+    "name": "emergency-register-broken",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-4bd1cdf9-a3e7-432f-87b6-362b45f98dde.png",
+    "prompt": "Edit this same register into BROKEN state. Crack its iron front panel, shatter the three small indicator panes, bend the side lever, leave the octagonal socket empty. Same geometry, camera, canvas, scale. Fully transparent exterior without aura.",
+    "runtime": "frontend/public/living-dungeon/items/emergency-register-broken-v1.webp",
+    "bytes": 86722,
+    "dimensions": [
+      640,
+      533
+    ],
+    "alpha": true
+  },
+  {
+    "name": "escape-manifold-open",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-d18ace9b-b1bf-42a1-8ed7-34e9ef1e7417.png",
+    "prompt": "Edit this exact pipe manifold into OPEN state. Rotate the main handwheel a quarter turn and swing the little round brass shutter below it visibly outward to the right, revealing a pale green mechanical indicator inside. Same object/camera/canvas/scale, fully transparent exterior. No aura, no steam, no writing.",
+    "runtime": "frontend/public/living-dungeon/items/escape-manifold-open-v1.webp",
+    "bytes": 66914,
+    "dimensions": [
+      640,
+      499
+    ],
+    "alpha": true
+  },
+  {
+    "name": "lift-winch-broken",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-ce309a13-f524-42a1-b8c4-7e22c8276598.png",
+    "prompt": "Edit this exact winch into BROKEN state: clearly snapped hauling rope with frayed ends hanging loose from the drum, two missing gear teeth and bent crank handle. Same object/camera/canvas/scale. Transparent exterior and all gaps transparent, no aura.",
+    "runtime": "frontend/public/living-dungeon/items/lift-winch-broken-v1.webp",
+    "bytes": 80054,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "cooling-basin-filled",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-98db160c-437e-402e-a142-1be83ba37910.png",
+    "prompt": "Fill this exact basin with still cool blue-green water up to below its rim, small subtle ripples, keep all water inside the basin. Change only the interior; identical basin camera canvas scale. True transparent alpha outside, no backdrop.",
+    "runtime": "frontend/public/living-dungeon/items/cooling-basin-filled-v1.webp",
+    "bytes": 69736,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  },
+  {
+    "name": "heart-governor-stopped",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-85ab6523-e697-4128-833e-c3ee0e77a432.png",
+    "prompt": "Edit this exact governor into STOPPED but INTACT state: lower the two hinged arms so the brass balls hang close beside the central spindle, and lower the red brake lever firmly against the brake shoe. No damage. Keep base/spindle/gear sizes camera and canvas unchanged. True transparent alpha exterior, no aura, no motion.",
+    "runtime": "frontend/public/living-dungeon/items/heart-governor-stopped-v1.webp",
+    "bytes": 58528,
+    "dimensions": [
+      427,
+      640
+    ],
+    "alpha": true
+  },
+  {
+    "name": "heart-governor-broken",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-8659e930-5aab-44ef-9ae6-54ee478bad10.png",
+    "prompt": "Edit this exact governor into permanently BROKEN state: central upper spindle visibly snapped and leaning, one detached brass ball rests on the iron base, bent arm, visibly shattered gear teeth, brake lever down. Recognizably same machine, camera, canvas, scale. No explosion or sparks. True transparent alpha exterior, no aura.",
+    "runtime": "frontend/public/living-dungeon/items/heart-governor-broken-v1.webp",
+    "bytes": 65450,
+    "dimensions": [
+      427,
+      640
+    ],
+    "alpha": true
+  },
+  {
+    "name": "works-pump-powered",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-09efab52-8bed-4f06-b966-47dfe3618f44.png",
+    "prompt": "Edit this exact intact pump into its WATER POWER FLOWING state. Keep all geometry, camera, scale and canvas unchanged. Add a short clearly visible turquoise water stream emerging from the lower-left open outlet, bending down toward the pump's base, ending without a puddle. Tiny natural droplets, visibly different from idle at small sprite size. No steam or magical glow, no extra pipes, no backdrop. True transparent alpha outside the pump and water. Do not modify any other part.",
+    "runtime": "frontend/public/living-dungeon/items/works-pump-powered-v1.webp",
+    "bytes": 82254,
+    "dimensions": [
+      640,
+      533
+    ],
+    "alpha": true
+  },
+  {
+    "name": "door-brace-beam",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-28c3e89a-16dd-48c7-8538-9c4e58d60939.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One single long horizontal weathered oak beam, narrow plank proportions about 8:1, lying slightly diagonally upward to the right. Worn wood grain, chipped ends, warm brown, no supports and no other pieces. Used across a doorway as a removable brace.",
+    "runtime": "frontend/public/living-dungeon/items/door-brace-beam-v1.webp",
+    "bytes": 28822,
+    "dimensions": [
+      640,
+      266
+    ],
+    "alpha": true
+  },
+  {
+    "name": "muffling-cloth",
+    "path": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-3d77edba-9925-4b31-8d9c-54793e2832b5.png",
+    "prompt": "Create one production-ready transparent PNG game prop for Delveworn, matching the attached workbench STYLE REFERENCE only. Painterly realistic hand-painted dark-fantasy dungeon art, weathered tactile materials, warm upper-left torchlight, cool dark edges, readable chunky silhouette, elevated three-quarter view looking down at about 25 degrees. Object fully visible and centered with small even padding, no clipping, no floor, no backdrop, no text, no UI, no border, no checkerboard. True transparent alpha. Single isolated object, not a sheet. Do not include the reference workbench. Sharp clean alpha silhouette. Absolutely no aura, no glow outside the silhouette, no cast shadow or backdrop. One loose piece of heavy olive-brown cloth draped over an invisible small rectangular object, sagging naturally, uneven hem and folds. ONLY cloth visible, no underlying object. Low broad mound silhouette, front three-quarter view. No ties, no rods, no stand. Used as a transparent overlay showing an item is covered.",
+    "runtime": "frontend/public/living-dungeon/items/muffling-cloth-v1.webp",
+    "bytes": 48666,
+    "dimensions": [
+      640,
+      427
+    ],
+    "alpha": true
+  }
+]

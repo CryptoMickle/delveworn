@@ -1,0 +1,53 @@
+{
+  "turns": 46,
+  "visited": [
+    0,
+    1,
+    5,
+    2,
+    3,
+    6,
+    8,
+    9,
+    11
+  ],
+  "won": true,
+  "health": {
+    "health": 24,
+    "max": 24
+  },
+  "agreements": [
+    {
+      "id": "promise-1-return-key",
+      "condition": "return-key",
+      "status": "kept",
+      "madeAt": 1,
+      "resolvedAt": 4,
+      "borrowed": true
+    },
+    {
+      "id": "promise-1-no-fire",
+      "condition": "no-fire",
+      "status": "kept",
+      "madeAt": 1,
+      "resolvedAt": 46,
+      "borrowed": false
+    }
+  ],
+  "debts": [
+    {
+      "id": "debt-7-0",
+      "person": "kevin",
+      "condition": "return-item",
+      "item": "supply-key",
+      "status": "kept",
+      "text": "Return Supply key intact to Quartermaster Kevin before escaping."
+    }
+  ],
+  "primary": 6,
+  "providers": 7,
+  "minMs": 6655,
+  "maxMs": 16263,
+  "meanMs": 10498,
+  "notes": "Controlled successful resolution rolls. Not a measurement of human playtime or success rate. All real AI inputs were English."
+}

@@ -47,3 +47,10 @@ No idle animation loop, continuous particles, video or WebGL. Movement uses exis
 ## Chairman sprite restoration — 2026-10-02
 
 `/monsters/boss-4-chairman-below-sprite-v2.webp` is a transparent extraction/restoration made with the built-in imagegen tool using the original `/monsters/boss-4-chairman-below.webp` painting as the reference. It preserves the Chairman, costume, pose, staff and goblet; removes background between crown points; and completes cape areas obscured by furniture. Native generated PNG: 1216 × 1294 RGBA; WebP encoding quality 95, alpha quality 100. Original portrait remains unchanged. Sprite viewBox: `4 9 1206 1245`. This is a restored raster rendition, not a claim of a pixel-identical mask. Historical collision footprints are unchanged; only the displayed silhouette aspect is updated.
+
+
+## Journey painted props and machinery — 3 October 2026
+
+The free Journey renderer now uses 42 additional alpha WebP assets under `items/` for materials, tools, player constructions, supports, restraints and machinery. These replace the Journey's schematic SVG props; the earlier Mind atlas and older mode are separate. Generated sources, exact prompts, dimensions and file sizes are recorded in `audit/living-dungeon-painted-machines-2026-10-03/asset-prompts.json` at the repository root. See `LIVING_DUNGEON_GRAFIKK_2026-10-02.md` for the families and state mappings. Maximum edge 640 px; WebP quality 86 / alpha quality 100. Generated alpha is preserved during packaging.
+
+`machine-art-state.ts` reads the current world without modifying it. A repaired pump, fitted seal, open escape route and stopped governor remain independent states. `painted-material.ts` selects a visual family from actual material and verified function while preserving the player's chosen name. Neither helper changes collision geometry, saves or game mechanics. The obsolete Journey `heart-prop-art.tsx` schematic renderer has been removed.

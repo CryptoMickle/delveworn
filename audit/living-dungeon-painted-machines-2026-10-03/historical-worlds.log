@@ -1,0 +1,30 @@
+✔ historical v13 detour, Echo, and ending preserve exact world hashes (125941.916125ms)
+✔ pre-expansion save stays exact: v1-watch (39.022834ms)
+✔ pre-expansion save stays exact: v1-echo (43.659292ms)
+✔ pre-expansion save stays exact: v11-kevin (1505.102916ms)
+✔ pre-expansion save stays exact: v12-start (0.378958ms)
+✔ pre-expansion save stays exact: v12-alcove (210.661666ms)
+✔ v14 exact worlds stay unchanged while the v15 map has its own boundary (149686.877125ms)
+✔ v9 agreement history stays exact: stores (1016.590666ms)
+✔ v9 agreement history stays exact: active-loan (852.63225ms)
+✔ v9 agreement history stays exact: returned-loan (533.302958ms)
+✔ v9 agreement history stays exact: reborrowed (460.719958ms)
+✔ v9 agreement history stays exact: words-only-no-gift (474.322208ms)
+✔ v9 agreement history stays exact: repaired (617.451833ms)
+✔ historical replay is byte-for-byte stable: v1-carried-cloth (22.224875ms)
+✔ historical replay is byte-for-byte stable: v2-carried-cloth (5.664083ms)
+✔ historical replay is byte-for-byte stable: v3-carried-cloth (1.71575ms)
+✔ historical replay is byte-for-byte stable: v4-stopped-pry (39.380917ms)
+✔ historical replay is byte-for-byte stable: v4-stopped-burning-move (18.384541ms)
+✔ historical replay is byte-for-byte stable: v4-double-rope (26.342042ms)
+✔ historical replay is byte-for-byte stable: v4-unbacked-disguise (47.582833ms)
+✔ historical replay is byte-for-byte stable: v4-defeated-guard-lured (101.960625ms)
+✔ historical replay is byte-for-byte stable: v4-reborrowed-hammer (214.075042ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150215.64325

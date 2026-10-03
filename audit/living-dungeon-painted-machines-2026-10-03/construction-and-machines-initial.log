@@ -1,0 +1,20 @@
+✔ screen uses real recipe in room 1, including creation, placement and reload (2451.1985ms)
+✔ lure uses real recipe in room 1, including creation, placement and reload (2404.3765ms)
+✔ lever uses real recipe in room 1, including creation, placement and reload (2796.679417ms)
+✔ screen uses real recipe in room 3, including creation, placement and reload (10591.843666ms)
+✔ lure uses real recipe in room 3, including creation, placement and reload (10647.119834ms)
+✔ lever uses real recipe in room 3, including creation, placement and reload (11938.273ms)
+✔ names cannot invent functions, and artwork sizing does not alter the historic navigation silhouette (0.711625ms)
+✔ repaired waterworks lose power when a real support is reclaimed; display never mutates replay (34159.575334ms)
+✔ registered authority is not confused with a carried seal; removing it changes the picture (5772.321708ms)
+✔ forge, water and repair parts describe independent physical states (6756.47575ms)
+✔ escape routes and reversible or permanent shutdown never share the same artwork state (98.583458ms)
+✔ painted constructions follow real materials, keep player names and distinguish solid barriers (3711.592167ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50950.543833

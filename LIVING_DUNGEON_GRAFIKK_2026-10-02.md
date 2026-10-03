@@ -66,3 +66,50 @@ Prompt tent fakkel:
 
 Prompt slukket variant (tent løs fakkel som redigeringsreferanse):
 > Use case: precise-object-edit. Asset type: transparent fantasy game sprite. Edit only the flame state of the reference handheld torch: extinguish every flame, glow and spark. Preserve precisely the wooden shaft, wrapped head, position, dimensions, painterly texture and framing. Charred dark cloth head with faint neutral highlights, no ember glow. Absolutely no wall bracket or other hardware. Transparent background with preserved alpha. Single complete unlit handheld torch, no text.
+
+
+## AB: Painted materials and machinery (3 October)
+
+42 new transparent WebP assets replace schematic material, tool, construction and machine drawings in the shared room/inspection/transfer renderer. Generated using the built-in imagegen tool; existing painted workbench art established the style. State variants used their preceding asset as an edit reference. Source PNGs and exact final prompts are recorded in `audit/living-dungeon-painted-machines-2026-10-03/asset-prompts.json`. Runtime images have a maximum edge of 640 pixels, quality 86 and alpha quality 100. Packaging only resized/compressed; transparency was supplied by image generation.
+
+Materials follow actual material tags and validated functions. Arbitrary player names stay unchanged. A self-named heat protector uses the heat-protector family; a wooden barrier does not borrow a cloth screen image. The shared renderer also covers inspection and material transfer. Door supports, muffling fabric and locked chains now use painted overlays. Broken loose items retain a readable condition badge instead of a cartoon crack. Existing good rope, fabric, iron key, jug, bell, gates and torch art are retained.
+
+Machine images and visible room labels distinguish physical condition from actual readiness: repaired pump versus flowing water power; open sluice; manual winch versus water-powered lift; repaired forge versus stored cooling; carried seal versus registered seal; open escape routes versus machinery shutdown; reversible stop versus permanent destruction. Broken cooling basins retain an explicit damaged label without changing historical stored-water rules. Mobile CSS now retains these fixed-machine labels, which were previously hidden as if they were small loose-material captions. World rules, collision geometry, saved locations and saved history are unchanged.
+
+| Material / construction family | Runtime asset stem |
+| --- | --- |
+| Timber planks | `timber-planks-v1.webp` |
+| Smith hammer | `smith-hammer-v1.webp` |
+| Improvised screen | `improvised-screen-v1.webp` |
+| Improvised brace | `improvised-brace-v1.webp` |
+| Timber barrier | `timber-barrier-v1.webp` |
+| Smith tongs | `smith-tongs-v1.webp` |
+| Iron stock | `iron-stock-v1.webp` |
+| Repair plate | `repair-plate-v1.webp` |
+| Pry bar | `pry-bar-v1.webp` |
+| Leather harness | `leather-harness-v1.webp` |
+| Salvage gear | `salvage-gear-v1.webp` |
+| Control seal | `control-seal-v1.webp` |
+| Heat guard | `heat-guard-v1.webp` |
+| Ration cheese | `ration-cheese-v1.webp` |
+| Chalk stick | `chalk-stick-v1.webp` |
+| Material bundle | `material-bundle-v1.webp` |
+| Improvised lever | `improvised-lever-v1.webp` |
+| Bell lure | `bell-lure-v1.webp` |
+| Supply key | `supply-key-v1.webp` |
+| Locked chain | `locked-chain-v1.webp` |
+| Door brace beam | `door-brace-beam-v1.webp` |
+| Muffling cloth | `muffling-cloth-v1.webp` |
+
+| Machine | Available painted states |
+| --- | --- |
+| Water pump | Broken, repaired/idle, water power flowing |
+| Sluice | Closed, open, broken |
+| Lift winch | Intact/manual, broken |
+| Foundry forge | Cracked, repaired |
+| Cooling basin | Empty, filled |
+| Emergency register | Empty, seal fitted/active, broken |
+| Escape manifold | Closed, open |
+| Heart governor | Running, stopped/restartable, broken/permanent stop |
+
+Verification and publication evidence: package AB in `LIVING_DUNGEON_VEIEN_VIDERE_2026-09-29.md`. Physical iPhone and VoiceOver are not tested.
