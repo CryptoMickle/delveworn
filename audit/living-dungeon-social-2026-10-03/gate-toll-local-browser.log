@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:90579) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-gate-toll.spec.ts:15:39 › conditional gate payment refuses without losing the item (7.9s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-gate-toll.spec.ts:15:39 › conditional gate payment succeeds together (8.5s)
+(node:90628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-gate-toll.spec.ts:15:39 › conditional gate payment refuses without losing the item (10.3s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-gate-toll.spec.ts:15:39 › conditional gate payment succeeds together (10.0s)
+
+  4 passed (41.6s)

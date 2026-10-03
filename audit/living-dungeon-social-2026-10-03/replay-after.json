@@ -1,0 +1,127 @@
+[
+  {
+    "name": "v1-carried-cloth",
+    "world": "8d158f935fea161f075f8542e5bf33f6ff7a44e632fd67ec18e4d6c04cb2b4b0",
+    "memory": "ccb9e66a9802a2730b17da2ccc689e1b269b291750aea91ec088520956de4ce9"
+  },
+  {
+    "name": "v2-carried-cloth",
+    "world": "8d158f935fea161f075f8542e5bf33f6ff7a44e632fd67ec18e4d6c04cb2b4b0",
+    "memory": "ccb9e66a9802a2730b17da2ccc689e1b269b291750aea91ec088520956de4ce9"
+  },
+  {
+    "name": "v3-carried-cloth",
+    "world": "8d158f935fea161f075f8542e5bf33f6ff7a44e632fd67ec18e4d6c04cb2b4b0",
+    "memory": "ccb9e66a9802a2730b17da2ccc689e1b269b291750aea91ec088520956de4ce9"
+  },
+  {
+    "name": "v4-stopped-pry",
+    "world": "120bcba148a02ad66f58fdf976bfa5359a71c64a144f344eb7c8567315930135",
+    "memory": "012b15a9811fca115d0310c1a6ee3c599f1fec2e71a93345afcd7f9b92a77316"
+  },
+  {
+    "name": "v4-stopped-burning-move",
+    "world": "a5d4935dc5064b490234ec556bd6cefdaa4067b19b12a29d27bb7e459f797ff0",
+    "memory": "21219fe661e6a779763999884bc2a4bb079cc44a0489ef9010d95ed36a23b2a0"
+  },
+  {
+    "name": "v4-double-rope",
+    "world": "c9b1c2155a2a459a6e43037207898e3e29e66839adf4e8510a4dfe9996d4ac6b",
+    "memory": "4fa59056edb2a18044bfec647b7017ca4e7dc3fd66937bc8180d33f7ddfd33c2"
+  },
+  {
+    "name": "v4-unbacked-disguise",
+    "world": "7230a34eff51dd64c96d1f94ccc5cf1c6dab528148d3793dc83a68c44f923101",
+    "memory": "c1a1c2c6e1fae589ff6cc69791c5967d4d4eb5b07de7a38b83b5d126c7a47054"
+  },
+  {
+    "name": "v4-defeated-guard-lured",
+    "world": "5de3f838c269b4fcdd6733994832ede8f856eab901432b29f83cd018eb7777a2",
+    "memory": "a1021a54b490afb4cc63bd96bec0b26740c3abb8c1c0a0fd076d2757aa53cabc"
+  },
+  {
+    "name": "v4-reborrowed-hammer",
+    "world": "ecfaefca38a9781e287a4a1f0e7046a9be0309d6c8872f0c409902e92b70e4f6",
+    "memory": "cdc6776a63de940b04868a6bf95c658f700cb7fbcde47a8ead42d8fda79d6640"
+  },
+  {
+    "name": "role-1",
+    "world": "4295db62b8ff99744b3839f64e5e8517cb6cec6158d9fc9401d7c62614c6d54d",
+    "memory": "74cfa74252319a8bf73c49388129b76285e5f00569e5797458566f65cc34481e"
+  },
+  {
+    "name": "role-2",
+    "world": "b94e6fd19a44d1a87649efa828cb7c6e3c12cc3f6f9cfd5bf554a16fbb7acb7d",
+    "memory": "283d076c6969b48b55a497c15920dffb2a3f1022eb9dfe738fee065406ac7fe6"
+  },
+  {
+    "name": "role-3",
+    "world": "03428497fbff5d30a455216278ab91a8ffa84a893eafca12ed316554c9b179de",
+    "memory": "03df2ea01b367939b5d49cf9ada7091c16e8d53d7c38716654d1c5a84bd415c1"
+  },
+  {
+    "name": "role-4",
+    "world": "44e0c64d6694da5827d3b8e6b2893ee8455b06cfb7ce54c6ea0faa786de09d18",
+    "memory": "74cfa74252319a8bf73c49388129b76285e5f00569e5797458566f65cc34481e"
+  },
+  {
+    "name": "role-5",
+    "world": "ea7f587fa5f3b2b891c5aec2748889efe0974f06bda6eb6c8b0c9e817def9f3b",
+    "memory": "9223c4bd02a00c3cf740519af3bdbcf42e4e937af9e63e3e12e9d78a648e41a9"
+  },
+  {
+    "name": "role-6",
+    "world": "a89b295c0c99368cdc81906e95531df296ca28a3f365e3dac6a15ac70235c7e9",
+    "memory": "288bf9c99a2557884308315ebfa025be98950b555909ce77fccfe54fcabdbca8"
+  },
+  {
+    "name": "role-7",
+    "world": "733915366e0668b7488d8ca0d245602d743de21bc74c7722e703622999effd86",
+    "memory": "22b7cd6a849494fa9a114b498f53343056ce31f8ceb9704fd97a5418d8e58060"
+  },
+  {
+    "name": "role-8",
+    "world": "84e2d9c177740b84a6141496746b2fc1a7e50f31a3a7338a78c3fd3ea3f9516e",
+    "memory": "af603d9f9b076c68268b858f5f497b7632346abea4795604b2770eced86bf75b"
+  },
+  {
+    "name": "role-9",
+    "world": "4186303b586357f11e66a9706f46314a2184ddc0145ab5715c884d9d90b9deed",
+    "memory": "db06b03ac21dc3cee3199d639e5b7db2037f64c27d2630e16ddc4091fe05de68"
+  },
+  {
+    "name": "role-10",
+    "world": "c79fb76dbe2855ab271d213f839281c1e92bd65ea9c13e9150af3612dfbe5b0d",
+    "memory": "557713cce882d583ef126acd80bc6e117ecd5c86310a4ff921317b4b50bfacf0"
+  },
+  {
+    "name": "role-11",
+    "world": "82656810908ab2a89878de63cc5a68bb4863dc60c330ac99d6bf06e6bc45f6f2",
+    "memory": "96f90ee3f8089e970930ccfe0939838c3f70e91955ceae4a3e056d3411583b0b"
+  },
+  {
+    "name": "role-12",
+    "world": "af128d77ce93334a9fef2cfcf1881f695f3df61567cfce2a57047098ff73c4d9",
+    "memory": "3157351cafc8458dd491ae274e9d7db222db0353f45603b1a3f8b3b777a81cbe"
+  },
+  {
+    "name": "correction-0",
+    "world": "051cf27ee2ff02fb92bc06c7a161d8b2c0673dcd391346d7bc3e0076c7eccbe8",
+    "memory": "bc95b812dc1011190657a08f208a2fed1d3b4ad3f43451a8b21250da8a4c6e3e"
+  },
+  {
+    "name": "correction-1",
+    "world": "e6b6143a542611a073f84376298723e7e15e4be8dfd15a578e58ea1f035abb1e",
+    "memory": "48988eb7437fa93d954953506ef0ffe6e6f94b3cd47749b343bf1db13982e809"
+  },
+  {
+    "name": "old-conditional-failure",
+    "world": "85d55b06f90894efa240ff60284270b94d01f50037a372a939fe4150dd190ca3",
+    "memory": "c8e7b45164d092d15a1a4156b11a3dfbc55491273426cc1904c50a86b0784e35"
+  },
+  {
+    "name": "old-conditional-success",
+    "world": "e850816f4e4869ec75f88ea1a55fa967980ade3f38b2b3bf26ca2bdae2213a12",
+    "memory": "c35da42484628e6969dfde22a11b6de4245f6d9c40b55b9767fbe43a7475bb79"
+  }
+]

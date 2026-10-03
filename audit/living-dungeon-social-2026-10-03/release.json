@@ -1,0 +1,34 @@
+{
+  "source": "109ec43aa96fbafe30102d5829af9dd73c8238e5",
+  "deployment": "dpl_EmVBKo9k7r3o6SMk2B568cFd2p9w",
+  "candidate": "https://delveworn-9o9g6ytum-crypto-mickle.vercel.app",
+  "domain": "https://delveworn.app",
+  "status": "READY and promoted; domain verified",
+  "unit": {
+    "passed": 766,
+    "failed": 0,
+    "skipped": 0
+  },
+  "publicBrowser": {
+    "passed": 6,
+    "failed": 0,
+    "clients": [
+      "desktop Chromium",
+      "emulated small iPhone WebKit"
+    ]
+  },
+  "historicalWorldMemoryPairs": 25,
+  "live": {
+    "primary": 15,
+    "provider": 17,
+    "tts": 0,
+    "allKnown": true
+  },
+  "manualNotPerformed": [
+    "physical iPhone",
+    "microphone",
+    "audible Marin",
+    "VoiceOver",
+    "human player tests"
+  ]
+}
