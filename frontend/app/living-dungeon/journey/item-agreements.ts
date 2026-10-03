@@ -5,7 +5,7 @@ import { startingThings } from "./rooms";
 import { characterCapabilities } from "./world-rules";
 import { opponents, journeyLost, subdued } from "./combat";
 
-export type GiftDeed = { from: string; turn: number; previousLoans: string[]; reason?: "ramp-and-return"; to?: string; exchangedFor?: string };
+export type GiftDeed = { from: string; turn: number; previousLoans: string[]; reason?: "ramp-and-return"; to?: string; exchangedFor?: string; gateService?: string };
 export const agreementRules = (w: World) => (w.living?.rules ?? 0) >= 9;
 const npc = (id: string) => ["gary", "kevin", "witness", "echo", "thud", "overseer"].includes(id);
 const originalOwners = new Map(startingThings().filter(t => t.kind === "object" && (npc(t.place) || t.place === "player")).map(t => [t.id, t.place as string]));
@@ -127,7 +127,8 @@ export function applyItemAgreement(w: World, e: Effect, p: Proposal, changes: st
     changes.push("The obligation ends; ownership and any earlier broken promises stay unchanged.");
   } else {
     const item = local(w, e.materials[0])!;
-    l.gifts ??= {}; l.gifts[item.id] = { from: person.id, turn: w.turn + 1, previousLoans: [...l.debts.filter(d => d.person === person.id && d.condition === "return-item" && d.item === item.id).map(d => d.id), ...(person.id === "gary" && item.id === "key" ? w.agreements.filter(d => d.condition === "return-key").map(d => d.id) : [])] };
+    const tollLoans=l.gifts?.[item.id]?.gateService?l.gifts[item.id].previousLoans:[];
+    l.gifts ??= {}; l.gifts[item.id] = { from: person.id, turn: w.turn + 1, previousLoans: [...tollLoans,...l.debts.filter(d => d.person === person.id && d.condition === "return-item" && d.item === item.id).map(d => d.id), ...(person.id === "gary" && item.id === "key" ? w.agreements.filter(d => d.condition === "return-key").map(d => d.id) : [])] };
     if (e.name === "thanks-gift") l.gifts[item.id].reason = "ramp-and-return";
     for (const debt of l.debts.filter(d => d.status === "active" && d.person === person.id && d.condition === "return-item" && d.item === item.id)) release(debt, debt.text);
     if (person.id === "gary" && item.id === "key") for (const debt of w.agreements.filter(d => d.status === "active" && d.condition === "return-key")) release(debt, "Return Gary’s key before leaving.");
@@ -144,7 +145,7 @@ export function agreementDescription(w: World, id: string): string {
   const debts = w.living.debts.filter(d => d.item === id && d.status === "active");
   const formal = id === "key" && w.agreements.some(d => d.status === "active" && d.condition === "return-key");
   const owner = itemOwner(w, id);
-  return [gift?.exchangedFor ? `Traded with ${name(w, gift.to === "player" ? gift.from : gift.to!)} for ${name(w,gift.exchangedFor)}. ${owner === "player" ? "Yours to keep." : `Belongs to ${name(w,owner!)}.`}${debts.length || formal ? " Your separate promise still applies." : ""}` : gift ? `Gift from ${name(w, gift.from)}. ${debts.length || formal ? "You own it, but your separate promise still applies." : "Yours to keep."}` : owner && owner !== "player" ? `Belongs to ${name(w, owner)}.` : "",
+  return [gift?.gateService ? `Paid to ${name(w,gift.to!)} for opening ${name(w,gift.gateService)}. Belongs to ${name(w,owner!)}.` : gift?.exchangedFor ? `Traded with ${name(w, gift.to === "player" ? gift.from : gift.to!)} for ${name(w,gift.exchangedFor)}. ${owner === "player" ? "Yours to keep." : `Belongs to ${name(w,owner!)}.`}${debts.length || formal ? " Your separate promise still applies." : ""}` : gift ? `Gift from ${name(w, gift.from)}. ${debts.length || formal ? "You own it, but your separate promise still applies." : "Yours to keep."}` : owner && owner !== "player" ? `Belongs to ${name(w, owner)}.` : "",
     gift?.reason === "ramp-and-return" ? "Kevin’s thanks for the supported ramp and your kept return promise." : "",
     ...debts.map(d => d.text), formal ? "Return Gary’s key before leaving the Watch Room." : "",
     !gift && !debts.length && w.living.debts.some(d => d.item === id && d.status === "released") ? "The return promise was released; ownership did not change." : ""].filter(Boolean).join(" ");

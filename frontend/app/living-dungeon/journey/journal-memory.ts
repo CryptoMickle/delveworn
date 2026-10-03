@@ -1,3 +1,4 @@
+import {isGateToll} from './gate-toll';
 import { travelsAlone, waitingMessage } from "./milo-wait";
 import { chainToolName, openingChainContext } from "./unshackle";
 import {burningPerson} from "./projectiles";
@@ -80,7 +81,9 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       } else {
         const phrase = ({ bound: is?"was bound":"was freed from restraints", friendly: is?"became willing to help":"stopped offering help", broken:is?"became broken":"was repaired", open:is?"opened":"closed", burning:is?"caught fire":"was extinguished or burned out", disguised:is?"put on a disguise":"lost the disguise" })[tag];
         const operation=tag==="open"&&result.success?p.effects.find(e=>e.kind==="operate"&&e.target===prior.id):undefined;
-        add("condition",operation?[operation.name,prior.id]:[prior.id],operation?`${name(before,operation.name)} ${is?"opened":"closed"} ${prior.name}.`:`${prior.name} ${phrase}.`,!!operation||["bound","friendly","broken","burning"].includes(tag),`condition:${prior.id}:${tag}:${is}`,operation?.name??(direct?"player":"world"));
+        const toll=tag==="open"&&is&&result.success?p.effects.find(e=>isGateToll(e)&&e.materials[1]===prior.id):undefined;
+        const operator=operation?.name??toll?.target;
+        add("condition",operator?[operator,prior.id]:[prior.id],operator?`${name(before,operator)} ${is?"opened":"closed"} ${prior.name}.`:`${prior.name} ${phrase}.`,!!operator||["bound","friendly","broken","burning"].includes(tag),`condition:${prior.id}:${tag}:${is}`,operator??(direct?"player":"world"));
       }
     }
     if (prior.kind === "person") {
@@ -124,6 +127,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   }
   for (const [item, deed] of Object.entries(after.living?.gifts ?? {})) {
     if (before.living?.gifts?.[item]?.turn === deed.turn) continue;
+    if(deed.gateService) { add("transfer",["player",deed.to!,item,deed.gateService],`You paid ${name(after,item)} to ${name(after,deed.to!)} for opening ${name(after,deed.gateService)}. ${name(after,deed.to!)} owns it.`,true,`gate-toll:${item}:${deed.turn}`); continue; }
     if(deed.exchangedFor) { if(deed.to === "player") add("transfer",[deed.from,item,deed.exchangedFor,"player"],`You traded ${name(before,deed.exchangedFor)} to ${name(after,deed.from)} for ${name(after,item)}. You own ${name(after,item)}; ${name(after,deed.from)} owns ${name(after,deed.exchangedFor)}.`,true,`trade:${item}:${deed.turn}`); continue; }
     add("transfer", [deed.from,item,"player"], `${name(after,deed.from)} gave you ${name(after,item)} as a gift. It is yours to keep.${deed.reason === "ramp-and-return" ? " His thanks for the supported ramp and your kept return promise." : ""}`, true, `gift:${item}:${deed.turn}`);
   }

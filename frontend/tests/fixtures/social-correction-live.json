@@ -1,0 +1,558 @@
+[
+  {
+    "request": {
+      "text": "I lower my outstretched hand. “No—Milo deserves better than another bluff. I’m not an inspector. I came to free him. I will return your key after unlocking his chains, but I won’t promise to leave him here.” I wait for Gary’s answer.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "social-correction-70204a5e-fca1-47d5-904a-2c93b8274ae0",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You press the inspector bluff and ask Gary to hand over the Iron key so Milo can be released.",
+              "assumption": "Gary has not agreed to release Milo or lend the key.",
+              "reason": "Gary hears you out but insists on a concrete promise before he risks his post.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "I’m disappointed. Release him so I can conduct the inspection properly."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Inspection or not, that key comes back to me before you leave. Promise that, and we can talk about Milo."
+                }
+              ]
+            },
+            "roll": 98,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          }
+        ]
+      },
+      "requestId": "bcc3fc61-d6f1-43ed-99f6-11f10b4644c0",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 1,
+      "runId": "social-correction-70204a5e-fca1-47d5-904a-2c93b8274ae0",
+      "requestId": "bcc3fc61-d6f1-43ed-99f6-11f10b4644c0",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "counteroffer",
+        "status": "ready",
+        "understanding": "You drop the inspector bluff and offer to return the key after freeing Milo, while insisting Milo leaves with you.",
+        "assumption": "Gary hears you from the gate and remains wary of losing control of his post.",
+        "reason": "Gary can state terms, but no key or permission changes hands yet.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "No—Milo deserves better than another bluff. I’m not an inspector. I came to free him. I will return your key after unlocking his chains, but I won’t promise to leave him here."
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Then promise my key comes back before you leave, make no fires, and do not bind me. I’ll lend it for Milo and open the gate."
+          }
+        ]
+      },
+      "message": ""
+    },
+    "after": {
+      "version": 16,
+      "scenario": "journey-heart-v1",
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "reportEntries": 0,
+      "soundEntries": 0,
+      "spacingEntries": 0,
+      "runId": "social-correction-70204a5e-fca1-47d5-904a-2c93b8274ae0",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "counteroffer",
+            "status": "ready",
+            "understanding": "You press the inspector bluff and ask Gary to hand over the Iron key so Milo can be released.",
+            "assumption": "Gary has not agreed to release Milo or lend the key.",
+            "reason": "Gary hears you out but insists on a concrete promise before he risks his post.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "say",
+                "target": "player",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "I’m disappointed. Release him so I can conduct the inspection properly."
+              },
+              {
+                "kind": "say",
+                "target": "gary",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "Inspection or not, that key comes back to me before you leave. Promise that, and we can talk about Milo."
+              }
+            ]
+          },
+          "roll": 98,
+          "scene": {
+            "player": {
+              "left": 50.59852981726298,
+              "top": 64.04850386756655
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "counteroffer",
+            "status": "ready",
+            "understanding": "You drop the inspector bluff and offer to return the key after freeing Milo, while insisting Milo leaves with you.",
+            "assumption": "Gary hears you from the gate and remains wary of losing control of his post.",
+            "reason": "Gary can state terms, but no key or permission changes hands yet.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "say",
+                "target": "player",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "No—Milo deserves better than another bluff. I’m not an inspector. I came to free him. I will return your key after unlocking his chains, but I won’t promise to leave him here."
+              },
+              {
+                "kind": "say",
+                "target": "gary",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "Then promise my key comes back before you leave, make no fires, and do not bind me. I’ll lend it for Milo and open the gate."
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 50.59852981726298,
+              "top": 64.04850386756655
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "text": "Gary, I admitted I am not an inspector. What do you think of that now?",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "social-correction-70204a5e-fca1-47d5-904a-2c93b8274ae0",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You press the inspector bluff and ask Gary to hand over the Iron key so Milo can be released.",
+              "assumption": "Gary has not agreed to release Milo or lend the key.",
+              "reason": "Gary hears you out but insists on a concrete promise before he risks his post.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "I’m disappointed. Release him so I can conduct the inspection properly."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Inspection or not, that key comes back to me before you leave. Promise that, and we can talk about Milo."
+                }
+              ]
+            },
+            "roll": 98,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You drop the inspector bluff and offer to return the key after freeing Milo, while insisting Milo leaves with you.",
+              "assumption": "Gary hears you from the gate and remains wary of losing control of his post.",
+              "reason": "Gary can state terms, but no key or permission changes hands yet.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "No—Milo deserves better than another bluff. I’m not an inspector. I came to free him. I will return your key after unlocking his chains, but I won’t promise to leave him here."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Then promise my key comes back before you leave, make no fires, and do not bind me. I’ll lend it for Milo and open the gate."
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          }
+        ]
+      },
+      "requestId": "aae4461a-8b48-40b6-a945-034588acc1fa",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 2,
+      "runId": "social-correction-70204a5e-fca1-47d5-904a-2c93b8274ae0",
+      "requestId": "aae4461a-8b48-40b6-a945-034588acc1fa",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Gary how he regards your honesty after you admitted the bluff.",
+        "assumption": "This is only a conversation; Gary has not accepted any deal yet.",
+        "reason": "Gary still wants assurances before lending the key or opening the gate.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Gary, I admitted I am not an inspector. What do you think of that now?"
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "It is better than pretending, but honesty does not protect my post. Promise the key back before you leave, no fires, and no binding me; then I will lend it and open the gate."
+          }
+        ]
+      },
+      "message": ""
+    },
+    "after": {
+      "version": 16,
+      "scenario": "journey-heart-v1",
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "reportEntries": 0,
+      "soundEntries": 0,
+      "spacingEntries": 0,
+      "runId": "social-correction-70204a5e-fca1-47d5-904a-2c93b8274ae0",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "counteroffer",
+            "status": "ready",
+            "understanding": "You press the inspector bluff and ask Gary to hand over the Iron key so Milo can be released.",
+            "assumption": "Gary has not agreed to release Milo or lend the key.",
+            "reason": "Gary hears you out but insists on a concrete promise before he risks his post.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "say",
+                "target": "player",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "I’m disappointed. Release him so I can conduct the inspection properly."
+              },
+              {
+                "kind": "say",
+                "target": "gary",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "Inspection or not, that key comes back to me before you leave. Promise that, and we can talk about Milo."
+              }
+            ]
+          },
+          "roll": 98,
+          "scene": {
+            "player": {
+              "left": 50.59852981726298,
+              "top": 64.04850386756655
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "counteroffer",
+            "status": "ready",
+            "understanding": "You drop the inspector bluff and offer to return the key after freeing Milo, while insisting Milo leaves with you.",
+            "assumption": "Gary hears you from the gate and remains wary of losing control of his post.",
+            "reason": "Gary can state terms, but no key or permission changes hands yet.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "say",
+                "target": "player",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "No—Milo deserves better than another bluff. I’m not an inspector. I came to free him. I will return your key after unlocking his chains, but I won’t promise to leave him here."
+              },
+              {
+                "kind": "say",
+                "target": "gary",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "Then promise my key comes back before you leave, make no fires, and do not bind me. I’ll lend it for Milo and open the gate."
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 50.59852981726298,
+              "top": 64.04850386756655
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "You ask Gary how he regards your honesty after you admitted the bluff.",
+            "assumption": "This is only a conversation; Gary has not accepted any deal yet.",
+            "reason": "Gary still wants assurances before lending the key or opening the gate.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "say",
+                "target": "player",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "Gary, I admitted I am not an inspector. What do you think of that now?"
+              },
+              {
+                "kind": "say",
+                "target": "gary",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "It is better than pretending, but honesty does not protect my post. Promise the key back before you leave, no fires, and no binding me; then I will lend it and open the gate."
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 50.59852981726298,
+              "top": 64.04850386756655
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        }
+      ]
+    }
+  }
+]

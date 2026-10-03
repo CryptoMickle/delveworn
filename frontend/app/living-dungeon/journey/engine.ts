@@ -36,6 +36,7 @@ import {afterDeepEffect,afterDeepFailure,applyDeepEffect,deepContext,liftReady,m
 export { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, OPENING_SAVE_KEY } from "./save-keys";
 import {tyingMaterial,tiedOpenMaterial} from "./tied-support";
 import {hasLockedChain,restraintDescription} from './restraint-description';
+import {isGateToll,tollOperation,applyGateToll,validateGateToll} from './gate-toll';
 
 export const TAGS = ["wooden", "metal", "cloth", "flexible", "portable", "edible", "burning", "wet", "broken", "open", "bound", "distracted", "friendly", "disguised", "quiet", "tool", "barrier"] as const;
 export type Tag = typeof TAGS[number];
@@ -266,6 +267,16 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
   let foodOffered = false;
   const consent = (person = watcher(next)) => !person || (openingGateConsent(next,person) ?? (subdued(next, person.id) || person.tags.some(tag => ["friendly", "distracted", "bound"].includes(tag))));
   for (const [i, e] of proposal.effects.entries()) {
+    if (isGateToll(e)) {
+      validateGateToll(next,e,proposal);
+      const operation=tollOperation(e), tag=operationTag(operation), operationPlan={...proposal,effects:[operation]};
+      validateHatch(next,tag,operationPlan); validateDeepEffect(next,tag,operationPlan); validateHeartEffect(next,tag,operationPlan); validateLivingEffect(next,tag);
+      const prior=clone(next);
+      interruptHelper(next,tag,changes);
+      applyGateToll(next,e,proposal,changes,approaches);
+      followPromises(next,tag,changes); afterLivingEffect(prior,next,tag,changes); afterDeepEffect(prior,next,tag,changes); afterHeartEffect(prior,next,tag,changes);
+      continue;
+    }
     if (e.kind === "operate") {
       const tag = operationTag(e);
       validateOperation(next, e, proposal);
@@ -430,7 +441,7 @@ export function chance(world: World, p: Proposal): number {
 function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: Point, prepared?: ReturnType<typeof applyEffects>) {
   const result: { world: World; changes: string[] } & PhysicalPhases = success ? prepared ?? applyEffects(world, p, requestedPlayer) : { world: clone(world), changes: [world.living ? "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain." : "The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
   if (!success) {
-    if (contactRules(world)) {
+    if (contactRules(world) && !p.effects.some(isGateToll)) {
       result.approaches = []; if (materialRules(world)) result.preparations = [];
       for (const e of p.effects) { if(activeHold(result.world)) interruptHelper(result.world,e,result.changes); if(e.kind === "place") { interruptHelper(result.world,e,result.changes); preparePlacement(result.world,e,result.preparations ?? [],result.changes,requestedPlayer); } prepareMaterials(result.world, e, p, result.preparations ?? [], result.changes); prepareContact(result.world, e, p, result.approaches); }
     }
@@ -837,8 +848,9 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
   if(notesOnly){const r=applyEffects(world,p);return {...r,success:true};}
   const units: Effect[][]=[];
   const sequencedOperation=operationSequence(world,p);
-  const ordered=sequencedOperation||p.effects.some(e=>e.kind==="help"&&e.name==="home") ? p.effects : [...p.effects.filter(e=>e.kind!=="say"),...p.effects.filter(e=>e.kind==="say")];
-  for(const e of ordered){if(e.kind==="say"&&(units.at(-1)?.every(x=>x.kind==="say")||sequencedOperation&&units.at(-1)?.some(x=>x.kind==="operate")))units.at(-1)!.push(e);else units.push([e]);}
+  const ordered=sequencedOperation||p.effects.some(isGateToll)||p.effects.some(e=>e.kind==="help"&&e.name==="home") ? p.effects : [...p.effects.filter(e=>e.kind!=="say"),...p.effects.filter(e=>e.kind==="say")];
+  for(const e of ordered){if(e.kind==="say"&&(units.at(-1)?.every(x=>x.kind==="say")||sequencedOperation&&units.at(-1)?.some(x=>x.kind==="operate")||units.at(-1)?.some(isGateToll)))units.at(-1)!.push(e);else units.push([e]);}
+  if(p.effects.some(isGateToll)&&p.effects.every(e=>isGateToll(e)||e.kind==="say"))units.splice(0,units.length,p.effects);
   // Combat dialogue and the maneuver belong to the same exchange.
   const linked = hasCraftReferences(p), crafted: string[] = [];
   // Incidental gathering/building must not redefine "between me and the guard".

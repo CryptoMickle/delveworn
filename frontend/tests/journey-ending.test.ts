@@ -1,4 +1,7 @@
 import test from "node:test";
+import capturedPassage from "./fixtures/social-passage-live.json";
+import { placementStep } from "./fixtures/object-placement";
+import type { Save, Proposal } from "../app/living-dungeon/journey/engine";
 import assert from "node:assert/strict";
 import { readJourney } from "../app/living-dungeon/journey/journal-memory";
 import { journeyEnding } from "../app/living-dungeon/journey/ending";
@@ -54,4 +57,20 @@ test("stopped reports and undelivered reports never become Echo knowledge",()=>{
   replay.world.reports=[{id:"stop",kind:"fire",detail:"A fire",madeAt:1,dueAt:4,status:"stopped"},{id:"pending",kind:"construction",detail:"A screen",madeAt:2,dueAt:5,status:"pending"}];
   const echo=journeyEnding(replay.world,replay.memory)!.chapters.find(c=>c.id==="echo")!;
   assert.match(echo.summary,/No report reached Echo/);assert.deepEqual(echo.details,["Stopped before delivery: A fire","Not delivered when you escaped: A screen"]);
+});
+
+// Captured player trade after using (then returning and receiving) the hammer.
+// The ending must describe the repair as history, not claim present possession.
+test("a paid-away repair tool is not claimed as still kept in the ending", ()=>{
+  const record=capturedPassage[1];
+  const save=placementStep(record.request.save as unknown as Save,record.reply.proposal as Proposal,0);
+  const replay=readJourney(save)!;
+  assert.equal(replay.world.things.find(t=>t.id==="hammer")!.place,"echo");
+  const before=JSON.stringify(replay.memory);
+  const summary=journeyEnding(replay.world,replay.memory)!.chapters.find(c=>c.id==="methods")!.summary;
+  assert.match(summary,/You repaired the loading ramp/);
+  assert.match(summary,/tool was not used up/);
+  assert.doesNotMatch(summary,/you keep the tool/i);
+  assert.equal(JSON.stringify(replay.memory),before);
+  assert.ok(replay.memory.events.some(e=>e.text.includes("The part stays fitted; you keep the tool.")),"historical event stays byte-identical");
 });

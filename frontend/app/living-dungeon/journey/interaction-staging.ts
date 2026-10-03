@@ -43,6 +43,8 @@ export function approachRoute(world: World, actor: string, focus: Point, distanc
   return spacingRules(world) ? chooseApproach(world,actor,routes,alreadyClose) : routes.sort((a,b) => pathLength(a)-pathLength(b))[0] ?? null;
 }
 
+import {isGateToll} from './gate-toll';
+
 export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {
   const staged = stageResolvedTurn(before, proposal, outcome);
   if (outcome.success) return staged;
@@ -144,6 +146,17 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     return {...raw,beats,positions:frame.actors};
   }
   if (contactRules(before)) checkedMoves(outcome.approaches);
+  const toll=before.opening?proposal.effects.find(isGateToll):undefined;
+  if (toll && outcome.success) {
+    // Both checked routes finish before the atomic exchange becomes visible.
+    const from=point("player");
+    frame=copy(after); frame.actors=positions(after);
+    const gate=find(toll.materials[1])!, item=find(toll.materials[0])!, person=find(toll.target)!;
+    emit({kind:"open",target:gate.id,name:gate.name,text:`${person.name} opened ${gate.name}.`,point:point(gate.id)});
+    emit({kind:"transfer",target:item.id,name:item.name,text:`You pay ${item.name} to ${person.name} for opening ${gate.name}. ${person.name} now owns it.`,item:copy(item),from,point:point(person.id)});
+    for (const beat of raw.beats.filter(b=>!(b.kind==="open"&&b.target===gate.id||b.kind==="transfer"&&b.target===item.id||b.kind==="notice"&&b.target===person.id&&b.text==="The agreement changed."))) emit(beat);
+    return {...raw,beats,positions:frame.actors};
+  }
   const contactWords = [proposal.understanding,...proposal.effects.filter(e=>e.kind==="say" && e.target==="player").map(e=>e.text)].join(" ");
   const closeConversation = /\b(?:hands?|handshake|hug|embrace|whisper|hånd|hånden|klem|hvisk)\b/i.test(contactWords);
   const calling = /\b(?:shout|yell|call out|call across|from across|rop|roper)\b/i.test(contactWords);
@@ -244,7 +257,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       else if(attacker) approach(attacker,"player","contact");
     } else if (beat.kind==="miss") {
       const attempt=proposal.effects.find(e=>e.kind!=="say" && e.target);
-      if (attempt && find(attempt.target) && !["wait","travel","defend","retreat","operate"].includes(attempt.kind)) {
+      if (attempt && !isGateToll(attempt) && find(attempt.target) && !["wait","travel","defend","retreat","operate"].includes(attempt.kind)) {
         const target=find(attempt.target)!,holder=find(target.place),focus=holder?.kind==="person" ? holder : target;
         approach("player",focus.id,focus.kind!=="person" ? "object" : attempt.kind==="tag" && ["friendly","distracted"].includes(attempt.tag) && !closeConversation ? "conversation" : "contact");
       }
