@@ -32,4 +32,15 @@ Prøvene begrunner at vi fjerner feilaktige hindringer før mer innhold. De bevi
 
 ## Kontroll og publisering
 
-Lokal nettleserkontroll består 10/10 på Chromium og emulert iPhone/WebKit, uten betalte kall. TypeScript og målrettet lint består; historisk kontroll har 18 identiske verdens-/minnepar. Samlet Journey-regresjon og publisert kandidat kontrolleres før publiseringskvitteringen føres her. Fysisk iPhone, mikrofon, hørbar Marin, VoiceOver og menneskelige førstegangsspillere er **uutført**.
+Publisert kilde **32cadea**, deployment **dpl_HHNxXzGmyfjsbg7UFv7nw1rHFL6c**, på [prøveåpningen](https://delveworn.app/living-dungeon/opening). Vercel bekreftet READY med kompilering og TypeScript; promotering er bekreftet. De nye mekanikkene gjelder opening v16. Vanlig/historisk reise beholder sine regler og lagringsnøkler. Kvoter, modeller og Marin er uendret.
+
+- Samlet Journey-kontroll: **745/745** bestått, ingen utelatt. Den siste låneavgrensningen og to nye fangede svar ble deretter kontrollert i **14/14** fokuserte tester (delvis overlapp, ikke 14 ekstra uavhengige egenskaper).
+- Lokal nettleserkontroll: **12/12** på Chromium og emulert iPhone/WebKit. De siste to viser det faktiske sammensatte svaret bilde for bilde: frigjøring, nøkkelretur, Garys egen tilnærming, portåpning, deretter replikken. Ingen dobbel utførelse ved replay/reload; seks gamle lagringsplasser består.
+- **18 historiske verdens-/minnepar er identiske**. De syntetiske lagringene dekker v4, v11 og v15 med rå og arkivert historikk. Ytterligere testsjekker beskytter allerede gyldige v16-handlinger.
+- TypeScript og målrettet lint består. Kandidatens avgrensede feilloggsøk returnerte ingen feiloppføringer; dette er ikke en kapasitetsgaranti.
+- Ekte etterkontroll: **2 forespørsler  / 2 provider-kall  / 0 TTS**. Sverdforsøket godtatt som bold; faktisk kast 16 lyktes. Hele nøkkel/redning/retur/Gary-port-sekvensen ble tolket safe under det allerede vunne samtykket; faktisk kast 25. Samlet spillerprøve: **12 forespørsler /13 provider-kall  / 0 TTS**. Prøverammen er lukket. Svarene finnes som medfølgende fixtures for gratis regresjon.
+- Offentlig etterkontroll: **12/12** består på delveworn.app (seks desktop og seks emulert iPhone; ingen retry, ingen betalte kall). Domenet er kontrollert mot riktig deployment. Typekontroll med de siste fangede regresjonene består. Ekte brukerlagringer ble ikke lest eller endret.
+
+Tre testfaner og den lokale proxyen er avsluttet. En tidlig race mellom eksport og bygg opprettet et tomt testprosjekt; dette er slettet, og berørte aldri produksjonsdomenet. Det faktiske bygget brukte den komplette eksporten med kontrollert prosjekttilknytning. Se `deployment-note.md`.
+
+Skjermbilder: [kort mobilsvar](mobile-receipt.png), [sverd som verktøy](mobile-sword.png), [planker som splintres](desktop-planks.png). Fysisk iPhone, mikrofon, hørbar Marin, VoiceOver og menneskelige førstegangsspillere er **uutført**.

@@ -7,3 +7,5 @@ Avgrenset ny ramme: maksimalt 12 primære idéforespørsler, maksimalt 24 provid
 Kilde som prøves: publisert 8a92a1d. Start: 0 forespørsler / 0 provider-kall.
 
 Første spillerpass: 10 idéforespørsler, 11 provider-kall (én reparasjon), 0 TTS. En innledende uautentisert proxyforespørsel ble avvist i Vercels kant før spill-API-et; etter bekreftet Vercel-innlogging brukte prøven den støttede autentiserte utviklerforbindelsen. Det avviste kantkallet er separat registrert og ikke et provider-kall. Gjenstående ramme brukes kun på to konkrete etterkontroller: det opprinnelige sverdforsøket og den sammensatte Gary-dørhandlingen. Maksimalt 2 nye primære /4 provider-kall. Ingen utvidelse av opprinnelig 12/24-ramme.
+
+Etterkontroll mot separat kandidat 32cadea: 2 forespørsler / 2 provider-kall / 0 TTS. Begge består. Faktiske kast 16 og 25 er beholdt. Samlet denne spillerprøven: **12 primære forespørsler / 13 provider-kall / 0 TTS**. Rammen er lukket; videre regresjon bruker fangede svar gratis.

@@ -1,0 +1,69 @@
+{
+  "source_commit": "32cadea428994cb7f6effd1e54000ff39c9fe35c",
+  "deployment_id": "dpl_HHNxXzGmyfjsbg7UFv7nw1rHFL6c",
+  "deployment_url": "https://delveworn-89b1rieib-crypto-mickle.vercel.app",
+  "public_url": "https://delveworn.app/living-dungeon/opening",
+  "status": "published_and_verified",
+  "build": "READY; remote compilation and TypeScript passed",
+  "scope": "Opening v16 creative chain tools, composed Gary operation, Kevin stock trade/loan, faithful promises; compact outcome and current-room goal presentation.",
+  "local_browser": {
+    "passed": 12,
+    "failed": 0,
+    "projects": [
+      "desktop-chromium",
+      "small-iphone-webkit"
+    ],
+    "provider": "mocked",
+    "note": "10 primary checks plus2 exact captured compound Gary checks"
+  },
+  "legacy_world_memory_pairs": 18,
+  "first_player_pass": {
+    "primary_requests": 10,
+    "provider_calls": 11,
+    "tts": 0,
+    "roles": 3,
+    "evidence": "simulated player roles, not humans"
+  },
+  "candidate_real_ai": {
+    "primary_requests": 2,
+    "provider_calls": 2,
+    "tts": 0,
+    "complete": true,
+    "rolls": [
+      16,
+      25
+    ]
+  },
+  "total_trial": {
+    "primary_requests": 12,
+    "provider_calls": 13,
+    "tts": 0,
+    "budget_closed": true
+  },
+  "manual_device_audio_human_tests": "not performed",
+  "owned_test_tabs_and_proxy": "closed",
+  "temporary_empty_project": "removed; see deployment-note.md",
+  "production_before": "dpl_Cp9JKbJWXR2CjMrCMSbfAVrD3FUM",
+  "journey_regression": {
+    "passed": 745,
+    "failed": 0,
+    "skipped": 0,
+    "providers": "mocked/captured; no paid calls"
+  },
+  "final_focused_recheck": {
+    "passed": 14,
+    "failed": 0,
+    "note": "Final loan normalization and two newly captured real replies; overlaps the full suite."
+  },
+  "candidate_error_scan": "No error entries returned by deployment-scoped query for last 30 minutes.",
+  "public_browser": {
+    "passed": 12,
+    "failed": 0,
+    "retried": 0,
+    "desktop_chromium": 6,
+    "small_iphone_webkit": 6,
+    "provider": "mocked recorded replies; no paid calls"
+  },
+  "production_after": "dpl_HHNxXzGmyfjsbg7UFv7nw1rHFL6c",
+  "typecheck_with_final_captured_tests": "passed"
+}

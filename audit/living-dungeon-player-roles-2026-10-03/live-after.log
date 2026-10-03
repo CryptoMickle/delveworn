@@ -1,0 +1,3 @@
+Request 1: 1 provider calls; 7547ms.
+Request 2: 1 provider calls; 9682ms.
+PASS: 2 primary requests, 2 provider calls, no TTS. Sword improvisation and complete delegated gate sequence checked; actual random rolls recorded.

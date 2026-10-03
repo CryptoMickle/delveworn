@@ -1,0 +1,22 @@
+✔ captured old requests retain exact world hashes and interrupted-loan semantics (1253.995125ms)
+✔ accepted standing loan reaches the satchel without repairing the future goal (563.973583ms)
+✔ permission normalization cannot extend the offer to guarded, occupied or other stock (2403.982167ms)
+✔ a standing offer creates no unoffered promise and explicit compound actions survive (2951.934542ms)
+✔ captured unharmed pledge creates a real no-attack promise without an unasked no-binding term (164.220959ms)
+✔ quoted, hypothetical and rejected harm pledges never become new promises (428.231209ms)
+✔ captured request 10 is normalized through the server without a paid call (723.584875ms)
+✔ captured request 5 is normalized through the server without a paid call (344.360792ms)
+✔ a board trade, separate hammer loan and Milo carrying compose without inventing a two-for-one trade (606.362ms)
+✔ table trade still requires local real ownership, free materials and a reachable consenting owner (1736.167167ms)
+✔ captured trade-and-loan request reaches the supported composed plan through the server (1754.573375ms)
+✔ loan-only correction does not claim an unoffered return promise (1151.46975ms)
+✔ the actual sword-lever reply uses equipped equipment, frees Milo and reloads without an inventory sword (339.655208ms)
+✔ the actual Gary reply borrows, rescues, returns and delegates gate opening in order before reload (854.348958ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14466.684625

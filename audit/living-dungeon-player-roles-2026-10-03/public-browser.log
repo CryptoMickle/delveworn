@@ -1,0 +1,21 @@
+
+Running 12 tests using 1 worker
+
+(node:78534) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-npc-operation.spec.ts:6:5 › Gary opens and closes the gate himself while the player stays in place (5.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-opening-chain-tools.spec.ts:66:54 › opening sword: physical leverage, final equipment and protected saves survive reload (2.4s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-opening-chain-tools.spec.ts:66:54 › opening planks: physical leverage, final equipment and protected saves survive reload (2.8s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-player-gate-sequence.spec.ts:23:5 › recorded rescue returns the key before Gary approaches, opens and speaks, with stable saves (3.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-player-receipts.spec.ts:6:46 › newcomer: rescue receipt and available departure match the room (2.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-player-receipts.spec.ts:6:46 › changer: rescue receipt and available departure match the room (2.4s)
+(node:78578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-npc-operation.spec.ts:6:5 › Gary opens and closes the gate himself while the player stays in place (5.6s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-opening-chain-tools.spec.ts:66:54 › opening sword: physical leverage, final equipment and protected saves survive reload (2.8s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-opening-chain-tools.spec.ts:66:54 › opening planks: physical leverage, final equipment and protected saves survive reload (3.3s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-player-gate-sequence.spec.ts:23:5 › recorded rescue returns the key before Gary approaches, opens and speaks, with stable saves (4.3s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-player-receipts.spec.ts:6:46 › newcomer: rescue receipt and available departure match the room (3.7s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-player-receipts.spec.ts:6:46 › changer: rescue receipt and available departure match the room (3.5s)
+
+  12 passed (44.6s)

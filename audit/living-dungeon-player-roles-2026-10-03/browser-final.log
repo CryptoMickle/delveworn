@@ -1,0 +1,25 @@
+[WebServer] (node:75495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:75496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:75512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:75514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-npc-operation.spec.ts:6:5 › Gary opens and closes the gate himself while the player stays in place (7.9s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-opening-chain-tools.spec.ts:66:54 › opening sword: physical leverage, final equipment and protected saves survive reload (3.5s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-opening-chain-tools.spec.ts:66:54 › opening planks: physical leverage, final equipment and protected saves survive reload (4.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-player-receipts.spec.ts:6:46 › newcomer: rescue receipt and available departure match the room (4.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-player-receipts.spec.ts:6:46 › changer: rescue receipt and available departure match the room (4.2s)
+(node:75619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-npc-operation.spec.ts:6:5 › Gary opens and closes the gate himself while the player stays in place (9.0s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-opening-chain-tools.spec.ts:66:54 › opening sword: physical leverage, final equipment and protected saves survive reload (5.0s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-opening-chain-tools.spec.ts:66:54 › opening planks: physical leverage, final equipment and protected saves survive reload (6.5s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-player-receipts.spec.ts:6:46 › newcomer: rescue receipt and available departure match the room (6.4s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-player-receipts.spec.ts:6:46 › changer: rescue receipt and available departure match the room (6.1s)
+
+  10 passed (1.1m)
