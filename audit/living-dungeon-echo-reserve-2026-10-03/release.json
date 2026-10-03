@@ -1,0 +1,54 @@
+{
+  "status": "published-and-checked",
+  "runtimeSource": "c4d8e8b2d7286cbe0b4209d90c3f08ba63eb788d",
+  "mechanicsSource": "812385a6f4a9574bb0b23aac48e62f6fa1f40dfd",
+  "deploymentId": "dpl_2JisLMt9haU9mkv2r2RmCoWSThue",
+  "candidate": "https://delveworn-lg82y5wzc-crypto-mickle.vercel.app",
+  "production": "https://delveworn.app",
+  "ready": true,
+  "promoted": true,
+  "domainConfirmed": true,
+  "tests": {
+    "fullFirst": {
+      "passed": 777,
+      "total": 779,
+      "failures": "Two historical test fixtures accidentally opted into the new fresh-save cohort; expected historical hashes remained unchanged."
+    },
+    "affectedWholeFilesAndReserveRerun": {
+      "passed": 42,
+      "total": 42,
+      "newAssertions": "Separate new marker cohort test added; runtime unchanged."
+    },
+    "localFinal": {
+      "passed": 4,
+      "total": 4
+    },
+    "publicMechanicsAndLegacyReports": {
+      "passed": 10,
+      "total": 10
+    },
+    "publicAfterOneAttributeLayoutFix": {
+      "passed": 4,
+      "total": 4,
+      "overlapsEarlierPublicCases": true
+    },
+    "historicalWorldMemoryPairsIdentical": 27,
+    "independentScriptAssertions": 107,
+    "mockedInterpreterPayloadCases": 8,
+    "typescript": true,
+    "lint": true,
+    "productionBuild": true,
+    "runtimeErrorEntriesReturned": 0
+  },
+  "paidRequests": 0,
+  "providerCalls": 0,
+  "ttsCalls": 0,
+  "manualUnperformed": [
+    "physical iPhone",
+    "microphone",
+    "audible speech",
+    "VoiceOver",
+    "human first-time players"
+  ],
+  "next": "LD13 explicit Milo repair collaboration and keeping beside the player before the requested interaction."
+}

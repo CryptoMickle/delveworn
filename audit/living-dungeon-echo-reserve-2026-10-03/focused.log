@@ -1,0 +1,21 @@
+✔ new opening alone opts in; malformed and older-world markers are rejected; binding and archive preserve it (8566.429459ms)
+✔ unmarked v16 world and memory fingerprints remain exact and receive no reserve through replay (2738.971166ms)
+✔ delivered report has a real source; offroom waits do not move Echo or his original jug (7435.724292ms)
+✔ arrival warns and pauses the queue; next completed in-room request visibly prepares the same finite jug (576.414458ms)
+✔ preview, notes, walking and reload do not consume the promised response window (4428.138917ms)
+✔ unavailable or incapable Echo cannot announce or perform preparation; a blocked path never teleports (3324.82375ms)
+✔ successful flame visibly ignites then spends one measure, keeps impact and never grants permanent wet immunity (1029.48675ms)
+✔ missing, empty, broken, occupied, inaccessible or given-away reserve cannot protect a burning hit (7489.797708ms)
+✔ ordinary take and pour disable preparation without gifting ownership; empty metal remains craftable (671.479083ms)
+✔ ordinary gift/trade can change the reserve owner and a real sound diversion leaves it behind (974.45ms)
+✔ new report knowledge keeps smoke and fire hit odds while independent violence still matters (1692.707ms)
+✔ saved source, preparation and consumption survive reload/compaction with no refill or future-room leak (7448.177125ms)
+✔ AI sees no unseen jug and receives no contradictory legacy immunity instructions (3710.028458ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50767.904208

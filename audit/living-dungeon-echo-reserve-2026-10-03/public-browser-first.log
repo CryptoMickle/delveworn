@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:98512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-echo-reserve.spec.ts:25:5 › delivered fire report leads to visible finite preparation and one actual extinguishing (19.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-echo-reserve.spec.ts:49:5 › stopped fire report leaves the same jug without giving Echo report knowledge (11.6s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-report-delivery.spec.ts:17:5 › Witness visibly carries a report, leaves an interception turn, then Echo gains the actual counter (16.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-report-delivery.spec.ts:28:5 › closing the conduit at arrival removes the carried report and Echo never learns it (15.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-report-delivery.spec.ts:36:5 › an older report already in transit keeps its countdown through upgrade and reload (6.4s)
+(node:98631) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-echo-reserve.spec.ts:25:5 › delivered fire report leads to visible finite preparation and one actual extinguishing (20.8s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-echo-reserve.spec.ts:49:5 › stopped fire report leaves the same jug without giving Echo report knowledge (13.0s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-report-delivery.spec.ts:17:5 › Witness visibly carries a report, leaves an interception turn, then Echo gains the actual counter (19.2s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-report-delivery.spec.ts:28:5 › closing the conduit at arrival removes the carried report and Echo never learns it (19.0s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-report-delivery.spec.ts:36:5 › an older report already in transit keeps its countdown through upgrade and reload (8.5s)
+
+  10 passed (2.5m)

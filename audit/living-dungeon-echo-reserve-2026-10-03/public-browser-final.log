@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:99481) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-echo-reserve.spec.ts:25:5 › delivered fire report leads to visible finite preparation and one actual extinguishing (18.8s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-echo-reserve.spec.ts:53:5 › stopped fire report leaves the same jug without giving Echo report knowledge (11.4s)
+(node:99525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-echo-reserve.spec.ts:25:5 › delivered fire report leads to visible finite preparation and one actual extinguishing (21.2s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-echo-reserve.spec.ts:53:5 › stopped fire report leaves the same jug without giving Echo report knowledge (13.1s)
+
+  4 passed (1.1m)
