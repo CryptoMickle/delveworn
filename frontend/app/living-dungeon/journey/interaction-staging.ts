@@ -130,6 +130,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       move(movement.actor, movement.route, `${movement.actor === "player" ? "You move" : `${find(movement.actor)?.name} moves`} within reach.`);
     }
   };
+  if(!!before.swordSheathed !== !!after.swordSheathed) {
+    if(after.swordSheathed)frame.swordSheathed=true;else delete frame.swordSheathed;
+    if(!proposal.effects.some(e=>e.kind === "sword"))emit({kind:"notice",target:"player",name:after.swordSheathed?"Sword sheathed":"Sword drawn",text:after.swordSheathed?"You put your sword in its scabbard.":"You draw your sword.",point:point("player")});
+  }
   for (const step of outcome.preparations ?? []) {
     if (step.kind === "approach") checkedMoves([step.motion]);
     else {
@@ -150,7 +154,26 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     for (const beat of raw.beats.filter(b => b.target !== "milo" && !dropped.some(t => t.id === b.target))) emit(beat);
     return {...raw,beats,positions:frame.actors};
   }
+  if (!before.thudHome && after.thudHome) {
+    const dropped=here(after).filter(t=>t.kind === "object" && here(before).some(old=>old.id===t.id&&old.place==="thud") && t.place !== "thud");
+    for(const item of dropped) {
+      Object.assign(find(item.id)!,copy(item));
+      emit({kind:"transfer",target:item.id,name:item.name,text:`Thud sets down ${item.name} before leaving.`,item:copy(item),from:point("thud"),point:roomLayout(frame).pointFor(item.id)});
+    }
+    if(frame.living && after.living)frame.living.links=copy(after.living.links);
+    const leaving=find("thud"),departed=after.things.find(t=>t.id === "thud");
+    if(leaving && departed)leaving.tags=[...departed.tags];
+    checkedMoves(outcome.approaches);
+    frame=copy(after);frame.actors=positions(after);
+    emit({kind:"notice",target:"player",name:"Thud is safe",text:outcome.changes.find(line=>line.startsWith("Thud chooses to leave")) ?? "Thud reaches the surface. You stay here.",point:point("player")});
+    for(const beat of raw.beats.filter(b=>b.target!=="thud"&&!dropped.some(t=>t.id===b.target)))emit(beat);
+    return {...raw,beats,positions:frame.actors};
+  }
   if (contactRules(before)) checkedMoves(outcome.approaches);
+  if (outcome.support) {
+    frame=copy(outcome.support.frame!); frame.turn=after.turn; frame.alert=after.alert; frame.actors=positions(outcome.support.frame!);
+    emit({...outcome.support,frame:undefined});
+  }
   const toll=before.opening?proposal.effects.find(isGateToll):undefined;
   if (toll && outcome.success) {
     // Both checked routes finish before the atomic exchange becomes visible.
@@ -185,7 +208,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
   // would make the automatic layout choose different positions for them.
   const destinationLayout=roomLayout(after);
   if(outcome.success && proposal.effects.some(e=>e.kind==="retreat")) move("player",walkRoute(frame,{left:15,top:83},point("player")),"You fall back towards the entrance.");
-  if(outcome.success) for(const e of proposal.effects.filter(e=>["brace","detach","consume","repair","fit-repair","climb","connect","rest"].includes(e.kind))) {
+  if(outcome.success) for(const e of proposal.effects.filter(e=>["brace","detach","consume","repair","fit-repair","assist-repair","climb","connect","rest"].includes(e.kind))) {
     if(find(e.target)) approach("player",e.target,"object");
     if (!materialRules(before)) frame.attachments=copy(after.attachments);
   }
@@ -283,7 +306,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     // captivity and ownership must not change on screen before the approach.
     if (old && next) {
       if (beat.kind==="move" || beat.kind==="transfer") { old.place=next.place;old.room=next.room; if(next.position) old.position=copy(next.position); else delete old.position; }
-      if (materialRules(before) && (beat.kind === "transfer" || beat.condition || tagKinds[beat.kind] || beat.kind === "notice" && proposal.effects.some(e=>e.target===beat.target && ["connect","brace","detach","repair","fit-repair"].includes(e.kind)))) revealConnections();
+      if (materialRules(before) && (beat.kind === "transfer" || beat.condition || tagKinds[beat.kind] || beat.kind === "notice" && proposal.effects.some(e=>e.target===beat.target && ["connect","brace","detach","repair","fit-repair","assist-repair"].includes(e.kind)))) revealConnections();
       const tag=beat.condition?.tag ?? tagKinds[beat.kind];
       if(tag) old.tags=next.tags.includes(tag) ? [...new Set([...old.tags,tag])] : old.tags.filter(t=>t!==tag);
       if(tag && ["wet","open","burning","quiet"].includes(tag)) frame.attachments=copy(after.attachments);

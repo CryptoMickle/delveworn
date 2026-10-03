@@ -4,6 +4,7 @@ import { journeyLost, opponents, vitality } from "./combat";
 import { roomDefinition } from "./rooms";
 import {deeperJourney} from './side-trip';
 import {heartJourney} from './heart-rooms';
+import { thudHomeContext } from "./heart-personal";
 import {forgeReady,foundryCooled,sealAuthority,escapeRoutesOpen,heartStopped} from './heart-rules';
 import {liftReady,worksPassable,worksCrossing,worksPowered,sluiceHeld} from './deep-rules';
 import {chapterItemLocation} from './chapter-description';
@@ -30,6 +31,9 @@ export function currentGoal(w: World): string {
     return 'Redirect the water, secure a crossing, or return to Echo and try the pens.';
   }
   if(deeperJourney(w)&&w.room===7){
+    if (w.thudHome) return `Thud is safely at the surface. ${chapterItemLocation(w,"pens-harness","The hauling harness")} You can keep exploring.`;
+    const departure = thudHomeContext(w);
+    if (departure?.canGoHome) return `Thud is free. ${chapterItemLocation(w,"pens-harness","The hauling harness")} Invite him to leave by ${departure.passage}, or choose your own next step.`;
     const bound=w.things.find(t=>t.id==='thud')?.tags.includes('bound');
     return `${bound ? 'Thud is still bound.' : 'Thud is free of restraints.'} ${chapterItemLocation(w,'pens-harness','The hauling harness')} ${bound ? 'You can help him or find your own way onward.' : 'Choose what to do here, or continue to the Old Lift.'}`;
   }

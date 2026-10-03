@@ -1,0 +1,11 @@
+✔ Echo has a local interest without adding a mandatory toll, friendship or world mutation (850.468666ms)
+✔ Echo motive reads delivered reports, not pending, stopped, private or remote claims (1060.664875ms)
+✔ successful and refused payment remain distinct; paid service cannot be sold again by motive text (781.439916ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3071.493625

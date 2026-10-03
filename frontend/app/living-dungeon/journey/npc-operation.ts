@@ -1,3 +1,4 @@
+import { prepareAlongside } from "./milo-collaboration";
 import { openingGateConsent } from './opening-rules';
 /** Explicit authorship for delegated gate actions. Historical tag effects
  * remain player actions; dialogue never chooses who moves. */
@@ -34,13 +35,14 @@ export function validateOperation(w:World,e:Effect,p:Proposal) {
   if(e.enabled&&guard&&guard.id!==actor.id&&!subdued(w,guard.id)&&!(openingGateConsent(w,guard) ?? guard.tags.some(t=>["friendly","distracted","bound"].includes(t)))&&!(guard.id==="gary"&&w.garyPermission)&&p.risk!=="bold")throw new Error("The watcher still opposes this gate opening. A helper does not bypass them; allow bold risk or win their help.");
   return {actor,gate};
 }
-export function applyOperation(w:World,e:Effect,p:Proposal,changes:string[],motions:ContactMotion[]) {
+export function applyOperation(w:World,e:Effect,p:Proposal,changes:string[],motions:ContactMotion[],beforeGateChanges?:()=>void) {
   const {actor,gate}=validateOperation(w,e,p);
   if(actor.id==="milo") {
     interruptCompany(w,{...e,kind:"move",target:"milo"},changes);
     cancelHelper(w,"Milo stops his earlier task to operate the gate.",changes);
   }
   approachForEffect(w,actor.id,gate.id,"object",motions);
+  if(beforeGateChanges)beforeGateChanges();else prepareAlongside(w,e,motions);
   gate.tags=e.enabled?[...gate.tags,"open"]:gate.tags.filter(t=>t!=="open");
   changes.push(`${actor.name} ${e.enabled?"opens":"closes"} ${gate.name}.`);
 }

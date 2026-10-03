@@ -1,5 +1,6 @@
 import type {Thing, World} from './engine';
 import {repairDescription} from './repair-description';
+import { thudHomeContext, thudHeartOpportunity } from "./heart-personal";
 import {deeperJourney} from './side-trip';
 import {heartJourney} from './heart-rooms';
 import {roomDefinition} from './rooms';
@@ -41,8 +42,11 @@ export function chapterDescription(w:World, t:Thing):string | null {
   const repair=repairDescription(w,t);if(repair)return repair;
   if (!deeperJourney(w)) return null;
   switch (t.id) {
-    case 'thud':
-      return `An orc the dungeon calls a beast. He values his freedom. ${t.tags.includes('bound') ? 'He is bound.' : 'He is free of restraints.'} ${chapterItemLocation(w,'pens-harness','The hauling harness')}`;
+    case 'thud': {
+      if (w.thudHome) return `Thud reached the surface through ${w.thudHome.route === 'emergency' ? 'the Heart’s emergency passage' : 'the Old Lift'}. ${chapterItemLocation(w,'pens-harness','The hauling harness')}`;
+      const departure = thudHomeContext(w);
+      return `An orc the dungeon calls a beast. He values his freedom. ${t.tags.includes('bound') ? 'He is bound.' : 'He is free of restraints.'} ${chapterItemLocation(w,'pens-harness','The hauling harness')} ${departure?.canGoHome ? 'A checked way home is available. You can invite him to leave, or continue exploring.' : 'Freedom from the clasp does not get him home by itself. An open emergency passage or a usable route through the Old Lift could let him leave.'}`;
+    }
     case 'pens-harness':
       return 'A strong flexible hauling harness. It can repair the manual lift winch or serve another construction. A fitted harness must be detached before it can be reused.';
     case 'works-sluice':
@@ -70,7 +74,7 @@ export function chapterDescription(w:World, t:Thing):string | null {
           : 'A seal is fitted, but it is damaged. The register is not authorising the Heart’s controls.'
         : 'The wired register has no seal fitted. Fit the actual intact control seal to authorise the Heart’s controls from here. It sends an order; Witness reports do not travel through it.';
     case 'heart-manifold':
-      return `${escapeRoutesOpen(w) ? 'The manifold is open. Emergency routes from the Works, Pens, Foundry and Office lead to the surface.' : 'The manifold is closed. The emergency escape routes are closed.'} Operating it needs seal authority, a carried heat guard or cooling from the waterworks. It does not release restraints or stop the machinery.`;
+      return `${escapeRoutesOpen(w) ? 'The manifold is open. Emergency routes from the Works, Pens, Foundry and Office lead to the surface.' : 'The manifold is closed. The emergency escape routes are closed.'} Operating it needs seal authority, a carried heat guard or cooling from the waterworks. It does not release restraints or stop the machinery. ${thudHeartOpportunity(w)}`;
     case 'heart-governor':
       if (t.tags.includes('broken')) return 'The governor is broken. The machinery is permanently stopped and cannot be restarted. The escape manifold still controls the emergency routes separately.';
       return `${heartStopped(w) ? 'The governor is closed. The machinery is stopped and can be restarted.' : 'The governor is open. The machinery is running.'} Operate it with seal authority or a carried heat guard. A forged heavy pry bar can break it permanently in a risky attempt.`;

@@ -36,7 +36,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     for (const e of proposal.effects) {
       const t = earlier.find(t => t.id === e.target);
       if (e.kind === "throw") { const item=visible.find(t=>t.id===e.materials[0]); if(item?.position) add("throw",item.id,`${item.name} ${outcome.success ? "hits" : "misses"} ${t?.name ?? "the target"}.`,item); }
-      if (e.kind === "help" && t && outcome.success) add("notice", "milo", outcome.changes.find(line => e.name === "follow" ? line.startsWith("Milo is following") : (e.name === "stay" || e.name === "wait-here") ? line.startsWith("Milo is waiting") : e.name !== "cancel" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops") || line.startsWith("Milo lets go")) ?? "Milo heard your request.");
+      if (e.kind === "help" && t && e.target === "milo" && outcome.success) add("notice", "milo", outcome.changes.find(line => ["follow","alongside"].includes(e.name) ? line.startsWith("Milo is following") : (e.name === "stay" || e.name === "wait-here") ? line.startsWith("Milo is waiting") : e.name !== "cancel" ? line.startsWith("Milo agrees") : line.startsWith("Milo stops") || line.startsWith("Milo lets go")) ?? "Milo heard your request.");
       if (e.kind === "agreement" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.includes(e.name === "handover" ? "hands you" : isGiftAgreement(e) || e.name === "trade" ? "yours to keep" : "releases you")) ?? "The agreement changed.");
       if (e.kind === "contact" && t && outcome.success) add("notice", t.id, outcome.changes.find(line => line.startsWith("You ")) ?? "Within reach");
       if (!proposal.effects.some(x=>x.kind==="operate") && e.kind === "say" && t && outcome.changes.includes(`${t.name}: “${e.text}”`)) add("speech", t.id, e.text);
@@ -78,7 +78,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
         const chosen = tag === "bound" && !t.tags.includes(tag) && outcome.success ? proposal.effects.find(e => e.kind === "unshackle" && e.target === t.id)?.materials[0] : undefined;
         const tool = chosen ? chainToolName(before, chosen) : undefined;
         const operation=tag==="open"&&outcome.success ? proposal.effects.find(e=>e.kind==="operate"&&e.target===t.id) : undefined;
-        add(t.tags.includes(tag) ? gained : removed, t.id, operation ? `${earlier.find(person=>person.id===operation.name)!.name} ${operation.enabled?"opened":"closed"} the gate` : tool ? `${chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool}` : t.tags.includes(tag) ? label : tag === "broken" && outcome.success && proposal.effects.some(e=>e.kind==="fit-repair"&&e.target===t.id) ? outcome.changes.find(line=>line.startsWith("You fit ")) ?? undo : undo);
+        add(t.tags.includes(tag) ? gained : removed, t.id, operation ? `${earlier.find(person=>person.id===operation.name)!.name} ${operation.enabled?"opened":"closed"} the gate` : tool ? `${chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool}` : t.tags.includes(tag) ? label : tag === "broken" && outcome.success && proposal.effects.some(e=>(e.kind==="fit-repair"||e.kind==="assist-repair")&&e.target===t.id) ? outcome.changes.find(line=>line.startsWith("You fit ")) ?? undo : undo);
         if ((before.living?.rules ?? 0) >= 7) beats.at(-1)!.condition = { tag, enabled: t.tags.includes(tag) };
       }
     }

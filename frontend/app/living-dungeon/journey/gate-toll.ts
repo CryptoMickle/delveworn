@@ -1,3 +1,4 @@
+import { prepareAlongside } from "./milo-collaboration";
 /** New opening-only transaction. Historical move + operate remains a sequence. */
 import {PLACES,type Effect,type Place,type Proposal,type World} from './engine';
 import {itemOwner} from './item-agreements';
@@ -36,8 +37,15 @@ export function validateGateToll(w:World,e:Effect,p:Proposal) {
 export function applyGateToll(w:World,e:Effect,p:Proposal,changes:string[],motions:ContactMotion[]) {
  const {item,person}=validateGateToll(w,e,p),operation=tollOperation(e);
  // Meet at the actual mechanism. Payment never crosses the room remotely.
- applyOperation(w,operation,operationProposal(p,e),changes,motions);
- approachForEffect(w,'player',person.id,'contact',motions);
+ if(w.company?.beforeInteraction) {
+  applyOperation(w,operation,operationProposal(p,e),changes,motions,()=>{
+   approachForEffect(w,'player',person.id,'contact',motions);
+   prepareAlongside(w,e,motions);
+  });
+ } else {
+  applyOperation(w,operation,operationProposal(p,e),changes,motions);
+  approachForEffect(w,'player',person.id,'contact',motions);
+ }
  const prior=w.living!.gifts?.[item.id];
  w.living!.gifts??={};
  w.living!.gifts[item.id]={from:'player',to:person.id,turn:w.turn+1,previousLoans:[...new Set([...(prior?.previousLoans??[]),...w.living!.debts.filter(d=>d.item===item.id&&d.condition==='return-item').map(d=>d.id)])],gateService:operation.target};

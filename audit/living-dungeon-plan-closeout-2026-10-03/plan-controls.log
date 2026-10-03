@@ -1,0 +1,17 @@
+✔ Gary warns after a failed attack, then inspects without adding a second strike (651.016292ms)
+✔ defending during Gary’s warning blocks his blow and does not cancel the separate inspection (653.231125ms)
+✔ disarming Gary during the response window reduces his only blow while leaving his physical inspection possible (320.306417ms)
+✔ a successful retreat stops retaliation without erasing the announced inspection or earlier injury (529.68ms)
+✔ a real bell diversion in the response window prevents both inspection and retaliation (516.55625ms)
+✔ a concurrent twelve-request burst admits exactly the existing six idea requests and keeps all worlds unchanged (304.77425ms)
+✔ simultaneous sessions cannot consume beyond the configured shared idea cap, and media remains separately available (10.011459ms)
+✔ cancelling one of two simultaneous interpretations closes its late body without corrupting the other reply or cache (146.199292ms)
+✔ one malformed interpretation gets its single repair while a concurrent valid session completes independently (94.378167ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3076.079959

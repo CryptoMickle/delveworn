@@ -23,6 +23,11 @@ export function roomDefinition(index: number) {
   if (!room) throw new Error("That room is not connected to this journey.");
   return room;
 }
+/** Current guidance is separate from the exact wording retained in historical travel memories. */
+export function roomDisplayDefinition(index: number) {
+  const room = roomDefinition(index);
+  return index === WORKS_ROOM ? { ...room, goal: "Make a way past the floodwater to the old lift." } : room;
+}
 export const isMountedTorch = (t: Thing) => isWallTorch(t.id) && !t.tags.includes("portable");
 export const isWallTorch = (id: string) => ROOMS.some(r=>r.torch===id) || id===ALCOVE.torch || [...Object.values(DEEPER_ROOMS),...Object.values(HEART_ROOMS)].some(r=>r.torch===id);
 export function startingThings(): Thing[] {

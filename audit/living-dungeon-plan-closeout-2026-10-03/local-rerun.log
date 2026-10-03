@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:7106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-heart-personal.spec.ts:10:5 › a real Heart choice becomes Thud’s visible departure and a truthful personal ending (51.0s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again (5.7s)
+(node:7350) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-heart-personal.spec.ts:10:5 › a real Heart choice becomes Thud’s visible departure and a truthful personal ending (59.8s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again (6.7s)
+
+  4 passed (2.1m)

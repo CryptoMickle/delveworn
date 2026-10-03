@@ -1,0 +1,32 @@
+✔ six real creative requests replay without paid calls, invented stock or renamed equipment (43302.383792ms)
+✔ historical v13 detour, Echo, and ending preserve exact world hashes (69215.170041ms)
+✔ new scenario has independent map and old surface destination stays terminal (13792.756917ms)
+✔ finished and unfinished Echo journals continue as copies without reopening settled promises (49273.8495ms)
+✔ three complete journeys leave mechanically different endings without changing saves (12676.00175ms)
+✔ speech, intentions and failed attempts never become an ending achievement (523.886375ms)
+✔ no ending before escape, and practice never claims a rescue it did not contain (328.609792ms)
+✔ breaking the key promise survives a successful escape (452.548833ms)
+✔ full journal survives compaction and keeps the earlier rescue in the ending (1335.732625ms)
+✔ stopped reports and undelivered reports never become Echo knowledge (533.06575ms)
+✔ a paid-away repair tool is not claimed as still kept in the ending (1817.455417ms)
+✔ room shortcut follows actual emergency routes, not ordinary surface gates or historical scenarios (46455.710625ms)
+✔ emergency departure warns about a real loan, spends one turn and preserves its historical origin (34359.053125ms)
+✔ waiting or bound companions block the room shortcut; closing the manifold removes it on return (1055.825958ms)
+✔ room guidance distinguishes a closed lift exit and permanent from reversible shutdown (2734.596709ms)
+✔ v14 exact worlds stay unchanged while the v15 map has its own boundary (82858.248834ms)
+✔ nested origins cannot hide journal capacity or fabricate an invalid continuation (22126.1475ms)
+✔ the Foundry branch independently makes protection and changes the Heart through saved actions (39635.551542ms)
+✔ the Office branch uses an actual negotiated seal; registering and detaching changes authority (47458.101583ms)
+✔ a real forged pry bar can permanently shut down the Heart; ordinary hammer cannot (32331.48225ms)
+✔ leaving Heart without altering the machinery is a real ending, not a soft lock (9936.924042ms)
+✔ detaching the fitted forge patch breaks only that forge and returns one actual part (13669.786458ms)
+✔ opening and closing escape routes changes actual travel, with no remote rescue or automatic shutdown (31.564208ms)
+✔ failed forging spends a turn without creating equipment; a failed seal theft creates resistance (440.009583ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 248940.444917

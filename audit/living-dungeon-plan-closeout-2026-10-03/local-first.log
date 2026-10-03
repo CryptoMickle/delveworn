@@ -1,0 +1,132 @@
+
+Running 8 tests using 1 worker
+
+(node:6324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-heart-personal.spec.ts:10:5 › a real Heart choice becomes Thud’s visible departure and a truthful personal ending (44.7s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-milo-collaboration.spec.ts:14:30 › Milo helps at the ramp in the room (5.5s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-milo-collaboration.spec.ts:14:30 › Milo comes alongside before closure in the room (6.2s)
+  ✘  4 [desktop-chromium] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again (11.8s)
+(node:6436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 [small-iphone-webkit] › tests/e2e/journey-heart-personal.spec.ts:10:5 › a real Heart choice becomes Thud’s visible departure and a truthful personal ending (49.0s)
+(node:6635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-milo-collaboration.spec.ts:14:30 › Milo helps at the ramp in the room (8.4s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/journey-milo-collaboration.spec.ts:14:30 › Milo comes alongside before closure in the room (8.8s)
+  ✘  8 [small-iphone-webkit] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again (13.5s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected substring: "Sword sheathed"
+    Received string:    "The Watch RoomTurn 1 · Suspicion 0/5WATER 2BELLWORKSPACEYouGaryMiloChained · lockedENTRANCECLOSEDWALL TORCHCoil of ropeOld cloakTurn 1 · Finished1×Replay room actionMaterials · 1Loose planksBy the worktable2 water measures leftLocked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt.Belongs to Gary.LitFree Milo and find a way past Gary.Find a person or objectChoose something to inspectWater jug — WorkspaceYou — Front of the roomGary — Near MiloMilo Wrongturn — Near GaryIron key — Carried by GaryExit gate — ExitCoil of rope — WorkspaceOld cloak — WorkspaceLoose planks — WorkspaceBrass bell — WorkspaceWrapped cheese — Your satchelChalk — Your satchelWall torch — Back wallLooking costs nothing. Carried belongings are also in the list. Open Materials in the room to see the remaining loose items."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+        24 × locator resolved to <div id="journey-room" aria-label="The room as it is now" class="journey-module__3VJEeW__room">…</div>
+           - unexpected value "The Watch RoomTurn 1 · Suspicion 0/5WATER 2BELLWORKSPACEYouGaryMiloChained · lockedENTRANCECLOSEDWALL TORCHCoil of ropeOld cloakTurn 1 · Finished1×Replay room actionMaterials · 1Loose planksBy the worktable2 water measures leftLocked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt.Belongs to Gary.LitFree Milo and find a way past Gary.Find a person or objectChoose something to inspectWater jug — WorkspaceYou — Front of the roomGary — Near MiloMilo Wrongturn — Near GaryIron key — Carried by GaryExit gate — ExitCoil of rope — WorkspaceOld cloak — WorkspaceLoose planks — WorkspaceBrass bell — WorkspaceWrapped cheese — Your satchelChalk — Your satchelWall torch — Back wallLooking costs nothing. Carried belongings are also in the list. Open Materials in the room to see the remaining loose items."
+
+
+      13 |  await page.route('**/api/living-dungeon/**',async route=>{if(!route.request().url().endsWith('/journey'))return route.abort();const b=route.request().postDataJSON(),proposal=plans.shift();expect(proposal).toBeTruthy();await route.fulfill({json:{source:'ai',proposal,revision:restoreSave(b.save)!.turn,runId:b.save.runId,requestId:b.requestId}});});
+      14 |  await page.goto('/living-dungeon/opening');await expect(scene(page)).toBeVisible();await compose(page,'Sheathe my sword.');await finishAction(page);await closePanel(page);
+    > 15 |  await expect(player(page).locator('[data-sword-stance="sheathed"]')).toBeVisible();await expect(scene(page)).toContainText('Sword sheathed');
+         |                                                                                                               ^
+      16 |  const floor=scene(page).getByRole('group',{name:'Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.',exact:true});
+      17 |  const box=await floor.boundingBox();expect(box).toBeTruthy();
+      18 |  for(const [label,x,y] of [['south',.45,.83],['north',.23,.30]] as const){
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-sword-stance.spec.ts:15:111
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/ld-closeout-browser/journey-sword-stance-sheat-9e253-attack-actually-draws-again-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/ld-closeout-browser/journey-sword-stance-sheat-9e253-attack-actually-draws-again-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/ld-closeout-browser/journey-sword-stance-sheat-9e253-attack-actually-draws-again-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/ld-closeout-browser/journey-sword-stance-sheat-9e253-attack-actually-draws-again-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-heart-personal.spec.ts:10:5 › a real Heart choice becomes Thud’s visible departure and a truthful personal ending 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      23 |  for(let n=0;n<45&&await scene(page).locator('[data-room-event]').count();n++){
+      24 |   if(await scene(page).locator('[data-person-id="thud"][data-reaction="approach"]').count()){walking=true;await scene(page).screenshot({path:info.outputPath('thud-walks-to-real-passage.png')});}
+    > 25 |   if((await scene(page).locator('[data-room-event]').innerText()).includes('Thud chooses')){departure=true;expect(walking).toBe(true);await expect(scene(page).locator('[data-person-id="thud"]')).toHaveCount(0);}
+         |                                                                                                                            ^
+      26 |   await controls.getByRole('button',{name:'Next',exact:true}).click();
+      27 |  }
+      28 |  expect(walking).toBe(true);expect(departure).toBe(true);const after=await read(page);expect(after.thudHome?.route).toBe('emergency');expect(after.won).toBe(false);expect(after.room).toBe(7);expect(after.things.find(t=>t.id==='pens-harness')!.room).toBe(8);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-heart-personal.spec.ts:25:124
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/ld-closeout-browser/journey-heart-personal-a-r-f6aa2--a-truthful-personal-ending-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/ld-closeout-browser/journey-heart-personal-a-r-f6aa2--a-truthful-personal-ending-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/ld-closeout-browser/journey-heart-personal-a-r-f6aa2--a-truthful-personal-ending-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/ld-closeout-browser/journey-heart-personal-a-r-f6aa2--a-truthful-personal-ending-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByLabel('The room as it is now').locator('[data-person-id="player"]')
+    Expected: "true"
+    Received: ""
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByLabel('The room as it is now').locator('[data-person-id="player"]') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now').locator('[data-person-id="player"]')
+        24 × locator resolved to <button aria-pressed="false" data-person-id="player" aria-label="Inspect You" data-scene-target="player" aria-describedby="_r_0_-player" class="journey-module__3VJEeW__figure">…</button>
+           - unexpected value "null"
+
+
+      18 |  for(const [label,x,y] of [['south',.45,.83],['north',.23,.30]] as const){
+      19 |   await page.mouse.click(box!.x+box!.width*x,box!.y+box!.height*y);
+    > 20 |   await expect(player(page)).toHaveAttribute('data-walking','true');
+         |                              ^
+      21 |   await expect(player(page).locator('[data-sword-stance="sheathed"]')).toBeVisible();
+      22 |   await scene(page).screenshot({path:info.outputPath(`sheathed-walking-${label}.png`)});
+      23 |   await expect(player(page)).not.toHaveAttribute('data-walking','true',{timeout:15_000});
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-sword-stance.spec.ts:20:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/ld-closeout-browser/journey-sword-stance-sheat-9e253-attack-actually-draws-again-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/ld-closeout-browser/journey-sword-stance-sheat-9e253-attack-actually-draws-again-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/ld-closeout-browser/journey-sword-stance-sheat-9e253-attack-actually-draws-again-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/ld-closeout-browser/journey-sword-stance-sheat-9e253-attack-actually-draws-again-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [desktop-chromium] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again 
+    [small-iphone-webkit] › tests/e2e/journey-heart-personal.spec.ts:10:5 › a real Heart choice becomes Thud’s visible departure and a truthful personal ending 
+    [small-iphone-webkit] › tests/e2e/journey-sword-stance.spec.ts:9:5 › sheathing is visible while walking both ways and a sword attack actually draws again 
+  5 passed (2.6m)

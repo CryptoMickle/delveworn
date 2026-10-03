@@ -10,7 +10,7 @@ import { contactRoute } from "./physical-contact";
 import { roomLayout } from "./scene-layout";
 import { floorPlace, validPoint, type Point } from "./navigation";
 
-export type MiloCompany = { status: "following" | "blocked" | "waiting" | "ended"; room: number; started: number; message: string };
+export type MiloCompany = { beforeInteraction?: true; status: "following" | "blocked" | "waiting" | "ended"; room: number; started: number; message: string };
 /** A checked final visual position, like an action's saved scene. Recording it
  * once prevents later art/layout updates from changing a walking history. */
 export type CompanyPosition = { point: Point; blocked: boolean };
@@ -32,13 +32,14 @@ export function interruptCompany(w: World, e: Effect, changes: string[]) {
   else if (e.kind === "move" && e.target === "milo") end(w,"Milo ends his previous instruction and goes where you asked.",changes);
 }
 export function applyCompany(w: World, e: Effect, p: Proposal, changes: string[]): boolean {
-  if (e.kind !== "help" || !["follow","stay","wait-here"].includes(e.name) && !(e.name === "cancel" && activeCompany(w) && !activeHelper(w))) return false;
+  if (e.kind !== "help" || !["follow","alongside","stay","wait-here"].includes(e.name) && !(e.name === "cancel" && activeCompany(w) && !activeHelper(w))) return false;
+  if (e.name === "alongside" && !w.opening) throw new Error("Staying alongside during an interaction needs the current opening.");
   if (!companyRules(w) || e.target !== "milo" || p.risk !== "safe" || p.agreements.length || e.materials.length) throw new Error("Ask Milo to follow you or wait here as a safe request, without materials.");
   if (!miloIsPresent(w)) throw new Error("Return to Milo before changing his instructions. He cannot hear you from another room.");
   if (e.name === "cancel" && w.miloWaiting) { end(w,"Milo rejoins your travelling party.",changes); return true; }
   if (e.name === "cancel") { end(w,"Milo stops following and stays where he is. He is still part of your travelling party.",changes); return true; }
   if (!canFollow(w)) throw new Error("Free Milo and yourself, and end any fight before asking him to follow or wait.");
-  if (e.name === "follow" && w.company?.status === "following" || e.name === "stay" && w.company?.status === "waiting") throw new Error(e.name === "follow" ? "Milo is already following you." : "Milo is already waiting here.");
+  if ((e.name === "follow" || e.name === "alongside" && w.company?.beforeInteraction) && w.company?.status === "following" || e.name === "stay" && w.company?.status === "waiting") throw new Error(["follow","alongside"].includes(e.name) ? "Milo is already following you." : "Milo is already waiting here.");
   if (e.name === "wait-here" && w.miloWaiting) throw new Error("Milo is already waiting here. You can leave and return for him.");
   if (e.name !== "wait-here") rejoinMilo(w);
   cancelHelper(w,"Milo stops his errand to follow your new instruction.",changes);
@@ -48,7 +49,7 @@ export function applyCompany(w: World, e: Effect, p: Proposal, changes: string[]
     w.company={status:"waiting",room:w.room,started:w.turn+1,message:"Milo is waiting here. You can explore other rooms and return for him."};
     changes.push(w.company.message); return true;
   }
-  w.company = { status:e.name === "follow" ? "following" : "waiting", room:w.room, started:w.turn+1, message:e.name === "follow" ? followingMessage : "Milo is waiting here. Ask him to follow before leaving this room together." };
+  w.company = { ...(e.name === "alongside" ? {beforeInteraction:true as const} : {}), status:["follow","alongside"].includes(e.name) ? "following" : "waiting", room:w.room, started:w.turn+1, message:["follow","alongside"].includes(e.name) ? followingMessage : "Milo is waiting here. Ask him to follow before leaving this room together." };
   changes.push(w.company.message); return true;
 }
 

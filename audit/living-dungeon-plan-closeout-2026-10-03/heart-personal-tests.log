@@ -1,0 +1,21 @@
+✔ opening escape routes does not free, move or command Thud; an invitation is local (134.923583ms)
+✔ free Thud chooses the actual Heart passage and keeps his own belongings, without ending the player journey (127.021375ms)
+✔ Thud can leave through a repaired manual lift without changing the Heart (401.386542ms)
+✔ a genuinely powered lift is also usable; new rescue does not require a harness recipe (256.572708ms)
+✔ bound, defeated, burning, tethered and fighting Thud cannot be wished home (6.129792ms)
+✔ closed, unknown, damaged and physically blocked routes do not teleport Thud (131.481625ms)
+✔ a blocked emergency passage does not reject a usable manual alternative (479.144458ms)
+✔ departure returns borrowed carried things to the floor and leaves an installed harness in place (308.430708ms)
+✔ borrowed costume is really removed before departure, with no remote attachment or ownership change (362.568167ms)
+✔ a real journalled departure survives reload, compaction and revisiting; old prefix is unchanged (47222.677708ms)
+✔ ending distinguishes Milo together, waiting and already home, and Thud free from actually rescued (0.578458ms)
+✔ Works current guidance removes invented time pressure without changing historical wording (0.202208ms)
+✔ the known person's interest is visible before the Heart choice and absent after actual departure (44.343958ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50104.419

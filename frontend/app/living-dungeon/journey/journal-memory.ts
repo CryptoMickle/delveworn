@@ -49,8 +49,17 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if (result.success) for (const e of p.effects) {
     if (e.kind === "say" || e.kind === "reflect") memory.words.push({ ...base(), source: e.kind === "say" ? "statement" : "advice", speaker: e.kind === "say" ? e.target : "tilly", subjects: [e.target], text: e.text });
   }
+  if(!!before.swordSheathed !== !!after.swordSheathed)add("interaction",["player"],after.swordSheathed ? "You sheathed your sword. It did not grant peace or permission." : "You drew your sword.",false,`sword:${after.turn}`,"player");
   if(!before.miloHome && after.miloHome) add("rescue",["milo"],"Milo went home through the open surface exit. He is safe; you stayed to continue exploring.",true,"milo-home","milo");
   if(!before.miloHome && after.miloHome) for(const item of before.things.filter(t=>t.kind==="object"&&t.place==="milo")) { const now=after.things.find(t=>t.id===item.id); if(now&&now.place!=="milo") add("transfer",["milo",item.id],`Milo left ${item.name} on the floor before going home. It remains in ${roomDefinition(before.room).name}.`,true,`milo-home-item:${item.id}`,"milo"); }
+  if(!before.thudHome && after.thudHome) {
+    const route=after.thudHome.route === "emergency" ? "the emergency passage opened at the Heart" : after.thudHome.liftPower === "manual" ? "the repaired manual lift" : "the water-powered lift";
+    add("rescue",["thud",after.thudHome.route === "emergency" ? "heart-manifold" : after.thudHome.liftPower === "manual" ? "lift-winch" : "works-pump"],`Thud left through ${route}. He reached the surface; you stayed in the dungeon.`,true,"thud-home","thud");
+    for(const item of before.things.filter(t=>t.kind==="object"&&t.place==="thud")) {
+      const now=after.things.find(t=>t.id===item.id);
+      if(now&&now.place!=="thud")add("transfer",["thud",item.id],`Thud left ${item.name} on the floor before leaving. Its ownership did not change.`,true,`thud-home-item:${item.id}`,"thud");
+    }
+  }
   if(after.company && (before.company?.started !== after.company.started || before.company?.status !== after.company.status || before.company?.room !== after.company.room)) add("interaction",["milo","player"],after.company.message,true,`company:${after.company.started}:${after.company.status}:${after.company.room}`,"milo");
   if(after.helper && (before.helper?.started !== after.helper.started || before.helper?.status !== after.helper.status || after.helper.kind === "hold" && (before.helper?.phase !== after.helper.phase || before.helper?.message !== after.helper.message))) add("interaction",["milo",after.helper.item,...(after.helper.target?[after.helper.target]:[])],after.helper.message,true,`helper:${after.helper.started}:${after.helper.status}${after.helper.kind === "hold" ? ":"+after.helper.phase+":"+after.helper.message : ""}`,"milo");
   for(const beat of result.helperBeats ?? []) if(beat.kind === "transfer") add("transfer",["milo",beat.target,"player"],beat.text,true,`helper-transfer:${after.helper?.started}:${beat.target}:${beat.frame?.helper?.status}`,"milo");
@@ -118,11 +127,11 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       const craft = p.effects.find(e=>isConstruction(e)&&e.name.trim()===made.name);
       if (craft) add("construction",[made.id,...craft.materials],`You built ${made.name} from ${craft.materials.map(id=>name(before,id)).join(" and ")}.`,true,`construction:${made.id}`,"player");
     }
-    for (const e of p.effects.filter(e=>e.kind==="repair"||e.kind==="fit-repair"||e.kind==="climb")) if (before.things.find(t=>t.id===e.target)?.tags.includes("broken") && !after.things.find(t=>t.id===e.target)?.tags.includes("broken")) {
+    for (const e of p.effects.filter(e=>e.kind==="repair"||e.kind==="fit-repair"||e.kind==="assist-repair"||e.kind==="climb")) if (before.things.find(t=>t.id===e.target)?.tags.includes("broken") && !after.things.find(t=>t.id===e.target)?.tags.includes("broken")) {
       const part = name(before,e.materials[0]);
-      const text = e.kind === "fit-repair" ? `You repaired ${repairName(before,e.target)} with ${part}${e.materials[1] ? `, using ${name(before,e.materials[1])}` : " by hand"}. The part stays fitted${e.materials[1] ? "; you keep the tool" : ""}.`
+      const text = (e.kind === "fit-repair" || e.kind === "assist-repair") ? `You repaired ${repairName(before,e.target)} with ${part}${e.materials[1] ? `, using ${name(before,e.materials[1])}` : " by hand"}. ${e.kind === "assist-repair" ? "Milo steadied the part while you worked. " : ""}The part stays fitted${e.materials[1] ? "; you keep the tool" : ""}.`
         : `You ${e.kind==="repair"?`repaired ${repairName(before,e.target)}`:"secured a climbing route"} with ${e.materials.map(id=>name(before,id)).join(" and ")}.`;
-      add("route",[e.target,...e.materials],text,true,`route:${e.target}`,"player");
+      add("route",[e.target,...e.materials,...(e.kind === "assist-repair" ? ["milo"] : [])],text,true,`route:${e.target}`,"player");
     }
   }
   for (const [item, deed] of Object.entries(after.living?.gifts ?? {})) {
