@@ -1,0 +1,7 @@
+{
+  "deployment": "dpl_9BdX6PGxBVWcbFjwyjocf2gxnu8p",
+  "window": "15 minutes preceding the post-promotion query",
+  "level": "error",
+  "records": 0,
+  "scope": "This deployment only; no claim about other deployments or end-user audio."
+}

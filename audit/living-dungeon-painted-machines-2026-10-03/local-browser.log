@@ -1,0 +1,71 @@
+[WebServer] (node:24372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24373) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+(node:24376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-construction-art.spec.ts:15:80 › screen has the same visible artwork through construction, inspection and damage in room 1 (18.0s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-construction-art.spec.ts:15:80 › lure has the same visible artwork through construction, inspection and damage in room 1 (17.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-construction-art.spec.ts:15:80 › lever has the same visible artwork through construction, inspection and damage in room 1 (17.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted waterworks follows captured creative play, changed minds and exact reload (21.8s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted foundry follows captured creative play, changed minds and exact reload (30.5s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted heart follows captured creative play, changed minds and exact reload (32.7s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-painted-machines.spec.ts:55:5 › manual winch and registered seal retain distinct painted states in their actual rooms (50.6s)
+(node:24687) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-construction-art.spec.ts:15:80 › screen has the same visible artwork through construction, inspection and damage in room 1 (20.7s)
+  ✘   9 [small-iphone-webkit] › tests/e2e/journey-construction-art.spec.ts:15:80 › lure has the same visible artwork through construction, inspection and damage in room 1 (24.4s)
+(node:24835) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-construction-art.spec.ts:15:80 › lever has the same visible artwork through construction, inspection and damage in room 1 (22.3s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted waterworks follows captured creative play, changed minds and exact reload (27.4s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted foundry follows captured creative play, changed minds and exact reload (39.4s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted heart follows captured creative play, changed minds and exact reload (44.2s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-painted-machines.spec.ts:55:5 › manual winch and registered seal retain distinct painted states in their actual rooms (59.8s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-construction-art.spec.ts:15:80 › lure has the same visible artwork through construction, inspection and damage in room 1
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('img', { name: 'Bell lure', exact: true }).locator('[data-prop-shape="lure"]')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('img', { name: 'Bell lure', exact: true }).locator('[data-prop-shape="lure"]') with timeout 10000ms
+      - waiting for getByRole('img', { name: 'Bell lure', exact: true }).locator('[data-prop-shape="lure"]')
+
+
+      25 |  const save=JSON.parse((await raw(page))!) as Save,w=restoreSave(save)!,item=w.things.find(t=>t.id.startsWith('made-'))!;
+      26 |  const prop=room(page).getByRole('button',{name:`Inspect ${item.name}`,exact:true});await expect(prop.locator(`[data-prop-shape="${shape}"]`)).toBeVisible();await room(page).screenshot({path:info.outputPath('placed.png')});
+    > 27 |  await prop.click();const portrait=page.getByRole('img',{name:item.name,exact:true});await expect(portrait.locator(`[data-prop-shape="${shape}"]`)).toBeVisible();await portrait.screenshot({path:info.outputPath('inspection.png')});await closePanel(page);
+         |                                                                                                                                                     ^
+      28 |  const saved=await raw(page);await page.reload();await expect(prop.locator(`[data-prop-shape="${shape}"]`)).toBeVisible();expect(await raw(page)).toBe(saved);
+      29 |  const broken=placementStep(save,p([e({kind:'tag',target:item.id,tag:'broken',enabled:true})]));await replacePractice(page,broken);await expect(prop.locator(`[data-prop-shape="${shape}"][data-prop-condition="broken"]`)).toBeVisible();await room(page).screenshot({path:info.outputPath('broken.png')});
+      30 |  const consumed=placementStep(broken,p([e({kind:'consume',target:item.id})]));await replacePractice(page,consumed);await expect(prop).toHaveCount(0);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-construction-art.spec.ts:27:149
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delveworn-ab-local/journey-construction-art-l-fc3db-ection-and-damage-in-room-1-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/delveworn-ab-local/journey-construction-art-l-fc3db-ection-and-damage-in-room-1-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/delveworn-ab-local/journey-construction-art-l-fc3db-ection-and-damage-in-room-1-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/delveworn-ab-local/journey-construction-art-l-fc3db-ection-and-damage-in-room-1-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-construction-art.spec.ts:15:80 › lure has the same visible artwork through construction, inspection and damage in room 1
+  13 passed (7.2m)

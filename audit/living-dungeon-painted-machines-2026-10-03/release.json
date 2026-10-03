@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-10-03T12:10:07.860596+00:00",
+  "publicUrl": "https://delveworn.app/living-dungeon",
+  "candidate": "https://delveworn-d5zzxmq8t-crypto-mickle.vercel.app",
+  "deployment": "dpl_9BdX6PGxBVWcbFjwyjocf2gxnu8p",
+  "sourceCommit": "ebc3add",
+  "target": "production",
+  "status": "READY",
+  "framework": "Next.js 16.3.3",
+  "buildSeconds": 37,
+  "paintedAssets": 42,
+  "unitAndHistoricalChecks": 36,
+  "publicBrowserChecks": 14,
+  "publicBrowsers": [
+    "desktop Chromium",
+    "small iPhone WebKit simulation"
+  ],
+  "realAIPrimaryRequests": 6,
+  "providerCalls": 7,
+  "ttsCalls": 0,
+  "manualChecksNotPerformed": [
+    "physical iPhone",
+    "microphone",
+    "audible TTS",
+    "VoiceOver",
+    "five first-time players",
+    "experienced human players"
+  ]
+}

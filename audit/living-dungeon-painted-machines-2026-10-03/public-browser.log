@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:25831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-construction-art.spec.ts:15:80 › screen has the same visible artwork through construction, inspection and damage in room 1 (19.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-construction-art.spec.ts:15:80 › lure has the same visible artwork through construction, inspection and damage in room 1 (17.9s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-construction-art.spec.ts:15:80 › lever has the same visible artwork through construction, inspection and damage in room 1 (17.9s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted waterworks follows captured creative play, changed minds and exact reload (21.4s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted foundry follows captured creative play, changed minds and exact reload (26.2s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted heart follows captured creative play, changed minds and exact reload (33.6s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-painted-machines.spec.ts:55:5 › manual winch and registered seal retain distinct painted states in their actual rooms (53.6s)
+(node:26402) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-construction-art.spec.ts:15:80 › screen has the same visible artwork through construction, inspection and damage in room 1 (21.3s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-construction-art.spec.ts:15:80 › lure has the same visible artwork through construction, inspection and damage in room 1 (26.9s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-construction-art.spec.ts:15:80 › lever has the same visible artwork through construction, inspection and damage in room 1 (23.1s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted waterworks follows captured creative play, changed minds and exact reload (27.6s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted foundry follows captured creative play, changed minds and exact reload (36.4s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-painted-machines.spec.ts:27:94 › painted heart follows captured creative play, changed minds and exact reload (44.9s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-painted-machines.spec.ts:55:5 › manual winch and registered seal retain distinct painted states in their actual rooms (1.1m)
+
+  14 passed (7.3m)

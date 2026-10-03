@@ -24,7 +24,12 @@ for(const n of [0,2])for(const shape of ['screen','lure','lever'] as const)test(
  await finishAction(page);await closePanel(page);
  const save=JSON.parse((await raw(page))!) as Save,w=restoreSave(save)!,item=w.things.find(t=>t.id.startsWith('made-'))!;
  const prop=room(page).getByRole('button',{name:`Inspect ${item.name}`,exact:true});await expect(prop.locator(`[data-prop-shape="${shape}"]`)).toBeVisible();await room(page).screenshot({path:info.outputPath('placed.png')});
- await prop.click();const portrait=page.getByRole('img',{name:item.name,exact:true});await expect(portrait.locator(`[data-prop-shape="${shape}"]`)).toBeVisible();await portrait.screenshot({path:info.outputPath('inspection.png')});await closePanel(page);
+ await prop.scrollIntoViewIfNeeded();const box=(await prop.boundingBox())!;
+ if(await page.evaluate(()=>navigator.maxTouchPoints>0))await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+ else await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+ const choice=page.getByRole('group',{name:'Choose what to inspect',exact:true});
+ if(await choice.isVisible())await choice.getByRole('button',{name:`Inspect ${item.name}`,exact:true}).click();
+ const portrait=page.getByRole('img',{name:item.name,exact:true});await expect(portrait.locator(`[data-prop-shape="${shape}"]`)).toBeVisible();await portrait.screenshot({path:info.outputPath('inspection.png')});await closePanel(page);
  const saved=await raw(page);await page.reload();await expect(prop.locator(`[data-prop-shape="${shape}"]`)).toBeVisible();expect(await raw(page)).toBe(saved);
  const broken=placementStep(save,p([e({kind:'tag',target:item.id,tag:'broken',enabled:true})]));await replacePractice(page,broken);await expect(prop.locator(`[data-prop-shape="${shape}"][data-prop-condition="broken"]`)).toBeVisible();await room(page).screenshot({path:info.outputPath('broken.png')});
  const consumed=placementStep(broken,p([e({kind:'consume',target:item.id})]));await replacePractice(page,consumed);await expect(prop).toHaveCount(0);
