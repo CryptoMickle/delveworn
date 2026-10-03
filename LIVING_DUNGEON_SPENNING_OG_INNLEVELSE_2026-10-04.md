@@ -2,6 +2,8 @@
 
 Dato: 4. oktober 2026. Status: anbefalt utviklingsplan, ikke implementerte eller publiserte endringer. Utgangspunktet er spillkode `c65c93a` og sluttkontrollen `6b50de5`. Den forrige tekniske planen er avsluttet; dette dokumentet beskriver en ny, avgrenset designrunde.
 
+**Utvidet arbeidsplan:** [Hele reisen med elleve rom og tolv leveransepakker](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md) er nå den styrende planen for denne utviklingsrunden. Dette dokumentet beholdes som grunnlag for den første designhypotesen og åpningsprøven.
+
 **Anbefaling: Gi den eksisterende reisen en personlig grunn til å fortsette, la personer reagere synlig på spillerens egne løsninger, og prøv dette i tre rom før resten av kampanjen endres.** Første hypotese er et løfte Milo har gitt Thud. Det kan gi redning, hjemlengsel, humor og et frivillig valg om å hjelpe noen som fortsatt sitter igjen. Effekten på faktisk spilleglede er ukjent til mennesker har prøvd det.
 
 **Spillerens kreativitet skal forbli sentral.** Historien skal gi egne ideer betydning. Spilleren må kunne avvise våre forslag, finne en rask løsning, oppnå begge sider av et tilsynelatende dilemma eller velge en kort, tilfredsstillende avslutning.

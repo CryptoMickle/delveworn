@@ -2,7 +2,7 @@
 
 Opprettet 3. oktober, sluttført teknisk 4. oktober 2026. **Den avgrensede tekniske planen er gjennomført og publisert.** Seneste spillkode er `c65c93a` på delveworn.app. Menneskelige spillprøver og fysiske tale-/enhetskontroller står separat uutført. De betingede utvidelsene er vurdert mot innfangede spillerfunn og ikke automatisk lagt til. Denne statusen overstyrer historiske «neste oppgave»-notater; leveransene nedenfor beholder sine faktiske kontrollbevis.
 
-**Ny designrunde bestilt 4. oktober:** [Plan for spenning og innlevelse](LIVING_DUNGEON_SPENNING_OG_INNLEVELSE_2026-10-04.md) beskriver anbefalt videre arbeid med personlig motivasjon, motspill og menneskelige spillprøver. Den er foreløpig en plan og endrer ikke ferdigstatusen for de tekniske leveransene nedenfor.
+**Ny designrunde bestilt 4. oktober:** [Helhetlig arbeidsplan for alle elleve rom](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md) er den styrende planen for videre arbeid med spenning og innlevelse. Den utvider [første designplan](LIVING_DUNGEON_SPENNING_OG_INNLEVELSE_2026-10-04.md) til hele reisen med tolv avgrensede leveransepakker. Dette er planlagt arbeid og endrer ikke ferdigstatusen for de tekniske leveransene nedenfor.
 
 **Styrende mål: Spillerens kreativitet skal forbli sentral.** En egen idé skal kunne endre situasjonen på en forståelig måte og gi spilleren lyst til å ta neste valg. En smart løsning kan omgå vårt tenkte hinder, oppnå begge sider av et dilemma eller forkorte reisen.
 
