@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import baseline from '../../audit/living-dungeon-playback-2026-10-03/baseline.json';
+import baseline from './fixtures/playback-baseline.json';
 import captured from './fixtures/creative-materials-live.json';
 import {restoreSave,resolve,type Save,type Proposal} from '../app/living-dungeon/journey/engine';
 import {stageRoomTurn} from '../app/living-dungeon/journey/interaction-staging';
