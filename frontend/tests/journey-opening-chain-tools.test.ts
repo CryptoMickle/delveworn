@@ -142,16 +142,23 @@ for (const [id, text] of actualRequests) test(`the recorded ${id} request receiv
 });
 
 test("pre-change world fingerprints stay identical for historical releases and existing v16 journeys", () => {
+  // These hashes describe saved v16 journeys from before the optional reserve cohort.
+  const historicalOpening = (save: Save): Save => {
+    assert.equal(save.version, 16);
+    const historical = structuredClone(save); delete historical.echoReserveVersion;
+    return historical;
+  };
   const cases: Array<[Save, string]> = [
     [fixture(3), "55858e04a843541a347904dcdf50f58094e66720f2401a735a749841c2914a0a"],
     [chosenReleaseSave(), "3cbf3e595d1be3661c3cc4d644475210bb74ce124aabc3b46e9fb2a265387929"],
-    [openingAtStores("loan"), "c8443fe25daa531d60ac70398af94b0be4f8fce2523f8278a1d0debf1de3d353"],
-    [openingAtStores("improvised-tool"), "a719baf7938078fbe6a171f9b9b131149ff2a2cb14bea61a1063ce44939bd6e0"],
-    [openingAtStores("combat"), "3b2f02f643241137a819c3672411152d4dbc7bac132b10637b3cbf9b7f13066f"],
+    [historicalOpening(openingAtStores("loan")), "c8443fe25daa531d60ac70398af94b0be4f8fce2523f8278a1d0debf1de3d353"],
+    [historicalOpening(openingAtStores("improvised-tool")), "a719baf7938078fbe6a171f9b9b131149ff2a2cb14bea61a1063ce44939bd6e0"],
+    [historicalOpening(openingAtStores("combat")), "3b2f02f643241137a819c3672411152d4dbc7bac132b10637b3cbf9b7f13066f"],
   ];
   for (const [save, hash] of cases) {
     const fixed = JSON.parse(JSON.stringify(save), (key, value) => key === "runId" ? "chain-tools-replay" : value);
     const world = restoreSave(fixed); assert.ok(world);
+    assert.equal(world.echoReserve, undefined);
     assert.equal(createHash("sha256").update(JSON.stringify(world)).digest("hex"), hash);
   }
 });

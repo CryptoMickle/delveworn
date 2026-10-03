@@ -18,11 +18,16 @@ function storesSave() {
  save=placementStep(save,travelProposal(restoreSave(save)!,1)); return save;
 }
 const stores = () => restoreSave(storesSave())!;
-test('opening is explicit v16, keeps the Heart world and cannot import or contaminate old saves',()=>{
- const save=newOpeningSave(),w=restoreSave(save)!; assert.equal(save.version,16);assert.equal(upgradeLivingSave(save),save);assert.deepEqual(w.opening,{gary:{state:'idle'},kevin:{state:'idle'}});
+test('historical unmarked opening is explicit v16, keeps the Heart world and cannot import or contaminate old saves',()=>{
+ const save=newOpeningSave();delete save.echoReserveVersion;const w=restoreSave(save)!; assert.equal(save.version,16);assert.equal(upgradeLivingSave(save),save);assert.deepEqual(w.opening,{gary:{state:'idle'},kevin:{state:'idle'}});assert.equal(w.echoReserve,undefined);
  const old=newHeartSave();old.runId=save.runId;const oldWorld=restoreSave(old)!;const {opening,...common}=w;assert.ok(opening);assert.deepEqual(common,oldWorld);
  assert.equal(restoreSave({...save,origin:newHeartSave()}),null);assert.equal(restoreSave({...save,origin:undefined}),null);
  for(const version of [11,12,13,14,15]){const historical={...newHeartSave(),version} as Save;if(version===11)delete historical.scenario;else historical.scenario=version===12?'stores-alcove-v1':version===13?'journey-alcove-v1':version===14?'journey-deeper-v1':'journey-heart-v1';const restored=restoreSave(historical);assert.ok(restored);assert.equal(restored.opening,undefined);}
+});
+test('fresh opening explicitly opts into the finite Echo reserve without upgrading historical v16',()=>{
+ const save=newOpeningSave(),w=restoreSave(save)!;assert.equal(save.echoReserveVersion,1);assert.equal(w.echoReserve!.phase,'stored');assert.equal(w.echoReserve!.sourceReportId,undefined);
+ assert.equal(w.things.filter(t=>t.id==='echo-water').length,1);assert.equal(get(w,'echo-water').water,1);assert.equal(itemOwner(w,'echo-water'),'echo');
+ const historical={...save};delete historical.echoReserveVersion;assert.equal(upgradeLivingSave(historical).echoReserveVersion,undefined);assert.equal(restoreSave(historical)!.things.some(t=>t.id==='echo-water'),false);
 });
 test('friendship is neither the key nor gate permission; a specific negotiation stays possible',()=>{
  let w=fresh();w=resolve(w,p([e({kind:'tag',target:'gary',tag:'friendly',enabled:true})],{risk:'uncertain'}),0).world;

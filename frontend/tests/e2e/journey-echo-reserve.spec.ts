@@ -38,7 +38,11 @@ test('delivered fire report leads to visible finite preparation and one actual e
  let burningShown=false,quenchShown=false;
  for(let n=0;n<50&&await scene(page).locator('[data-room-event]').count();n++){
   if(await scene(page).locator('[data-room-event="fire"]').count()&&await scene(page).locator('[data-burning-person="echo"]').count())burningShown=true;
-  if(await scene(page).locator('[data-room-event="wet"]').count()){quenchShown=true;await expect(scene(page).locator('[data-burning-person="echo"]')).toHaveCount(0);await expect(scene(page).locator('[data-object-label="echo-water"]')).toContainText('EMPTY RESERVE');await scene(page).screenshot({path:info.outputPath('echo-uses-water-within-reach.png')});}
+  if(await scene(page).locator('[data-room-event="wet"]').count()){quenchShown=true;await expect(scene(page).locator('[data-burning-person="echo"]')).toHaveCount(0);await expect(scene(page).locator('[data-object-label="echo-water"]')).toContainText('EMPTY RESERVE');await expect.poll(async()=>{
+    const badge=await page.getByLabel('Echo’s preparations').boundingBox(),name=await scene(page).locator('[data-label-for="player"]').boundingBox();
+    return !!badge&&!!name&&badge.x<name.x+name.width&&badge.x+badge.width>name.x&&badge.y<name.y+name.height&&badge.y+badge.height>name.y;
+   },{message:'The reserve badge must not cover the player name'}).toBe(false);
+   await scene(page).screenshot({path:info.outputPath('echo-uses-water-within-reach.png')});}
   await controls.getByRole('button',{name:'Next',exact:true}).click();
  }
  expect(burningShown,'The flame must visibly catch before Echo quenches it').toBe(true);expect(quenchShown,'Water use must be shown before retaliation').toBe(true);
