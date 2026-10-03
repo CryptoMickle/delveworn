@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:51958) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-outcome-summary.spec.ts:6:5 › the compact outcome shows the final consequence and then the answer, while full details keep the sequence (5.7s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content (3.7s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:37:5 › cancelled speech interpretation has no save or audio; the next recording gets its own clock (4.2s)
+  ✓  4 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:46:5 › readback retry adds only a speech request to the original clock (4.4s)
+(node:52018) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-outcome-summary.spec.ts:6:5 › the compact outcome shows the final consequence and then the answer, while full details keep the sequence (6.5s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content (3.6s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:37:5 › cancelled speech interpretation has no save or audio; the next recording gets its own clock (4.2s)
+  ✓  8 [small-iphone-webkit] › tests/e2e/journey-voice-timing.spec.ts:46:5 › readback retry adds only a speech request to the original clock (4.4s)
+
+  8 passed (40.0s)

@@ -121,7 +121,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     else {
       const item = find(step.item.id);
       if (item) { if(proposal.effects.some(e=>e.kind === "throw" && e.materials[0] === item.id)) Object.assign(item,copy(step.item)); item.place = "player"; item.room = "party"; delete item.position; }
-      emit({ kind: "transfer", target: step.item.id, name: step.item.name, text: `${step.item.name} collected for this attempt.`, item: copy(item), from: step.from, point: step.point });
+      emit({ kind: "transfer", target: step.item.id, name: step.item.name, text: `${step.item.name} collected for this attempt.`, preparation: true, item: copy(item), from: step.from, point: step.point });
     }
   }
   if (!before.miloHome && after.miloHome) {
@@ -215,7 +215,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
         if(!holder) {
           approach(carrier,old.id,"object");const pickup=point(old.id);
           old.place="player";old.room="party";
-          emit({kind:"transfer",target:old.id,name:old.name,text:`${old.name} picked up.`,item:copy(old),from:pickup,point:point(carrier)});
+          emit({kind:"transfer",target:old.id,name:old.name,text:`${old.name} picked up.`,preparation:true,item:copy(old),from:pickup,point:point(carrier)});
         }
         approach(carrier,destinationLayout.pointFor(next.id),"object");beat.from=point(carrier);
       }

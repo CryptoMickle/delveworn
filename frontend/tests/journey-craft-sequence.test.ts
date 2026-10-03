@@ -83,9 +83,10 @@ test('preflight rejects impossible later steps, counterfeit functions, occupied 
  const w=restoreSave(base())!,original=JSON.stringify(w);
  const missing=buildScreen();missing.effects[1].materials=['kevin'];missing.effects[1].name='near';assert.equal(checkProposal(w,missing).ok,false);
  const fake=buildScreen();fake.effects[1]=e({kind:'trigger',target:'$craft:1'});fake.risk='uncertain';assert.equal(checkProposal(w,fake).ok,false);
- for(const extra of [e({kind:'travel',target:'1'}),e({kind:'reflect',text:'I know the plan.'}),e({kind:'strike',target:'gary',materials:['$craft:1']})]) {
+ for(const extra of [e({kind:'reflect',text:'I know the plan.'}),e({kind:'strike',target:'gary',materials:['$craft:1']})]) {
   const plan=buildScreen();plan.effects.push(extra);plan.risk='bold';assert.equal(checkProposal(w,plan).ok,false);
  }
+ const onward=buildScreen();onward.effects.push(e({kind:'travel',target:'1'}));onward.risk='bold';assert.equal(checkProposal(w,onward).ok,true,'A valid final departure can follow a construction under the current departure rules.');
  const tied=resolve(w,p([e({kind:'connect',target:'bell',materials:['rope']})]),0).world;assert.equal(checkProposal(tied,buildLure()).ok,false);
  const old=structuredClone(w);old.living!.rules=8;assert.equal(checkProposal(old,buildScreen()).ok,false);assert.equal(JSON.stringify(w),original);
 });

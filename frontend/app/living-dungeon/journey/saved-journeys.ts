@@ -12,7 +12,7 @@ export function journeyEntry(saved: SavedJourneys | null) {
   if (saved.unavailable) return { href: "/living-dungeon/journeys", label: "Open your journeys", note: "Saved progress could not be checked. Choose a journey to see its recovery options." };
   if (saved.heart) return { href: "/living-dungeon/heart", label: "Open Heart journey", note: "Open your saved journey. If you reached the surface, you can return and keep exploring." };
   if (saved.deeper) return { href: "/living-dungeon/deeper", label: "Open longer journey", note: "Open your saved journey. If you reached the surface, you can return and explore below." };
-  if (saved.expanded) return { href: "/living-dungeon/adventure", label: "Continue expanded journey", note: saved.earlier ? "Two journeys are saved here. Continue the expanded journey, or choose your earlier one below." : "Continue with your belongings, promises and choices on this device." };
-  if (saved.earlier) return { href: "/living-dungeon", label: "Continue saved journey", note: "Your earlier journey continues with its own belongings, promises and choices." };
-  return { href: "/living-dungeon/heart", label: "Start your journey", note: "Bring Milo home, explore below Echo, then decide what becomes of the Dungeon Heart." };
+  if (saved.expanded) return { href: "/living-dungeon/adventure", label: "Open saved alcove journey", note: saved.earlier ? "Two journeys are saved here. Open the alcove journey, or choose your earlier one below." : "Open the journey saved on this device, including its ending if you finished it." };
+  if (saved.earlier) return { href: "/living-dungeon", label: "Open saved four-room journey", note: "Open your earlier journey with its own belongings, promises and choices, including its ending if you finished it." };
+  return { href: "/living-dungeon/journeys", label: "Start your journey", note: "Begin in the Watch Room. Bring Milo home early or explore eleven rooms at your own pace." };
 }

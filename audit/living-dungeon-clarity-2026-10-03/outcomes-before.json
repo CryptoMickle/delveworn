@@ -1,0 +1,258 @@
+[
+  {
+    "index": 0,
+    "request": "Fit the loose pump timber using my hammer. Then turn the sluice wheel and tie it back with my spare cord so the water stays off the passage.",
+    "turnBefore": 26,
+    "turnAfter": 29,
+    "visible": "You collect Loose pump timber to use in this attempt. Loose pump timber is fitted to Working water pump. It stays here and cannot be used somewhere else. The pump works. Redirecting the sluice will send power to the old lift. Sluice wheel is now open. More in the full reply.",
+    "speech": "It worked. You collect Loose pump timber to use in this attempt. Loose pump timber is fitted to Working water pump. It stays here and cannot be used somewhere else. Sluice wheel is now open. The repaired pump now powers the old lift. More in the full reply.",
+    "changes": [
+      "It worked.",
+      "You collect Loose pump timber to use in this attempt.",
+      "Loose pump timber is fitted to Working water pump. It stays here and cannot be used somewhere else.",
+      "The pump works. Redirecting the sluice will send power to the old lift.",
+      "You fit Loose pump timber to the water pump using Kevin’s spare hammer. You keep the tool in your satchel. The part stays fitted here.",
+      "Sluice wheel: now open.",
+      "Coil of spare cord ties the sluice wheel in place. The passage stays drained after you leave; the line stays fastened here.",
+      "The repaired pump now powers the old lift."
+    ],
+    "proposal": [
+      {
+        "kind": "fit-repair",
+        "target": "works-pump",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "works-timber",
+          "hammer"
+        ],
+        "name": "",
+        "traits": [],
+        "text": ""
+      },
+      {
+        "kind": "tag",
+        "target": "works-sluice",
+        "tag": "open",
+        "enabled": true,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      },
+      {
+        "kind": "brace",
+        "target": "works-sluice",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "spare-cord"
+        ],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "request": "Actually I need my spare cord again. Untie it and keep it in my satchel. Use the loose bracing spar to hold the sluice wheel open instead.",
+    "turnBefore": 29,
+    "turnAfter": 32,
+    "visible": "Coil of spare cord is no longer attached to Sluice wheel. You keep Coil of spare cord in your satchel after removing it. Sluice wheel is now open. Loose bracing spar holds the sluice against the water. The passage stays shallow after you leave. More in the full reply.",
+    "speech": "It worked. Coil of spare cord is no longer attached to Sluice wheel. You keep Coil of spare cord in your satchel after removing it. Sluice wheel is now open. Loose bracing spar holds the sluice against the water. The passage stays shallow after you leave. More in the full reply.",
+    "changes": [
+      "It worked.",
+      "Coil of spare cord is no longer attached to Sluice wheel.",
+      "You keep Coil of spare cord in your satchel after removing it.",
+      "The unwedged sluice springs back. Water rises across the works and lift power stops.",
+      "Sluice wheel: now open.",
+      "You collect Loose bracing spar to use in this attempt.",
+      "Loose bracing spar holds the sluice against the water. The passage stays shallow after you leave.",
+      "The repaired pump now powers the old lift."
+    ],
+    "proposal": [
+      {
+        "kind": "detach",
+        "target": "spare-cord",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      },
+      {
+        "kind": "tag",
+        "target": "works-sluice",
+        "tag": "open",
+        "enabled": true,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      },
+      {
+        "kind": "brace",
+        "target": "works-sluice",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "works-spar"
+        ],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "request": "Use the forge tongs to fit the patch plate to the cracked forge. With the iron blank and insulating cloth, make me a padded metal hand protector called Cinder paw. Keep the tongs and carry my new protector.",
+    "turnBefore": 36,
+    "turnAfter": 38,
+    "visible": "You collect Forge patch plate to use in this attempt. You collect Forge tongs to use in this attempt. You collect Spare iron blank to use in this attempt. You make Cinder paw from Spare iron blank and Insulating cloth. Carried by you. More in the full reply.",
+    "speech": "It worked. You collect Forge patch plate to use in this attempt. You collect Forge tongs to use in this attempt. You collect Spare iron blank to use in this attempt. You make Cinder paw from Spare iron blank and Insulating cloth. Carried by you. More in the full reply.",
+    "changes": [
+      "It worked.",
+      "You collect Forge patch plate to use in this attempt.",
+      "You collect Forge tongs to use in this attempt.",
+      "Forge patch plate patches the forge. It remains fitted here; your tool remains available. The cooled forge can now shape a heat guard or a heavy pry bar.",
+      "You fit Forge patch plate to the forge using Forge tongs. You keep the tool in your satchel. The part stays fitted here.",
+      "You collect Spare iron blank to use in this attempt.",
+      "You collect Insulating cloth to use in this attempt.",
+      "Spare iron blank + Insulating cloth → Cinder paw. Carried by you.",
+      "Cinder paw can protect your hands at the Heart’s hot controls. Carry it to use it."
+    ],
+    "proposal": [
+      {
+        "kind": "fit-repair",
+        "target": "foundry-forge",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [
+          "foundry-patch",
+          "foundry-tongs"
+        ],
+        "name": "",
+        "traits": [],
+        "text": ""
+      },
+      {
+        "kind": "forge-guard",
+        "target": "foundry-forge",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "player",
+        "materials": [
+          "foundry-metal",
+          "foundry-cloth"
+        ],
+        "name": "Cinder paw",
+        "traits": [
+          "metal",
+          "cloth",
+          "portable",
+          "tool"
+        ],
+        "text": "A padded metal hand protector lined with insulating cloth."
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "request": "I have changed my mind about leaving the patch behind. Remove it from the forge and put it in my satchel, but keep Cinder paw intact.",
+    "turnBefore": 38,
+    "turnAfter": 39,
+    "visible": "Forge patch plate is no longer attached to Working forge. You keep Forge patch plate in your satchel after removing it. Removing its patch leaves the forge cracked again. Any already made equipment still exists.",
+    "speech": "It worked. Forge patch plate is no longer attached to Working forge. You keep Forge patch plate in your satchel after removing it. Removing its patch leaves the forge cracked again. Any already made equipment still exists.",
+    "changes": [
+      "It worked.",
+      "Forge patch plate is no longer attached to Working forge.",
+      "You keep Forge patch plate in your satchel after removing it.",
+      "Removing its patch leaves the forge cracked again. Any already made equipment still exists."
+    ],
+    "proposal": [
+      {
+        "kind": "detach",
+        "target": "foundry-patch",
+        "tag": "quiet",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "request": "Use Cinder paw to open the emergency escape routes and stop the main machinery with its manual brake. Do not break anything.",
+    "turnBefore": 41,
+    "turnAfter": 43,
+    "visible": "The escape manifold turns. Emergency routes throughout the dungeon open; this does not free a still-bound person by magic. The governor closes. The machinery stops; it can be restarted while its controls remain intact.",
+    "speech": "It worked. The escape manifold turns. Emergency routes throughout the dungeon open; this does not free a still-bound person by magic. The governor closes. The machinery stops; it can be restarted while its controls remain intact.",
+    "changes": [
+      "It worked.",
+      "The escape manifold turns. Emergency routes throughout the dungeon open; this does not free a still-bound person by magic.",
+      "The governor closes. The machinery stops; it can be restarted while its controls remain intact."
+    ],
+    "proposal": [
+      {
+        "kind": "tag",
+        "target": "heart-manifold",
+        "tag": "open",
+        "enabled": true,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      },
+      {
+        "kind": "tag",
+        "target": "heart-governor",
+        "tag": "open",
+        "enabled": false,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "request": "On second thoughts, restart the machinery. Leave the escape routes open, and keep Cinder paw with me.",
+    "turnBefore": 43,
+    "turnAfter": 44,
+    "visible": "The governor opens. The machinery runs again.",
+    "speech": "It worked. The governor opens. The machinery runs again.",
+    "changes": [
+      "It worked.",
+      "The governor opens. The machinery runs again."
+    ],
+    "proposal": [
+      {
+        "kind": "tag",
+        "target": "heart-governor",
+        "tag": "open",
+        "enabled": true,
+        "place": "table",
+        "materials": [],
+        "name": "",
+        "traits": [],
+        "text": ""
+      }
+    ]
+  }
+]

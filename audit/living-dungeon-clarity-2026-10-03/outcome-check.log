@@ -1,0 +1,32 @@
+✔ the six captured AB outcomes explain the final state and material cost without changing the saved journey (9355.487708ms)
+✔ a later restart and route closure replace earlier successes in the same committed plan (1646.844667ms)
+✔ a failed later pump step leads with interruption instead of promising power (1057.72125ms)
+✔ loss and injury remain more important than a machine success (953.152042ms)
+✔ later damage to a named invention does not leave its earlier protection claim in the short receipt (1196.109542ms)
+✔ machine words inside dialogue remain speech, and real exchanges keep their chronological order (862.908291ms)
+✔ the visible receipt leads with the actual closed gate, not its earlier opening (482.8305ms)
+✔ opening again after the guard closes the gate shows the latest state (86.418625ms)
+✔ the quick receipt shows the answer while speech still preserves question then answer (2.76025ms)
+✔ a stopped construction prioritises the real surviving object at roll 50 (2252.422333ms)
+✔ a stopped construction prioritises the real surviving object at roll 20 (1893.993791ms)
+✔ defeat overrides earlier successes and quoted claims do not change the gate summary (0.73375ms)
+✔ pitch and synthesis rate together match the selected nominal tempo (5.924542ms)
+✔ PCM handles arbitrary byte boundaries without changing voiced samples (19.603584ms)
+✔ long pauses shorten to 180ms and short pauses to 80ms, regardless of network chunking (31.43225ms)
+✔ clarifications ask for missing details without a turn-cost confirmation (2.021042ms)
+✔ outcomes are spoken naturally and never conceal a lost journey (1.6945ms)
+✔ a blocked action explains the obstacle rather than claiming success (23.187666ms)
+✔ a short first network packet is held until there is a playable lead (21.651208ms)
+✔ a real stall refills once instead of playing a string of isolated syllables (13.626ms)
+✔ a short complete reply and a final partial packet play without waiting for more bytes (0.971167ms)
+✔ coalescing tiny network packets preserves every sample and one ordered audio clock (22.469541ms)
+✔ speech omits speaker labels while preserving dialogue, names within lines and chronological order (1.0435ms)
+✔ a shortened reply retains the actual rescue without moving later dialogue ahead of earlier dialogue (0.861458ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15916.7305

@@ -20,6 +20,6 @@ export function JourneyGuidance({ world, selected, needsDetail, learning }: { wo
     <p>Bring Milo out with you. Talk, bargain, fight, combine materials or try a distraction. Describe what you do and what you hope it achieves. There is no required phrase or single solution.</p>
     <ol><li>Tap a person or object to inspect it. Tap clear floor to walk. Both are free.</li><li>Write to Tilly, dictate into the writing box, or tap her portrait to speak.</li><li>“Try this” or sending your recording starts the attempt. Watch the room respond and the turn counter advance.</li><li>If something is unclear, Tilly asks for a detail before acting. Check what changed, then choose your next idea.</li></ol>
     <p>Materials, health and promises matter. A risky idea can fail. Carried belongings follow you; things left in a room stay there.</p>
-    {learning && <p>This practice has its own save. You can <Link href="/living-dungeon">return to your main expedition</Link> at any time.</p>}
+    {learning && <p>This practice has its own save. You can <Link href="/living-dungeon/journeys">return to your journeys</Link> at any time.</p>}
   </section>;
 }

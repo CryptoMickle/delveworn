@@ -1,0 +1,248 @@
+{
+  "method": "Five alternating before/after local validated archived replays per case. Full world, journal and grounded context equal. Synthetic English conversations, varied rolls. No provider calls, capacity claim or p95.",
+  "results": [
+    {
+      "version": 4,
+      "count": 120,
+      "before": {
+        "samples": [
+          261,
+          279,
+          296,
+          246,
+          305
+        ],
+        "medianMs": 279,
+        "maxMs": 305
+      },
+      "after": {
+        "samples": [
+          197,
+          228,
+          231,
+          150,
+          218
+        ],
+        "medianMs": 218,
+        "maxMs": 231
+      },
+      "worldMemoryContextHash": "4b302e9e1163d578e273be2308342643a517ac05684ed59ab7f2d7ef5f89568b"
+    },
+    {
+      "version": 4,
+      "count": 500,
+      "before": {
+        "samples": [
+          1859,
+          1466,
+          981,
+          854,
+          806
+        ],
+        "medianMs": 981,
+        "maxMs": 1859
+      },
+      "after": {
+        "samples": [
+          977,
+          910,
+          517,
+          563,
+          552
+        ],
+        "medianMs": 563,
+        "maxMs": 977
+      },
+      "worldMemoryContextHash": "c771dbd93e3feed39cfb30fd3344e0e1fe888c4c7606ab5725446b391ea88cb0"
+    },
+    {
+      "version": 4,
+      "count": 1000,
+      "before": {
+        "samples": [
+          1232,
+          1320,
+          1201,
+          1553,
+          1732
+        ],
+        "medianMs": 1320,
+        "maxMs": 1732
+      },
+      "after": {
+        "samples": [
+          794,
+          895,
+          823,
+          1160,
+          1025
+        ],
+        "medianMs": 895,
+        "maxMs": 1160
+      },
+      "worldMemoryContextHash": "8657680d3cb98bdd50c3271e2d336ca8a1857bb35e3bb0b5f12278884a0afbbf"
+    },
+    {
+      "version": 11,
+      "count": 120,
+      "before": {
+        "samples": [
+          340,
+          395,
+          319,
+          362,
+          371
+        ],
+        "medianMs": 362,
+        "maxMs": 395
+      },
+      "after": {
+        "samples": [
+          188,
+          216,
+          119,
+          196,
+          143
+        ],
+        "medianMs": 188,
+        "maxMs": 216
+      },
+      "worldMemoryContextHash": "f8c2515988a06fc575d0fe11af7c77690e0722edd595d6d918caafaa953a15dc"
+    },
+    {
+      "version": 11,
+      "count": 500,
+      "before": {
+        "samples": [
+          1140,
+          1042,
+          911,
+          1246,
+          1352
+        ],
+        "medianMs": 1140,
+        "maxMs": 1352
+      },
+      "after": {
+        "samples": [
+          675,
+          544,
+          632,
+          748,
+          744
+        ],
+        "medianMs": 675,
+        "maxMs": 748
+      },
+      "worldMemoryContextHash": "4ee165e669514a4a5e591bd5df8dc7b31fc5fd935fa12ab9d88b1d26522c131f"
+    },
+    {
+      "version": 11,
+      "count": 1000,
+      "before": {
+        "samples": [
+          2395,
+          2338,
+          2170,
+          2231,
+          2466
+        ],
+        "medianMs": 2338,
+        "maxMs": 2466
+      },
+      "after": {
+        "samples": [
+          1323,
+          1268,
+          1541,
+          1552,
+          1290
+        ],
+        "medianMs": 1323,
+        "maxMs": 1552
+      },
+      "worldMemoryContextHash": "bc861bee345a46b86f431d44059515a135c2f0d41b90e377bc97114c78e1ddce"
+    },
+    {
+      "version": 15,
+      "count": 120,
+      "before": {
+        "samples": [
+          601,
+          481,
+          640,
+          471,
+          442
+        ],
+        "medianMs": 481,
+        "maxMs": 640
+      },
+      "after": {
+        "samples": [
+          382,
+          318,
+          296,
+          302,
+          291
+        ],
+        "medianMs": 302,
+        "maxMs": 382
+      },
+      "worldMemoryContextHash": "2dfa2a12b38d276a952b6402748c81fc90b497c28aa2fd2fb44fcdc7d4d163b8"
+    },
+    {
+      "version": 15,
+      "count": 500,
+      "before": {
+        "samples": [
+          1709,
+          1818,
+          1853,
+          3980,
+          3958
+        ],
+        "medianMs": 1853,
+        "maxMs": 3980
+      },
+      "after": {
+        "samples": [
+          1196,
+          1288,
+          1112,
+          1370,
+          2250
+        ],
+        "medianMs": 1288,
+        "maxMs": 2250
+      },
+      "worldMemoryContextHash": "ce8ec7d34e835ab1b42e7865d262bc31d13ac419cf776d21ba15c4dd9d2e28e4"
+    },
+    {
+      "version": 15,
+      "count": 1000,
+      "before": {
+        "samples": [
+          8169,
+          8379,
+          7300,
+          5920,
+          5210
+        ],
+        "medianMs": 7300,
+        "maxMs": 8379
+      },
+      "after": {
+        "samples": [
+          6173,
+          5175,
+          4186,
+          4988,
+          3403
+        ],
+        "medianMs": 4988,
+        "maxMs": 6173
+      },
+      "worldMemoryContextHash": "5a8e315033e71bef61b700e4add6d8b7515c49415e23671dacddc4753d3dd556"
+    }
+  ]
+}

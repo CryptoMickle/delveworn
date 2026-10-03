@@ -1,0 +1,50 @@
+[
+  {
+    "index": 0,
+    "turnBefore": 26,
+    "turnAfter": 29,
+    "visible": "The lift has water power. Coil of spare cord holds the sluice open; it stays in the waterworks. Loose pump timber stays fitted to the pump.",
+    "speech": "It worked. The lift has water power. Coil of spare cord holds the sluice open; it stays in the waterworks. Loose pump timber stays fitted to the pump.",
+    "changesUnchanged": true
+  },
+  {
+    "index": 1,
+    "turnBefore": 29,
+    "turnAfter": 32,
+    "visible": "The lift has water power. Loose bracing spar holds the sluice open; it stays in the waterworks. Coil of spare cord is back in your satchel.",
+    "speech": "It worked. Coil of spare cord is back in your satchel. The lift has water power. Loose bracing spar holds the sluice open; it stays in the waterworks.",
+    "changesUnchanged": true
+  },
+  {
+    "index": 2,
+    "turnBefore": 36,
+    "turnAfter": 38,
+    "visible": "Cinder paw is in your satchel. It protects your hands at the Heart’s hot controls. The forge is repaired and cooled. Spare iron blank and Insulating cloth were used to make Cinder paw. Forge patch plate stays fitted to the forge.",
+    "speech": "It worked. The forge is repaired and cooled. Forge patch plate stays fitted to the forge. Cinder paw is in your satchel. It protects your hands at the Heart’s hot controls. Spare iron blank and Insulating cloth were used to make Cinder paw.",
+    "changesUnchanged": true
+  },
+  {
+    "index": 3,
+    "turnBefore": 38,
+    "turnAfter": 39,
+    "visible": "The forge is cracked. Forge patch plate is back in your satchel.",
+    "speech": "It worked. Forge patch plate is back in your satchel. The forge is cracked.",
+    "changesUnchanged": true
+  },
+  {
+    "index": 4,
+    "turnBefore": 41,
+    "turnAfter": 43,
+    "visible": "The machinery is stopped and can be restarted. Emergency escape routes are open.",
+    "speech": "It worked. The machinery is stopped and can be restarted. Emergency escape routes are open.",
+    "changesUnchanged": true
+  },
+  {
+    "index": 5,
+    "turnBefore": 43,
+    "turnAfter": 44,
+    "visible": "The machinery is running. Emergency escape routes are open.",
+    "speech": "It worked. The machinery is running. Emergency escape routes are open.",
+    "changesUnchanged": true
+  }
+]

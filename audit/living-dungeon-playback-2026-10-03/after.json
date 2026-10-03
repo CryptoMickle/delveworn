@@ -1,0 +1,1086 @@
+{
+  "paidCalls": 0,
+  "measurement": "Browser DOM timings with existing captured or synthetic proposals and mocked network; no human thinking or audible voice. Baseline comparison only on the same browser project. Calculated schedules are separate from browser observations.",
+  "measurements": [
+    {
+      "record": 1,
+      "reference": "captured action 1",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 11576,
+      "historicalServerTiming": "journey;dur=8131, replay;dur=1849, authorization;dur=137, context;dur=18, provider_1;dur=4346",
+      "calculatedPlaybackMs": 8603.860798512986,
+      "measuredPlaybackMs": 8729.90000000596,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0.10000000894069672
+        },
+        {
+          "stage": "response-headers",
+          "ms": 64.40000000596046
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 64.5
+        },
+        {
+          "stage": "save",
+          "ms": 1150.800000011921
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 1938.5
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 1938.5
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 10668.40000000596
+        }
+      ],
+      "observedBeats": 8,
+      "worldHash": "e4ecefb37ba87dea43653bb116690a65b52feebef152546758a618e7adaec597"
+    },
+    {
+      "record": 2,
+      "reference": "captured action 2",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 16263,
+      "historicalServerTiming": "journey;dur=14019, replay;dur=1757, authorization;dur=53, context;dur=35, provider_1;dur=4067, provider_2;dur=6168",
+      "calculatedPlaybackMs": 6475.29605327143,
+      "measuredPlaybackMs": 6585.29999999702,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 123.5
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 126
+        },
+        {
+          "stage": "save",
+          "ms": 1336.2999999970198
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 2191.8999999910593
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 2192
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 8777.199999988079
+        }
+      ],
+      "observedBeats": 7,
+      "worldHash": "d2afd2e6525fc87e5c3b017639d1a407f128325e8f9ca541b3fef7d2d0a119b3"
+    },
+    {
+      "record": 3,
+      "reference": "captured action 3",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 11751,
+      "historicalServerTiming": "journey;dur=9427, replay;dur=2158, authorization;dur=48, context;dur=28, provider_1;dur=4472",
+      "calculatedPlaybackMs": 7915.883951814884,
+      "measuredPlaybackMs": 8097.5,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0.10000000894069672
+        },
+        {
+          "stage": "response-headers",
+          "ms": 157.79999999701977
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 158.90000000596046
+        },
+        {
+          "stage": "save",
+          "ms": 1658.4000000059605
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 2795.7000000029802
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 2795.7999999970198
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 10893.20000000298
+        }
+      ],
+      "observedBeats": 12,
+      "worldHash": "4c6d1a2e27f7c6f7fbf6e6c6c86c2fab92eb53ac496db1e22d3b316b61c48347"
+    },
+    {
+      "record": 4,
+      "reference": "captured action 4",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 7220,
+      "historicalServerTiming": "journey;dur=4989, replay;dur=2299, authorization;dur=55, context;dur=11, provider_1;dur=2575",
+      "calculatedPlaybackMs": 3000,
+      "measuredPlaybackMs": 3035.8999999910593,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 154.40000000596046
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 155.5
+        },
+        {
+          "stage": "save",
+          "ms": 1689.800000011921
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 2915.6000000089407
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 2915.7000000029802
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 5951.5
+        }
+      ],
+      "observedBeats": 2,
+      "worldHash": "2de240fc7b0d92bd85357b384e441fcc1625123d7f4b67ae833bef19bc8aa7b6"
+    },
+    {
+      "record": 5,
+      "reference": "captured action 5",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 9523,
+      "historicalServerTiming": "journey;dur=7410, replay;dur=2965, authorization;dur=27, context;dur=20, provider_1;dur=2804",
+      "calculatedPlaybackMs": 3923.8550254550755,
+      "measuredPlaybackMs": 3974,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 61.30000001192093
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 61.400000005960464
+        },
+        {
+          "stage": "save",
+          "ms": 1812.5
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 3019
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 3019
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 6993
+        }
+      ],
+      "observedBeats": 4,
+      "worldHash": "091d0ed1b73bf58db99f4697eef269462e1de174bb8959306f7525903238af73"
+    },
+    {
+      "record": 6,
+      "reference": "captured action 6",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 6655,
+      "historicalServerTiming": "journey;dur=4611, replay;dur=2681, authorization;dur=30, context;dur=18, provider_1;dur=1834",
+      "calculatedPlaybackMs": 1200,
+      "measuredPlaybackMs": 1220.0999999940395,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 60.69999998807907
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 60.79999999701977
+        },
+        {
+          "stage": "save",
+          "ms": 1825.8999999910593
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 3023
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 3023
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 4243.0999999940395
+        }
+      ],
+      "observedBeats": 1,
+      "worldHash": "aa13df26ba8e90fbe1471af331510b8bdc627d9e4abed3b93bd903c8f8f810e1"
+    },
+    {
+      "record": 7,
+      "reference": "short conversation",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 7828.588387172208,
+      "measuredPlaybackMs": 7877.9000000059605,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0.10000000894069672
+        },
+        {
+          "stage": "response-headers",
+          "ms": 71.70000000298023
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 71.90000000596046
+        },
+        {
+          "stage": "save",
+          "ms": 155.29999999701977
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 253.29999999701977
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 253.29999999701977
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 8131.20000000298
+        }
+      ],
+      "observedBeats": 3,
+      "worldHash": "150e1ce829d8aa15f5b90b985727e2db095b1f41ea5f851a8fe73b28340f63ee"
+    },
+    {
+      "record": 8,
+      "reference": "item handover",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 7544.555477407897,
+      "measuredPlaybackMs": 7595.5,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 63.599999994039536
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 63.79999999701977
+        },
+        {
+          "stage": "save",
+          "ms": 190.5
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 345.3999999910593
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 345.5
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 7940.899999991059
+        }
+      ],
+      "observedBeats": 4,
+      "worldHash": "fb4555caccf9213906f65f4b0029d4881aef6eb012580c3794f577b291c452b9"
+    },
+    {
+      "record": 9,
+      "reference": "failed attempt",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 1800,
+      "measuredPlaybackMs": 1819.7999999970198,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 73.29999999701977
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 73.3999999910593
+        },
+        {
+          "stage": "save",
+          "ms": 78.79999999701977
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 127.59999999403954
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 127.59999999403954
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 1947.3999999910593
+        }
+      ],
+      "observedBeats": 1,
+      "worldHash": "37fb0595bba29153ffef173ecc730d44007055ee76f6fe674120a7e57b287dc8"
+    },
+    {
+      "record": 10,
+      "reference": "report delivery",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 3600,
+      "measuredPlaybackMs": 3629.2000000029802,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 70
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 70.79999999701977
+        },
+        {
+          "stage": "save",
+          "ms": 710.3999999910593
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 1182.8999999910593
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 1182.8999999910593
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 4812.0999999940395
+        }
+      ],
+      "observedBeats": 2,
+      "worldHash": "307b909f7eb2668092dbf907e88fde0f9a120d59650b76cdf1bb190c8a03a038"
+    },
+    {
+      "record": 11,
+      "reference": "room transition",
+      "project": "desktop-chromium",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 2931.226393623368,
+      "measuredPlaybackMs": 2957.800000011921,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 58.599999994039536
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 58.79999999701977
+        },
+        {
+          "stage": "save",
+          "ms": 375.29999999701977
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 595.8999999910593
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 595.8999999910593
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 3553.7000000029802
+        }
+      ],
+      "observedBeats": 2,
+      "worldHash": "991933db6a8839a94db701db8f0c49b67269d460298412ce47e8284ccc301896"
+    },
+    {
+      "record": 1,
+      "reference": "captured action 1",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 11576,
+      "historicalServerTiming": "journey;dur=8131, replay;dur=1849, authorization;dur=137, context;dur=18, provider_1;dur=4346",
+      "calculatedPlaybackMs": 8603.860798512986,
+      "measuredPlaybackMs": 8692,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 19
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 19
+        },
+        {
+          "stage": "save",
+          "ms": 1486
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 2520
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 2520
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 11212
+        }
+      ],
+      "observedBeats": 8,
+      "worldHash": "e4ecefb37ba87dea43653bb116690a65b52feebef152546758a618e7adaec597"
+    },
+    {
+      "record": 2,
+      "reference": "captured action 2",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 16263,
+      "historicalServerTiming": "journey;dur=14019, replay;dur=1757, authorization;dur=53, context;dur=35, provider_1;dur=4067, provider_2;dur=6168",
+      "calculatedPlaybackMs": 6475.29605327143,
+      "measuredPlaybackMs": 6561,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 77
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 77
+        },
+        {
+          "stage": "save",
+          "ms": 1690
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 2858
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 2858
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 9419
+        }
+      ],
+      "observedBeats": 7,
+      "worldHash": "d2afd2e6525fc87e5c3b017639d1a407f128325e8f9ca541b3fef7d2d0a119b3"
+    },
+    {
+      "record": 3,
+      "reference": "captured action 3",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 11751,
+      "historicalServerTiming": "journey;dur=9427, replay;dur=2158, authorization;dur=48, context;dur=28, provider_1;dur=4472",
+      "calculatedPlaybackMs": 7915.883951814884,
+      "measuredPlaybackMs": 8038,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 141
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 141
+        },
+        {
+          "stage": "save",
+          "ms": 2291
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 3880
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 3880
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 11918
+        }
+      ],
+      "observedBeats": 12,
+      "worldHash": "4c6d1a2e27f7c6f7fbf6e6c6c86c2fab92eb53ac496db1e22d3b316b61c48347"
+    },
+    {
+      "record": 4,
+      "reference": "captured action 4",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 7220,
+      "historicalServerTiming": "journey;dur=4989, replay;dur=2299, authorization;dur=55, context;dur=11, provider_1;dur=2575",
+      "calculatedPlaybackMs": 3000,
+      "measuredPlaybackMs": 3035,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 161
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 161
+        },
+        {
+          "stage": "save",
+          "ms": 2285
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 3840
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 3840
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 6875
+        }
+      ],
+      "observedBeats": 2,
+      "worldHash": "2de240fc7b0d92bd85357b384e441fcc1625123d7f4b67ae833bef19bc8aa7b6"
+    },
+    {
+      "record": 5,
+      "reference": "captured action 5",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 9523,
+      "historicalServerTiming": "journey;dur=7410, replay;dur=2965, authorization;dur=27, context;dur=20, provider_1;dur=2804",
+      "calculatedPlaybackMs": 3923.8550254550755,
+      "measuredPlaybackMs": 3979,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 11
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 11
+        },
+        {
+          "stage": "save",
+          "ms": 2505
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 4165
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 4165
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 8144
+        }
+      ],
+      "observedBeats": 4,
+      "worldHash": "091d0ed1b73bf58db99f4697eef269462e1de174bb8959306f7525903238af73"
+    },
+    {
+      "record": 6,
+      "reference": "captured action 6",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": 6655,
+      "historicalServerTiming": "journey;dur=4611, replay;dur=2681, authorization;dur=30, context;dur=18, provider_1;dur=1834",
+      "calculatedPlaybackMs": 1200,
+      "measuredPlaybackMs": 1230,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 11
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 11
+        },
+        {
+          "stage": "save",
+          "ms": 2485
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 4100
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 4100
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 5330
+        }
+      ],
+      "observedBeats": 1,
+      "worldHash": "aa13df26ba8e90fbe1471af331510b8bdc627d9e4abed3b93bd903c8f8f810e1"
+    },
+    {
+      "record": 7,
+      "reference": "short conversation",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 7828.588387172208,
+      "measuredPlaybackMs": 7870,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 38
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 38
+        },
+        {
+          "stage": "save",
+          "ms": 134
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 240
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 240
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 8110
+        }
+      ],
+      "observedBeats": 3,
+      "worldHash": "b7d8bd89c51a4afb817374097f104bc98acdf1a6a0a274e2d3e4688ea6beedac"
+    },
+    {
+      "record": 8,
+      "reference": "item handover",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 7544.555477407897,
+      "measuredPlaybackMs": 7607,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 51
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 52
+        },
+        {
+          "stage": "save",
+          "ms": 246
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 461
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 461
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 8068
+        }
+      ],
+      "observedBeats": 4,
+      "worldHash": "63be3345c43e021b824a2e4f19d12b1e289d43ebc9fa5715a55ccd2cac8148f6"
+    },
+    {
+      "record": 9,
+      "reference": "failed attempt",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 1800,
+      "measuredPlaybackMs": 1833,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 35
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 35
+        },
+        {
+          "stage": "save",
+          "ms": 42
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 99
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 99
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 1932
+        }
+      ],
+      "observedBeats": 1,
+      "worldHash": "3ac3296faccde50531a013343279562a895753264fa292ddf13ff4d01c6f2231"
+    },
+    {
+      "record": 10,
+      "reference": "report delivery",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 3600,
+      "measuredPlaybackMs": 3637,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 34
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 35
+        },
+        {
+          "stage": "save",
+          "ms": 964
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 1619
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 1619
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 5256
+        }
+      ],
+      "observedBeats": 2,
+      "worldHash": "9f03db0109a1df8088c3c98c4e9f08c67d929da14f86476add128a98bf9a7070"
+    },
+    {
+      "record": 11,
+      "reference": "room transition",
+      "project": "small-iphone-webkit",
+      "phase": "after",
+      "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+      "historicalRequestMs": null,
+      "historicalServerTiming": null,
+      "calculatedPlaybackMs": 2931.226393623368,
+      "measuredPlaybackMs": 2997,
+      "events": [
+        {
+          "stage": "send",
+          "ms": 0
+        },
+        {
+          "stage": "response-headers",
+          "ms": 9
+        },
+        {
+          "stage": "response-parsed",
+          "ms": 9
+        },
+        {
+          "stage": "save",
+          "ms": 358
+        },
+        {
+          "stage": "first-room-frame",
+          "ms": 591
+        },
+        {
+          "stage": "next-input-available",
+          "ms": 591
+        },
+        {
+          "stage": "playback-finished",
+          "ms": 3588
+        }
+      ],
+      "observedBeats": 2,
+      "worldHash": "d8a78f3bca370c0ec2553d8fc77b9b4e287e67c6757ebf1036d64a9791389804"
+    }
+  ],
+  "comparisons": [
+    {
+      "record": 1,
+      "project": "desktop-chromium",
+      "calculatedBeforeMs": 12643.860798512986,
+      "calculatedAfterMs": 8603.860798512986,
+      "calculatedReductionPercent": 31.952265723102037,
+      "measuredBeforeMs": 12747.89999999106,
+      "measuredAfterMs": 8729.90000000596,
+      "measuredReductionPercent": 31.518916841110432,
+      "sameWorld": true
+    },
+    {
+      "record": 2,
+      "project": "desktop-chromium",
+      "calculatedBeforeMs": 9815.29605327143,
+      "calculatedAfterMs": 6475.29605327143,
+      "calculatedReductionPercent": 34.02852019819393,
+      "measuredBeforeMs": 9914.70000000298,
+      "measuredAfterMs": 6585.29999999702,
+      "measuredReductionPercent": 33.58044116317145,
+      "sameWorld": true
+    },
+    {
+      "record": 3,
+      "project": "desktop-chromium",
+      "calculatedBeforeMs": 13835.883951814883,
+      "calculatedAfterMs": 7915.883951814884,
+      "calculatedReductionPercent": 42.78729151398715,
+      "measuredBeforeMs": 15709.10000000894,
+      "measuredAfterMs": 8097.5,
+      "measuredReductionPercent": 48.453444182063954,
+      "sameWorld": true
+    },
+    {
+      "record": 4,
+      "project": "desktop-chromium",
+      "calculatedBeforeMs": 3600,
+      "calculatedAfterMs": 3000,
+      "calculatedReductionPercent": 16.666666666666664,
+      "measuredBeforeMs": 3629.0999999940395,
+      "measuredAfterMs": 3035.8999999910593,
+      "measuredReductionPercent": 16.345650436856374,
+      "sameWorld": true
+    },
+    {
+      "record": 5,
+      "project": "desktop-chromium",
+      "calculatedBeforeMs": 5363.8550254550755,
+      "calculatedAfterMs": 3923.8550254550755,
+      "calculatedReductionPercent": 26.84636316914305,
+      "measuredBeforeMs": 5414,
+      "measuredAfterMs": 3974,
+      "measuredReductionPercent": 26.59770964166974,
+      "sameWorld": true
+    },
+    {
+      "record": 6,
+      "project": "desktop-chromium",
+      "calculatedBeforeMs": 1800,
+      "calculatedAfterMs": 1200,
+      "calculatedReductionPercent": 33.333333333333336,
+      "measuredBeforeMs": 1818.199999988079,
+      "measuredAfterMs": 1220.0999999940395,
+      "measuredReductionPercent": 32.895171048177374,
+      "sameWorld": true
+    },
+    {
+      "record": 1,
+      "project": "small-iphone-webkit",
+      "calculatedBeforeMs": 12643.860798512986,
+      "calculatedAfterMs": 8603.860798512986,
+      "calculatedReductionPercent": 31.952265723102037,
+      "measuredBeforeMs": null,
+      "measuredAfterMs": 8692,
+      "measuredReductionPercent": null,
+      "sameWorld": true
+    },
+    {
+      "record": 2,
+      "project": "small-iphone-webkit",
+      "calculatedBeforeMs": 9815.29605327143,
+      "calculatedAfterMs": 6475.29605327143,
+      "calculatedReductionPercent": 34.02852019819393,
+      "measuredBeforeMs": null,
+      "measuredAfterMs": 6561,
+      "measuredReductionPercent": null,
+      "sameWorld": true
+    },
+    {
+      "record": 3,
+      "project": "small-iphone-webkit",
+      "calculatedBeforeMs": 13835.883951814883,
+      "calculatedAfterMs": 7915.883951814884,
+      "calculatedReductionPercent": 42.78729151398715,
+      "measuredBeforeMs": null,
+      "measuredAfterMs": 8038,
+      "measuredReductionPercent": null,
+      "sameWorld": true
+    },
+    {
+      "record": 4,
+      "project": "small-iphone-webkit",
+      "calculatedBeforeMs": 3600,
+      "calculatedAfterMs": 3000,
+      "calculatedReductionPercent": 16.666666666666664,
+      "measuredBeforeMs": null,
+      "measuredAfterMs": 3035,
+      "measuredReductionPercent": null,
+      "sameWorld": true
+    },
+    {
+      "record": 5,
+      "project": "small-iphone-webkit",
+      "calculatedBeforeMs": 5363.8550254550755,
+      "calculatedAfterMs": 3923.8550254550755,
+      "calculatedReductionPercent": 26.84636316914305,
+      "measuredBeforeMs": null,
+      "measuredAfterMs": 3979,
+      "measuredReductionPercent": null,
+      "sameWorld": true
+    },
+    {
+      "record": 6,
+      "project": "small-iphone-webkit",
+      "calculatedBeforeMs": 1800,
+      "calculatedAfterMs": 1200,
+      "calculatedReductionPercent": 33.333333333333336,
+      "measuredBeforeMs": null,
+      "measuredAfterMs": 1230,
+      "measuredReductionPercent": null,
+      "sameWorld": true
+    }
+  ]
+}

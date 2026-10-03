@@ -8,22 +8,24 @@ const keys={main:SAVE_KEY,expanded:EXPEDITION_SAVE_KEY,practice:GUIDE_SAVE_KEY,s
 async function seed(page:Page,values:Record<string,string>){await page.addInitScript(({values})=>{if(!sessionStorage.getItem("ending-seeded")){for(const [key,value] of Object.entries(values))localStorage.setItem(key,value);sessionStorage.setItem("ending-seeded","yes");}},{values});}
 async function home(page:Page){await page.goto("/");await page.getByRole("button",{name:"The Living Dungeon · Experimental",exact:true}).click();}
 const storage=(page:Page)=>page.evaluate(keys=>Object.fromEntries(Object.values(keys).map(k=>[k,localStorage.getItem(k)])),keys);
-for(const slot of ["new","earlier","expanded","both"] as const)test(`home enters ${slot} journey directly and preserves every slot`,async({page},info)=>{
+for(const slot of ["new","earlier","expanded","both"] as const)test(`home opens the ${slot} journey entry and preserves every slot`,async({page},info)=>{
  const values:Record<string,string>={[keys.practice]:"practice-protected",[keys.side]:"side-protected"};
  if(slot==="earlier"||slot==="both")values[keys.main]=JSON.stringify(newLivingSave());
  if(slot==="expanded"||slot==="both")values[keys.expanded]=JSON.stringify(newExpandedSave());
  await seed(page,values);await home(page);
- const label=slot==="new"?"Start your journey":slot==="earlier"?"Continue saved journey":"Continue expanded journey";
+ const label=slot==="new"?"Start your journey":slot==="earlier"?"Open saved four-room journey":"Open saved alcove journey";
  await expect(page.getByRole("button",{name:label,exact:true})).toBeVisible();const before=await storage(page);
  if(slot==="both")await expect(page.getByRole("link",{name:"Continue earlier journey →",exact:true})).toHaveAttribute("href","/living-dungeon");
  if(slot==="new"||slot==="both"){await page.getByRole("button",{name:label,exact:true}).scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath(`entry-${slot}.png`),fullPage:true});}
- await page.getByRole("button",{name:label,exact:true}).click();await expect(page).toHaveURL(slot==="earlier"?/\/living-dungeon$/:slot==="new"?/\/living-dungeon\/heart$/:/\/living-dungeon\/adventure$/);
+ await page.getByRole("button",{name:label,exact:true}).click();
+ if(slot==="new"){await expect(page).toHaveURL(/\/living-dungeon\/journeys$/);expect(await storage(page)).toEqual(before);await page.getByRole("link",{name:"Start your journey",exact:true}).click();}
+ await expect(page).toHaveURL(slot==="earlier"?/\/living-dungeon$/:slot==="new"?/\/living-dungeon\/heart$/:/\/living-dungeon\/adventure$/);
  await expect(page.getByLabel("The room as it is now")).toBeVisible();expect(await storage(page)).toEqual(before);
 });
 test("entry updates for another tab and preserves an unreadable saved journey",async({page})=>{
  await home(page);await expect(page.getByRole("button",{name:"Start your journey",exact:true})).toBeVisible();
  await page.evaluate(k=>{localStorage.setItem(k,"cannot-parse-this-save");window.dispatchEvent(new StorageEvent("storage",{key:k}));},SAVE_KEY);
- await page.getByRole("button",{name:"Continue saved journey",exact:true}).click();await expect(page).toHaveURL(/\/living-dungeon$/);
+ await page.getByRole("button",{name:"Open saved four-room journey",exact:true}).click();await expect(page).toHaveURL(/\/living-dungeon$/);
  await expect(page.getByText(/saved data could not be read/).first()).toBeVisible();expect((await storage(page))[SAVE_KEY]).toBe("cannot-parse-this-save");
 });
 test("blocked storage offers a choice instead of silently starting over",async({page})=>{

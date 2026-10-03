@@ -62,7 +62,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
   } : mode === "living-dungeon" ? {
     eyebrow: "THE LIVING DUNGEON · EXPERIMENTAL",
     title: "Your idea. A dungeon that answers.",
-    intro: "Tell Tilly what you want to try. Talk your way past a guard, build with what you find and bring Milo home. Your choices follow you from Gary’s watch room to Echo.",
+    intro: "Tell Tilly what you want to try. Talk your way past a guard, build with what you find and bring Milo home. Your choices follow you from one room to the next.",
     points: ["Write or speak your own attempt. Sending starts the action; Tilly asks if she needs a detail. Watch the result in the room.", "Carry your constructions, keep or break your promises, and decide what the dungeon learns about you."],
     facts: ["Your own solutions", "Tilly remembers", "No wallet"],
     resume: livingEntry.note,

@@ -222,7 +222,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
       {materials.floor.map(t => renderProp(t))}
       {soundPoint && <div className={styles.soundMark} style={{ left: `${soundPoint.left}%`, top: `${soundPoint.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`Last sound: ${sound?.name ?? "a moved or used-up object"}`}>◎</div>}
       {conditions.fires.filter(id=>!isWallTorch(id)).map(id => { const t = things.find(t => t.id === id)!; const spot = layout.pointFor(t.id); return <div key={id} className={styles.fireMark} style={{ left: `${spot.left}%`, top: `${spot.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`${characterName(t)}: burning`}><span />{characterName(t)}</div>; })}
-      {playback.beat && <RoomMoment key={playback.key} beat={playback.beat} world={world} />}
+      {playback.beat && <RoomMoment key={playback.key} beat={playback.beat} world={world} speed={playback.speed} paused={playback.paused} preparing={playback.preparing} />}
       {choice && <SceneInspectionChoice key={choice.key} things={choice.ids.flatMap(id=>things.find(t=>t.id===id)??[])} onDismiss={dismissInspectionChoice} onSelect={id=>{setInspectionChoice(null);onSelect(id);}} />}
     </div>
     </div>

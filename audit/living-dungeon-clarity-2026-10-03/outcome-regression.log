@@ -1,0 +1,40 @@
+✔ build and place a screen from a single request in room 1, without guessing a future ID (5419.937292ms)
+✔ build, place and trigger one physical lure in room 1 (524.488792ms)
+✔ build and place a screen from a single request in room 3, without guessing a future ID (19843.162667ms)
+✔ build, place and trigger one physical lure in room 3 (1231.806458ms)
+✔ a failed placement preserves the completed construction and spends only attempted turns (2800.850334ms)
+✔ a failed trigger leaves the lure on its floor spot and never speaks unperformed dialogue (4447.129792ms)
+✔ a failed first craft leaves only gathered inputs, with no invented result (843.971ms)
+✔ references count crafts, support real construction as an input, and cannot resurrect consumed results (760.9005ms)
+✔ invalid, forward, self and cross-request references fail without changing the room (459.565625ms)
+✔ preflight rejects impossible later steps, counterfeit functions, occupied parts, and standalone-only actions (922.534167ms)
+✔ new constructions stay in their actual room on travel and return (9153.056917ms)
+✔ AI accepts a grounded construction sequence (1050.21575ms)
+✔ AI accepts a grounded construction sequence after rejecting a future reference (1224.986708ms)
+✔ six real creative requests replay without paid calls, invented stock or renamed equipment (54833.481292ms)
+✔ v9 agreement history stays exact: stores (634.058917ms)
+✔ v9 agreement history stays exact: active-loan (634.305875ms)
+✔ v9 agreement history stays exact: returned-loan (446.855958ms)
+✔ v9 agreement history stays exact: reborrowed (379.151458ms)
+✔ v9 agreement history stays exact: words-only-no-gift (503.903709ms)
+✔ v9 agreement history stays exact: repaired (544.171417ms)
+✔ loan becomes a real gift, survives movement and reload, and leaves no return debt at escape (15446.840417ms)
+✔ return then reborrow stays a loan; gifting after a completed return preserves that kept history (621.370292ms)
+✔ release ends exactly the named obligation without gifting property, granting help or restoring trust (482.401542ms)
+✔ failed negotiations leave both debt and ownership unchanged and spend one turn (1189.962708ms)
+✔ old breaches remain evidence even when a later active debt is released (3043.116209ms)
+✔ speech, preferences and a transfer alone never establish a gift or forgiveness (428.085292ms)
+✔ ownership, current creditor and free consent are validated rather than inferred from claims (558.288042ms)
+✔ a gift in Kevin's hands uses the actual handover route and a visible receipt (411.078291ms)
+✔ Gary's formal key loan can be released by a gift without forgiving unrelated terms (560.253083ms)
+✔ gifts and releases survive packed journals without changing the earlier world (2289.121875ms)
+✔ AI receives explicit ownership and active obligations and can return a checked gift action (412.782042ms)
+✔ releasing one promise does not require the NPC to pretend all other obligations ended (399.03075ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55709.719875

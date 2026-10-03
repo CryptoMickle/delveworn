@@ -421,8 +421,10 @@ export function counterPenalty(world: World, p: Proposal): number {
 export function chance(world: World, p: Proposal): number {
   return p.risk === "safe" ? 100 : Math.min(95, Math.max(25, (p.risk === "uncertain" ? 80 : 55) - world.alert * 5 + preparation(world, p).bonus + (world.living?.opening ? 10 : 0) - counterPenalty(world, p)));
 }
-function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: Point) {
-  const result: { world: World; changes: string[] } & PhysicalPhases = success ? applyEffects(world, p, requestedPlayer) : { world: clone(world), changes: [world.living ? "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain." : "The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
+// A successful step may reuse only the effects computed by its immediately
+// preceding validation in this call. No client snapshots or cross-turn cache.
+function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: Point, prepared?: ReturnType<typeof applyEffects>) {
+  const result: { world: World; changes: string[] } & PhysicalPhases = success ? prepared ?? applyEffects(world, p, requestedPlayer) : { world: clone(world), changes: [world.living ? "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain." : "The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
   if (!success) {
     if (contactRules(world)) {
       result.approaches = []; if (materialRules(world)) result.preparations = [];
@@ -814,9 +816,9 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
     const changes=[...prepared.changes],segments=[...(prepared.segments??[])];
     if(success&&!journeyLost(next)&&!next.won) {
       try {
-        applyEffects(next,departure.travel);
+        const effects=applyEffects(next,departure.travel);
         validateDepartureReach(next,departure.travel);
-        const prior=next,result=outcome(prior,departure.travel,true);
+        const prior=next,result=outcome(prior,departure.travel,true,undefined,effects);
         next=result.world;changes.push(...result.changes);segments.push({before:prior,proposal:departure.travel,result:{...result,success:true}});
       } catch(error) {success=false;changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the passage is blocked"}`);}
     } else success=false;
@@ -843,9 +845,10 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
     const e=effects[0], t=next.things.find(t=>t.id===e.target);
     if(!(currentRules(next) && physicalRisk(next,effects)!=="safe") && (i>0 || !p.agreements.length && p.garyDecision==="none")&&!effects.some(x=>["strike","disarm","throw","climb","trigger","promise"].includes(x.kind)) && (effects.every(x=>x.kind==="say")||e.kind==="move"&&t?.kind==="object"&&(["player","milo","table","entry","gate"].includes(t.place)||next.things.find(n=>n.id===t.place)?.tags.includes("friendly")||t.id==="key"&&next.garyPermission)||e.kind==="unshackle"&&e.materials[0]==="key"||e.kind==="tag"&&e.target==="milo"&&e.tag==="bound"&&!e.enabled||e.kind==="tag"&&e.target===roomDefinition(next.room).door&&e.tag==="open"&&e.enabled&&(!watcher(next)||watcher(next)!.tags.some(t=>["friendly","bound","distracted"].includes(t))||next.room===0&&next.garyPermission)))risk="safe";
     const unit:Proposal={...p,risk,effects,agreements:i===0?p.agreements:[],garyDecision:i===0?p.garyDecision:"none"};
-    try { applyEffects(next,unit,requestedPlayer); } catch(error) { changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the room has changed"}`);all=false;break; }
+    let prepared: ReturnType<typeof applyEffects>;
+    try { prepared=applyEffects(next,unit,requestedPlayer); } catch(error) { changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the room has changed"}`);all=false;break; }
     const draw=roll===0?0:roll===99?99:(roll+i*37)%100,success=draw<chance(next,unit);
-    const prior=next,r=outcome(prior,unit,success,requestedPlayer);segments.push({before:prior,proposal:unit,result:{...r,success}});next=r.world;changes.push(...r.changes);
+    const prior=next,r=outcome(prior,unit,success,requestedPlayer,success?prepared:undefined);segments.push({before:prior,proposal:unit,result:{...r,success}});next=r.world;changes.push(...r.changes);
     if(!success){
       if (linked && rawEffects.some(e => [e.target,...e.materials].some(id => id.startsWith("$")))) {
         const item = next.things.find(t => t.id === effects[0].target);

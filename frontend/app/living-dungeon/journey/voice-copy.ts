@@ -1,4 +1,5 @@
 import { checkProposal, type Proposal, type World } from "./engine";
+import {finalOutcomeFacts} from "./outcome-facts";
 
 const short = (value: string, limit: number) => value.length <= limit ? value : `${value.slice(0, limit - 1).replace(/\s+\S*$/, "")}…`;
 /** Only unresolved requests need an intermediate spoken answer. */
@@ -18,7 +19,10 @@ function naturalOutcome(line: string): string {
     .replace(/(Your health|Health): \d+ → (\d+)\/(\d+)\./g, "$1 is now $2 out of $3.")
     .replace(/: (now|no longer) (\w+)\.$/, " is $1 $2.");
 }
-export function spokenOutcome(changes: string[]): string {
+export function spokenOutcome(changes: string[], world?: World | null): string {
+  const final=world ? finalOutcomeFacts(world,changes) : null;
+  const priorities=new Map(final?.facts.map(fact=>[fact.text,fact.priority]) ?? []);
+  changes=final?.changes ?? changes;
   // Never hide a lost journey behind a successful individual action.
   const ended = changes.find(line => /^(You fall\.|Milo has fallen\.)/.test(line));
   if (ended) return short(ended, 280);
@@ -29,6 +33,7 @@ export function spokenOutcome(changes: string[]): string {
   const priority = (line: string) => /later steps did not run|remaining plan stops/.test(line) ? 110 : /The plan was interrupted|This step fails/.test(line) ? 100 : /^You: “/.test(line) ? -20 : /: “/.test(line) ? 10
     : /no longer bound|Milo is free/.test(line) ? 100
     : /hits back|health|defeated|yields/i.test(line) ? 95
+    : priorities.has(line) ? priorities.get(line)!
     : /→ your satchel|→ player/.test(line) ? 90
     : /now open|shuts |Report stopped|Echo received|queues a report|is now on the floor|sounds remotely|investigates the actual sound/.test(line) ? 85
     : /Promise broken|withdraws/.test(line) ? 80

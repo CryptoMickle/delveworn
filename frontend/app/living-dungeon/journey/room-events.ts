@@ -15,6 +15,8 @@ export type RoomBeat = {
   target: string; name: string; text: string; point: Point; from?: Point; item?: Thing;
   route?: Point[]; frame?: World; face?: Record<string, Point>;
   condition?: { tag: Tag; enabled: boolean };
+  /** Presentation only: an ingredient pickup on the way to the real action. */
+  preparation?: boolean;
 };
 export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[]; interruption?: string; positions?: Record<string, Point> };
 export function roomTurn(before: World, proposal: Proposal, outcome: { world: World; changes: string[]; success: boolean }): RoomTurn {
@@ -102,4 +104,21 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
   if (!beats.length) add("notice", "player", outcome.changes[0] ?? "One turn passes.");
   return { id: `${after.runId}:${after.turn}`, room: after.room, turn: after.turn, beats };
 }
-export const beatDuration = (beat: RoomBeat) => beat.route ? walkDuration(beat.route)+160 : (beat.kind === "speech" || beat.kind === "interrupted") ? Math.min(9000, Math.max(3500, beat.text.length * 38)) : 1800;
+/** Keep every physical route and consequential frame. Only their dwell changes. */
+export function beatDuration(beat: RoomBeat): number {
+  if (beat.route) return walkDuration(beat.route) + 40;
+  if (beat.kind === "speech" || beat.kind === "interrupted") return Math.min(9000, Math.max(3500, beat.text.length * 38));
+  if (beat.preparation) return 500;
+  if (["transfer", "open", "closed"].includes(beat.kind)) return 1200;
+  return 1800;
+}
+
+/** Adjacent pickups and their walks are one preparation, without losing frames. */
+export function preparationGroup(beats: RoomBeat[], index: number): boolean {
+  const routine = (beat: RoomBeat) => !!beat.preparation || beat.kind === "approach" && beat.target === "player";
+  if (!beats[index] || !routine(beats[index])) return false;
+  let first = index, last = index;
+  while (first > 0 && routine(beats[first - 1])) first--;
+  while (last + 1 < beats.length && routine(beats[last + 1])) last++;
+  return beats.slice(first, last + 1).some(beat => beat.preparation);
+}

@@ -130,7 +130,7 @@ export default function FreeplayClient() {
   function restart() { stop(""); if (persist(newSave())) { setReview(null); setWords(""); setResult([]); setSelected(null); setConfirmReset(false); } }
   if (!world) return <main className={styles.page}><p>Opening your separate practice…</p></main>;
   return <main className={styles.page}>
-    <nav className={styles.nav}><Link href="/living-dungeon">← The Living Dungeon</Link><span>FREE PLAY · FIRST ROOM</span><Link href="/living-dungeon/expedition">Six-room expedition</Link></nav>
+    <nav className={styles.nav}><Link href="/living-dungeon/journeys">← The Living Dungeon</Link><span>FREE PLAY · FIRST ROOM</span><Link href="/living-dungeon/expedition">Six-room expedition</Link></nav>
     <header className={styles.header}><div><p className={styles.eyebrow}>ANOTHER WAY THROUGH</p><h1>Your idea. Their reaction.</h1><p>{world.won ? "Milo is free. Your choices made the opening." : world.things.find(t => t.id === "milo")?.tags.includes("bound") ? "Milo needs a way out. Tell Tilly what you want to try." : "Milo is free of his chain. Now find your way out together."}</p></div><Image src={ROOK_PORTRAIT} alt="Tilly, your fairy companion" width={92} height={92} /></header>
     <p className={styles.intro}>Talk, bargain, bluff, build, or use something in an unexpected way. Tilly weighs your idea against what is here. You decide whether to take the chance.</p>
     {storageNotice && <p role="status" className={styles.notice}>{storageNotice}</p>}

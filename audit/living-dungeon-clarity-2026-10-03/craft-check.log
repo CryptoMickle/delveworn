@@ -1,0 +1,21 @@
+✔ build and place a screen from a single request in room 1, without guessing a future ID (4503.169792ms)
+✔ build, place and trigger one physical lure in room 1 (452.310542ms)
+✔ build and place a screen from a single request in room 3, without guessing a future ID (17960.331791ms)
+✔ build, place and trigger one physical lure in room 3 (1191.48075ms)
+✔ a failed placement preserves the completed construction and spends only attempted turns (2555.508875ms)
+✔ a failed trigger leaves the lure on its floor spot and never speaks unperformed dialogue (4966.361416ms)
+✔ a failed first craft leaves only gathered inputs, with no invented result (899.708583ms)
+✔ references count crafts, support real construction as an input, and cannot resurrect consumed results (892.659791ms)
+✔ invalid, forward, self and cross-request references fail without changing the room (507.571416ms)
+✔ preflight rejects impossible later steps, counterfeit functions, occupied parts, and standalone-only actions (927.5395ms)
+✔ new constructions stay in their actual room on travel and return (12401.295166ms)
+✔ AI accepts a grounded construction sequence (1452.349167ms)
+✔ AI accepts a grounded construction sequence after rejecting a future reference (1931.869875ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51380.006791
