@@ -4,15 +4,59 @@ import { hasLockedChain } from "./restraint-description";
 
 /** A new action records the chosen method. Historical tag releases keep their
  * original replay semantics; they must not start selecting different tools. */
-export function unshackleTool(w: World, e: Effect): Thing {
+export const EQUIPPED_SWORD = "equipped-sword";
+const SWORD_NAME = "your equipped sword";
+
+/** An equipment reference is not an inventory object or a crafting component. */
+export function equippedSwordAvailable(w: World): boolean {
+  const player = w.things.find(t => t.id === "player" && (t.room === w.room || t.room === "party"));
+  return !!w.opening && !!player && !player.tags.includes("bound")
+    && (w.combat?.health.player ?? 24) > 0 && !w.combat?.disarmed.includes("player");
+}
+export function chainToolName(w: World, id: string): string | undefined {
+  return w.opening && id === EQUIPPED_SWORD ? SWORD_NAME : w.things.find(t => t.id === id)?.name;
+}
+const openingPlankLever = (w: World, tool: Thing) => !!w.opening && tool.id === "planks" && tool.tags.includes("wooden");
+
+export function openingChainContext(w: World) {
+  if (!w.opening) return undefined;
+  const planks = w.things.find(t => t.id === "planks" && (t.room === w.room || t.room === "party"));
+  return {
+    action: "unshackle", target: "milo", risk: "bold",
+    equippedSword: { id: EQUIPPED_SWORD, name: SWORD_NAME, available: equippedSwordAvailable(w), inventoryObject: false },
+    loosePlanks: { id: "planks", available: !!planks && openingPlankLever(w, planks) && looseMaterial(w, planks) && planks.tags.includes("portable"), failure: "The boards splinter and become broken; the chain stays locked." },
+    method: "Use exactly the chosen reference in materials. Approach to Milo is included. The sword stays equipped; never collect, consume, craft or duplicate it. Force can fail, spending a turn and raising suspicion. Never substitute the key."
+  };
+}
+
+export function openingUnshackleFailureText(w: World, e: Effect): string | undefined {
+  if (!w.opening || e.kind !== "unshackle") return undefined;
+  if (e.materials[0] === EQUIPPED_SWORD) return "Your equipped sword slips against the iron. Milo’s chain stays locked; you keep the sword equipped.";
+  if (e.materials[0] === "planks") return "Loose planks splinter under the strain and become broken. Milo’s chain stays locked.";
+}
+export function afterUnshackleFailure(w: World, e: Effect, changes: string[]) {
+  const text = openingUnshackleFailureText(w, e);
+  if (!text) return;
+  if (e.materials[0] === "planks") {
+    const planks = w.things.find(t => t.id === "planks")!;
+    if (!planks.tags.includes("broken")) planks.tags.push("broken");
+  }
+  changes.push(text);
+}
+
+export function unshackleTool(w: World, e: Effect): Pick<Thing, "id" | "name"> {
   if ((w.living?.rules ?? 0) < 7) throw new Error("Choose a current expedition to use a specific tool on the chain.");
   const local = w.things.filter(t => t.room === w.room || t.room === "party");
   const captive = local.find(t => t.id === e.target);
   if (!captive || !hasLockedChain(w, captive)) throw new Error("This action opens Milo's locked chain. Untie an actual rope binding by detaching its material instead.");
   if (e.materials.length !== 1) throw new Error("Choose the exact key or tool to use on Milo's chain.");
+  if (w.opening && e.materials[0] === EQUIPPED_SWORD) {
+    if (!equippedSwordAvailable(w)) throw new Error("Your equipped sword is unavailable while you are disarmed, bound or defeated.");
+    return { id: EQUIPPED_SWORD, name: SWORD_NAME };
+  }
   const tool = local.find(t => t.id === e.materials[0]);
   if (!tool || !looseMaterial(w, tool) || !tool.tags.includes("portable")) throw new Error("The chosen key or tool must be intact, loose and available here. Obtain or detach it first.");
-  if (tool.id !== "key" && !(tool.tags.includes("metal") && tool.tags.includes("tool")) && !w.living?.functions[tool.id]?.includes("lever")) throw new Error(`${tool.name} cannot open the iron chain as it is. Use the Iron key or a suitable metal tool or constructed lever.`);
+  if (tool.id !== "key" && !(tool.tags.includes("metal") && tool.tags.includes("tool")) && !w.living?.functions[tool.id]?.includes("lever") && !openingPlankLever(w, tool)) throw new Error(`${tool.name} cannot open the iron chain as it is. Use the Iron key or a suitable metal tool or constructed lever.`);
   return tool;
 }
 
@@ -23,7 +67,7 @@ export function applyUnshackle(w: World, e: Effect, changes: string[]): boolean 
   captive.tags = captive.tags.filter(tag => tag !== "bound");
   changes.push(tool.id === "key"
     ? `You unlock Milo's shackle with ${tool.name}. Milo is free; you keep the key.`
-    : `You force Milo's iron chain open with ${tool.name}. Milo is free; you keep the tool.`);
+    : `You force Milo's iron chain open with ${tool.name}. Milo is free; ${tool.id === EQUIPPED_SWORD ? "the sword stays equipped" : "you keep the tool"}.`);
   return true;
 }
 

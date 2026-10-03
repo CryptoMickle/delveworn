@@ -2,7 +2,7 @@ import { finishOpeningRequest, seedOpening, openingContext, openingItemPermissio
 import { hasLegacyWait, adoptLegacyWait, travelsAlone, miloIsPresent, syncWaitingMilo, waitingMessage, type MiloWaiting } from "./milo-wait";
 import { applyMiloHome, miloHomeContext, miloIsHere, type MiloHome } from "./milo-home";
 import { characterName } from "../character-identity";
-import { operationTag, validateOperation, applyOperation, operationContext } from "./npc-operation";
+import { operationTag, validateOperation, applyOperation, operationContext, operationSequence } from "./npc-operation";
 import { departureParts, validateDepartureReach } from "./departure";
 import { advanceBurns, extinguishPerson, landThrow, fireThrow } from "./projectiles";
 import { isConstruction } from "./construction";
@@ -23,7 +23,7 @@ import type { RoomBeat } from "./room-events";
 import { contactRules, prepareContact, contactContext, CONTACT_GESTURES, type ContactMotion } from "./physical-contact";
 import { materialRules, prepareMaterials, completeMaterials, collectDetached, type MaterialStep } from "./material-reach";
 import { applyChosenRepair, chosenRepairInputs } from "./chosen-repair";
-import { applyUnshackle, unshackleTool } from "./unshackle";
+import { applyUnshackle, unshackleTool, afterUnshackleFailure } from "./unshackle";
 import { currentRules, personalMaterial, physicalRisk, characterCapabilities, investigateSound, looseMaterial } from "./world-rules";
 import { expandArchive, type JournalArchive } from "./save-archive";
 import { maintainLivingLinks, releaseLivingMaterial, adoptCurrentRules, beginLiving, validateLivingEffect, applyLivingEffect, afterLivingEffect, livingAfterTurn, screened, livingContext, type LivingState } from "./living-world";
@@ -438,6 +438,7 @@ function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: 
     for (const e of p.effects.filter(e=>e.kind === "throw")) { followPromises(result.world,e,result.changes); landThrow(result.world,e,false,result.changes); }
     afterDeepFailure(result.world,p,result.changes);
     afterHeartFailure(result.world,p,result.changes);
+    for (const e of p.effects) afterUnshackleFailure(result.world,e,result.changes);
     // Attempting violence breaks a promise to spare someone even when it misses.
     for (const e of p.effects.filter(isAttack)) afterLivingEffect(world, result.world, e, result.changes);
   }
@@ -505,8 +506,8 @@ export function checkProposal(world: World, p: Proposal): { ok: boolean; reason:
       if(!preview.success)throw new Error(preview.changes.at(-1)?.replace(/^The remaining plan stops: /,"")||"The passage is blocked.");
       return {ok:true,reason:"",changes:preview.changes,failureChanges:finishOpeningRequest(world,p,resolveLivingSequence(world,p,99)).changes,chance:ready.chance};
     }
-    if (hasCraftReferences(p)) {
-      validateCraftReferences(world, p);
+    if (hasCraftReferences(p) || operationSequence(world,p)) {
+      if (hasCraftReferences(p)) validateCraftReferences(world, p);
       validateCombat(world, p);
       // Follow the same per-turn state changes as execution. A bulk preview has
       // neither the later created IDs nor intervening room reactions.
@@ -835,14 +836,15 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
   const notesOnly=p.effects.every(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect");
   if(notesOnly){const r=applyEffects(world,p);return {...r,success:true};}
   const units: Effect[][]=[];
-  const ordered=p.effects.some(e=>e.kind==="help"&&e.name==="home") ? p.effects : [...p.effects.filter(e=>e.kind!=="say"),...p.effects.filter(e=>e.kind==="say")];
-  for(const e of ordered){if(e.kind==="say"&&units.at(-1)?.every(x=>x.kind==="say"))units.at(-1)!.push(e);else units.push([e]);}
+  const sequencedOperation=operationSequence(world,p);
+  const ordered=sequencedOperation||p.effects.some(e=>e.kind==="help"&&e.name==="home") ? p.effects : [...p.effects.filter(e=>e.kind!=="say"),...p.effects.filter(e=>e.kind==="say")];
+  for(const e of ordered){if(e.kind==="say"&&(units.at(-1)?.every(x=>x.kind==="say")||sequencedOperation&&units.at(-1)?.some(x=>x.kind==="operate")))units.at(-1)!.push(e);else units.push([e]);}
   // Combat dialogue and the maneuver belong to the same exchange.
   const linked = hasCraftReferences(p), crafted: string[] = [];
   // Incidental gathering/building must not redefine "between me and the guard".
   // An explicit move by the player establishes a new anchor for later steps.
   let requestedPlayer = linked ? roomLayout(world).pointFor("player") : undefined;
-  if(p.effects.some(e=>["strike","disarm","defend","retreat","throw","rearm","operate"].includes(e.kind)))units.splice(0,units.length,p.effects);
+  if(!sequencedOperation&&p.effects.some(e=>["strike","disarm","defend","retreat","throw","rearm","operate"].includes(e.kind)))units.splice(0,units.length,p.effects);
   let next=clone(world), all=true;const changes:string[]=[],segments:NonNullable<Resolution["segments"]>=[];
   for(const [i,rawEffects] of units.entries()) {
     let effects = rawEffects;
@@ -852,6 +854,12 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
     const e=effects[0], t=next.things.find(t=>t.id===e.target);
     if(!(e.kind==="move" && t && openingTakeRisk(next,t,e.place) && openingTakeRisk(next,t,e.place)!=="safe") && !(currentRules(next) && physicalRisk(next,effects)!=="safe") && (i>0 || !p.agreements.length && p.garyDecision==="none")&&!effects.some(x=>["strike","disarm","throw","climb","trigger","promise"].includes(x.kind)) && (effects.every(x=>x.kind==="say")||e.kind==="move"&&t?.kind==="object"&&(["player","milo","table","entry","gate"].includes(t.place)||(openingItemPermission(next,t) ?? next.things.find(n=>n.id===t.place)?.tags.includes("friendly"))||t.id==="key"&&next.garyPermission)||e.kind==="unshackle"&&e.materials[0]==="key"||e.kind==="tag"&&e.target==="milo"&&e.tag==="bound"&&!e.enabled||e.kind==="tag"&&e.target===roomDefinition(next.room).door&&e.tag==="open"&&e.enabled&&(!watcher(next)||(openingGateConsent(next,watcher(next)!) ?? watcher(next)!.tags.some(t=>["friendly","bound","distracted"].includes(t)))||next.room===0&&next.garyPermission)))risk="safe";
     const unit:Proposal={...p,risk,effects,agreements:i===0?p.agreements:[],garyDecision:i===0?p.garyDecision:"none"};
+    if(sequencedOperation && e.kind==="operate") {
+      // Earlier negotiation risk must not reroll cooperation already won.
+      // Only new compound operations use this; old single exchanges replay unchanged.
+      try { validateOperation(next,e,{...unit,risk:"safe"});unit.risk="safe"; }
+      catch { /* Keep the requested risk when actual consent or another prerequisite is missing. */ }
+    }
     let prepared: ReturnType<typeof applyEffects>;
     try { prepared=applyEffects(next,unit,requestedPlayer); } catch(error) { changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the room has changed"}`);all=false;break; }
     const draw=roll===0?0:roll===99?99:(roll+i*37)%100,success=draw<chance(next,unit);

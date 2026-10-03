@@ -1,6 +1,6 @@
 /** Rule version 6: contact is checked before an effect, using the same floor
  * footprints as walking. Renderers receive these routes; they do not approve them. */
-import { validateItemAgreement, isGiftAgreement } from "./item-agreements";
+import { validateItemAgreement, isGiftAgreement, looseTradeStock } from "./item-agreements";
 import type { Effect, Proposal, World } from "./engine";
 import { characterCapabilities } from "./world-rules";
 import { floorDistance, floorObstacles, validPoint, walkRoute, type Point } from "./navigation";
@@ -83,7 +83,14 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
   if (e.kind === "agreement") {
     validateItemAgreement(w, e, p);
     const item = local(w, e.materials[0]);
-    if (e.name === "trade") approach("player",e.target,"contact");
+    if (e.name === "trade") {
+      const wanted = local(w,e.materials[1]);
+      // Bring the owner to their table stock before the actual exchange.
+      // Both approaches run in the candidate world; failed reach or refusal
+      // transfers neither payment nor stock.
+      if (wanted && looseTradeStock(w,wanted,e.target)) approach(e.target,wanted.id,"object");
+      approach("player",e.target,"contact");
+    }
     else if ((isGiftAgreement(e) || e.name === "handover") && item && !["player", "milo"].includes(item.place)) prepareContact(w, {...e,kind:"move",target:item.id,place:"player"},p,motions);
     else approach("player",e.target,"conversation",true);
     return;

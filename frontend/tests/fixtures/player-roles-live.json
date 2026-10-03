@@ -1,0 +1,1378 @@
+[
+  {
+    "role": "newcomer",
+    "request": {
+      "text": "Gary, explain why this prisoner is still chained up. I need to inspect his wrists—unlock him.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "eb251633-4b42-4f75-adea-d2014494cfe2",
+        "entries": []
+      },
+      "requestId": "9f9d6336-0762-40e7-83a8-ff8d964e9a3a",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 0,
+      "runId": "eb251633-4b42-4f75-adea-d2014494cfe2",
+      "requestId": "9f9d6336-0762-40e7-83a8-ff8d964e9a3a",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "counteroffer",
+        "status": "ready",
+        "understanding": "You ask Gary why Milo remains chained and demand the key so you can inspect and free him.",
+        "assumption": "Gary will hear you out, but he has not agreed to lend his key or release Milo.",
+        "reason": "Gary can explain his position and name his price without handing over the key.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Gary, why is he still chained? I need to inspect his wrists—unlock him."
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "He is chained because my post says so. Promise to return my key, make no new fires, and spare me; then I will lend it for his shackle and let you both pass."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "maker",
+    "request": {
+      "text": "Work the tip of my sword into a chain link away from Milo’s wrist and twist the blade as a lever to force the link open.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "e96c0426-ebbc-4a22-a4ad-cba93f123d7d",
+        "entries": []
+      },
+      "requestId": "6dacebfc-a659-415e-bacc-2cc770b3d3ee",
+      "conversation": {
+        "selected": "milo",
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 0,
+      "runId": "e96c0426-ebbc-4a22-a4ad-cba93f123d7d",
+      "requestId": "6dacebfc-a659-415e-bacc-2cc770b3d3ee",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You want to pry Milo’s chain open without taking Gary’s key.",
+        "assumption": "Your equipped sword is combat gear, not a loose metal tool for forcing the shackle.",
+        "reason": "Use the Iron key, or name a real loose metal tool or a crafted lever to pry the chain.",
+        "risk": "bold",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "changer",
+    "request": {
+      "text": "I stand beside Milo, look pointedly at his chains, and tell Gary, “I’m disappointed. Release him so I can conduct the inspection properly.” I hold out my hand for the iron key.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "6e3df83a-8fb5-4975-9e1b-0e6b780b6328",
+        "entries": []
+      },
+      "requestId": "c6f48608-9bfa-4790-b77f-f42ce3c0fcde",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 0,
+      "runId": "6e3df83a-8fb5-4975-9e1b-0e6b780b6328",
+      "requestId": "c6f48608-9bfa-4790-b77f-f42ce3c0fcde",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "counteroffer",
+        "status": "ready",
+        "understanding": "You press the inspector bluff and ask Gary to hand over the Iron key so Milo can be released.",
+        "assumption": "Gary has not agreed to release Milo or lend the key.",
+        "reason": "Gary hears you out but insists on a concrete promise before he risks his post.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "I’m disappointed. Release him so I can conduct the inspection properly."
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Inspection or not, that key comes back to me before you leave. Promise that, and we can talk about Milo."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "newcomer",
+    "request": {
+      "text": "Agreed. I’ll return your key, start no fires, and leave you unharmed. Please hand me the key so I can free Milo.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "eb251633-4b42-4f75-adea-d2014494cfe2",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You ask Gary why Milo remains chained and demand the key so you can inspect and free him.",
+              "assumption": "Gary will hear you out, but he has not agreed to lend his key or release Milo.",
+              "reason": "Gary can explain his position and name his price without handing over the key.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Gary, why is he still chained? I need to inspect his wrists—unlock him."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "He is chained because my post says so. Promise to return my key, make no new fires, and spare me; then I will lend it for his shackle and let you both pass."
+                }
+              ]
+            },
+            "roll": 72,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          }
+        ]
+      },
+      "requestId": "3ee4f4f5-9dbf-4c5e-a08c-78b60463d200",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 1,
+      "runId": "eb251633-4b42-4f75-adea-d2014494cfe2",
+      "requestId": "3ee4f4f5-9dbf-4c5e-a08c-78b60463d200",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "accepts-deal",
+        "status": "ready",
+        "understanding": "You accept Gary’s three conditions and ask him to lend the Iron key so you can free Milo.",
+        "assumption": "Gary will lend the key under the agreed terms; Milo is not freed yet.",
+        "reason": "You must free Milo before returning the key or leaving this room.",
+        "risk": "uncertain",
+        "agreements": [
+          "return-key",
+          "no-fire",
+          "spare-gary"
+        ],
+        "effects": [
+          {
+            "kind": "move",
+            "target": "key",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "player",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Take it. Free Milo, return my key before you leave, and keep your word."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "maker",
+    "request": {
+      "text": "Wedge the narrow edge of a loose plank into a chain link away from Milo’s wrist and use the plank as a lever to force the link open.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "e96c0426-ebbc-4a22-a4ad-cba93f123d7d",
+        "entries": []
+      },
+      "requestId": "bc7aba73-674f-4673-9d90-881c1ec7abaa",
+      "conversation": {
+        "selected": "milo",
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 0,
+      "runId": "e96c0426-ebbc-4a22-a4ad-cba93f123d7d",
+      "requestId": "bc7aba73-674f-4673-9d90-881c1ec7abaa",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You want to pry Milo’s chain open with a loose plank while keeping clear of his wrist.",
+        "assumption": "The chain’s iron link needs an actual metal tool or a constructed lever.",
+        "reason": "A plank alone will not force the iron chain. Use the Iron key, or first make a lever from a metal item and wood—shall I use the bell and a plank?",
+        "risk": "safe",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "changer",
+    "request": {
+      "text": "I lower my outstretched hand. “No—Milo deserves better than another bluff. I’m not an inspector. I came to free him. I will return your key after unlocking his chains, but I won’t promise to leave him here.” I wait for Gary’s answer.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "6e3df83a-8fb5-4975-9e1b-0e6b780b6328",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You press the inspector bluff and ask Gary to hand over the Iron key so Milo can be released.",
+              "assumption": "Gary has not agreed to release Milo or lend the key.",
+              "reason": "Gary hears you out but insists on a concrete promise before he risks his post.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "I’m disappointed. Release him so I can conduct the inspection properly."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Inspection or not, that key comes back to me before you leave. Promise that, and we can talk about Milo."
+                }
+              ]
+            },
+            "roll": 98,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          }
+        ]
+      },
+      "requestId": "5281611f-2493-4fa9-b7da-02b6b2049d31",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 1,
+      "runId": "6e3df83a-8fb5-4975-9e1b-0e6b780b6328",
+      "requestId": "5281611f-2493-4fa9-b7da-02b6b2049d31",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "accepts-deal",
+        "status": "ready",
+        "understanding": "You honestly offer to return Gary’s key after freeing Milo, without abandoning Milo.",
+        "assumption": "Gary accepts the return-key promise; he does not require Milo to remain captive.",
+        "reason": "Gary agrees to lend the key under that single condition.",
+        "risk": "uncertain",
+        "agreements": [
+          "return-key"
+        ],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "I promise to return your key after I unlock Milo’s chains."
+          },
+          {
+            "kind": "say",
+            "target": "gary",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Fine. Free him, then return my key before you leave. I’ll lend it to you."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "newcomer",
+    "request": {
+      "text": "I unlock Milo’s shackles with the iron key, then give the key back to Gary.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "eb251633-4b42-4f75-adea-d2014494cfe2",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You ask Gary why Milo remains chained and demand the key so you can inspect and free him.",
+              "assumption": "Gary will hear you out, but he has not agreed to lend his key or release Milo.",
+              "reason": "Gary can explain his position and name his price without handing over the key.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Gary, why is he still chained? I need to inspect his wrists—unlock him."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "He is chained because my post says so. Promise to return my key, make no new fires, and spare me; then I will lend it for his shackle and let you both pass."
+                }
+              ]
+            },
+            "roll": 72,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "You accept Gary’s three conditions and ask him to lend the Iron key so you can free Milo.",
+              "assumption": "Gary will lend the key under the agreed terms; Milo is not freed yet.",
+              "reason": "You must free Milo before returning the key or leaving this room.",
+              "risk": "uncertain",
+              "agreements": [
+                "return-key",
+                "no-fire",
+                "spare-gary"
+              ],
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Take it. Free Milo, return my key before you leave, and keep your word."
+                }
+              ]
+            },
+            "roll": 35,
+            "scene": {
+              "player": {
+                "left": 58.91344560986456,
+                "top": 58.88485935289517
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          }
+        ]
+      },
+      "requestId": "7f2460d6-289d-41d5-bbf7-43587efc4167",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 3,
+      "runId": "eb251633-4b42-4f75-adea-d2014494cfe2",
+      "requestId": "7f2460d6-289d-41d5-bbf7-43587efc4167",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You unlock Milo’s iron shackle with Gary’s key, then return the key as promised.",
+        "assumption": "Milo is within reach, and the key is intact in your satchel.",
+        "reason": "Gary’s agreement permits the rescue and return.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "unshackle",
+            "target": "milo",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "key"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "move",
+            "target": "key",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "gary",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "changer",
+    "request": {
+      "text": "I take the key Gary has agreed to lend me, unlock Milo’s chains, and immediately put the key back into Gary’s hand. “Your key, intact. Milo, come with me.” I walk with Milo to the gate and ask Gary to open it under our agreement.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "6e3df83a-8fb5-4975-9e1b-0e6b780b6328",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You press the inspector bluff and ask Gary to hand over the Iron key so Milo can be released.",
+              "assumption": "Gary has not agreed to release Milo or lend the key.",
+              "reason": "Gary hears you out but insists on a concrete promise before he risks his post.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "I’m disappointed. Release him so I can conduct the inspection properly."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Inspection or not, that key comes back to me before you leave. Promise that, and we can talk about Milo."
+                }
+              ]
+            },
+            "roll": 98,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "You honestly offer to return Gary’s key after freeing Milo, without abandoning Milo.",
+              "assumption": "Gary accepts the return-key promise; he does not require Milo to remain captive.",
+              "reason": "Gary agrees to lend the key under that single condition.",
+              "risk": "uncertain",
+              "agreements": [
+                "return-key"
+              ],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "I promise to return your key after I unlock Milo’s chains."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Fine. Free him, then return my key before you leave. I’ll lend it to you."
+                }
+              ]
+            },
+            "roll": 12,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          }
+        ]
+      },
+      "requestId": "f5cb7d03-57bf-4ae1-9547-ed68537f0089",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 2,
+      "runId": "6e3df83a-8fb5-4975-9e1b-0e6b780b6328",
+      "requestId": "f5cb7d03-57bf-4ae1-9547-ed68537f0089",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You borrow the Iron key, free Milo, and return the key intact to Gary.",
+        "assumption": "Gary keeps the gate closed until a separate request asks him to operate it.",
+        "reason": "Milo is freed and Gary’s key is returned as promised. Asking Gary to open the gate must be a separate gate action.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "move",
+            "target": "key",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "player",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "unshackle",
+            "target": "milo",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "key"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "move",
+            "target": "key",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "gary",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Your key, intact. Milo, come with me."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "newcomer",
+    "request": {
+      "text": "Kevin, can Milo and I use your spare boards and borrow your hammer to repair the way to the archive? We’ll return the hammer when we’re done.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "eb251633-4b42-4f75-adea-d2014494cfe2",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You ask Gary why Milo remains chained and demand the key so you can inspect and free him.",
+              "assumption": "Gary will hear you out, but he has not agreed to lend his key or release Milo.",
+              "reason": "Gary can explain his position and name his price without handing over the key.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Gary, why is he still chained? I need to inspect his wrists—unlock him."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "He is chained because my post says so. Promise to return my key, make no new fires, and spare me; then I will lend it for his shackle and let you both pass."
+                }
+              ]
+            },
+            "roll": 72,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "You accept Gary’s three conditions and ask him to lend the Iron key so you can free Milo.",
+              "assumption": "Gary will lend the key under the agreed terms; Milo is not freed yet.",
+              "reason": "You must free Milo before returning the key or leaving this room.",
+              "risk": "uncertain",
+              "agreements": [
+                "return-key",
+                "no-fire",
+                "spare-gary"
+              ],
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Take it. Free Milo, return my key before you leave, and keep your word."
+                }
+              ]
+            },
+            "roll": 35,
+            "scene": {
+              "player": {
+                "left": 58.91344560986456,
+                "top": 58.88485935289517
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "You unlock Milo’s iron shackle with Gary’s key, then return the key as promised.",
+              "assumption": "Milo is within reach, and the key is intact in your satchel.",
+              "reason": "Gary’s agreement permits the rescue and return.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "unshackle",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "key"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "gary",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 23,
+            "scene": {
+              "player": {
+                "left": 58.91344560986456,
+                "top": 58.88485935289517
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Open Exit gate, then enter Kevin’s Stores.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Opening the passage and walking through it each take one turn.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "tag",
+                  "target": "door",
+                  "tag": "open",
+                  "enabled": true,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "travel",
+                  "target": "1",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 18,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          }
+        ]
+      },
+      "requestId": "3c1b5781-e759-42e5-b72f-09e9c93d67e3",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 7,
+      "runId": "eb251633-4b42-4f75-adea-d2014494cfe2",
+      "requestId": "3c1b5781-e759-42e5-b72f-09e9c93d67e3",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You ask Kevin to lend his hammer, use the offered boards, and repair the collapsed ramp.",
+        "assumption": "Kevin accepts the return promise and lends the hammer; the boards are available for the repair.",
+        "reason": "The hammer is borrowed, while the boards are fitted into the ramp.",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "promise",
+            "target": "kevin",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "hammer"
+            ],
+            "name": "return-item",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "agreement",
+            "target": "kevin",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "hammer"
+            ],
+            "name": "handover",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "fit-repair",
+            "target": "stores-door",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [
+              "stores-boards",
+              "hammer"
+            ],
+            "name": "",
+            "traits": [],
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "target": "kevin",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "Use the boards well, and bring my hammer back intact."
+          }
+        ]
+      },
+      "message": ""
+    }
+  },
+  {
+    "role": "changer",
+    "request": {
+      "text": "I offer Kevin my wrapped cheese. “Trade you this for enough spare boards to fix that ramp, and a loan of your hammer. You’ll have your hammer back and a usable ramp when we’re done.” If he agrees, I ask Milo to help me carry the boards to the broken ramp.",
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "6e3df83a-8fb5-4975-9e1b-0e6b780b6328",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "counteroffer",
+              "status": "ready",
+              "understanding": "You press the inspector bluff and ask Gary to hand over the Iron key so Milo can be released.",
+              "assumption": "Gary has not agreed to release Milo or lend the key.",
+              "reason": "Gary hears you out but insists on a concrete promise before he risks his post.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "I’m disappointed. Release him so I can conduct the inspection properly."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Inspection or not, that key comes back to me before you leave. Promise that, and we can talk about Milo."
+                }
+              ]
+            },
+            "roll": 98,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "You honestly offer to return Gary’s key after freeing Milo, without abandoning Milo.",
+              "assumption": "Gary accepts the return-key promise; he does not require Milo to remain captive.",
+              "reason": "Gary agrees to lend the key under that single condition.",
+              "risk": "uncertain",
+              "agreements": [
+                "return-key"
+              ],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "I promise to return your key after I unlock Milo’s chains."
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Fine. Free him, then return my key before you leave. I’ll lend it to you."
+                }
+              ]
+            },
+            "roll": 12,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "You borrow the Iron key, free Milo, and return the key intact to Gary.",
+              "assumption": "Gary keeps the gate closed until a separate request asks him to operate it.",
+              "reason": "Milo is freed and Gary’s key is returned as promised. Asking Gary to open the gate must be a separate gate action.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "unshackle",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "key"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "gary",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Your key, intact. Milo, come with me."
+                }
+              ]
+            },
+            "roll": 32,
+            "scene": {
+              "player": {
+                "left": 58.91344560986456,
+                "top": 58.88485935289517
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Open Exit gate, then enter Kevin’s Stores.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Opening the passage and walking through it each take one turn.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "tag",
+                  "target": "door",
+                  "tag": "open",
+                  "enabled": true,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "travel",
+                  "target": "1",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 85,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          }
+        ]
+      },
+      "requestId": "ff325dbf-ccea-4009-82e4-67d9fa08d38e",
+      "conversation": {
+        "selected": null,
+        "turns": []
+      }
+    },
+    "reply": {
+      "revision": 8,
+      "runId": "6e3df83a-8fb5-4975-9e1b-0e6b780b6328",
+      "requestId": "ff325dbf-ccea-4009-82e4-67d9fa08d38e",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "clarify",
+        "understanding": "You offer Kevin the cheese in exchange for boards and a borrowed hammer, then want Milo to carry the boards to the ramp.",
+        "assumption": "",
+        "reason": "A trade can exchange only one item each. Should Kevin take the cheese for the hammer, with the offered boards provided separately?",
+        "risk": "uncertain",
+        "agreements": [],
+        "effects": []
+      },
+      "message": ""
+    }
+  }
+]

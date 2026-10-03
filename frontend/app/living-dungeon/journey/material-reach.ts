@@ -1,4 +1,5 @@
 import { openingItemPermission } from './opening-rules';
+import { EQUIPPED_SWORD } from "./unshackle";
 import { prepareThrow } from "./projectiles";
 import { isConstruction, isForging } from "./construction";
 /** Rule 7: gathering, work and placement are ordered parts of one attempt. */
@@ -78,7 +79,12 @@ export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: Materi
     const tool = pick(t => ["player", "milo"].includes(t.place) && t.tags.includes("tool") && (t.tags.includes("metal") || e.kind !== "repair" && t.tags.includes("wooden")));
     if (tool) inputs.push(tool.id);
   }
-  for (const id of new Set(inputs)) gather(id);
+  for (const id of new Set(inputs)) {
+    // Equipped gear is already in hand. Only this checked opening action may
+    // reference it; all other uses still require actual inventory materials.
+    if (w.opening && e.kind === "unshackle" && id === EQUIPPED_SWORD) continue;
+    gather(id);
+  }
   if (isConstruction(e) && !isForging(e)) reach(BENCH_POSITION);
   else if (target) reach(target.id);
 }

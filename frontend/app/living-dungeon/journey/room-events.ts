@@ -1,4 +1,5 @@
 import { travelsAlone, waitingMessage } from "./milo-wait";
+import { chainToolName, openingUnshackleFailureText } from "./unshackle";
 import { burningPerson } from "./projectiles";
 import { isConstruction } from "./construction";
 import { isGiftAgreement } from "./item-agreements";
@@ -48,7 +49,9 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     }
     if (!outcome.success) {
       const operation=proposal.effects.find(e=>e.kind==="operate");
-      add("miss", operation?.name ?? proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", operation ? "The request was refused." : "This step failed. Time still passed.");
+      const release = proposal.effects.find(e => e.kind === "unshackle");
+      const failure = release ? openingUnshackleFailureText(before, release) : undefined;
+      add("miss", operation?.name ?? proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", operation ? "The request was refused." : failure && outcome.changes.includes(failure) ? failure : "This step failed. Time still passed.");
     }
     const targetOrder = [...new Set(proposal.effects.filter(e => e.kind !== "say").map(e => e.target))];
     const order = (t: Thing) => targetOrder.includes(t.id) ? targetOrder.indexOf(t.id) : targetOrder.length;
@@ -73,9 +76,9 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       ];
       for (const [tag, gained, label, removed, undo] of changes) if (old.tags.includes(tag) !== t.tags.includes(tag) && !(tag === "open" && t.id === room.door && outcome.changes.some(line => line.includes("shuts the unbraced gate.")))) {
         const chosen = tag === "bound" && !t.tags.includes(tag) && outcome.success ? proposal.effects.find(e => e.kind === "unshackle" && e.target === t.id)?.materials[0] : undefined;
-        const tool = chosen ? earlier.find(item => item.id === chosen) : undefined;
+        const tool = chosen ? chainToolName(before, chosen) : undefined;
         const operation=tag==="open"&&outcome.success ? proposal.effects.find(e=>e.kind==="operate"&&e.target===t.id) : undefined;
-        add(t.tags.includes(tag) ? gained : removed, t.id, operation ? `${earlier.find(person=>person.id===operation.name)!.name} ${operation.enabled?"opened":"closed"} the gate` : tool ? `${chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool.name}` : t.tags.includes(tag) ? label : tag === "broken" && outcome.success && proposal.effects.some(e=>e.kind==="fit-repair"&&e.target===t.id) ? outcome.changes.find(line=>line.startsWith("You fit ")) ?? undo : undo);
+        add(t.tags.includes(tag) ? gained : removed, t.id, operation ? `${earlier.find(person=>person.id===operation.name)!.name} ${operation.enabled?"opened":"closed"} the gate` : tool ? `${chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool}` : t.tags.includes(tag) ? label : tag === "broken" && outcome.success && proposal.effects.some(e=>e.kind==="fit-repair"&&e.target===t.id) ? outcome.changes.find(line=>line.startsWith("You fit ")) ?? undo : undo);
         if ((before.living?.rules ?? 0) >= 7) beats.at(-1)!.condition = { tag, enabled: t.tags.includes(tag) };
       }
     }

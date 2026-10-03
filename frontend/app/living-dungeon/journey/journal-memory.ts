@@ -1,4 +1,5 @@
 import { travelsAlone, waitingMessage } from "./milo-wait";
+import { chainToolName, openingChainContext } from "./unshackle";
 import {burningPerson} from "./projectiles";
 import {isMountedTorch} from "./rooms";
 import { repairName } from "./chosen-repair";
@@ -27,7 +28,7 @@ const npc = (id: string) => ["gary", "kevin", "witness", "echo", "thud", "overse
 
 function rescueMethod(w: World, p: Proposal) {
   const chosen = p.effects.find(e => e.kind === "unshackle" && e.target === "milo")?.materials[0];
-  if (chosen) return { text: `${chosen === "key" ? "by unlocking his shackle" : "by forcing his chain open"} with ${name(w, chosen)}`, subjects: [chosen] };
+  if (chosen) return { text: `${chosen === "key" ? "by unlocking his shackle" : "by forcing his chain open"} with ${chainToolName(w, chosen) ?? chosen}`, subjects: [chosen] };
   const key = here(w).find(t => t.id === "key" && !t.tags.includes("broken") && ["player","milo"].includes(t.place));
   const tools = here(w).filter(t => !t.tags.includes("broken") && !npc(t.place) && (t.tags.includes("metal") && t.tags.includes("tool") || w.living?.functions[t.id]?.includes("lever")) && (!currentRules(w) || looseMaterial(w,t)));
   if (key && (p.risk!=="bold" || !tools.length)) return { text: `using ${key.name}`, subjects: [key.id] };
@@ -186,7 +187,7 @@ export function groundedContext(world: World, memory: JourneyMemory, query: stri
   const { living, livingRules, memories, ...state } = context;
   void living; void memories;
   const rules = livingRules ? (({facts, ...rest}) => { void facts; return rest; })(livingRules) : undefined;
-  return { ...state, ...(livingRules?{livingRules:rules}:{}), history: { version:1, ...recall(memory,query,selected), recentAttempts:memory.recentAttempts??[] } };
+  return { ...state, ...(livingRules?{livingRules:rules}:{}), ...(world.opening ? { chainRelease: openingChainContext(world) } : {}), history: { version:1, ...recall(memory,query,selected), recentAttempts:memory.recentAttempts??[] } };
 }
 
 export const MEMORY_INSTRUCTIONS = ATTEMPT_MEMORY_INSTRUCTIONS + `

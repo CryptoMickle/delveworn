@@ -29,6 +29,28 @@ export function finalOutcomeFacts(world:World, changes:string[]) {
       if(thing)add([index],`${thing.name} is back in your satchel.`,91);
     }
   };
+  // A tool can be borrowed, used and returned within one request. The short
+  // receipt describes its final location; the full journal keeps each handover.
+  const releases=matching(text=>/^You (?:unlock Milo's shackle|force Milo's iron chain open) with .+\. Milo is free; you keep (?:the key|the tool)\.$/.test(text));
+  for(const thing of world.things.filter(t=>t.kind==='object')) {
+    const moves=matching(text=>text.startsWith(`${thing.name} → `));
+    const releasedWith=releases.filter(index=>changes[index].includes(` with ${thing.name}.`));
+    if(moves.length<2 && !(moves.length && releasedWith.length))continue;
+    const location=thing.place==='player'?'in your satchel':thing.place==='milo'?'with Milo'
+      :world.things.find(person=>person.kind==='person'&&person.id===thing.place)?.name;
+    const where=location ? (thing.place==='player'||thing.place==='milo'?location:`with ${location}`)
+      :thing.place==='table'?'at the worktable':thing.place==='gate'?'at the gate':thing.place==='entry'?'at the entrance':null;
+    if(!where)continue;
+    add(moves,thing.id==='key'&&thing.place==='gary' ? "Gary has the Iron key." : `${thing.name} is now ${where}.`,94);
+    for(const index of releasedWith) {
+      const milo=get('milo');
+      if(milo) {
+        const restraint=matching(text=>text===`${milo.name}: now bound.`||text===`${milo.name}: no longer bound.`);
+        add([index,...restraint],milo.tags.includes('bound')?"Milo is restrained again.":"Milo is free.",100);
+      }
+    }
+    for(const index of matching(text=>/^Promise kept:/.test(text)&&text.includes(thing.name==='Iron key'?'Gary’s key':thing.name)))add([index],thing.id==='key'?"Promise kept: key returned.":changes[index],93);
+  }
   // Ignore gathering: seeing a pump part in the satchel is not a repaired pump.
   const water=matching(text=>/^(?:The pump works\.|Water power now reaches the old lift\.|The repaired pump now powers the old lift\.|The unwedged sluice springs back\.|Sluice wheel:)/.test(text)
     || /(?:is fitted to (?:Working|Broken) water pump\.|to the water pump using |ties the sluice wheel in place\.|holds the sluice against the water\.|water pump stops working when its fitted part is removed\.)/.test(text)

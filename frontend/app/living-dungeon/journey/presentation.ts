@@ -53,8 +53,11 @@ export function currentGoal(w: World): string {
   }
   if (here(w).find(t => t.id === roomDefinition(w.room).door)?.tags.includes("open"))
     return w.room === 3 ? "The final gate is open. Lead Milo to the surface." : "The gate is open. Choose what to take, then go together.";
+  if(w.living && w.room===1 && here(w).find(t=>t.id==="stores-door")?.tags.includes("broken"))return w.scenario ? "Find a way across the collapsed ramp, or explore the supply alcove." : "Repair the collapsed ramp, or secure a line and climb with Milo.";
   if(w.scenario && w.room===1)return "Explore the supply alcove, or continue to the archive.";
-  if(w.living && w.room===1 && here(w).find(t=>t.id==="stores-door")?.tags.includes("broken"))return "Repair the collapsed ramp, or secure a line and climb with Milo.";
+  if(w.room===0 && w.garyPermission && !here(w).find(t=>t.id==="door")?.tags.some(tag=>tag==="broken"||tag==="burning")) {
+    return "Milo is free. Gary will let you open the gate and leave together.";
+  }
   return w.room === 0 ? "Milo is free. Find a way to open the gate." : roomDefinition(w.room).goal;
 }
 export function promiseCounts(w:World) {
