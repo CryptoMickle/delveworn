@@ -1,6 +1,6 @@
-# LD06–LD10: teknisk kandidat til en valgfri åpning
+# LD06–LD10: publisert valgfri åpning
 
-Status 3. oktober 2026: **Implementert kandidat under siste integrasjonskontroll. Ikke dokumentert publisert.** Kildecommit for denne kandidaten, endelig bygg/deployment og en eventuell avgrenset kontroll med virkelig AI fylles inn etter at de faktisk er kontrollert. Funn fra uavhengig gjennomgang blir fortsatt rettet og etterprøvd; eldre grønne prøver er ikke automatisk bevis for senere kodeendringer.
+Status 3. oktober 2026: **Publisert som valgfri prøvevariant og teknisk kontrollert.** Kilde `8a92a1d`, deployment `dpl_Cp9JKbJWXR2CjMrCMSbfAVrD3FUM`. [Prøv åpningen](https://delveworn.app/living-dungeon/opening). Ekstern build, typekontroll, tre virkelige AI-forespørsler og 32 offentlige nettlesertilfeller består. Dette er ikke bevis på menneskelig spilleglede eller fysisk enhetskontroll.
 
 Fase 1, LD02–LD05, er allerede publisert fra `3f64e3c`. Den har separat [resultatrapport](../living-dungeon-clarity-2026-10-03/RESULTAT.md) og [utgivelseskvittering](../living-dungeon-clarity-2026-10-03/release.json). Den utgivelsen dokumenterer ikke publisering av åpningen nedenfor.
 
@@ -51,7 +51,7 @@ Arkivert måling: [legacy-hashes.json](legacy-hashes.json). Referanse: [fase 1s 
 
 ### Siste integrasjonskontroll
 
-Samlet typekontroll består etter siste rettelse i talekoden (`tsc --noEmit --incremental false`). Typefeilen som den mellomliggende kontrollen fant, er rettet. Fokuserte regler-/talekontroller består 35/35, inkludert avvist fredelig forhandling, sluttverdier etter flere skader, og et varsel som tidligere kunne forsvinne fra kort tale. Kandidatbygg, virkelig AI-prøve og offentlig nettleserprøve gjenstår fortsatt.
+Samlet typekontroll består etter siste rettelse i talekoden (`tsc --noEmit --incremental false`). Typefeilen som den mellomliggende kontrollen fant, er rettet. Fokuserte regler-/talekontroller består 35/35, inkludert avvist fredelig forhandling, sluttverdier etter flere skader, og et varsel som tidligere kunne forsvinne fra kort tale. Etter TypeScript-rettelsen er også 7/7 berørte taletester kjørt på nytt. Produksjonsbygget, virkelig AI-prøve og offentlig nettleserprøve består nå. Se utgivelsen nedenfor.
 
 ## Lagring og gjenoppretting
 
@@ -80,12 +80,15 @@ Den separate LD19-listen omfatter fysisk telefon, tastatur, skjermlås, nettbrud
 
 LD18 følger konkrete nye mekanikker; det er ikke en generell kunstoppgradering som skal fylles inn mens menneskeprøven venter. LD20 må fortsatt skille teknisk kandidat, manuelt verifisert opplevelse og publisert utgivelse. En publisert prøvevariant vil ikke alene fullføre LD11 eller LD19.
 
-## Utgivelsesfelt som gjenstår
+## Faktisk utgivelse og virkelige AI-kall
 
-- Kandidatens endelige kildecommit og avgrensning av siste rettelser.
-- Sluttresultat for typekontroll, relevante berørte prøver og produksjonsbygg.
-- Eventuell begrenset kontroll med virkelig AI: faktisk antall forsøk/kall, svar og brukt budsjett. Planlagte kall er ikke gjennomførte kall; de lokale prøvene ovenfor brukte ingen betalte tilbydere.
-- Deployment-ID, adresse, byggstatus og kontroll av de faktisk publiserte inngangene.
-- Arkiverte sluttlogger og ny historikkmåling koblet til samme kildecommit.
+- **Kilde:** `8a92a1d`; et isolert Git-uttrekk ble bygget før offentlig promotering. Ingen videre spillkode er endret etter denne kilden.
+- **Deployment:** `dpl_Cp9JKbJWXR2CjMrCMSbfAVrD3FUM`, [eksakt kandidat](https://delveworn-5f3hblph4-crypto-mickle.vercel.app), promotert til delveworn.app. Vercel-kompilering og TypeScript besto. To HTML-ruter ble kontrollert før promotering. Den første HTML-kontrollen forventet en knapp som først vises etter klientoppstart; kontrollen ble rettet til de faktisk serverrenderte tekstene, og interaktive knapper ble deretter prøvd i nettleseren.
+- **Offentlig nettleserprøve:** 32/32 bestått, 16 på desktop Chromium og 16 på liten iPhone WebKit-emulering. Ingen feil, omkjøringer eller betalte provider-kall. Omfatter åpning, varsler/aktørbevegelse, køpause, mål, gjenbesøk, gamle innganger, avbrudd, dialogrekkefølge og nøyaktig originaleksport. Se [PUBLIC_VERIFICATION.md](PUBLIC_VERIFICATION.md) og [public-browser.log](public-browser.log).
+- **Virkelig AI:** 3 primærforespørsler, 3 provider-kall, 0 TTS. Alle svarte uten automatisk reparasjon. Gary behandlet inspektørrollen som en ubekreftet påstand; spørsmål ga bare dialog. En uttrykkelig ombestemmelse til nøkkellån, frigjøring, retur og avreise ga den faktiske sekvensen. Kevin overleverte supply key uten oppdiktet ny gjeld; eierskapet forble hans. Utfallet ble kontrollert med fast vellykket kast for mekanisk kontroll, ikke som måling av vinnersjanse. Ingen spillerlagring ble brukt.
+- **Fanget regresjon:** `frontend/tests/fixtures/opening-live.json` og `tests/journey-opening-live.test.ts`; 1/1 gratis prøve av samme sammenhengende forløp består. Senere typekontroll og målrettet lint av denne testtilføyelsen består. Ingen nye betalte forsøk er brukt.
+- **Grafikk:** Eksisterende malte gjenstander brukes; denne leveransen introduserer ikke nye fysiske gjenstander som krever ny kunst. Aktørene flytter på seg når den varslede handlingen utføres. LD18 er derfor dekket for denne avgrensningen, ikke ferdig for eventuelle fremtidige mekanikker.
 
-Inntil disse feltene er avklart, er denne rapporten dokumentasjon av en teknisk kandidat, ikke en publiseringskvittering eller påstand om dokumentert spilleglede.
+Samlet kvittering: [release.json](release.json). Andre bevis: [build.log](build.log), [promotion.log](promotion.log), [live-check.log](live-check.log), [captured-live-regression.log](captured-live-regression.log) og [publisert åpningsbilde](public-opening.png). Den eksisterende nattutviklingsautomasjonen var allerede PAUSED og er ikke endret.
+
+**Neste arbeid krever faktisk prøve med mennesker/enheter:** LD11 og LD19 står uutført. LD12–LD14 avventer den avtalte LD11-vurderingen, og LD15–LD17 er fortsatt betingede. Det er ingen teknisk rest fra denne leveransen som begrunner flere automatiske innholdsutvidelser nå. Hele LD20 er ikke ferdig før relevant menneskelig/enhetsbasert sluttprøve er gjennomført.

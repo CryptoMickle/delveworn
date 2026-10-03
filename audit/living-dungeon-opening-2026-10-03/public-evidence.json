@@ -1,0 +1,123 @@
+{
+  "url": "https://delveworn.app",
+  "sourceCommit": "8a92a1d",
+  "deploymentIdFromRolloutOwner": "dpl_Cp9JKbJWXR2CjMrCMSbfAVrD3FUM",
+  "result": {
+    "passed": 32,
+    "failed": 0,
+    "projects": {
+      "desktop-chromium": 16,
+      "small-iphone-webkit": 16
+    },
+    "reportedElapsed": "2.0m"
+  },
+  "paidProviderCallsInThisBrowserRun": 0,
+  "realSpeechEnabled": false,
+  "storage": "isolated synthetic browser contexts only",
+  "files": [
+    {
+      "path": "public-browser.log",
+      "sha256": "b9098ba4746ec8ae8949667861532b0369bcb358474218e571598da86f96fd82"
+    },
+    {
+      "path": "public-browser/.last-run.json",
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+      "path": "public-browser/journey-entry-older-modes--139a1-e-current-game-easy-to-find-desktop-chromium/earlier-tutorial.png",
+      "sha256": "344341f11ca0d3c6de03e23e38e00b951f6255c3b1c7883a09f5489a71408c88"
+    },
+    {
+      "path": "public-browser/journey-entry-older-modes--139a1-e-current-game-easy-to-find-small-iphone-webkit/earlier-tutorial.png",
+      "sha256": "11e373bc3cd54a3538a590223d66e5ca0787f5ca0d7d290e6489fdc2bc26fc29"
+    },
+    {
+      "path": "public-browser/journey-entry-practice-gui-6889d-a-move-or-imposing-a-script-desktop-chromium/practice-help.png",
+      "sha256": "c00a67cfa3dca5535f6bf3378daf4eac37e36df795b52f99fe868e252c2a865e"
+    },
+    {
+      "path": "public-browser/journey-entry-practice-gui-6889d-a-move-or-imposing-a-script-small-iphone-webkit/practice-help.png",
+      "sha256": "08ff7a88c95d1a99f8c65d8d769afd9c48395d7458accf418901bf662da899fe"
+    },
+    {
+      "path": "public-browser/journey-entry-the-home-pag-f02a5--opens-independent-practice-desktop-chromium/home-entry.png",
+      "sha256": "cb093a0123067211d8186cd6c9a92e85d373260e5843b45a0ce49d5a2546d4bb"
+    },
+    {
+      "path": "public-browser/journey-entry-the-home-pag-f02a5--opens-independent-practice-small-iphone-webkit/home-entry.png",
+      "sha256": "c375231605daf8b5cba8565af02cb3221b71aa433dbbff3f75a97d8c13c2ceab"
+    },
+    {
+      "path": "public-browser/journey-opening-agenda-a-f-7e024-d-reload-repeats-no-effects-desktop-chromium/warning-pauses-queue.png",
+      "sha256": "d7922ae5729009d9647da53239c34554b39dd23a703c40ec4ee4bc41f31b404e"
+    },
+    {
+      "path": "public-browser/journey-opening-agenda-a-f-7e024-d-reload-repeats-no-effects-small-iphone-webkit/warning-pauses-queue.png",
+      "sha256": "d28f6ee141ef8aa5e5c3533e5ba47240e67dae5a84e87f233387e1062126399d"
+    },
+    {
+      "path": "public-browser/journey-opening-agenda-gar-db016-once-after-the-next-request-desktop-chromium/gary-acts-on-warning.png",
+      "sha256": "7cda7eea3bfd01d4a5d6f21746194c09fe41199313116d21b9a8914afbed0b97"
+    },
+    {
+      "path": "public-browser/journey-opening-agenda-gar-db016-once-after-the-next-request-small-iphone-webkit/gary-acts-on-warning.png",
+      "sha256": "b48e150517ea31b25d63fc4cfcbc0348e1183469765c0ad824c0dbb6ed88fb93"
+    },
+    {
+      "path": "public-browser/journey-opening-agenda-kev-19918-once-after-the-next-request-desktop-chromium/kevin-acts-on-warning.png",
+      "sha256": "b06577f12b8522983e0c67afbf7c33ef7cb500d290b1e388e11e8f581291b4c5"
+    },
+    {
+      "path": "public-browser/journey-opening-agenda-kev-19918-once-after-the-next-request-small-iphone-webkit/kevin-acts-on-warning.png",
+      "sha256": "5969fe8835a6d7020803a9abab031f7bc63cfe3997b764f0a0bbe8c3bb6fabb6"
+    },
+    {
+      "path": "public-browser/journey-opening-agenda-the-9e8d9-very-earlier-save-unchanged-desktop-chromium/fresh-opening.png",
+      "sha256": "c26099e6699d009c6112e4fda08d4d96d8357572bb0bfce020a8aa614637ff23"
+    },
+    {
+      "path": "public-browser/journey-opening-agenda-the-9e8d9-very-earlier-save-unchanged-small-iphone-webkit/fresh-opening.png",
+      "sha256": "8cf6f7984f8f4efa20801026e58da630733d8420128734ea5a3c67ede73d1a53"
+    },
+    {
+      "path": "public-browser/journey-room-interruption--dc46b-ears-after-a-corrected-plan-desktop-chromium/finished-explanation.png",
+      "sha256": "937aca53ad2e361d562cbcecfbe4ffcfbdb079e2869373457338e404bc7ecb7a"
+    },
+    {
+      "path": "public-browser/journey-room-interruption--dc46b-ears-after-a-corrected-plan-desktop-chromium/room-stopped.png",
+      "sha256": "8fb4a69a2c54ad1fc327b484ee508dc078b9dc99502305810987c6d7a8ff433c"
+    },
+    {
+      "path": "public-browser/journey-room-interruption--dc46b-ears-after-a-corrected-plan-small-iphone-webkit/finished-explanation.png",
+      "sha256": "37964b1d4d4d6556c76f9cfd24a7fdb66ea868bea64b0867dd6376d224a72e49"
+    },
+    {
+      "path": "public-browser/journey-room-interruption--dc46b-ears-after-a-corrected-plan-small-iphone-webkit/room-stopped.png",
+      "sha256": "e3e9f587da463c7cdfbe104715dfc4afa05f0be29838a32b0d8982f9b7de26d0"
+    },
+    {
+      "path": "public-browser/journey-save-recovery-unre-66732-te-from-the-temporary-visit-desktop-chromium/separate-original-and-visit-exports.png",
+      "sha256": "b57f71999c827b5a9a89613b7334e48559f10ac4a3172717008a56e018bcd443"
+    },
+    {
+      "path": "public-browser/journey-save-recovery-unre-66732-te-from-the-temporary-visit-small-iphone-webkit/separate-original-and-visit-exports.png",
+      "sha256": "e4aa38be15623e3e4436df78103bddddc6f09d7267beb34d286d3add465f6cd3"
+    },
+    {
+      "path": "public-browser/journey-save-recovery-unre-eaecb-te-from-the-temporary-visit-desktop-chromium/separate-original-and-visit-exports.png",
+      "sha256": "fecb0b87d4c817d8c649236a354eb224bdd89669cc559a7abc6dd4eef35ba2e0"
+    },
+    {
+      "path": "public-browser/journey-save-recovery-unre-eaecb-te-from-the-temporary-visit-small-iphone-webkit/separate-original-and-visit-exports.png",
+      "sha256": "e4aa38be15623e3e4436df78103bddddc6f09d7267beb34d286d3add465f6cd3"
+    },
+    {
+      "path": "public-browser/journey-save-recovery-unre-eaf91-te-from-the-temporary-visit-desktop-chromium/separate-original-and-visit-exports.png",
+      "sha256": "b4e073c5d9bbf2fee7d7ccd5687f61630fcc92f12b1b9eb6068d698f1fe152e3"
+    },
+    {
+      "path": "public-browser/journey-save-recovery-unre-eaf91-te-from-the-temporary-visit-small-iphone-webkit/separate-original-and-visit-exports.png",
+      "sha256": "e4aa38be15623e3e4436df78103bddddc6f09d7267beb34d286d3add465f6cd3"
+    }
+  ]
+}

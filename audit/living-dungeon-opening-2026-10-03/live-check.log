@@ -1,0 +1,4 @@
+Request 1: 1 provider calls; 6891ms.
+Request 2: 1 provider calls; 9509ms.
+Request 3: 1 provider calls; 7897ms.
+PASS: 3 primary requests, 3 provider calls, no TTS. Questions, changed mind, rescue, scoped handover and reload checked.

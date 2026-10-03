@@ -1,0 +1,24 @@
+{
+  "deployment": "https://delveworn-5f3hblph4-crypto-mickle.vercel.app",
+  "results": [
+    {
+      "route": "/living-dungeon/opening",
+      "expectedServerRenderedText": [
+        "A different opening",
+        "Opening your expedition"
+      ],
+      "passed": true,
+      "bytes": 14428
+    },
+    {
+      "route": "/living-dungeon/journeys",
+      "expectedServerRenderedText": [
+        "Your journey with Tilly",
+        "Finding your journeys"
+      ],
+      "passed": true,
+      "bytes": 14661
+    }
+  ],
+  "limit": "HTML only; interactive controls use client hydration and are checked separately."
+}

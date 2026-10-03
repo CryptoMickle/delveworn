@@ -1,0 +1,29 @@
+{
+  "source_commit": "8a92a1d",
+  "deployment_id": "dpl_Cp9JKbJWXR2CjMrCMSbfAVrD3FUM",
+  "deployment_url": "https://delveworn-5f3hblph4-crypto-mickle.vercel.app",
+  "public_url": "https://delveworn.app/living-dungeon/opening",
+  "published_scope": "Optional v16 opening; existing main and historical saves remain separate. Includes phase1 improvements.",
+  "build": "READY; remote compilation and TypeScript passed",
+  "candidate_routes": "2/2 server-rendered HTML checks passed; public interactions verified separately",
+  "public_browser": {
+    "passed": 32,
+    "failed": 0,
+    "retried": 0,
+    "desktop_chromium": 16,
+    "small_iphone_webkit": 16,
+    "providers": "mocked; zero paid calls"
+  },
+  "live_ai": {
+    "startedRequests": 3,
+    "providers": 3,
+    "providerCountKnown": true,
+    "complete": true,
+    "tts": 0
+  },
+  "captured_fixture": "frontend/tests/fixtures/opening-live.json",
+  "captured_regression": "1/1 passed without network",
+  "manual_device_audio_human_tests": "not performed",
+  "old_automation_status": "Already PAUSED; unchanged",
+  "post_capture_checks": "TypeScript and targeted lint passed; no runtime source change after 8a92a1d"
+}

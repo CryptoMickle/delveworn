@@ -1,0 +1,629 @@
+{
+  "base": "https://delveworn-5f3hblph4-crypto-mickle.vercel.app",
+  "startedRequests": 3,
+  "providers": 3,
+  "observedProviders": 3,
+  "providerCountKnown": true,
+  "complete": true,
+  "failure": null,
+  "tts": 0,
+  "records": [
+    {
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "opening-live-d51fcdae-186a-44f0-b020-93b02aa58b25",
+        "entries": []
+      },
+      "text": "I will play along with Milo’s suggested inspector bluff for a moment. Gary, what is this inspection about?",
+      "requestId": "eecb1a63-92f8-4e11-bf73-85fd24e341b1",
+      "outcome": "resolved",
+      "status": 200,
+      "timing": "journey;dur=4350, replay;dur=2, authorization;dur=90, context;dur=107, provider_1;dur=3835",
+      "ms": 6764,
+      "providers": 1,
+      "reply": {
+        "revision": 0,
+        "runId": "opening-live-d51fcdae-186a-44f0-b020-93b02aa58b25",
+        "requestId": "eecb1a63-92f8-4e11-bf73-85fd24e341b1",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You ask Gary what the supposed inspection concerns.",
+          "assumption": "This is only a question; the inspector bluff has not convinced him of anything yet.",
+          "reason": "Gary is still guarding the closed gate.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary, what is this inspection about?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Inspection? Of my post, I suppose. I have not heard of one, so show me something convincing before you start giving orders."
+            }
+          ]
+        },
+        "message": ""
+      }
+    },
+    {
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "opening-live-d51fcdae-186a-44f0-b020-93b02aa58b25",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "You ask Gary what the supposed inspection concerns.",
+              "assumption": "This is only a question; the inspector bluff has not convinced him of anything yet.",
+              "reason": "Gary is still guarding the closed gate.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Gary, what is this inspection about?"
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Inspection? Of my post, I suppose. I have not heard of one, so show me something convincing before you start giving orders."
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          }
+        ]
+      },
+      "text": "Forget the inspection. I want to borrow Gary's key, free Milo, return the key and leave this room without hurting Gary. I promise to return his key before leaving. Please do that whole sequence.",
+      "requestId": "aac7d1d8-9bca-4fe2-bd47-6d23bc9bb675",
+      "outcome": "resolved",
+      "status": 200,
+      "timing": "journey;dur=6785, replay;dur=68, authorization;dur=27, context;dur=31, provider_1;dur=5528",
+      "ms": 8900,
+      "providers": 1,
+      "reply": {
+        "revision": 1,
+        "runId": "opening-live-d51fcdae-186a-44f0-b020-93b02aa58b25",
+        "requestId": "aac7d1d8-9bca-4fe2-bd47-6d23bc9bb675",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "You offer Gary a formal promise to return his key, then borrow it to free Milo, return it, and leave peacefully.",
+          "assumption": "Gary accepts this exact deal; you return the intact key before leaving the Watch Room.",
+          "reason": "The key is borrowed only long enough to unlock Milo’s shackle, then returned before you go.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key"
+          ],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "unshackle",
+              "target": "milo",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "key"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "travel",
+              "target": "1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "message": ""
+      }
+    },
+    {
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "opening-live-d51fcdae-186a-44f0-b020-93b02aa58b25",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "You ask Gary what the supposed inspection concerns.",
+              "assumption": "This is only a question; the inspector bluff has not convinced him of anything yet.",
+              "reason": "Gary is still guarding the closed gate.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "player",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Gary, what is this inspection about?"
+                },
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Inspection? Of my post, I suppose. I have not heard of one, so show me something convincing before you start giving orders."
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 50.59852981726298,
+                "top": 64.04850386756655
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "You offer Gary a formal promise to return his key, then borrow it to free Milo, return it, and leave peacefully.",
+              "assumption": "Gary accepts this exact deal; you return the intact key before leaving the Watch Room.",
+              "reason": "The key is borrowed only long enough to unlock Milo’s shackle, then returned before you go.",
+              "risk": "uncertain",
+              "agreements": [
+                "return-key"
+              ],
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "unshackle",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "key"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "gary",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "tag",
+                  "target": "door",
+                  "tag": "open",
+                  "enabled": true,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "travel",
+                  "target": "1",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          }
+        ]
+      },
+      "text": "Kevin, hand me the supply key. I am only borrowing it; do not add a new promise.",
+      "requestId": "51ec04b1-62cd-4aa7-8a90-deab36274b5e",
+      "outcome": "resolved",
+      "status": 200,
+      "timing": "journey;dur=4846, replay;dur=616, authorization;dur=80, context;dur=90, provider_1;dur=3260",
+      "ms": 7212,
+      "providers": 1,
+      "reply": {
+        "revision": 6,
+        "runId": "opening-live-d51fcdae-186a-44f0-b020-93b02aa58b25",
+        "requestId": "51ec04b1-62cd-4aa7-8a90-deab36274b5e",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You ask Kevin to hand over the supply key without making a return promise.",
+          "assumption": "Kevin may lend the key without a formal debt, but can refuse.",
+          "reason": "The key is Kevin’s; this asks for a negotiated handover.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "agreement",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "supply-key"
+              ],
+              "name": "handover",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "All right—use it carefully. Bring it back when you can."
+            }
+          ]
+        },
+        "message": ""
+      }
+    }
+  ],
+  "final": {
+    "version": 16,
+    "scenario": "journey-heart-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "opening-live-d51fcdae-186a-44f0-b020-93b02aa58b25",
+    "entries": [
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You ask Gary what the supposed inspection concerns.",
+          "assumption": "This is only a question; the inspector bluff has not convinced him of anything yet.",
+          "reason": "Gary is still guarding the closed gate.",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary, what is this inspection about?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Inspection? Of my post, I suppose. I have not heard of one, so show me something convincing before you start giving orders."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 50.59852981726298,
+            "top": 64.04850386756655
+          },
+          "gary": {
+            "left": 70,
+            "top": 52
+          },
+          "milo": {
+            "left": 64,
+            "top": 79
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "accepts-deal",
+          "status": "ready",
+          "understanding": "You offer Gary a formal promise to return his key, then borrow it to free Milo, return it, and leave peacefully.",
+          "assumption": "Gary accepts this exact deal; you return the intact key before leaving the Watch Room.",
+          "reason": "The key is borrowed only long enough to unlock Milo’s shackle, then returned before you go.",
+          "risk": "uncertain",
+          "agreements": [
+            "return-key"
+          ],
+          "effects": [
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "player",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "unshackle",
+              "target": "milo",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "key"
+              ],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "move",
+              "target": "key",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "gary",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "tag",
+              "target": "door",
+              "tag": "open",
+              "enabled": true,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "travel",
+              "target": "1",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": ""
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 20,
+            "top": 82
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      },
+      {
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "You ask Kevin to hand over the supply key without making a return promise.",
+          "assumption": "Kevin may lend the key without a formal debt, but can refuse.",
+          "reason": "The key is Kevin’s; this asks for a negotiated handover.",
+          "risk": "uncertain",
+          "agreements": [],
+          "effects": [
+            {
+              "kind": "agreement",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [
+                "supply-key"
+              ],
+              "name": "handover",
+              "traits": [],
+              "text": ""
+            },
+            {
+              "kind": "say",
+              "target": "kevin",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "All right—use it carefully. Bring it back when you can."
+            }
+          ]
+        },
+        "roll": 0,
+        "scene": {
+          "player": {
+            "left": 40,
+            "top": 40
+          },
+          "milo": {
+            "left": 38,
+            "top": 84
+          },
+          "kevin": {
+            "left": 52,
+            "top": 40
+          }
+        }
+      }
+    ]
+  }
+}
