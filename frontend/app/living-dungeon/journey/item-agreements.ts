@@ -1,3 +1,4 @@
+import {reserveOwner} from './echo-reserve';
 /** Explicit social effects. Possession and dialogue never become ownership.
  * Only these new actions create deeds; old journals retain their exact state. */
 import type { Effect, Proposal, Thing, World } from "./engine";
@@ -12,7 +13,7 @@ const originalOwners = new Map(startingThings().filter(t => t.kind === "object" 
 originalOwners.set("stores-boards", "kevin");
 originalOwners.set("pens-harness", "thud");
 originalOwners.set("control-seal", "overseer");
-export const itemOwner = (w: World, id: string): string | null => w.living?.gifts?.[id] ? w.living.gifts[id].to ?? "player" : (w.scenario && id === "supply-key" ? "kevin" : originalOwners.get(id)) ?? (id.startsWith("made-") ? "player" : null);
+export const itemOwner = (w: World, id: string): string | null => w.living?.gifts?.[id] ? w.living.gifts[id].to ?? "player" : reserveOwner(w,id) ?? (w.scenario && id === "supply-key" ? "kevin" : originalOwners.get(id)) ?? (id.startsWith("made-") ? "player" : null);
 const name = (w: World, id: string) => w.things.find(t => t.id === id)?.name ?? id;
 const local = (w: World, id: string) => w.things.find(t => t.id === id && (t.room === w.room || t.room === "party"));
 /** Only the opening allows a negotiated exchange of owned table stock.

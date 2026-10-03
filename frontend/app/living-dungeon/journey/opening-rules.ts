@@ -1,3 +1,4 @@
+import {finishEchoReserveRequest} from './echo-reserve';
 /** The opt-in opening rules advance once per completed player request.
  * Saved journals, rather than clocks or dialogue claims, are the authority. */
 import type { Effect, Proposal, Resolution, Thing, World } from './engine';
@@ -55,7 +56,7 @@ const warning = (id: Person) => id === 'gary'
   ? 'Gary warns: “Enough. I am checking that workbench next.” After your next attempt, he will act unless you change the situation.'
   : 'Kevin warns: “Hands off. I am putting the spares under guard.” After your next attempt, uncollected hammer and boards will need an agreement or a risky attempt.';
 export function openingWarning(result: Pick<Resolution,'changes'>): string | null {
-  return result.changes.find(line => line.startsWith('Gary warns:') || line.startsWith('Kevin warns:')) ?? null;
+  return result.changes.find(line => line.startsWith('Gary warns:') || line.startsWith('Kevin warns:') || line.startsWith('Echo warns:')) ?? null;
 }
 export function openingStatus(w: World): string[] {
   if (!w.opening) return [];
@@ -121,9 +122,9 @@ export function finishOpeningRequest(before: World, _p: Proposal, result: Resolu
   if (result.changes.length > start) {
     const memory = after.memories.at(-1);
     if (memory) after.memories[after.memories.length-1] = memory + ' ' + result.changes.slice(start).join(' ');
-    return {...result,agendaBefore,agendaBeats:beats};
+    return finishEchoReserveRequest(before,{...result,agendaBefore,agendaBeats:beats});
   }
-  return result;
+  return finishEchoReserveRequest(before,result);
 }
 export function openingContext(w: World) {
   if (!w.opening) return undefined;

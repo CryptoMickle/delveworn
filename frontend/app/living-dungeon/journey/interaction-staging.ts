@@ -64,6 +64,11 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
 }
 
 function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {
+  if(outcome.reserveBefore) {
+    const primary=stageResolvedTurn(before,proposal,{...outcome,world:outcome.reserveBefore,reserveBefore:undefined,reserveBeats:undefined});
+    const beats=outcome.reserveBeats??[];
+    return {...primary,beats:[...primary.beats,...beats],positions:{...primary.positions,...(outcome.world.room===3&&outcome.world.echoReserve?.point?{echo:outcome.world.echoReserve.point}:{})}};
+  }
   if (outcome.agendaBefore) {
     const primary = stageResolvedTurn(before,proposal,{...outcome,world:outcome.agendaBefore,agendaBefore:undefined,agendaBeats:undefined});
     const changed = Object.keys(outcome.world.opening ?? {}).filter(id => outcome.agendaBefore!.opening?.[id as "gary"|"kevin"].state !== outcome.world.opening?.[id as "gary"|"kevin"].state);
@@ -306,6 +311,14 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     if(beat.kind==="report") frame.reports=copy(after.reports);
     beat.point=find(beat.target) ? point(beat.target) : source ?? point("player");
     emit(beat);
+    if(outcome.reserveQuench&&beat.kind==='damage'&&beat.target==='echo') {
+      const q=outcome.reserveQuench;
+      frame.combat=copy(q.before.combat);
+      emit({kind:'fire',target:'echo',name:'Echo',text:'The burning hit catches Echo alight. The impact injury remains.',point:point('echo')});
+      frame.combat=copy(q.after.combat);frame.echoReserve=copy(q.after.echoReserve);
+      const reserve=find('echo-water'),used=q.after.things.find(t=>t.id==='echo-water');if(reserve&&used)reserve.water=used.water;
+      emit({kind:'wet',target:'echo',name:'Echo',text:q.text,point:point('echo')});
+    }
   }
   if (contactRules(before) && !responsesShown) checkedMoves(outcome.responses);
   return {...raw,beats,positions:copy(frame.actors!)};

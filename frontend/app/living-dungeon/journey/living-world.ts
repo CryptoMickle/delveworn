@@ -172,7 +172,12 @@ export function livingAdvice(w:World):string[] {
   if(!w.living||w.won)return [];
   const advice=[];
   if(!w.opening&&w.room===1&&get(w,"stores-door").tags.includes("broken"))advice.push("Milo: “The ramp has fallen. We could fit a loose wooden part with a separate metal tool and keep the tool. Or we could rig a line and climb.”");
-  if(w.room===3){const kinds=w.reports.filter(r=>r.status==="sent").map(r=>r.kind);advice.push(kinds.length?`Echo has laid out counters to ${[...new Set(kinds)].join(", ")}. Try a different method.`:"Echo has received no reports. Your earlier tricks remain unknown.");advice.push("Echo sets his weight behind each blow. A direct exchange is dangerous: guard to create an opening, disarm him, or use the room.");}
+  if(w.room===3){
+    const kinds=w.reports.filter(r=>r.status==="sent").map(r=>r.kind),counters=w.echoReserve?kinds.filter(kind=>kind!=="fire"):kinds;
+    if(w.echoReserve&&kinds.includes("fire"))advice.push("A fire report reached Echo. His knowledge alone does not remove smoke cover or prevent ignition; any response depends on his actual physical reserve and ability to use it.");
+    if(counters.length||!kinds.length)advice.push(counters.length?`Echo has laid out counters to ${[...new Set(counters)].join(", ")}. Try a different method.`:"Echo has received no reports. Your earlier tricks remain unknown.");
+    advice.push("Echo sets his weight behind each blow. A direct exchange is dangerous: guard to create an opening, disarm him, or use the room.");
+  }
   return advice;
 }
 export function livingContext(w:World) {

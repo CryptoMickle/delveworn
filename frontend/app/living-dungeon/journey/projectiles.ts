@@ -48,7 +48,7 @@ export function landThrow(w: World, e: Effect, hit: boolean, changes: string[]) 
   if (target.tags.includes("wet")) {
     item.tags = item.tags.filter(t => t !== "burning"); delete item.litAt;
     changes.push(`${target.name} is wet: the flame goes out on contact. They do not catch fire.`);
-  } else if (target.id === "echo" && w.reports.some(r => r.kind === "fire" && r.status === "sent")) {
+  } else if (!w.echoReserve && target.id === "echo" && w.reports.some(r => r.kind === "fire" && r.status === "sent")) {
     changes.push("Echo's delivered fire report prepared him: he brushes the flame away before it catches. The impact still hurts.");
   } else if (vitality(w,target.id).health > 0) {
     w.combat!.burns ??= {}; w.combat!.burns[target.id] = {litAt:w.turn+1};

@@ -159,6 +159,14 @@ export function memoryObserver(memory: JourneyMemory): ReplayObserver {
     if(attempt) memory.recentAttempts=[...(memory.recentAttempts??[]),attempt].slice(-3);
     const steps = result.segments?.length ? result.segments : [{before,proposal:p,result}];
     steps.forEach((s,i)=>recordStep(memory,index,i,s.before,s.proposal,s.result));
+    const old=before.echoReserve,now=result.world.echoReserve;
+    if(old&&now) {
+      let serial=0;
+      const add=(text:string,key:string)=>memory.events.push({id:`${index}:${steps.length}:${serial++}`,turn:result.world.turn,room:3,source:'outcome',kind:'interaction',subjects:['echo','echo-water','witness',...(now.sourceReportId?[now.sourceReportId]:[])],text,important:true,key,actor:'echo'});
+      if(old.warnedAt!==now.warnedAt&&now.warnedAt!==undefined)add(now.message,`echo-reserve-warning:${now.warnedAt}`);
+      if(old.preparedAt!==now.preparedAt&&now.preparedAt!==undefined)add('Echo brings his original one-measure water jug beside the gate after the delivered fire report. It can still be moved, emptied or broken.',`echo-reserve-prepared:${now.preparedAt}`);
+      if(old.spentAt!==now.spentAt&&now.spentAt!==undefined)add('Echo spends the reserve jug’s last measure to extinguish the flames on himself. The impact injury remains; the original jug is empty.',`echo-reserve-spent:${now.spentAt}`);
+    }
   };
 }
 export function readJourney(save: unknown) {

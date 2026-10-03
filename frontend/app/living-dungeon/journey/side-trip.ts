@@ -23,7 +23,7 @@ export function newExpandedSave(): Save {
 export function newDeeperSave(): Save {
   return {...newExpandedSave(),version:14,scenario:DEEPER_SCENARIO};
 }
-export function newOpeningSave(): Save { return {...newDeeperSave(),version:16,scenario:HEART_SCENARIO}; }
+export function newOpeningSave(): Save { return {...newDeeperSave(),version:16,echoReserveVersion:1,scenario:HEART_SCENARIO}; }
 export function newHeartSave(): Save { return {...newDeeperSave(),version:15,scenario:HEART_SCENARIO}; }
 export function seedHeartJourney(w: World): World { return extendHeartJourney(seedDeeperJourney(w)); }
 export function seedExpandedJourney(w: World): World {
