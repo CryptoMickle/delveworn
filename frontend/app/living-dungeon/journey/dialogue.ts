@@ -26,7 +26,7 @@ export function hasUnsupportedPassageClaim(world: World, proposal: Proposal): bo
       if (line.trim().endsWith("?") || /\b(?:if|whether|unless|until)\b/i.test(line)) return false;
       const permission = /\b(?:i|we)\s+(?:(?:will|can|shall)\s+)?(?:let|allow|permit)\s+you\b[^.!?]*\b(?:pass|through|leave)\b/i.test(line)
         || /\byou(?:\s+and\s+milo)?\s+(?:may|can|are free to|have (?:my )?permission to)\s+(?:pass|go through|leave|use the gate)\b/i.test(line);
-      const opened = /\b(?:gate|door|way|path)\s+(?:is|stands|remains)\s+(?:now\s+)?(?:open|clear)\b/i.test(line);
+      const opened = /\b(?:gate|door|way|path)\s+(?:is|stands|remains)\s+(?:(?:now|already|still|currently)\s+)?(?:open|clear)\b/i.test(line);
       return permission && !facts.willing || opened && !facts.open;
     });
   });
