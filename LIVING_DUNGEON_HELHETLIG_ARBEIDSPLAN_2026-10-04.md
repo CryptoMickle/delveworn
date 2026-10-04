@@ -4,7 +4,7 @@ Dato: 4. oktober 2026. Status: teknisk variant publisert; menneskelig vurdering 
 
 ## Gjeldende arbeidsplan for de nye innlevelsesbruddene
 
-[Arbeidsplan for bedre flyt og handlefrihet](LIVING_DUNGEON_ARBEIDSPLAN_FLYT_2026-10-04.md) konkretiserer den siste spillerprøvens funn i åtte pakker: pålitelig forhandling, forståelige nederlag, samsvar mellom dialog og sluttstatus, sverd som faktisk eiendel og pant, romfokus, én avgrenset rytmeprototype, teknisk utgivelseskontroll og menneskelige prøver.
+[Arbeidsplan for bedre flyt og handlefrihet](LIVING_DUNGEON_ARBEIDSPLAN_FLYT_2026-10-04.md) konkretiserer den siste spillerprøvens funn i ni pakker: pålitelig forhandling, forståelige nederlag, samsvar mellom dialog og sluttstatus, sverd som faktisk eiendel og pant, fullskjerm med beslutningstekst i rommet, sammenhengende talestyring, én avgrenset rytmeprototype, teknisk utgivelseskontroll og menneskelige prøver. Brukerens tillegg om spilling uten trykking er innarbeidet i FL05 og nye FL09: vanlig spilling med stemmen etter oppstart/tillatelse, synlig rom og avbrudd uten samtalepanel. FL09 prioriteres foran rytmeprototypen; eksisterende stemmenavn, kvoter og lagringer beholdes.
 
 **Status:** kun planlagt. Neste konkrete implementeringsoppgave er FL01, med syntetisk Gary-forløp og eksisterende feilmetadata. Ingen av de nye rettingene er gjennomført i planarbeidet. Tekniske leveranser og menneskelig vurdering får separate ferdigkriterier; tidligere ferdigmeldinger nedenfor beholder historisk status.
 

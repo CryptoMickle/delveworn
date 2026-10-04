@@ -1,6 +1,6 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
-Dato: 4. oktober 2026. Status: planlagt. Ingen av arbeidspakkene nedenfor er startet eller publisert som del av denne planleveransen.
+Dato: 4. oktober 2026. Oppdatert med fullskjerm og sammenhengende talestyring. Status: planlagt. Ingen av arbeidspakkene nedenfor er startet eller publisert som del av denne planleveransen.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**
 
@@ -16,6 +16,14 @@ All ny spillertekst, dialog og spilltest skal være på engelsk. Modeller, Marin
 
 Prøven dekket kampanjen fra Watch Room til Chairman, med gjenbesøk hos Kevin. Den dokumenterer ikke senere redning, avslutning, standardreisens opplevelse eller menneskelig oppslukthet. De ukjente årsakene bak det opprinnelige osteforsøket og svaravbruddet skal fortsatt merkes som ukjente inntil bevis foreligger.
 
+## Ny hovedretning: spill inne i rommet
+
+Brukerens tillegg 4. oktober: Den todimensjonale verdenen skal fylle skjermen, vanlig spilling skal kunne foregå med tale uten trykking, og opplysningene man trenger for å velge skal være synlige i bildet. Dette innarbeides i FL05 og den nye FL09. Målet er en sammenhengende spilleopplevelse etter oppstart, ikke en større versjon av dagens samtalepanel. Skriving og trykking beholdes som alternative betjeningsformer.
+
+**Vurdering:** Dette kan redusere avstanden mellom idé, handling og synlig konsekvens. Det gjør ikke dårlige avtaler, uklare nederlag eller ensformige situasjoner interessante i seg selv. FL01–FL03 er derfor fortsatt grunnarbeidet. Tale blir heller ikke et fremskritt hvis spilleren må huske bestemte kommandoer, vente på opplesning av alle detaljer eller gjenta seg for å stoppe en handling.
+
+**Ærlig plattformgrense:** Planlegg én uttrykkelig oppstart i spillet, pluss eventuelle nettleserdialoger. Mikrofontilgang krever tillatelse; nettleserens fullskjerm krever brukeraktivering, og lyd kan være blokkert før samhandling. En talekommando alene kan derfor ikke garanteres å starte alt. Rommet skal uansett kunne fylle nettleserens tilgjengelige visningsflate, også der ekte fullskjerm ikke støttes. Fysisk iPhone, bakgrunn/retur og avbrudd fra operativsystemet må prøves separat. Dette er plattformkrav, ikke et krav om å trykke mellom vanlige handlinger. Kilder: [mikrofontilgang](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia), [fullskjerm](https://developer.mozilla.org/en-US/docs/Web/API/Element/requestFullscreen), [lydavspilling](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay), lest 4. oktober 2026.
+
 ## Arbeidsrekkefølge
 
 | Pakke | Prioritet | Konkret leveranse | Avhengighet | Status |
@@ -24,12 +32,13 @@ Prøven dekket kampanjen fra Watch Room til Chairman, med gjenbesøk hos Kevin. 
 | FL02 | Først | Forståelig forklaring når et delsteg feiler | FL01s spor av utførelsen | Ikke startet |
 | FL03 | Først | Sluttstatus, replikk, rom og opplesning stemmer overens | FL01 og FL02 | Ikke startet |
 | FL04 | Deretter | Overlevering og pant av spillerens faktiske sverd | Stabil avtale- og resultatbehandling | Ikke startet |
-| FL05 | Deretter | Mer plass til rommet og kortere vei til neste handling | FL02 og FL03 | Ikke startet |
+| FL05 | Deretter | Fullskjermsvisning med nødvendig beslutningstekst i rommet | FL02 og FL03 | Ikke startet |
+| FL09 | Etter FL05 | Sammenhengende talestyring uten trykking under vanlig spilling | FL01–FL03 og FL05; egen teknisk prøve | Ikke startet |
 | FL06 | Deretter | Én testbar variasjon i rytmen ved Kevins ferdig reparerte rampe | FL01–FL05 | Ikke startet |
-| FL07 | Før utgivelse | Sammenhengende teknisk kontroll og kontrollert publisering | FL01–FL05; separat vurdering av FL06 | Ikke startet |
+| FL07 | Før hver utgivelse | Sammenhengende teknisk kontroll og kontrollert publisering | Den aktuelle pakken; egen talekontroll for FL09 | Ikke startet |
 | FL08 | Etter teknisk kontroll | Menneskelig vurdering av innlevelse og fysisk utstyr | Stabil testversjon og faktiske deltakere | Uutført |
 
-FL04 og FL05 kan utvikles parallelt etter at kontrakten for faktisk utførelse og sluttresultat er avklart. FL06 er en designhypotese med egen utprøving; ferdige feilrettinger skal kunne publiseres før den er vurdert av mennesker.
+FL04 og FL05 kan utvikles parallelt etter at kontrakten for faktisk utførelse og sluttresultat er avklart. FL09 er prioritert foran rytmeprototypen FL06 etter romvisningen. Nummereringen beholdes for sporbarhet. FL06 er en designhypotese med egen utprøving; ferdige feilrettinger skal kunne publiseres før den er vurdert av mennesker. En tidlig, isolert prøve av lytting og avbrudd i FL09 kan undersøkes parallelt uten å endre spillmotoren.
 
 ## FL01 Pålitelig forhandling og fortsettelse
 
@@ -109,9 +118,19 @@ Skill mellom en enkelt tillatt operasjon, faktisk samarbeid, fortsatt mistillit 
 
 **Problemet:** Overskrift, innramming, inspeksjonskort og gjentatt regeltekst konkurrerer med rommet. Detaljene ble åpnet manuelt i prøven og ble stående åpne; det skal tas hensyn til i sammenligningen.
 
-**Arbeid:** Stram inn førsteskjermens toppområde. Hold spiller, Milo, relevant romhendelse og primær handlingskontroll tilgjengelige på det kontrollerte desktop-formatet. Vis kortresultatet én gang på den aktive hovedflaten. Gi inspeksjon og kilde-lesing tydelig vei tilbake til rommet uten tap av tekstutkast eller valgt person.
+**Arbeid:** Lag en egen rommodus som fyller tilgjengelig skjermflate. Fjern hovedsidens overskrift, kortkolonner og faste handlingsmeny fra denne flaten; gjør dem tilgjengelige ved behov. Tilby nettleserens fullskjerm der det støttes, med samme spillbare oppsett uten fullskjermtillatelse. Behold rommets proporsjoner, lesbare figurer og synlige utganger; ikke strekk grafikken eller kutt bort relevante personer for å fylle et smalt mobilbilde. Nærvisning og kameraflytting må også kunne styres med tale i FL09. Stram inn førsteskjermens toppområde. Hold spiller, Milo, relevant romhendelse og primær handlingskontroll tilgjengelige på det kontrollerte desktop-formatet. Vis kortresultatet én gang på den aktive hovedflaten. Gi inspeksjon og kilde-lesing tydelig vei tilbake til rommet uten tap av tekstutkast eller valgt person.
 
 Arkivfunnet skal være en lesbar, datert oppføring. Bevar kunnskapsgrensen med én kort presisering; teksten skal ikke love nåværende fjernkunnskap. Detaljvalg som spilleren har gjort skal ikke tvangslukkes for å få et penere skjermbilde. Mobil beholder tilgjengelig handlingsknapp og tydelig resultat uten at et panel åpnes automatisk over rommet.
+
+**Informasjon i synsbildet:**
+
+- En liten fast statusstripe viser helse, tur og relevant fare/mistanke. Den skal ikke bli et nytt kontrollpanel.
+- Ved valgt figur eller gjenstand: navn og vesentlig tilstand, for eksempel «Milo · Chained», «Gary · Holding your sword» eller «Gate · Locked». Vis bare fakta spilleren faktisk kjenner. NPC-påstander og Tillys antakelser skal ikke se ut som sikre verdensfakta.
+- Ved en konkret avveining: synlige vilkår, hvem som får hva, kjent kostnad og fare. Vanlige handlinger får fortsatt ingen obligatorisk «én tur»-bekreftelse. En reell avklaring eller eksisterende risikobekreftelse kan besvares med tale.
+- En kort tekstlinje viser hva spillet oppfattet. Undertekst og kortresultat viser faktisk reaksjon og endring. Viktig avslag, utestående vilkår eller fare må ikke forsvinne med et kort tidsur før spilleren har fått brukt opplysningen.
+- Full journal, lange kilder og inventar åpnes bare etter ønske, i en avgrenset visning med rommet fortsatt synlig. «Read more», «Next» og «Back to the room» må gi tilgang uten rulling eller trykking i FL09. Ingen automatisk opplesning av hele journalen.
+
+Tekstplasser må ta hensyn til figurer, handlingsområde, mobilens sikre kanter og økt tekststørrelse. Ikke legg alle navn, beholdninger og regeltekster oppå rommet samtidig. Det spilleren trenger for det aktuelle valget skal kunne leses uten å spørre Tilly om grunnleggende synlige forhold.
 
 **Ferdig når:**
 
@@ -121,7 +140,57 @@ Arkivfunnet skal være en lesbar, datert oppføring. Bevar kunnskapsgrensen med 
 - Med detaljer sammenfoldet er avslag og delvis nederlag fortsatt synlig. Med detaljer åpne er hele historikken lesbar uten at knapper havner utenfor tilgjengelig område.
 - Tastatur, fokus, redusert bevegelse og tekstmodus kontrolleres automatisk der det er mulig. Fysisk iPhone, faktisk tastatur/mikrofon og VoiceOver får egne manuelle resultater.
 
-**Arbeidsområder:** `client.tsx`, `journey.module.css`, kilde-/inspeksjonsvisning og de eksisterende testene for første handling, sammensatte resultater og mobilpaneler.
+**Arbeidsområder:** `client.tsx`, `scene.tsx`, `journey.module.css`, kilde-/inspeksjonsvisning og de eksisterende testene for første handling, sammensatte resultater og mobilpaneler.
+
+## FL09 Sammenhengende spilling med tale
+
+**Kontrollert utgangspunkt:** `use-dictation.ts` tar et avgrenset MediaRecorder-opptak og sender det etter stopp; mikrofonsporet lukkes mellom opptak. `tilly-bubble.tsx` ber om trykk for opptak, sending og avbrudd. `use-tilly-voice.ts` har allerede strømmende Marin-avspilling, buffer og stopp, og `client.tsx` har vern mot forsinkede svar og endret lagring. Det finnes ikke en ferdig automatisk samtalesløyfe. Disse funnene bygger på kildekontroll, ikke en fysisk taleprøve.
+
+**Opplevelsen:** Etter «Start voice play» og nødvendig tillatelse er en liten Tilly til stede i kanten av rommet. Hun viser med både tekst og diskret animasjon når hun lytter, behandler eller svarer. Spilleren kan snakke, tenke i stillhet og svare på en avklaring uten å åpne et panel eller trykke send. Rommet viser hvem som går, snakker, gir fra seg noe og endrer tilstand. Stillhet bruker ingen tur og utløser ingen påtvunget forklaring fra Tilly.
+
+### A. Avgrenset teknisk prøve før videre integrasjon
+
+Prøv først i et isolert rom: opptak → oppdaget slutt på ytring → eksisterende transkripsjon → handling/avklaring → Marin → ny lytting. Bruk lokal oppdagelse av tale og stillhet til å avgrense ytringer; bevar korte tenkepauser og første lyd i neste ytring. Ikke last opp kontinuerlig stillhet. Vis aldri «Listening» uten et fungerende lydopptak.
+
+Undersøk samtidig avbrudd med høyttaler: spilleren skal kunne bryte inn mens Tilly svarer, uten at Tillys egen stemme blir nye kommandoer. Ekko/støy må prøves med faktisk lyd; et mikrofonflagg er ikke bevis på at det virker. Å vente på full transkripsjon før lyden stoppes er ikke tilstrekkelig raskt for naturlig avbrudd. Ikke velg ny modell, stemme, sanntids-API eller abonnement som standardløsning. Dokumenter først hvor dagens opptak, transport og avspilling er tilstrekkelig og hvor en endring faktisk trengs. En ren vekselvis samtale kan være en intern prototype, men er ikke ferdig FL09 hvis stemmen ikke kan avbrytes.
+
+### B. Betjening uten skjulte krav om trykking
+
+| Hensikt | Eksempel på engelsk | Forventet håndtering |
+| --- | --- | --- |
+| Bevege seg | «Walk over to Gary», «A little to the left», «Stop there» | Faktisk gang og orientering; ombestemmelse underveis. Gjeldende regler for turbruk beholdes. |
+| Se og forstå | «Look at the lock», «What am I carrying?», «Show my promises» | Samme kjente fakta som inspeksjon og journal, uten ny tur der lesing allerede er gratis. |
+| Forsøke noe eget | «Offer Gary the bell if he lets Milo go» | Eksisterende AI-tolkning, avtaler og motor; ingen reduksjon til en liste med godkjente fraser. |
+| Avklare og korrigere | «The other door», «No, keep the sword», «Yes, do that» | Tydelig referanse til riktig ventende spørsmål og gjeldende verden. Ingen gammel plan slipper gjennom. |
+| Styre samtalen | «Stop», «Repeat that», «Read the rest», «Back to the room» | Kontroll av lyd/visning uten en unødvendig ny AI-forhandling. |
+| Reise og avslutte | «Go back to Kevin», «Pause the game», «End voice mode» | Vanlige ruter og lagring beholdes; mikrofon og lyd stoppes når modusen avsluttes. |
+
+Eksemplene er testformuleringer, ikke en pålagt grammatikk. Presise UI-kommandoer kan håndteres direkte når teksten er gjenkjent; nye kreative hensikter går fortsatt gjennom AI. «Could I…?» og «What would happen if…?» skal kunne være spørsmål, ikke automatisk utførelse. Uklar person/dør avklares med synlig markering og et kort spørsmål. Talebetjening skal også dekke eventuelle bekreftelser, detaljer, køstopp og tilbakegang som ellers ville tvunget frem et trykk.
+
+### C. Avbrudd, venting og kostnader
+
+- Avbryt lyden ved påvist innsnakk og behandle ny hensikt først når den er forstått. Hold en ennå ikke utført plan tilbake mens innsnakket avklares, slik at et ferdig AI-svar ikke rekker å utføre planen midt i spillerens «Wait…». «Stop» skal kunne avbryte lyd, ventende plan og gjenstående vandring. En handling som allerede er utført skal ikke oppheves eller sendes en gang til. Bruk eksisterende binding til rom, lagring og forespørsel.
+- En rettelse stopper en ventende plan. En ekstra handling må skilles fra rettelsen; eksisterende kø skal ikke begynne å utføre gamle handlinger når taleturen slutter. Ny risiko eller ny kunnskap stopper videre utførelse på samme måte som ellers.
+- Tale og romavspilling bruker FL03s registrerte hendelser i riktig rekkefølge. Tilly skal ikke beskrive en fremtidig handling som fullført, og en lang opplesning skal ikke låse neste valg. Kritisk resultat står lesbart når tale avbrytes.
+- Ved teknisk feil: bevar hensikt, vis hvilken del som feilet, og muliggjør muntlig retry når transkripsjonen virker. Ved mistet mikrofon eller transkripsjon er et trykk/skriving en nødvendig reserve; ikke påstå at dette kan repareres med en stemme spillet ikke kan høre.
+- Skill samtalepause med lokal lytting fra «Microphone off». Når mikrofonen faktisk er av, kan ikke «Resume» høres; ny aktivering kan kreve et trykk. Ingen skjult bakgrunnslytting. Ved skjult side eller avslutning lukkes opptak, og forsinkede resultater avvises.
+- Behold Marin, kvoter og eksisterende opptaksgrenser. Lokalt opptak, transkripsjon og AI-lyd skal forklares kort ved oppstart. Stillhet, egne svar og feil skal ikke lage en strøm av betalende kall. Råopptak lagres ikke som del av reisen. Kvotegrense vises før spilleren fortsetter å snakke til en utilgjengelig tjeneste.
+
+### D. Ferdigkriterier og prøvebudsjett
+
+Kjør først en syntetisk kontroll med minst 20 sammenhengende engelske ytringer over to rom: inspeksjon, gange, samtale, overlevering, kreativ handling, avklaring, ombestemmelse, avbrudd under lyd og venting, gjenbesøk, journal og avslutning. Etter oppstart skal ingen vanlig handling kreve klikk, trykk eller tastatur. Dette kan dokumenteres som programvareflyt med kontrollert lyd; det er ikke bevis på fysisk mikrofonkvalitet.
+
+Kontroller særskilt at en to sekunders tenkepause inne i en uferdig setning ikke utfører første halvdel alene; prøv også korte komplette ytringer slik at alt ikke blir tregere. «No, give it to Milo» under venting skal avvise det gamle svaret. «Repeat that» skal bare lese opp, uten ny spillhandling. Bakgrunnsprat, støy og Tillys egen stemme skal ikke flytte ting eller bruke turer. Vis tydelig om spillet venter på flere ord eller har sendt ytringen.
+
+Gjenbruk `journey-voice.spec.ts`, `journey-voice-continuity.spec.ts`, `journey-voice-playout.spec.ts` og `journey-voice-timing.spec.ts` under `frontend/tests/e2e/`; de eksisterende prøvene av avbrudd, rekkefølge og lyd må fortsatt bestå.
+
+Mål slutt på ytring → oppfattet hensikt → synlig handling → første hørbare svar hver for seg, og avbrudd → stoppet lyd. Et foreløpig mål er lokalt lydstopp innen 300 ms fra påvist innsnakk; opplevd forsinkelse fra faktisk stemmestart må måles separat. Ikke lov en bestemt samlet AI-svartid før den er målt. Stillhet, etterklang, korte tenkepauser, Tilly over telefonhøyttaler, hodetelefoner, nettverksfeil, kvote, bakgrunn/retur og bytte av lydutgang inngår i kontrollene.
+
+**Egen øvre ramme for agentkjørte betalte FL09-prøver etter de lokale testene:** 8 transkripsjonsforsøk, 6 underliggende TTS-forsøk med høyst 3 minutter generert tale samlet, og 4 hovedforespørsler / 8 underliggende planleggingsforsøk. Retries teller. De siste tellerne kommer i tillegg til FL07s 10/20 for de andre pakkene; dermed høyst 14 hovedforespørsler / 28 providerforsøk for planlegging i hele planen. Dette endrer ikke produksjonskvoter. Ingen av forsøkene er brukt i denne planoppdateringen; ukjent forbruk stopper nye betalte prøver. FL08s faktiske menneskeprøver må dokumenteres særskilt.
+
+Før modusen omtales som fungerende på iPhone må en fysisk iPhone-prøve gjennomføres med mikrofon, høyttaler, Marin og null nødvendige trykk mellom normale handlinger. Visuell WebKit-kontroll og syntetisk lyd gir egne resultater. Sammenlign også med skriving: færre trykk er ikke en gevinst hvis spilleren venter mer, mister oversikt eller blir sliten av å snakke. En teknisk godkjent prototype er ikke dokumentasjon på at spillet er mer gripende.
+
+**Arbeidsområder:** `use-dictation.ts`, `use-tilly-voice.ts`, `voice-audio.ts`, `tilly-bubble.tsx`, `client.tsx`, romvisning, eksisterende transkripsjons-/taleendepunkter og tale-/kø-/avbruddstester. Bygg en felles styring av samtaletilstanden rundt eksisterende mekanikker; unngå en egen alternativ spillmotor.
 
 ## FL06 Én avgrenset prøve av bedre spillrytme
 
@@ -148,7 +217,7 @@ Bruk egne syntetiske lagringer. Gjenbruk tidligere bevis som regresjonsgrunnlag,
 5. Begrenset ekte AI-prøve mot isolert kandidat. Fang originale forespørsler/svar, proposal, faktisk kast og registrerte utfall, sammen med requestId, providerforsøk og tidssegmenter. Utfør en sammenhengende Watch → Kevin → Archive → Chairman → Thud → Chairman-reise teknisk, og verifiser de endrede AI-grensene på utvalgte steg. Merk tydelig hvilke deler som bruker direkte, støttede handlinger eller kontrollerte svar.
 6. Publiser bare kontrollerte rettinger. Verifiser hvilken deployment domenet peker til og kjør relevante offentlige UI-prøver i egne økter. Ingen brukerlagring skal åpnes eller erstattes. Dokumenter publisert versjon, omfang og utestede forhold.
 
-**Samlet ramme for agentkjørte ekte AI-prøver i denne leveransen:** høyst 10 hovedforespørsler, 20 underliggende providerforsøk og 0 TTS. Dette er et tak, ikke et mål. Dekk Garys vilkår/aksept/fortsettelse, Kevin, Witness, sverdpant og nødvendig oppfølging; bruk reserverte forsøk bare til et konkret uavklart kontrollbehov. Tellerne skal gå på tvers av delpakkene. Ukjent forbruk stopper nye betalende forsøk til tellingen er avklart, mens øvrig kode-/testarbeid kan fortsette. Ingen omkjøring kun for å få et vellykket kast.
+**Ramme for agentkjørte ekte AI-prøver i FL01–FL07:** høyst 10 hovedforespørsler, 20 underliggende providerforsøk og 0 TTS. FL09 har en separat, begrenset talekontroll beskrevet ovenfor. Dette er et tak, ikke et mål. Dekk Garys vilkår/aksept/fortsettelse, Kevin, Witness, sverdpant og nødvendig oppfølging; bruk reserverte forsøk bare til et konkret uavklart kontrollbehov. Disse tellerne skal gå på tvers av FL01–FL07; før en samlet logg også for FL09. Ukjent forbruk stopper nye betalende forsøk til tellingen er avklart, mens øvrig kode-/testarbeid kan fortsette. Ingen omkjøring kun for å få et vellykket kast.
 
 En vellykket ekte AI-prøve dokumenterer ikke alle feilgrener. En ekte suksess forklarer heller ikke automatisk det opprinnelige «No reply»-tilfellet. Ingen hørbar tale kan godkjennes på grunnlag av tekst- eller lydkodeprøver.
 
@@ -156,7 +225,7 @@ En vellykket ekte AI-prøve dokumenterer ikke alle feilgrener. En ekte suksess f
 
 Bruk [den eksisterende menneskeprotokollen](audit/living-dungeon-campaign-2026-10-04/HUMAN_PLAYTEST.md). Ingen deltakere er rekruttert eller prøvd gjennom denne planen. Rekruttering, eksterne henvendelser og menneskesesjoner er ikke utført av agenten.
 
-Observer uten å lære bort løsningen: hva spilleren vil, om en egen idé blir forstått, hvordan de tolker et nederlag, om de husker en person og om de selv velger å fortsette. Skill en tilfredsstillende kort avslutning fra kjedsomhet, forvirring og teknisk avbrudd. Prøv FL06 mot dagens overgang med separate førstegangsinntrykk; ikke tell samme persons nye forsøk som en uavhengig ny spiller.
+Observer uten å lære bort løsningen: hva spilleren vil, om en egen idé blir forstått, hvordan de tolker et nederlag, om de husker en person og om de selv velger å fortsette. Skill en tilfredsstillende kort avslutning fra kjedsomhet, forvirring og teknisk avbrudd. Prøv også FL05/FL09 med en spiller som bruker tale og romvisning uten opplæring i en kommandoliste: kan vedkommende se grunnlaget for et valg, avbryte og forstå utfallet? Skill dette fra FL06, slik at endret grensesnitt ikke forveksles med endret spillinnhold. Prøv FL06 mot dagens overgang med separate førstegangsinntrykk; ikke tell samme persons nye forsøk som en uavhengig ny spiller.
 
 Mål faktisk sendetid, forståelig respons og tid til kontrollen er tilbake, adskilt fra modell-/nettverkstid. Registrer antall omformuleringer for samme hensikt, hjelpebehov, misforståtte utfall, tekniske avbrudd og en senere følge av eget valg som spilleren selv legger merke til. Lengre spilletid alene er ikke et suksesskriterium.
 
@@ -166,6 +235,6 @@ Fysisk iPhone/Safari, skjermtastatur, mikrofon, hørbar Marin, avbrudd under tal
 
 ## Leveranser og ferdigføring
 
-Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
+Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL09 har egen teknisk prøve og senere sammenhengende talekontroll før offentlig utgivelse. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
 
 **Neste konkrete oppgave ved gjennomføring:** Begynn med FL01. Reproduser Gary-forløpet i et navngitt syntetisk testoppsett, inspiser samtykke/risiko per delsteg og koble eksisterende API-feilmetadata til prøvebevisene. Ikke start med mer fortellingstekst eller flere hint før det er mulig å forklare hva som faktisk skjedde.
