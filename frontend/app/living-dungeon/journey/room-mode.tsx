@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { enterFullscreen, exitFullscreen, fullscreenElement, standaloneDisplay } from './fullscreen';
@@ -15,11 +15,33 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
 }) {
   const root = useRef<HTMLDivElement>(null), details = useRef<HTMLDivElement>(null), toolbar = useRef<HTMLElement>(null), controls = useRef<HTMLDivElement>(null);
   const fullscreenHelp = useRef<HTMLDialogElement>(null), fullscreenTrigger = useRef<HTMLButtonElement>(null);
+  const viewToolsId = useId();
+  const viewTrigger = useRef<HTMLButtonElement>(null), viewTools = useRef<HTMLDivElement>(null);
+  const [viewToolsOpen, setViewToolsOpen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState('');
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [standalone, setStandalone] = useState(false);
   const [fullscreenPending, setFullscreenPending] = useState(false);
-  const escapeMode = useEffectEvent(()=>{onInterrupt();onPanel(null);});
+  const escapeMode = useEffectEvent(()=>{
+    if (viewToolsOpen) { setViewToolsOpen(false); viewTrigger.current?.focus({ preventScroll: true }); return; }
+    onInterrupt();onPanel(null);
+  });
+  useEffect(() => {
+    if (!viewToolsOpen) return;
+    const dismissOutside = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Node && !viewTools.current?.contains(target) && !viewTrigger.current?.contains(target) && !fullscreenHelp.current?.contains(target)) setViewToolsOpen(false);
+    };
+    const closeHiddenDisclosure = () => { if (!viewTrigger.current?.getClientRects().length) setViewToolsOpen(false); };
+    window.addEventListener('resize', closeHiddenDisclosure);
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    return () => {
+      window.removeEventListener('resize', closeHiddenDisclosure);
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('focusin', dismissOutside);
+    };
+  }, [viewToolsOpen]);
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -56,7 +78,9 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
   // Text enlargement can wrap either bar. Keep the sheet above the actual
   // controls rather than assuming one fixed-height row.
   useEffect(() => {
+    const sceneHeader = root.current?.querySelector('[data-room-canvas]')?.firstElementChild;
     const update = () => {
+      root.current?.style.setProperty('--room-scene-header-height', `${sceneHeader?.getBoundingClientRect().height ?? 32}px`);
       root.current?.style.setProperty('--room-toolbar-height', `${toolbar.current?.getBoundingClientRect().height ?? 48}px`);
       root.current?.style.setProperty('--room-controls-height', `${controls.current?.getBoundingClientRect().height ?? 67}px`);
     };
@@ -64,6 +88,7 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
     const observer = new ResizeObserver(update);
     if (toolbar.current) observer.observe(toolbar.current);
     if (controls.current) observer.observe(controls.current);
+    if (sceneHeader) observer.observe(sceneHeader);
     return () => observer.disconnect();
   }, []);
   useEffect(() => { if (panel) { details.current?.scrollTo(0, 0); details.current?.focus({ preventScroll: true }); } }, [panel]);
@@ -83,8 +108,23 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
     onLeave();
   }
   return <div ref={root} className={styles.roomMode} style={{"--room-zoom":camera.zoom,"--room-x":`${camera.x}%`,"--room-y":`${camera.y}%`} as CSSProperties} data-room-mode="immersive" data-display-mode={nativeFullscreen ? 'fullscreen' : standalone ? 'standalone' : 'browser'}>
-    <header ref={toolbar} className={styles.toolbar}><b>The Living Dungeon</b><span>{health}</span><button onClick={() => onPanel('menu')} aria-label="Help and options">Help</button>{(!standalone || nativeFullscreen) && <button ref={fullscreenTrigger} onClick={fullscreen} disabled={fullscreenPending}>{nativeFullscreen ? 'Exit fullscreen' : 'Fullscreen'}</button>}<button onClick={leaveRoomView}>Page view</button>{voiceActive && <button onClick={onInterrupt} aria-label="Stop current action">Stop</button>}</header>
-    <div className={styles.stage} tabIndex={0} aria-label="Room view and camera">{scene}<div className={styles.camera}><button onClick={()=>onCamera({...camera,zoom:Math.min(2,camera.zoom+.25)})} aria-label="Zoom in">+</button><button onClick={()=>onCamera({zoom:1,x:50,y:50})} aria-label="Show the whole room">Fit</button><button onClick={()=>onCamera({...camera,zoom:Math.max(1,camera.zoom-.25)})} aria-label="Zoom out">−</button></div></div>
+    <header ref={toolbar} className={styles.toolbar}>
+      <b>The Living Dungeon</b>
+      <span className={styles.health}><span className={styles.fullHealth}>{health}</span><span className={styles.compactHealth} aria-label={health}>{health.replace('Health ', '')}</span></span>
+      <button onClick={() => { setViewToolsOpen(false); onPanel('menu'); }} aria-label="Help and options">Help</button>
+      <button ref={viewTrigger} className={styles.viewToggle} aria-label="View controls" aria-expanded={viewToolsOpen} aria-controls={viewToolsId} onClick={() => setViewToolsOpen(open => !open)}>View</button>
+      <div ref={viewTools} id={viewToolsId} className={styles.viewTools} data-open={viewToolsOpen} role="group" aria-label="Room display options">
+        {(!standalone || nativeFullscreen) && <button ref={fullscreenTrigger} onClick={fullscreen} disabled={fullscreenPending}>{nativeFullscreen ? 'Exit fullscreen' : 'Fullscreen'}</button>}
+        <button onClick={leaveRoomView}>Page view</button>
+        <div className={styles.camera}>
+          <button onClick={()=>onCamera({...camera,zoom:Math.min(2,camera.zoom+.25)})} aria-label="Zoom in">+</button>
+          <button onClick={()=>onCamera({zoom:1,x:50,y:50})} aria-label="Show the whole room">Fit</button>
+          <button onClick={()=>onCamera({...camera,zoom:Math.max(1,camera.zoom-.25)})} aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      {voiceActive && <button onClick={onInterrupt} aria-label="Stop current action">Stop</button>}
+    </header>
+    <div className={styles.stage} tabIndex={0} aria-label="Room view and camera">{scene}</div>
     <section className={styles.readout} aria-label="What matters now">
       {warning && <p className={styles.warning}>{warning}</p>}{heard && <p className={styles.heard}>Heard: “{heard}”</p>}
       <p role="status">{notice || outcome || caption || 'Look around, then tell Tilly what you want to try.'}</p>
