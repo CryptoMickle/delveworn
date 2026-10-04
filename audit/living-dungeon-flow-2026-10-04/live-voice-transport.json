@@ -1,0 +1,52 @@
+{
+  "runId": "flow-voice-fb16a8dd-5993-4030-8ecf-59aa72936fd4",
+  "base": "https://delveworn-33xfs6l52-crypto-mickle.vercel.app",
+  "purpose": "Real backend transport only, fixed synthetic words. No game command is executed.",
+  "text": "Look at Gary. Show my satchel.",
+  "complete": true,
+  "failure": null,
+  "planningRequests": 0,
+  "executedCommands": 0,
+  "physicalMicrophone": false,
+  "audibleVoiceAssessment": false,
+  "physicalIPhone": false,
+  "checks": [
+    {
+      "kind": "speech",
+      "status": 200,
+      "contentType": "audio/pcm",
+      "voiceAttempts": 1,
+      "serverTiming": "voice_upload;dur=0.6, voice_authorization;dur=81.0, voice_headers;dur=1648.8, voice_first_audio;dur=1.2, voice_audio;dur=0.2, voice_response;dur=1731.8",
+      "cliElapsedMs": 4370.343584,
+      "firstStdoutBodyMs": 3810.8385000000003,
+      "curlFirstResponseByteMs": 1959.231,
+      "curlTotalMs": 2511.105,
+      "timingMeaning": "curl first response byte includes headers; firstStdoutBodyMs observes the first body bytes relayed by Vercel CLI. Server-Timing records server header/PCM phases. None measures first audible playback.",
+      "bytes": 122440
+    },
+    {
+      "kind": "transcription",
+      "status": 200,
+      "contentType": "application/json",
+      "voiceAttempts": null,
+      "serverTiming": "",
+      "cliElapsedMs": 3812.2699999999995,
+      "firstStdoutBodyMs": 3799.2639580000005,
+      "curlFirstResponseByteMs": 2086.604,
+      "curlTotalMs": 2087.538,
+      "bytes": 41,
+      "text": "Look at Gary. Show my satchel.",
+      "commands": [
+        {
+          "kind": "inspect",
+          "target": "gary"
+        },
+        {
+          "kind": "inventory"
+        }
+      ],
+      "recognisedCommandCount": 2,
+      "executedCommands": 0
+    }
+  ]
+}

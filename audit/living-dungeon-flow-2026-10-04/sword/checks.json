@@ -1,0 +1,80 @@
+{
+  "source": "Observed completed local tool runs; no paid provider calls. Command summaries, not recreated terminal transcripts.",
+  "final_custody": {
+    "command": "node --import tsx --test tests/journey-sword-custody.test.ts",
+    "passed": 21,
+    "failed": 0,
+    "exitCode": 0,
+    "durationMs": 70392.326459
+  },
+  "adjacent_regressions": {
+    "conversationReference": {
+      "passed": 4,
+      "failed": 0
+    },
+    "swordStance": {
+      "passed": 17,
+      "failed": 0
+    },
+    "earlierBroaderCustodyGateTollItemAgreementUnshackleHeartPersonal": {
+      "passed": 73,
+      "failed": 0,
+      "note": "Earlier pass before final new contact and non-opening custody scope adjustments; final 21-case suite checks changed scope."
+    }
+  },
+  "browser": {
+    "initialAllThreeProfiles": {
+      "passed": 9,
+      "failed": 0,
+      "spec": "tests/e2e/journey-sword-custody.spec.ts",
+      "cases": [
+        "atomic pledge/travel/reclaim/floor/reload",
+        "refused pledge",
+        "legacy Heart actual sword combat"
+      ]
+    },
+    "finalPledgeAndDescriptions": {
+      "profiles": [
+        "desktop-chromium",
+        "android-chromium",
+        "small-iphone-webkit"
+      ],
+      "passed": 3,
+      "failed": 0
+    },
+    "mainFourRoomNewCustody": {
+      "profiles": [
+        "desktop-chromium",
+        "small-iphone-webkit"
+      ],
+      "passed": 2,
+      "failed": 0
+    },
+    "compactSwordTransferBubble": {
+      "profile": "small-iphone-webkit",
+      "passed": 1,
+      "failed": 0,
+      "durationSeconds": 30,
+      "assertion": "Whole transfer bubble bounds fit inside painted room."
+    }
+  },
+  "discarded_attempt": {
+    "case": "Android final handover rerun",
+    "failure": "Next development overlay intercepted click; trace reports Cannot write/close a CLOSED writable stream in next_dist_client. Parent confirmed simultaneous production build shared .next. Stabilized rerun passed 29.4s; no custody defect was inferred."
+  },
+  "checks": {
+    "typescript": "npx tsc --noEmit --incremental false: exit 0 after final integration",
+    "targetedLint": "exit 0",
+    "paidAI": 0,
+    "paidTTS": 0,
+    "productionSaveWrites": 0,
+    "finalTargetedStaging": "1/1 after shortened transfer copy; targeted lint exit 0."
+  },
+  "manualNotPerformed": [
+    "physical iPhone",
+    "physical microphone",
+    "audible speech",
+    "VoiceOver",
+    "human first-time playtest"
+  ]
+}

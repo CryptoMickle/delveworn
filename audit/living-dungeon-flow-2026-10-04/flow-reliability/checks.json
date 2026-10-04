@@ -1,0 +1,41 @@
+{
+  "kind": "observed automated test and visual-review record, not raw runner output",
+  "finalRoomSpec": {
+    "cases": 9,
+    "passed": 9,
+    "evidence": "/tmp/ld-room-mode-final",
+    "projects": [
+      "desktop-chromium (1265x714)",
+      "android-chromium",
+      "small-iphone-webkit"
+    ],
+    "lastChangeAfterRun": "camera inset plus enlarged-text minimum scene width/scroll pane"
+  },
+  "afterFinalLayoutChange": {
+    "cases": 3,
+    "passed": 3,
+    "evidence": "/tmp/ld-room-accessibility-final",
+    "covered": "normal fit, zoom, enlarged text, reduced motion, draft and mode/panel roundtrip, preserved saves"
+  },
+  "visualReview": {
+    "inspected": [
+      "desktop introduction",
+      "desktop fit and enlarged editor",
+      "Android enlarged editor and closed pane",
+      "small iPhone fit, enlarged editor and closed pane, refusal and partial receipt"
+    ],
+    "enlargedShortScreen": "At 200% text on 320x568 the room pane scrolls independently and retains a 240px scene; controls and editor remain reachable. Decorative title may ellipsize. This is not a claim that all content fits simultaneously at enlarged size."
+  },
+  "syntheticOnly": true,
+  "mainSaveMarkerPreserved": true,
+  "paidCallsBySubagent": 0,
+  "manualNotPerformed": [
+    "physical iPhone",
+    "physical microphone",
+    "audible Marin",
+    "VoiceOver",
+    "human player enjoyment"
+  ],
+  "originalCapturedWitnessEvidence": "../live-interpretation.json unchanged; new local regression uses exact original request, proposal, roll and changes",
+  "historicalExpectedHashesChanged": false
+}

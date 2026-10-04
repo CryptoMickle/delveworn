@@ -1,0 +1,11 @@
+✔ new passage reply acknowledges decision, while wariness and historical speech remain allowed (32.926167ms)
+✔ a contradictory passage reply gets one bounded text-only repair and diagnostic attempt count (57.58775ms)
+✔ captured conditional Witness permission receives one text-only repair without changing the original result (4353.126625ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4978.078584

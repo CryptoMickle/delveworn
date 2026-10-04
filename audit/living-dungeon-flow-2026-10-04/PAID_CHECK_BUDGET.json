@@ -1,0 +1,112 @@
+{
+  "scope": "2026-10-04 flow plan. Synthetic saves only. No user journey opened.",
+  "limits": {
+    "planningRequests": 14,
+    "planningProviders": 28,
+    "transcriptionAttempts": 8,
+    "speechAttempts": 6,
+    "speechSeconds": 180
+  },
+  "used": {
+    "planningRequests": 8,
+    "planningProviders": 8,
+    "transcriptionAttempts": 1,
+    "speechAttempts": 1,
+    "speechSeconds": 2.5508333333333297
+  },
+  "known": true,
+  "records": [
+    {
+      "category": "FL01-FL07",
+      "id": "gary-conditions",
+      "requestId": "5a6bae71-701c-4204-a647-0f71cf5a9c1f",
+      "primaryRequests": 1,
+      "providerAttempts": 1,
+      "status": "received",
+      "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-interpretation.json"
+    },
+    {
+      "category": "FL01-FL07",
+      "id": "gary-accepts",
+      "requestId": "0c69ebc0-4c37-4a3a-a4f7-e66ffc27c0c1",
+      "primaryRequests": 1,
+      "providerAttempts": 1,
+      "status": "received",
+      "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-interpretation.json"
+    },
+    {
+      "category": "FL01-FL07",
+      "id": "gary-continuation",
+      "requestId": "9577b050-49e1-48c8-b743-96a5675a5151",
+      "primaryRequests": 1,
+      "providerAttempts": 1,
+      "status": "received",
+      "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-interpretation.json"
+    },
+    {
+      "category": "FL01-FL07",
+      "id": "kevin-repair",
+      "requestId": "da3ec2ae-28f9-4693-adb0-b05cd2df4835",
+      "primaryRequests": 1,
+      "providerAttempts": 1,
+      "status": "received",
+      "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-interpretation.json"
+    },
+    {
+      "category": "FL01-FL07",
+      "id": "witness-passage",
+      "requestId": "7babaa8b-7674-43d3-ab67-67b36f01ff92",
+      "primaryRequests": 1,
+      "providerAttempts": 1,
+      "status": "received",
+      "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-interpretation.json"
+    },
+    {
+      "category": "FL01-FL07",
+      "id": "sword-pledge",
+      "requestId": "185a6c7a-d948-41bd-b512-6d2826f11fa7",
+      "primaryRequests": 1,
+      "providerAttempts": 1,
+      "status": "received",
+      "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-interpretation.json"
+    },
+    {
+      "category": "FL01-FL07",
+      "id": "sword-reclaim",
+      "requestId": "17c9ccc7-30a1-4e3f-8b7f-2412433eac8a",
+      "primaryRequests": 1,
+      "providerAttempts": 1,
+      "status": "received",
+      "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-interpretation.json"
+    },
+    {
+      "runId": "flow-voice-fb16a8dd-5993-4030-8ecf-59aa72936fd4",
+      "kind": "speech",
+      "outcome": "received",
+      "requestedText": "Look at Gary. Show my satchel.",
+      "reservedAttempts": 2,
+      "reservedSeconds": 42,
+      "startedAt": "2026-10-04T12:52:31.833Z",
+      "observedAttempts": 1,
+      "receivedSeconds": 2.5508333333333333
+    },
+    {
+      "runId": "flow-voice-fb16a8dd-5993-4030-8ecf-59aa72936fd4",
+      "kind": "transcription",
+      "outcome": "received",
+      "reservedAttempts": 1,
+      "startedAt": "2026-10-04T12:52:36.214Z",
+      "observedAttempts": 1,
+      "text": "Look at Gary. Show my satchel."
+    },
+    {
+      "category": "FL01-FL07",
+      "id": "witness-passage",
+      "requestId": "f96873b7-dfcc-44b1-8635-6be885dee58d",
+      "primaryRequests": 1,
+      "providerAttempts": 1,
+      "status": "received",
+      "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-witness-recheck.json"
+    }
+  ]
+}

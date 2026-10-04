@@ -1,0 +1,36 @@
+✔ an interrupted plan distinguishes completed, failed and unattempted steps with the actual creation (2949.620125ms)
+✔ first-craft failure never invents a result, while last-step failure retains both completed steps (2567.2985ms)
+✔ correction is a new completed attempt, not an invitation to execute the old trigger (4060.217292ms)
+✔ walking, preferences, advice, compaction and reload preserve the last physical attempt (4461.077083ms)
+✔ historical creation does not resurrect consumed material or objects left in another room (10261.629667ms)
+✔ conversation actions remain distinct from completed physical effects, and the context is bounded (5225.869834ms)
+✔ dialogue that was never reached remains unattempted even when placed first in the proposal (1260.89725ms)
+✔ API supplies grounded continuation after reload (2771.365667ms)
+✔ API rejects client-invented continuation (1220.266084ms)
+✔ writing directions are caught without banning real dialogue or altering historical replay (46.925958ms)
+✔ dialogue repair cannot change mechanics, consent or the player's speech (1.116792ms)
+✔ one bounded AI rewrite turns the reported bug into speech before preview, with no game mutation (195.537ms)
+✔ bad or mechanically different rewrites remain unplayable and are not cached (98.788625ms)
+✔ the AI endpoint accepts a walking journal and sees the actual floor position without advancing time (85.314042ms)
+✔ Witness permission in dialogue cannot contradict the actual success branch or change saved history (356.931541ms)
+✔ the six captured AB outcomes explain the final state and material cost without changing the saved journey (13838.278709ms)
+✔ a later restart and route closure replace earlier successes in the same committed plan (2538.640459ms)
+✔ a failed later pump step leads with interruption instead of promising power (1935.318292ms)
+✔ loss and injury remain more important than a machine success (1842.6765ms)
+✔ later damage to a named invention does not leave its earlier protection claim in the short receipt (2317.818917ms)
+✔ machine words inside dialogue remain speech, and real exchanges keep their chronological order (1730.284833ms)
+✔ provider rate_limit_exceeded stays unavailable, uncached and does not trigger automatic retries (409.338708ms)
+✔ provider credit_balance_exhausted stays unavailable, uncached and does not trigger automatic retries (202.191833ms)
+✔ provider project_spend_limit_exceeded stays unavailable, uncached and does not trigger automatic retries (120.403958ms)
+✔ provider server_is_overloaded stays unavailable, uncached and does not trigger automatic retries (105.319708ms)
+✔ unknown provider text and invalid retry headers cannot escape in diagnostics (61.88025ms)
+✔ an unreadable provider error still reports only its status (33.734916ms)
+✔ a provider failure during structural repair is classified as provider, not the earlier schema failure (44.307208ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37914.325375

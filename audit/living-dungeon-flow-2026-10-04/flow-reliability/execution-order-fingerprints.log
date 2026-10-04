@@ -1,0 +1,10 @@
+✔ unmarked opening world and journal retain exact pre-campaign fingerprints (356.319833ms)
+✔ unmarked v16 world and memory fingerprints remain exact and receive no reserve through replay (1987.552833ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2316.593125

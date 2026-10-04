@@ -1,0 +1,27 @@
+
+Running 19 tests using 1 worker
+
+(node:83380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:22:5 › retry keeps the original selected target despite inspection, respects cooldown and commits only once (6.2s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:37:5 › editing after a network failure starts the new idea using the newly selected reference (2.8s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:48:5 › a cancelled retry cannot execute its late reply (2.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:56:55 › a spoken idea retries through voice without recording or transcribing it again (3.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:56:55 › a spoken idea retries through writing without recording or transcribing it again (3.6s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:81:5 › a failed short answer retains the unresolved conversation and HTTP retry delay (5.1s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-idea-retry.spec.ts:98:5 › a direct room action clears the failed idea instead of retrying it in the changed room (2.4s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Things and executes exactly once (2.5s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Journal and executes exactly once (3.2s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:23:61 › a pending spoken action survives Inspect Gary and executes exactly once (3.8s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action (3.3s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (2.8s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (3.8s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (3.8s)
+  -  15 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start
+  ✓  16 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:23:5 › voice clock follows send, transcription, interpretation, room and scheduled sound without storing content (6.9s)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:37:5 › cancelled speech interpretation has no save or audio; the next recording gets its own clock (6.4s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:46:5 › readback retry adds only a speech request to the original clock (5.0s)
+  -  19 [desktop-chromium] › tests/e2e/journey-voice-timing.spec.ts:53:5 › real voice chain measures first visit and a second round in the same browser
+
+  2 skipped
+  17 passed (1.2m)

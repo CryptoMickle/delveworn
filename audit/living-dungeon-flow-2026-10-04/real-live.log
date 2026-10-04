@@ -1,0 +1,8 @@
+gary-conditions: 1 providers; 8812ms; actual roll 0.
+gary-accepts: 1 providers; 7291ms; actual roll 39.
+gary-continuation: 1 providers; 6731ms; actual roll 47.
+kevin-repair: 1 providers; 7526ms; actual roll 67.
+witness-passage: 1 providers; 11510ms; actual roll 9.
+sword-pledge: 1 providers; 8402ms; actual roll 78.
+sword-reclaim: 1 providers; 6399ms; actual roll 63.
+Completed seven checks: 7 primary requests, 7 provider attempts, 0 TTS. Semantic replies still require review.

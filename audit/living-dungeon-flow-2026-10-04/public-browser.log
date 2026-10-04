@@ -1,0 +1,35 @@
+
+Running 26 tests using 1 worker
+
+(node:90200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot (8.0s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:106:5 › a spoken change of mind cancels pending planning before transcript and refuses its delayed result (2.8s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:127:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (2.0s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:140:5 › a failed plan can be retried by voice exactly once without spending a turn on the failure (2.9s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (1.5s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (3.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (1.2s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:48:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (1.8s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:71:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (2.0s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-sword-custody.spec.ts:23:5 › sword pledge animates contact before unarmed custody, actual travel return and floor collection survive reload (19.4s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-sword-custody.spec.ts:57:5 › refused sword pledge never animates transfer or removes the player sword (4.0s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-sword-custody.spec.ts:63:5 › historical journeys still offer real sword combat with no new custody state (1.3s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-sword-custody.spec.ts:71:5 › main four-room journey accepts new explicit custody and restores combat only after collection (1.7s)
+(node:90263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot (8.8s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:106:5 › a spoken change of mind cancels pending planning before transcript and refuses its delayed result (3.4s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:127:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (2.5s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:140:5 › a failed plan can be retried by voice exactly once without spending a turn on the failure (3.4s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (1.9s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (4.1s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.0s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:48:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (3.1s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:71:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (3.3s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-sword-custody.spec.ts:23:5 › sword pledge animates contact before unarmed custody, actual travel return and floor collection survive reload (25.4s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-sword-custody.spec.ts:57:5 › refused sword pledge never animates transfer or removes the player sword (5.2s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-sword-custody.spec.ts:63:5 › historical journeys still offer real sword combat with no new custody state (1.7s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-sword-custody.spec.ts:71:5 › main four-room journey accepts new explicit custody and restores combat only after collection (2.5s)
+
+  26 passed (2.0m)

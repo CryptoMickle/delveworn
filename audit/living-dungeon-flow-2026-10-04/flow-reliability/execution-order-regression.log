@@ -1,0 +1,47 @@
+✔ an interrupted plan distinguishes completed, failed and unattempted steps with the actual creation (1926.681958ms)
+✔ first-craft failure never invents a result, while last-step failure retains both completed steps (1859.785209ms)
+✔ correction is a new completed attempt, not an invitation to execute the old trigger (2812.107625ms)
+✔ walking, preferences, advice, compaction and reload preserve the last physical attempt (3105.818083ms)
+✔ historical creation does not resurrect consumed material or objects left in another room (5911.59825ms)
+✔ conversation actions remain distinct from completed physical effects, and the context is bounded (3519.975166ms)
+✔ dialogue that was never reached remains unattempted even when placed first in the proposal (1161.809375ms)
+✔ API supplies grounded continuation after reload (1902.655875ms)
+✔ API rejects client-invented continuation (1146.332792ms)
+✔ departure announces the actual key breach without spending a turn or changing permission (748.938584ms)
+✔ returning the key clears the consequence; borrowing it again brings the obligation back (492.190833ms)
+✔ released and gifted loans do not create a false breach; putting the key down or giving it to Milo does not settle it (560.162875ms)
+✔ a safely openable door includes opening and still announces the real obligation (740.553292ms)
+✔ Kevin’s return obligation becomes due at escape, not on backtracking from Echo (8009.562208ms)
+✔ optional hatch and onward ramp each retain their own reason (2.3885ms)
+✔ the read-only consequence also follows the unchanged original journey rules (6.554208ms)
+✔ synthetic Gary counteroffer is not consent; failed first negotiation preserves payment, key and restraint (308.705833ms)
+✔ already granted permission does not reroll when carrying out the loan at draw 99 (213.030708ms)
+✔ repair short results show final fitted boards and returned hammer without rewriting chronology (6833.967667ms)
+✔ new passage reply acknowledges decision, while wariness and historical speech remain allowed (44.4105ms)
+✔ a contradictory passage reply gets one bounded text-only repair and diagnostic attempt count (148.048208ms)
+✔ a completed handover stays completed when a later distraction fails (239.359542ms)
+✔ a failed repair reports materials actually gathered without inventing a repaired ramp (866.231541ms)
+✔ gathered then consumed components never remain in the short receipt as carried belongings (154.2485ms)
+✔ execution diagnostics are opt-in and cannot rewrite historical journal projections (466.68375ms)
+✔ captured conditional Witness permission receives one text-only repair without changing the original result (6737.365958ms)
+✔ captured failed cooperation records the real remaining gate operation without repeating the player speech (1024.300125ms)
+✔ diagnostic ordering follows atomic custody, help-home and final departure boundaries (1016.76025ms)
+✔ both recorded real AI replies operate Gary's gate without moving the player, including reload (1940.920125ms)
+✔ Gary approaches and opens the gate in one turn, while the player stays put (771.767083ms)
+✔ ordinary player opening and old dialogue still replay as player actions (916.765667ms)
+✔ a refused request does not move the player or Gary, open the gate or stage a false reply (793.93425ms)
+✔ bound, defeated, absent and trapped operators cannot act through walls or teleport (2733.69675ms)
+✔ delegation respects broken gates, supports, other guards and actual route requirements (4784.845583ms)
+✔ Milo stops following or fetching when explicitly asked to operate a gate (728.136458ms)
+✔ a bound player can ask Gary for help; closing the gate releases Milo's temporary hold (775.744ms)
+✔ the same actor-aware action works for the Witness and closes the gate without moving the player (771.467417ms)
+✔ actor, position and opened gate survive reload and archive packing without changing older history (9016.6155ms)
+✔ AI repairs a player action into Gary's action, instead of merely rewriting the misleading dialogue (1343.729083ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25598.20275

@@ -1,0 +1,39 @@
+✔ only an explicit fresh campaign opts in; invalid flags, versions, origins and reserve combinations are rejected (5.254833ms)
+✔ unmarked opening world and journal retain exact pre-campaign fingerprints (612.817958ms)
+✔ unseen sources and their contents are absent from opening AI context; room entry is not reading (6840.466542ms)
+✔ reading records exact provenance without advancing time, reports, combat, fire or NPC agendas (710.039166ms)
+✔ remote, destroyed, burning, occupied and unreadable sources cannot reveal information (7518.726375ms)
+✔ canonical inspection cannot smuggle claims or a timed action; rereading cannot duplicate knowledge (1677.06025ms)
+✔ the carried original can be read elsewhere; a document read never starts the Milo conversation (1055.36125ms)
+✔ Milo’s revelation requires a local living free speaker and does not create player debt (1233.339125ms)
+✔ read events and authored revelations survive JSON reload and real journal compaction exactly (7506.464292ms)
+✔ the Lift source gives a control diagram, not completed operations, rescues or remote knowledge (2.475167ms)
+✔ a real transfer followed by refused passage reports each part without calling the idea a success (98.894709ms)
+✔ a later reaction cannot crowd the actual NPC answer out of a mixed compact reply (49.323792ms)
+✔ successful physical actions state the committed result without inferring an unrecorded goal (167.746542ms)
+✔ a conversation can succeed as an exchange without granting what was asked for (25.210292ms)
+✔ partial execution and defeat remain explicit and outrank an NPC reply (2.124917ms)
+✔ speech removes legacy success labels too and preserves actual dialogue order (0.434125ms)
+✔ projected final ownership never replaces the NPC answer with only an inventory fact (11.607458ms)
+✔ a later NPC thank-you cannot displace a preceding refusal when both fit (0.196792ms)
+✔ a bounded summary defers all NPC replies rather than speaking only the later gratitude (0.468ms)
+✔ a valid long reply ending in refusal is never clipped into apparent permission (0.576791ms)
+✔ dialogue-only overflow and an urgent outcome also keep the NPC exchange indivisible (0.621833ms)
+✔ a dialogue-only receipt keeps a refusal before another person replies (0.675167ms)
+✔ synthetic Gary counteroffer is not consent; failed first negotiation preserves payment, key and restraint (501.544167ms)
+✔ already granted permission does not reroll when carrying out the loan at draw 99 (552.79ms)
+✔ repair short results show final fitted boards and returned hammer without rewriting chronology (13503.25575ms)
+✔ new passage reply acknowledges decision, while wariness and historical speech remain allowed (130.817042ms)
+✔ a contradictory passage reply gets one bounded text-only repair and diagnostic attempt count (295.0085ms)
+✔ a completed handover stays completed when a later distraction fails (664.111541ms)
+✔ a failed repair reports materials actually gathered without inventing a repaired ramp (2066.49175ms)
+✔ gathered then consumed components never remain in the short receipt as carried belongings (394.078ms)
+✔ execution diagnostics are opt-in and cannot rewrite historical journal projections (789.739791ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28269.044917

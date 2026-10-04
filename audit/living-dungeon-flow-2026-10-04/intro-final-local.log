@@ -1,0 +1,14 @@
+
+Running 3 tests using 1 worker
+
+(node:90703) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.1s)
+(node:90709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [android-chromium] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.3s)
+(node:90715) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.8s)
+
+  3 passed (9.9s)

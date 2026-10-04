@@ -1,10 +1,24 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
-Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: planlagt. Ingen av arbeidspakkene nedenfor er startet eller publisert som del av denne planleveransen.
+Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `4c56482` (inkluderer `3561e4b` og `392cdff`). Avsluttende offentlig nettleserkontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**
 
 Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve ved `89ba6a5`. Hovedplanen er [Arbeidsplan for en spennende og gripende Living Dungeon](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md). Denne planen styrer de nye rettingene; tidligere ferdige pakker skal ikke gjøres om til nye oppgaver.
+
+## Siste pakkestatus
+
+- FL01–FL03: publisert med konkret utførelsesbevis, årsak til avbrudd, korrekte sluttforhold og begrenset tekstreparasjon. To faktiske Witness-feil fra ekte API-prøver ble fanget og rettet: betinget replikk etter åpning, og feil liste over gjenværende delsteg ved naturlig mislykket samarbeid. Originale svar og kast er bevart. Den gamle ostefeilens og «No reply»-hendelsens opprinnelige årsaker er fortsatt ukjente.
+- FL04: publisert ett sverd med eier/innehaver, gulvplassering, gave, midlertidig pant og avtalt tilbakelevering. Thud-vilkår krever reelt følge. Figuren, kamp, inspeksjon, journal og tale viser faktisk besittelse. 21 endelige enhetstilfeller og tre nettleserprofiler kontrollert; sammenhengende Watch → Kevin → Archive → Chairman → Thud → Chairman er gjenavspilt og arkivert.
+- FL05/FL10: publisert valgfri romvisning, kamera, synlige utfall og kort førsteinnføring. Tekstutkast og historikk bevares. Stor tekst, redusert bevegelse, mobiloverlapp og zoom/gange/stopp er kontrollert; visningsvalg lagres separat fra spillet.
+- FL09: publisert som **valgfri håndfri programvareprøve** via Enter room view → Start voice play. Lokal taleavgrensning og avbrudd, 20 ytringer gjennom to rom, feil/retry og gamle svar er syntetisk kontrollert. Én ekte Marin/WAV/transkripsjonsprøve bestod. Hørbar kvalitet og pålitelig innsnakk på telefonhøyttaler er ikke verifisert. Nettlesere uten bekreftet ekkokansellering pauser lytting under opplesning; full fysisk talebetjening kan derfor ikke ferdigmeldes.
+- FL06: valgfri Kevin-prototype ferdig, **avslått som standard**, tilgjengelig under Help & options. Ingen ny regel, port eller pålagt handling. Ikke vurdert av mennesker.
+- FL07: TypeScript, lint, produksjonsbygg og målrettede regresjoner bestått. Bred første test hadde 1 017/1 020 bestått; de tre funnene er rettet og kontrollert særskilt med uendrede historiske referanseverdier. Offentlig domene bestod 26/26 UI-prøver. Etter en siste, avgrenset mobilretting av introduksjonen bestod også de to berørte offentlige prøvene. Domenet er bekreftet til `delveworn-9jzkq6kjn-crypto-mickle.vercel.app`, deployment `dpl_5MAZAAazsssUTKeYntdbUCstmCBt`, READY/production. Kontrollbevis står i `audit/living-dungeon-flow-2026-10-04/RESULTAT.md`.
+- FL08: **uutført**. Fysisk iPhone, mikrofon, høyttalerekko, hørbar Marin, VoiceOver, førstegangsspiller og faktisk innlevelse må undersøkes med ekte utstyr og mennesker. Ingen menneskelig spilltester er simulert som om vedkommende var reell.
+
+Samlet prøvebudsjett brukt: **8 planforespørsler / 8 providerforsøk, 1 TTS-forsøk (2,5508 sekunder) og 1 transkripsjon**. Ingen omkast eller betalende retries for å oppnå suksess. Modeller, Marin og produksjonskvoter er beholdt. Brukerens lagringer er ikke åpnet eller skrevet.
+
+Detaljert bevis og begrensninger: [RESULTAT.md](audit/living-dungeon-flow-2026-10-04/RESULTAT.md), [prøvebudsjett](audit/living-dungeon-flow-2026-10-04/PAID_CHECK_BUDGET.json) og [manuelle kontroller](audit/living-dungeon-flow-2026-10-04/MANUAL_CHECKS.md). Dette er leveranser av bedre teknisk flyt, ikke dokumentasjon på at mennesker nå opplever spillet som gripende.
 
 ## Mål og avgrensning
 
@@ -28,15 +42,15 @@ Brukerens tillegg 4. oktober: Den todimensjonale verdenen skal fylle skjermen, v
 
 | Pakke | Prioritet | Konkret leveranse | Avhengighet | Status |
 | --- | --- | --- | --- | --- |
-| FL01 | Først | Etterprøvbar forhandling og trygg fortsettelse etter svaravbrudd | Eksisterende prøvebevis | Ikke startet |
-| FL02 | Først | Forståelig forklaring når et delsteg feiler | FL01s spor av utførelsen | Ikke startet |
-| FL03 | Først | Sluttstatus, replikk, rom og opplesning stemmer overens | FL01 og FL02 | Ikke startet |
-| FL04 | Deretter | Overlevering og pant av spillerens faktiske sverd | Stabil avtale- og resultatbehandling | Ikke startet |
-| FL05 | Deretter | Fullskjermsvisning med nødvendig beslutningstekst i rommet | FL02 og FL03 | Ikke startet |
-| FL09 | Etter FL05 | Sammenhengende talestyring uten trykking under vanlig spilling | FL01–FL03 og FL05; egen teknisk prøve | Ikke startet |
-| FL10 | Sammen med den nye spillflaten | Forståelig innføring ved første start og en egen første idé | FL03/FL05; taleløftet krever FL09 | Ikke startet |
-| FL06 | Deretter | Én testbar variasjon i rytmen ved Kevins ferdig reparerte rampe | FL01–FL05 | Ikke startet |
-| FL07 | Før hver utgivelse | Sammenhengende teknisk kontroll og kontrollert publisering | Den aktuelle pakken; egen talekontroll for FL09 | Ikke startet |
+| FL01 | Først | Etterprøvbar forhandling og trygg fortsettelse etter svaravbrudd | Eksisterende prøvebevis | Publisert og teknisk kontrollert |
+| FL02 | Først | Forståelig forklaring når et delsteg feiler | FL01s spor av utførelsen | Publisert og teknisk kontrollert |
+| FL03 | Først | Sluttstatus, replikk, rom og opplesning stemmer overens | FL01 og FL02 | Publisert og teknisk kontrollert |
+| FL04 | Deretter | Overlevering og pant av spillerens faktiske sverd | Stabil avtale- og resultatbehandling | Publisert og teknisk kontrollert |
+| FL05 | Deretter | Fullskjermsvisning med nødvendig beslutningstekst i rommet | FL02 og FL03 | Publisert og teknisk kontrollert |
+| FL09 | Etter FL05 | Sammenhengende talestyring uten trykking under vanlig spilling | FL01–FL03 og FL05; egen teknisk prøve | Valgfri prøve publisert; fysisk kontroll gjenstår |
+| FL10 | Sammen med den nye spillflaten | Forståelig innføring ved første start og en egen første idé | FL03/FL05; taleløftet krever FL09 | Publisert og teknisk kontrollert |
+| FL06 | Deretter | Én testbar variasjon i rytmen ved Kevins ferdig reparerte rampe | FL01–FL05 | Valgfri prototype implementert; menneskeprøve uutført |
+| FL07 | Før hver utgivelse | Sammenhengende teknisk kontroll og kontrollert publisering | Den aktuelle pakken; egen talekontroll for FL09 | Publisert; offentlig kontroll bestått |
 | FL08 | Etter teknisk kontroll | Menneskelig vurdering av innlevelse og fysisk utstyr | Stabil testversjon og faktiske deltakere | Uutført |
 
 FL04 og FL05 kan utvikles parallelt etter at kontrakten for faktisk utførelse og sluttresultat er avklart. FL09 er prioritert foran rytmeprototypen FL06 etter romvisningen. FL10 følger den nye spillflaten før den introduseres som standard for nye spillere. Forklaring for dagens tekst-/trykkmodus kan leveres tidligere, men må beskrive dagens betjening. Nummereringen beholdes for sporbarhet. FL06 er en designhypotese med egen utprøving; ferdige feilrettinger skal kunne publiseres før den er vurdert av mennesker. En tidlig, isolert prøve av lytting og avbrudd i FL09 kan undersøkes parallelt uten å endre spillmotoren.
@@ -187,7 +201,7 @@ Gjenbruk `journey-voice.spec.ts`, `journey-voice-continuity.spec.ts`, `journey-v
 
 Mål slutt på ytring → oppfattet hensikt → synlig handling → første hørbare svar hver for seg, og avbrudd → stoppet lyd. Et foreløpig mål er lokalt lydstopp innen 300 ms fra påvist innsnakk; opplevd forsinkelse fra faktisk stemmestart må måles separat. Ikke lov en bestemt samlet AI-svartid før den er målt. Stillhet, etterklang, korte tenkepauser, Tilly over telefonhøyttaler, hodetelefoner, nettverksfeil, kvote, bakgrunn/retur og bytte av lydutgang inngår i kontrollene.
 
-**Egen øvre ramme for agentkjørte betalte FL09-prøver etter de lokale testene:** 8 transkripsjonsforsøk, 6 underliggende TTS-forsøk med høyst 3 minutter generert tale samlet, og 4 hovedforespørsler / 8 underliggende planleggingsforsøk. Retries teller. De siste tellerne kommer i tillegg til FL07s 10/20 for de andre pakkene; dermed høyst 14 hovedforespørsler / 28 providerforsøk for planlegging i hele planen. Dette endrer ikke produksjonskvoter. Ingen av forsøkene er brukt i denne planoppdateringen; ukjent forbruk stopper nye betalte prøver. FL08s faktiske menneskeprøver må dokumenteres særskilt.
+**Egen øvre ramme for agentkjørte betalte FL09-prøver etter de lokale testene:** 8 transkripsjonsforsøk, 6 underliggende TTS-forsøk med høyst 3 minutter generert tale samlet, og 4 hovedforespørsler / 8 underliggende planleggingsforsøk. Retries teller. De siste tellerne kommer i tillegg til FL07s 10/20 for de andre pakkene; dermed høyst 14 hovedforespørsler / 28 providerforsøk for planlegging i hele planen. Dette endrer ikke produksjonskvoter. Ved opprinnelig planlegging var ingen forsøk brukt. Endelig samlet forbruk er 8 hovedforespørsler / 8 providerforsøk, 1 TTS-forsøk på 2,5508 sekunder og 1 transkripsjon, se `audit/living-dungeon-flow-2026-10-04/PAID_CHECK_BUDGET.json`. Ukjent forbruk stopper nye betalte prøver. FL08s faktiske menneskeprøver må dokumenteres særskilt.
 
 Før modusen omtales som fungerende på iPhone må en fysisk iPhone-prøve gjennomføres med mikrofon, høyttaler, Marin og null nødvendige trykk mellom normale handlinger. Visuell WebKit-kontroll og syntetisk lyd gir egne resultater. Sammenlign også med skriving: færre trykk er ikke en gevinst hvis spilleren venter mer, mister oversikt eller blir sliten av å snakke. En teknisk godkjent prototype er ikke dokumentasjon på at spillet er mer gripende.
 
@@ -284,4 +298,4 @@ Fysisk iPhone/Safari, skjermtastatur, mikrofon, hørbar Marin, avbrudd under tal
 
 Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL09 har egen teknisk prøve og senere sammenhengende talekontroll før offentlig utgivelse. FL10 følger den nye spillflaten med innføring og egne kontroller av førstegangsbruk. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
 
-**Neste konkrete oppgave ved gjennomføring:** Begynn med FL01. Reproduser Gary-forløpet i et navngitt syntetisk testoppsett, inspiser samtykke/risiko per delsteg og koble eksisterende API-feilmetadata til prøvebevisene. Ikke start med mer fortellingstekst eller flere hint før det er mulig å forklare hva som faktisk skjedde.
+**Neste konkrete oppgave:** Fullfør FL08 på faktisk utstyr og med førstegangsspillere: forståelse av innføringen, fysisk iPhone/mikrofon/høyttaler, avbrudd og VoiceOver, deretter innlevelse og én avgrenset sammenligning av Kevin-prototypen. Disse avhenger av mennesker/utstyr og er ikke ferdigmeldt. Ingen ny utviklingspakke legges til uten et konkret funn. Den tidligere nattutviklingsautomasjonen er allerede PAUSED og er ikke startet på nytt.

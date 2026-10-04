@@ -1,0 +1,41 @@
+{
+  "scope": "Exact captured failed Witness attempt; diagnostic execution ordering and readable cooperation failure only.",
+  "sourceEvidence": "audit/living-dungeon-flow-2026-10-04/live-witness-recheck.json",
+  "sourceEvidenceModified": false,
+  "fixture": "frontend/tests/fixtures/flow-witness-failed.json",
+  "roll": 46,
+  "cooperationCheck": {
+    "risk": "uncertain",
+    "threshold": 80,
+    "draw": 83
+  },
+  "actualFailurePreserved": true,
+  "tests": {
+    "attemptMemoryNpcOperationDepartureAndCapturedFlow": {
+      "passed": 39,
+      "failed": 0,
+      "log": "execution-order-regression.log"
+    },
+    "unchangedHistoricalFingerprints": {
+      "passed": 2,
+      "failed": 0,
+      "log": "execution-order-fingerprints.log"
+    }
+  },
+  "eslint": {
+    "exitCode": 0,
+    "files": [
+      "execution-order.ts",
+      "attempt-memory.ts",
+      "engine.ts",
+      "tests/journey-flow-delivery.test.ts"
+    ]
+  },
+  "typescript": {
+    "command": "npx tsc --noEmit --incremental false",
+    "exitCode": 0
+  },
+  "newPaidCalls": 0,
+  "historicalDefaultProjectionUnchanged": true,
+  "sourceFrozen": true
+}
