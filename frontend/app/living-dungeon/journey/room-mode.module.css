@@ -50,3 +50,14 @@
    collapsing its painting and room name into a few pixels. */
 .roomMode .stage{overflow:auto;align-items:flex-start;overscroll-behavior:contain}
 .roomMode .stage :global(#journey-room){min-width:min(100%,240px);flex-shrink:0}
+
+/* Keep first-play navigation available even when larger text needs scrolling. */
+.introduction{display:flex;flex-direction:column;overflow:hidden}
+.introduction .introductionContent{display:block;min-height:0;overflow:auto;margin:0}
+.introduction .introductionActions{flex-shrink:0;display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){
+ .roomMode>.introduction{max-height:min(55dvh,calc(100dvh - var(--room-toolbar-height,80px) - var(--room-controls-height,67px) - 16px));padding:12px;overflow:hidden}
+ .roomMode .introduction p{font-size:.82rem;line-height:1.35;margin:6px 0}
+ .roomMode .introduction h2{font-size:1.1rem;margin:6px 0}
+ .roomMode .introductionActions button{font-size:.75rem;padding:6px 8px;min-height:36px}
+}

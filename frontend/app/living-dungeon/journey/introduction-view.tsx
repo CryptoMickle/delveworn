@@ -19,8 +19,8 @@ export function Introduction({ step, handsFree, practice, onNext, onSkip, onRead
   if (step === null) return null;
   const copy = introductionCopy(INTRODUCTION_STEPS[step], handsFree);
   return <section className={styles.introduction} aria-label="How to play" data-introduction-step={step}>
-    <small>HOW TO PLAY · {step + 1} OF 3</small><h2>{copy.title}</h2><p>{copy.text}</p>{copy.control && <p>{copy.control}</p>}
-    {practice && <small>This practice has its own save. Your other journeys are unchanged.</small>}
-    <div><button onClick={onNext}>{step === 2 ? 'Start playing' : 'Continue introduction'}</button>{onRead && <button onClick={() => onRead([copy.text,copy.control].filter(Boolean).join(' '))}>Hear this</button>}<button onClick={onSkip}>Skip introduction</button></div>
+    <div className={styles.introductionContent}><small>HOW TO PLAY · {step + 1} OF 3</small><h2>{copy.title}</h2><p>{copy.text}</p>{copy.control && <p>{copy.control}</p>}
+    {practice && step === 0 && <small>Separate practice save. Other journeys are unchanged.</small>}</div>
+    <div className={styles.introductionActions}><button aria-label={step === 2 ? "Start playing" : "Continue introduction"} onClick={onNext}>{step === 2 ? 'Start playing' : 'Continue'}</button>{onRead && <button onClick={() => onRead([copy.text,copy.control].filter(Boolean).join(' '))}>Hear this</button>}<button aria-label="Skip introduction" onClick={onSkip}>Skip</button></div>
   </section>;
 }

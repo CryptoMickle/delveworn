@@ -35,11 +35,16 @@ test('new-player explanation can be skipped, reopened and completed without chan
  if(info.project.name==='desktop-chromium')await page.setViewportSize({width:1265,height:714});
  await install(page);const original=await saved(page);
  await expect(intro(page)).toContainText('People can refuse, plans can fail');await inViewport(page,intro(page));
+ for(const name of ['Continue introduction','Skip introduction'])await inViewport(page,intro(page).getByRole('button',{name,exact:true}));
+ expect(await intro(page).locator('[class*=introductionContent]').evaluate(el=>el.scrollHeight<=el.clientHeight+1),'normal-size first explanation should fit without scrolling').toBe(true);
  await page.screenshot({path:info.outputPath('first-introduction.png')});
  await intro(page).getByRole('button',{name:'Skip introduction',exact:true}).click();await expect(intro(page)).toHaveCount(0);expect(await saved(page)).toBe(original);
  await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'How to play',exact:true}).click();
  await expect(intro(page)).toBeVisible();await intro(page).getByRole('button',{name:'Continue introduction',exact:true}).click();await expect(intro(page)).toContainText('sending it starts the attempt');await expect(intro(page)).toContainText('Start voice play');
+ expect(await intro(page).locator('[class*=introductionContent]').evaluate(el=>el.scrollHeight<=el.clientHeight+1),'normal-size input explanation should fit without scrolling').toBe(true);
+ await page.screenshot({path:info.outputPath('input-introduction.png')});
  await intro(page).getByRole('button',{name:'Continue introduction',exact:true}).click();await expect(intro(page)).toContainText('Try something of your own.');
+ expect(await intro(page).locator('[class*=introductionContent]').evaluate(el=>el.scrollHeight<=el.clientHeight+1),'normal-size final explanation should fit without scrolling').toBe(true);
  await intro(page).getByRole('button',{name:'Start playing',exact:true}).click();expect(await saved(page)).toBe(original);
  await page.reload();await expect(mode(page)).toBeVisible();await expect(intro(page)).toHaveCount(0);expect(await saved(page)).toBe(original);
  expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe('room-mode-main-preserved');
