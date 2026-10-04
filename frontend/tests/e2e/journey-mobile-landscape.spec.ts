@@ -52,6 +52,23 @@ for (const [width, height, minimumPaintingHeight] of [[667, 375, 220], [844, 390
   test(`landscape ${width}x${height} gives the room useful height and keeps actions visible`, async ({ page }, info) => {
     await page.setViewportSize({ width, height });
     await install(page);
+    // Geometry can settle before remote artwork arrives. Verify decoded art
+    // before keeping the screenshot as visual evidence.
+    const artwork = await room(page).evaluate(async root => {
+      const sources = new Set<string>();
+      root.querySelectorAll('img').forEach(image => sources.add(image.currentSrc || image.src));
+      root.querySelectorAll('svg image').forEach(image => { const href = image.getAttribute('href'); if (href) sources.add(href); });
+      const painting = root.querySelector('[data-room-painting]');
+      const background = painting ? getComputedStyle(painting).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] : undefined;
+      if (background) sources.add(background);
+      return Promise.all([...sources].filter(Boolean).map(async src => {
+        const image = new Image(); image.src = src;
+        try { await image.decode(); return { src, loaded: image.naturalWidth > 0 }; }
+        catch { return { src, loaded: false }; }
+      }));
+    });
+    expect(artwork.length).toBeGreaterThan(1);
+    expect(artwork.filter(image => !image.loaded), 'room artwork must load before visual approval').toEqual([]);
     await page.screenshot({ path: info.outputPath(`landscape-${width}-${height}.png`) });
     const rect = await painting(page).boundingBox();
     await info.attach('layout-metrics', { body: JSON.stringify({ viewport: page.viewportSize(), painting: rect }), contentType: 'application/json' });

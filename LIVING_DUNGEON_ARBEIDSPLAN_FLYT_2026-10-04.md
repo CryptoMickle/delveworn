@@ -1,10 +1,22 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
-Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `746fb1a` (inkluderer tidligere `303e20d`, `4c56482`, `3561e4b` og `392cdff`). Avsluttende offentlig nettleserkontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
+Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `6449285` (inkluderer mobilpakken `a881560` og tidligere `746fb1a`, `303e20d`, `4c56482`, `3561e4b` og `392cdff`). Mobilpakken er publisert; 40 offentlige nettleserprøver og avsluttende visuell kontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**
 
 Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve ved `89ba6a5`. Hovedplanen er [Arbeidsplan for en spennende og gripende Living Dungeon](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md). Denne planen styrer de nye rettingene; tidligere ferdige pakker skal ikke gjøres om til nye oppgaver.
+
+## Siste mobilpakke: Safari og liggende romvisning
+
+**Publisert 4. oktober – `6449285`:** Egen liggende mobilvisning legger rommet til venstre og nødvendig informasjon/betjening til høyre. Romhøyden økte fra 158,7 til 252,7 / 267,7 / 197,7 CSS-piksler ved de tre prøvde liggende størrelsene. Rotasjon, skriveutkast, stor tekst og synlig område ved tastaturendringer er kontrollert i isolerte nettleserprofiler.
+
+På iPhone er Hjem-skjerm-nettappen løsningen uten Safari-adresse-/fanefelt; vanlig nettleservisning blir ikke kalt ekte fullskjerm. Fullscreen forsøker nettleserens faktiske API, og viser ellers en veiledet installasjonsvei. Living Dungeon har egen manifest, riktig omfang også for gamle rotadressereiser og safe-area-avstand på installasjonssiden. Ny installert økt åpner romvisning; tidligere visningspreferanse og all spillhistorikk bevares.
+
+Installasjonssiden tilbyr sikkerhetskopi av åtte spill-/øvingsplasser og avslutninger. Filvalg er forhåndsvisning; eksplisitt restore skriver bare til tomme plasser, bevarer identiske kopier og stopper hele importen ved konflikt. Original Safari-lagring forblir urørt. Dette er filkopiering, ikke automatisk synkronisering eller offline-spill.
+
+**Kontroll:** 16 enhetstilfeller og 52 unike lokale nettlesertilfeller består; berørte installasjons-/fullskjermprøver er gjentatt etter siste retting. TypeScript, lint og produksjonsbygg består. Publisert kandidat er `delveworn-bt66x58hd-crypto-mickle.vercel.app`, `dpl_7HB69uePyyqyfmHdEjiaoy1QE3qc`, bekreftet READY/production på delveworn.app. 40 offentlige nettlesertilfeller består. Etter første skjermdump før ferdig bildeinnlasting ble seks berørte størrelsesprøver kontrollert igjen med eksplisitt bildekontroll; root har visuelt vurdert ferdig lastet offentlig grafikk. [Kontrollbevis og plattformkilder](audit/living-dungeon-mobile-fullscreen-2026-10-04/RESULTAT.md).
+
+**Fortsatt uutført:** Fysisk iPhone-installering, filvalg i Files, virkelige Safari-linjer/skjermtastatur, mikrofon, hørbar Marin, VoiceOver og førstegangsspiller. [Manuell protokoll](audit/living-dungeon-mobile-fullscreen-2026-10-04/MANUELLE_KONTROLLER.md). Ingen betalte API-kall, ingen endring av spillregler/modeller/kvoter og ingen åpning av brukerens lagringer.
 
 ## Siste feilretting: Thud og avbrutt voice play
 
@@ -337,4 +349,4 @@ Fysisk iPhone/Safari, skjermtastatur, mikrofon, hørbar Marin, avbrudd under tal
 
 Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL09 har egen teknisk prøve og senere sammenhengende talekontroll før offentlig utgivelse. FL10 følger den nye spillflaten med innføring og egne kontroller av førstegangsbruk. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
 
-**Neste konkrete oppgave:** Den avgrensede Watch Room-ankomstscenen og Garys egen frigjøring av Milo, beskrevet under «Ny brukervurdering», er neste designleveranse. Lånespørsmål/avklaringspanel (`303e20d`) og Thud/voice play (`746fb1a`) er allerede levert og skal ikke gjentas. Parallelt gjenstår FL08 på faktisk utstyr: iPhone/mikrofon/høyttaler, avbrudd og VoiceOver, samt en førstegangsspillers forståelse og innlevelse. TV får én avgrenset sofaprøve før eventuell apputvikling. Disse manuelle prøvene er uutførte. Ingen nye betalte AI-prøver før tidligere ukjent forbruk er avklart. Den tidligere nattutviklingsautomasjonen er PAUSED og er ikke startet på nytt.
+**Neste konkrete oppgave:** Den avgrensede Watch Room-ankomstscenen og Garys egen frigjøring av Milo, beskrevet under «Ny brukervurdering», er neste designleveranse. Lånespørsmål/avklaringspanel (`303e20d`), Thud/voice play (`746fb1a`) og Safari/mobil (`6449285`) er allerede levert og skal ikke gjentas. Parallelt gjenstår FL08 på faktisk utstyr: iPhone/mikrofon/høyttaler, avbrudd og VoiceOver, samt en førstegangsspillers forståelse og innlevelse. TV får én avgrenset sofaprøve før eventuell apputvikling. Disse manuelle prøvene er uutførte. Ingen nye betalte AI-prøver før tidligere ukjent forbruk er avklart. Den tidligere nattutviklingsautomasjonen er PAUSED og er ikke startet på nytt.

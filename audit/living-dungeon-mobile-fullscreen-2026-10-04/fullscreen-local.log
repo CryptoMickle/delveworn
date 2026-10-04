@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:25530) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:31:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.2s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:31:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (860ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:42:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (986ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:42:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (937ms)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:54:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (774ms)
+(node:25553) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:31:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.8s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:31:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (1.3s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:42:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (1.4s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:42:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (1.3s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:54:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (1.3s)
+
+  10 passed (13.6s)

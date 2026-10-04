@@ -1,0 +1,21 @@
+
+Running 12 tests using 1 worker
+
+(node:25643) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:232:5 › button travel and helper actions keep the current voice session (4.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:266:5 › Escape closes details and Stop interrupts a typed plan without ending voice play (2.1s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:344:5 › unclear speech keeps listening and the next utterance needs no microphone restart (1.8s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (1.9s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:53:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (2.5s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:76:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (2.9s)
+(node:25676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:232:5 › button travel and helper actions keep the current voice session (5.2s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:266:5 › Escape closes details and Stop interrupts a typed plan without ending voice play (2.9s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:344:5 › unclear speech keeps listening and the next utterance needs no microphone restart (2.2s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.5s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:53:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (3.0s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:76:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (3.8s)
+
+  12 passed (37.1s)

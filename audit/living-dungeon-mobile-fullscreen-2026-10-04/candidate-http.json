@@ -1,0 +1,11 @@
+{
+  "url": "https://delveworn-bt66x58hd-crypto-mickle.vercel.app/living-dungeon/install",
+  "http": 200,
+  "checks": {
+    "install_heading": true,
+    "backup_control": true,
+    "manifest": true,
+    "apple_capable": true,
+    "safe_viewport": true
+  }
+}

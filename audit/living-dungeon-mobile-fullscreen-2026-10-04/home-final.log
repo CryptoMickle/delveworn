@@ -1,0 +1,35 @@
+
+Running 26 tests using 1 worker
+
+(node:26742) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:32:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.0s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:32:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (846ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:43:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (922ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:43:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (909ms)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:55:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (732ms)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-install-transfer.spec.ts:20:5 › installation describes separate storage and backs up exact raw journeys without account data (569ms)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-install-transfer.spec.ts:32:5 › choosing a file previews it without writing; explicit restore adds exact copies and preserves existing saves (828ms)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-install-transfer.spec.ts:48:5 › a single different journey blocks the entire backup and cannot replace a production save (527ms)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-install-transfer.spec.ts:55:5 › an unreadable or wrong-format backup never produces a restore action (458ms)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-install-transfer.spec.ts:62:5 › installed Continue requests room view once without rewriting the saved page-view preference (918ms)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-install-transfer.spec.ts:72:5 › Safari Continue respects page view and a saved practice is offered even when unreadable (942ms)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-install-transfer.spec.ts:83:52 › standalone without a room query defaults to immersive play (988ms)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-install-transfer.spec.ts:83:52 › standalone without a room query respects an existing page preference (994ms)
+(node:26785) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:32:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.8s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:32:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (1.3s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:43:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (1.4s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:43:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (1.3s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:55:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (1.2s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-install-transfer.spec.ts:20:5 › installation describes separate storage and backs up exact raw journeys without account data (814ms)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-install-transfer.spec.ts:32:5 › choosing a file previews it without writing; explicit restore adds exact copies and preserves existing saves (1.2s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-install-transfer.spec.ts:48:5 › a single different journey blocks the entire backup and cannot replace a production save (833ms)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-install-transfer.spec.ts:55:5 › an unreadable or wrong-format backup never produces a restore action (824ms)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-install-transfer.spec.ts:62:5 › installed Continue requests room view once without rewriting the saved page-view preference (1.3s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-install-transfer.spec.ts:72:5 › Safari Continue respects page view and a saved practice is offered even when unreadable (1.3s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-install-transfer.spec.ts:83:52 › standalone without a room query defaults to immersive play (1.3s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-install-transfer.spec.ts:83:52 › standalone without a room query respects an existing page preference (1.3s)
+
+  26 passed (28.3s)

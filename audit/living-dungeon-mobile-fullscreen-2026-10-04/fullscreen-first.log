@@ -1,0 +1,167 @@
+
+Running 10 tests using 1 worker
+
+(node:24262) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:31:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:31:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (893ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:42:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (1.0s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:42:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (1.3s)
+  ✘   5 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:54:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (1.2s)
+(node:24332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:31:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (2.3s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:31:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (1.5s)
+  ✘   8 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:42:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (11.9s)
+(node:24464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   9 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:42:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (12.2s)
+(node:24551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  10 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:54:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (1.7s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:54:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      59 |   const manifestPath = await page.locator('link[rel="manifest"]').getAttribute('href');
+      60 |   expect(manifestPath).toBe('/living-dungeon/manifest.webmanifest');
+    > 61 |   const response = await page.request.get(manifestPath!); expect(response.status()).toBe(200);
+         |                                                                                     ^
+      62 |   const manifest = await response.json(); expect(manifest.start_url).toBe('/living-dungeon/install?launch=1'); expect(manifest.scope).toBe('/living-dungeon/'); expect(manifest.display).toBe('standalone');
+      63 |   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /viewport-fit=cover/);
+      64 |   await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute('content', 'yes');
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fullscreen.spec.ts:61:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-Home-Sc-5ea74-geon-installs-its-own-entry-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-Home-Sc-5ea74-geon-installs-its-own-entry-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-Home-Sc-5ea74-geon-installs-its-own-entry-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-Home-Sc-5ea74-geon-installs-its-own-entry-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:42:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('button', { name: 'Fullscreen', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('button', { name: 'Fullscreen', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Fullscreen', exact: true })
+        24 × locator resolved to <button>Fullscreen</button>
+           - unexpected value "inactive"
+
+
+      49 |   await page.getByRole('button', { name: 'Keep playing here' }).click();
+      50 |   await expect(dialog).not.toBeVisible(); await expect(room(page)).toBeVisible();
+    > 51 |   await expect(page.getByRole('button', { name: 'Fullscreen', exact: true })).toBeFocused();
+         |                                                                               ^
+      52 |   await unchanged(page, original);
+      53 | });
+      54 | test('Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry', async ({ page }) => {
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fullscreen.spec.ts:51:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-missing-5df1d-eps-the-current-game-intact-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-missing-5df1d-eps-the-current-game-intact-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-missing-5df1d-eps-the-current-game-intact-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-missing-5df1d-eps-the-current-game-intact-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:42:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('button', { name: 'Fullscreen', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('button', { name: 'Fullscreen', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Fullscreen', exact: true })
+        24 × locator resolved to <button>Fullscreen</button>
+           - unexpected value "inactive"
+
+
+      49 |   await page.getByRole('button', { name: 'Keep playing here' }).click();
+      50 |   await expect(dialog).not.toBeVisible(); await expect(room(page)).toBeVisible();
+    > 51 |   await expect(page.getByRole('button', { name: 'Fullscreen', exact: true })).toBeFocused();
+         |                                                                               ^
+      52 |   await unchanged(page, original);
+      53 | });
+      54 | test('Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry', async ({ page }) => {
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fullscreen.spec.ts:51:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-rejecte-e6815-eps-the-current-game-intact-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-rejecte-e6815-eps-the-current-game-intact-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-rejecte-e6815-eps-the-current-game-intact-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-rejecte-e6815-eps-the-current-game-intact-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:54:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      59 |   const manifestPath = await page.locator('link[rel="manifest"]').getAttribute('href');
+      60 |   expect(manifestPath).toBe('/living-dungeon/manifest.webmanifest');
+    > 61 |   const response = await page.request.get(manifestPath!); expect(response.status()).toBe(200);
+         |                                                                                     ^
+      62 |   const manifest = await response.json(); expect(manifest.start_url).toBe('/living-dungeon/install?launch=1'); expect(manifest.scope).toBe('/living-dungeon/'); expect(manifest.display).toBe('standalone');
+      63 |   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /viewport-fit=cover/);
+      64 |   await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute('content', 'yes');
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fullscreen.spec.ts:61:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-Home-Sc-5ea74-geon-installs-its-own-entry-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-Home-Sc-5ea74-geon-installs-its-own-entry-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-Home-Sc-5ea74-geon-installs-its-own-entry-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-fullscreen-local/journey-fullscreen-Home-Sc-5ea74-geon-installs-its-own-entry-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:54:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry 
+    [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:42:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact 
+    [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:42:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact 
+    [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:54:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry 
+  6 passed (40.5s)

@@ -1,0 +1,108 @@
+
+Running 3 tests using 1 worker
+
+(node:23325) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 667x375 gives the room useful height and keeps actions visible (2.1s)
+(node:23339) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 844x390 gives the room useful height and keeps actions visible (1.6s)
+(node:23386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 844x320 gives the room useful height and keeps actions visible (1.5s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 667x375 gives the room useful height and keeps actions visible 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 220
+    Received:    158.65625
+
+      56 |     await info.attach('layout-metrics', { body: JSON.stringify({ viewport: page.viewportSize(), painting: rect }), contentType: 'application/json' });
+      57 |     await inside(page, painting(page));
+    > 58 |     expect(rect!.height).toBeGreaterThanOrEqual(minimumPaintingHeight);
+         |                          ^
+      59 |     await noOverlap(page);
+      60 |     for (const name of ['Help and options', 'Fullscreen', 'Show the whole room']) await inside(page, page.getByRole('button', { name, exact: true }));
+      61 |   });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:58:26
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-8e80e-t-and-keeps-actions-visible-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-8e80e-t-and-keeps-actions-visible-small-iphone-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-8e80e-t-and-keeps-actions-visible-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-8e80e-t-and-keeps-actions-visible-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 844x390 gives the room useful height and keeps actions visible 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 235
+    Received:    158.65625
+
+      56 |     await info.attach('layout-metrics', { body: JSON.stringify({ viewport: page.viewportSize(), painting: rect }), contentType: 'application/json' });
+      57 |     await inside(page, painting(page));
+    > 58 |     expect(rect!.height).toBeGreaterThanOrEqual(minimumPaintingHeight);
+         |                          ^
+      59 |     await noOverlap(page);
+      60 |     for (const name of ['Help and options', 'Fullscreen', 'Show the whole room']) await inside(page, page.getByRole('button', { name, exact: true }));
+      61 |   });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:58:26
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-ff7b2-t-and-keeps-actions-visible-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-ff7b2-t-and-keeps-actions-visible-small-iphone-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-ff7b2-t-and-keeps-actions-visible-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-ff7b2-t-and-keeps-actions-visible-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 844x320 gives the room useful height and keeps actions visible 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 170
+    Received:    158.65625
+
+      56 |     await info.attach('layout-metrics', { body: JSON.stringify({ viewport: page.viewportSize(), painting: rect }), contentType: 'application/json' });
+      57 |     await inside(page, painting(page));
+    > 58 |     expect(rect!.height).toBeGreaterThanOrEqual(minimumPaintingHeight);
+         |                          ^
+      59 |     await noOverlap(page);
+      60 |     for (const name of ['Help and options', 'Fullscreen', 'Show the whole room']) await inside(page, page.getByRole('button', { name, exact: true }));
+      61 |   });
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:58:26
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-b9cea-t-and-keeps-actions-visible-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-b9cea-t-and-keeps-actions-visible-small-iphone-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-b9cea-t-and-keeps-actions-visible-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-landscape-before/journey-mobile-landscape-l-b9cea-t-and-keeps-actions-visible-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 667x375 gives the room useful height and keeps actions visible 
+    [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 844x390 gives the room useful height and keeps actions visible 
+    [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:51:7 › landscape 844x320 gives the room useful height and keeps actions visible 

@@ -1,0 +1,24 @@
+✔ all eight supported journeys round-trip as exact strings, without reading unrelated browser values (3.7185ms)
+✔ unreadable original strings are exported verbatim but cannot be imported or replaced (0.327333ms)
+✔ completed endings carry their precise slot, run identity and turn (8331.687375ms)
+✔ preview is read-only and reports identical copies separately from empty and conflicting slots (0.37175ms)
+✔ one conflicting slot prevents every write, including unrelated empty slots in the bundle (0.2185ms)
+✔ a save added since preview is not overwritten when Restore is pressed (0.342333ms)
+✔ quota failure rolls back new additions while leaving existing and unrelated values untouched (0.217042ms)
+✔ a write that partially succeeds before throwing is included in rollback (0.145208ms)
+✔ rollback failures are explicit and never remove a changed value from another writer (0.493166ms)
+✔ a storage implementation that silently drops writes cannot claim restoration (0.950584ms)
+✔ bundle format rejects unknown keys, duplicate slots, extra fields and unexpected versions (0.513584ms)
+✔ valid saves cannot be placed into another journey slot or turn campaign into a historical opening (2.188666ms)
+✔ bounds reject oversized strings and excessive entries before applying anything (28.009459ms)
+✔ an empty backup does not create a new game or alter any preference (0.151458ms)
+✔ every historical base version remains byte-identical through original and tutorial transfer (4.499209ms)
+✔ archived historical journals and continuation origins are never upgraded during transfer (24.078375ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8838.608333
