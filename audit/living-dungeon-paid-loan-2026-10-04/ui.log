@@ -1,0 +1,21 @@
+
+Running 12 tests using 1 worker
+
+(node:99975) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-clarification-panel.spec.ts:64:5 › long clarification shows the question, answer and send before repeated context, and Enter preserves its reference (2.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-clarification-panel.spec.ts:87:5 › changing approach keeps the original draft and starts a fresh clarification context (1.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-clarification-recovery.spec.ts:31:5 › blocked idea becomes a usable correction, then barter and rescue visibly change the room (5.7s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-clarification-recovery.spec.ts:47:5 › hearing terms cannot fail a dice roll or grant a key, rescue, promise or passage (2.4s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-clarification-recovery.spec.ts:55:5 › correcting Gary’s reversed promise preserves the deal and displays his own reply (4.4s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-clarification-recovery.spec.ts:71:5 › borrowing the key leaves rescue and gate opening for the player’s next request (4.7s)
+(node:104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-clarification-panel.spec.ts:64:5 › long clarification shows the question, answer and send before repeated context, and Enter preserves its reference (3.0s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-clarification-panel.spec.ts:87:5 › changing approach keeps the original draft and starts a fresh clarification context (2.2s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-clarification-recovery.spec.ts:31:5 › blocked idea becomes a usable correction, then barter and rescue visibly change the room (7.3s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-clarification-recovery.spec.ts:47:5 › hearing terms cannot fail a dice roll or grant a key, rescue, promise or passage (3.6s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-clarification-recovery.spec.ts:55:5 › correcting Gary’s reversed promise preserves the deal and displays his own reply (5.1s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-clarification-recovery.spec.ts:71:5 › borrowing the key leaves rescue and gate opening for the player’s next request (5.8s)
+
+  12 passed (52.2s)

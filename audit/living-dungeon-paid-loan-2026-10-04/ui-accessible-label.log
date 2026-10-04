@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-clarification-panel.spec.ts:64:5 › long clarification shows the question, answer and send before repeated context, and Enter preserves its reference (1.9s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-clarification-panel.spec.ts:89:5 › changing approach keeps the original draft and starts a fresh clarification context (1.3s)
+(node:525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-clarification-panel.spec.ts:64:5 › long clarification shows the question, answer and send before repeated context, and Enter preserves its reference (2.5s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-clarification-panel.spec.ts:89:5 › changing approach keeps the original draft and starts a fresh clarification context (1.6s)
+
+  4 passed (10.2s)

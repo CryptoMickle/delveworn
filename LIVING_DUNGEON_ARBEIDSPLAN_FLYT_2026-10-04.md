@@ -1,6 +1,6 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
-Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `4c56482` (inkluderer `3561e4b` og `392cdff`). Avsluttende offentlig nettleserkontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
+Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `303e20d` (inkluderer tidligere `4c56482`, `3561e4b` og `392cdff`). Avsluttende offentlig nettleserkontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**
 
@@ -10,7 +10,9 @@ Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve v
 
 Brukerens bestilling om at agenten tar observatørjobben er utført i nettleseren. [Observatørrapport med skjermbilder](audit/living-dungeon-observer-2026-10-04/RESULTAT.md) dokumenterer én fersk kampanjeåpning: uttrykkelig betaling for et nøkkellån ble stoppet av en unødvendig lån/kjøp-avklaring. Avklaringspanelet skjøv svarfelt og sendeknapp ut av synsfeltet på desktop og mobil. Dette er nye konkrete funn i publisert kode, ikke omgjøring av historiske testresultater.
 
-**Åpent arbeid:** Rett lån/kjøp-tolkningen og komprimer avklaringspanelet. Undersøk deretter den mindre friksjonen når en sperret reiseknapp åpner et skrivefelt med et annet utkast. Det er ikke nødvendig å vente på mennesker for disse punktene. Menneskelig innlevelse og fysisk tale er fortsatt uutført.
+**Oppfølging publisert – `303e20d`:** Motstridende instrukser om betalt lån og permanent eierskifte er rettet. Korte svar beholder den opprinnelige hensikten: et ja til Tillys tolkning er ikke automatisk aksept av en NPC-avtale. Spørsmål skal få Garys konkrete vilkår eller avslag, uten betaling eller nøkkeloverføring. Avklaringspanelet viser nå spørsmål, svarfelt og knapper før gjentatt kontekst. 92 regresjonstester og 12 offentlige nettleserprøver består; desktop og WebKit-mobil er visuelt kontrollert. Ingen spillmotor-/lagringsendring. [Leveransebevis](audit/living-dungeon-paid-loan-2026-10-04/RESULTAT.md). Domenet er bekreftet til `dpl_9mGzhFNwmZfLcBdyDZJ2jBNVuNto`, `delveworn-m6fzj1x74-crypto-mickle.vercel.app`, READY/production.
+
+**Åpent arbeid:** Ny reell modellprøve av lånespørsmålet og kort oppfølging gjenstår når den uavklarte prøvetellingen er avklart. De nye testene bruker simulerte providersvar og beviser ikke modellens faktiske tolkning. Undersøk deretter den mindre friksjonen når en sperret reiseknapp åpner et skrivefelt med et annet utkast. Menneskelig innlevelse og fysisk tale er fortsatt uutført.
 
 ## Siste pakkestatus
 

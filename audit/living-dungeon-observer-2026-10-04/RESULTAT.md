@@ -65,3 +65,8 @@ Romvisningen viste det mekaniske målet, mens Milos innledende replikk og kartde
 Den delte budsjettloggen er oppdatert til ni hovedforespørsler totalt: åtte tidligere bekreftede providerforsøk pluss ukjent antall fra den ene nye forespørselen. `known` er false. Ingen flere betalende forespørsler ble gjort etter funnet. Ikke tolk manglende måling som null forsøk eller som et transportavbrudd; en synlig avklaring kom tilbake.
 
 Prøven sluttet i Watch Room på tur 0. Ingen gjenbesøk, redning, kamp, senere avtalevirkning eller slutt ble gjennomspilt her. Ingen tidsmåling av menneskelig venting, hørbar kvalitet eller fysisk avbrytbarhet er foretatt. FL08s menneske- og utstyrsfelter står fortsatt uutført. Neste gjennomførbare arbeid er de to konkrete rettingene over, med gratis regresjonsprøver og ny visuell kontroll.
+
+
+## Senere oppfølging
+
+`303e20d` er publisert med presiserte låne-/kjøpsinstruksjoner og et komprimert avklaringspanel. Den opprinnelige observasjonen over er bevart. [Retting, 92 regresjonstester, 12 offentlige nettleserprøver og begrensninger](../living-dungeon-paid-loan-2026-10-04/RESULTAT.md). Ingen ny betalt modellprøve er gjennomført; den tidligere ukjente provider-tellingen er ikke endret.
