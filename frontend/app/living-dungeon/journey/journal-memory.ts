@@ -176,6 +176,15 @@ export function memoryObserver(memory: JourneyMemory): ReplayObserver {
       if(old.preparedAt!==now.preparedAt&&now.preparedAt!==undefined)add('Echo brings his original one-measure water jug beside the gate after the delivered fire report. It can still be moved, emptied or broken.',`echo-reserve-prepared:${now.preparedAt}`);
       if(old.spentAt!==now.spentAt&&now.spentAt!==undefined)add('Echo spends the reserve jug’s last measure to extinguish the flames on himself. The impact injury remains; the original jug is empty.',`echo-reserve-spent:${now.spentAt}`);
     }
+    if (before.campaign && result.world.campaign) {
+      let serial = 0;
+      for (const event of result.world.campaign.events.filter(event => !before.campaign!.events.some(prior => prior.id === event.id))) {
+        const knowledge = result.world.campaign.knowledge.find(fact => fact.turn === event.turn && fact.room === event.room && fact.text === event.text);
+        const evidence = { id: `${index}:${steps.length + 1}:${serial++}`, turn: event.turn, room: event.room, subjects: [event.speaker ?? knowledge?.source ?? 'player'], text: event.text };
+        if (event.speaker) memory.words.push({ ...evidence, source: 'statement', speaker: event.speaker });
+        memory.events.push({ ...evidence, id: `${index}:${steps.length + 1}:${serial++}`, source: 'outcome', kind: 'interaction', important: true, key: `campaign:${event.id}`, actor: event.speaker ?? 'player' });
+      }
+    }
   };
 }
 export function readJourney(save: unknown) {

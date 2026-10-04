@@ -22,6 +22,13 @@ export default function JourneyChoices(){
         {saved.heart && <p className={styles.small}>A completed journey keeps its ending. Open it to review what happened and see your available next steps.</p>}
         {!saved.heart && saved.deeper && <p className={styles.small}>Already reached the Old Lift in your longer journey? The main journey also offers a separate continuation copy when that save is ready. Your original stays available below.</p>}
       </section>
+      <section className={styles.testOpening} aria-labelledby="campaign-title">
+        <p className={styles.eyebrow}>A NEW JOURNEY TO TRY</p>
+        <h2 id="campaign-title">The promises we carry</h2>
+        <p>A rescue, an old promise and a way out. Follow the people you meet, pursue your own idea, or bring Milo home.</p>
+        <Link className={styles.secondary} href="/living-dungeon/campaign">{saved.campaign ? "Continue The promises we carry" : "Try The promises we carry"}</Link>
+        <p className={styles.small}>An optional eleven-room journey with its own save. Your existing journeys stay available.</p>
+      </section>
       <details className={styles.testOpening}>
         <summary>Try a different opening</summary>
         <p>A separate test journey with Milo, Gary and Kevin. People show what they intend to do; you choose how to respond.</p>

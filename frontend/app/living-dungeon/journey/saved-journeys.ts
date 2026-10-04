@@ -1,10 +1,10 @@
-import { SAVE_KEY, EXPEDITION_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY } from "./save-keys";
-export type SavedJourneys = { earlier: boolean; expanded: boolean; deeper: boolean; heart?: boolean; unavailable: boolean };
+import { SAVE_KEY, EXPEDITION_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, CAMPAIGN_SAVE_KEY } from "./save-keys";
+export type SavedJourneys = { earlier: boolean; expanded: boolean; deeper: boolean; heart?: boolean; campaign?: boolean; unavailable: boolean };
 /** Presence only, including unreadable saves: never replace them from an entry page. */
 export function savedJourneys(storage: () => Pick<Storage, "getItem">): SavedJourneys {
   try {
     const source = storage();
-    return { earlier: source.getItem(SAVE_KEY) !== null, expanded: source.getItem(EXPEDITION_SAVE_KEY) !== null, deeper: source.getItem(DEEPER_SAVE_KEY) !== null, heart: source.getItem(HEART_SAVE_KEY) !== null, unavailable: false };
+    return { earlier: source.getItem(SAVE_KEY) !== null, expanded: source.getItem(EXPEDITION_SAVE_KEY) !== null, deeper: source.getItem(DEEPER_SAVE_KEY) !== null, heart: source.getItem(HEART_SAVE_KEY) !== null, ...(source.getItem(CAMPAIGN_SAVE_KEY) !== null ? {campaign:true} : {}), unavailable: false };
   } catch { return { earlier: false, expanded: false, deeper: false, heart:false, unavailable: true }; }
 }
 export function journeyEntry(saved: SavedJourneys | null) {

@@ -6,6 +6,14 @@ import {finalOutcomeFacts} from "./outcome-facts";
 /** The small visual receipt starts with the final consequence. Speech and the
  * full journal retain their chronological exchanges. Only committed lines count. */
 export function visibleOutcome(world:World, changes:string[]):string {
+  const receipt = coreVisibleOutcome(world, changes);
+  if (!world.campaign || world.won || changes.some(line => /^(You fall\.|Milo has fallen\.|The remaining plan stops:)|health|hits back|Promise broken|withdraws/i.test(line))) return receipt;
+  const reaction = world.campaign.events.findLast(event => !!event.speaker && event.turn === world.turn && changes.includes(event.text));
+  if (!reaction || receipt.includes(reaction.text)) return receipt;
+  const person = world.things.find(thing => thing.id === reaction.speaker);
+  return `${receipt} ${person?.name ?? 'Tilly'}: “${reaction.text}”`;
+}
+function coreVisibleOutcome(world:World, changes:string[]):string {
   const ended=changes.find(line=>/^(You fall\.|Milo has fallen\.)/.test(line))
     ?? changes.findLast(line=>/^You(?: and Milo)? (?:reach the surface|pass Echo and reach the surface|take the opened emergency route to the surface|leave the Heart and reach the surface|raise the old lift and reach the surface)/.test(line));
   if(ended)return spokenOutcome([ended]);

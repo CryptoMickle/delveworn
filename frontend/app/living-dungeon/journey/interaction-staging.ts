@@ -47,6 +47,17 @@ import {isGateToll} from './gate-toll';
 
 export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {
   const staged = stageResolvedTurn(before, proposal, outcome);
+  // Authored reactions are committed once after the complete request. Sequence
+  // segments predate them, so show each local speaker after the physical result.
+  if (before.campaign && outcome.world.campaign) {
+    const frame = copy(outcome.world); frame.actors = copy(staged.positions);
+    for (const event of outcome.world.campaign.events) {
+      if (!event.speaker || before.campaign.events.some(old => old.id === event.id) || !outcome.changes.includes(event.text)) continue;
+      const person = here(frame).find(t => t.id === event.speaker);
+      if (!person || !characterCapabilities(frame, person.id).canSpeak) continue;
+      staged.beats.push({ kind: 'speech', target: person.id, name: shortName(person), text: event.text, point: roomLayout(frame).pointFor(person.id), frame: copy(frame) });
+    }
+  }
   if (outcome.success) return staged;
   // A blocked next step has no resolved segment. Keep its actual explanation
   // after every committed frame, without staging an action that never happened.

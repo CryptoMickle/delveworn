@@ -7,3 +7,5 @@ export const HEART_SAVE_KEY = "delveworn:journey-heart:v1";
 export const SIDE_SAVE_KEY = "delveworn:journey-alcove:v1";
 
 export const OPENING_SAVE_KEY = "delveworn:journey-opening:v1";
+
+export const CAMPAIGN_SAVE_KEY = "delveworn:journey-campaign:v1";

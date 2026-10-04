@@ -11,6 +11,7 @@ import { kevinThankYouOffer } from "./item-agreements";
 import { vitality } from "./combat";
 import { activeCompany, following } from "./milo-company";
 import { here, itemCondition, roomConditions, type Thing, type World, type WalkMotion } from "./engine";
+import { campaignRoomGoal } from './campaign-story';
 import { currentGoal } from "./presentation";
 import { roomDefinition } from "./rooms";
 import {heartJourney} from "./heart-rooms";
@@ -257,7 +258,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
       <RoomMaterials world={world} onSelect={onSelect} />
     </div>
     {things.map(t => <span key={t.id} id={`${descriptionPrefix}-${t.id}`} className={styles.sceneDescription}>{itemCondition(world, t)}</span>)}
-    <div className={styles.conditions} aria-label="Room conditions"><b>{conditions.dark ? "Dark" : "Lit"}{conditions.smoke ? " · Smoke" : ""}{holdingGate(world) ? " · Milo holds gate" : conditions.braced ? tiedOpenMaterial(world,room.door) ? " · Gate tied open" : " · Gate braced" : ""}</b><span>{currentGoal(world)}</span>{conditions.smoke && <span>A loose fire burns out after {remaining} more {remaining === 1 ? "attempt" : "attempts"}.</span>}</div>
+    <div className={styles.conditions} aria-label="Room conditions"><b>{conditions.dark ? "Dark" : "Lit"}{conditions.smoke ? " · Smoke" : ""}{holdingGate(world) ? " · Milo holds gate" : conditions.braced ? tiedOpenMaterial(world,room.door) ? " · Gate tied open" : " · Gate braced" : ""}</b><span>{campaignRoomGoal(world) ?? currentGoal(world)}</span>{conditions.smoke && <span>A loose fire burns out after {remaining} more {remaining === 1 ? "attempt" : "attempts"}.</span>}</div>
     {!compact && <label className={styles.scenePicker}>Find a person or object
       <select value={selected && things.some(t => t.id === selected) ? selected : ""} onChange={event => { if (event.target.value) onSelect(event.target.value); }}>
         <option value="">Choose something to inspect</option>

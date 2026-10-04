@@ -1,3 +1,4 @@
+import { seedCampaign, applyCampaignRead, finishCampaignRequest, campaignContext, type CampaignState } from './campaign-rules';
 import { applySwordStance, prepareSwordUse } from "./sword-stance";
 import { applyThudHome, thudHomeContext, type ThudHome } from "./heart-personal";
 import { beginCollaboration, prepareCollaboration, prepareAlongside, repairEffect } from "./milo-collaboration";
@@ -47,7 +48,7 @@ export type Tag = typeof TAGS[number];
 export const PLACES = ["entry", "table", "gate", "player", "gary", "milo", "kevin", "witness", "echo", "thud", "overseer"] as const;
 export type Place = typeof PLACES[number];
 export type Thing = { id: string; name: string; kind: "person" | "object"; place: Place; tags: Tag[]; description: string; room: number | "party"; water?: number; litAt?: number; operatedAt?: number; position?: Point };
-export type Effect = { kind: "operate" | "rearm" | "throw" | "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "assist-repair" | "sword" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
+export type Effect = { kind: "read" | "operate" | "rearm" | "throw" | "tag" | "move" | "craft" | "forge-guard" | "forge-pry" | "unshackle" | "fit-repair" | "assist-repair" | "sword" | "consume" | "say" | "pour" | "smother" | "muffle" | "brace" | "detach" | "sound" | "wait" | "travel" | "strike" | "defend" | "disarm" | "retreat" | "connect" | "trigger" | "repair" | "climb" | "remember" | "forget" | "promise" | "rest" | "reflect" | "contact" | "help" | "agreement" | "place"; target: string; tag: Tag; enabled: boolean; place: Place; materials: string[]; name: string; traits: Tag[]; text: string };
 export const CONDITIONS = ["return-key", "no-fire", "spare-gary"] as const;
 export type Condition = typeof CONDITIONS[number];
 export const PROMISES: Record<Condition, string> = {
@@ -59,10 +60,10 @@ export type Agreement = { id: string; condition: Condition; status: "active" | "
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point; company?: CompanyPosition };
-export type Save = { echoReserveVersion?: 1; version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16; scenario?: JourneyScenario; origin?: Save; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; miloWaitEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
+export type Save = { campaignVersion?: 1; echoReserveVersion?: 1; version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16; scenario?: JourneyScenario; origin?: Save; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; miloWaitEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
-export type World = { swordSheathed?: true; thudHome?: ThudHome; echoReserve?: EchoReserve; opening?: OpeningState; miloWaiting?: MiloWaiting; miloHome?: MiloHome; scenario?: JourneyScenario; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
+export type World = { campaign?: CampaignState; swordSheathed?: true; thudHome?: ThudHome; echoReserve?: EchoReserve; opening?: OpeningState; miloWaiting?: MiloWaiting; miloHome?: MiloHome; scenario?: JourneyScenario; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -81,7 +82,7 @@ export function validProposal(v: unknown): v is Proposal {
     && Array.isArray(p.effects) && p.effects.length <= 6 && (p.status === "clarify" ? p.effects.length === 0 : p.effects.length > 0)
     && (p.garyDecision !== "counteroffer" || p.effects.every(e => e?.kind === "say"))
     && p.effects.every(e => e && keys(e, ["kind", "target", "tag", "enabled", "place", "materials", "name", "traits", "text"])
-      && member(e.kind, ["operate", "rearm", "throw", "tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "assist-repair", "sword", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
+      && member(e.kind, ["read", "operate", "rearm", "throw", "tag", "move", "craft", "forge-guard", "forge-pry", "unshackle", "fit-repair", "assist-repair", "sword", "consume", "say", "pour", "smother", "muffle", "brace", "detach", "sound", "wait", "travel", "strike", "defend", "disarm", "retreat", "connect", "trigger", "repair", "climb", "remember", "forget", "promise", "rest", "reflect", "contact", "help", "agreement", "place"]) && text(e.target, 48) && member(e.tag, TAGS) && typeof e.enabled === "boolean" && member(e.place, PLACES)
       && Array.isArray(e.materials) && e.materials.length <= 4 && e.materials.every(id => text(id, 48))
       && text(e.name, 60) && Array.isArray(e.traits) && e.traits.length <= 6 && e.traits.every(t => member(t, TAGS)) && text(e.text, 240));
 }
@@ -251,6 +252,10 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
   let support: RoomBeat | undefined;
   const get = (id: string) => getHere(next, id);
   const gary = next.things.find(t => t.id === "gary")!;
+  if (proposal.effects.some(e => e.kind === "read")) {
+    for (const e of proposal.effects) applyCampaignRead(next, e, proposal, changes);
+    return { world: next, changes };
+  }
   validateCombat(world, proposal);
   prepareSwordUse(next,proposal,changes);
   if (world.living && proposal.effects.some(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect") && (proposal.risk!=="safe" || proposal.agreements.length || !proposal.effects.every(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect"))) throw new Error("Keep a preference update separate from actions in the room. Remembering costs no turn.");
@@ -528,23 +533,24 @@ export function checkProposal(world: World, p: Proposal): { ok: boolean; reason:
     if(departure) {
       const ready=checkProposal(world,departure.preparation);
       if(!ready.ok)throw new Error(ready.reason);
-      const preview=finishOpeningRequest(world,p,resolveLivingSequence(world,p,0));
+      const preview=finishJourneyRequest(world,p,resolveLivingSequence(world,p,0));
       if(!preview.success)throw new Error(preview.changes.at(-1)?.replace(/^The remaining plan stops: /,"")||"The passage is blocked.");
-      return {ok:true,reason:"",changes:preview.changes,failureChanges:finishOpeningRequest(world,p,resolveLivingSequence(world,p,99)).changes,chance:ready.chance};
+      return {ok:true,reason:"",changes:preview.changes,failureChanges:finishJourneyRequest(world,p,resolveLivingSequence(world,p,99)).changes,chance:ready.chance};
     }
     if (hasCraftReferences(p) || operationSequence(world,p) || p.effects.some(e=>e.kind === "sword" || e.kind === "help" && e.name === "alongside")) {
       if (hasCraftReferences(p)) validateCraftReferences(world, p);
       validateCombat(world, p);
       // Follow the same per-turn state changes as execution. A bulk preview has
       // neither the later created IDs nor intervening room reactions.
-      const preview = finishOpeningRequest(world,p,resolveLivingSequence(world, p, 0));
+      const preview = finishJourneyRequest(world,p,resolveLivingSequence(world, p, 0));
       if (!preview.success) throw new Error(preview.changes.at(-1) || "The later step cannot happen yet.");
-      return { ok: true, reason: "", changes: preview.changes, failureChanges: finishOpeningRequest(world,p,resolveLivingSequence(world, p, 99)).changes, chance: chance(world, p) };
+      return { ok: true, reason: "", changes: preview.changes, failureChanges: finishJourneyRequest(world,p,resolveLivingSequence(world, p, 99)).changes, chance: chance(world, p) };
     }
     if (!applyEffects(world, p).changes.length) throw new Error("That is already true. Describe what you want to change or ask someone a question.");
-    return { ok: true, reason: "", changes: (world.living ? finishOpeningRequest(world,p,resolveLivingSequence(world,p,0)) : outcome(world,p,true)).changes, failureChanges: (world.living ? finishOpeningRequest(world,p,resolveLivingSequence(world,p,99)) : outcome(world,p,false)).changes, chance: chance(world, p) };
+    return { ok: true, reason: "", changes: (world.living ? finishJourneyRequest(world,p,resolveLivingSequence(world,p,0)) : outcome(world,p,true)).changes, failureChanges: (world.living ? finishJourneyRequest(world,p,resolveLivingSequence(world,p,99)) : outcome(world,p,false)).changes, chance: chance(world, p) };
   } catch (error) { return { ok: false, reason: error instanceof Error ? error.message : "That attempt is unavailable.", changes: [], failureChanges: [], chance: 0 }; }
 }
+const finishJourneyRequest = (before: World, p: Proposal, result: Resolution) => finishCampaignRequest(before, p, finishOpeningRequest(before, p, result));
 export type Resolution = { world: World; changes: string[]; success: boolean; segments?: { before: World; proposal: Proposal; result: Resolution }[] } & PhysicalPhases;
 export function resolve(world: World, p: Proposal, roll: number): Resolution {
   const checked = checkProposal(world, p);
@@ -552,7 +558,7 @@ export function resolve(world: World, p: Proposal, roll: number): Resolution {
   // An explicit return reopens the saved exit, without healing, rewinding the
   // escape turn, replaying reactions, or undoing settled obligations.
   if (isSurfaceReturn(world,p)) { const next=clone(world);next.won=false;next.memories=[...next.memories,surfaceReturnText(world)].slice(-20);return {world:next,changes:checked.changes,success:true}; }
-  if (world.living) return finishOpeningRequest(world,p,resolveLivingSequence(world,p,roll));
+  if (world.living) return finishJourneyRequest(world,p,resolveLivingSequence(world,p,roll));
   const success = roll < checked.chance, result = outcome(world, p, success);
   if (world.actors) {
     if (world.room !== result.world.room) delete result.world.actors;
@@ -567,9 +573,10 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    const fields = ["version", "runId", "entries", ...(s.version >= 12 ? ["scenario"] : []), ...(s.version >= 14 && "origin" in s ? ["origin"] : []), ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : []), ...(s.version >= 11 && "miloWaitEntries" in s ? ["miloWaitEntries"] : []), ...("echoReserveVersion" in s ? ["echoReserveVersion"] : [])];
+    const fields = ["version", "runId", "entries", ...(s.version >= 12 ? ["scenario"] : []), ...(s.version >= 14 && "origin" in s ? ["origin"] : []), ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : []), ...(s.version >= 11 && "miloWaitEntries" in s ? ["miloWaitEntries"] : []), ...("echoReserveVersion" in s ? ["echoReserveVersion"] : []), ...("campaignVersion" in s ? ["campaignVersion"] : [])];
     if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
     if("echoReserveVersion" in s && (s.version!==16||s.echoReserveVersion!==1))return null;
+    if("campaignVersion" in s && (s.version!==16 || s.campaignVersion!==1 || s.echoReserveVersion!==1 || "origin" in s))return null;
     if(s.version>=12 && (s.scenario!==(s.version===12?SIDE_SCENARIO:s.version===13?EXPEDITION_SCENARIO:s.version===14?DEEPER_SCENARIO:HEART_SCENARIO) || [s.legacyEntries,s.contactEntries,s.materialEntries,s.helperEntries,s.reportEntries,s.soundEntries,s.spacingEntries].some(n=>n!==0)))return null;
     if(s.archive && s.version<4)return null;
     const entries=[...(s.archive?expandArchive(s.archive):[]),...s.entries];
@@ -595,6 +602,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     else if(s.version===15)w=seedHeartJourney(w);
     else if(s.version===16)w=seedOpening(seedHeartJourney(w));
     if(s.echoReserveVersion===1)w=seedEchoReserve(w);
+    if(s.campaignVersion===1)w=seedCampaign(w);
     for (const [index,e] of entries.entries()) {
       if (s.version >= 5 && index === s.legacyEntries) adoptCurrentRules(w);
       if (s.version >= 6 && index === s.contactEntries) w.living!.rules = 6;
@@ -840,7 +848,7 @@ function sendReports(world: World, changes: string[]) {
 export function aiContext(world: World) {
   const currentIdeas=chapterStartingIdeas(world);
   const observedWorld={...world};if(!echoReserveKnown(world))delete observedWorld.echoReserve;
-  return { ...observedWorld, ...(echoReserveKnown(world)?{echoReserveRules:echoReserveView(world)}:{}), openingRules:openingContext(world), miloDeparture:miloHomeContext(world), thudDeparture:thudHomeContext(world), npcOperations:operationContext(world), ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), deepRules:deepContext(world), heartRules:heartContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, name:characterName(t), description:restraintDescription(world,t) ?? reportDescription(world,t.id) ?? chapterDescription(world,t) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...roomDisplayDefinition(world.room), ...(currentIdeas ? {example:currentIdeas[0]} : {}), ...(chapterRoomStory(world) ? {story:chapterRoomStory(world),goal:currentGoal(world)} : {}), ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}), ...(deeperJourney(world) && world.room === 3 ? {story:DEEP_ECHO_STORY} : {}), ...(travelsAlone(world) ? {goal:currentGoal(world)} : {}) }, connections: world.scenario ? { routes: roomConnections(world).map(c=>({...c,name:c.destination===4?"the surface":roomDefinition(c.destination).name})), previous: deeperJourney(world)?null:world.room===5?1:world.room>0?world.room-1:null, next: deeperJourney(world)?null:world.room===5?null:world.room+1 } : { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
+  return { ...observedWorld, ...(world.campaign?{campaignRules:campaignContext(world)}:{}), ...(echoReserveKnown(world)?{echoReserveRules:echoReserveView(world)}:{}), openingRules:openingContext(world), miloDeparture:miloHomeContext(world), thudDeparture:thudHomeContext(world), npcOperations:operationContext(world), ...(contactRules(world) ? { contactRules: contactContext(world) } : {}), livingRules: livingContext(world), deepRules:deepContext(world), heartRules:heartContext(world), npcMotives: npcMotives(world), combatRules: combatContext(world), things: here(world).map(t => ({...t, name:characterName(t), description:restraintDescription(world,t) ?? reportDescription(world,t.id) ?? chapterDescription(world,t) ?? t.description})), attachments: world.attachments.filter(a => here(world).some(t => t.id === a.target)), currentRoom: { index: world.room, ...roomDisplayDefinition(world.room), ...(currentIdeas ? {example:currentIdeas[0]} : {}), ...(chapterRoomStory(world) ? {story:chapterRoomStory(world),goal:currentGoal(world)} : {}), ...(reportRules(world) && world.room === 2 ? {story:reportIntroduction} : {}), ...(deeperJourney(world) && world.room === 3 ? {story:DEEP_ECHO_STORY} : {}), ...(travelsAlone(world) ? {goal:currentGoal(world)} : {}) }, connections: world.scenario ? { routes: roomConnections(world).map(c=>({...c,name:c.destination===4?"the surface":roomDefinition(c.destination).name})), previous: deeperJourney(world)?null:world.room===5?1:world.room>0?world.room-1:null, next: deeperJourney(world)?null:world.room===5?null:world.room+1 } : { previous: world.room > 0 ? world.room - 1 : null, next: world.room + 1 }, echoKnowledge: echoKnowledge(world), roomConditions: roomConditions(world) };
 }
 
 /** Each physical step takes time. One conversational exchange is one step.
@@ -862,7 +870,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
     next.memories=[...world.memories,`Turn ${next.turn}, ${roomDefinition(world.room).name}. ${p.understanding} ${success?"Succeeded":"Partly completed or interrupted"}. ${changes.join(" ")}`].slice(-20);
     return {world:next,success,changes,segments};
   }
-  const notesOnly=p.effects.every(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect");
+  const notesOnly=p.effects.every(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect"||e.kind==="read");
   if(notesOnly){const r=applyEffects(world,p);return {...r,success:true};}
   const units: Effect[][]=[];
   const sequencedOperation=operationSequence(world,p);
