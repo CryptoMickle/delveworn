@@ -551,7 +551,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
 
         </div></>;
   const outcomeReceipt = result.length ? characterDialogue(visibleOutcome(world,result)) : "";
-  const attempt = <><div ref={panel} tabIndex={-1} className={styles.panel}>
+  const attempt = <><div ref={panel} tabIndex={-1} className={`${styles.panel}${review ? ` ${styles.clarificationPanel}` : ""}`}>
           {pendingOpeningWarning && <p className={styles.openingInlineWarning}>{pendingOpeningWarning}</p>}
           {mobile && !review && !busy && battleActions && <section className={styles.combatPanel} aria-label="Combat moves"><b>You: {vitality(world, "player").health}/{vitality(world, "player").max} health · Fighting {opponents(world).map(t => characterName(t)).join(", ")}</b>{battleActions}<p className={styles.small}>Choose a move, or tell Tilly another idea. Enemies respond when you act.</p></section>}
           {result.length > 0 && <section className={styles.attemptOutcome} aria-label="Latest result">
@@ -559,8 +559,23 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
             <details className={styles.result} open={showLastOutcome} onToggle={event=>setShowLastOutcome(event.currentTarget.open)}><summary>Last outcome</summary><div>{result.map((line, i) => <p key={i}>{characterDialogue(line)}</p>)}</div></details>
           </section>}
           {journeyLost(world) ? <>{campaign ? <CampaignFinale world={world} /> : <><p className={styles.eyebrow}>JOURNEY ENDED</p><h2>{vitality(world, "player").health === 0 ? "You fell in the dungeon." : "Milo did not make it out."}</h2><p>Your journal is kept. Try another approach with what you learned.</p></>}{confirmReset ? <><p>Replace only this {learning ? "practice" : "journey"}?</p><button onClick={restart}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</> : world.won ? <>{replay && <JourneyEndingView world={world} memory={replay.memory} onJournal={() => { setFullHistoryRequest(n => n + 1); if (mobile) navigate("journal"); }} />}{learning && <Link href="/living-dungeon/journeys">Choose your main expedition →</Link>}</>
-          : review ? <><p className={styles.eyebrow}>TILLY NEEDS A DETAIL · NOTHING HAS HAPPENED</p><h2>One thing to work out.</h2><p>{review.proposal.understanding}</p>{review.proposal.assumption && <p><b>I’m assuming:</b> {review.proposal.assumption}</p>}<p>{review.proposal.status === "clarify" ? review.proposal.reason : checkProposal(world, review.proposal).reason}</p>
-            <label htmlFor="journey-words">Describe your action and what you hope it will do.</label><p className={styles.small}>Your request: {conversation.turns.at(-1)?.attempt}</p>{(clarificationReference || inspected) && <p className={styles.small}>{clarificationReference && <span>You were pointing to {clarificationReference.name}.</span>}{inspected && inspected.id !== clarificationReference?.id && <> <span>Selected now: {characterName(inspected)}.</span></>}</p>}<textarea id="journey-words" onKeyDown={submitPromptOnEnter} enterKeyHint="send" value={words} onChange={e=>setWords(e.target.value)} maxLength={1000} rows={3} placeholder="Answer Tilly’s question in a few words."/><button className={styles.primary} disabled={!words.trim()||conflict} onClick={()=>void ask()}>Try this</button><button onClick={() => { setReview(null);setWords(value=>value.trim()?value:conversation.turns.at(-1)?.attempt ?? "");setConversation(emptyConversation()); requestAnimationFrame(() => document.getElementById("journey-words")?.focus()); }}>Change my approach</button></>
+          : review ? <section className={styles.clarification} aria-label="Clarify your idea">
+            <p className={styles.eyebrow}>NOTHING HAS HAPPENED</p><h2>One thing to work out.</h2>
+            <p id="journey-clarification-question" className={styles.clarificationQuestion}>{review.proposal.status === "clarify" ? review.proposal.reason : checkProposal(world, review.proposal).reason}</p>
+            <label htmlFor="journey-words">Your answer</label>
+            <textarea id="journey-words" aria-label="Your answer. Describe your action and what you hope it will do." aria-describedby="journey-clarification-question" onKeyDown={submitPromptOnEnter} enterKeyHint="send" value={words} onChange={e=>setWords(e.target.value)} maxLength={1000} rows={2} placeholder="Answer Tilly’s question in a few words." disabled={conflict}/>
+            <div className={styles.clarificationActions}>
+              <button className={styles.primary} disabled={!words.trim()||conflict} onClick={()=>void ask()}>Try this</button>
+              <button onClick={() => { setReview(null);setWords(value=>value.trim()?value:conversation.turns.at(-1)?.attempt ?? "");setConversation(emptyConversation()); requestAnimationFrame(() => document.getElementById("journey-words")?.focus()); }}>Change my approach</button>
+            </div>
+            <details className={styles.clarificationContext}>
+              <summary>What Tilly understood</summary>
+              <p>{review.proposal.understanding}</p>
+              {review.proposal.assumption && <p><b>I’m assuming:</b> {review.proposal.assumption}</p>}
+              <p className={styles.small}>Your request: {conversation.turns.at(-1)?.attempt}</p>
+              {(clarificationReference || inspected) && <p className={styles.small}>{clarificationReference && <span>You were pointing to {clarificationReference.name}.</span>}{inspected && inspected.id !== clarificationReference?.id && <> <span>Selected now: {characterName(inspected)}.</span></>}</p>}
+            </details>
+          </section>
           : busy ? <><p className={styles.eyebrow}>YOUR IDEA</p><p>{words}</p><p role="status">Tilly is considering your idea…</p><button onClick={() => stop()}>Stop waiting</button></> : failedIdea ? <>
             <h2>No reply this time</h2><p role="alert" className={styles.notice}>{failedIdea.message}</p>
             <button className={styles.primary} disabled={dictation.active || conflict || world.turn >= turnLimit(world) || ideaRetryIn > 0} onClick={() => retryIdea()}>{ideaRetryIn > 0 ? `Retry in ${ideaRetryIn}s` : "Retry this idea"}</button>

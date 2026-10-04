@@ -9,7 +9,7 @@ const field=(page:Page)=>page.getByLabel('Describe your action and what you hope
 const read=async(page:Page)=>{const raw=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);return raw?restoreSave(JSON.parse(raw)):null;};
 const blocked=p([e({kind:'tag',target:'milo',tag:'bound',enabled:false})],{understanding:'Open Milo’s chain without a key or a tool.',assumption:'The chain opens by hand.'});
 const trade=p([e({kind:'agreement',target:'gary',name:'trade',materials:['cheese','key']})],{risk:'uncertain',understanding:'Trade your cheese for Gary’s key.'});
-const rescue=p([e({kind:'tag',target:'milo',tag:'bound',enabled:false})],{understanding:'Free Milo with your key.'});
+const rescue=p([e({kind:'unshackle',target:'milo',materials:['key']})],{understanding:'Free Milo with your key.'});
 const counteroffer=p([e({target:'player',text:'What would you want for freeing Milo? I am only asking.'}),e({target:'gary',text:'Borrow my key, free the gnome, and return the key before you leave this room.'})],{garyDecision:'counteroffer',risk:'uncertain',understanding:'Ask Gary what his terms are without accepting them.'});
 async function start(page:Page,highRoll=false){
  await page.addInitScript(({main,expanded,highRoll})=>{localStorage.setItem(main,'main-preserved');localStorage.setItem(expanded,'expanded-preserved');crypto.getRandomValues=((a:Uint32Array)=>{a.fill(highRoll?0xffffffff:0);return a;}) as typeof crypto.getRandomValues;},{main:SAVE_KEY,expanded:EXPEDITION_SAVE_KEY,highRoll});
@@ -71,7 +71,7 @@ test('correcting Gary’s reversed promise preserves the deal and displays his o
 test('borrowing the key leaves rescue and gate opening for the player’s next request',async({page},info)=>{
  const request='I accept those terms. Lend me the key so I can free Milo.';
  const loan=p([e({kind:'move',target:'cheese',place:'gary'}),e({kind:'move',target:'key',place:'player'}),e({target:'gary',text:'Take my key. Bring it back before you leave.'})],{garyDecision:'accepts-deal',agreements:['return-key'],risk:'uncertain'});
- const excessive={...loan,effects:[...loan.effects,e({kind:'tag',target:'milo',tag:'bound',enabled:false}),e({kind:'tag',target:'door',tag:'open',enabled:true})]};
+ const excessive={...loan,effects:[...loan.effects,e({kind:'unshackle',target:'milo',materials:['key']}),e({kind:'tag',target:'door',tag:'open',enabled:true})]};
  let drafts=0;const trace=await interpreter(page,text=>text===request?++drafts===1?excessive:loan:rescue);await start(page);
  await compose(page,request);await finishAction(page);const borrowed=(await read(page))!;
  expect(trace.calls()).toBe(2);expect(borrowed.things.find(t=>t.id==='key')!.place).toBe('player');expect(itemOwner(borrowed,'key')).toBe('gary');expect(borrowed.things.find(t=>t.id==='milo')!.tags).toContain('bound');expect(borrowed.things.find(t=>t.id==='door')!.tags).not.toContain('open');
