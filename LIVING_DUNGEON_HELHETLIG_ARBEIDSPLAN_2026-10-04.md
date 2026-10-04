@@ -2,6 +2,12 @@
 
 Dato: 4. oktober 2026. Status: teknisk variant publisert; menneskelig vurdering og fysisk utstyr gjenstår.
 
+## Gjeldende arbeidsplan for de nye innlevelsesbruddene
+
+[Arbeidsplan for bedre flyt og handlefrihet](LIVING_DUNGEON_ARBEIDSPLAN_FLYT_2026-10-04.md) konkretiserer den siste spillerprøvens funn i åtte pakker: pålitelig forhandling, forståelige nederlag, samsvar mellom dialog og sluttstatus, sverd som faktisk eiendel og pant, romfokus, én avgrenset rytmeprototype, teknisk utgivelseskontroll og menneskelige prøver.
+
+**Status:** kun planlagt. Neste konkrete implementeringsoppgave er FL01, med syntetisk Gary-forløp og eksisterende feilmetadata. Ingen av de nye rettingene er gjennomført i planarbeidet. Tekniske leveranser og menneskelig vurdering får separate ferdigkriterier; tidligere ferdigmeldinger nedenfor beholder historisk status.
+
 ## Ny vurdering – sammenhengende spillerprøve av innlevelse
 
 En ny rollebasert prøve har fulgt den faktiske kampanjen fra tur 0 gjennom Watch Room, Kevin, Archive, et eget gjenbesøk hos Kevin og frem til Chairman. Ti ordinære fritekstinnsendinger, ingen testmock, ingen omstart og ingen TTS. Antall underliggende providerforsøk ble ikke målt i UI; dette er ikke påstått ti modellkall. Stoppen skyldtes prøvens forhåndssatte grense, ikke et menneskelig frafall.
