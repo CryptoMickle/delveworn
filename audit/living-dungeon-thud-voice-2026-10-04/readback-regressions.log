@@ -1,0 +1,27 @@
+✔ a failed Gary attack speaks failure, injury and pending warning in their real order (223.165459ms)
+✔ Kevin warning remains audible without saying a failed theft already transferred the key (2934.465541ms)
+✔ the response does not repeat an expired warning and legacy readback stays unchanged (131.162959ms)
+✔ a multistep failed theft speaks final health at its actual point in the sequence (483.235708ms)
+✔ terminal loss takes priority and final health for different affected people stays in event order (144.278958ms)
+✔ Kevin warning excludes a hammer already collected before the failure (2791.251709ms)
+✔ simultaneous burning and retaliation retain both final health facts and the pending response window (2650.688375ms)
+✔ pitch and synthesis rate together match the selected nominal tempo (1.320708ms)
+✔ PCM handles arbitrary byte boundaries without changing voiced samples (19.83525ms)
+✔ long pauses shorten to 180ms and short pauses to 80ms, regardless of network chunking (9.627541ms)
+✔ clarifications ask for missing details without a turn-cost confirmation (2.639958ms)
+✔ outcomes are spoken naturally and never conceal a lost journey (1.947041ms)
+✔ a blocked action explains the obstacle rather than claiming success (8.514125ms)
+✔ a short first network packet is held until there is a playable lead (5.065291ms)
+✔ a real stall refills once instead of playing a string of isolated syllables (4.233917ms)
+✔ a short complete reply and a final partial packet play without waiting for more bytes (0.497708ms)
+✔ coalescing tiny network packets preserves every sample and one ordered audio clock (12.395041ms)
+✔ speech omits speaker labels while preserving dialogue, names within lines and chronological order (3.729458ms)
+✔ a shortened reply retains the actual rescue without moving later dialogue ahead of earlier dialogue (0.995042ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9708.989459

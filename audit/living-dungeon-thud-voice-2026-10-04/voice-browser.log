@@ -1,0 +1,31 @@
+
+Running 22 tests using 1 worker
+
+(node:9608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot (9.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:106:5 › a spoken change of mind cancels pending planning before transcript and refuses its delayed result (3.5s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:127:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (2.7s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:140:5 › a failed plan can be retried by voice exactly once without spending a turn on the failure (3.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (870ms)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (4.5s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:232:5 › button travel and helper actions keep the current voice session (4.2s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:266:5 › Escape closes details and Stop interrupts a typed plan without ending voice play (2.3s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:294:5 › hiding the page closes voice input and rejects delayed words without automatically restarting (1.5s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:320:5 › Stop rejects an in-flight transcript and the next utterance uses the same microphone (1.9s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:344:5 › unclear speech keeps listening and the next utterance needs no microphone restart (1.8s)
+(node:9756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot (10.9s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:106:5 › a spoken change of mind cancels pending planning before transcript and refuses its delayed result (4.5s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:127:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (3.1s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:140:5 › a failed plan can be retried by voice exactly once without spending a turn on the failure (4.0s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (2.1s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (5.5s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:232:5 › button travel and helper actions keep the current voice session (5.6s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:266:5 › Escape closes details and Stop interrupts a typed plan without ending voice play (3.5s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:294:5 › hiding the page closes voice input and rejects delayed words without automatically restarting (2.2s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:320:5 › Stop rejects an in-flight transcript and the next utterance uses the same microphone (2.6s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:344:5 › unclear speech keeps listening and the next utterance needs no microphone restart (2.6s)
+
+  22 passed (1.4m)

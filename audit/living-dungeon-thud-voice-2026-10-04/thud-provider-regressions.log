@@ -1,0 +1,31 @@
+✔ deeper: the actual loose pry bar frees Thud and persists without extra consent or rewards (20849.213ms)
+✔ heart: the actual loose pry bar frees Thud and persists without extra consent or rewards (22325.419292ms)
+✔ campaign: the actual loose pry bar frees Thud and persists without extra consent or rewards (26081.951042ms)
+✔ a failed clasp attempt spends a turn, retains the gathered bar and leaves Thud captive (953.141875ms)
+✔ chosen Thud release rejects wrong key without borrowing a spare tool (813.660875ms)
+✔ chosen Thud release rejects broken without borrowing a spare tool (784.622666ms)
+✔ chosen Thud release rejects burning without borrowing a spare tool (631.597917ms)
+✔ chosen Thud release rejects remote without borrowing a spare tool (487.219167ms)
+✔ chosen Thud release rejects owned without borrowing a spare tool (620.972791ms)
+✔ chosen Thud release rejects attached without borrowing a spare tool (537.936167ms)
+✔ chosen Thud release rejects absent without borrowing a spare tool (677.854208ms)
+✔ chosen Thud release rejects unsupported without borrowing a spare tool (574.145875ms)
+✔ chosen Thud release rejects sword without borrowing a spare tool (385.508875ms)
+✔ chosen Thud release rejects bound player without borrowing a spare tool (482.109459ms)
+✔ chosen Thud release rejects two tools without borrowing a spare tool (551.471166ms)
+✔ chosen Thud release rejects no tool without borrowing a spare tool (822.368833ms)
+✔ forcing Thud's clasp stays bold; the selected carried metal tool works without a pry bar (1306.857167ms)
+✔ restraint context is read-only and a later real rope binding is never presented or released as a clasp (732.702083ms)
+✔ fresh generic output retains its explicit tool, while historical generic releases keep their original safe semantics (703.598ms)
+✔ AI provider seam handles Thud: exact action (2013.066958ms)
+✔ AI provider seam handles Thud: generic explicit tool (1819.021042ms)
+✔ AI provider seam handles Thud: missing method (2731.100709ms)
+✔ AI wrong-key repair cannot fall back to the real bar or a carried hammer (1461.645ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89924.331791

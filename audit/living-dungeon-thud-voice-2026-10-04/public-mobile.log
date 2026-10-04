@@ -1,0 +1,20 @@
+
+Running 13 tests using 1 worker
+
+(node:21345) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot (14.3s)
+  ✓   2 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:106:5 › a spoken change of mind cancels pending planning before transcript and refuses its delayed result (3.9s)
+  ✓   3 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:127:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (2.8s)
+  ✓   4 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:140:5 › a failed plan can be retried by voice exactly once without spending a turn on the failure (3.1s)
+  ✓   5 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (1.3s)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (4.5s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:232:5 › button travel and helper actions keep the current voice session (4.7s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:266:5 › Escape closes details and Stop interrupts a typed plan without ending voice play (3.6s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:294:5 › hiding the page closes voice input and rejects delayed words without automatically restarting (3.1s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:320:5 › Stop rejects an in-flight transcript and the next utterance uses the same microphone (3.1s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:344:5 › unclear speech keeps listening and the next utterance needs no microphone restart (3.1s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-thud-release.spec.ts:53:5 › Thud’s actual clasp opens with the chosen loose bar and stays open after reload (19.8s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-thud-release.spec.ts:75:5 › Milo’s key cannot silently become a pry bar or free Thud (10.8s)
+
+  13 passed (1.3m)

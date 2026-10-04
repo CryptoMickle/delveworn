@@ -1,10 +1,41 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
-Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `303e20d` (inkluderer tidligere `4c56482`, `3561e4b` og `392cdff`). Avsluttende offentlig nettleserkontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
+Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `746fb1a` (inkluderer tidligere `303e20d`, `4c56482`, `3561e4b` og `392cdff`). Avsluttende offentlig nettleserkontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**
 
 Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve ved `89ba6a5`. Hovedplanen er [Arbeidsplan for en spennende og gripende Living Dungeon](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md). Denne planen styrer de nye rettingene; tidligere ferdige pakker skal ikke gjøres om til nye oppgaver.
+
+## Siste feilretting: Thud og avbrutt voice play
+
+**Publisert 4. oktober – `746fb1a`:** Thuds opprinnelige jernspenne kan nå åpnes med det uttrykkelig valgte, faktiske verktøyet. Tidligere var `unshackle` begrenset til Milo selv om AI-skjemaet tilbød handlingen for Thud. Inspeksjon og utfall viser faktisk spenne, senere taubinding eller fri tilstand; frigjøring gir ikke automatisk seletøy, vennskap eller hjemreise.
+
+Vanlige reise-/hjelper-/kampknapper, skriving og Escape skal ikke avslutte aktiv voice play. `Stop` og `End voice mode` har separate funksjoner. En gyldig tom transkripsjon beholder lyttingen uten automatisk ny forespørsel. Forsinkede avbrutte transkripsjoner, også en retry uten aktiv mikrofon, kan ikke utføre en gammel handling. Ved avbrutt reisevisning vises den allerede lagrede sluttverdenen, uten en ekstra gåhandling. Skjult side, eksplisitt avslutning og reelle mikrofon-/kvotefeil beholder stoppgrensene.
+
+**Kontroll:** 118 unike enhets-/integrasjonstilfeller, 26 lokale og 26 offentlige nettlesertilfeller består. Desktop og liten iPhone WebKit er visuelt kontrollert. TypeScript, lint og produksjonsbygg består; historiske referanseverdener for deeper, heart og campaign har identiske hasher før/etter. Domenet er bekreftet til `dpl_CWawNWQvfGVBBqsxkwYYxSSPtvqq`, `delveworn-lpjfysi8j-crypto-mickle.vercel.app`, READY/production. [Fullt kontrollbevis](audit/living-dungeon-thud-voice-2026-10-04/RESULTAT.md).
+
+**Grenser:** Brukerens eksakte forespørsel og mikrofonavbrudd er ikke fanget. Ingen brukerlagring er åpnet eller endret. Testene bruker simulerte AI/talesvar; ingen nye betalte API-kall. Fysisk mikrofon, iPhone, hørbar tale, TV, VoiceOver og førstegangsspiller er fortsatt uutført. Marin, modeller, kvoter og tidligere uavklart prøvebudsjett er uendret.
+
+**TV-retning:** Først én sofaprøve med rommet på TV og mikrofon på telefon/datamaskin, deretter eventuell egen tvOS-/Google TV-app når mikrofonvalg, ekko, fjernkontrollreserve og lesbarhet er kontrollert. Dette er et forslag til avgrenset fysisk prøve, ikke en bygget app eller garantert Siri Remote-støtte. [Plattformvurdering med offisielle kilder](audit/living-dungeon-thud-voice-2026-10-04/TV_VURDERING.md).
+
+## Ny brukervurdering: åpningen griper fortsatt ikke
+
+Brukeren melder etter `303e20d`: «Jeg synes fortsatt ikke jeg blir særlig grepet av spillet fra første stund.» Dette er direkte spillerfeedback. Beståtte tekniske tester opphever ikke den erfaringen; det er heller ikke en kontrollert førstegangstest.
+
+Ny avgrenset gjennomgang av kode og offentlig UI 4. oktober bekrefter:
+
+- «Start your journey» i reisevelgeren peker til `/heart`, mens inspektøråpningen og den personlige Milo–Thud-varianten ligger separat. Standardens første situasjon er fortsatt «Milo insists his map is right. Gary insists nobody leaves. Tilly wants to hear your idea.»
+- Den eksisterende, hoppbare innføringen forklarer system og betjening over tre steg. I kontrollert desktop-visning tar innføringen plass før mye av rommet blir synlig. Det er en innføring som allerede finnes, ikke en oppgave om å lage enda en.
+- I `/campaign` ved tur 0 er inspektørreplikken synlig i sidevisning. Etter «Enter room view» viser hovedbildet bare oppdraget «Get Milo free and find your way past Gary.» Situasjonsteksten finnes under Help. Dette er bekreftet i faktisk nettleser, uten innsendt idé eller ny spillhandling.
+- Gary har nøkkelen, men dagens unshackle-handling kan bare utføres av spilleren. Kampanjens AI-instruksjoner forbyr derfor Gary å love at han selv låser opp Milo. Inspektørrollen inviterer til en rimelig improvisasjon som motoren ikke støtter. Dette evnegapet kan ikke løses med mer overtalende prosa.
+
+**Designvurdering:** Åpningen legger for mye arbeid på spilleren med å gjøre et sett regler, gjenstander og et oppdrag interessant. Bedre feilbehandling og flere rom er ikke tilstrekkelige virkemidler for de første minuttene. Mer tekst eller kunstig tidspress er heller ikke den prioriterte løsningen.
+
+**Neste designleveranse, avgrenset til Watch Room:** Én spillbar ankomstscene i den eksisterende kampanjevarianten. Milo henvender seg i rommet med den eksisterende inspektørbløffen; Gary vender seg mot spilleren og stiller ett konkret spørsmål. Spilleren kan straks snakke, avvise bløffen, gjøre noe fysisk eller finne på noe eget. Situasjon, replikk og reaksjon skal vises ved de faktiske figurene. Tilly gir én kort betjeningsforklaring, mens resten av den eksisterende innføringen forblir tilgjengelig. Ingen tvungen rolle, nedtelling, låst svarmeny eller automatisk valgt handling.
+
+Før scenen vurderes som bedre må dens egne naturlige svar fungere: Gary kan forsøke å låse opp Milo med nøkkelen han faktisk holder dersom spilleren får ham med; avslag må være et karaktervalg med forståelig begrunnelse, ikke et skjult manglende motorverb. Første egen idé skal gi en konkret synlig endring eller et forståelig svar som åpner en ny mulighet. Kontroller minst bløff, ærlig forhandling og en uforberedt fysisk idé. Brukerens neste faktiske opplevelse av starten avgjør om denne retningen hjelper; ikke merk engasjement bestått ut fra automatiske tester.
+
+**Status:** Diagnose og prioritert prototype er dokumentert; scenen og Gary-handlingen er ikke implementert eller publisert i denne gjennomgangen. Eksisterende lagringer, spilltilstander og standardreise er ikke endret. Den uavklarte tidligere API-prøvetellingen står fortsatt åpen; ingen nye betalte kall er gjort. Dette er én avgrenset videreutvikling, ikke en ny plan for alle elleve rom.
 
 ## Ny observatørprøve etter publisering
 
@@ -306,4 +337,4 @@ Fysisk iPhone/Safari, skjermtastatur, mikrofon, hørbar Marin, avbrudd under tal
 
 Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL09 har egen teknisk prøve og senere sammenhengende talekontroll før offentlig utgivelse. FL10 følger den nye spillflaten med innføring og egne kontroller av førstegangsbruk. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
 
-**Neste konkrete oppgave:** Rett de to bekreftede observatørfunnene om uttrykkelig nøkkellån og avklaringspanelet, med gratis regresjon og visuell kontroll. Deretter fullføres FL08 på faktisk utstyr og med førstegangsspillere: forståelse av innføringen, fysisk iPhone/mikrofon/høyttaler, avbrudd og VoiceOver, deretter innlevelse og én avgrenset sammenligning av Kevin-prototypen. Disse avhenger av mennesker/utstyr og er ikke ferdigmeldt. Ingen ny utviklingspakke legges til uten et konkret funn. Den tidligere nattutviklingsautomasjonen er allerede PAUSED og er ikke startet på nytt.
+**Neste konkrete oppgave:** Den avgrensede Watch Room-ankomstscenen og Garys egen frigjøring av Milo, beskrevet under «Ny brukervurdering», er neste designleveranse. Lånespørsmål/avklaringspanel (`303e20d`) og Thud/voice play (`746fb1a`) er allerede levert og skal ikke gjentas. Parallelt gjenstår FL08 på faktisk utstyr: iPhone/mikrofon/høyttaler, avbrudd og VoiceOver, samt en førstegangsspillers forståelse og innlevelse. TV får én avgrenset sofaprøve før eventuell apputvikling. Disse manuelle prøvene er uutførte. Ingen nye betalte AI-prøver før tidligere ukjent forbruk er avklart. Den tidligere nattutviklingsautomasjonen er PAUSED og er ikke startet på nytt.

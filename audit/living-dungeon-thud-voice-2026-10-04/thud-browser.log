@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:8160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-thud-release.spec.ts:53:5 › Thud’s actual clasp opens with the chosen loose bar and stays open after reload (22.4s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-thud-release.spec.ts:75:5 › Milo’s key cannot silently become a pry bar or free Thud (19.4s)
+(node:8373) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-thud-release.spec.ts:53:5 › Thud’s actual clasp opens with the chosen loose bar and stays open after reload (22.1s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-thud-release.spec.ts:75:5 › Milo’s key cannot silently become a pry bar or free Thud (17.1s)
+
+  4 passed (1.4m)

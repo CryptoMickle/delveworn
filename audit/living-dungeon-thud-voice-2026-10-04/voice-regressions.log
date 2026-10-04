@@ -1,0 +1,33 @@
+✔ ordinary voice navigation is local; creative, compound and hypothetical requests keep the AI path (11.31975ms)
+✔ silence/noise stays local; onset retains first sound; two-second thinking pause is not sent (27.182125ms)
+✔ clicks are ignored; sustained barge-in is detected within 300ms; overlong speech is never partially executed (11.394125ms)
+✔ WAV has the accepted route signature and stays within the existing upload cap (57.495958ms)
+✔ additional echo matching rejects partial/reordered playback leaks without swallowing a different correction (1.475667ms)
+✔ 20 consecutive utterances keep one mic session; silence never uploads; hide closes and invalidates audio (129.025875ms)
+✔ speech onset aborts old STT before new words arrive; delayed text is rejected (3.575958ms)
+✔ stop during pending permission closes late stream and never says Listening (0.685875ms)
+✔ without confirmed echo cancellation playback suppresses input and pauses; listening then resumes (4.62725ms)
+✔ playback leakage cannot become an action; a different interruption can (5.217458ms)
+✔ rate limits close mic, keep one recording, never auto-retry or ignore retry delay (5.218625ms)
+✔ explicit retry reuses recording once and never silently reopens microphone (3.097042ms)
+✔ lost microphone releases resources and rejects outstanding upload (2.313792ms)
+✔ interrupt discards pending transcription and partial speech while the same mic remains ready (9.026083ms)
+✔ interrupt rejects a delayed kept-recording retry without reopening the mic (4.691958ms)
+✔ no_speech keeps the same capture ready and sends nothing until the next utterance (14.683541ms)
+✔ no_speech on a kept-recording retry stays off and never reopens the microphone (4.201583ms)
+✔ malformed or unclassified transcription replies still end the microphone session (7.411375ms)
+✔ dictation forwards bounded audio with server credentials and returns only editable text (41.27225ms)
+✔ cross-origin, disabled, unsupported, oversized and invalid recordings never call OpenAI (8.079042ms)
+✔ Safari MP4 and WebM recordings preserve the correct upload filename and type (2.086709ms)
+✔ provider limits and errors expose no credentials or raw provider response (3.317042ms)
+✔ stalled upload and stalled provider body both stop within their time budget (22.906583ms)
+✔ minute throttling and shared capacity have different recovery messages (1.560625ms)
+✔ only a valid blank transcript returns the recoverable no_speech code (4.624333ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 710.504291
