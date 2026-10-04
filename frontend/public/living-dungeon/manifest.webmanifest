@@ -1,0 +1,19 @@
+{
+  "id": "/living-dungeon/",
+  "name": "The Living Dungeon",
+  "short_name": "Living Dungeon",
+  "description": "Explore a changing dungeon with Tilly. Your ideas shape the journey.",
+  "start_url": "/living-dungeon/install?launch=1",
+  "scope": "/living-dungeon/",
+  "display": "standalone",
+  "background_color": "#08110c",
+  "theme_color": "#08110c",
+  "icons": [
+    {
+      "src": "/characters/rook-fairy-portrait-v1.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

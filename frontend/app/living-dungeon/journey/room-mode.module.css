@@ -61,3 +61,39 @@
  .roomMode .introduction h2{font-size:1.1rem;margin:6px 0}
  .roomMode .introductionActions button{font-size:.75rem;padding:6px 8px;min-height:36px}
 }
+
+/* A phone on its side has width to spare, not height. Keep the painted room
+   beside the context and controls instead of squeezing it between four bars.
+   The scene wrappers stay in the DOM; their two visual parts share this grid. */
+@media (orientation:landscape) and (max-width:1000px) and (max-height:600px){
+ .roomMode{--room-rail-width:clamp(204px,29vw,280px);display:grid;grid-template-columns:minmax(0,1fr) var(--room-rail-width);grid-template-rows:auto minmax(44px,1fr) minmax(44px,auto) auto;overflow-y:auto;overscroll-behavior:contain}
+ .roomMode .toolbar{grid-column:1/-1;grid-row:1;flex-wrap:wrap;gap:4px 8px;min-height:44px;padding:2px 8px}
+ .roomMode .toolbar b{flex:1 1 8rem;font-size:.95rem}
+ .roomMode .toolbar span{font-size:.75rem}
+ .roomMode .toolbar button{min-height:40px;padding:6px 8px;font-size:.75rem}
+ .roomMode .stage,.roomMode .stage :global(#journey-room){display:contents;container-type:normal}
+ .roomMode .stage :global([data-room-canvas]){grid-column:1;grid-row:2/5;align-self:end;justify-self:center;width:min(100%,calc((var(--room-visible-height,100dvh) - var(--room-toolbar-height,44px) - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*1.5));min-width:0;max-width:100%;margin:0;overflow:hidden}
+ .roomMode .stage :global([data-room-canvas])>div:first-child{font-size:.7rem;padding:6px 8px;gap:2px 8px;flex-wrap:wrap;overflow-wrap:normal}
+ .roomMode .stage :global([data-room-information]){grid-column:2;grid-row:2;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;border-left:1px solid #506348;background:#112319;font-size:.8rem;scroll-padding:8px}
+ .roomMode .stage :global([data-room-information]) button{min-height:44px;font-size:.8rem}
+ .roomMode .stage :global([data-room-information])>div:has(>details){flex-direction:column;align-items:stretch;gap:0}
+ .roomMode .stage :global([data-room-information] details){min-width:0;max-width:100%;margin:4px 8px;font-size:.8rem}
+ .roomMode .stage :global([aria-label="More materials in this room"]){position:static;width:100%;max-height:none;overflow:visible;box-shadow:none}
+ .roomMode .readout{grid-column:2;grid-row:3;min-height:0;max-height:27dvh;padding:6px 10px;font-size:.85rem;border-left:1px solid #506348;overscroll-behavior:contain}
+ .roomMode .readout button{min-height:44px}
+ .roomMode .controls{grid-column:2;grid-row:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px;border-left:1px solid #506348}
+ .roomMode .controls button{min-width:0;min-height:44px;max-width:100%;padding:6px;font-size:.8rem;white-space:normal;overflow-wrap:anywhere;text-align:center}
+ .roomMode .controls .voice{grid-column:1/-1;min-width:0;justify-content:center;gap:8px;font-size:.85rem}
+ .roomMode .voice img{width:32px;height:32px;flex-shrink:0}
+ .roomMode .voice small{font-size:.7rem}
+ .roomMode .camera{position:absolute;top:calc(env(safe-area-inset-top) + var(--room-toolbar-height,44px) + 4px);left:calc(env(safe-area-inset-left) + 6px);bottom:auto}
+ .roomMode .camera button{min-width:44px;min-height:40px;padding:6px 10px;font-size:.8rem}
+ .roomMode .details{position:fixed;top:calc(var(--room-visible-top,0px) + env(safe-area-inset-top) + var(--room-toolbar-height,44px) + 4px);right:calc(env(safe-area-inset-right) + 6px);bottom:auto;left:auto;width:min(430px,60vw);height:calc(var(--room-visible-height,100dvh) - var(--room-toolbar-height,44px) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px);max-height:none}
+ .roomMode .details>header{gap:6px;padding:6px 10px}
+ .roomMode .details>header button{min-height:44px}
+ .roomMode .detailsBody{padding:10px;overscroll-behavior:contain}
+ .roomMode>.introduction{position:fixed;top:calc(var(--room-visible-top,0px) + env(safe-area-inset-top) + var(--room-toolbar-height,44px) + 4px);bottom:auto;left:auto;right:calc(env(safe-area-inset-right) + 6px);width:min(430px,65vw);height:calc(var(--room-visible-height,100dvh) - var(--room-toolbar-height,44px) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px);max-height:none;margin:0;padding:12px;overflow:hidden}
+ .roomMode .introduction p{font-size:.85rem;line-height:1.4}
+ .roomMode .introduction h2{font-size:1.15rem}
+ .roomMode .introductionActions button{min-height:44px;font-size:.8rem}
+}

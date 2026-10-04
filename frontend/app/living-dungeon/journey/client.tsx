@@ -3,6 +3,7 @@ import { swordCustodyDescription, swordCustodyItem, swordHeldByPlayer } from './
 import { equippedSwordAvailable } from './unshackle';
 import { rampDecision, type RampDecision } from './ramp-decision';
 import { RoomMode } from './room-mode';
+import { standaloneDisplay } from './fullscreen';
 import { Introduction, useIntroduction } from './introduction-view';
 import { INTRODUCTION_STEPS, introductionCopy } from './introduction';
 import { useHandsFreeVoice } from './use-handsfree-voice';
@@ -102,7 +103,24 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const voiceChoice = useRef<{kind:'inspect'|'walk'; ids:string[]}|null>(null);
   const pendingIdea = useRef<{text: string; context: ConversationContext} | null>(null);
   const sceneControl = useRef<SceneControl | null>(null);
-  useEffect(() => { const frame = requestAnimationFrame(() => { try { setImmersive(localStorage.getItem('delveworn-room-view-v1') === 'room'); } catch {} }); return () => cancelAnimationFrame(frame); }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const url = new URL(window.location.href);
+      const roomEntry = url.searchParams.get('view') === 'room';
+      let preferred = standaloneDisplay();
+      try {
+        const storedView = localStorage.getItem('delveworn-room-view-v1');
+        if (storedView !== null) preferred = storedView === 'room';
+      } catch {}
+      setImmersive(roomEntry || preferred);
+      // Home Screen entry changes this visit, never the player's saved preference.
+      if (roomEntry) {
+        url.searchParams.delete('view');
+        window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   function setRoomMode(enabled: boolean) { setImmersive(enabled); setActivePanel(null); try { localStorage.setItem('delveworn-room-view-v1', enabled ? 'room' : 'page'); } catch {} }
 
   const cancelConversationRef = useRef<() => void>(() => {});

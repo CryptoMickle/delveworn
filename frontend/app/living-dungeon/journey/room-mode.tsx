@@ -1,6 +1,9 @@
 'use client';
 import { useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { enterFullscreen, exitFullscreen, fullscreenElement, standaloneDisplay } from './fullscreen';
+import fullscreenStyles from './fullscreen.module.css';
 import { ROOK_PORTRAIT } from '../mind/art';
 import type { MobilePanel } from './mobile-sheet';
 import styles from './room-mode.module.css';
@@ -11,14 +14,44 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
   health: string; warning: string; introduction: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null), details = useRef<HTMLDivElement>(null), toolbar = useRef<HTMLElement>(null), controls = useRef<HTMLDivElement>(null);
+  const fullscreenHelp = useRef<HTMLDialogElement>(null), fullscreenTrigger = useRef<HTMLButtonElement>(null);
   const [fullscreenError, setFullscreenError] = useState('');
+  const [nativeFullscreen, setNativeFullscreen] = useState(false);
+  const [standalone, setStandalone] = useState(false);
+  const [fullscreenPending, setFullscreenPending] = useState(false);
   const escapeMode = useEffectEvent(()=>{onInterrupt();onPanel(null);});
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { escapeMode(); } };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !fullscreenHelp.current?.open) { escapeMode(); } };
     document.addEventListener('keydown', escape);
     return () => { document.body.style.overflow = previous; document.removeEventListener('keydown', escape); };
+  }, []);
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    const viewport = window.visualViewport;
+    const resize = () => {
+      // Follow Safari's visible area when its bars or the software keyboard move.
+      // Keep native browser pinch zoom, rather than resizing content during zoom.
+      const unzoomed = !viewport || Math.abs(viewport.scale - 1) < .01;
+      const height = unzoomed ? viewport?.height ?? window.innerHeight : window.innerHeight;
+      const top = unzoomed ? Math.max(0, viewport?.offsetTop ?? 0) : 0;
+      node.style.setProperty('--room-visible-height', `${height}px`);
+      node.style.setProperty('--room-visible-top', `${top}px`);
+      node.style.height = `${height}px`; node.style.top = `${top}px`; node.style.bottom = 'auto';
+    };
+    const sync = () => { setNativeFullscreen(fullscreenElement() === node); setStandalone(standaloneDisplay()); resize(); };
+    const display = window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)');
+    const frame = requestAnimationFrame(sync);
+    document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
+    display.addEventListener('change', sync); window.addEventListener('resize', resize);
+    viewport?.addEventListener('resize', resize); viewport?.addEventListener('scroll', resize);
+    return () => {
+      cancelAnimationFrame(frame); document.removeEventListener('fullscreenchange', sync); document.removeEventListener('webkitfullscreenchange', sync);
+      display.removeEventListener('change', sync); window.removeEventListener('resize', resize);
+      viewport?.removeEventListener('resize', resize); viewport?.removeEventListener('scroll', resize);
+    };
   }, []);
   // Text enlargement can wrap either bar. Keep the sheet above the actual
   // controls rather than assuming one fixed-height row.
@@ -35,19 +68,27 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
   }, []);
   useEffect(() => { if (panel) { details.current?.scrollTo(0, 0); details.current?.focus({ preventScroll: true }); } }, [panel]);
   async function fullscreen() {
+    if (!root.current || fullscreenPending) return;
+    setFullscreenPending(true); setFullscreenError('');
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (root.current?.requestFullscreen) await root.current.requestFullscreen();
-      else setFullscreenError('This browser keeps its own controls visible. The room still fills the available screen.');
-    } catch { setFullscreenError('Fullscreen is unavailable here. You can keep playing in this room view.'); }
+      if (fullscreenElement() === root.current) await exitFullscreen();
+      else if (!await enterFullscreen(root.current)) fullscreenHelp.current?.showModal();
+    } catch {
+      setFullscreenError('This browser could not enter fullscreen. Your journey has not changed.');
+      fullscreenHelp.current?.showModal();
+    } finally { setFullscreenPending(false); }
   }
-  return <div ref={root} className={styles.roomMode} style={{"--room-zoom":camera.zoom,"--room-x":`${camera.x}%`,"--room-y":`${camera.y}%`} as CSSProperties} data-room-mode="immersive">
-    <header ref={toolbar} className={styles.toolbar}><b>The Living Dungeon</b><span>{health}</span><button onClick={() => onPanel('menu')} aria-label="Help and options">Help</button><button onClick={fullscreen}>Fullscreen</button><button onClick={onLeave}>Page view</button>{voiceActive && <button onClick={onInterrupt} aria-label="Stop current action">Stop</button>}</header>
+  function leaveRoomView() {
+    if (fullscreenElement() === root.current) void exitFullscreen().catch(() => undefined);
+    onLeave();
+  }
+  return <div ref={root} className={styles.roomMode} style={{"--room-zoom":camera.zoom,"--room-x":`${camera.x}%`,"--room-y":`${camera.y}%`} as CSSProperties} data-room-mode="immersive" data-display-mode={nativeFullscreen ? 'fullscreen' : standalone ? 'standalone' : 'browser'}>
+    <header ref={toolbar} className={styles.toolbar}><b>The Living Dungeon</b><span>{health}</span><button onClick={() => onPanel('menu')} aria-label="Help and options">Help</button>{(!standalone || nativeFullscreen) && <button ref={fullscreenTrigger} onClick={fullscreen} disabled={fullscreenPending}>{nativeFullscreen ? 'Exit fullscreen' : 'Fullscreen'}</button>}<button onClick={leaveRoomView}>Page view</button>{voiceActive && <button onClick={onInterrupt} aria-label="Stop current action">Stop</button>}</header>
     <div className={styles.stage} tabIndex={0} aria-label="Room view and camera">{scene}<div className={styles.camera}><button onClick={()=>onCamera({...camera,zoom:Math.min(2,camera.zoom+.25)})} aria-label="Zoom in">+</button><button onClick={()=>onCamera({zoom:1,x:50,y:50})} aria-label="Show the whole room">Fit</button><button onClick={()=>onCamera({...camera,zoom:Math.max(1,camera.zoom-.25)})} aria-label="Zoom out">−</button></div></div>
     <section className={styles.readout} aria-label="What matters now">
       {warning && <p className={styles.warning}>{warning}</p>}{heard && <p className={styles.heard}>Heard: “{heard}”</p>}
       <p role="status">{notice || outcome || caption || 'Look around, then tell Tilly what you want to try.'}</p>
-      {(voiceError || fullscreenError) && <p role="alert">{voiceError || fullscreenError}</p>}{onRetry && <button onClick={onRetry} disabled={retryIn>0}>{retryIn>0?`Retry in ${retryIn}s`:'Retry kept request'}</button>}
+      {voiceError && <p role="alert">{voiceError}</p>}{onRetry && <button onClick={onRetry} disabled={retryIn>0}>{retryIn>0?`Retry in ${retryIn}s`:'Retry kept request'}</button>}
     </section>
     <div ref={controls} className={styles.controls}>
       <button className={styles.voice} onClick={voiceActive ? onStopVoice : onVoice} aria-label={voiceActive ? 'End voice mode' : 'Start voice play'} data-voice-state={voiceState}><Image src={ROOK_PORTRAIT} alt="" width={44} height={44}/><span>{voiceActive ? voiceState : 'Start voice play'}<small>{voiceActive ? 'End voice mode' : 'Speak with Tilly'}</small></span></button>
@@ -58,6 +99,14 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
       <header><h2>{titles[panel]}</h2><button onClick={() => onPanel(null)}>Back to the room</button></header>
       <div ref={details} className={styles.detailsBody} tabIndex={-1} data-room-details>{panelContent}</div>
     </section>}
+    <dialog ref={fullscreenHelp} className={fullscreenStyles.help} aria-labelledby="fullscreen-help-title" onClose={() => fullscreenTrigger.current?.focus({ preventScroll: true })}>
+      <h2 id="fullscreen-help-title">Play without browser bars</h2>
+      {fullscreenError && <p role="alert">{fullscreenError}</p>}
+      <p>On iPhone, open Living Dungeon from the Home Screen to play without Safari’s address and tab bars.</p>
+      <p>Back up your journeys first. Safari and the Home Screen app keep separate progress; your current journey stays here.</p>
+      <p>The setup page explains how to save a backup, add the app and restore your journeys. Internet access is still needed for Tilly.</p>
+      <div className={fullscreenStyles.actions}><Link href="/living-dungeon/install">Home Screen setup</Link><button onClick={() => fullscreenHelp.current?.close()}>Keep playing here</button></div>
+    </dialog>
     {children}
   </div>;
 }
