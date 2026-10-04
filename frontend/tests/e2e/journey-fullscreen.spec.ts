@@ -60,7 +60,14 @@ test('Home Screen display avoids a misleading fullscreen toggle and Living Dunge
   const manifestPath = await page.locator('link[rel="manifest"]').getAttribute('href');
   expect(manifestPath).toBe('/living-dungeon/manifest.webmanifest');
   const response = await page.request.get(manifestPath!); expect(response.status()).toBe(200);
-  const manifest = await response.json(); expect(manifest.start_url).toBe('/living-dungeon/install?launch=1'); expect(manifest.scope).toBe('/living-dungeon/'); expect(manifest.display).toBe('standalone');
+  const manifest = await response.json(); expect(manifest.start_url).toBe('/living-dungeon/install?launch=1'); expect(manifest.scope).toBe('/living-dungeon'); expect(manifest.display).toBe('standalone');
+  // Manifest navigation scopes use path-prefix matching, including the legacy root route.
+  const scope = new URL(manifest.scope, page.url());
+  for (const path of ['/living-dungeon?view=room', '/living-dungeon/learn', '/living-dungeon/heart']) {
+    const journey = new URL(path, page.url());
+    expect(journey.origin).toBe(scope.origin);
+    expect(journey.pathname.startsWith(scope.pathname), `${path} must remain inside the installed app`).toBe(true);
+  }
   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /viewport-fit=cover/);
   await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute('content', 'yes');
   expect(await page.locator('meta[name="viewport"]').getAttribute('content')).not.toMatch(/user-scalable=no|maximum-scale=1/);
