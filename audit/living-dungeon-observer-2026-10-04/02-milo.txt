@@ -1,0 +1,66 @@
+- alert: The promises we carry · The Living Dungeon · Delveworn
+- main:
+  - generic: The Living Dungeon
+  - generic: Lit · Health 24/24
+  - button "Help and options": Help
+  - button "Fullscreen"
+  - button "Page view"
+  - generic "Room view and camera":
+    - generic "The room as it is now":
+      - generic: The Watch Room
+      - generic: Turn 0 · Suspicion 0/5
+      - group "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.":
+        - group "Worktable":
+          - button "Inspect Water jug":
+            - generic: WATER 2
+          - button "Inspect Brass bell":
+            - generic: BELL
+          - generic: WORKSPACE
+        - button "Inspect You":
+        - button "Inspect Gary":
+        - button "Inspect Milo Wrongturn" [pressed]:
+        - generic: You
+        - generic: Gary
+        - text: Milo
+        - generic: Chained · locked
+        - generic: ENTRANCE
+        - button "Inspect Exit gate":
+          - generic: CLOSED
+        - button "Inspect Wall torch":
+          - generic: WALL TORCH
+        - button "Inspect Coil of rope":
+          - generic: Coil of rope
+        - button "Inspect Old cloak":
+          - generic: Old cloak
+      - generic: Tap clear floor to walk · no turn spent.
+      - generic "Materials · 1"
+      - generic: 2 water measures left
+      - generic: Locked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt.
+      - generic: Belongs to Gary.
+      - generic "Room conditions":
+        - generic: Lit
+    - button "Zoom in": +
+    - button "Show the whole room": Fit
+    - button "Zoom out": −
+  - region "What matters now":
+    - status: Get Milo free and find your way past Gary.
+  - button "Start voice play":
+    - text: Start voice play
+    - generic: Speak with Tilly
+  - button "Write"
+  - button "Things"
+  - button "Journal"
+  - button "Journey"
+  - region "Look closer":
+    - heading "Look closer" [level=2]
+    - button "Back to the room"
+    - img "Portrait of Milo Wrongturn"
+    - heading "Milo Wrongturn" [level=3]
+    - button "Free Milo"
+    - paragraph: A gnome cartographer with a remarkable talent for wrong turns. He wants to escape with you. Milo can explain the map and the damaged loading ramp. Ask him for a second opinion. An iron chain and a locked shackle keep him captive. The Iron key opens the lock; a suitable metal tool or lever can also force the chain in a bold attempt. There is no rope knot to untie.
+    - paragraph: Milo wants to keep his map. Its mistakes are annotated; he is not offering it as payment.
+    - paragraph: Milo knows the old lift below can run on water power. He does not know whether its supply is working now.
+    - button "Ask Milo about the route"
+    - paragraph: 10/10 health
+    - paragraph: "Now: Exit · chained · locked"
+    - paragraph: Locked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt.

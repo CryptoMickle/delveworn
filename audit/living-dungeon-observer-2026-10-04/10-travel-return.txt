@@ -1,0 +1,67 @@
+- alert: The promises we carry · The Living Dungeon · Delveworn
+- main:
+  - generic: The Living Dungeon
+  - generic: Lit · Health 24/24
+  - button "Help and options": Help
+  - button "Fullscreen"
+  - button "Page view"
+  - generic "Room view and camera":
+    - generic "The room as it is now":
+      - generic: The Watch Room
+      - generic: Turn 0 · Suspicion 0/5
+      - group "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.":
+        - group "Worktable":
+          - button "Inspect Water jug":
+          - button "Inspect Brass bell":
+          - generic: WORKSPACE
+        - button "Inspect You":
+        - button "Inspect Gary" [pressed]:
+        - button "Inspect Milo Wrongturn":
+        - generic: You
+        - generic: Gary
+        - text: Milo
+        - generic: Chained · locked
+        - generic: ENTRANCE
+        - button "Inspect Exit gate":
+          - generic: CLOSED
+        - button "Inspect Wall torch":
+          - generic: WALL TORCH
+        - button "Inspect Coil of rope":
+        - button "Inspect Old cloak":
+      - generic: Tap clear floor to walk · no turn spent.
+      - generic "Materials · 1"
+      - generic: 2 water measures left
+      - generic: Locked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt.
+      - generic: Belongs to Gary.
+      - generic "Room conditions":
+        - generic: Lit
+    - button "Zoom in": +
+    - button "Show the whole room": Fit
+    - button "Zoom out": −
+  - region "What matters now":
+    - status: Opening a watched gate is a bold attempt; win the watcher’s help or divert them first.
+  - button "Start voice play":
+    - generic: Start voice play
+  - button "Write"
+  - button "Things"
+  - button "Journal"
+  - button "Journey"
+  - region "Your idea":
+    - heading "Your idea" [level=2]
+    - button "Back to the room"
+    - heading "What do you try?" [level=2]
+    - generic: Describe your action and what you hope it will do.
+    - paragraph:
+      - text: About Gary
+      - button "Clear selected reference": ×
+    - textbox "Describe your action and what you hope it will do.":
+      - /placeholder: Ask Gary what he wants in exchange for freeing Milo.
+      - text: Actually, I want to ask Milo how he got caught.
+    - button "Try this"
+    - button "🎙 Dictate your idea"
+    - paragraph: “Try this” sends your action to Tilly and carries it out. She asks if something is unclear.
+    - generic "What is sent and saved?"
+    - generic "Need a starting idea?"
+    - region "Action queue":
+      - button "Queue next"
+    - status: Opening a watched gate is a bold attempt; win the watcher’s help or divert them first.

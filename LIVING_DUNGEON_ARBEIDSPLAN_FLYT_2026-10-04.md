@@ -6,6 +6,12 @@ Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerpr
 
 Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve ved `89ba6a5`. Hovedplanen er [Arbeidsplan for en spennende og gripende Living Dungeon](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md). Denne planen styrer de nye rettingene; tidligere ferdige pakker skal ikke gjøres om til nye oppgaver.
 
+## Ny observatørprøve etter publisering
+
+Brukerens bestilling om at agenten tar observatørjobben er utført i nettleseren. [Observatørrapport med skjermbilder](audit/living-dungeon-observer-2026-10-04/RESULTAT.md) dokumenterer én fersk kampanjeåpning: uttrykkelig betaling for et nøkkellån ble stoppet av en unødvendig lån/kjøp-avklaring. Avklaringspanelet skjøv svarfelt og sendeknapp ut av synsfeltet på desktop og mobil. Dette er nye konkrete funn i publisert kode, ikke omgjøring av historiske testresultater.
+
+**Åpent arbeid:** Rett lån/kjøp-tolkningen og komprimer avklaringspanelet. Undersøk deretter den mindre friksjonen når en sperret reiseknapp åpner et skrivefelt med et annet utkast. Det er ikke nødvendig å vente på mennesker for disse punktene. Menneskelig innlevelse og fysisk tale er fortsatt uutført.
+
 ## Siste pakkestatus
 
 - FL01–FL03: publisert med konkret utførelsesbevis, årsak til avbrudd, korrekte sluttforhold og begrenset tekstreparasjon. To faktiske Witness-feil fra ekte API-prøver ble fanget og rettet: betinget replikk etter åpning, og feil liste over gjenværende delsteg ved naturlig mislykket samarbeid. Originale svar og kast er bevart. Den gamle ostefeilens og «No reply»-hendelsens opprinnelige årsaker er fortsatt ukjente.
@@ -16,7 +22,7 @@ Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve v
 - FL07: TypeScript, lint, produksjonsbygg og målrettede regresjoner bestått. Bred første test hadde 1 017/1 020 bestått; de tre funnene er rettet og kontrollert særskilt med uendrede historiske referanseverdier. Offentlig domene bestod 26/26 UI-prøver. Etter en siste, avgrenset mobilretting av introduksjonen bestod også de to berørte offentlige prøvene. Domenet er bekreftet til `delveworn-9jzkq6kjn-crypto-mickle.vercel.app`, deployment `dpl_5MAZAAazsssUTKeYntdbUCstmCBt`, READY/production. Kontrollbevis står i `audit/living-dungeon-flow-2026-10-04/RESULTAT.md`.
 - FL08: **uutført**. Fysisk iPhone, mikrofon, høyttalerekko, hørbar Marin, VoiceOver, førstegangsspiller og faktisk innlevelse må undersøkes med ekte utstyr og mennesker. Ingen menneskelig spilltester er simulert som om vedkommende var reell.
 
-Samlet prøvebudsjett brukt: **8 planforespørsler / 8 providerforsøk, 1 TTS-forsøk (2,5508 sekunder) og 1 transkripsjon**. Ingen omkast eller betalende retries for å oppnå suksess. Modeller, Marin og produksjonskvoter er beholdt. Brukerens lagringer er ikke åpnet eller skrevet.
+Ved utgivelsen var forbruket **8 planforespørsler / 8 providerforsøk, 1 TTS-forsøk (2,5508 sekunder) og 1 transkripsjon**. Den senere observatørprøven brukte én ekstra planforespørsel; antall providerforsøk for akkurat denne er ikke fanget. Totalt er ni hovedforespørsler sendt, åtte tidligere providerforsøk bekreftet pluss ukjent antall fra den siste. Budsjettloggen har `known: false`; ingen flere betalende prøver utføres før dette er avklart. Ingen omkast eller betalende retries for å oppnå suksess. Modeller, Marin og produksjonskvoter er beholdt. Brukerens lagringer er ikke åpnet eller skrevet.
 
 Detaljert bevis og begrensninger: [RESULTAT.md](audit/living-dungeon-flow-2026-10-04/RESULTAT.md), [prøvebudsjett](audit/living-dungeon-flow-2026-10-04/PAID_CHECK_BUDGET.json) og [manuelle kontroller](audit/living-dungeon-flow-2026-10-04/MANUAL_CHECKS.md). Dette er leveranser av bedre teknisk flyt, ikke dokumentasjon på at mennesker nå opplever spillet som gripende.
 
@@ -298,4 +304,4 @@ Fysisk iPhone/Safari, skjermtastatur, mikrofon, hørbar Marin, avbrudd under tal
 
 Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL09 har egen teknisk prøve og senere sammenhengende talekontroll før offentlig utgivelse. FL10 følger den nye spillflaten med innføring og egne kontroller av førstegangsbruk. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
 
-**Neste konkrete oppgave:** Fullfør FL08 på faktisk utstyr og med førstegangsspillere: forståelse av innføringen, fysisk iPhone/mikrofon/høyttaler, avbrudd og VoiceOver, deretter innlevelse og én avgrenset sammenligning av Kevin-prototypen. Disse avhenger av mennesker/utstyr og er ikke ferdigmeldt. Ingen ny utviklingspakke legges til uten et konkret funn. Den tidligere nattutviklingsautomasjonen er allerede PAUSED og er ikke startet på nytt.
+**Neste konkrete oppgave:** Rett de to bekreftede observatørfunnene om uttrykkelig nøkkellån og avklaringspanelet, med gratis regresjon og visuell kontroll. Deretter fullføres FL08 på faktisk utstyr og med førstegangsspillere: forståelse av innføringen, fysisk iPhone/mikrofon/høyttaler, avbrudd og VoiceOver, deretter innlevelse og én avgrenset sammenligning av Kevin-prototypen. Disse avhenger av mennesker/utstyr og er ikke ferdigmeldt. Ingen ny utviklingspakke legges til uten et konkret funn. Den tidligere nattutviklingsautomasjonen er allerede PAUSED og er ikke startet på nytt.

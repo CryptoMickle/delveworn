@@ -8,13 +8,13 @@
     "speechSeconds": 180
   },
   "used": {
-    "planningRequests": 8,
+    "planningRequests": 9,
     "planningProviders": 8,
     "transcriptionAttempts": 1,
     "speechAttempts": 1,
     "speechSeconds": 2.5508333333333297
   },
-  "known": true,
+  "known": false,
   "records": [
     {
       "category": "FL01-FL07",
@@ -107,6 +107,17 @@
       "providerAttempts": 1,
       "status": "received",
       "evidence": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/../audit/living-dungeon-flow-2026-10-04/live-witness-recheck.json"
+    },
+    {
+      "category": "FL01-FL07",
+      "id": "observer-ui-20261004-01",
+      "requestId": "not-captured-ui-observation",
+      "primaryRequests": 1,
+      "providerAttempts": null,
+      "maximumProviderAttempts": 2,
+      "status": "ui-result-received-provider-count-unknown",
+      "evidence": "audit/living-dungeon-observer-2026-10-04/05-unnecessary-clarification.txt",
+      "note": "One visible form submission. Navigation returned to the isolated deployment origin, so the local counting proxy did not see the response header. No further paid calls allowed; observed result was a loan/trade clarification at turn 0."
     }
   ]
 }
