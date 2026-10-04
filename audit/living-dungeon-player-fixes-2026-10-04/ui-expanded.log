@@ -1,0 +1,16 @@
+
+Running 6 tests using 1 worker
+
+(node:38587) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-player-first-action.spec.ts:14:5 › the first desktop idea and submit button fit the player-test screen (1.4s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-player-first-action.spec.ts:34:5 › the substantive reply stays visible while its chronological details stay closed (1.6s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-player-first-action.spec.ts:68:5 › archive inspection offers reading without recommending the paper as gate support (7.2s)
+(node:38606) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  4 [small-iphone-webkit] › tests/e2e/journey-player-first-action.spec.ts:14:5 › the first desktop idea and submit button fit the player-test screen
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-player-first-action.spec.ts:34:5 › the substantive reply stays visible while its chronological details stay closed (2.3s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-player-first-action.spec.ts:68:5 › archive inspection offers reading without recommending the paper as gate support (8.0s)
+
+  1 skipped
+  5 passed (23.3s)

@@ -1,0 +1,44 @@
+✔ a real transfer followed by refused passage reports each part without calling the idea a success (72.035875ms)
+✔ a later reaction cannot crowd the actual NPC answer out of a mixed compact reply (16.071917ms)
+✔ successful physical actions state the committed result without inferring an unrecorded goal (134.606167ms)
+✔ a conversation can succeed as an exchange without granting what was asked for (22.368292ms)
+✔ partial execution and defeat remain explicit and outrank an NPC reply (1.0995ms)
+✔ speech removes legacy success labels too and preserves actual dialogue order (0.355541ms)
+✔ projected final ownership never replaces the NPC answer with only an inventory fact (17.895334ms)
+✔ a later NPC thank-you cannot displace a preceding refusal when both fit (0.451791ms)
+✔ a bounded summary defers all NPC replies rather than speaking only the later gratitude (0.429416ms)
+✔ a valid long reply ending in refusal is never clipped into apparent permission (0.447125ms)
+✔ dialogue-only overflow and an urgent outcome also keep the NPC exchange indivisible (1.358833ms)
+✔ a dialogue-only receipt keeps a refusal before another person replies (0.873208ms)
+✔ the six captured AB outcomes explain the final state and material cost without changing the saved journey (6919.965125ms)
+✔ a later restart and route closure replace earlier successes in the same committed plan (1801.769167ms)
+✔ a failed later pump step leads with interruption instead of promising power (1101.614042ms)
+✔ loss and injury remain more important than a machine success (825.989166ms)
+✔ later damage to a named invention does not leave its earlier protection claim in the short receipt (1320.846875ms)
+✔ machine words inside dialogue remain speech, and real exchanges keep their chronological order (948.520291ms)
+✔ the visible receipt leads with the actual closed gate, not its earlier opening (342.548167ms)
+✔ opening again after the guard closes the gate shows the latest state (90.729375ms)
+✔ the quick receipt shows the answer while speech still preserves question then answer (1.767333ms)
+✔ a stopped construction prioritises the real surviving object at roll 50 (1709.21575ms)
+✔ a stopped construction prioritises the real surviving object at roll 20 (1217.632584ms)
+✔ defeat overrides earlier successes and quoted claims do not change the gate summary (0.693ms)
+✔ pitch and synthesis rate together match the selected nominal tempo (2.134041ms)
+✔ PCM handles arbitrary byte boundaries without changing voiced samples (47.08875ms)
+✔ long pauses shorten to 180ms and short pauses to 80ms, regardless of network chunking (20.159125ms)
+✔ clarifications ask for missing details without a turn-cost confirmation (3.190583ms)
+✔ outcomes are spoken naturally and never conceal a lost journey (3.466ms)
+✔ a blocked action explains the obstacle rather than claiming success (12.365792ms)
+✔ a short first network packet is held until there is a playable lead (6.289084ms)
+✔ a real stall refills once instead of playing a string of isolated syllables (10.971083ms)
+✔ a short complete reply and a final partial packet play without waiting for more bytes (0.486334ms)
+✔ coalescing tiny network packets preserves every sample and one ordered audio clock (12.290958ms)
+✔ speech omits speaker labels while preserving dialogue, names within lines and chronological order (1.545541ms)
+✔ a shortened reply retains the actual rescue without moving later dialogue ahead of earlier dialogue (0.578917ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13554.13575

@@ -1,0 +1,14 @@
+
+Running 3 tests using 1 worker
+
+(node:41064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (13.6s)
+(node:41139) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [android-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (14.2s)
+(node:41168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (16.5s)
+
+  3 passed (47.3s)

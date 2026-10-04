@@ -1,0 +1,19 @@
+✔ writing directions are caught without banning real dialogue or altering historical replay (18.213292ms)
+✔ dialogue repair cannot change mechanics, consent or the player's speech (0.791834ms)
+✔ one bounded AI rewrite turns the reported bug into speech before preview, with no game mutation (68.021125ms)
+✔ bad or mechanically different rewrites remain unplayable and are not cached (32.474208ms)
+✔ the AI endpoint accepts a walking journal and sees the actual floor position without advancing time (15.911583ms)
+✔ Witness permission in dialogue cannot contradict the actual success branch or change saved history (110.274542ms)
+✔ the captured already-open claim is checked after the food transfer closes the gate (1502.309083ms)
+✔ current-state adverbs do not bypass checked passage facts (1573.304792ms)
+✔ an honest replacement preserves the transfer and closure rather than silently opening the door (575.98575ms)
+✔ the actual bad reply cannot pass two bounded rewrite attempts (820.557958ms)
+✔ the bounded repair sees the closed post-action gate and can change only the NPC reply (1618.408708ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6570.773875

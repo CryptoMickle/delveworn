@@ -1,0 +1,45 @@
+✔ the paid source remains a recorded clarification, not a successful creative test (4.558541ms)
+✔ campaign wood retains leverage when made into an actual tool, with arbitrary names and no key substitution (1801.071958ms)
+✔ an actual partial force failure leaves the created wooden tool splintered and both source materials consumed (154.698791ms)
+✔ safe or uncertain cannot force a constructed wooden tool, and pure cloth or a name cannot supply rigidity (271.401167ms)
+✔ campaign construction does not bypass broken (36.3605ms)
+✔ campaign construction does not bypass burning (30.565958ms)
+✔ campaign construction does not bypass attached (1.533542ms)
+✔ campaign construction does not bypass held by Gary (1.892667ms)
+✔ campaign construction does not bypass remote (1.884083ms)
+✔ campaign construction does not bypass bound player (3.257ms)
+✔ ordinary marked openings retain the original construction and replay semantics (613.590375ms)
+✔ a free mocked interpretation preserves the captured design with the campaign extension, without replaying paid success (1248.434334ms)
+✔ actual campaign response replays its recorded random outcome: dated-source (2619.633375ms)
+✔ actual campaign response replays its recorded random outcome: milos-account (2071.108458ms)
+✔ actual campaign response replays its recorded random outcome: informed-short-ending (4367.341708ms)
+✔ a free provider-boundary check keeps source attribution and chronology gaps explicit without altering the captured live reply (787.501ms)
+✔ a peaceful short escape is complete with Thud still below and no forced rescue promise (10491.281375ms)
+✔ the repaired Lift takes free Thud home without taking his harness or reaching the Heart (10976.19225ms)
+✔ Office authority opens actual emergency routes, permits a first escape and a later personal return (19565.744ms)
+✔ Foundry ingenuity reaches the manifold without a seal, Office visit or governor shutdown (8529.723042ms)
+✔ Works water power opens the unrepaired Lift and cools the Foundry throughout a full escape (15885.854959ms)
+✔ consuming the unread original record preserves only witnessed knowledge and never locks the short exit (4449.576792ms)
+✔ consuming the read original record preserves only witnessed knowledge and never locks the short exit (4387.041333ms)
+✔ all nine historical v1–v4 replay fingerprints remain exact and carry no campaign state (38.7155ms)
+✔ contact-sheet fixtures cover all eleven rooms using restorable saved actions (72287.789625ms)
+✔ the six captured AB outcomes explain the final state and material cost without changing the saved journey (8051.592125ms)
+✔ a later restart and route closure replace earlier successes in the same committed plan (1531.033958ms)
+✔ a failed later pump step leads with interruption instead of promising power (755.940417ms)
+✔ loss and injury remain more important than a machine success (616.975042ms)
+✔ later damage to a named invention does not leave its earlier protection claim in the short receipt (947.561625ms)
+✔ machine words inside dialogue remain speech, and real exchanges keep their chronological order (593.297167ms)
+✔ the visible receipt leads with the actual closed gate, not its earlier opening (412.751542ms)
+✔ opening again after the guard closes the gate shows the latest state (105.706542ms)
+✔ the quick receipt shows the answer while speech still preserves question then answer (2.1345ms)
+✔ a stopped construction prioritises the real surviving object at roll 50 (1823.368209ms)
+✔ a stopped construction prioritises the real surviving object at roll 20 (1550.560875ms)
+✔ defeat overrides earlier successes and quoted claims do not change the gate summary (0.999542ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147078.461917

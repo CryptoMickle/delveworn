@@ -1,0 +1,14 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.3.3 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 111ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.6s
+  Running TypeScript ...
+tests/journey-player-service-claims.test.ts(7,10): error TS2724: '"../app/living-dungeon/journey/opening-rules"' has no exported member named 'OPENING_RELEASE_INSTRUCTIONS'. Did you mean 'OPENING_INSTRUCTIONS'?
+Failed to type check.
+

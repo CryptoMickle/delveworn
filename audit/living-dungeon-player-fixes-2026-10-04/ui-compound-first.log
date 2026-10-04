@@ -1,0 +1,46 @@
+
+Running 2 tests using 1 worker
+
+(node:39361) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-player-compound.spec.ts:17:5 › giving food does not obscure refused passage, then the record reveals the useful clasp clue (10.7s)
+(node:39376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [small-iphone-webkit] › tests/e2e/journey-player-compound.spec.ts:17:5 › giving food does not obscure refused passage, then the record reveals the useful clasp clue (11.0s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-player-compound.spec.ts:17:5 › giving food does not obscure refused passage, then the record reveals the useful clasp clue 
+
+    Error: The displayed receipt must not cut the refusal off after the food transfer.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      42 |   return text ? text.scrollHeight>text.clientHeight+1 : true;
+      43 |  });
+    > 44 |  expect(clipped,'The displayed receipt must not cut the refusal off after the food transfer.').toBe(false);
+         |                                                                                                ^
+      45 |  const saved=await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY);
+      46 |  const after=restoreSave(JSON.parse(saved!))!;
+      47 |  expect(after.things.find(thing=>thing.id==='cheese')!.place).toBe('milo');
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-player-compound.spec.ts:44:96
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-player-fixes-2026-10-04/compound-browser/journey-player-compound-gi-f5cd8-veals-the-useful-clasp-clue-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-player-fixes-2026-10-04/compound-browser/journey-player-compound-gi-f5cd8-veals-the-useful-clasp-clue-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-player-fixes-2026-10-04/compound-browser/journey-player-compound-gi-f5cd8-veals-the-useful-clasp-clue-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-player-fixes-2026-10-04/compound-browser/journey-player-compound-gi-f5cd8-veals-the-useful-clasp-clue-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-player-compound.spec.ts:17:5 › giving food does not obscure refused passage, then the record reveals the useful clasp clue 
+  1 passed (24.2s)

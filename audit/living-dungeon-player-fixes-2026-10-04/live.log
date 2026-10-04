@@ -1,0 +1,5 @@
+inspector-bluff: resolved, 1 provider attempts, 9443ms, actual roll 88.
+keep-the-key: resolved, 1 provider attempts, 7462ms, actual roll 82.
+past-repair-testimony: resolved, 2 provider attempts, 13659ms, actual roll 68.
+food-and-no-harm: resolved, 1 provider attempts, 12478ms, actual roll 67.
+CAPTURED: 4 primary requests, 5 provider attempts, zero TTS. Review actual dialogue and outcomes; completion is not a semantic pass.

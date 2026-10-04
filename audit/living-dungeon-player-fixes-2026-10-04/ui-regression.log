@@ -1,0 +1,170 @@
+
+Running 30 tests using 1 worker
+
+(node:40096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:55:5 › reading reveals the actual source without a turn, stays visible on mobile, and survives journal/reload (11.5s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (1.6s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:110:5 › cancelled interpretation cannot overwrite a subsequently read source (5.0s)
+  ✘   4 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (16.3s)
+(node:40233) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:163:5 › the completed campaign shows actual personal consequences and retains the full journal on reload (20.5s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-outcome-summary.spec.ts:6:5 › the compact outcome shows the final consequence and then the answer, while full details keep the sequence (4.9s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (2.1s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (2.9s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.0s)
+  -  10 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start
+(node:40397) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [android-chromium] › tests/e2e/journey-campaign.spec.ts:55:5 › reading reveals the actual source without a turn, stays visible on mobile, and survives journal/reload (11.0s)
+  ✓  12 [android-chromium] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (1.8s)
+  ✓  13 [android-chromium] › tests/e2e/journey-campaign.spec.ts:110:5 › cancelled interpretation cannot overwrite a subsequently read source (6.9s)
+  ✘  14 [android-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (16.6s)
+(node:40585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [android-chromium] › tests/e2e/journey-campaign.spec.ts:163:5 › the completed campaign shows actual personal consequences and retains the full journal on reload (22.0s)
+  ✓  16 [android-chromium] › tests/e2e/journey-outcome-summary.spec.ts:6:5 › the compact outcome shows the final consequence and then the answer, while full details keep the sequence (5.0s)
+  ✓  17 [android-chromium] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (2.3s)
+  ✓  18 [android-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (3.1s)
+  ✓  19 [android-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.3s)
+  -  20 [android-chromium] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start
+(node:40714) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:55:5 › reading reveals the actual source without a turn, stays visible on mobile, and survives journal/reload (13.0s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (1.9s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:110:5 › cancelled interpretation cannot overwrite a subsequently read source (6.6s)
+  ✘  24 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (17.2s)
+(node:40889) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:163:5 › the completed campaign shows actual personal consequences and retains the full journal on reload (25.0s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-outcome-summary.spec.ts:6:5 › the compact outcome shows the final consequence and then the answer, while full details keep the sequence (5.6s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (2.3s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (3.3s)
+  ✓  29 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.5s)
+  -  30 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:50:5 › real Marin speech keeps an uninterrupted audio clock from its buffered start
+
+
+  1) [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'Action queue', exact: true })
+    Expected substring: "dated record about Thud"
+    Received string:    "Queue · 1 waitingDraft another idea while Tilly thinks. Only ideas you add to this queue will run, one at a time after the previous result.The dated record describes a lever clasp. Check whether you want different equipment before continuing.Wait while I consider what I learned.EditRemoveNext ideaAdd to queueResume queueClear queueEnter adds a new line. Ctrl+Enter or ⌘+Enter adds to the queue. Up to 5 ideas; questions or failed attempts pause it. Pausing the queue stops waiting ideas, not an action already underway. Unsent ideas clear when you leave or reload."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'Action queue', exact: true }) with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Action queue', exact: true })
+        24 × locator resolved to <section aria-label="Action queue" class="action-queue-module__960wsq__queue">…</section>
+           - unexpected value "Queue · 1 waitingDraft another idea while Tilly thinks. Only ideas you add to this queue will run, one at a time after the previous result.The dated record describes a lever clasp. Check whether you want different equipment before continuing.Wait while I consider what I learned.EditRemoveNext ideaAdd to queueResume queueClear queueEnter adds a new line. Ctrl+Enter or ⌘+Enter adds to the queue. Up to 5 ideas; questions or failed attempts pause it. Pausing the queue stops waiting ideas, not an action already underway. Unsent ideas clear when you leave or reload."
+
+
+      152 |   await openQueue(page);
+      153 |   await expect(page.getByLabel('Queue status')).toContainText('Paused');
+    > 154 |   await expect(area).toContainText('dated record about Thud');
+          |                      ^
+      155 |   expect(bodies).toHaveLength(1); expect((await current(page)).turn).toBe(before.turn);
+      156 |   await closePanel(page);
+      157 |   await page.getByLabel('Queue status').getByRole('button', { name: 'Resume queue', exact: true }).click();
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-campaign.spec.ts:154:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [android-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'Action queue', exact: true })
+    Expected substring: "dated record about Thud"
+    Received string:    "Queue · 1 waitingDraft another idea while Tilly thinks. Only ideas you add to this queue will run, one at a time after the previous result.The dated record describes a lever clasp. Check whether you want different equipment before continuing.Wait while I consider what I learned.EditRemoveNext ideaAdd to queueResume queueClear queueEnter adds a new line. Ctrl+Enter or ⌘+Enter adds to the queue. Up to 5 ideas; questions or failed attempts pause it. Pausing the queue stops waiting ideas, not an action already underway. Unsent ideas clear when you leave or reload."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'Action queue', exact: true }) with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Action queue', exact: true })
+        24 × locator resolved to <section aria-label="Action queue" class="action-queue-module__960wsq__queue">…</section>
+           - unexpected value "Queue · 1 waitingDraft another idea while Tilly thinks. Only ideas you add to this queue will run, one at a time after the previous result.The dated record describes a lever clasp. Check whether you want different equipment before continuing.Wait while I consider what I learned.EditRemoveNext ideaAdd to queueResume queueClear queueEnter adds a new line. Ctrl+Enter or ⌘+Enter adds to the queue. Up to 5 ideas; questions or failed attempts pause it. Pausing the queue stops waiting ideas, not an action already underway. Unsent ideas clear when you leave or reload."
+
+
+      152 |   await openQueue(page);
+      153 |   await expect(page.getByLabel('Queue status')).toContainText('Paused');
+    > 154 |   await expect(area).toContainText('dated record describes a lever clasp');
+          |                      ^
+      155 |   await expect(area).toContainText('different equipment');
+      156 |   expect(bodies).toHaveLength(1); expect((await current(page)).turn).toBe(before.turn);
+      157 |   await closePanel(page);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-campaign.spec.ts:154:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-android-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-android-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-android-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-android-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'Action queue', exact: true })
+    Expected substring: "dated record about Thud"
+    Received string:    "Queue · 1 waitingDraft another idea while Tilly thinks. Only ideas you add to this queue will run, one at a time after the previous result.The dated record describes a lever clasp. Check whether you want different equipment before continuing.Wait while I consider what I learned.EditRemoveNext ideaAdd to queueResume queueClear queueEnter adds a new line. Ctrl+Enter or ⌘+Enter adds to the queue. Up to 5 ideas; questions or failed attempts pause it. Pausing the queue stops waiting ideas, not an action already underway. Unsent ideas clear when you leave or reload."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'Action queue', exact: true }) with timeout 10000ms
+      - waiting for getByRole('region', { name: 'Action queue', exact: true })
+        24 × locator resolved to <section aria-label="Action queue" class="action-queue-module__960wsq__queue">…</section>
+           - unexpected value "Queue · 1 waitingDraft another idea while Tilly thinks. Only ideas you add to this queue will run, one at a time after the previous result.The dated record describes a lever clasp. Check whether you want different equipment before continuing.Wait while I consider what I learned.EditRemoveNext ideaAdd to queueResume queueClear queueEnter adds a new line. Ctrl+Enter or ⌘+Enter adds to the queue. Up to 5 ideas; questions or failed attempts pause it. Pausing the queue stops waiting ideas, not an action already underway. Unsent ideas clear when you leave or reload."
+
+
+      152 |   await openQueue(page);
+      153 |   await expect(page.getByLabel('Queue status')).toContainText('Paused');
+    > 154 |   await expect(area).toContainText('dated record describes a lever clasp');
+          |                      ^
+      155 |   await expect(area).toContainText('different equipment');
+      156 |   expect(bodies).toHaveLength(1); expect((await current(page)).turn).toBe(before.turn);
+      157 |   await closePanel(page);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-campaign.spec.ts:154:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-player-fixes-2026-10-04/regression-browser/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save 
+    [android-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save 
+    [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save 
+  3 skipped
+  24 passed (3.7m)

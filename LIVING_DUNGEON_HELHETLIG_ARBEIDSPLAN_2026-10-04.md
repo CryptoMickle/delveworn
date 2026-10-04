@@ -2,7 +2,21 @@
 
 Dato: 4. oktober 2026. Status: teknisk variant publisert; menneskelig vurdering og fysisk utstyr gjenstår.
 
-## Siste pakkestatus – gjennomført teknisk leveranse
+## Siste pakkestatus – alle seks forbedringer etter spillerprøven levert
+
+**Publisert:** `be77200`, deployment `dpl_35mWSVcwCX56Uf59x4vLWahHnThG`, bekreftet på [delveworn.app](https://delveworn.app/living-dungeon/campaign). Kodepakken `ec0e219` gjennomfører de seks forbedringene; `be77200` retter i tillegg de konkrete dialogbruddene som de ekte AI-prøvene avdekket.
+
+Sammensatte resultater viser faktiske endringer og NPC-svar uten generell «It worked». Avslag og Garys inspektørbløff har tydeligere motiver og grenser i kampanjens AI-kontekst. Resultatet vises straks på mobil og desktop, og første skrivefelt/knapp passer i det kontrollerte desktop-vinduet. Arkivet gir et datert og praktisk spor om Thuds spenne. Kontekstknappene anbefaler ikke lenger arkivpapir som portstøtte, mens fritekst og gamle mekanikker er bevart.
+
+Resultat- og talegjennomgangen retter også at en senere takk kunne skjule et tidligere avslag, og at avkorting kunne fjerne slutten av avslaget. Ny kunnskap stopper handlingskøen for ny vurdering. Historiske lesinger lærer ikke den nye arkivopplysningen bakover i tid; den har en eksplisitt ny lesehandling og et separat kunnskapsfaktum. Ingen brukerlagringer er brukt eller erstattet.
+
+**Kontroll:** målrettede enhets-/integrasjonsgrupper, eksakt avspilling av alle fire ekte svar, TypeScript, lint og endelig produksjonsbygg består. Offentlig nettleserkontroll ga **25 bestått og 2 bevisst utelatte desktop-kontroller** på tre profiler. Tall og overlapp er spesifisert i [leveranserapporten](audit/living-dungeon-player-fixes-2026-10-04/RESULTAT.md). Første mobilavkortingsfeil, utdaterte testforventninger og en rettet testimport er bevart som bevis.
+
+**Ekte AI:** fire hovedforespørsler, fem providerforsøk, null TTS. De avdekket fortsatt feil i Garys nøkkel-/handlingsløfte og Witness’ påstander om dør og rapport. Rettingene fjerner motstridende instruksjoner og stopper de konkrete ugyldige nye svarene før utførelse. De siste promptendringene er kontrollert med innfangede og simulerte svar, **ikke en ny betalt AI-runde**. Dette er ikke fire semantisk feilfrie AI-svar eller bevis på menneskelig engasjement. [Faktisk vurdering](audit/living-dungeon-player-fixes-2026-10-04/LIVE_REVIEW.md).
+
+**Neste avgrensede steg:** de seks kodepunktene er gjennomført. Menneskelige førstegangsspillere, fysisk iPhone, mikrofon, hørbar Marin og VoiceOver gjenstår etter eksisterende prøveprotokoll. Modeller, Marin, kvoter og standardreise er uendret. Ingen ny automatisk utviklingsønskeliste er lagt til.
+
+## Forrige pakkestatus – gjennomført kampanjeleveranse
 
 **Publisert:** [The promises we carry](https://delveworn.app/living-dungeon/campaign), runtime `ee8f824`, deployment `dpl_Hf4FJzNu5kzTWNwC87tsyRc3rAdh`. Ny separat elleveromsreise med `campaignVersion: 1` og egen lagringsplass. Standardreisen og historiske lagringer er bevart.
 

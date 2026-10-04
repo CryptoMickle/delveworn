@@ -1,0 +1,12 @@
+✔ original player-fixes live reply replays its actual outcome without rewriting dialogue: inspector-bluff (338.040625ms)
+✔ original player-fixes live reply replays its actual outcome without rewriting dialogue: keep-the-key (398.193084ms)
+✔ original player-fixes live reply replays its actual outcome without rewriting dialogue: past-repair-testimony (2664.497708ms)
+✔ original player-fixes live reply replays its actual outcome without rewriting dialogue: food-and-no-harm (2655.362416ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6417.101333

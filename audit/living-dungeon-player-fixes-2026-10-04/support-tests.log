@@ -1,0 +1,29 @@
+✔ old v8 world is unchanged: fresh (2.312125ms)
+✔ old v8 world is unchanged: rescued (289.479208ms)
+✔ old v8 world is unchanged: fetching (219.141875ms)
+✔ old v8 world is unchanged: carrying (275.569375ms)
+✔ old v8 world is unchanged: cancelled (201.622208ms)
+✔ old v8 world is unchanged: delivered (228.917583ms)
+✔ old v8 world is unchanged: stores-fetch (305.961084ms)
+✔ old v8 world is unchanged: hammer-delivered (461.359416ms)
+✔ Milo holds Gary's gate with rope until released (729.656917ms)
+✔ Milo holds Witness's gate with boards until released (4877.466459ms)
+✔ no support before arrival; blocked route retains ownership and can recover (1062.522458ms)
+✔ free walking and notes preserve support; moving Milo or using his hands releases it (5890.125625ms)
+✔ detaching, replacing and installing a fixed brace release the actual material (1468.106583ms)
+✔ combat, restraint, damage and displacement cannot leave ghost support (3962.453166ms)
+✔ implicit release is shown before the guard closes the gate (723.532875ms)
+✔ travel releases the old gate and carries the actual support with Milo (722.992ms)
+✔ no imaginary supports, attached materials, broken ramps or unsupported targets (865.723792ms)
+✔ replay, frames and memory distinguish preparation, holding and release (5304.48275ms)
+✔ an archive document is not advertised as gate support, while creative requests keep their existing rules (5259.1365ms)
+✔ context suggestions distinguish a loose cloth sheet from wood, cord and a proven crafted brace (817.315583ms)
+✔ an absent or chained helper never receives a suggested support job (680.869125ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28082.222542
