@@ -97,8 +97,8 @@ test("v4 journals replay deterministically and continue beyond 120 turns",()=>{
  assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(s))),w);
 });
 test("summary prioritises rescue, gifts and victory; objectives change with state",()=>{
- assert.match(spokenOutcome(["It worked.","You promise Gary: "+"A promise. ".repeat(20),"Milo Wrongturn: no longer bound."]),/^It worked. Milo/);
- assert.match(spokenOutcome(["It worked.","You: “"+"A long question. ".repeat(30)+"”","Hammer → your satchel."]),/^It worked. Hammer/);
+ assert.match(spokenOutcome(["It worked.","You promise Gary: "+"A promise. ".repeat(20),"Milo Wrongturn: no longer bound."]),/^Milo/);
+ assert.match(spokenOutcome(["It worked.","You: “"+"A long question. ".repeat(30)+"”","Hammer → your satchel."]),/^Hammer/);
  assert.match(spokenOutcome(["It worked.","You bring: Chalk.","You and Milo pass Echo and reach the surface together."]),/^You and Milo reached/);
  const w=fresh();w.things.find(t=>t.id==="milo")!.tags=[];assert.match(currentGoal(w),/Milo is free/);w.won=true;assert.match(currentGoal(w),/complete/);
 });
@@ -222,6 +222,8 @@ test("a bounded provider envelope can include metadata beyond 32KB without disca
 
 test("dialogue about health or escape cannot hide a gift or announce a false victory",()=>{
  const words='Gary: “'+('Consider your health carefully. '.repeat(8))+'”';
- assert.match(spokenOutcome(['It worked.',words,'Hammer → your satchel.']),/^It worked. Hammer/);
+ const reply=spokenOutcome(['It worked.',words,'Hammer → your satchel.']);
+ assert.match(reply,/Hammer is now in your satchel/);assert.doesNotMatch(reply,/health is now|It worked/);
+ assert.match(reply,/Read the full reply for the answer/);assert.doesNotMatch(reply,/Consider your health/, 'a long NPC answer is deferred whole rather than clipped');
  assert.doesNotMatch(spokenOutcome(['You talked.','Milo: “We might reach the surface together.”']),/^You and Milo reached/);
 });

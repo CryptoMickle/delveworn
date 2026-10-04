@@ -80,6 +80,6 @@ test('machine words inside dialogue remain speech, and real exchanges keep their
  const {result}=replay(0),lines=['You talked.','You: “Is the pump working?”','Milo: “The pump works. I think we can keep going.”','You: “Then let us inspect it.”','Milo: “I will come with you.”'];
  const unchanged=JSON.stringify(lines);
  assert.equal(spokenOutcome(lines,result.world),'Is the pump working? The pump works. I think we can keep going. Then let us inspect it. I will come with you.');
- assert.equal(visibleOutcome(result.world,lines),'Milo: “I will come with you.”');
+ assert.equal(visibleOutcome(result.world,lines),'Milo: “The pump works. I think we can keep going.” Milo: “I will come with you.”');
  assert.equal(JSON.stringify(lines),unchanged);
 });

@@ -1,6 +1,7 @@
 import {vitality} from "./combat";
 import { checkProposal, type Proposal, type World } from "./engine";
 import {finalOutcomeFacts} from "./outcome-facts";
+import {isOutcomeDialogue, isOutcomeHeader, isOutcomeReply, urgentOutcome} from "./outcome-lines";
 
 const short = (value: string, limit: number) => value.length <= limit ? value : `${value.slice(0, limit - 1).replace(/\s+\S*$/, "")}…`;
 /** Only unresolved requests need an intermediate spoken answer. */
@@ -85,18 +86,54 @@ export function spokenOutcome(changes: string[], world?: World | null): string {
     : /→|covers|extinguish|holds|muffles|soaks|made/.test(line) ? 60
     : /^You:/.test(line) ? -20 : /: “/.test(line) ? 10 : /promise/i.test(line) ? 20 : 40;
   // Recipe affordances describe possible future uses, not what just happened.
-  const meaningful = changes.filter(line => !/^(It worked\.|You talked\.)$/.test(line) && !/^.+ can (block a line of sight|make a sound you can trigger remotely|pry open a gate|support a damaged ramp)/.test(line));
+  const meaningful = changes.filter(line => !isOutcomeHeader(line) && !/^.+ can (block a line of sight|make a sound you can trigger remotely|pry open a gate|support a damaged ramp)/.test(line));
   const ranked = meaningful.map((line, index) => ({line:naturalOutcome(line), index, priority:priority(line)})).sort((a,b) => b.priority-a.priority || a.index-b.index);
-  const prefix = changes[0] === "It worked." ? [changes[0]] : [];
-  // Salience decides what fits, never who speaks first. Keep the selected facts
-  // and dialogue in their actual order, including question → answer → follow-up.
-  const chosen: typeof ranked = [];
-  let used = prefix.join(" ").length, omitted = false;
-  for (const entry of ranked) {
-    if (used + entry.line.length + 1 <= 260) { chosen.push(entry); used += entry.line.length + 1; }
-    else if (!chosen.length) { const line=short(entry.line, 239-used); chosen.push({...entry,line}); used+=line.length+1; omitted=true; }
-    else omitted = true;
+  // Admit NPC replies together and without truncation. A later thank-you must
+  // not replace an earlier refusal, nor may clipping a line remove its ending.
+  // Selection may omit player questions; retained events keep their real order.
+  const replies = ranked.filter(entry => isOutcomeReply(meaningful[entry.index]));
+  const replyIndices = new Set(replies.map(entry => entry.index));
+  const action = ranked.find(entry => !isOutcomeDialogue(meaningful[entry.index]));
+  type Candidate = {entries:typeof ranked; replies:boolean};
+  const candidates:Candidate[] = [];
+  const added = new Set<number>();
+  const add = (entries:typeof ranked, replies=false) => {
+    if (!entries.length) return;
+    candidates.push({entries,replies}); entries.forEach(entry => added.add(entry.index));
+  };
+  if (replies.length && action && !changes.some(urgentOutcome) && !upcoming) {
+    add([action]); add(replies,true);
   }
-  const result = [...prefix, ...chosen.sort((a,b)=>a.index-b.index).map(e=>e.line)].join(" ");
-  return result + (omitted ? " More in the full reply." : "");
+  for (const entry of ranked) {
+    if (added.has(entry.index)) continue;
+    if (replyIndices.has(entry.index)) add(replies,true);
+    else add([entry]);
+  }
+  const chosen: typeof ranked = [];
+  let used = 0, omitted = false, deferredReplies = false;
+  for (const candidate of candidates) {
+    if (deferredReplies && candidate.entries.every(entry => isOutcomeDialogue(meaningful[entry.index]))) { omitted=true; continue; }
+    const size=candidate.entries.reduce((total,entry)=>total+entry.line.length+1,0);
+    if (used + size <= 260) { chosen.push(...candidate.entries); used += size; }
+    else if (candidate.replies) { deferredReplies=true; omitted=true; }
+    else if (!chosen.length) {
+      const entry=candidate.entries[0],line=short(entry.line,239);
+      chosen.push({...entry,line}); used+=line.length+1; omitted=true;
+    } else omitted=true;
+  }
+  const notice = deferredReplies
+    ? replies.length > 1 ? "Read the full exchange for the replies." : "Read the full reply for the answer."
+    : omitted ? "More in the full reply." : "";
+  // Make a deferred response explicit within the same speech bound. Never
+  // fill the remainder with a selectively retained NPC line or part of one.
+  if (deferredReplies) {
+    const budget=260-notice.length-1;
+    while (chosen.length>1 && chosen.reduce((total,entry)=>total+entry.line.length+1,0)>budget) {
+      const least=chosen.reduce((lowest,entry,index)=>entry.priority<chosen[lowest].priority?index:lowest,0);
+      chosen.splice(least,1);
+    }
+    if (chosen.length===1 && chosen[0].line.length>budget) chosen[0]={...chosen[0],line:short(chosen[0].line,budget)};
+  }
+  const result = chosen.sort((a,b)=>a.index-b.index).map(e=>e.line).join(" ");
+  return [result,notice].filter(Boolean).join(" ");
 }

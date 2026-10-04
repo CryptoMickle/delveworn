@@ -48,7 +48,7 @@ export function campaignRoomStory(w: World): string | null {
     case 2: {
       const witness = local(w, 'witness');
       const observer = witness && characterCapabilities(w, 'witness').canWatch && !witness.tags.some(tag => ['bound', 'distracted', 'friendly'].includes(tag)) ? 'Miss Morgue watches the passage. The archive gives her somewhere to write down what she sees.' : 'The archive holds the traces of what happened here.';
-      const record = intactLocal(w, 'archive-thud-record') && !learned(w, 'thud-record') ? ' A dated intake record is here to examine.' : '';
+      const record = intactLocal(w, 'archive-thud-record') ? !learned(w, 'thud-record') ? ' A dated intake record is here to examine.' : !learned(w, 'thud-clasp') ? ' A maintenance note on the intake record remains unread.' : '' : '';
       return observer + record + (w.courier && w.reports.some(r => r.status === 'pending') ? ` ${w.courier.message}` : ' The conduit connects this room to the Chairman’s threshold.');
     }
     case 3: {
@@ -191,7 +191,7 @@ export function campaignEventText(id: string, before: World, after: World, propo
   }
 }
 
-const eventPriority: Record<string, number> = { 'surface-reached': 100, 'thud-home': 95, 'milo-home': 95, 'milo-promise': 90, 'thud-record-read': 90, 'lift-plan-read': 90, 'report-delivered': 85, 'manifold-opened': 80, 'hammer-gift': 75, 'forged-tool': 70, 'seal-authority': 70 };
+const eventPriority: Record<string, number> = { 'surface-reached': 100, 'thud-home': 95, 'milo-home': 95, 'milo-promise': 90, 'thud-record-read': 90, 'thud-clasp-read': 91, 'lift-plan-read': 90, 'report-delivered': 85, 'manifold-opened': 80, 'hammer-gift': 75, 'forged-tool': 70, 'seal-authority': 70 };
 /** Select an already journalled new event; speech claims alone never qualify. */
 export function campaignReaction(before: World, result: Resolution): CampaignReaction | null {
   const after = result.world;
@@ -250,7 +250,7 @@ export function campaignStoryContext(w: World) {
 }
 
 export const CAMPAIGN_STORY_INSTRUCTIONS = `
-This is the opt-in campaign. Use campaign knowledge as attributed accounts, not remote current knowledge. Milo's promise belongs to Milo; learning it never creates the player's debt or a required rescue. Do not reveal it before the campaign records its local source. A dated intake entry records only the last recorded location; learning a routing plan does not open routes. Nobody absent, home or defeated speaks here. Respect original identities: Miss Morgue (Witness) and The Chairman Below (Echo).
+This is the opt-in campaign. Use campaign knowledge as attributed accounts, not remote current knowledge. Milo's promise belongs to Milo; learning it never creates the player's debt or a required rescue. Do not reveal it before the campaign records its local source. The dated intake entry and its maintenance note establish only what their learned accounts say was recorded then; the note is not known until explicitly read. They never establish Thud’s current condition or guarantee that a proposed tool works now. Learning a routing plan does not open routes. Nobody absent, home or defeated speaks here. Respect original identities: Miss Morgue (Witness) and The Chairman Below (Echo).
 When recounting established campaign history, keep each source separate: an NPC may paraphrase only what their recorded account establishes as firsthand, and must attribute details learned from a document to that document. Do not add temporal order, causal links or observed conditions that those accounts do not state, including implied earlier states; preserve such gaps as unknown instead of connecting them into new history.
 Keep unsolicited descriptions short and observable. Questions about a situation get observations; questions for ideas get possibilities; a request for exact steps may get a direct explanation. Never turn optional guidance into an action or an accepted promise. Player goals and corrections can guide suggestions without changing historical facts. A good shortcut may skip a scene, spare everyone or end the journey early. Do not add a new obstacle, fee or guilt to recover a skipped scene.
 The surface is a complete ending. The lift can get Thud home without the Heart. Opening emergency routes does not free restraints or teleport anyone. The governor affects its own machinery, not water power, the lift or cooling. Seal authority is physical and is not technically limited by the wording of a promise. Distinguish custody, ownership and accepted terms. No generic praise after each action and no extra response just to repeat a stored campaign reaction.

@@ -464,3 +464,31 @@
 .roomProp[data-scene-target="archive-thud-record"]>svg:first-child{transform:scaleY(.45) rotate(-12deg);transform-origin:center bottom}
 
 .page .roomProp[data-source=true]>small{display:block;background:#102018e6;padding:3px 5px;border-radius:3px;max-width:95px}
+
+/* The receipt is readable without opening the chronological details. Only one
+   copy announces updates: this panel on desktop and the room dock on mobile. */
+.attemptOutcome{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #8aa67166}
+.attemptOutcome>div>p{margin:5px 0;font-size:.9rem;line-height:1.5}
+.attemptOutcome>div>.eyebrow{font-size:.68rem}
+.attemptOutcome .result{margin-top:6px;padding-top:0;border-top:0}
+.attemptOutcome .result summary{min-height:44px;padding:10px 0;cursor:pointer;font-size:.8rem;color:#d3deb6}
+.attemptOutcome .result p{font-size:.85rem;color:inherit}
+@media(min-width:1101px){
+ .page{padding-top:16px}
+ .panel{padding:18px}
+ .panel>h2{font-size:1.45rem;margin:0 0 8px}
+ .panel>label{margin:6px 0 10px;line-height:1.4}
+ .panel textarea{min-height:86px;padding:10px;line-height:1.4}
+ .panel .voiceControls{margin:4px 0;padding:0;border:0;background:transparent}
+ .panel .voiceControls>button{margin:0;font-size:.8rem}
+ .page .panel>.primary{margin:10px 0}
+ .arrival{padding:8px 12px}
+ .arrival .openingDetail{margin-top:0}
+ .arrival .openingDetail summary{min-height:28px;padding:2px 0}
+}
+
+/* A transfer must not hide the following answer. Short outcomes are whole;
+   unusually long exchanges scroll inside the receipt, above reachable actions. */
+@media(max-width:700px), (max-width:1000px) and (max-height:500px){
+ .page .dockOutcome>span{display:block;-webkit-line-clamp:unset;max-height:min(32dvh,14rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}

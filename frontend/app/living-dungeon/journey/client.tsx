@@ -19,7 +19,7 @@ import {OPENING_SAVE_KEY,CAMPAIGN_SAVE_KEY} from './save-keys';
 import {openingStatus,openingWarning} from './opening-rules';
 import {openingGoalNote,openingInspection,openingPendingWarning,openingReaction,openingRoomStory,openingSavedGoal} from './opening-story';
 import {OpeningGoal,OpeningGuidance,OpeningMap,OpeningResume} from './opening-view';
-import { canMiloFetch, canMiloHold, helperProposal, holdProposal } from "./milo-help";
+import { canMiloFetch, suggestMiloHold, helperProposal, holdProposal } from "./milo-help";
 import { connectedThings } from "./scene-details";
 import { JourneyGuidance, practiceHint } from "./guidance";
 
@@ -29,7 +29,7 @@ import Image from "next/image";
 import { ROOK_PORTRAIT } from "../mind/art";
 import { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, turnLimit, upgradeLivingSave, newLivingSave, continueDeeperSave, continueHeartSave, walkingStep, checkpointCompanyWalk, type WalkMotion, here, departureProposal, echoKnowledge, itemCondition, PROMISES, relationship, binding, checkProposal, resolve, restoreSave, type Proposal, type Save } from "./engine";
 import { combatProposal, combatStatus, journeyLost, opponents, subdued, vitality } from "./combat";
-import { isConversation } from "./dialogue";
+import { committedOutcomeLines } from "./outcome-lines";
 import type { Reply } from "./ai.server";
 import { ROOMS, roomDefinition } from "./rooms";
 import {GateArtwork,LoadingRampArtwork} from "./painted-props";
@@ -214,8 +214,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const world = replay?.world ?? null;
   const inspected = world ? here(world).find(t => t.id === selected) : undefined;
   const fetchable = !!(world && !world.won && !journeyLost(world) && inspected && canMiloFetch(world,inspected));
-  const holdable = !!(world && !world.won && !journeyLost(world) && inspected && canMiloHold(world,inspected));
-  const sluiceHoldable = !!(world && world.room===6 && !world.won && !journeyLost(world) && inspected && canMiloHold(world,inspected,"works-sluice"));
+  const holdable = !!(world && !world.won && !journeyLost(world) && inspected && suggestMiloHold(world,inspected));
+  const sluiceHoldable = !!(world && world.room===6 && !world.won && !journeyLost(world) && inspected && suggestMiloHold(world,inspected,"works-sluice"));
   function persist(next: Save): boolean {
     const prepared = prepareSave(next);
     if (!prepared.ok) { setStorageNotice(prepared.message); return false; }
@@ -258,7 +258,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       if (!persist(next)) return false;
       setFailedIdea(null);
       if (memoryOnly) { const pause = campaignDecisionPause(now, outcome); if(pause)queue.pause(pause); setMemoryNotice(outcome.changes.join(" ")); return true; }
-      const lines = [outcome.success ? (action.proposal.effects.every(e=>e.kind==="reflect") ? "Tilly replies." : isConversation(action.proposal) ? "You talked." : "It worked.") : now.living ? "The plan was interrupted." : "It did not work this time.", ...outcome.changes];
+      const lines = committedOutcomeLines(now, action.proposal, outcome);
       const warning = openingWarning(outcome) ?? campaignDecisionPause(now, outcome);
       if(warning)queue.pause(warning);
       else if(!outcome.success)queue.pause("The attempt did not finish as planned. Check the outcome before resuming.");
@@ -451,10 +451,14 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const belongings = <><div className={styles.objects}><h2>What you can work with</h2><p className={styles.small}>Only carried belongings follow you. Everything else stays here until you return.</p><div className={styles.objectButtons}>{available.filter(t => t.kind === "object").map(t => <button key={t.id} onClick={() => selectThing(t.id)} aria-pressed={selected === t.id}><b>{characterName(t)}</b><small>{t.position ? sceneLocation(world,t) : isMountedTorch(t) ? "Back wall" : placeName(t.place)}{t.tags.filter(tag => ["open", "burning", "wet", "broken", "quiet"].includes(tag)).map(tag => ` · ${tag}`)}</small>{itemCondition(world, t) && <small>{itemCondition(world, t)}</small>}</button>)}</div>
 
         </div></>;
+  const outcomeReceipt = result.length ? characterDialogue(visibleOutcome(world,result)) : "";
   const attempt = <><div ref={panel} tabIndex={-1} className={styles.panel}>
           {pendingOpeningWarning && <p className={styles.openingInlineWarning}>{pendingOpeningWarning}</p>}
           {mobile && !review && !busy && battleActions && <section className={styles.combatPanel} aria-label="Combat moves"><b>You: {vitality(world, "player").health}/{vitality(world, "player").max} health · Fighting {opponents(world).map(t => characterName(t)).join(", ")}</b>{battleActions}<p className={styles.small}>Choose a move, or tell Tilly another idea. Enemies respond when you act.</p></section>}
-          {result.length > 0 && <details className={styles.result} open={showLastOutcome} onToggle={event=>setShowLastOutcome(event.currentTarget.open)}><summary>Last outcome</summary><div role="status"><p className={styles.eyebrow}>WHAT ACTUALLY HAPPENED</p>{result.map((line, i) => <p key={i}>{characterDialogue(line)}</p>)}</div></details>}
+          {result.length > 0 && <section className={styles.attemptOutcome} aria-label="Latest result">
+            <div role={mobile ? undefined : "status"} aria-atomic="true"><p className={styles.eyebrow}>{result[0] === "Tilly replies." ? "TILLY’S REPLY" : "WHAT ACTUALLY HAPPENED"}</p><p>{outcomeReceipt}</p></div>
+            <details className={styles.result} open={showLastOutcome} onToggle={event=>setShowLastOutcome(event.currentTarget.open)}><summary>Last outcome</summary><div>{result.map((line, i) => <p key={i}>{characterDialogue(line)}</p>)}</div></details>
+          </section>}
           {journeyLost(world) ? <>{campaign ? <CampaignFinale world={world} /> : <><p className={styles.eyebrow}>JOURNEY ENDED</p><h2>{vitality(world, "player").health === 0 ? "You fell in the dungeon." : "Milo did not make it out."}</h2><p>Your journal is kept. Try another approach with what you learned.</p></>}{confirmReset ? <><p>Replace only this {learning ? "practice" : "journey"}?</p><button onClick={restart}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</> : world.won ? <>{replay && <JourneyEndingView world={world} memory={replay.memory} onJournal={() => { setFullHistoryRequest(n => n + 1); if (mobile) navigate("journal"); }} />}{learning && <Link href="/living-dungeon/journeys">Choose your main expedition →</Link>}</>
           : review ? <><p className={styles.eyebrow}>TILLY NEEDS A DETAIL · NOTHING HAS HAPPENED</p><h2>One thing to work out.</h2><p>{review.proposal.understanding}</p>{review.proposal.assumption && <p><b>I’m assuming:</b> {review.proposal.assumption}</p>}<p>{review.proposal.status === "clarify" ? review.proposal.reason : checkProposal(world, review.proposal).reason}</p>
             <label htmlFor="journey-words">Describe your action and what you hope it will do.</label><p className={styles.small}>Your request: {conversation.turns.at(-1)?.attempt}</p>{(clarificationReference || inspected) && <p className={styles.small}>{clarificationReference && <span>You were pointing to {clarificationReference.name}.</span>}{inspected && inspected.id !== clarificationReference?.id && <> <span>Selected now: {characterName(inspected)}.</span></>}</p>}<textarea id="journey-words" onKeyDown={submitPromptOnEnter} enterKeyHint="send" value={words} onChange={e=>setWords(e.target.value)} maxLength={1000} rows={3} placeholder="Answer Tilly’s question in a few words."/><button className={styles.primary} disabled={!words.trim()||conflict} onClick={()=>void ask()}>Try this</button><button onClick={() => { setReview(null);setWords(value=>value.trim()?value:conversation.turns.at(-1)?.attempt ?? "");setConversation(emptyConversation()); requestAnimationFrame(() => document.getElementById("journey-words")?.focus()); }}>Change my approach</button></>
@@ -465,14 +469,16 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
             <label htmlFor="journey-words">Describe your action and what you hope it will do.</label>
             <textarea id="journey-words" onKeyDown={submitPromptOnEnter} enterKeyHint="send" value={words} maxLength={1000} onChange={e => edit(e.target.value)} rows={2} disabled={conflict} />
             <p className={styles.small}>Retry keeps the same idea and who you meant. Edit to change it.</p>
-          </> : <><p className={styles.eyebrow}>MAKE YOUR OWN OPENING</p><h2>What do you try?</h2><label htmlFor="journey-words">Describe your action and what you hope it will do.</label><div className={styles.voiceControls}>
+          </> : <><h2>What do you try?</h2><label htmlFor="journey-words">Describe your action and what you hope it will do.</label>{ideaReference && available.some(t => t.id === ideaReference) && <p className={styles.reference}>About {available.find(t => t.id === ideaReference)!.name} <button onClick={() => { setFailedIdea(null); setSelected(null); }} aria-label="Clear selected reference">×</button></p>}<textarea id="journey-words" onKeyDown={submitPromptOnEnter} enterKeyHint="send" value={words} maxLength={1000} onChange={e => edit(e.target.value)} placeholder={startingIdeas[0]} rows={3} disabled={dictation.active || conflict || world.turn >= turnLimit(world)} />
+            {busy ? <><p role="status">Tilly is considering your idea…</p><button onClick={() => stop()}>Stop waiting</button></> : <button className={styles.primary} disabled={dictation.active || !words.trim() || conflict || world.turn >= turnLimit(world)} onClick={() => void ask()}>Try this</button>}
+            <div className={styles.voiceControls}>
 
               {dictation.status === "idle" ? <button onClick={beginDictation} disabled={busy || Boolean(extraDictation) || conflict || world.turn >= turnLimit(world)}>🎙 Dictate your idea</button> : <><p role="status">{dictation.status === "permission" ? "Allow microphone access to begin…" : dictation.status === "recording" ? `Listening · ${dictation.seconds}s / 60s` : "Turning your voice into text…"}</p>{dictation.status === "recording" && <button className={styles.primary} onClick={dictation.stop}>Stop and transcribe</button>}<button onClick={dictation.cancel}>Cancel dictation</button></>}
 
               {dictation.error && <p role="alert" className={styles.notice}>{dictation.error}</p>}{dictation.canRetry && <button onClick={dictation.retry} disabled={dictation.retryIn > 0}>{dictation.retryIn ? `Retry in ${dictation.retryIn}s` : "Retry sending recording"}</button>}
               {extraDictation && <div className={styles.notice}><p>Your draft is full. Your new dictation is kept here so you can choose what to use:</p><p>{extraDictation}</p><button onClick={() => { edit(extraDictation); setExtraDictation(""); }}>Replace draft with dictation</button><button onClick={() => setExtraDictation("")}>Keep original draft</button></div>}
-            </div>{ideaReference && available.some(t => t.id === ideaReference) && <p className={styles.reference}>About {available.find(t => t.id === ideaReference)!.name} <button onClick={() => { setFailedIdea(null); setSelected(null); }} aria-label="Clear selected reference">×</button></p>}<textarea id="journey-words" onKeyDown={submitPromptOnEnter} enterKeyHint="send" value={words} maxLength={1000} onChange={e => edit(e.target.value)} placeholder={startingIdeas[0]} rows={mobile ? 3 : 5} disabled={dictation.active || conflict || world.turn >= turnLimit(world)} /><p className={styles.small}>“Try this” sends your action to Tilly and carries it out. She asks if something is unclear.</p><details className={styles.privacy}><summary>What is sent and saved?</summary><p>Your words, room, carried belongings and earlier outcomes go to OpenAI when you ask. Interpretations, outcomes and dialogue are saved on this device and inform the next answer. Raw audio is not stored in the game.</p></details>
-            {busy ? <><p role="status">Tilly is considering your idea…</p><button onClick={() => stop()}>Stop waiting</button></> : <button className={styles.primary} disabled={dictation.active || !words.trim() || conflict || world.turn >= turnLimit(world)} onClick={() => void ask()}>Try this</button>}
+            </div><p className={styles.small}>“Try this” sends your action to Tilly and carries it out. She asks if something is unclear.</p><details className={styles.privacy}><summary>What is sent and saved?</summary><p>Your words, room, carried belongings and earlier outcomes go to OpenAI when you ask. Interpretations, outcomes and dialogue are saved on this device and inform the next answer. Raw audio is not stored in the game.</p></details>
+
             {world.turn >= turnLimit(world) && <p>This expedition has reached 120 attempts. Start again to explore another approach.</p>}
             <details className={styles.examples}><summary>Need a starting idea?</summary><p>These fill the box. Edit them or write something entirely different.</p>{startingIdeas.map(line => <button key={line} disabled={dictation.active} onClick={() => { edit(line); if(mobile) requestAnimationFrame(() => document.getElementById("journey-words")?.scrollIntoView({block:"center"})); }}>{line}</button>)}</details></>}
           {!world.won&&!journeyLost(world)&&<ActionQueue expanded={queueExpanded} onExpanded={setQueueExpanded} queue={queue} mobile={mobile} busy={busy} selected={selected} reference={inspected?.name??''} blocked={queueBlocked}/>}
@@ -530,16 +536,16 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     {campaign && resumingOpening && replay && <CampaignResume world={world} memory={replay.memory} onJournal={()=>{setFullHistoryRequest(n=>n+1);if(mobile)navigate("journal");}} />}{opening && !campaign && resumingOpening && replay && <OpeningResume world={world} memory={replay.memory} onJournal={()=>{setFullHistoryRequest(n=>n+1);if(mobile)navigate("journal");}} />}
     <div className={styles.layout}>
       <section className={styles.world} aria-label="Room and belongings"><JourneyScene onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
+        {result.length > 0 && !mobile && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{outcomeReceipt}</p><button onClick={voiceDetails}>Full details</button></div>}
         {queue.state.items.length>0&&<div className={styles.queueStatus} aria-label="Queue status"><span>{queue.state.items.length} {queue.state.items.length===1?'idea':'ideas'} waiting · {queue.state.paused?`Paused: ${queue.state.paused}`:queueBlocked?`Paused: ${queueBlocked}`:busy?'Waiting for Tilly’s reply':playbackPending?'Waiting for the previous result to finish':'Ready to send'}</span><button onClick={()=>{setQueueExpanded(true);setActivePanel('rook');if(!mobile)panel.current?.scrollIntoView({block:'start'});}}>View queue</button><button disabled={!!queueBlocked||!!queue.state.editing} onClick={()=>queue.state.paused?queue.resume():queue.pause()}>{queue.state.paused?'Resume queue':'Pause queue'}</button></div>}
         {!mobile && <>{health}{inspection}{belongings}</>}
-        {result.length > 0 && !mobile && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{characterDialogue(visibleOutcome(world,result))}</p><button onClick={voiceDetails}>Full details</button></div>}
       </section>
       {!mobile && <section className={styles.decisions} aria-label="Your next attempt">{attempt}{travel}{journal}</section>}
     </div>
     {mobile ? <>
       <MobileActionDock>
         {pendingOpeningWarning && <div className={styles.openingDockWarning} role="note" aria-label="Pending warning">{pendingOpeningWarning}</div>}
-        {result.length > 0 && <button className={`${styles.roomOutcome} ${styles.dockOutcome}`} aria-label="Room outcome" onClick={voiceDetails}><b>{result[0] === "Tilly replies." ? "TILLY’S REPLY" : "LATEST OUTCOME"} <small>Full details →</small></b><span>{characterDialogue(visibleOutcome(world,result))}</span></button>}
+        {result.length > 0 && <button className={`${styles.roomOutcome} ${styles.dockOutcome}`} aria-label="Room outcome" onClick={voiceDetails}><b>{result[0] === "Tilly replies." ? "TILLY’S REPLY" : "LATEST OUTCOME"} <small>Full details →</small></b><span role="status" aria-atomic="true">{outcomeReceipt}</span></button>}
         <button className={styles.rookAction} onClick={openWriting} disabled={conflict}><Image src={ROOK_PORTRAIT} alt="" width={36} height={36} /><span>{world.won ? "Your ending" : busy ? "Tilly is thinking…" : review ? "Clarify with Tilly" : opponents(world).length ? "Fight or write" : "Write to Tilly"}</span></button>
         <button onClick={() => navigate("things")}>Things</button><button onClick={() => navigate("journal")}>Journal</button>
       </MobileActionDock>

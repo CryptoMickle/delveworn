@@ -35,7 +35,7 @@ test("speech omits speaker labels while preserving dialogue, names within lines 
  for (const name of ["You","Gary","Milo Wrongturn","Quartermaster Kevin","The Witness","Echo"]) {
   assert.equal(spokenOutcome([`${name}: “Ask Gary: is the gate open?”`]),"Ask Gary: is the gate open?");
  }
- assert.equal(spokenOutcome(["It worked.",lines[0],lines[1],"Brass bell → your satchel."]),"It worked. Gary, are you hungry? Yes. Very hungry. Brass bell is now in your satchel.");
+ assert.equal(spokenOutcome(["It worked.",lines[0],lines[1],"Brass bell → your satchel."]),"Gary, are you hungry? Yes. Very hungry. Brass bell is now in your satchel.");
 });
 test("a shortened reply retains the actual rescue without moving later dialogue ahead of earlier dialogue",()=>{
  const text=spokenOutcome(["It worked.","You promise Gary: "+"A long promise. ".repeat(30),'Gary: “Agreed.”',"Milo is free.",'Milo: “Thank you!”']);

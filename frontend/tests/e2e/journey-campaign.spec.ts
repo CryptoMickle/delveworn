@@ -151,12 +151,15 @@ test('new source knowledge pauses queued ideas until an explicit resume uses the
   await closePanel(page); release(); await finishAction(page);
   await openQueue(page);
   await expect(page.getByLabel('Queue status')).toContainText('Paused');
-  await expect(area).toContainText('dated record about Thud');
+  await expect(area).toContainText('dated record describes a lever clasp');
+  await expect(area).toContainText('different equipment');
   expect(bodies).toHaveLength(1); expect((await current(page)).turn).toBe(before.turn);
   await closePanel(page);
   await page.getByLabel('Queue status').getByRole('button', { name: 'Resume queue', exact: true }).click();
   await expect.poll(() => bodies.length).toBe(2); await finishAction(page);
-  expect(restoreSave(bodies[1].save)!.campaign!.knowledge.some(fact => fact.fact === 'thud-record')).toBe(true);
+  const resumedKnowledge = restoreSave(bodies[1].save)!.campaign!.knowledge;
+  expect(resumedKnowledge.some(fact => fact.fact === 'thud-record')).toBe(true);
+  expect(resumedKnowledge.some(fact => fact.fact === 'thud-clasp')).toBe(true);
   expect((await current(page)).turn).toBe(before.turn + 1); await protectedSaves(page);
 });
 

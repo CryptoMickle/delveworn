@@ -7,7 +7,7 @@ import { campaignDecisionPause } from '../app/living-dungeon/journey/campaign-fe
 import { visibleOutcome } from '../app/living-dungeon/journey/outcome-summary';
 import { stageRoomTurn } from '../app/living-dungeon/journey/interaction-staging';
 import { campaignStoryContext } from '../app/living-dungeon/journey/campaign-story';
-import { loan, rescue, wait } from './fixtures/journey';
+import { effect as e, proposal as p, loan, rescue, wait } from './fixtures/journey';
 
 const fresh = () => restoreSave(newCampaignSave())!;
 test('a new personal account pauses queued intentions, ordinary chatter and replay do not', () => {
@@ -49,4 +49,16 @@ test('campaign AI scene context offers optional current help without undiscovere
  assert.ok(context.situation);assert.deepEqual(context.knownAccounts,[]);
  assert.doesNotMatch(JSON.stringify(context),/shift 18|maintenance plan shows|I told Thud/);
  assert.equal(campaignStoryContext(restoreSave(newOpeningSave())!),undefined);
+});
+
+
+test('reading a new maintenance note pauses existing intentions even after a historical record read', () => {
+ const start=fresh();start.room=2;
+ const legacy=p([e({kind:'read',target:CAMPAIGN_RECORD,place:'player'})]);
+ const before=resolve(start,legacy,0).world;
+ const action=campaignReadProposal(before,CAMPAIGN_RECORD)!;
+ const result=resolve(before,action,0);
+ assert.match(campaignDecisionPause(before,result)!,/lever clasp.*different equipment/);
+ assert.equal(result.world.turn,before.turn);
+ assert.equal(campaignDecisionPause(result.world,resolve(result.world,action,0)),null);
 });

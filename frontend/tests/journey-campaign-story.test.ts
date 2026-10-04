@@ -155,7 +155,7 @@ test('source discovery is a committed free reaction and never speaks through an 
   const action = campaignReadProposal(before, CAMPAIGN_RECORD)!;
   const result = resolve(before, action, 0), reaction = campaignReaction(before, result)!;
   assert.equal(result.world.turn, before.turn);
-  assert.equal(reaction.id, 'thud-record-read');
+  assert.equal(reaction.id, 'thud-clasp-read');
   assert.equal(reaction.speaker, undefined);
   assert.match(reaction.text, /dated shift 18/);
   assert.match(reaction.text, /not a report of his condition now/);

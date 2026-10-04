@@ -7,7 +7,7 @@ import { liftReady, worksPowered } from './deep-rules';
 import { escapeRoutesOpen, sealAuthority } from './heart-rules';
 import { campaignEventText } from './campaign-story';
 
-export type CampaignFact = 'milo-promise' | 'thud-record' | 'lift-plan';
+export type CampaignFact = 'milo-promise' | 'thud-record' | 'thud-clasp' | 'lift-plan';
 export type CampaignKnowledge = { fact: CampaignFact; source: string; turn: number; room: number; text: string };
 export type CampaignEvent = { id: string; turn: number; room: number; speaker?: string; text: string };
 export type CampaignState = { version: 1; knowledge: CampaignKnowledge[]; events: CampaignEvent[] };
@@ -17,6 +17,10 @@ const documents = {
   [CAMPAIGN_RECORD]: { fact: 'thud-record' as const, label: 'Read record', text: 'Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now.' },
   [CAMPAIGN_PLAN]: { fact: 'lift-plan' as const, label: 'Read plan', text: 'The maintenance plan shows the Heart escape manifold connected to emergency exits from the Flooded Works, Beast Pens, Broken Foundry and Overseer’s Office. Opening it provides routes; it does not release restraints or move anyone. The governor is a separate control.' },
 };
+// Explicitly version this exposure in the saved effect. Historical empty-name
+// reads keep their exact original knowledge and journal when replayed.
+export const CAMPAIGN_CUSTODY_NOTE = 'custody-note';
+const custodyNote = 'A maintenance note on the same record, dated shift 18: Thud’s pen restraint was a lever clasp, not a key lock. The pen clerk wrote that a sturdy metal tool or working lever could release it. That gives you something to prepare; it is not a report of his condition now.';
 const source = (id: string) => documents[id as keyof typeof documents];
 const local = (w: World, id: string) => w.things.find(t => t.id === id && (t.room === w.room || t.room === 'party'));
 const known = (w: World, fact: CampaignFact) => !!w.campaign?.knowledge.some(k => k.fact === fact);
@@ -43,20 +47,26 @@ export function campaignReadable(w: World, id: string): boolean {
 
 export function campaignReadProposal(w: World, target: string): Proposal | null {
   const doc = source(target);
-  if (!doc || !campaignReadable(w, target) || known(w, doc.fact)) return null;
-  return { status: 'ready', garyDecision: 'none', agreements: [], risk: 'safe', understanding: doc.label + '.', assumption: 'Read the actual source here without advancing time.', reason: 'Only the source’s recorded information becomes known.', effects: [{ kind: 'read', target, tag: 'quiet', enabled: false, place: 'player', materials: [], name: '', traits: [], text: '' }] };
+  const noteUnread = target === CAMPAIGN_RECORD && !known(w, 'thud-clasp');
+  if (!doc || !campaignReadable(w, target) || known(w, doc.fact) && !noteUnread) return null;
+  return { status: 'ready', garyDecision: 'none', agreements: [], risk: 'safe', understanding: known(w, doc.fact) ? 'Read the maintenance note.' : doc.label + '.', assumption: 'Read the actual source here without advancing time.', reason: 'Only the source’s recorded information becomes known.', effects: [{ kind: 'read', target, tag: 'quiet', enabled: false, place: 'player', materials: [], name: target === CAMPAIGN_RECORD ? CAMPAIGN_CUSTODY_NOTE : '', traits: [], text: '' }] };
 }
 
 export function applyCampaignRead(w: World, e: Effect, p: Proposal, changes: string[]): boolean {
   if (e.kind !== 'read') return false;
-  if (p.risk !== 'safe' || p.garyDecision !== 'none' || p.agreements.length || p.effects.length !== 1 || e.materials.length || e.traits.length || e.name || e.text || e.enabled || e.tag !== 'quiet' || e.place !== 'player') throw new Error('Read one actual campaign source as a separate, safe inspection. Reading makes no agreement and spends no turn.');
+  const readsNote = e.target === CAMPAIGN_RECORD && e.name === CAMPAIGN_CUSTODY_NOTE;
+  if (p.risk !== 'safe' || p.garyDecision !== 'none' || p.agreements.length || p.effects.length !== 1 || e.materials.length || e.traits.length || e.name && !readsNote || e.text || e.enabled || e.tag !== 'quiet' || e.place !== 'player') throw new Error('Read one actual campaign source as a separate, safe inspection. Reading makes no agreement and spends no turn.');
   if (!campaignReadable(w, e.target)) throw new Error('That campaign source is not here, readable and intact. Reading cannot reveal a remote or destroyed record.');
   const doc = source(e.target)!;
   if (!known(w, doc.fact)) {
     w.campaign!.knowledge.push({ fact: doc.fact, source: e.target, turn: w.turn, room: w.room, text: doc.text });
     w.campaign!.events.push({ id: doc.fact === 'thud-record' ? 'thud-record-read' : 'lift-plan-read', turn: w.turn, room: w.room, text: doc.text });
   }
-  changes.push(doc.text);
+  if (readsNote && !known(w, 'thud-clasp')) {
+    w.campaign!.knowledge.push({ fact: 'thud-clasp', source: e.target, turn: w.turn, room: w.room, text: custodyNote });
+    w.campaign!.events.push({ id: 'thud-clasp-read', turn: w.turn, room: w.room, text: custodyNote });
+  }
+  changes.push(doc.text + (readsNote ? ' ' + custodyNote : ''));
   return true;
 }
 
@@ -101,7 +111,34 @@ export function campaignContext(w: World) {
   return {
     version: 1,
     known: w.campaign.knowledge,
-    sources: Object.keys(documents).filter(id => !!local(w, id)).map(id => ({ id, readable: campaignReadable(w, id), alreadyRead: known(w, source(id)!.fact) })),
-    boundary: 'Campaign knowledge comes only from these recorded exposures. A source title, room visit, claim or wish does not prove its contents. To read an available source, use risk:safe, garyDecision:none, agreements:[] and exactly one effect with kind:read, target:the exact available source id, tag:quiet, enabled:false, place:player, materials:[], name:"", traits:[], text:"". Reading spends no time and cannot accompany any other effect. Dated records are not remote live observations. Unknown sources and absent people provide no speech or knowledge.' + (known(w, 'milo-promise') ? ' Milo’s own promise creates no player debt.' : ''),
+    sources: Object.keys(documents).filter(id => !!local(w, id)).map(id => ({ id, readable: campaignReadable(w, id), alreadyRead: known(w, source(id)!.fact) && (id !== CAMPAIGN_RECORD || known(w, 'thud-clasp')), readName: id === CAMPAIGN_RECORD ? CAMPAIGN_CUSTODY_NOTE : '' })),
+    conversations: campaignConversationContext(w),
+    boundary: 'Campaign knowledge comes only from these recorded exposures. A source title, room visit, claim or wish does not prove its contents. To read an available source, use risk:safe, garyDecision:none, agreements:[] and exactly one effect with kind:read, target:the exact available source id, tag:quiet, enabled:false, place:player, materials:[], name:the source readName, traits:[], text:"". Reading spends no time and cannot accompany any other effect. Dated records are not remote live observations. Unknown sources and absent people provide no speech or knowledge.' + (known(w, 'milo-promise') ? ' Milo’s own promise creates no player debt.' : ''),
   };
 }
+
+/** Authored local motives, not new requirements or knowledge of remote deeds. */
+export function campaignConversationContext(w: World) {
+  if (!w.campaign) return undefined;
+  const present = (id: string) => speaks(w, id);
+  return {
+    ...(present('gary') ? { gary: {
+      motive: 'Gary wants his key accounted for and a quiet post. Keeping Milo imprisoned is not a personal cause: a negotiated release lets him treat the departure as something he allowed, rather than a prisoner slipping away.',
+      authority: 'He can choose to negotiate release and passage. A return-key deal matters because he still needs the key for his post; it is not proof that escape is impossible. Other offers or approaches remain possible.',
+      inspector: 'The inspector role is an unverified bluff. Respond to the claimed inspection itself: Gary may question it, resist it or be persuaded. Never invent credentials, an inspection rule or a required password. A request for Gary to keep the key and open the chain is not a request to borrow it.',
+      permission: w.garyPermission ? 'Gary has already granted release and passage under the actual agreement. Do not demand it again.' : 'Gary has not yet granted release or passage. Explain his specific concern in this exchange; do not imply that returning the key prevents departure.',
+    } } : {}),
+    ...(present('witness') ? { witness: {
+      motive: 'Miss Morgue keeps an accurate record and decides whether she is willing to let strangers pass her post. She can negotiate that choice here; she does not need an invented permit or remote authorisation.',
+      evidence: 'She can record a claim as a claim, but cannot certify repairs or kindness elsewhere as something she witnessed. A gift to Milo is evidence of that gift, not proof of every claim or an automatic pass.',
+      judgment: 'Her concern is what she can stand behind if she chooses to let this party through. Connect her answer to the actual offer, observed conduct, uncertainty or a promise the player really offered. No particular item, exact wording or compulsory task is the price of passage.',
+      permission: local(w, 'witness')!.tags.includes('friendly') ? 'She is already cooperating. Do not revoke that cooperation merely to restart bargaining.' : 'She has not agreed to cooperate. If she refuses, name what she doubts or will not endorse; duty alone does not explain the refusal.',
+    } } : {}),
+  };
+}
+
+export const CAMPAIGN_CONVERSATION_INSTRUCTIONS = `
+For this campaign, world.campaignRules.conversations gives the present characters' local motives and discretion. Make an NPC's acceptance or refusal intelligible in their own short reply. A refusal should identify the relevant concern, uncertainty or boundary in this offer, so a different idea is possible. Do not merely repeat duty, still guarding, no, or the closed gate. Do not turn the explanation into a new mechanical requirement, fixed price, mandatory task or exact phrase. An ordinary refusal is allowed; not every gift or claim deserves passage.
+Gary must explicitly react when the player adopts Milo's inspector bluff: that claim is neither established authority nor a request to borrow the key. Preserve the requested actor and goal. If the requested service cannot happen, say what Gary is refusing or questioning; do not silently replace it with a key loan or invent him physically unlocking the chain. When proposing a return-key agreement, make clear why his recoverable key matters and that release/passage are part of the bargain; do not first claim the bargain prevents all escape. Never add a promise the player did not offer or accept.
+Miss Morgue distinguishes witnessed actions from claimed history. She can acknowledge a claim without certifying it. If she rejects a request to pass, give her specific reservation about this party or offer, not a demand to prove every off-room event. Willingness can change after a credible new approach, evidence or agreement; food given to Milo alone need not change it. If persuaded, include the real cooperation and gate effects permitted by the current rules; if she refuses, leave them unchanged. Successful delivery of food does not establish that persuasion succeeded.
+`;

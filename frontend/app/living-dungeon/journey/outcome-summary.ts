@@ -2,12 +2,20 @@ import {type World} from "./engine";
 import {roomDefinition} from "./rooms";
 import {spokenOutcome} from "./voice-copy";
 import {finalOutcomeFacts} from "./outcome-facts";
+import {isOutcomeDialogue, isOutcomeHeader, isOutcomeReply, urgentOutcome} from "./outcome-lines";
 
 /** The small visual receipt starts with the final consequence. Speech and the
  * full journal retain their chronological exchanges. Only committed lines count. */
 export function visibleOutcome(world:World, changes:string[]):string {
-  const receipt = coreVisibleOutcome(world, changes);
-  if (!world.campaign || world.won || changes.some(line => /^(You fall\.|Milo has fallen\.|The remaining plan stops:)|health|hits back|Promise broken|withdraws/i.test(line))) return receipt;
+  const urgent = changes.some(urgentOutcome);
+  const replies = changes.filter(isOutcomeReply);
+  const hasAction = changes.some(line => !isOutcomeHeader(line) && !isOutcomeDialogue(line));
+  // A physical success does not cancel an NPC's answer. Keep that answer next
+  // to the committed facts, including when a campaign reaction follows it.
+  const mixed = hasAction && replies.length > 0 && !urgent && !world.won;
+  const facts = mixed ? changes.filter(line => !isOutcomeDialogue(line)) : changes;
+  const receipt = [coreVisibleOutcome(world, facts), ...(mixed ? replies : [])].join(" ");
+  if (!world.campaign || world.won || urgent) return receipt;
   const reaction = world.campaign.events.findLast(event => !!event.speaker && event.turn === world.turn && changes.includes(event.text));
   if (!reaction || receipt.includes(reaction.text)) return receipt;
   const person = world.things.find(thing => thing.id === reaction.speaker);
@@ -50,8 +58,9 @@ function coreVisibleOutcome(world:World, changes:string[]):string {
   // A later gate event supersedes an earlier opening/closing in the same plan.
   if(gate && !facts.some(line=>/Report |Echo received|no longer bound|Milo is free|→ |yours to keep|releases you/i.test(line)))return gate.text;
   if(!facts.length && dialogue.length) {
-    const answer=dialogue.at(-1)!;
-    return answer.startsWith("Tilly: “") ? spokenOutcome([answer]) : answer;
+    // Even without a physical effect, a second speaker's thanks must not
+    // replace the first speaker's refusal or condition.
+    return dialogue.map(answer => answer.startsWith("Tilly: “") ? spokenOutcome([answer]) : answer).join(" ");
   }
   return spokenOutcome(changes.filter(line=>!line.startsWith("You: “") && !/^(It worked\.|You talked\.)$/.test(line)),world) || "Action completed.";
 }

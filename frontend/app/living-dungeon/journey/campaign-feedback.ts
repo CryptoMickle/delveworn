@@ -8,6 +8,7 @@ export function campaignDecisionPause(before: World, result: Resolution): string
   if (!before.campaign || !after.campaign || after.won || journeyLost(after)) return null;
   const learned = after.campaign.knowledge.filter(fact => !before.campaign!.knowledge.some(old => old.fact === fact.fact));
   if (learned.some(fact => fact.fact === 'milo-promise')) return 'Milo told you why he was looking for a way out. Check your next idea, or resume the queue.';
+  if (learned.some(fact => fact.fact === 'thud-clasp')) return 'The dated record describes a lever clasp. Check whether you want different equipment before continuing.';
   if (learned.some(fact => fact.fact === 'thud-record')) return 'You read a dated record about Thud. Choose whether it changes your next idea.';
   if (learned.some(fact => fact.fact === 'lift-plan')) return 'The plan shows another possibility below. You can still choose to go home.';
   if (after.room === 1 && !kevinThankYouOffer(before) && kevinThankYouOffer(after)) return 'Kevin has offered a thank-you. Hearing an offer does not accept it; check your next idea.';

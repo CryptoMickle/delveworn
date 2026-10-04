@@ -40,6 +40,17 @@ export function canMiloHold(w: World, item: Thing, target: string = roomDefiniti
     && freeItem(w,item) && (item.place === "player" || permission(w,item)) && item.tags.some(t => t === "flexible" || t === "wooden")
     && !(activeHold(w) && w.helper!.item === item.id && w.helper!.target === target);
 }
+/** Context buttons recommend obvious supports, rather than treating every
+ * flexible object (including an archive sheet) as a rope. This is deliberately
+ * narrower than engine legality: players may still propose unusual uses, and
+ * existing saved holding tasks retain their original rules. */
+export function suggestMiloHold(w: World, item: Thing, target: string = roomDefinition(w.room).door): boolean {
+  if (!canMiloHold(w, item, target)) return false;
+  return item.tags.includes("wooden")
+    || item.tags.includes("flexible") && !item.tags.includes("cloth")
+    || item.id === "pens-harness"
+    || !!w.living?.functions[item.id]?.includes("brace");
+}
 /** Holding is an ongoing physical relationship, not an open tag or a permanent
  * brace. Asking while the door is closed readies Milo without opening it. */
 function invalidHold(w: World): string | null {

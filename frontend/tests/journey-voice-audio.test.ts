@@ -26,12 +26,12 @@ test("clarifications ask for missing details without a turn-cost confirmation", 
  const p = proposal([], {status:"clarify", understanding:"Use something to help Milo.", reason:"Which object do you want to use?"});
  const clarification=spokenClarification(initialWorld("voice-test"),p);
  assert.match(clarification,/Which object/);assert.doesNotMatch(clarification,/Shall we try|one turn|It worked/);
- assert.equal(spokenOutcome(["It worked.","Milo is free."]),"It worked. Milo is free.");
+ assert.equal(spokenOutcome(["It worked.","Milo is free."]),"Milo is free.");
 });
 
 
 test("outcomes are spoken naturally and never conceal a lost journey", () => {
- assert.equal(spokenOutcome(["It worked.", "Brass bell → your satchel."]), "It worked. Brass bell is now in your satchel.");
+ assert.equal(spokenOutcome(["It worked.", "Brass bell → your satchel."]), "Brass bell is now in your satchel.");
  assert.match(spokenOutcome(["It worked.", "You hit Gary for 5 damage. Health: 12 → 7/12."]), /Health is now 7 out of 12/);
  assert.equal(spokenOutcome(["It worked.", "You hit Gary.", "You fall. This journey is over."]), "You fall. This journey is over.");
  assert.match(spokenOutcome(["It worked.", "The cloak covers the torch. " + "The flame goes out. ".repeat(20)]), /cloak covers/);
