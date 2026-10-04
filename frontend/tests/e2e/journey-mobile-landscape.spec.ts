@@ -79,7 +79,9 @@ for (const installed of [false, true]) for (const [width, height] of [[667, 375]
     const rect = (await painting(page).boundingBox())!;
     const toolbar = (await room(page).locator(':scope > header').boundingBox())!;
     const sceneHeader = (await page.locator('[data-room-canvas] > div').first().boundingBox())!;
-    const availableWidth = width - safe.left - safe.right - toolbar.width;
+    // Desktop browser scrollbar gutters can reduce the actual grid width.
+    // Measure the room column up to the rail instead of assuming innerWidth.
+    const availableWidth = toolbar.x - safe.left;
     const availableHeight = height - safe.top - safe.bottom - sceneHeader.height;
     const maximumHeight = Math.min(availableWidth / 1.5, availableHeight);
     await info.attach('layout-metrics', { body: JSON.stringify({ viewport: page.viewportSize(), installed, safe, painting: rect, toolbar, sceneHeader, maximumHeight, occupancy: rect.height / maximumHeight }), contentType: 'application/json' });

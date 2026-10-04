@@ -1,0 +1,194 @@
+
+Running 2 tests using 1 worker
+
+(node:32600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 667x375 uses the available room area and keeps actions visible (1.7s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible (1.3s)
+
+  2 passed (3.9s)
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.19.0/bin/node",
+      "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "tests/manual/public-playwright.config.ts",
+      "tests/e2e/journey-mobile-landscape.spec.ts",
+      "--project=desktop-chromium",
+      "--grep",
+      "landscape 667x375",
+      "--output=/tmp/living-room-fill-public-gutter",
+      "--reporter=list,json"
+    ],
+    "configFile": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/manual/public-playwright.config.ts",
+    "rootDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/living-room-fill-public-gutter",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chromium",
+        "name": "desktop-chromium",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/tmp/living-room-fill-public-gutter",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "small-iphone-webkit",
+        "name": "small-iphone-webkit",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "journey-mobile-landscape.spec.ts",
+      "file": "journey-mobile-landscape.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "browser landscape 667x375 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:34:59.808Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6NjY3LCJoZWlnaHQiOjM3NX0sImluc3RhbGxlZCI6ZmFsc2UsInNhZmUiOnsibGVmdCI6MCwicmlnaHQiOjAsInRvcCI6MCwiYm90dG9tIjowfSwicGFpbnRpbmciOnsieCI6MSwieSI6NDguNDUzMTI1LCJ3aWR0aCI6NDYyLCJoZWlnaHQiOjMwOH0sInRvb2xiYXIiOnsieCI6NDY0LCJ5IjowLCJ3aWR0aCI6MTg4LCJoZWlnaHQiOjQ1fSwic2NlbmVIZWFkZXIiOnsieCI6MSwieSI6MTguNTMxMjUsIndpZHRoIjo0NjIsImhlaWdodCI6MjkuOTIxODc1fSwibWF4aW11bUhlaWdodCI6MzA5LjMzMzMzMzMzMzMzMzMsIm9jY3VwYW5jeSI6MC45OTU2ODk2NTUxNzI0MTM4fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-d0d18a59eec36adba9cb",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 667x375 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1305,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:35:01.793Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6NjY3LCJoZWlnaHQiOjM3NX0sImluc3RhbGxlZCI6dHJ1ZSwic2FmZSI6eyJsZWZ0Ijo0NCwicmlnaHQiOjQ0LCJ0b3AiOjAsImJvdHRvbSI6MjF9LCJwYWludGluZyI6eyJ4Ijo0NSwieSI6NjcuMjk2ODc1LCJ3aWR0aCI6Mzc0LCJoZWlnaHQiOjI0OS4zMjgxMjV9LCJ0b29sYmFyIjp7IngiOjQyMCwieSI6MCwid2lkdGgiOjE4OCwiaGVpZ2h0Ijo0NX0sInNjZW5lSGVhZGVyIjp7IngiOjQ1LCJ5IjozNy4zNzUsIndpZHRoIjozNzQsImhlaWdodCI6MjkuOTIxODc1fSwibWF4aW11bUhlaWdodCI6MjUwLjY2NjY2NjY2NjY2NjY2LCJvY2N1cGFuY3kiOjAuOTk0NjYwMDczMTM4Mjk4fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-e8fcc92577e84a7d0867",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-04T22:34:59.259Z",
+    "duration": 3881.4030000000002,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

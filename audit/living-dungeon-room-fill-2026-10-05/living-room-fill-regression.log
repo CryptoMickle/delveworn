@@ -1,0 +1,25 @@
+
+Running 16 tests using 1 worker
+
+(node:31269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:32:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.2s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:32:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (834ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:43:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (911ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:43:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (879ms)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:55:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (727ms)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (1.9s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:53:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (2.6s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:76:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (2.9s)
+(node:31345) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:32:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.6s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:32:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (1.2s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:43:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (1.3s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:43:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (1.3s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:55:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (1.2s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.2s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:53:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (2.9s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:76:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (3.6s)
+
+  16 passed (28.9s)

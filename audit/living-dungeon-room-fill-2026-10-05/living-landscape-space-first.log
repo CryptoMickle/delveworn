@@ -1,0 +1,1235 @@
+
+Running 24 tests using 1 worker
+
+(node:30602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 667x375 uses the available room area and keeps actions visible (2.0s)
+  ✓   2 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x390 uses the available room area and keeps actions visible (1.8s)
+  ✓   3 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x320 uses the available room area and keeps actions visible (1.6s)
+  ✓   4 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 1280x591 uses the available room area and keeps actions visible (2.8s)
+  ✘   5 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible (1.2s)
+(node:30705) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x390 uses the available room area and keeps actions visible (1.9s)
+  ✓   7 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x320 uses the available room area and keeps actions visible (1.7s)
+  ✓   8 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 1280x591 uses the available room area and keeps actions visible (2.8s)
+  ✓   9 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:135:5 › rotating the room and its panels retains the unsent idea and every saved world (2.1s)
+  ✓  10 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:164:5 › short landscape keeps introduction navigation and enlarged-text panels reachable (1.7s)
+  ✓  11 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:198:5 › a short landscape action leaves playback controls and its result reachable (1.5s)
+  ✓  12 [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:225:5 › a simulated mobile keyboard keeps the writing panel inside the visual viewport without losing the draft (1.2s)
+(node:30732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 667x375 uses the available room area and keeps actions visible (2.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x390 uses the available room area and keeps actions visible (2.0s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x320 uses the available room area and keeps actions visible (1.8s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 1280x591 uses the available room area and keeps actions visible (2.4s)
+  ✘  17 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible (1.5s)
+(node:30781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x390 uses the available room area and keeps actions visible (2.2s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x320 uses the available room area and keeps actions visible (1.9s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 1280x591 uses the available room area and keeps actions visible (2.3s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:135:5 › rotating the room and its panels retains the unsent idea and every saved world (2.3s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:164:5 › short landscape keeps introduction navigation and enlarged-text panels reachable (2.0s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:198:5 › a short landscape action leaves playback controls and its result reachable (1.8s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:225:5 › a simulated mobile keyboard keeps the writing panel inside the visual viewport without losing the draft (1.5s)
+
+
+  1) [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 51.921875
+    Received:    62.296875
+
+      89 |     expect(rect.height / maximumHeight, 'use at least 90% of the naturally fitting room height').toBeGreaterThanOrEqual(.9);
+      90 |     expect(rect.width / rect.height, 'retain the complete natural room instead of cropping or stretching it').toBeCloseTo(1.5, 2);
+    > 91 |     expect(rect.y).toBeLessThanOrEqual(safe.top + sceneHeader.height + 22);
+         |                    ^
+      92 |     expect(rect.x).toBeGreaterThanOrEqual(safe.left - 1);
+      93 |     expect(rect.y + rect.height).toBeLessThanOrEqual(height - safe.bottom + 1);
+      94 |     expect(rect.x + rect.width).toBeLessThanOrEqual(toolbar.x + 1);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:91:20
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-android-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-android-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-android-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-android-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 51.890625
+    Received:    62.28125
+
+      89 |     expect(rect.height / maximumHeight, 'use at least 90% of the naturally fitting room height').toBeGreaterThanOrEqual(.9);
+      90 |     expect(rect.width / rect.height, 'retain the complete natural room instead of cropping or stretching it').toBeCloseTo(1.5, 2);
+    > 91 |     expect(rect.y).toBeLessThanOrEqual(safe.top + sceneHeader.height + 22);
+         |                    ^
+      92 |     expect(rect.x).toBeGreaterThanOrEqual(safe.left - 1);
+      93 |     expect(rect.y + rect.height).toBeLessThanOrEqual(height - safe.bottom + 1);
+      94 |     expect(rect.x + rect.width).toBeLessThanOrEqual(toolbar.x + 1);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:91:20
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-small-iphone-webkit/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [android-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible 
+    [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible 
+  22 passed (50.0s)
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.19.0/bin/node",
+      "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/node_modules/.bin/playwright",
+      "test",
+      "tests/e2e/journey-mobile-landscape.spec.ts",
+      "--project=small-iphone-webkit",
+      "--project=android-chromium",
+      "--output=/tmp/living-landscape-space-first",
+      "--reporter=list,json"
+    ],
+    "configFile": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/playwright.config.ts",
+    "rootDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/living-landscape-space-first",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chromium",
+        "name": "desktop-chromium",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/tmp/living-landscape-space-first",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "android-chromium",
+        "name": "android-chromium",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/tmp/living-landscape-space-first",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "small-iphone-webkit",
+        "name": "small-iphone-webkit",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/tmp/living-landscape-space-first",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone-11-pro-webkit",
+        "name": "iphone-11-pro-webkit",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:descent|weekly-grid|experience|living-dungeon)\\.spec\\.ts/"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --hostname 127.0.0.1 --port 3100",
+      "url": "http://127.0.0.1:3100",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "NEXT_PUBLIC_DEPLOYMENT": "somniaShannon",
+        "NEXT_PUBLIC_SOMNIA_SHANNON_DUNGEON_ADDRESS": "0x07c5D071132ae95C3708031790b3feC740F4c292",
+        "NEXT_PUBLIC_SOMNIA_SESSION_KEYS_ENABLED": "false"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "journey-mobile-landscape.spec.ts",
+      "file": "journey-mobile-landscape.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "browser landscape 667x375 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1991,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:25.718Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6NjY3LCJoZWlnaHQiOjM3NX0sImluc3RhbGxlZCI6ZmFsc2UsInNhZmUiOnsibGVmdCI6MCwicmlnaHQiOjAsInRvcCI6MCwiYm90dG9tIjowfSwicGFpbnRpbmciOnsieCI6MSwieSI6NDMuNDUzMTI1LCJ3aWR0aCI6NDc3LCJoZWlnaHQiOjMxOH0sInRvb2xiYXIiOnsieCI6NDc5LCJ5IjowLCJ3aWR0aCI6MTg4LCJoZWlnaHQiOjQ1fSwic2NlbmVIZWFkZXIiOnsieCI6MSwieSI6MTMuNTMxMjUsIndpZHRoIjo0NzcsImhlaWdodCI6MjkuOTIxODc1fSwibWF4aW11bUhlaWdodCI6MzE5LjMzMzMzMzMzMzMzMzMsIm9jY3VwYW5jeSI6MC45OTU4MjQ2MzQ2NTU1MzI0fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-0680d8621de5ac5ce531",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "browser landscape 844x390 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1801,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:28.021Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6ODQ0LCJoZWlnaHQiOjM5MH0sImluc3RhbGxlZCI6ZmFsc2UsInNhZmUiOnsibGVmdCI6MCwicmlnaHQiOjAsInRvcCI6MCwiYm90dG9tIjowfSwicGFpbnRpbmciOnsieCI6NDQuNzE4NzUsInkiOjMxLjU5Mzc1LCJ3aWR0aCI6NTM1LjEwOTM3NSwiaGVpZ2h0IjozNTYuNzM0Mzc1fSwidG9vbGJhciI6eyJ4Ijo2MjQuNTYyNSwieSI6MCwid2lkdGgiOjIxOS40Mzc1LCJoZWlnaHQiOjQ1fSwic2NlbmVIZWFkZXIiOnsieCI6NDQuNzE4NzUsInkiOjEuNjcxODc1LCJ3aWR0aCI6NTM1LjEwOTM3NSwiaGVpZ2h0IjoyOS45MjE4NzV9LCJtYXhpbXVtSGVpZ2h0IjozNjAuMDc4MTI1LCJvY2N1cGFuY3kiOjAuOTkwNzEzODIwNzg1NDE5OH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-69786169cca742d1f4ea",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "browser landscape 844x320 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1581,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:29.827Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6ODQ0LCJoZWlnaHQiOjMyMH0sImluc3RhbGxlZCI6ZmFsc2UsInNhZmUiOnsibGVmdCI6MCwicmlnaHQiOjAsInRvcCI6MCwiYm90dG9tIjowfSwicGFpbnRpbmciOnsieCI6OTcuMjE4NzUsInkiOjMxLjU5Mzc1LCJ3aWR0aCI6NDMwLjEwOTM3NSwiaGVpZ2h0IjoyODYuNzM0Mzc1fSwidG9vbGJhciI6eyJ4Ijo2MjQuNTYyNSwieSI6MCwid2lkdGgiOjIxOS40Mzc1LCJoZWlnaHQiOjQ1fSwic2NlbmVIZWFkZXIiOnsieCI6OTcuMjE4NzUsInkiOjEuNjcxODc1LCJ3aWR0aCI6NDMwLjEwOTM3NSwiaGVpZ2h0IjoyOS45MjE4NzV9LCJtYXhpbXVtSGVpZ2h0IjoyOTAuMDc4MTI1LCJvY2N1cGFuY3kiOjAuOTg4NDcyOTMyOTM4MzI0OH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-48775b4ea2317a887ba3",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "browser landscape 1280x591 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2849,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:31.413Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6MTI4MCwiaGVpZ2h0Ijo1OTF9LCJpbnN0YWxsZWQiOmZhbHNlLCJzYWZlIjp7ImxlZnQiOjAsInJpZ2h0IjowLCJ0b3AiOjAsImJvdHRvbSI6MH0sInBhaW50aW5nIjp7IngiOjcwLjY4NzUsInkiOjMwLjkyMTg3NSwid2lkdGgiOjgzOC42MDkzNzUsImhlaWdodCI6NTU5LjA2MjV9LCJ0b29sYmFyIjp7IngiOjk4MCwieSI6MCwid2lkdGgiOjMwMCwiaGVpZ2h0Ijo0NX0sInNjZW5lSGVhZGVyIjp7IngiOjcwLjY4NzUsInkiOjEsIndpZHRoIjo4MzguNjA5Mzc1LCJoZWlnaHQiOjI5LjkyMTg3NX0sIm1heGltdW1IZWlnaHQiOjU2MS4wNzgxMjUsIm9jY3VwYW5jeSI6MC45OTY0MDc1ODU4NDE5ODk1fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-a97f13cd0d4ec3f468f3",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 667x375 uses the available room area and keeps actions visible",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1228,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m51.921875\u001b[39m\nReceived:    \u001b[31m62.296875\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m51.921875\u001b[39m\nReceived:    \u001b[31m62.296875\u001b[39m\n    at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:91:20",
+                    "location": {
+                      "file": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts",
+                      "column": 20,
+                      "line": 91
+                    },
+                    "snippet": "  89 |     expect(rect.height / maximumHeight, 'use at least 90% of the naturally fitting room height').toBeGreaterThanOrEqual(.9);\n  90 |     expect(rect.width / rect.height, 'retain the complete natural room instead of cropping or stretching it').toBeCloseTo(1.5, 2);\n> 91 |     expect(rect.y).toBeLessThanOrEqual(safe.top + sceneHeader.height + 22);\n     |                    ^\n  92 |     expect(rect.x).toBeGreaterThanOrEqual(safe.left - 1);\n  93 |     expect(rect.y + rect.height).toBeLessThanOrEqual(height - safe.bottom + 1);\n  94 |     expect(rect.x + rect.width).toBeLessThanOrEqual(toolbar.x + 1);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts",
+                        "column": 20,
+                        "line": 91
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m51.921875\u001b[39m\nReceived:    \u001b[31m62.296875\u001b[39m\n\n  89 |     expect(rect.height / maximumHeight, 'use at least 90% of the naturally fitting room height').toBeGreaterThanOrEqual(.9);\n  90 |     expect(rect.width / rect.height, 'retain the complete natural room instead of cropping or stretching it').toBeCloseTo(1.5, 2);\n> 91 |     expect(rect.y).toBeLessThanOrEqual(safe.top + sceneHeader.height + 22);\n     |                    ^\n  92 |     expect(rect.x).toBeGreaterThanOrEqual(safe.left - 1);\n  93 |     expect(rect.y + rect.height).toBeLessThanOrEqual(height - safe.bottom + 1);\n  94 |     expect(rect.x + rect.width).toBeLessThanOrEqual(toolbar.x + 1);\n    at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:91:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:34.269Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6NjY3LCJoZWlnaHQiOjM3NX0sImluc3RhbGxlZCI6dHJ1ZSwic2FmZSI6eyJsZWZ0Ijo0NCwicmlnaHQiOjQ0LCJ0b3AiOjAsImJvdHRvbSI6MjF9LCJwYWludGluZyI6eyJ4Ijo0NSwieSI6NjIuMjk2ODc1LCJ3aWR0aCI6Mzg5LCJoZWlnaHQiOjI1OS4zMjgxMjV9LCJ0b29sYmFyIjp7IngiOjQzNSwieSI6MCwid2lkdGgiOjE4OCwiaGVpZ2h0Ijo0NX0sInNjZW5lSGVhZGVyIjp7IngiOjQ1LCJ5IjozMi4zNzUsIndpZHRoIjozODksImhlaWdodCI6MjkuOTIxODc1fSwibWF4aW11bUhlaWdodCI6MjYwLjY2NjY2NjY2NjY2NjcsIm9jY3VwYW5jeSI6MC45OTQ4NjQ5Mjk2Njc1MTkyfQ=="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-android-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-android-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-android-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts",
+                    "column": 20,
+                    "line": 91
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-946b14c8cf595518140f",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 844x390 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1871,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:36.218Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6ODQ0LCJoZWlnaHQiOjM5MH0sImluc3RhbGxlZCI6dHJ1ZSwic2FmZSI6eyJsZWZ0Ijo0NCwicmlnaHQiOjQ0LCJ0b3AiOjAsImJvdHRvbSI6MjF9LCJwYWludGluZyI6eyJ4Ijo2MC40Njg3NSwieSI6MzEuNTkzNzUsIndpZHRoIjo1MDMuNjA5Mzc1LCJoZWlnaHQiOjMzNS43MzQzNzV9LCJ0b29sYmFyIjp7IngiOjU4MC41NjI1LCJ5IjowLCJ3aWR0aCI6MjE5LjQzNzUsImhlaWdodCI6NDV9LCJzY2VuZUhlYWRlciI6eyJ4Ijo2MC40Njg3NSwieSI6MS42NzE4NzUsIndpZHRoIjo1MDMuNjA5Mzc1LCJoZWlnaHQiOjI5LjkyMTg3NX0sIm1heGltdW1IZWlnaHQiOjMzOS4wNzgxMjUsIm9jY3VwYW5jeSI6MC45OTAxMzg3MDMyODU1NjI5fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-9b9b4e7fa436b63d0dd1",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 844x320 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:38.231Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6ODQ0LCJoZWlnaHQiOjMyMH0sImluc3RhbGxlZCI6dHJ1ZSwic2FmZSI6eyJsZWZ0Ijo0NCwicmlnaHQiOjQ0LCJ0b3AiOjAsImJvdHRvbSI6MjF9LCJwYWludGluZyI6eyJ4IjoxMTIuOTY4NzUsInkiOjMxLjU5Mzc1LCJ3aWR0aCI6Mzk4LjYwOTM3NSwiaGVpZ2h0IjoyNjUuNzM0Mzc1fSwidG9vbGJhciI6eyJ4Ijo1ODAuNTYyNSwieSI6MCwid2lkdGgiOjIxOS40Mzc1LCJoZWlnaHQiOjQ1fSwic2NlbmVIZWFkZXIiOnsieCI6MTEyLjk2ODc1LCJ5IjoxLjY3MTg3NSwid2lkdGgiOjM5OC42MDkzNzUsImhlaWdodCI6MjkuOTIxODc1fSwibWF4aW11bUhlaWdodCI6MjY5LjA3ODEyNSwib2NjdXBhbmN5IjowLjk4NzU3MzMxMTY1NDM3NTV9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-98869953f0020435f11e",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 1280x591 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2752,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:39.933Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6MTI4MCwiaGVpZ2h0Ijo1OTF9LCJpbnN0YWxsZWQiOnRydWUsInNhZmUiOnsibGVmdCI6NDQsInJpZ2h0Ijo0NCwidG9wIjowLCJib3R0b20iOjIxfSwicGFpbnRpbmciOnsieCI6ODYuNDM3NSwieSI6MzAuOTIxODc1LCJ3aWR0aCI6ODA3LjEwOTM3NSwiaGVpZ2h0Ijo1MzguMDYyNX0sInRvb2xiYXIiOnsieCI6OTM2LCJ5IjowLCJ3aWR0aCI6MzAwLCJoZWlnaHQiOjQ1fSwic2NlbmVIZWFkZXIiOnsieCI6ODYuNDM3NSwieSI6MSwid2lkdGgiOjgwNy4xMDkzNzUsImhlaWdodCI6MjkuOTIxODc1fSwibWF4aW11bUhlaWdodCI6NTQwLjA3ODEyNSwib2NjdXBhbmN5IjowLjk5NjI2NzkwMTA1NTk4MTV9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-9acf2613417cff5774c6",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "rotating the room and its panels retains the unsent idea and every saved world",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2062,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:42.691Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-a4cc82e917ee5d59f668",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 135,
+          "column": 5
+        },
+        {
+          "title": "short landscape keeps introduction navigation and enlarged-text panels reachable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1690,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:44.760Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-aebbb4fd22eefc2eee9d",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 164,
+          "column": 5
+        },
+        {
+          "title": "a short landscape action leaves playback controls and its result reachable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1528,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:46.454Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-facb3ef5808db5cc97cc",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 198,
+          "column": 5
+        },
+        {
+          "title": "a simulated mobile keyboard keeps the writing panel inside the visual viewport without losing the draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "android-chromium",
+              "projectName": "android-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1221,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:47.988Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-6f304055b537ceb3e884",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 225,
+          "column": 5
+        },
+        {
+          "title": "browser landscape 667x375 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2437,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:49.570Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6NjY3LCJoZWlnaHQiOjM3NX0sImluc3RhbGxlZCI6ZmFsc2UsInNhZmUiOnsibGVmdCI6MCwicmlnaHQiOjAsInRvcCI6MCwiYm90dG9tIjowfSwicGFpbnRpbmciOnsieCI6MSwieSI6NDMuNDM3NSwid2lkdGgiOjQ3NywiaGVpZ2h0IjozMTh9LCJ0b29sYmFyIjp7IngiOjQ3OSwieSI6MCwid2lkdGgiOjE4OCwiaGVpZ2h0Ijo0NX0sInNjZW5lSGVhZGVyIjp7IngiOjEsInkiOjEzLjU0Njg3NSwid2lkdGgiOjQ3NywiaGVpZ2h0IjoyOS44OTA2MjV9LCJtYXhpbXVtSGVpZ2h0IjozMTkuMzMzMzMzMzMzMzMzMywib2NjdXBhbmN5IjowLjk5NTgyNDYzNDY1NTUzMjR9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-bfb7cdb7b44cda32d93d",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "browser landscape 844x390 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1979,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:52.358Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6ODQ0LCJoZWlnaHQiOjM5MH0sImluc3RhbGxlZCI6ZmFsc2UsInNhZmUiOnsibGVmdCI6MCwicmlnaHQiOjAsInRvcCI6MCwiYm90dG9tIjowfSwicGFpbnRpbmciOnsieCI6NDQuNzAzMTI1LCJ5IjozMS41NjI1LCJ3aWR0aCI6NTM1LjE1NjI1LCJoZWlnaHQiOjM1Ni43NjU2MjV9LCJ0b29sYmFyIjp7IngiOjYyNC41NjI1LCJ5IjowLCJ3aWR0aCI6MjE5LjQzNzUsImhlaWdodCI6NDV9LCJzY2VuZUhlYWRlciI6eyJ4Ijo0NC43MDMxMjUsInkiOjEuNjcxODc1LCJ3aWR0aCI6NTM1LjE1NjI1LCJoZWlnaHQiOjI5Ljg5MDYyNX0sIm1heGltdW1IZWlnaHQiOjM2MC4xMDkzNzUsIm9jY3VwYW5jeSI6MC45OTA3MTQ2MjY2MzI1MzM1fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-5c710a908986a8db3239",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "browser landscape 844x320 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1815,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:54.346Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6ODQ0LCJoZWlnaHQiOjMyMH0sImluc3RhbGxlZCI6ZmFsc2UsInNhZmUiOnsibGVmdCI6MCwicmlnaHQiOjAsInRvcCI6MCwiYm90dG9tIjowfSwicGFpbnRpbmciOnsieCI6OTcuMjAzMTI1LCJ5IjozMS41NjI1LCJ3aWR0aCI6NDMwLjE1NjI1LCJoZWlnaHQiOjI4Ni43NjU2MjV9LCJ0b29sYmFyIjp7IngiOjYyNC41NjI1LCJ5IjowLCJ3aWR0aCI6MjE5LjQzNzUsImhlaWdodCI6NDV9LCJzY2VuZUhlYWRlciI6eyJ4Ijo5Ny4yMDMxMjUsInkiOjEuNjcxODc1LCJ3aWR0aCI6NDMwLjE1NjI1LCJoZWlnaHQiOjI5Ljg5MDYyNX0sIm1heGltdW1IZWlnaHQiOjI5MC4xMDkzNzUsIm9jY3VwYW5jeSI6MC45ODg0NzQxNzQ2MTA4Njg3fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-afb83cce33f8b59826b0",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "browser landscape 1280x591 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2380,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:56.171Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6MTI4MCwiaGVpZ2h0Ijo1OTF9LCJpbnN0YWxsZWQiOmZhbHNlLCJzYWZlIjp7ImxlZnQiOjAsInJpZ2h0IjowLCJ0b3AiOjAsImJvdHRvbSI6MH0sInBhaW50aW5nIjp7IngiOjcwLjY3MTg3NSwieSI6MzAuODkwNjI1LCJ3aWR0aCI6ODM4LjY1NjI1LCJoZWlnaHQiOjU1OS4wOTM3NX0sInRvb2xiYXIiOnsieCI6OTgwLCJ5IjowLCJ3aWR0aCI6MzAwLCJoZWlnaHQiOjQ1fSwic2NlbmVIZWFkZXIiOnsieCI6NzAuNjcxODc1LCJ5IjoxLCJ3aWR0aCI6ODM4LjY1NjI1LCJoZWlnaHQiOjI5Ljg5MDYyNX0sIm1heGltdW1IZWlnaHQiOjU2MS4xMDkzNzUsIm9jY3VwYW5jeSI6MC45OTY0MDc3ODU5MTUxNzkyfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-a315fa598526790c2a3b",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 667x375 uses the available room area and keeps actions visible",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1471,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m51.890625\u001b[39m\nReceived:    \u001b[31m62.28125\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m51.890625\u001b[39m\nReceived:    \u001b[31m62.28125\u001b[39m\n    at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:91:20",
+                    "location": {
+                      "file": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts",
+                      "column": 20,
+                      "line": 91
+                    },
+                    "snippet": "  89 |     expect(rect.height / maximumHeight, 'use at least 90% of the naturally fitting room height').toBeGreaterThanOrEqual(.9);\n  90 |     expect(rect.width / rect.height, 'retain the complete natural room instead of cropping or stretching it').toBeCloseTo(1.5, 2);\n> 91 |     expect(rect.y).toBeLessThanOrEqual(safe.top + sceneHeader.height + 22);\n     |                    ^\n  92 |     expect(rect.x).toBeGreaterThanOrEqual(safe.left - 1);\n  93 |     expect(rect.y + rect.height).toBeLessThanOrEqual(height - safe.bottom + 1);\n  94 |     expect(rect.x + rect.width).toBeLessThanOrEqual(toolbar.x + 1);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts",
+                        "column": 20,
+                        "line": 91
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m51.890625\u001b[39m\nReceived:    \u001b[31m62.28125\u001b[39m\n\n  89 |     expect(rect.height / maximumHeight, 'use at least 90% of the naturally fitting room height').toBeGreaterThanOrEqual(.9);\n  90 |     expect(rect.width / rect.height, 'retain the complete natural room instead of cropping or stretching it').toBeCloseTo(1.5, 2);\n> 91 |     expect(rect.y).toBeLessThanOrEqual(safe.top + sceneHeader.height + 22);\n     |                    ^\n  92 |     expect(rect.x).toBeGreaterThanOrEqual(safe.left - 1);\n  93 |     expect(rect.y + rect.height).toBeLessThanOrEqual(height - safe.bottom + 1);\n  94 |     expect(rect.x + rect.width).toBeLessThanOrEqual(toolbar.x + 1);\n    at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:91:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:23:58.568Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6NjY3LCJoZWlnaHQiOjM3NX0sImluc3RhbGxlZCI6dHJ1ZSwic2FmZSI6eyJsZWZ0Ijo0NCwicmlnaHQiOjQ0LCJ0b3AiOjAsImJvdHRvbSI6MjF9LCJwYWludGluZyI6eyJ4Ijo0NSwieSI6NjIuMjgxMjUsIndpZHRoIjozODksImhlaWdodCI6MjU5LjMyODEyNX0sInRvb2xiYXIiOnsieCI6NDM1LCJ5IjowLCJ3aWR0aCI6MTg4LCJoZWlnaHQiOjQ1fSwic2NlbmVIZWFkZXIiOnsieCI6NDUsInkiOjMyLjM5MDYyNSwid2lkdGgiOjM4OSwiaGVpZ2h0IjoyOS44OTA2MjV9LCJtYXhpbXVtSGVpZ2h0IjoyNjAuNjY2NjY2NjY2NjY2Nywib2NjdXBhbmN5IjowLjk5NDg2NDkyOTY2NzUxOTJ9"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-small-iphone-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-small-iphone-webkit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/living-landscape-space-first/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-small-iphone-webkit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts",
+                    "column": 20,
+                    "line": 91
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-56720b33e4692dd82c6d",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 844x390 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2173,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:24:00.642Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6ODQ0LCJoZWlnaHQiOjM5MH0sImluc3RhbGxlZCI6dHJ1ZSwic2FmZSI6eyJsZWZ0Ijo0NCwicmlnaHQiOjQ0LCJ0b3AiOjAsImJvdHRvbSI6MjF9LCJwYWludGluZyI6eyJ4Ijo2MC40NTMxMjUsInkiOjMxLjU2MjUsIndpZHRoIjo1MDMuNjU2MjUsImhlaWdodCI6MzM1Ljc2NTYyNX0sInRvb2xiYXIiOnsieCI6NTgwLjU2MjUsInkiOjAsIndpZHRoIjoyMTkuNDM3NSwiaGVpZ2h0Ijo0NX0sInNjZW5lSGVhZGVyIjp7IngiOjYwLjQ1MzEyNSwieSI6MS42NzE4NzUsIndpZHRoIjo1MDMuNjU2MjUsImhlaWdodCI6MjkuODkwNjI1fSwibWF4aW11bUhlaWdodCI6MzM5LjEwOTM3NSwib2NjdXBhbmN5IjowLjk5MDEzOTYxMjAzNTIwMjV9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-97246d88a0d08015a18f",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 844x320 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1921,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:24:03.079Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6ODQ0LCJoZWlnaHQiOjMyMH0sImluc3RhbGxlZCI6dHJ1ZSwic2FmZSI6eyJsZWZ0Ijo0NCwicmlnaHQiOjQ0LCJ0b3AiOjAsImJvdHRvbSI6MjF9LCJwYWludGluZyI6eyJ4IjoxMTIuOTUzMTI1LCJ5IjozMS41NjI1LCJ3aWR0aCI6Mzk4LjY1NjI1LCJoZWlnaHQiOjI2NS43NjU2MjV9LCJ0b29sYmFyIjp7IngiOjU4MC41NjI1LCJ5IjowLCJ3aWR0aCI6MjE5LjQzNzUsImhlaWdodCI6NDV9LCJzY2VuZUhlYWRlciI6eyJ4IjoxMTIuOTUzMTI1LCJ5IjoxLjY3MTg3NSwid2lkdGgiOjM5OC42NTYyNSwiaGVpZ2h0IjoyOS44OTA2MjV9LCJtYXhpbXVtSGVpZ2h0IjoyNjkuMTA5Mzc1LCJvY2N1cGFuY3kiOjAuOTg3NTc0NzU0Njg4NDk4fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-9b004a48706fd16efd9d",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "installed landscape 1280x591 uses the available room area and keeps actions visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2289,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:24:05.011Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layout-metrics",
+                      "contentType": "application/json",
+                      "body": "eyJ2aWV3cG9ydCI6eyJ3aWR0aCI6MTI4MCwiaGVpZ2h0Ijo1OTF9LCJpbnN0YWxsZWQiOnRydWUsInNhZmUiOnsibGVmdCI6NDQsInJpZ2h0Ijo0NCwidG9wIjowLCJib3R0b20iOjIxfSwicGFpbnRpbmciOnsieCI6ODYuNDIxODc1LCJ5IjozMC44OTA2MjUsIndpZHRoIjo4MDcuMTU2MjUsImhlaWdodCI6NTM4LjA5Mzc1fSwidG9vbGJhciI6eyJ4Ijo5MzYsInkiOjAsIndpZHRoIjozMDAsImhlaWdodCI6NDV9LCJzY2VuZUhlYWRlciI6eyJ4Ijo4Ni40MjE4NzUsInkiOjEsIndpZHRoIjo4MDcuMTU2MjUsImhlaWdodCI6MjkuODkwNjI1fSwibWF4aW11bUhlaWdodCI6NTQwLjEwOTM3NSwib2NjdXBhbmN5IjowLjk5NjI2ODExNjk5MDE5Mjl9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-6f5d652f6f824c8dc06b",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 53,
+          "column": 7
+        },
+        {
+          "title": "rotating the room and its panels retains the unsent idea and every saved world",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:24:07.306Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-7f93c5a92f98cef39eee",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 135,
+          "column": 5
+        },
+        {
+          "title": "short landscape keeps introduction navigation and enlarged-text panels reachable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:24:09.659Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-f4a2d81f6bb525ff481f",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 164,
+          "column": 5
+        },
+        {
+          "title": "a short landscape action leaves playback controls and its result reachable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1819,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:24:11.683Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-acdb63c8b2f4bdfba6bd",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 198,
+          "column": 5
+        },
+        {
+          "title": "a simulated mobile keyboard keeps the writing panel inside the visual viewport without losing the draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1543,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T22:24:13.511Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a27e6da841bcb83a3d0f-b08cc55d09786af0cc73",
+          "file": "journey-mobile-landscape.spec.ts",
+          "line": 225,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-04T22:23:25.155Z",
+    "duration": 49966.567,
+    "expected": 22,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

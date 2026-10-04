@@ -1,0 +1,119 @@
+
+Running 42 tests using 1 worker
+
+(node:32299) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:32:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.5s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:32:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (633ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:43:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (775ms)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:43:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (741ms)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:55:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (779ms)
+  ✘   6 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 667x375 uses the available room area and keeps actions visible (931ms)
+(node:32325) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x390 uses the available room area and keeps actions visible (1.4s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x320 uses the available room area and keeps actions visible (1.3s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 1280x591 uses the available room area and keeps actions visible (1.4s)
+  ✘  10 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible (894ms)
+(node:32337) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x390 uses the available room area and keeps actions visible (1.5s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x320 uses the available room area and keeps actions visible (1.2s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 1280x591 uses the available room area and keeps actions visible (1.3s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:138:5 › rotating the room and its panels retains the unsent idea and every saved world (1.3s)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:167:5 › short landscape keeps introduction navigation and enlarged-text panels reachable (1.3s)
+  ✓  16 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:201:5 › a short landscape action leaves playback controls and its result reachable (921ms)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:228:5 › a simulated mobile keyboard keeps the writing panel inside the visual viewport without losing the draft (684ms)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:263:5 › landscape View options yield to writing and inspection, close with Escape, and keep fullscreen help usable (1.2s)
+  ✓  19 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (1.3s)
+  ✓  20 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:53:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (1.9s)
+  ✓  21 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:76:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (1.8s)
+(node:32394) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:32:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.5s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:32:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (1.2s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:43:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (1.2s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:43:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (1.2s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:55:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (1.1s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 667x375 uses the available room area and keeps actions visible (1.7s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x390 uses the available room area and keeps actions visible (1.7s)
+  ✓  29 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x320 uses the available room area and keeps actions visible (1.7s)
+  ✓  30 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 1280x591 uses the available room area and keeps actions visible (2.1s)
+  ✓  31 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible (1.7s)
+  ✓  32 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x390 uses the available room area and keeps actions visible (1.8s)
+  ✓  33 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x320 uses the available room area and keeps actions visible (1.8s)
+  ✓  34 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 1280x591 uses the available room area and keeps actions visible (2.1s)
+  ✓  35 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:138:5 › rotating the room and its panels retains the unsent idea and every saved world (2.0s)
+  ✓  36 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:167:5 › short landscape keeps introduction navigation and enlarged-text panels reachable (1.8s)
+  ✓  37 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:201:5 › a short landscape action leaves playback controls and its result reachable (1.6s)
+  ✓  38 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:228:5 › a simulated mobile keyboard keeps the writing panel inside the visual viewport without losing the draft (1.4s)
+  ✓  39 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:263:5 › landscape View options yield to writing and inspection, close with Escape, and keep fullscreen help usable (1.9s)
+  ✓  40 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:34:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (1.8s)
+  ✓  41 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:53:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (2.4s)
+  ✓  42 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:76:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (3.0s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 667x375 uses the available room area and keeps actions visible 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 44.79427083333334
+    Received:    48.453125
+
+      92 |     // centered letterbox, not a separate toolbar or camera row above the room.
+      93 |     const naturalLetterbox = Math.max(0, (availableHeight - maximumHeight) / 2);
+    > 94 |     expect(rect.y).toBeLessThanOrEqual(safe.top + sceneHeader.height + naturalLetterbox + 2);
+         |                    ^
+      95 |     expect(rect.x).toBeGreaterThanOrEqual(safe.left - 1);
+      96 |     expect(rect.y + rect.height).toBeLessThanOrEqual(height - safe.bottom + 1);
+      97 |     expect(rect.x + rect.width).toBeLessThanOrEqual(toolbar.x + 1);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:94:20
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-room-fill-public/journey-mobile-landscape-b-c569b-a-and-keeps-actions-visible-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-room-fill-public/journey-mobile-landscape-b-c569b-a-and-keeps-actions-visible-desktop-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-room-fill-public/journey-mobile-landscape-b-c569b-a-and-keeps-actions-visible-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-room-fill-public/journey-mobile-landscape-b-c569b-a-and-keeps-actions-visible-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 63.62760416666666
+    Received:    67.296875
+
+      92 |     // centered letterbox, not a separate toolbar or camera row above the room.
+      93 |     const naturalLetterbox = Math.max(0, (availableHeight - maximumHeight) / 2);
+    > 94 |     expect(rect.y).toBeLessThanOrEqual(safe.top + sceneHeader.height + naturalLetterbox + 2);
+         |                    ^
+      95 |     expect(rect.x).toBeGreaterThanOrEqual(safe.left - 1);
+      96 |     expect(rect.y + rect.height).toBeLessThanOrEqual(height - safe.bottom + 1);
+      97 |     expect(rect.x + rect.width).toBeLessThanOrEqual(toolbar.x + 1);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-mobile-landscape.spec.ts:94:20
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-room-fill-public/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-room-fill-public/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-desktop-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-room-fill-public/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-room-fill-public/journey-mobile-landscape-i-53d6e-a-and-keeps-actions-visible-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 667x375 uses the available room area and keeps actions visible 
+    [desktop-chromium] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible 
+  40 passed (1.1m)
