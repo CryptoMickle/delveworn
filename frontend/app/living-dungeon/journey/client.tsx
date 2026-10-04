@@ -151,13 +151,19 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     request.current.generation++; request.current.controller?.abort(); request.current.controller = null; setBusy(false); setMessage(message);
   }
   const externalSaveChanged=useEffectEvent(()=>{stop("Another tab changed this journey. Reload to continue with that room.");setReview(null);setConflict(true);});
-  function edit(value: string) { queue.pause("You are changing your approach. Resume the queue when ready."); setFailedIdea(null); cancelConversationRef.current(); voice.stop(); voiceMode.current = false; setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
+  const handsFree = useHandsFreeVoice({ onText: handleVoiceText, onSpeechStart: voiceInterrupt, onEnd: reason => { voiceMode.current=false; if (reason==='hidden'||reason==='error') voiceInterrupt(); }, outputActive: voice.active, outputText: spokenCaption });
+  function edit(value: string) { queue.pause("You are changing your approach. Resume the queue when ready."); setFailedIdea(null); cancelConversationRef.current(); voiceMode.current = handsFree.interrupt(); voice.stop(); setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
   const dictation = useDictation(text => {
     const combined = [words.trim(), text].filter(Boolean).join(" ");
     if (combined.length > 1000) { setExtraDictation(text); return; }
     edit(combined);
   });
   function closeVoice() { if (voiceMode.current && request.current.controller) stop(""); handsFree.stop(); conversationMic.cancel(); voice.stop(); voiceMode.current = false; setVoiceOpen(false); }
+  // A room control interrupts the current reply, not the player-enabled mic session.
+  function prepareManualAction() {
+    dictation.cancel(); conversationMic.cancel(); voiceMode.current = handsFree.interrupt(); voice.stop();
+    setVoiceOpen(false);
+  }
   // Browsing the room hides the portrait, but does not withdraw a spoken reply.
   // Only an explicit close, a new request or leaving the page cancels readback.
   function dismissVoice() {
@@ -197,7 +203,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     requestAnimationFrame(() => document.getElementById("journey-words")?.focus());
   }
   function openWriting() {
-    closeVoice(); setShowLastOutcome(false); setActivePanel("rook");
+    prepareManualAction(); setShowLastOutcome(false); setActivePanel("rook");
     // Returning to a clarification should show the question before opening a keyboard.
     if (!failedIdea && !review && (!world || !opponents(world).length)) requestAnimationFrame(()=>document.getElementById("journey-words")?.focus());
   }
@@ -304,17 +310,17 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }
   function acceptThankYou() {
     if (!save || !world || busy || conflict || !kevinThankYouOffer(world)) return;
-    closeVoice(); dictation.cancel(); stop("");
+    prepareManualAction(); stop("");
     act({proposal:thankYouGiftProposal(),snapshot:binding(save)});
   }
   function helperAction(name: "bring" | "hold" | "cancel" | "wait" | "follow" | "stay", item = "", target?: string) {
     if (!save || !world || busy || conflict || journeyLost(world) || world.won) return;
-    closeVoice(); dictation.cancel(); stop("");
+    prepareManualAction(); stop("");
     act({proposal:name === "stay" ? waitHereProposal() : name === "follow" || name === "cancel" && activeCompany(world) ? companyProposal(name) : name === "hold" ? holdProposal(item,target ?? roomDefinition(world.room).door) : helperProposal(name,item),snapshot:binding(save)});
   }
   function prepareCombat(kind: "strike" | "disarm" | "defend" | "retreat", target = "player") {
     if (!save || !world || conflict || journeyLost(world)) return;
-    closeVoice(); dictation.cancel(); stop(""); setResult([]);
+    prepareManualAction(); stop(""); setResult([]);
     act({ proposal: combatProposal(kind, target), snapshot: binding(save) });
   }
   function retryIdea(spoken = false) {
@@ -322,6 +328,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if (!current.current || actionBinding(current.current) !== failedIdea.snapshot) {
       setFailedIdea(null); setMessage("The room changed. Check your idea before sending it again."); return;
     }
+    spoken = spoken || handsFree.active;
     voiceMode.current = spoken;
     if (spoken) voice.unlock();
     void ask(failedIdea.text, spoken, failedIdea.context);
@@ -338,6 +345,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if (!save || !world || request.current.controller || dictation.active || conflict || !text.trim() || world.won || journeyLost(world) || world.turn >= turnLimit(world)) return;
     if(!queued)queue.pause("You sent a new idea. Resume the remaining queue when ready.");
     if (save.entries.length + (save.archive?.events.length ?? 0) >= MAX_JOURNAL_EVENTS) { setStorageNotice(JOURNAL_FULL); return; }
+    spoken = spoken || handsFree.active;
     if (!spoken) { cancelConversationRef.current(); voiceMode.current = false; setVoiceOpen(false); }
     voice.stop();
     if (spoken) { setSpokenCaption(""); setSpokenPhase("idea"); }
@@ -401,6 +409,10 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       pendingIdea.current = null;
     }
   }
+  function stopCurrentAction() {
+    handsFree.interrupt(); voiceInterrupt();
+    setVoiceNotice('Stopped. Completed actions remain unchanged.');
+  }
   function handleVoiceText(text: string) {
     voiceMode.current=true; setVoiceHeard(text);
     let command = parseVoiceCommand(text);
@@ -453,7 +465,6 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       else { const from=sceneControl.current?.position(); const to=from && voiceWalkTarget(world,target,from); if(to)sceneControl.current?.walkTo(to); else announce('There is no clear route closer from here.'); }
     }
   }
-  const handsFree = useHandsFreeVoice({ onText: handleVoiceText, onSpeechStart: voiceInterrupt, onEnd: reason => { voiceMode.current=false; if (reason==='hidden'||reason==='error') voiceInterrupt(); }, outputActive: voice.active, outputText: spokenCaption });
   function startHandsFree() {
     queue.pause('Queue paused while you speak with Tilly.'); conversationMic.cancel(); dictation.cancel(); voice.stop(); voice.unlock();
     voiceMode.current=true; setSpokenEnabled(true); setVoiceOpen(false); setVoiceNotice('Voice play: speech is transcribed and sent after a pause. Tilly uses an AI voice. Recordings are not saved in your journey. While Listening is shown, say Stop to interrupt or End voice mode to turn off the microphone. If listening pauses during a reply, use the stop control.'); void handsFree.start();
@@ -471,7 +482,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }, []);
   function prepareTravel(destination: number) {
     if (!world || !save || conflict) return;
-    closeVoice(); dictation.cancel(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); act({ proposal: departureProposal(world, destination), snapshot: binding(save) });
+    prepareManualAction(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); act({ proposal: departureProposal(world, destination), snapshot: binding(save) });
   }
   function walk(target: Point, from?: Point, miloFrom?: Point): WalkMotion | null {
     const latest = current.current;
@@ -643,7 +654,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     camera={camera} onCamera={setCamera} scene={<JourneyScene sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
     panel={activePanel} panelContent={activePanel==='rook'?attempt:activePanel==='inspect'?inspection:activePanel==='things'?roomThings:activePanel==='journal'?journal:activePanel==='travel'?travel:menu}
     onRetry={handsFree.canRetry ? ()=>{voiceMode.current=true;void handsFree.retry();} : failedIdea ? ()=>retryIdea(true) : undefined} retryIn={handsFree.canRetry?handsFree.retryIn:ideaRetryIn}
-    onPanel={navigate} onLeave={()=>{closeVoice();setRoomMode(false);}} onVoice={startHandsFree} onStopVoice={closeVoice}
+    onPanel={navigate} onLeave={()=>{closeVoice();setRoomMode(false);}} onVoice={startHandsFree} onStopVoice={closeVoice} onInterrupt={stopCurrentAction}
     voiceActive={handsFree.active} voiceState={handsFree.status==='permission'?'Allow microphone':handsFree.status==='hearing'?'Hearing you':handsFree.status==='transcribing'?'Understanding words':busy?'Thinking':voice.status==='speaking'?'Speaking':voice.status==='loading'?'Preparing reply':handsFree.status==='paused'?'Listening paused':handsFree.active?'Listening':'Microphone off'}
     voiceError={handsFree.error||voice.error||(handsFree.status==='paused'?'Listening resumes after Tilly finishes.':'')} heard={voiceHeard} caption={spokenCaption}
     outcome={outcomeReceipt || campaignRoomGoal(world) || currentGoal(world)} notice={[rampChoice ? `${rampChoice.title} ${rampChoice.lines.join(' ')}${rampChoice.statedGoal?` Your stated goal: ${rampChoice.statedGoal}`:''}`:'',storageNotice,continuationNotice,conflict?'This journey changed in another tab. Reload before acting.':'',voiceNotice,review ? `${review.proposal.understanding} ${review.proposal.reason}`:'',failedIdea?.message??'',message].filter(Boolean).join(' ')}

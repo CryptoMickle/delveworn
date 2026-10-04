@@ -227,3 +227,143 @@ test('camera zoom keeps walk retargeting and spoken Stop at the visible feet', a
   expect((await world(page)).turn).toBe(turn); expect(plans).toBe(0);
   await input.say('End voice mode'); await preserved(page);
 });
+
+
+test('button travel and helper actions keep the current voice session', async ({page}, info) => {
+  const input = speechInput(page);
+  await page.route('**/api/living-dungeon/journey', route => route.abort('blockedbyclient'));
+  const initial = await install(page), turn = restoreSave(initial)!.turn;
+  await input.say('Look at Milo');
+  await page.getByRole('button', {name:'Milo, follow me', exact:true}).click();
+  await expect.poll(async () => (await world(page)).turn).toBe(turn+1);
+  expect((await metrics(page)).microphoneStops).toBe(0);
+  await expect(page.getByRole('button', {name:'End voice mode',exact:true})).toBeVisible();
+  await page.getByRole('button', {name:'Journey',exact:true}).click();
+  await page.getByRole('button', {name:'Go to Kevin’s Stores',exact:true}).click();
+  await expect.poll(async () => (await world(page)).room).toBe(1);
+  expect((await metrics(page)).microphoneStarts).toBe(1);
+  expect((await metrics(page)).microphoneStops).toBe(0);
+  // Hold the committed travel's presentation so natural playback completion
+  // cannot hide a stale room when speech interrupts it.
+  const playback = page.getByLabel('Room playback', {exact:true});
+  await playback.getByRole('button', {name:'Pause',exact:true}).click();
+  await expect(playback.getByRole('button', {name:'Play',exact:true})).toBeVisible();
+  const committed = await saved(page);
+  await input.say('Look at Kevin');
+  await expect(page.getByRole('region', {name:'Look closer',exact:true})).toContainText('Kevin');
+  await expect(page.locator('[data-room-painting]')).toHaveCSS('background-image', /kevin-room-v1\.webp/);
+  await expect(page.locator('[data-scene-target="kevin"]')).toBeVisible();
+  await expect(page.getByRole('status', {name:'Room action',exact:true})).toHaveCount(0);
+  expect(await saved(page)).toBe(committed);
+  await expect(page.getByRole('button', {name:'End voice mode',exact:true}).locator('small')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({path:info.outputPath('voice-session-after-room-change.png')});
+  await input.say('End voice mode');
+  expect((await metrics(page)).microphoneStops).toBe(1);
+  await preserved(page);
+});
+
+test('Escape closes details and Stop interrupts a typed plan without ending voice play', async ({page}) => {
+  const input = speechInput(page); let late: Route | undefined;
+  await page.route('**/api/living-dungeon/journey', route => { late = route; });
+  await install(page);
+  await page.getByRole('button', {name:'Things',exact:true}).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('region', {name:'People & things',exact:true})).toHaveCount(0);
+  expect((await metrics(page)).microphoneStops).toBe(0);
+  await page.getByRole('button', {name:'Write',exact:true}).click();
+  await page.locator('#journey-words').fill('Take the bell');
+  await page.getByRole('button', {name:'Try this',exact:true}).click();
+  await expect.poll(() => Boolean(late)).toBe(true);
+  const before = await saved(page);
+  await page.getByRole('button', {name:'Stop current action',exact:true}).click();
+  await reply(late!, proposal([effect({kind:'move',target:'bell',place:'player'})])).catch(()=>{});
+  await expect(page.getByRole('button', {name:'End voice mode',exact:true})).toBeVisible();
+  expect((await metrics(page)).microphoneStops).toBe(0);
+  expect(await saved(page)).toBe(before);
+  await input.say('Look at Gary');
+  await page.getByRole('button', {name:'End voice mode',exact:true}).click();
+  await expect(page.getByRole('button', {name:'Start voice play',exact:true})).toBeVisible();
+  await emit(page,400,.08);await emit(page,2400);
+  expect(input.sent).toEqual(['Look at Gary']);
+  expect((await metrics(page)).microphoneStarts).toBe(1);
+  expect((await metrics(page)).microphoneStops).toBe(1);
+  await preserved(page);
+});
+
+test('hiding the page closes voice input and rejects delayed words without automatically restarting', async ({page}) => {
+  let late: Route | undefined; let plans = 0;
+  await page.route('**/api/living-dungeon/transcribe', route => { late = route; });
+  await page.route('**/api/living-dungeon/journey', route => { plans++; return route.abort('blockedbyclient'); });
+  await install(page); const before = await saved(page);
+  await emit(page,400,.08);await emit(page,2400);
+  await expect.poll(() => Boolean(late)).toBe(true);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', {configurable:true,get:()=>true});
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(page.getByRole('button', {name:'Start voice play',exact:true})).toBeVisible();
+  await late!.fulfill({json:{text:'Take the bell'}}).catch(()=>{});
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', {configurable:true,get:()=>false});
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await emit(page,400,.08);await emit(page,2400);
+  await expect(page.getByRole('button', {name:'Start voice play',exact:true})).toBeVisible();
+  expect((await metrics(page)).microphoneStarts).toBe(1);
+  expect((await metrics(page)).microphoneStops).toBe(1);
+  expect(plans).toBe(0);expect(await saved(page)).toBe(before);
+  await preserved(page);
+});
+
+
+test('Stop rejects an in-flight transcript and the next utterance uses the same microphone', async ({page}) => {
+  let late: Route | undefined; let transcriptions = 0, plans = 0;
+  await page.route('**/api/living-dungeon/transcribe', route => {
+    transcriptions++;
+    if (transcriptions === 1) { late = route; return; }
+    return route.fulfill({json:{text:'Look at Gary'}});
+  });
+  await page.route('**/api/living-dungeon/journey', route => { plans++; return route.abort('blockedbyclient'); });
+  await install(page); const before = await saved(page);
+  await emit(page,400,.08);await emit(page,2400);
+  await expect.poll(() => Boolean(late)).toBe(true);
+  await page.getByRole('button', {name:'Stop current action',exact:true}).click();
+  await late!.fulfill({json:{text:'Take the bell'}}).catch(()=>{});
+  await emit(page,400,.08);await emit(page,2400);
+  await expect(page.getByLabel('What matters now')).toContainText('Heard: “Look at Gary”');
+  expect((await metrics(page)).microphoneStarts).toBe(1);
+  expect((await metrics(page)).microphoneStops).toBe(0);
+  expect(transcriptions).toBe(2);expect(plans).toBe(0);expect(await saved(page)).toBe(before);
+  await page.getByRole('button', {name:'End voice mode',exact:true}).click();
+  expect((await metrics(page)).microphoneStops).toBe(1);
+  await preserved(page);
+});
+
+
+test('unclear speech keeps listening and the next utterance needs no microphone restart', async ({page}) => {
+  let transcriptions = 0, plans = 0;
+  await page.route('**/api/living-dungeon/transcribe', route => {
+    transcriptions++;
+    return transcriptions === 1
+      ? route.fulfill({status:422,json:{code:'no_speech',message:'No words were recognised.'}})
+      : route.fulfill({json:{text:'Look at Gary'}});
+  });
+  await page.route('**/api/living-dungeon/journey', route => { plans++; return route.abort('blockedbyclient'); });
+  await install(page); const before = await saved(page);
+  await emit(page,400,.08);await emit(page,2400);
+  await expect(page.getByLabel('What matters now').getByRole('alert')).toContainText('No clear words were heard. Still listening');
+  await expect(page.getByRole('button', {name:'End voice mode',exact:true})).toContainText('Listening');
+  await emit(page,40_000);
+  expect(transcriptions).toBe(1);
+  expect((await metrics(page)).microphoneStarts).toBe(1);
+  expect((await metrics(page)).microphoneStops).toBe(0);
+  await emit(page,400,.08);await emit(page,2400);
+  await expect(page.getByLabel('What matters now')).toContainText('Heard: “Look at Gary”');
+  expect(transcriptions).toBe(2);expect(plans).toBe(0);expect(await saved(page)).toBe(before);
+  expect((await metrics(page)).microphoneStarts).toBe(1);
+  expect((await metrics(page)).microphoneStops).toBe(0);
+  await page.getByRole('button', {name:'End voice mode',exact:true}).click();
+  expect((await metrics(page)).microphoneStops).toBe(1);
+  await preserved(page);
+});

@@ -319,7 +319,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
     validateLivingEffect(next, e);
     if (e.kind === "unshackle") unshackleTool(next, e);
     if (e.kind === "fit-repair" || e.kind === "assist-repair") chosenRepairInputs(next, repairEffect(e));
-    if (currentRules(next)) { const minimum = physicalRisk(next, [e]); if (minimum === "bold" && proposal.risk !== "bold" || minimum === "uncertain" && proposal.risk === "safe") throw new Error(minimum === "bold" ? (e.kind === "unshackle" ? "Forcing Milo’s chain with the chosen tool needs a bold attempt, even if you also carry the key." : "Opening Milo’s chain without the key needs a bold attempt with a suitable tool.") : "Moving burning material is risky. Extinguish it first, or allow for the danger."); }
+    if (currentRules(next)) { const minimum = physicalRisk(next, [e]); if (minimum === "bold" && proposal.risk !== "bold" || minimum === "uncertain" && proposal.risk === "safe") throw new Error(minimum === "bold" ? (e.kind === "unshackle" && e.target === "thud" ? "Forcing Thud’s iron clasp with the chosen tool needs a bold attempt." : e.kind === "unshackle" ? "Forcing Milo’s chain with the chosen tool needs a bold attempt, even if you also carry the key." : "Opening Milo’s chain without the key needs a bold attempt with a suitable tool.") : "Moving burning material is risky. Extinguish it first, or allow for the danger."); }
     validateOpeningAccess(next,e,proposal);
     const placement = e.kind === "place" ? preparePlacement(next, e, preparations, changes, requestedPlayer) : undefined;
     prepareMaterials(next, repairEffect(e), proposal, preparations, changes);

@@ -105,7 +105,7 @@ function effectDescription(e:Effect,name:(id:string)=>string):string {
  const target=name(e.target);
  if(e.kind==='move')return `moving ${target} ${e.place==='player'?'into your satchel':e.place==='table'?'to the worktable':e.place==='entry'?'to the entrance':e.place==='gate'?'to the gate':`to ${name(e.place)}`}`;
  if(isConstruction(e))return `making ${e.name||'the construction'}`;
- if(e.kind==='unshackle')return `opening Milo's shackle`;
+ if(e.kind==='unshackle')return e.target==='thud'?`opening Thud's iron clasp`:`opening Milo's shackle`;
  if(e.kind==='tag'&&e.tag==='friendly')return e.enabled?`getting ${characterIdentity(e.target)?.name??target} to cooperate`:`ending cooperation with ${characterIdentity(e.target)?.name??target}`;
  if(e.kind==='tag')return `${e.enabled?'setting':'removing'} ${e.tag} on ${target}`;
  if(['fit-repair','assist-repair','repair'].includes(e.kind))return `repairing ${target}`;

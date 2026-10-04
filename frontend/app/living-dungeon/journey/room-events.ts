@@ -79,7 +79,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
         const chosen = tag === "bound" && !t.tags.includes(tag) && outcome.success ? proposal.effects.find(e => e.kind === "unshackle" && e.target === t.id)?.materials[0] : undefined;
         const tool = chosen ? chainToolName(before, chosen) : undefined;
         const operation=tag==="open"&&outcome.success ? proposal.effects.find(e=>e.kind==="operate"&&e.target===t.id) : undefined;
-        add(t.tags.includes(tag) ? gained : removed, t.id, operation ? `${earlier.find(person=>person.id===operation.name)!.name} ${operation.enabled?"opened":"closed"} the gate` : tool ? `${chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool}` : t.tags.includes(tag) ? label : tag === "broken" && outcome.success && proposal.effects.some(e=>(e.kind==="fit-repair"||e.kind==="assist-repair")&&e.target===t.id) ? outcome.changes.find(line=>line.startsWith("You fit ")) ?? undo : undo);
+        add(t.tags.includes(tag) ? gained : removed, t.id, operation ? `${earlier.find(person=>person.id===operation.name)!.name} ${operation.enabled?"opened":"closed"} the gate` : tool ? `${t.id === "thud" ? "Clasp forced open" : chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool}` : t.tags.includes(tag) ? label : tag === "broken" && outcome.success && proposal.effects.some(e=>(e.kind==="fit-repair"||e.kind==="assist-repair")&&e.target===t.id) ? outcome.changes.find(line=>line.startsWith("You fit ")) ?? undo : undo);
         if ((before.living?.rules ?? 0) >= 7) beats.at(-1)!.condition = { tag, enabled: t.tags.includes(tag) };
       }
     }

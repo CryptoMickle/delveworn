@@ -67,3 +67,15 @@ test("minute throttling and shared capacity have different recovery messages", a
   const sharedBody = await shared.json(); assert.equal(shared.status,429); assert.equal(sharedBody.retryAfterSeconds,0);
   assert.ok(!/minute/.test(sharedBody.message)); assert.match(sharedBody.message,/capacity/);
 });
+
+
+test("only a valid blank transcript returns the recoverable no_speech code", async () => {
+  for (const text of ["", "  ", null, 0, undefined, "a".repeat(1001)]) {
+    let calls = 0;
+    const response = await transcribe(request(), { env, authorize: allowed, fetchImpl: async () => { calls++; return Response.json({ text }); } });
+    assert.equal(response.status, 422);
+    const body = await response.json();
+    assert.equal(body.code, typeof text === "string" && !text.trim() ? "no_speech" : undefined);
+    assert.equal(calls, 1);
+  }
+});

@@ -73,7 +73,8 @@ export async function transcribe(request: Request, options: Options = {}): Promi
     } finally { deadline.signal.removeEventListener("abort", cancelReply); cancelReply(); }
     const body = JSON.parse(payload) as { text?: unknown };
     if (deadline.signal.aborted) throw new Error("aborted");
-    if (typeof body.text !== "string" || !body.text.trim()) return error("No words were recognised. Try again or type instead.", 422);
+    if (typeof body.text !== "string") return error("The recording could not be transcribed. Try again or type instead.", 422);
+    if (!body.text.trim()) return json({ code: "no_speech", message: "No words were recognised. Try again or type instead." }, 422);
     if (body.text.length > 1000) return error("That idea is too long. Try a shorter recording; your existing draft is safe.", 422);
     return json({ text: body.text.trim() });
     });

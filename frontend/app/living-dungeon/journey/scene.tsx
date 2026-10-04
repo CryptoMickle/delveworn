@@ -160,6 +160,9 @@ export function JourneyScene({ sceneControlRef, world: resolvedWorld, walkingFee
     walkTo: go,
     position: () => currentPosition(),
     stop: () => {
+      // Action playback shows an already committed turn. Reveal its resolved
+      // world on interruption; historical feet must never become a new walk.
+      if (playback.beat) { playback.skip(); return; }
       if (!animation.current) return;
       const at = currentPosition();
       // The persisted destination may still be ahead of the visible feet.

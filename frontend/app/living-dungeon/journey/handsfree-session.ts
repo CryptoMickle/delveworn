@@ -34,6 +34,21 @@ export class HandsFreeSession {
     this.change({ status: "off", error: "", canRetry: false, retryIn: 0, bargeIn: false });
     if (session) this.callbacks.onEnd(reason);
   }
+  /** Discard one unfinished utterance while retaining the already-authorized capture. */
+  interrupt(): boolean {
+    const session = this.current;
+    if (!session) return false;
+    if (!session.capture) {
+      // A kept-recording retry has an upload but deliberately has no microphone.
+      // A pending permission request has neither; only End cancels that session.
+      if (session.abort) { this.stop(); return false; }
+      return true;
+    }
+    session.abort?.abort(); session.abort = undefined; session.utterance++;
+    session.activity?.reset();
+    this.change({ status: this.snapshot.status === "permission" || this.snapshot.status === "paused" ? this.snapshot.status : "listening", error: "", canRetry: false, retryIn: 0 });
+    return true;
+  }
   private fail(session: ActiveSession, message: string, pending?: Blob, retryAfter = 0) {
     if (this.current !== session) return;
     this.current = null; session.abort?.abort(); this.closeCapture(session); this.generation++;
@@ -106,6 +121,16 @@ export class HandsFreeSession {
       const response = await this.fetcher("/api/living-dungeon/transcribe", { method: "POST", headers: { "content-type": "audio/wav" }, body: audio, signal: controller.signal });
       const body = await response.json();
       if (!fresh()) return;
+      if (response.status === 422 && body.code === "no_speech") {
+        session.abort = undefined;
+        if (session.capture) {
+          this.change({ status: "listening", error: "No clear words were heard. Still listening; try speaking again.", canRetry: false });
+        } else {
+          this.stop();
+          this.change({ error: "No clear words were heard. Start voice play when you want to try again." });
+        }
+        return;
+      }
       if (!response.ok) {
         const message = typeof body.message === "string" && body.message.length <= 400 ? body.message : "Voice input is unavailable. Retry this recording or write your idea.";
         const retryAfter = response.status === 429 && Number.isFinite(body.retryAfterSeconds) ? Math.max(0, Math.min(3600, Math.ceil(body.retryAfterSeconds))) : 0;

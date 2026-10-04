@@ -15,6 +15,7 @@ export function useHandsFreeVoice(options: HandsFreeVoiceOptions) {
   const session = useRef<HandsFreeSession | null>(null);
   const start = useCallback(() => session.current?.start(), []);
   const stop = useCallback(() => session.current?.stop(), []);
+  const interrupt = useCallback(() => session.current?.interrupt() ?? false, []);
   const retry = useCallback(() => session.current?.retry(), []);
   useEffect(() => {
     let mounted = true;
@@ -31,5 +32,5 @@ export function useHandsFreeVoice(options: HandsFreeVoiceOptions) {
     document.addEventListener("visibilitychange", hidden); window.addEventListener("pagehide", pageHide);
     return () => { document.removeEventListener("visibilitychange", hidden); window.removeEventListener("pagehide", pageHide); mounted = false; active.stop("unmount"); session.current = null; };
   }, []);
-  return { ...snapshot, start, stop, retry, active: snapshot.status !== "off" && snapshot.status !== "error" };
+  return { ...snapshot, start, stop, interrupt, retry, active: snapshot.status !== "off" && snapshot.status !== "error" };
 }

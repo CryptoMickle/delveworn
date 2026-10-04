@@ -120,3 +120,93 @@ test("lost microphone releases resources and rejects outstanding upload", async 
   let release!: (response: Response) => void; const h = harness({ fetcher: () => new Promise(resolve => { release = resolve; }) }); await h.session.start();
   h.phrase(); h.state.lost(); release(Response.json({ text: "Attack Gary" })); await settle(); assert.equal(h.state.closed, 1); assert.deepEqual(h.state.texts, []); assert.equal(h.state.snapshots.at(-1)?.status, "error"); h.session.stop();
 });
+
+
+test("interrupt discards pending transcription and partial speech while the same mic remains ready", async () => {
+  const pending: { init: RequestInit; resolve: (response: Response) => void }[] = [];
+  const h = harness({ fetcher: (_url, init) => new Promise(resolve => pending.push({ init: init!, resolve })) });
+  await h.session.start();
+  try {
+    h.session.interrupt(); assert.equal(h.state.snapshots.at(-1)?.status, "permission");
+    h.phrase(); h.session.interrupt();
+    assert.equal(pending[0].init.signal?.aborted, true);
+    pending[0].resolve(Response.json({ text: "Attack Gary" })); await settle();
+    assert.deepEqual(h.state.texts, []); assert.equal(h.state.closed, 0);
+    assert.equal(h.state.snapshots.at(-1)?.status, "listening");
+    h.feed(400,.08); h.session.interrupt(); h.feed(2400); await settle();
+    assert.equal(pending.length, 1);
+    h.phrase(); pending[1].resolve(Response.json({ text: "Look at Gary" })); await settle();
+    assert.deepEqual(h.state.texts, ["Look at Gary"]); assert.deepEqual(h.state.ended, []);
+    h.session.stop(); h.session.interrupt(); h.phrase(); await settle();
+    assert.equal(h.state.closed, 1); assert.equal(pending.length, 2);
+    assert.equal(h.state.snapshots.at(-1)?.status, "off");
+  } finally { h.session.stop(); }
+});
+
+
+test("interrupt rejects a delayed kept-recording retry without reopening the mic", async () => {
+  let release!: (response: Response) => void, retrySignal: AbortSignal | null | undefined;
+  let requests = 0;
+  const h = harness({ fetcher: async (_url, init) => {
+    if (++requests === 1) return Response.json({ message: "Temporary failure" }, { status: 502 });
+    retrySignal = init?.signal;
+    return new Promise<Response>(resolve => { release = resolve; });
+  } });
+  await h.session.start();
+  try {
+    h.phrase(); await settle(); assert.equal(h.state.closed, 1);
+    h.session.retry(); assert.equal(h.session.interrupt(), false);
+    assert.equal(retrySignal?.aborted, true);
+    release(Response.json({ text: "Attack Gary" })); await settle();
+    assert.deepEqual(h.state.texts, []); assert.equal(h.state.closed, 1);
+    assert.equal(h.state.snapshots.at(-1)?.status, "off");
+    assert.deepEqual(h.state.ended, ["error", "user"]);
+    h.phrase(); h.session.retry(); await settle(); assert.equal(requests, 2);
+  } finally { h.session.stop(); }
+});
+
+
+test("no_speech keeps the same capture ready and sends nothing until the next utterance", async () => {
+  let requests = 0;
+  const h = harness({ fetcher: async () => ++requests === 1
+    ? Response.json({code:"no_speech",message:"No words were recognised."},{status:422})
+    : Response.json({text:"Look at Gary"}) });
+  await h.session.start();
+  try {
+    h.phrase(); await settle();
+    assert.equal(h.state.closed, 0); assert.deepEqual(h.state.texts, []);
+    assert.equal(h.state.snapshots.at(-1)?.status, "listening");
+    assert.equal(h.state.snapshots.at(-1)?.canRetry, false);
+    h.feed(60_000); await settle(); assert.equal(requests, 1);
+    h.phrase(); await settle();
+    assert.equal(requests, 2); assert.deepEqual(h.state.texts, ["Look at Gary"]);
+    assert.equal(h.state.snapshots.at(-1)?.error, ""); assert.equal(h.state.closed, 0);
+    assert.deepEqual(h.state.ended, []);
+  } finally { h.session.stop(); }
+});
+
+test("no_speech on a kept-recording retry stays off and never reopens the microphone", async () => {
+  let requests = 0;
+  const h = harness({fetcher:async () => ++requests === 1
+    ? Response.json({message:"Temporary failure"},{status:502})
+    : Response.json({code:"no_speech"},{status:422})});
+  await h.session.start();
+  try {
+    h.phrase(); await settle(); h.session.retry(); await settle();
+    assert.equal(h.state.closed, 1); assert.equal(h.state.snapshots.at(-1)?.status, "off");
+    assert.deepEqual(h.state.texts, []); assert.deepEqual(h.state.ended, ["error", "user"]);
+    h.phrase(); await settle(); assert.equal(requests, 2);
+  } finally { h.session.stop(); }
+});
+
+test("malformed or unclassified transcription replies still end the microphone session", async () => {
+  for (const response of [Response.json({text:""}), Response.json({text:null}), Response.json({message:"Invalid reply"},{status:422})]) {
+    const h = harness({fetcher:async () => response});
+    await h.session.start();
+    try {
+      h.phrase(); await settle(); assert.equal(h.state.closed, 1);
+      assert.equal(h.state.snapshots.at(-1)?.status, "error");
+      assert.deepEqual(h.state.ended, ["error"]); assert.deepEqual(h.state.texts, []);
+    } finally { h.session.stop(); }
+  }
+});
