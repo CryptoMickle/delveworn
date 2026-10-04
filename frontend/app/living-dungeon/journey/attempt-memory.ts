@@ -1,9 +1,10 @@
+import { diagnosticExecutionOrder } from './execution-order';
 import { isConstruction } from "./construction";
 /** A bounded account of actual execution, derived during validated save replay.
  * These are historical intentions and outcomes, never a runnable action queue. */
 import type { Effect, Proposal, Resolution, World } from './engine';
 import { openingItemPermission } from './opening-rules';
-import { characterName } from '../character-identity';
+import { characterIdentity, characterName } from '../character-identity';
 
 type Reference = string | { unbuiltCraft: number };
 type Action = Pick<Effect, 'kind'> & {
@@ -37,7 +38,7 @@ export function recordAttempt(index: number, before: World, p: Proposal, result:
  });
  // Living sequences execute physical steps before the concluding dialogue.
  // Combat and original atomic journals retain their single exchange.
- const ordered = before.living && !p.effects.some(e=>['strike','disarm','defend','retreat'].includes(e.kind))
+ const ordered = includeEvidence ? diagnosticExecutionOrder(before,p) : before.living && !p.effects.some(e=>['strike','disarm','defend','retreat'].includes(e.kind))
   ? [...p.effects.filter(e=>e.kind!=='say'),...p.effects.filter(e=>e.kind==='say')] : p.effects;
  const steps: AttemptRecord['steps'] = [];
  let consumed=0, ordinal=0;
@@ -105,6 +106,7 @@ function effectDescription(e:Effect,name:(id:string)=>string):string {
  if(e.kind==='move')return `moving ${target} ${e.place==='player'?'into your satchel':e.place==='table'?'to the worktable':e.place==='entry'?'to the entrance':e.place==='gate'?'to the gate':`to ${name(e.place)}`}`;
  if(isConstruction(e))return `making ${e.name||'the construction'}`;
  if(e.kind==='unshackle')return `opening Milo's shackle`;
+ if(e.kind==='tag'&&e.tag==='friendly')return e.enabled?`getting ${characterIdentity(e.target)?.name??target} to cooperate`:`ending cooperation with ${characterIdentity(e.target)?.name??target}`;
  if(e.kind==='tag')return `${e.enabled?'setting':'removing'} ${e.tag} on ${target}`;
  if(['fit-repair','assist-repair','repair'].includes(e.kind))return `repairing ${target}`;
  if(e.kind==='place')return `placing ${target}`;

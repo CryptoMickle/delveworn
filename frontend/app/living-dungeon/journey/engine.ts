@@ -1,3 +1,4 @@
+import { livingSequenceOrder, atomicSequence } from './execution-order';
 import { applySwordCustody, isSwordCustodyEffect, isSwordEscortEffect, finishSwordCustodyTurn, swordPassageConsent, swordCustodyContext, validateSwordEscortTravel, type SwordCustody } from "./sword-custody";
 import { seedCampaign, applyCampaignRead, finishCampaignRequest, campaignContext, type CampaignState } from './campaign-rules';
 import { applySwordStance, prepareSwordUse } from "./sword-stance";
@@ -878,8 +879,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
   const notesOnly=p.effects.every(e=>e.kind==="remember"||e.kind==="forget"||e.kind==="reflect"||e.kind==="read");
   if(notesOnly){const r=applyEffects(world,p);return {...r,success:true};}
   const units: Effect[][]=[];
-  const sequencedOperation=operationSequence(world,p);
-  const ordered=sequencedOperation||p.effects.some(e=>isGateToll(e)||isSwordCustodyEffect(e))||p.effects.some(e=>e.kind==="help"&&e.name==="home") ? p.effects : [...p.effects.filter(e=>e.kind!=="say"),...p.effects.filter(e=>e.kind==="say")];
+  const {sequencedOperation,ordered}=livingSequenceOrder(world,p);
   for(const e of ordered){if(e.kind==="say"&&(units.at(-1)?.every(x=>x.kind==="say")||sequencedOperation&&units.at(-1)?.some(x=>x.kind==="operate")||units.at(-1)?.some(e=>isGateToll(e)||isSwordCustodyEffect(e))))units.at(-1)!.push(e);else units.push([e]);}
   const companyUpgrade=following(world) && !world.company?.beforeInteraction && units[0]?.length === 1 && units[0][0].kind === "help" && units[0][0].name === "alongside" && units.length > 1;
   if(p.effects.some(e=>isGateToll(e)||isSwordCustodyEffect(e))&&p.effects.every(e=>isGateToll(e)||isSwordCustodyEffect(e)||e.kind==="say"))units.splice(0,units.length,p.effects);
@@ -888,7 +888,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
   // Incidental gathering/building must not redefine "between me and the guard".
   // An explicit move by the player establishes a new anchor for later steps.
   let requestedPlayer = linked ? roomLayout(world).pointFor("player") : undefined;
-  if(!sequencedOperation&&p.effects.some(e=>["strike","disarm","defend","retreat","throw","rearm","operate"].includes(e.kind)))units.splice(0,units.length,p.effects);
+  if(atomicSequence(p,sequencedOperation))units.splice(0,units.length,p.effects);
   let next=clone(world), all=true;const changes:string[]=[],segments:NonNullable<Resolution["segments"]>=[];
   for(const [i,rawEffects] of units.entries()) {
     let effects = rawEffects;

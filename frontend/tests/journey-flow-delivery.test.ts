@@ -9,6 +9,8 @@ import {spokenOutcome} from '../app/living-dungeon/journey/voice-copy';
 import {hasUnresolvedPassageReply} from '../app/living-dungeon/journey/dialogue';
 import {handleJourney,journeyAiInternals} from '../app/living-dungeon/journey/ai.server';
 import {effect as e,proposal as p,fixture} from './fixtures/journey';
+import {diagnosticExecutionOrder} from '../app/living-dungeon/journey/execution-order';
+import failedWitness from './fixtures/flow-witness-failed.json';
 import conditionalWitness from './fixtures/flow-witness-conditional.json';
 import {chosenRepairSave} from './fixtures/chosen-repair';
 const start=()=>restoreSave(newLivingSave())!;
@@ -125,4 +127,36 @@ test('captured conditional Witness permission receives one text-only repair with
  });
  assert.equal(calls,2);assert.equal(response.headers.get('X-Journey-Provider-Attempts'),'2');assert.deepEqual((await response.json()).proposal,fixed);
  assert.deepEqual(resolve(before,draft,conditionalWitness.roll).world.things,resolve(before,fixed,conditionalWitness.roll).world.things);
+});
+
+
+test('captured failed cooperation records the real remaining gate operation without repeating the player speech',()=>{
+ const before=restoreSave(failedWitness.request.save as unknown as Save)!,plan=failedWitness.proposal as Proposal,out=resolve(before,plan,failedWitness.roll);
+ assert.equal(out.success,false);assert.deepEqual(out.changes,failedWitness.changes);
+ const actual=recordAttempt(failedWitness.originalAttempt.entry,before,plan,out)!;
+ assert.deepEqual(actual.steps.map(step=>step.status),['completed','failed','not-attempted','not-attempted']);
+ assert.deepEqual(actual.steps.map(step=>step.actions.map(action=>[action.kind,action.target])),[[['say','player']],[['tag','witness']],[['operate','archive-door']],[['say','witness']]]);
+ assert.deepEqual(actual.steps[1].evidence?.check,{risk:'uncertain',threshold:80,draw:83});
+ assert.equal(actual.steps.flatMap(s=>s.actions).filter(a=>a.kind==='say'&&a.target==='player').length,1);
+ const original=structuredClone(failedWitness.originalAttempt);for(const step of original.steps)delete (step as {evidence?:unknown}).evidence;
+ assert.deepEqual(recordAttempt(failedWitness.originalAttempt.entry,before,plan,out,false),original,'default historical projection remains byte-identical, including its old ordering');
+ const lines=committedOutcomeLines(before,plan,out);
+ assert.match(lines[0],/getting Miss Morgue to cooperate did not succeed/);
+ for(const receipt of [visibleOutcome(out.world,lines),spokenOutcome(lines,out.world)])assert.doesNotMatch(receipt,/setting friendly|refused|will open the way|is now open/);
+ assert.ok(!out.world.things.find(t=>t.id==='archive-door')!.tags.includes('open'));
+});
+
+test('diagnostic ordering follows atomic custody, help-home and final departure boundaries',()=>{
+ const w=restoreSave(failedWitness.request.save as unknown as Save)!;
+ const speech=e({kind:'say',target:'player',text:'First I explain the plan.'}),reply=e({kind:'say',target:'milo',text:'I understand.'}),physical=e({kind:'move',target:'cheese',place:'player'});
+ const custody=p([speech,e({kind:'sword',target:'echo',name:'pledge',materials:['equipped-sword','echo-door']}),reply]);
+ assert.deepEqual(diagnosticExecutionOrder(w,custody),custody.effects);
+ const home=p([speech,e({kind:'help',target:'milo',name:'home'}),physical,reply]);
+ assert.deepEqual(diagnosticExecutionOrder(w,home),home.effects);
+ const atomic=p([speech,e({kind:'operate',target:'archive-door',name:'witness',tag:'open',enabled:true}),reply]);
+ assert.deepEqual(diagnosticExecutionOrder(w,atomic),atomic.effects);
+ const leave=e({kind:'travel',target:'3'}),departure=p([speech,physical,reply,leave]);
+ assert.deepEqual(diagnosticExecutionOrder(w,departure),[physical,speech,reply,leave]);
+ const delegated={...failedWitness.proposal,effects:[...failedWitness.proposal.effects,leave]} as Proposal;
+ assert.deepEqual(diagnosticExecutionOrder(w,delegated),delegated.effects);
 });
