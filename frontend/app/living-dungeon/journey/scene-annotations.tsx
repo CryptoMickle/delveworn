@@ -7,6 +7,7 @@ import { characterLabels, roomLayout, shortName, type Point, type Box } from "./
 import { LoosePropArt } from "./prop-art";
 import { roomMaterials } from "./scene-details";
 import {tiedOpenSupports} from "./tied-support";
+import {swordCustodyItem, swordCustodyDescription} from "./sword-custody";
 import {restraintLabel} from "./restraint-description";
 import styles from "./journey.module.css";
 
@@ -24,6 +25,7 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
   const ends = useRef(new Map<string, HTMLButtonElement>());
   const layout = roomLayout(world), initialLabels = characterLabels(world, focus);
   const things = here(world);
+  const sword=swordCustodyItem(world), localSword=sword && (sword.room===world.room || sword.room==='party') ? sword : null;
   const tethers = [...(world.living?.links ?? []).filter(l => l.kind === "tether"), ...tiedOpenSupports(world)].filter(l => things.some(t => t.id === l.target));
   useLayoutEffect(() => {
     let frame = 0;
@@ -102,11 +104,13 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
     return () => { cancelAnimationFrame(frame); resize.disconnect(); };
   }, [world, focus, selected, moving, painting, figures]);
   return <>
+    {localSword && <span id={`${descriptionPrefix}-${localSword.id}`} className={styles.sceneDescription}>{swordCustodyDescription(world)}</span>}
     <svg className={styles.labelLeaders} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {things.map(t => <path key={t.id} data-label-leader={t.id} ref={node => { if (node) leaders.current.set(t.id, node); else leaders.current.delete(t.id); }} vectorEffect="non-scaling-stroke" />)}
     </svg>
     {layout.people.map(t => { const spot = initialLabels.get(t.id)!, identity=characterIdentity(t.id); return <span key={t.id} ref={node => { if (node) labels.current.set(t.id, node); else labels.current.delete(t.id); }} className={styles.actorLabel} data-label-for={t.id} aria-hidden="true" data-selected={selected === t.id || undefined} style={{ left: `${spot.left}%`, top: `${spot.top}%` }}>
       {identity ? <>{identity.name}<small>({identity.role})</small></> : shortName(t)}{combatStatus(world, t.id) ? <small>{combatStatus(world, t.id)} · {vitality(world, t.id).health}/{vitality(world, t.id).max}</small> : t.tags.includes("bound") ? <small>{restraintLabel(world, t)}</small> : null}
+      {world.swordCustody?.holder===t.id && t.id!=="player" && <small>{world.swordCustody.owner==="player" ? "Holding your sword" : "Holding gifted sword"}</small>}
     </span>; })}
     <svg className={styles.materialLines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {tethers.map(link => <path key={link.material} ref={node => { if (node) lines.current.set(link.material, node); else lines.current.delete(link.material); }} data-link-material={link.material} data-link-target={link.target} vectorEffect="non-scaling-stroke" />)}

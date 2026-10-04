@@ -1,7 +1,8 @@
+import {newOpeningSave} from '../app/living-dungeon/journey/side-trip';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {conversationFor,validConversation} from '../app/living-dungeon/journey/conversation';
-import {newLivingSave,restoreSave} from '../app/living-dungeon/journey/engine';
+import {newLivingSave,restoreSave,resolve} from '../app/living-dungeon/journey/engine';
 import {handleJourney,journeyAiInternals} from '../app/living-dungeon/journey/ai.server';
 import {effect,proposal} from './fixtures/journey';
 const turn={attempt:'Ask him a question.',question:'What would you like to ask?'};
@@ -31,4 +32,16 @@ test('the API sends the earlier referent and current selection separately to the
   }
  });
  assert.equal(response.status,200);assert.equal((await response.json()).source,'ai');assert.equal(calls,1);
+});
+
+test('the one virtual sword is a reference only after an actual custody action and only in its current room',()=>{
+ const before=restoreSave(newOpeningSave())!,context={selected:'equipped-sword',turns:[{...turn,selected:'equipped-sword'}]};
+ assert.equal(conversationFor(before,context).selected,null);
+ const drop=proposal([effect({kind:'sword',name:'drop',target:'player',materials:['equipped-sword']})]);
+ const dropped=resolve(before,drop,0).world,here=conversationFor(dropped,context);
+ assert.equal(here.selected,'equipped-sword');assert.equal(here.turns[0].selected,'equipped-sword');
+ const remote=structuredClone(dropped);remote.room=1;assert.equal(conversationFor(remote,context).selected,null);assert.equal(conversationFor(remote,context).turns[0].selected,null);
+ assert.equal(dropped.things.some(t=>t.id==='equipped-sword'),false);
+ const carried=resolve(dropped,proposal([effect({kind:'sword',name:'collect',target:'player',materials:['equipped-sword']})]),0).world;
+ carried.room=1;assert.equal(conversationFor(carried,context).selected,'equipped-sword');
 });

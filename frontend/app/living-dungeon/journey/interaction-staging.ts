@@ -1,3 +1,4 @@
+import { isSwordCustodyEffect, isSwordEscortEffect, swordCustodyItem } from "./sword-custody";
 import { travelsAlone } from "./milo-wait";
 import { isConstruction, isForging } from "./construction";
 import { currentRules, characterCapabilities } from "./world-rules";
@@ -196,6 +197,32 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     for (const beat of raw.beats.filter(b=>!(b.kind==="open"&&b.target===gate.id||b.kind==="transfer"&&b.target===item.id||b.kind==="notice"&&b.target===person.id&&b.text==="The agreement changed."))) emit(beat);
     return {...raw,beats,positions:frame.actors};
   }
+  const sword = proposal.effects.find(isSwordCustodyEffect);
+  if (sword && outcome.success) {
+    const prior = before.swordCustody, oldHolder = prior?.holder ?? "player";
+    const from = oldHolder === "floor" ? prior!.position! : point(oldHolder);
+    frame = copy(after); frame.actors = positions(after);
+    const item = swordCustodyItem(after)!;
+    const holder = after.swordCustody!.holder;
+    const at = holder === "floor" ? after.swordCustody!.position! : point(holder);
+    if (sword.name.startsWith("pledge") && !before.things.find(t=>t.id==="echo-door")!.tags.includes("open"))
+      emit({kind:"open",target:"echo-door",name:find("echo-door")!.name,text:`${find("echo")!.name} opens the gate under your sword pledge.`,point:point("echo-door")});
+    const transferText=sword.name==='pledge-thud' ? 'Chairman holds your sword until you return with Thud.'
+      : sword.name==='pledge' ? 'Chairman holds your sword. It still belongs to you.'
+      : sword.name==='reclaim' ? 'Chairman returns your sword. You can use it again.'
+      : sword.name==='give' ? 'You give away your sword. It now belongs to its holder.'
+      : sword.name==='drop' ? 'Your sword is on the floor. Pick it up to use it.'
+      : 'You pick up your sword. It is yours to use again.';
+    emit({kind:"transfer",target:item.id,name:item.name,text:transferText,item,from,point:at});
+    for (const beat of raw.beats.filter(b=>!(b.kind==="open"&&b.target==="echo-door"))) emit(beat);
+    return {...raw,beats,positions:frame.actors};
+  }
+  if (outcome.success && proposal.effects.some(isSwordEscortEffect)) {
+    frame=copy(after); frame.actors=positions(after);
+    emit({kind:"notice",target:"thud",name:"Thud",text:outcome.changes.find(line=>line.startsWith("Thud ")) ?? "Thud heard your request.",point:point("thud")});
+    for (const beat of raw.beats) emit(beat);
+    return {...raw,beats,positions:frame.actors};
+  }
   const contactWords = [proposal.understanding,...proposal.effects.filter(e=>e.kind==="say" && e.target==="player").map(e=>e.text)].join(" ");
   const closeConversation = /\b(?:hands?|handshake|hug|embrace|whisper|hånd|hånden|klem|hvisk)\b/i.test(contactWords);
   const calling = /\b(?:shout|yell|call out|call across|from across|rop|roper)\b/i.test(contactWords);
@@ -210,6 +237,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       if(materialRules(before)) approach("milo",exit,"object",exitName);
       else approach("milo",point("player"),"contact");
     }
+    if(before.swordCustody?.escort?.following) approach("thud",exit,"object",exitName);
     frame=copy(after); frame.actors=positions(after);
     for (const beat of raw.beats) emit({...beat,point:roomLayout(frame).pointFor(beat.target)});
     return {...raw,beats,positions:frame.actors};
@@ -296,7 +324,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       else if(attacker) approach(attacker,"player","contact");
     } else if (beat.kind==="miss") {
       const attempt=proposal.effects.find(e=>e.kind!=="say" && e.target);
-      if (attempt && !isGateToll(attempt) && find(attempt.target) && !["wait","travel","defend","retreat","operate"].includes(attempt.kind)) {
+      if (attempt && !isGateToll(attempt) && !isSwordCustodyEffect(attempt) && find(attempt.target) && !["wait","travel","defend","retreat","operate"].includes(attempt.kind)) {
         const target=find(attempt.target)!,holder=find(target.place),focus=holder?.kind==="person" ? holder : target;
         approach("player",focus.id,focus.kind!=="person" ? "object" : attempt.kind==="tag" && ["friendly","distracted"].includes(attempt.tag) && !closeConversation ? "conversation" : "contact");
       }
@@ -355,5 +383,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     }
   }
   if (contactRules(before) && !responsesShown) checkedMoves(outcome.responses);
+  if (after.swordCustody && before.swordCustody?.holder !== after.swordCustody.holder) {
+    frame.swordCustody=copy(after.swordCustody);
+    const item=swordCustodyItem(after)!;
+    emit({kind:"transfer",target:item.id,name:item.name,text:"The sword falls to the floor. Its ownership has not changed.",item,point:after.swordCustody.position ?? point("player")});
+  }
   return {...raw,beats,positions:copy(frame.actors!)};
 }

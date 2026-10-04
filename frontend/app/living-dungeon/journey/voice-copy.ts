@@ -74,7 +74,7 @@ export function spokenOutcome(changes: string[], world?: World | null): string {
   if (solo) return solo;
   const victory = changes.find(line => /^You and Milo pass Echo and reach the surface together\./.test(line));
   if (victory) return "You and Milo reached the surface. You found your way home together.";
-  const priority = (line: string) => health.selected.has(line) ? 109 : upcoming && line === upcoming ? 108 : line === "That attempt failed." ? 100 : /later steps did not run|remaining plan stops/.test(line) ? 110 : /The plan was interrupted|This step fails/.test(line) ? 100 : /^You: “/.test(line) ? -20 : /: “/.test(line) ? 10
+  const priority = (line: string) => health.selected.has(line) ? 109 : upcoming && line === upcoming ? 108 : line.startsWith("Attempt stopped:") ? 115 : line.startsWith("Current state:") ? 105 : line.startsWith("Completed first:") ? 70 : line === "That attempt failed." ? 100 : /later steps did not run|remaining plan stops/.test(line) ? 110 : /The plan was interrupted|This step fails/.test(line) ? 100 : /^You: “/.test(line) ? -20 : /: “/.test(line) ? 10
     : /no longer bound|Milo is free/.test(line) ? 100
     : /hits back|health|defeated|yields/i.test(line) ? 95
     : priorities.has(line) ? priorities.get(line)!
@@ -86,7 +86,7 @@ export function spokenOutcome(changes: string[], world?: World | null): string {
     : /→|covers|extinguish|holds|muffles|soaks|made/.test(line) ? 60
     : /^You:/.test(line) ? -20 : /: “/.test(line) ? 10 : /promise/i.test(line) ? 20 : 40;
   // Recipe affordances describe possible future uses, not what just happened.
-  const meaningful = changes.filter(line => !isOutcomeHeader(line) && !/^.+ can (block a line of sight|make a sound you can trigger remotely|pry open a gate|support a damaged ramp)/.test(line));
+  const meaningful = changes.filter(line => !line.startsWith("Chance check:") && !isOutcomeHeader(line) && !/^.+ can (block a line of sight|make a sound you can trigger remotely|pry open a gate|support a damaged ramp)/.test(line));
   const ranked = meaningful.map((line, index) => ({line:naturalOutcome(line), index, priority:priority(line)})).sort((a,b) => b.priority-a.priority || a.index-b.index);
   // Admit NPC replies together and without truncation. A later thank-you must
   // not replace an earlier refusal, nor may clipping a line remove its ending.

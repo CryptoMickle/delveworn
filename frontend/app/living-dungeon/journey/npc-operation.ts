@@ -1,3 +1,4 @@
+import { swordPassageConsent } from "./sword-custody";
 import { prepareAlongside } from "./milo-collaboration";
 import { openingGateConsent } from './opening-rules';
 /** Explicit authorship for delegated gate actions. Historical tag effects
@@ -29,10 +30,10 @@ export function validateOperation(w:World,e:Effect,p:Proposal) {
   if(gate.tags.some(t=>t==="broken"||t==="burning"))throw new Error("The gate needs to be intact and safe to handle. Repair or extinguish it first.");
   if(gate.tags.includes("open")===e.enabled)throw new Error(`${gate.name} is already ${e.enabled?"open":"closed"}.`);
   if(!e.enabled && w.attachments.some(a=>a.target===gate.id&&a.mode==="brace"))throw new Error("Remove the gate's support before asking someone to close it.");
-  const willing=actor.id==="milo"||(!(w.opening && ["gary","kevin"].includes(actor.id)) && actor.tags.includes("friendly"))||actor.id==="gary"&&w.garyPermission;
+  const willing=e.enabled&&swordPassageConsent(w,actor.id)||actor.id==="milo"||(!(w.opening && ["gary","kevin"].includes(actor.id)) && actor.tags.includes("friendly"))||actor.id==="gary"&&w.garyPermission;
   if(!willing&&p.risk==="safe")throw new Error(`${actor.name} may refuse. Ask with uncertain or bold risk, or gain their cooperation first.`);
   const guard=local(w,roomDefinition(w.room).watcher??"");
-  if(e.enabled&&guard&&guard.id!==actor.id&&!subdued(w,guard.id)&&!(openingGateConsent(w,guard) ?? guard.tags.some(t=>["friendly","distracted","bound"].includes(t)))&&!(guard.id==="gary"&&w.garyPermission)&&p.risk!=="bold")throw new Error("The watcher still opposes this gate opening. A helper does not bypass them; allow bold risk or win their help.");
+  if(e.enabled&&guard&&guard.id!==actor.id&&!swordPassageConsent(w,guard.id)&&!subdued(w,guard.id)&&!(openingGateConsent(w,guard) ?? guard.tags.some(t=>["friendly","distracted","bound"].includes(t)))&&!(guard.id==="gary"&&w.garyPermission)&&p.risk!=="bold")throw new Error("The watcher still opposes this gate opening. A helper does not bypass them; allow bold risk or win their help.");
   return {actor,gate};
 }
 export function applyOperation(w:World,e:Effect,p:Proposal,changes:string[],motions:ContactMotion[],beforeGateChanges?:()=>void) {

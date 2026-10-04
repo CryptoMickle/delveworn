@@ -1,4 +1,5 @@
 "use client";
+import { swordCustodyItem, swordHeldByPlayer } from './sword-custody';
 import { SheathedAvatar } from "./sheathed-avatar";
 import { miloIsPresent, waitingMessage } from "./milo-wait";
 import { characterName } from "../character-identity";
@@ -43,7 +44,8 @@ import { useActorMotion } from "./use-actor-motion";
 import {sceneInspectionTargets} from './scene-inspection';
 import {SceneInspectionChoice} from './scene-inspection-choice';
 import {tiedOpenMaterial} from './tied-support';
-export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, onPlaybackComplete, children, onHelperAction, onEmergencyEscape, helperDisabled = false }: { onPlaybackComplete?: (id:string)=>void; walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; onEmergencyEscape?: () => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
+export type SceneControl = { walkTo(point: Point): void; stop(): void; position(): Point };
+export function JourneyScene({ sceneControlRef, world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, onPlaybackComplete, children, onHelperAction, onEmergencyEscape, helperDisabled = false }: { sceneControlRef?: RefObject<SceneControl | null>; onPlaybackComplete?: (id:string)=>void; walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; onEmergencyEscape?: () => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
   const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment);
   useEffect(()=>{if(moment&&!playback.beat)onPlaybackComplete?.(moment.id);},[moment,playback.beat,onPlaybackComplete]);
@@ -86,13 +88,17 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
     directionFrame.current = null;
   }, [world.room, world.turn, walkingDisabled]);
   const conditions = roomConditions(world), room = roomDefinition(world.room), things = here(world);
+  const swordView=swordCustodyItem(world);
+  const selectable=swordView && (swordView.room===world.room||swordView.room==="party")?[...things,swordView]:things;
   const layout = roomLayout(world);
   const materials = roomMaterials(world, layout);
   function currentPosition(actor = "player"): Point {
     const node = figures.current.get(actor);
     if (node) {
-      const bounds = node.parentElement!.getBoundingClientRect(), style = getComputedStyle(node);
-      return { left: parseFloat(style.left) / bounds.width * 100, top: parseFloat(style.top) / bounds.height * 100 };
+      // CSS left/top remain in layout pixels when room-view camera zoom scales
+      // the painting. Its visual bounding box must not be used as the divisor.
+      const parent = node.parentElement!, style = getComputedStyle(node);
+      if (parent.clientWidth && parent.clientHeight) return { left: parseFloat(style.left) / parent.clientWidth * 100, top: parseFloat(style.top) / parent.clientHeight * 100 };
     }
     return layout.pointFor(actor);
   }
@@ -104,7 +110,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
     if (!onWalk || walkingDisabled) return;
     if (world.room !== resolvedWorld.room) { playback.skip(); return; }
     const target = { left: Math.round(point.left * 100) / 100, top: Math.round(point.top * 100) / 100 };
-    const startingWidth = player.current ? `${parseFloat(getComputedStyle(player.current).width) / player.current.parentElement!.getBoundingClientRect().width * 100}%` : undefined;
+    const startingWidth = player.current ? `${parseFloat(getComputedStyle(player.current).width) / player.current.parentElement!.clientWidth * 100}%` : undefined;
     const motionPlan = onWalk(target, currentPosition(), currentPosition("milo"));
     if (!motionPlan) { setWalkHint(animation.current ? "That spot is blocked. Still walking to your last destination." : "Choose a clear spot on the floor."); return; }
     const {route,companionRoute} = motionPlan;
@@ -150,10 +156,24 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
     directionFrame.current = requestAnimationFrame(faceMovement);
     motion.onfinish = () => { setHeading(headings.at(-1)!); finish(); }; motion.oncancel = finish;
   }
+  useImperativeHandle(sceneControlRef, () => ({
+    walkTo: go,
+    position: () => currentPosition(),
+    stop: () => {
+      if (!animation.current) return;
+      const at = currentPosition();
+      // The persisted destination may still be ahead of the visible feet.
+      onWalk?.(at, undefined, currentPosition('milo'));
+      animation.current.onfinish = null; animation.current.oncancel = null;
+      animation.current.cancel(); animation.current = null;
+      if (directionFrame.current !== null) cancelAnimationFrame(directionFrame.current);
+      directionFrame.current = null; setDestination(null); setWalkHint('Stopped here. No turn spent.');
+    },
+  }));
   const remaining = Math.min(...things.filter(t => conditions.fires.includes(t.id)).map(t => Math.max(0, (t.litAt ?? world.turn) + 2 - world.turn)));
   const renderProp = (t: Thing, benchIndex?: number) => {
     const bench = benchIndex !== undefined, torch = isMountedTorch(t), door = t.id === room.door || t.id === "supply-hatch";
-    const spot = bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : layout.pointFor(t.id);
+    const spot = bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : t.id === "equipped-sword" && t.position ? t.position : layout.pointFor(t.id);
     const machine = machineArtState(t,world);
     const size = t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.wallTorch : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : t.id === "bell" ? PROP_SCALE.bell : displayPropSize(t,world.living?.functions[t.id]);
     return <button key={t.id} data-scene-target={t.id} data-machine={machine ? true : undefined} data-source={t.id === "lift-route-plan" || undefined} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...sceneSize(size, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%`, zIndex: bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${characterName(t)}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!torch && !door && t.id !== "conduit" && t.id !== "bell" && t.id !== "lift-route-plan" && t.id !== "archive-thud-record" && t.water === undefined || undefined}>
@@ -167,9 +187,9 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
   const sound = world.lastSound && things.find(t => t.id === world.lastSound!.source);
   const soundPoint = layout.soundPoint;
   return <div id="journey-room" className={styles.room} aria-label="The room as it is now">
-    <div className={styles.roomCanvas}>
+    <div className={styles.roomCanvas} data-room-canvas>
     <div className={styles.roomTop}><span>{room.name}</span><span>Turn {world.turn} · Suspicion {world.alert}/5</span></div>
-    <div ref={painting} className={`${styles.painting} ${onWalk ? styles.walkable : ""} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} style={{ backgroundImage: `url('${room.art}')` }} data-light={conditions.dark ? "dark" : "lit"} data-walking={!!destination || undefined}
+    <div ref={painting} data-room-painting className={`${styles.painting} ${onWalk ? styles.walkable : ""} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} style={{ backgroundImage: `url('${room.art}')` }} data-light={conditions.dark ? "dark" : "lit"} data-walking={!!destination || undefined}
       role={onWalk ? "group" : undefined} aria-label={onWalk ? "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused." : undefined} tabIndex={onWalk ? 0 : undefined}
       onPointerDown={event => { pointer.current = { x: event.clientX, y: event.clientY }; }} onPointerCancel={() => { pointer.current = null; }}
       onClickCapture={event=>{
@@ -182,7 +202,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
         if(start && Math.hypot(event.clientX-start.x,event.clientY-start.y)>8){
           event.preventDefault();event.stopPropagation();return;
         }
-        const ids=sceneInspectionTargets(event.currentTarget,event.clientX,event.clientY).filter(id=>things.some(t=>t.id===id));
+        const ids=sceneInspectionTargets(event.currentTarget,event.clientX,event.clientY).filter(id=>selectable.some(t=>t.id===id));
         if(ids.length<2)return;
         event.preventDefault();event.stopPropagation();
         setInspectionChoice({world,ids,trigger:target,key:++inspectionSerial.current});
@@ -213,7 +233,7 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
         <span data-room-landmark="workspace" className={styles.zoneTable}>WORKSPACE</span>
       </div>
       {layout.people.map(t => { const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter], walking=t.id === "player" && !!destination || acting.moving===t.id || companionMotion.moving===t.id, direction=t.id === "player" && (!visibleMoment || destination) ? heading : t.id === "milo" && companionBeat ? companionMotion.headingFor(t.id,spot) : acting.headingFor(t.id,spot); return <button key={t.id} data-scene-target={t.id} ref={node=>{if(node)figures.current.set(t.id,node);else figures.current.delete(t.id);if(t.id==="player")player.current=node;}} data-person-id={t.id} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined} data-back-wall={spot.top < 35 || undefined} className={styles.figure} style={{ ...sceneSize({ ...size, height: visibleActorHeight(size.height * floorScale(spot),spot.top) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${characterName(t)}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}>
-        <CharacterMotion thing={t} world={world} walking={walking} facing={direction.facing} reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}>{t.id === "player" && world.swordSheathed ? <SheathedAvatar orientation={direction.orientation} facing={direction.facing} walking={walking} /> : <CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} />}<ConditionArt thing={t} world={world} /></CharacterMotion>{t.id === "witness" && <CarriedReport world={world} />}{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${characterName(t)}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}
+        <CharacterMotion thing={t} world={world} walking={walking} facing={direction.facing} reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined}>{t.id === "player" && (world.swordSheathed || !swordHeldByPlayer(world)) ? <SheathedAvatar unarmed={!swordHeldByPlayer(world)} orientation={direction.orientation} facing={direction.facing} walking={walking} /> : <CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} />}<ConditionArt thing={t} world={world} /></CharacterMotion>{t.id === "witness" && <CarriedReport world={world} />}{vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${characterName(t)}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}{t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}
       </button>; })}
       <MiloHoldArt world={world} />
       <ReportCourierArt world={world} />
@@ -222,13 +242,14 @@ export function JourneyScene({ world: resolvedWorld, walkingFeetRef, selected, o
       {destination && <span className={styles.walkMarker} style={{ left: `${destination.left}%`, top: `${destination.top}%` }} aria-hidden="true" />}
       {things.filter(t => isMountedTorch(t) || t.id === room.door || t.id === "supply-hatch" || t.id === "conduit").map(t => renderProp(t))}
       {materials.floor.map(t => renderProp(t))}
+      {world.swordCustody?.holder === "floor" && world.swordCustody.room === world.room && renderProp(swordCustodyItem(world)!)}
       {soundPoint && <div className={styles.soundMark} style={{ left: `${soundPoint.left}%`, top: `${soundPoint.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`Last sound: ${sound?.name ?? "a moved or used-up object"}`}>◎</div>}
       {conditions.fires.filter(id=>!isWallTorch(id)).map(id => { const t = things.find(t => t.id === id)!; const spot = layout.pointFor(t.id); return <div key={id} className={styles.fireMark} style={{ left: `${spot.left}%`, top: `${spot.top - 4}%`, zIndex: 1000 }} role="img" aria-label={`${characterName(t)}: burning`}><span />{characterName(t)}</div>; })}
       {playback.beat && <RoomMoment key={playback.key} beat={playback.beat} world={world} speed={playback.speed} paused={playback.paused} preparing={playback.preparing} />}
-      {choice && <SceneInspectionChoice key={choice.key} things={choice.ids.flatMap(id=>things.find(t=>t.id===id)??[])} onDismiss={dismissInspectionChoice} onSelect={id=>{setInspectionChoice(null);onSelect(id);}} />}
+      {choice && <SceneInspectionChoice key={choice.key} things={choice.ids.flatMap(id=>selectable.find(t=>t.id===id)??[])} onDismiss={dismissInspectionChoice} onSelect={id=>{setInspectionChoice(null);onSelect(id);}} />}
     </div>
     </div>
-    <div className={styles.sceneInfo}>
+    <div className={styles.sceneInfo} data-room-information>
     {visibleMoment && <RoomMomentControls moment={visibleMoment} playback={playback} />}
     {kevinThankYouOffer(world) && kevinThankYouOffer(resolvedWorld) && <div className={styles.npcOffer} aria-label="Kevin’s thank-you offer"><span>Kevin has a thank-you for you.</span><button onClick={() => {
       onSelect("kevin");

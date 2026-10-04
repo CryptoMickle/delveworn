@@ -1,5 +1,6 @@
 import type { Effect, Proposal, Thing, World } from "./engine";
 import { looseMaterial } from "./world-rules";
+import { swordHeldByPlayer } from "./sword-custody";
 import { hasLockedChain } from "./restraint-description";
 
 /** A new action records the chosen method. Historical tag releases keep their
@@ -10,7 +11,7 @@ const SWORD_NAME = "your equipped sword";
 /** An equipment reference is not an inventory object or a crafting component. */
 export function equippedSwordAvailable(w: World): boolean {
   const player = w.things.find(t => t.id === "player" && (t.room === w.room || t.room === "party"));
-  return !!w.opening && !!player && !player.tags.includes("bound")
+  return (!!w.opening || !!w.swordCustody) && !!player && swordHeldByPlayer(w) && !player.tags.includes("bound")
     && (w.combat?.health.player ?? 24) > 0 && !w.combat?.disarmed.includes("player");
 }
 export function chainToolName(w: World, id: string): string | undefined {

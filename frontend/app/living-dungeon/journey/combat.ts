@@ -1,3 +1,5 @@
+import { equippedSwordAvailable } from "./unshackle";
+import { swordCustodyDescription, swordHeldByPlayer } from "./sword-custody";
 import { throwMaterial, landThrow, burningPerson } from "./projectiles";
 import { currentRules, looseMaterial } from "./world-rules";
 import { approachForEffect, contactRules, type ContactMotion } from "./physical-contact";
@@ -31,6 +33,7 @@ export function validateCombat(w: World, p: Proposal) {
   if (maneuvers.length !== 1 || p.effects.some(e => !isCombatEffect(e) && e.kind !== "say") || p.garyDecision !== "none") throw new Error("Choose one combat move per turn. Prepare objects, make deals or collect belongings in a separate attempt.");
   if (w.things.find(t => t.id === "player")?.tags.includes("bound")) throw new Error("Free yourself before fighting or retreating.");
   const e = maneuvers[0];
+  if (w.swordCustody && !equippedSwordAvailable(w) && (["strike", "disarm"].includes(e.kind) && !e.materials.length || e.kind === "defend")) throw new Error("You do not carry an available sword. Recover it before a sword attack or guard, use a real improvised weapon, or retreat.");
   if (e.kind === "rearm") {
     if (!contactRules(w)) throw new Error("Rearming needs a current free expedition.");
     const target = w.things.find(t => t.id === e.target && t.kind === "person" && (t.room === w.room || t.room === "party"));
@@ -127,7 +130,7 @@ export function retaliation(w: World, p: Proposal, success: boolean, changes: st
   if (journeyLost(w)) changes.push(vitality(w, "player").health === 0 ? "You fall. This journey is over; your journal is kept. Start a new approach when ready." : "Milo has fallen. You can no longer bring him out; this journey is over. Your journal is kept.");
 }
 export function combatContext(w: World) {
-  return { ...(w.opening ? {swordStance:w.swordSheathed ? "sheathed" : "drawn"} : {}), equippedWeapon: (w.swordSheathed ? "Your sword is sheathed. A sword attack or guard draws it during that combat turn. " : "") + "Your sword: 5 damage on an uncertain hit, 7 on a bold hit. It is equipped combat gear, not a loose crafting material or a key.", ...(contactRules(w) ? {rearming: "rearm restores a present disarmed person's own combat equipment after a reachable approach. No loose item is created or transferred; injuries, surrender and allegiance remain. Friendly or yielded people cooperate. Bound or defeated people cannot be rearmed."} : {}), people: w.things.filter(t => t.kind === "person" && (t.room === w.room || t.room === "party")).map(t => ({ id: t.id, ...vitality(w, t.id), status: combatStatus(w, t.id), ...(contactRules(w) ? {disarmed: !!w.combat?.disarmed.includes(t.id)} : {}), ...(w.combat?.burns?.[t.id] ? {burnActionsRemaining:Math.max(0,w.combat.burns[t.id].litAt+2-w.turn)} : {}), retaliation: w.combat?.disarmed.includes(t.id) ? 1 : STATS[t.id]?.damage ?? 3 })), activeOpponents: opponents(w).map(t => t.id), defeated: journeyLost(w) };
+  return { ...(w.opening ? {swordStance:!swordHeldByPlayer(w) ? "unavailable" : w.swordSheathed ? "sheathed" : "drawn"} : {}), equippedWeapon: !swordHeldByPlayer(w) ? swordCustodyDescription(w) + " Sword attacks and sword guard are unavailable; use an actual improvised weapon or retreat." : (w.swordSheathed ? "Your sword is sheathed. A sword attack or guard draws it during that combat turn. " : "") + "Your sword: 5 damage on an uncertain hit, 7 on a bold hit. It is equipped combat gear, not a loose crafting material or a key.", ...(contactRules(w) ? {rearming: "rearm restores a present disarmed person's own combat equipment after a reachable approach. No loose item is created or transferred; injuries, surrender and allegiance remain. Friendly or yielded people cooperate. Bound or defeated people cannot be rearmed."} : {}), people: w.things.filter(t => t.kind === "person" && (t.room === w.room || t.room === "party")).map(t => ({ id: t.id, ...vitality(w, t.id), status: combatStatus(w, t.id), ...(contactRules(w) ? {disarmed: !!w.combat?.disarmed.includes(t.id)} : {}), ...(w.combat?.burns?.[t.id] ? {burnActionsRemaining:Math.max(0,w.combat.burns[t.id].litAt+2-w.turn)} : {}), retaliation: w.combat?.disarmed.includes(t.id) ? 1 : STATS[t.id]?.damage ?? 3 })), activeOpponents: opponents(w).map(t => t.id), defeated: journeyLost(w) };
 }
 
 export function combatProposal(kind: typeof combatKinds[number], target = "player"): Proposal {

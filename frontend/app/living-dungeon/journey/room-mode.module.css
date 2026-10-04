@@ -1,0 +1,52 @@
+.roomMode{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;height:100dvh;background:#08110c;color:#eee8ce;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+.toolbar{display:flex;gap:12px;align-items:center;padding:6px 12px;min-height:48px;flex-shrink:0;border-bottom:1px solid #506348;background:#112319}.toolbar b{margin-right:auto;font-family:Georgia,serif;font-size:1.1rem}.toolbar span{font-size:.8rem}.toolbar button{padding:6px 10px;font-size:.8rem;min-height:36px}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size;overflow:hidden}.stage :global(#journey-room){width:min(100%,calc((100cqh - 146px)*1.5));margin:0;border:0;max-height:100%;display:flex;flex-direction:column;background:transparent}.stage :global([data-room-canvas]){flex-shrink:0;width:100%}.stage :global([data-room-painting]){aspect-ratio:1.5!important;width:100%}.stage :global([data-room-information]){overflow:auto;max-height:100px;font-size:.75rem}.stage :global([data-room-information])>div{padding-block:5px}.stage :global([data-room-information]) p{margin:4px 0}.stage :global([data-room-information]) button{min-height:32px;padding:4px 8px;font-size:.75rem}
+.readout{padding:8px 16px;flex-shrink:0;border-top:1px solid #4f6448;background:#11261cf5;max-height:23dvh;overflow:auto}.readout p{margin:3px 0;line-height:1.45}.heard{font-size:.78rem;color:#b7c7b1}.warning{color:#f0cf85;font-size:.85rem}
+.controls{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;flex-shrink:0;background:#0b1c12}.controls button{min-height:44px;padding:7px 12px;font-size:.85rem}.controls .voice{display:flex;align-items:center;gap:9px;border-radius:32px;min-width:175px}.voice img{border-radius:50%;border:1px solid #b8c78e}.voice span{display:flex;flex-direction:column;text-align:left}.voice small{font-size:.68rem;font-weight:normal;color:#b8c7ae}.voice[data-voice-state=Listening] img{box-shadow:0 0 10px #b8e7a0}.voice[data-voice-state=Speaking] img{box-shadow:0 0 12px #e2bc6e}
+.details{position:absolute;right:14px;top:60px;bottom:150px;width:min(430px,42vw);background:#10251af5;border:1px solid #809563;border-radius:10px;display:flex;flex-direction:column;box-shadow:0 8px 45px #0009;z-index:2}.details>header{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #667657}.details h2{font-size:1.15rem;margin:0;flex:1}.details>header button{font-size:.75rem;padding:6px}.detailsBody{min-height:0;overflow:auto;padding:14px;scroll-padding:12px;overscroll-behavior:contain}.detailsBody:focus{outline:none}.detailsBody :global(textarea){max-width:100%;font-size:16px}
+.introduction{padding:16px;background:#193022;border:1px solid #96a977;border-radius:9px;margin:10px 0;color:#eee8ce}.introduction small{font-size:.72rem;color:#c4d3aa}.introduction h2{font-family:Georgia,serif;font-size:1.35rem;margin:8px 0}.introduction p{font-size:.9rem;line-height:1.5;margin:8px 0}.introduction>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.introduction button{font-size:.8rem;padding:8px 12px}.roomMode>.introduction{position:absolute;left:12px;top:65px;width:min(330px,30vw);max-height:calc(100dvh - 235px);overflow:auto;z-index:3;box-shadow:0 8px 50px #000b}
+@media(max-width:700px){.toolbar{gap:5px;padding:4px 8px;flex-wrap:wrap}.toolbar b{font-size:.95rem}.toolbar span{font-size:.7rem}.toolbar button{padding:4px 6px;font-size:.7rem;min-height:32px}.controls{gap:4px;padding:6px}.controls button{padding:6px;font-size:.7rem}.controls .voice{min-width:120px;gap:5px}.voice img{width:32px;height:32px}.voice small{font-size:.6rem}.readout{padding:7px 10px;font-size:.85rem;max-height:22dvh}.details{top:auto;bottom:67px;right:6px;left:6px;width:auto;max-height:47dvh}.roomMode>.introduction{top:auto;bottom:67px;right:6px;left:6px;width:auto;max-height:43dvh;margin:0}.stage :global(#journey-room){width:min(100%,calc((100cqh - 130px)*1.5))}}
+@media(prefers-reduced-motion:no-preference){.voice[data-voice-state=Listening] img{animation:listen 2.5s ease-in-out infinite}@keyframes listen{50%{box-shadow:0 0 18px #b8e7a0}}}
+
+.stage{position:relative}.stage :global([data-room-canvas]){overflow:hidden}.stage :global([data-room-painting]){transform:scale(var(--room-zoom,1));transform-origin:var(--room-x,50%) var(--room-y,50%)}.camera{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;z-index:1}.camera button{padding:4px 8px;min-height:32px;font-size:.75rem;background:#10251aed}
+/* Outrank the legacy page's generic button/font rules without altering room sprites. */
+.roomMode .toolbar button{padding:6px 10px;font-size:.8rem;min-height:36px;white-space:nowrap}
+.roomMode .controls button{padding:7px 12px;font-size:.85rem;min-height:44px;line-height:1.25;overflow-wrap:normal}
+.roomMode .camera button{padding:4px 8px;font-size:.75rem;min-height:32px}
+.roomMode .readout p{margin:3px 0;line-height:1.4}
+.roomMode .details h2{font-size:1.15rem;margin:0}.roomMode .details>header button{font-size:.75rem;padding:6px}
+.roomMode .introduction p{margin:8px 0;font-size:.9rem}.roomMode .introduction h2{font-size:1.35rem;margin:8px 0}.roomMode .introduction button{font-size:.8rem;padding:8px 12px}
+@media(max-width:700px){
+ .roomMode .toolbar button{padding:4px 6px;font-size:.7rem;min-height:32px}.roomMode .toolbar{min-height:40px}
+ .roomMode .controls{display:grid;grid-template-columns:minmax(108px,1.65fr) repeat(4,minmax(0,1fr));gap:3px}
+ .roomMode .controls button{padding:6px 3px;font-size:.65rem;min-height:44px;white-space:nowrap}
+ .roomMode .controls .voice{min-width:0;gap:5px;white-space:normal;font-size:.68rem}.roomMode .voice img{width:27px;height:27px;flex-shrink:0}.roomMode .voice small{display:none}.roomMode .voice span{min-width:0;overflow-wrap:anywhere}
+ .roomMode .camera button{min-height:28px;padding:3px 7px;font-size:.7rem}.roomMode .readout{max-height:21dvh;font-size:.82rem}
+}
+
+/* The goal is in the persistent readout and light is in the toolbar. */
+.stage :global([aria-label="Room conditions"])>span:first-of-type{display:none}.roomMode .stage :global([aria-label="Room conditions"]){padding:4px 12px}.roomMode .stage :global([data-room-information]){position:relative;z-index:1;isolation:isolate}.roomMode .camera{bottom:auto;top:8px;left:6px}
+
+/* Reflow with the user's font size, without clipping navigation labels. */
+.roomMode .toolbar b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roomMode .details>header{flex-wrap:wrap;flex-shrink:0}
+.roomMode .details h2{flex:1 1 8rem;min-width:min(100%,8rem);overflow-wrap:normal}
+.roomMode .details>header button{max-width:100%;white-space:normal}
+@media(max-width:700px){
+ .roomMode .toolbar b{flex:1 1 10rem}
+ .roomMode .controls{display:flex;flex-wrap:wrap;gap:4px}
+ .roomMode .controls button{flex:1 0 auto}
+ .roomMode .controls .voice{flex:1.65 0 6.75rem;min-width:min(100%,6.75rem)}
+ .roomMode .voice span{overflow-wrap:normal}
+ .roomMode .details{bottom:calc(var(--room-controls-height,67px) + 8px);max-height:min(60dvh,calc(100dvh - var(--room-toolbar-height,80px) - var(--room-controls-height,67px) - 16px))}
+ .roomMode>.introduction{bottom:calc(var(--room-controls-height,67px) + 8px);max-height:min(50dvh,calc(100dvh - var(--room-toolbar-height,80px) - var(--room-controls-height,67px) - 16px))}
+ .roomMode .stage :global([data-room-canvas])>div:first-child{flex-wrap:wrap;gap:2px 8px;padding:6px 10px;overflow-wrap:normal}
+}
+
+/* Reserve space for camera controls so enlarged text cannot cover the room name. */
+.roomMode .stage{padding-top:calc(1.4rem + 14px)}
+
+/* At large text sizes on a short screen, scroll the room pane instead of
+   collapsing its painting and room name into a few pixels. */
+.roomMode .stage{overflow:auto;align-items:flex-start;overscroll-behavior:contain}
+.roomMode .stage :global(#journey-room){min-width:min(100%,240px);flex-shrink:0}

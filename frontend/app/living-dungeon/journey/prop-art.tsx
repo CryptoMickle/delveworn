@@ -11,6 +11,7 @@ import { hasLockedChain } from "./restraint-description";
 
 /** Painted material families preserve arbitrary player names and checked abilities. */
 export function LoosePropArt({thing:t,world}:{thing:Thing;world?:World}) {
+  if(t.id==="equipped-sword")return <svg viewBox="0 0 1024 1024" aria-hidden="true" data-item-art="adventurer-sword"><image href="/living-dungeon/items/adventurer-sword-v1.webp" width="1024" height="1024"/></svg>;
   if(isWallTorch(t.id))return <HandTorchArtwork lit={t.tags.includes("burning")} fallen={!!t.position}/>;
   if(t.water!==undefined)return <WaterJugArtwork/>;
   if(t.id==="bell")return <AtlasSprite part="bell"/>;

@@ -25,6 +25,8 @@ function coreVisibleOutcome(world:World, changes:string[]):string {
   const ended=changes.find(line=>/^(You fall\.|Milo has fallen\.)/.test(line))
     ?? changes.findLast(line=>/^You(?: and Milo)? (?:reach the surface|pass Echo and reach the surface|take the opened emergency route to the surface|leave the Heart and reach the surface|raise the old lift and reach the surface)/.test(line));
   if(ended)return spokenOutcome([ended]);
+  const attempted=changes.find(line=>line.startsWith("Attempt stopped:"));
+  if(attempted)return spokenOutcome(changes.filter(line=>/^(Attempt stopped:|Current state:|Completed first:)|hits back|health|Promise broken|withdraws/i.test(line)),world);
   const stopped=changes.findLast(line=>line.startsWith("The remaining plan stops:"))
     ?? changes.findLast(line=>line.endsWith("; later steps did not run."));
   const door=world.things.find(t=>t.id===roomDefinition(world.room).door);

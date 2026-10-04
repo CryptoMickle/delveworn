@@ -35,7 +35,14 @@ export function finalOutcomeFacts(world:World, changes:string[]) {
   for(const thing of world.things.filter(t=>t.kind==='object')) {
     const moves=matching(text=>text.startsWith(`${thing.name} → `));
     const releasedWith=releases.filter(index=>changes[index].includes(` with ${thing.name}.`));
-    if(moves.length<2 && !(moves.length && releasedWith.length))continue;
+    const repairTool=matching(text=>text.startsWith("You fit ")&&text.includes(` using ${thing.name}.`));
+    const attached=world.attachments.find(a=>a.material===thing.id)??world.living?.links.find(a=>a.material===thing.id);
+    if(moves.length&&attached) {
+      const target=get(attached.target);
+      add(moves,`${thing.name}: fitted to ${attached.target==='stores-door'?'the loading ramp':target?.name??'its support'}.`,94);
+      continue;
+    }
+    if(moves.length<2 && !(moves.length && (releasedWith.length||repairTool.length)))continue;
     const location=thing.place==='player'?'in your satchel':thing.place==='milo'?'with Milo'
       :world.things.find(person=>person.kind==='person'&&person.id===thing.place)?.name;
     const where=location ? (thing.place==='player'||thing.place==='milo'?location:`with ${location}`)
@@ -50,6 +57,12 @@ export function finalOutcomeFacts(world:World, changes:string[]) {
       }
     }
     for(const index of matching(text=>/^Promise kept:/.test(text)&&text.includes(thing.name==='Iron key'?'Gary’s key':thing.name)))add([index],thing.id==='key'?"Promise kept: key returned.":changes[index],93);
+  }
+  const ramp=matching(text=>/forms a repaired ramp\.|to the loading ramp using |^Removing its support leaves the ramp/.test(text));
+  if(ramp.length&&get('stores-door')) {
+    add(ramp,get('stores-door')!.tags.includes('broken')?'The loading ramp is broken.':'The loading ramp is repaired.',96);
+    const part=support('stores-door');
+    if(part&&!facts.some(f=>f.text.startsWith(`${part.name}: fitted`)))add(ramp,`${part.name}: fitted to the loading ramp.`,94);
   }
   // Ignore gathering: seeing a pump part in the satchel is not a repaired pump.
   const water=matching(text=>/^(?:The pump works\.|Water power now reaches the old lift\.|The repaired pump now powers the old lift\.|The unwedged sluice springs back\.|Sluice wheel:)/.test(text)
@@ -84,7 +97,11 @@ export function finalOutcomeFacts(world:World, changes:string[]) {
     if(!made.length)continue;
     add(made,constructionFact(world,thing,functions),94);
     const creation=made.map(index=>changes[index]).find(text=>text.includes(` → ${thing.name}. `));
-    if(creation)add(made,`${creation.slice(0,creation.indexOf(" → ")).replaceAll(" + "," and ")} were used to make ${thing.name}.`,91);
+    if(creation) {
+      const materials=creation.slice(0,creation.indexOf(" → ")).split(" + ");
+      add(made,`${materials.join(" and ")} were used to make ${thing.name}.`,91);
+      for(const name of materials)if(!world.things.some(t=>t.name===name))for(const index of matching(text=>text.startsWith(`${name} → `)))replaced.add(index);
+    }
   }
   // Gathering remains in the journal; the compact reply spends its space on
   // the checked result and occupied or consumed materials instead.

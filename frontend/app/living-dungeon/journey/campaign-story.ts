@@ -1,3 +1,4 @@
+import { thudEscortDescription } from "./sword-custody";
 import type { Proposal, Resolution, World } from './engine';
 import type { JourneyMemory } from './journal-memory';
 import { characterCapabilities, looseMaterial } from './world-rules';
@@ -229,7 +230,8 @@ export function campaignEnding(w: World): CampaignEnding | null {
   const introduction = withMilo ? 'In daylight, Milo unfolds his map. This time, the line back to the surface is one you actually followed.' : w.miloHome ? 'You step into daylight. Milo made it home before you.' : 'You step into daylight on your own.';
   if (w.miloWaiting) facts.push(`Milo is still waiting in ${roomDefinition(w.miloWaiting.room).name}.`);
   else if (!withMilo && !w.miloHome && thing(w, 'milo')) facts.push('Milo did not accompany you to the surface.');
-  if (w.thudHome) facts.push(`Thud reached the surface through ${w.thudHome.route === 'emergency' ? 'the emergency passage you opened' : w.thudHome.liftPower === 'manual' ? 'the repaired manual lift' : 'the water-powered lift'}.`);
+  if (thudEscortDescription(w)) facts.push(thudEscortDescription(w)!);
+  else if (w.thudHome) facts.push(`Thud reached the surface through ${w.thudHome.route === 'emergency' ? 'the emergency passage you opened' : w.thudHome.liftPower === 'manual' ? 'the repaired manual lift' : 'the water-powered lift'}.`);
   else if (w.visited.includes(7)) facts.push(vitality(w, 'thud').health === 0 ? 'Thud was defeated in the pens.' : thing(w, 'thud')?.tags.includes('bound') ? 'Thud remains held in the pens.' : 'Thud is free of his clasp and remains in the pens.');
   else if (learned(w, 'thud-record') || learned(w, 'milo-promise')) facts.push('You did not visit Thud. The account you learned did not establish his current condition.');
   const toll = Object.entries(w.living?.gifts ?? {}).find(([, deed]) => deed.to === 'echo' && deed.gateService === 'echo-door');

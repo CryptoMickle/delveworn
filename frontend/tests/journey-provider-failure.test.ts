@@ -9,6 +9,7 @@ for(const [status,code] of [[429,'rate_limit_exceeded'],[429,'credit_balance_exh
  const options={env,authorize:async()=> 'allowed' as const,fetchImpl:async()=>{calls++;return Response.json({error:{code,message:'private provider detail test-key-must-not-appear',type:'private-account-value'}},{status,headers:{'Retry-After':'12.5','x-private':'secret-header'}});}};
  for(let i=0;i<2;i++){
   const req=request(),original=await req.clone().text();const response=await handleJourney(req,options),body=await response.json();
+  assert.equal(response.headers.get('X-Journey-Provider-Attempts'),'1');assert.match(response.headers.get('Server-Timing')!,/provider_1;dur=/);
   assert.equal(body.source,'unavailable');assert.equal(body.proposal,null);assert.equal(body.failureCode,'provider');
   assert.deepEqual(body.providerFailure,{status,code,retryAfterSeconds:13});assert.equal(calls,i+1);
   assert.doesNotMatch(JSON.stringify(body),/private|test-key|secret-header/);assert.equal(JSON.parse(original).save.entries.length,0);

@@ -1,3 +1,4 @@
+import { thudEscortDescription } from "./sword-custody";
 import type { Effect, Proposal, World } from "./engine";
 import { heartJourney } from "./heart-rooms";
 import { escapeRoutesOpen } from "./heart-rules";
@@ -74,6 +75,8 @@ export function applyThudHome(w: World, e: Effect, p: Proposal, changes: string[
 
 export function thudHomeContext(w: World) {
   if (!heartJourney(w) || !w.visited.includes(PENS_ROOM) && w.room !== PENS_ROOM) return undefined;
+  const escort=thudEscortDescription(w);
+  if (escort) return { status: w.swordCustody!.escort!.reachedSurface ? "safe-at-surface" : w.swordCustody!.escort!.following ? "accompanying-player" : "waiting-in-room", canGoHome:false, reason:escort };
   if (w.thudHome) return { status: "safe-at-surface", canGoHome: false, route: w.thudHome.route, reason: "Thud already left through a checked route. He is not in the dungeon." };
   if (w.room !== PENS_ROOM || thing(w,"thud")?.room !== PENS_ROOM) return { status: "not-here", canGoHome: false, reason: "Talk to Thud in the Beast Pens. A remote change to the Heart does not send him home." };
   try { const passage = thudHomePassage(w); return { status: "in-pens", canGoHome: true, route: passage.route, passage: passage.name }; }
@@ -82,6 +85,7 @@ export function thudHomeContext(w: World) {
 
 /** A known person's interest explains the control before the player chooses. */
 export function thudHeartOpportunity(w: World): string {
+  if (w.swordCustody?.escort) return thudEscortDescription(w) ?? "";
   if (!heartJourney(w) || !w.visited.includes(PENS_ROOM) || w.thudHome || !characterCapabilities(w,"thud").canSpeak) return "";
   return thing(w,"thud")?.tags.includes("bound")
     ? "Thud is still clasped in the pens. An emergency route could give him a way home after he is actually freed; opening it alone does not release him."
@@ -93,7 +97,7 @@ export function personalEnding(w: World) {
   const introduction = w.miloWaiting ? "You reach the surface alone. Milo is still waiting in the dungeon." : w.miloHome ? "You reach the surface. Milo is already safely home." : "Milo unfolds his map in the daylight and marks the way you actually took.";
   if (!heartJourney(w) || !w.visited.includes(PENS_ROOM)) return { introduction, thud: null };
   const thud = thing(w,"thud");
-  const detail = w.thudHome ? `Thud is safe at the surface. He left by ${w.thudHome.route === "emergency" ? "the escape route you opened at the Heart" : w.thudHome.liftPower === "manual" ? "the repaired manual lift" : "the water-powered lift"}.` : !characterCapabilities(w,"thud").canSpeak ? "Thud did not make it out. He was defeated in the dungeon." : thud?.tags.includes("bound") ? "Thud is still held in the Beast Pens. Opening passages did not release his clasp." : "Thud is free of his clasp but still in the Beast Pens. An available route alone did not send him home.";
+  const detail = thudEscortDescription(w) ?? (w.thudHome ? `Thud is safe at the surface. He left by ${w.thudHome.route === "emergency" ? "the escape route you opened at the Heart" : w.thudHome.liftPower === "manual" ? "the repaired manual lift" : "the water-powered lift"}.` : !characterCapabilities(w,"thud").canSpeak ? "Thud did not make it out. He was defeated in the dungeon." : thud?.tags.includes("bound") ? "Thud is still held in the Beast Pens. Opening passages did not release his clasp." : "Thud is free of his clasp but still in the Beast Pens. An available route alone did not send him home.");
   return { introduction, thud: detail };
 }
 

@@ -1,3 +1,4 @@
+import { swordPassageConsent } from "./sword-custody";
 import { openingItemPermission } from './opening-rules';
 import { unsupportedOperatorClaim } from "./npc-operation";
 import { checkProposal, resolve, type Proposal, type World } from "./engine";
@@ -10,7 +11,7 @@ import { itemOwner, agreementRules, isGiftAgreement } from "./item-agreements";
 export function passageFacts(world: World) {
   const room = roomDefinition(world.room), guard = world.things.find(t => t.id === room.watcher);
   return { door: room.door, open: world.things.find(t => t.id === room.door)?.tags.includes("open") ?? false,
-    watcher: room.watcher, willing: !guard || (world.opening && guard.id === "gary" ? world.garyPermission : guard.tags.includes("friendly") || guard.id === "gary" && world.garyPermission) };
+    watcher: room.watcher, willing: !guard || swordPassageConsent(world,guard.id) || (world.opening && guard.id === "gary" ? world.garyPermission : guard.tags.includes("friendly") || guard.id === "gary" && world.garyPermission) };
 }
 
 /** Catch explicit claims of permission/open gates that contradict the checked
@@ -97,4 +98,26 @@ export function hasUnsupportedOutcomeClaim(world: World, proposal: Proposal): bo
     if(!/\b(?:I (?:have )?(?:gave|give|handed|hand|passed|pass) you|you (?:now )?have my)\b/i.test(line))return false;
     return world.things.some(t=>t.kind==="object" && t.place===e.target && [t.name,t.id].some(name=>name.length>3&&line.toLowerCase().includes(name.toLowerCase())) && !["player","milo"].includes(after.things.find(a=>a.id===t.id)?.place??""));
   }));
+}
+
+/** A newly granted passage needs an answer that acknowledges that decision.
+ * Mere wariness or a condition on keeping permission is compatible with it.
+ * Historical dialogue is intentionally never passed through this check. */
+export function hasUnresolvedPassageReply(world:World,proposal:Proposal):boolean {
+ if(proposal.status!=='ready'||!checkProposal(world,proposal).ok)return false;
+ const initial=passageFacts(world),outcome=resolve(world,proposal,0);
+ const after=passageFacts(outcome.segments?.find(s=>s.proposal.effects.some(e=>e.kind==='travel'))?.before??outcome.world);
+ if(!after.open||!after.willing||initial.open&&initial.willing)return false;
+ const acknowledges=/\b(?:you (?:can|may)|let you|allow you|permit you|(?:gate|door) is open|I(?:['’]ll| will) open|I accept|I agree|go (?:on|ahead|through)|pass (?:through|for now))\b/i;
+ // A future decision conditional on still believing/convinced is not the
+ // same as permission that applies now while the player keeps their word.
+ const undecided=/\b(?:if|once|when|until) (?:I|we) (?:can |come to )?(?:believe|trust|know|decide|am convinced|are convinced|am satisfied|are satisfied)\b/i;
+ return proposal.effects.some(e=>{
+  if(e.kind!=='say'||e.target!==after.watcher)return false;
+  const sentences=e.text.split(/[.!?](?:\s+|$)/).filter(Boolean);
+  const conditionalOffer=sentences.some(line=>acknowledges.test(line)&&undecided.test(line));
+  const granted=sentences.some(line=>acknowledges.test(line)&&!undecided.test(line));
+  if(conditionalOffer&&!granted)return true;
+  return /\b(?:I|we) (?:still )?need (?:to believe|to know|proof|assurance|a reason)\b/i.test(e.text)&&!acknowledges.test(e.text);
+ });
 }

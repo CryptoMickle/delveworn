@@ -1,3 +1,4 @@
+import { swordCustodyItem } from "./sword-custody";
 import { expandArchive } from "./save-archive";
 import type { Save, World } from "./engine";
 
@@ -32,7 +33,9 @@ export function recentConversation(save: Save) {
     });
 }
 export function conversationFor(world: World, c: ConversationContext, save?: Save) {
-  const present = (id: string | null) => world.things.some(t => t.id === id && (t.room === world.room || t.room === "party")) ? id : null;
+  const sword=swordCustodyItem(world);
+  const known=sword ? [...world.things,sword] : world.things;
+  const present = (id: string | null) => known.some(t => t.id === id && (t.room === world.room || t.room === "party")) ? id : null;
   return { ...c, selected: present(c.selected),
     turns: c.turns.map(t => t.selected === undefined ? t : { ...t, selected: present(t.selected) }),
     recent: save ? recentConversation(save) : [] };

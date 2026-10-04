@@ -1,3 +1,4 @@
+import { swordCustodyDescription, swordHeldByPlayer } from "./sword-custody";
 import {isGateToll} from './gate-toll';
 import { travelsAlone, waitingMessage } from "./milo-wait";
 import { chainToolName, openingChainContext } from "./unshackle";
@@ -8,7 +9,7 @@ import { isConstruction } from "./construction";
 /** Derived only from validated replay. Never persisted in World or used as a
  * mechanical input: historical saves keep their exact outcomes and hashes. */
 import { aiContext, here, PROMISES, restoreSave, type Proposal, type ReplayObserver, type Resolution, type World } from "./engine";
-import { recordAttempt, ATTEMPT_MEMORY_INSTRUCTIONS, type AttemptRecord } from "./attempt-memory";
+import { recordAttempt, interruptedAttemptLines, ATTEMPT_MEMORY_INSTRUCTIONS, type AttemptRecord } from "./attempt-memory";
 import { vitality } from "./combat";
 import { roomDefinition } from "./rooms";
 import { currentRules, looseMaterial } from "./world-rules";
@@ -37,7 +38,7 @@ function rescueMethod(w: World, p: Proposal) {
   return tools.length === 1 ? { text: `using ${tools[0].name}`, subjects: [tools[0].id] } : { text: tools.length ? "by forcing the chain with an available tool" : "by opening his chain", subjects: tools.map(t=>t.id) };
 }
 
-function recordStep(memory: JourneyMemory, index: number, step: number, before: World, p: Proposal, result: Resolution) {
+function recordStep(memory: JourneyMemory, index: number, step: number, before: World, p: Proposal, result: Resolution, executionEvidence = false) {
   const after = result.world;
   let serial = 0;
   const base = () => ({ id: `${index}:${step}:${serial++}`, turn: after.turn, room: before.room });
@@ -49,7 +50,9 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if (result.success) for (const e of p.effects) {
     if (e.kind === "say" || e.kind === "reflect") memory.words.push({ ...base(), source: e.kind === "say" ? "statement" : "advice", speaker: e.kind === "say" ? e.target : "tilly", subjects: [e.target], text: e.text });
   }
-  if(!!before.swordSheathed !== !!after.swordSheathed)add("interaction",["player"],after.swordSheathed ? "You sheathed your sword. It did not grant peace or permission." : "You drew your sword.",false,`sword:${after.turn}`,"player");
+  if(swordHeldByPlayer(before) && swordHeldByPlayer(after) && !!before.swordSheathed !== !!after.swordSheathed)add("interaction",["player"],after.swordSheathed ? "You sheathed your sword. It did not grant peace or permission." : "You drew your sword.",false,`sword:${after.turn}`,"player");
+  if (after.swordCustody && (before.swordCustody?.holder !== after.swordCustody.holder || before.swordCustody?.owner !== after.swordCustody.owner || before.swordCustody?.pledge?.status !== after.swordCustody.pledge?.status)) add("transfer",["equipped-sword","player",after.swordCustody.holder],swordCustodyDescription(after),true,`sword-custody:${after.turn}`,"player");
+  if (after.swordCustody?.escort && before.swordCustody?.escort?.following !== after.swordCustody.escort.following) add("interaction",["thud","player"],after.swordCustody.escort.following ? "Thud agreed to accompany you to the threshold." : "Thud stopped accompanying you here.",true,`thud-escort:${after.turn}`,"thud");
   if(!before.miloHome && after.miloHome) add("rescue",["milo"],"Milo went home through the open surface exit. He is safe; you stayed to continue exploring.",true,"milo-home","milo");
   if(!before.miloHome && after.miloHome) for(const item of before.things.filter(t=>t.kind==="object"&&t.place==="milo")) { const now=after.things.find(t=>t.id===item.id); if(now&&now.place!=="milo") add("transfer",["milo",item.id],`Milo left ${item.name} on the floor before going home. It remains in ${roomDefinition(before.room).name}.`,true,`milo-home-item:${item.id}`,"milo"); }
   if(!before.thudHome && after.thudHome) {
@@ -65,7 +68,7 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   for(const beat of result.helperBeats ?? []) if(beat.kind === "transfer") add("transfer",["milo",beat.target,"player"],beat.text,true,`helper-transfer:${after.helper?.started}:${beat.target}:${beat.frame?.helper?.status}`,"milo");
   const gathered = result.preparations?.filter(s => s.kind === "gather") ?? [];
   for (const step of gathered) add("transfer", [step.item.id, step.item.place, "player"], `You collected ${step.item.name} from ${p.effects.some(e=>e.kind==="throw"&&e.materials[0]===step.item.id)&&before.things.some(t=>t.id===step.item.id&&isMountedTorch(t)) ? "the wall bracket" : place(before,step.item.place)} for this attempt.`, false, `gather:${step.item.id}`, "player");
-  if (!result.success && !p.effects.some(e=>e.kind==="throw")) add("attempt", p.effects.map(e=>e.target).filter(Boolean), `The attempt involving ${[...new Set(p.effects.map(e=>name(before,e.target)).filter(Boolean))].join(" and ")||"the room"} failed. ${gathered.length ? "Collected materials remain with you, but the intended effect failed;" : "Its proposed effects did not happen;"} time and automatic reactions still progressed.`, false);
+  if (!result.success && !p.effects.some(e=>e.kind==="throw")) add("attempt", p.effects.map(e=>e.target).filter(Boolean), (executionEvidence ? interruptedAttemptLines(before,p,result).join(' ') : '') || `The attempt involving ${[...new Set(p.effects.map(e=>name(before,e.target)).filter(Boolean))].join(" and ")||"the room"} failed. ${gathered.length ? "Collected materials remain with you, but the intended effect failed;" : "Its proposed effects did not happen;"} time and automatic reactions still progressed.`, false);
 
   for (const e of p.effects.filter(e=>e.kind==="throw")) {
     const item=after.things.find(t=>t.id===e.materials[0]);
@@ -162,12 +165,12 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
   if (before.won && !after.won) add("travel",travelsAlone(after)?["player"]:["player","milo"],`${travelsAlone(after) ? "You returned alone" : "You and Milo returned"} from the surface to ${roomDefinition(after.room).name} to keep exploring. The earlier escape and its consequences still happened.`,true,`return:${after.room}`,"player");
 }
 
-export function memoryObserver(memory: JourneyMemory): ReplayObserver {
+export function memoryObserver(memory: JourneyMemory, options: {executionEvidence?: boolean} = {}): ReplayObserver {
   return (index,before,p,result) => {
-    const attempt=recordAttempt(index,before,p,result);
+    const attempt=recordAttempt(index,before,p,result,options.executionEvidence === true);
     if(attempt) memory.recentAttempts=[...(memory.recentAttempts??[]),attempt].slice(-3);
     const steps = result.segments?.length ? result.segments : [{before,proposal:p,result}];
-    steps.forEach((s,i)=>recordStep(memory,index,i,s.before,s.proposal,s.result));
+    steps.forEach((s,i)=>recordStep(memory,index,i,s.before,s.proposal,s.result,options.executionEvidence));
     const old=before.echoReserve,now=result.world.echoReserve;
     if(old&&now) {
       let serial=0;
@@ -187,9 +190,9 @@ export function memoryObserver(memory: JourneyMemory): ReplayObserver {
     }
   };
 }
-export function readJourney(save: unknown) {
+export function readJourney(save: unknown, options: {executionEvidence?: boolean} = {}) {
   const memory: JourneyMemory = { events: [], words: [] };
-  const world = restoreSave(save,memoryObserver(memory));
+  const world = restoreSave(save,memoryObserver(memory,options));
   return world ? { world, memory } : null;
 }
 
