@@ -1,0 +1,20 @@
+✔ the paid source remains a recorded clarification, not a successful creative test (1.783625ms)
+✔ campaign wood retains leverage when made into an actual tool, with arbitrary names and no key substitution (1166.836792ms)
+✔ an actual partial force failure leaves the created wooden tool splintered and both source materials consumed (198.685792ms)
+✔ safe or uncertain cannot force a constructed wooden tool, and pure cloth or a name cannot supply rigidity (234.388667ms)
+✔ campaign construction does not bypass broken (26.260416ms)
+✔ campaign construction does not bypass burning (26.827792ms)
+✔ campaign construction does not bypass attached (0.866417ms)
+✔ campaign construction does not bypass held by Gary (0.703292ms)
+✔ campaign construction does not bypass remote (0.778792ms)
+✔ campaign construction does not bypass bound player (1.070334ms)
+✔ ordinary marked openings retain the original construction and replay semantics (329.965541ms)
+✔ a free mocked interpretation preserves the captured design with the campaign extension, without replaying paid success (1026.6305ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3381.719667

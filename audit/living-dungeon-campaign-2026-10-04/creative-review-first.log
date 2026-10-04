@@ -1,0 +1,115 @@
+✔ the paid source remains a recorded clarification, not a successful creative test (4.60775ms)
+✖ campaign wood retains leverage when made into an actual tool, with arbitrary names and no key substitution (4.859958ms)
+✔ an actual partial force failure leaves the created wooden tool splintered and both source materials consumed (302.385ms)
+✔ safe or uncertain cannot force a constructed wooden tool, and pure cloth or a name cannot supply rigidity (259.03775ms)
+✔ campaign construction does not bypass broken (44.27125ms)
+✔ campaign construction does not bypass burning (48.828792ms)
+✔ campaign construction does not bypass attached (2.194292ms)
+✔ campaign construction does not bypass held by Gary (2.468625ms)
+✔ campaign construction does not bypass remote (1.905333ms)
+✔ campaign construction does not bypass bound player (2.095333ms)
+✔ ordinary marked openings retain the original construction and replay semantics (834.501083ms)
+✖ a free mocked interpretation preserves the captured design with the campaign extension, without replaying paid success (93.029875ms)
+✔ only an explicit fresh campaign opts in; invalid flags, versions, origins and reserve combinations are rejected (5.848583ms)
+✔ unmarked opening world and journal retain exact pre-campaign fingerprints (436.6155ms)
+✔ unseen sources and their contents are absent from opening AI context; room entry is not reading (3334.405292ms)
+✔ reading records exact provenance without advancing time, reports, combat, fire or NPC agendas (534.19775ms)
+✔ remote, destroyed, burning, occupied and unreadable sources cannot reveal information (2429.036208ms)
+✔ canonical inspection cannot smuggle claims or a timed action; rereading cannot duplicate knowledge (433.331125ms)
+✔ the carried original can be read elsewhere; a document read never starts the Milo conversation (393.215041ms)
+✔ Milo’s revelation requires a local living free speaker and does not create player debt (391.685375ms)
+✔ read events and authored revelations survive JSON reload and real journal compaction exactly (2806.443333ms)
+✔ the Lift source gives a control diagram, not completed operations, rescues or remote knowledge (1.594875ms)
+✔ captured actual AI preserves the chosen tool and recalls it without an extra turn (3360.912708ms)
+✔ a selected lever stays risky with a key in the satchel, reaches Milo and records only that tool (2437.128584ms)
+✔ a failed force attempt gathers only the selected tool, keeps the chain closed and records no rescue (1164.808333ms)
+✔ a chosen key works safely without collecting a spare lever and is retained for return (2654.615125ms)
+✔ explicit planks cannot secretly use a pocketed key; old stored tag releases still replay as before (153.788916ms)
+✔ a selected method cannot bypass broken (879.893583ms)
+✔ a selected method cannot bypass burning (652.243167ms)
+✔ a selected method cannot bypass held by Gary (651.539917ms)
+✔ a selected method cannot bypass remote (682.324792ms)
+✔ a selected method cannot bypass occupied (581.388584ms)
+✔ a selected method cannot bypass bound player (688.801ms)
+✔ a selected method cannot bypass two tools (774.725958ms)
+✔ a selected method cannot bypass no tool (717.651792ms)
+✔ a selected method cannot bypass rope restraint (2534.680958ms)
+✔ the AI schema requests an explicit method and repairs a missing tool without borrowing a hidden fallback (1665.356208ms)
+✔ an invalid chosen material stays unexecuted after repair instead of falling back to the key (425.11275ms)
+✔ new rules are opt-in by save version; historical saves retain atomic timing and room layout (155.997375ms)
+✔ successful earlier steps survive a later failed attempt (68.5735ms)
+✔ room suspicion calms down and does not leak into an unvisited room (317.306ms)
+✔ notes are free, editable and persist beyond twenty conversations (108.72825ms)
+✔ material functions cannot turn food into a barrier (2.238583ms)
+✔ a disguise reserves its real garment until removed (66.961583ms)
+✔ a connected lure works remotely and cannot reuse its attached cord (116.1325ms)
+✔ Kevin’s room has two mechanically different crossing solutions (833.571292ms)
+✔ Kevin can heal wounds once, and promises with NPCs have actual consequences (259.007584ms)
+✔ placed screens affect line of sight and the actual chance (1.440792ms)
+✔ a missed attack still breaks a promise to spare its target (113.648ms)
+✔ v4 journals replay deterministically and continue beyond 120 turns (536.433709ms)
+✔ summary prioritises rescue, gifts and victory; objectives change with state (5.035291ms)
+✔ walking does not change the pending action binding; another real action does (2.248125ms)
+✔ the API grounds a short follow-up in its unresolved conversation and selection (641.490208ms)
+✔ removing a ramp's real support closes that crossing again (312.537667ms)
+✔ a restraint remains visible with its captive and can be detached, freeing them (116.926958ms)
+✔ staged sequential ownership retains both a loan and its return (224.710875ms)
+✔ new name labels stay separate even when saved actors stand together (5.860792ms)
+✔ unsupported gift narration is caught without inventing a transfer (461.811959ms)
+✔ one bounded mechanical repair retains intent instead of returning the first invalid plan (664.233917ms)
+✔ long journals compress without losing an action, location, preference or outcome (9371.735042ms)
+✔ an aggressive four-room route can win using disarm and Kevin's limited help (683.604875ms)
+✔ a resourceful route can rescue Milo, climb the ramp and stop reports without combat (401.042167ms)
+✔ Tilly can recall a lasting preference without speaking through an NPC or spending a turn (49.398333ms)
+✔ a bounded provider envelope can include metadata beyond 32KB without discarding a valid agreement (42.041958ms)
+✔ dialogue about health or escape cannot hide a gift or announce a false victory (1.032875ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 63
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20563.448542
+
+✖ failing tests:
+
+test at tests/journey-campaign-creative.test.ts:2:2975
+✖ campaign wood retains leverage when made into an actual tool, with arbitrary names and no key substitution (4.859958ms)
+  AssertionError [ERR_ASSERTION]: Cannot read properties of null (reading 'combat')
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-campaign-creative.test.ts:34:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/journey-campaign-creative.test.ts:2:9058
+✖ a free mocked interpretation preserves the captured design with the campaign extension, without replaying paid success (93.029875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unavailable'
+  - 'ai'
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-campaign-creative.test.ts:109:47)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unavailable',
+    expected: 'ai',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

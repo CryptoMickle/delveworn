@@ -1,0 +1,536 @@
+{
+  "purpose": "Diagnostic contact sheets of captured rendered UI; source screenshots and artwork unchanged. Later gallery-final images supersede corresponding gallery captures.",
+  "baseRuntime": "2474fcb",
+  "changedStateRuntime": "d2dfe5e",
+  "screens": [
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "opening",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-opening-desktop-chromium/opening.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        837
+      ],
+      "sha256": "4521b73798d7e6695dee95a1e6f16212217e7901a0f4457e8550faf08bc37d50"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "stores",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-stores-desktop-chromium/stores.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        816
+      ],
+      "sha256": "2bff100af5b5161d0d5a9ae68591e1aa10aea6052237f18be8b0bee58b33fa35"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "stores-repaired",
+      "source": "gallery/journey-campaign-gallery-c-2c2a8-oom-gallery-stores-repaired-desktop-chromium/stores-repaired.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        816
+      ],
+      "sha256": "7a98caacb472de66b045ce8ac30aaca0569edf85de51c9537286439007f30338"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "alcove",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-alcove-desktop-chromium/alcove.png",
+      "rechecked": true,
+      "sourcePixels": [
+        826,
+        816
+      ],
+      "sha256": "9fad91cd064a15f271c341dff918d2fb06247e1871438683bd5fee629bbc9f4f"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "archive",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-archive-desktop-chromium/archive.png",
+      "rechecked": true,
+      "sourcePixels": [
+        826,
+        816
+      ],
+      "sha256": "89232ef4f8c2d7a30cd03b88f58dcc83068dc958d46fa00f093a26f3076d7a1b"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "archive-closed",
+      "source": "gallery-final/journey-campaign-gallery-c-4d62a-room-gallery-archive-closed-desktop-chromium/archive-closed.png",
+      "rechecked": true,
+      "sourcePixels": [
+        826,
+        877
+      ],
+      "sha256": "cc0e469da170bd8f4315a6f3aeca4571ea69bedcd08af1e1f72e1556c820788c"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "archive-read",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-archive-read-desktop-chromium/archive-read.png",
+      "rechecked": true,
+      "sourcePixels": [
+        826,
+        816
+      ],
+      "sha256": "804e5e729eb37bedbe0f31e1c151395681346013977e5526dc72666e77afdfc0"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "echo",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-echo-desktop-chromium/echo.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        877
+      ],
+      "sha256": "0eccb95f4081e24ab68ad33543669b3119b3b7bc1bd4de4937eeb5f531766a5e"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "works",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-works-desktop-chromium/works.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        961
+      ],
+      "sha256": "85ea3554647442cbdf266c02805f6a269c0ad80f148f9ea9ebf6b76880720f7e"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "works-powered",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-works-powered-desktop-chromium/works-powered.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        941
+      ],
+      "sha256": "267972f58a41c8c5ba67244d64d86a723ccafb76f7e38341e6d6afdd463038b1"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "pens",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-pens-desktop-chromium/pens.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        897
+      ],
+      "sha256": "05fde9e95add2cedc165f531fdedc7d76de57119304904a4b1c2ffe8b7f057a7"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "pens-freed",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-pens-freed-desktop-chromium/pens-freed.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        877
+      ],
+      "sha256": "9e08f4d2ae749e01278727ed8eef673b16fdc8de63ed032d101a610a39b8f8bf"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "lift",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-lift-desktop-chromium/lift.png",
+      "rechecked": true,
+      "sourcePixels": [
+        826,
+        961
+      ],
+      "sha256": "c7509fc276cb780c22940153cf2510d2461eabc40d17d8f7a637bae1ad938f17"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "lift-ready",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-lift-ready-desktop-chromium/lift-ready.png",
+      "rechecked": true,
+      "sourcePixels": [
+        826,
+        941
+      ],
+      "sha256": "b44bf0d546871376b461ba6bcfb4409ac625047efbd282d1437563c8c2511845"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "lift-read",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-lift-read-desktop-chromium/lift-read.png",
+      "rechecked": true,
+      "sourcePixels": [
+        826,
+        941
+      ],
+      "sha256": "b44bf0d546871376b461ba6bcfb4409ac625047efbd282d1437563c8c2511845"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "thud-home",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-thud-home-desktop-chromium/thud-home.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        942
+      ],
+      "sha256": "bdac94573a372bc34d55ddb13fe8a5e88082e744a512c1c9c38457f148afebea"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "foundry",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-foundry-desktop-chromium/foundry.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        961
+      ],
+      "sha256": "ad17abd961de31055d0e94c866c160d2469946b531aa95de5da96800cfb39d09"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "foundry-ready",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-foundry-ready-desktop-chromium/foundry-ready.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        941
+      ],
+      "sha256": "d4fb6e2d1df7d9f9c84a7495f793a30cd8dc82a57e7b6edb242fd079d2ff5b29"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "office",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-office-desktop-chromium/office.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        941
+      ],
+      "sha256": "14718f794c8548c1d9e7891d95f016d9d27ea8718d214cbd6107c1cc44316994"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "office-authorized",
+      "source": "gallery/journey-campaign-gallery-c-6defa-m-gallery-office-authorized-desktop-chromium/office-authorized.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        941
+      ],
+      "sha256": "14f396ad2ad37a959fc7dd5a39bfe2b3cd2233a2b77e828cb5a7dda6189fb7e1"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "heart",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-heart-desktop-chromium/heart.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        940
+      ],
+      "sha256": "b97f5069b88786034c7cff24f5077371adfd6e4024dc4b9a100f9e502a752072"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "manifold-open",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-manifold-open-desktop-chromium/manifold-open.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        940
+      ],
+      "sha256": "29561881141187160ed5c46b581dd8ec6648be7544fd673085663de0493d4e15"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "surface-short",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-surface-short-desktop-chromium/surface-short.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        816
+      ],
+      "sha256": "8b89786b9b8fa68c3eadb73e6712267af31bc4239cf75f2e3089368f0a4d83e8"
+    },
+    {
+      "platform": "desktop-chromium",
+      "checkpoint": "surface-heart",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-surface-heart-desktop-chromium/surface-heart.png",
+      "rechecked": false,
+      "sourcePixels": [
+        826,
+        816
+      ],
+      "sha256": "a66f09d7e4096a837f89d2b39593e98cd5e5286be7462163da8b1da65e18eb2a"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "opening",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-opening-small-iphone-webkit/opening.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        816
+      ],
+      "sha256": "0fcb96bc49f8994c16dbdde8f7473f7409a5f94c2c4951d93dd565b25ee28917"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "stores",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-stores-small-iphone-webkit/stores.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        812
+      ],
+      "sha256": "11c40093816c42b0a7253ac4840c6e379537df0fbf2d41e9b6cdf0a3ceaf56d7"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "stores-repaired",
+      "source": "gallery/journey-campaign-gallery-c-2c2a8-oom-gallery-stores-repaired-small-iphone-webkit/stores-repaired.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        812
+      ],
+      "sha256": "3797d1e929f445bbce247bd3439afad5d1fb1fa7e928c4fb3d456bfa45fbbdb6"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "alcove",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-alcove-small-iphone-webkit/alcove.png",
+      "rechecked": true,
+      "sourcePixels": [
+        640,
+        776
+      ],
+      "sha256": "c01102b63ce41f3b2f62ecd4bef04887b12ac0e972a4476f3dc7e231ccda8658"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "archive",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-archive-small-iphone-webkit/archive.png",
+      "rechecked": true,
+      "sourcePixels": [
+        640,
+        812
+      ],
+      "sha256": "d4b6256607a572325bf2afe7f4d3f2e636d7fcaf4e4b154c992239ae80637d84"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "archive-closed",
+      "source": "gallery-final/journey-campaign-gallery-c-4d62a-room-gallery-archive-closed-small-iphone-webkit/archive-closed.png",
+      "rechecked": true,
+      "sourcePixels": [
+        640,
+        934
+      ],
+      "sha256": "22323114a6e626948c6084c4e3976615eaee7a54da74911565af34ccf2ce7caa"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "archive-read",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-archive-read-small-iphone-webkit/archive-read.png",
+      "rechecked": true,
+      "sourcePixels": [
+        640,
+        812
+      ],
+      "sha256": "99cfcacc9a2478f23f6b8b966c9d5a8d6010374b2562aa51878723f80b0ba3ee"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "echo",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-echo-small-iphone-webkit/echo.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        934
+      ],
+      "sha256": "68749cd6471bf530b2dcda49f13f6230a8c915c39eabcbe05f861ba4d7aa75dd"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "works",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-works-small-iphone-webkit/works.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1104
+      ],
+      "sha256": "231d6450a8d39ef0c6bf79fbf06277980a98629f8e6457aed327de1f7ca1f858"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "works-powered",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-works-powered-small-iphone-webkit/works-powered.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1064
+      ],
+      "sha256": "0af8efa8d33373f37949fb3dd843e655bc59a04449f5ceef380c4a49dae3b237"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "pens",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-pens-small-iphone-webkit/pens.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        938
+      ],
+      "sha256": "d88251525364db6119a1345fb3f762f7ea57367ce9a47951726c7322d90cafff"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "pens-freed",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-pens-freed-small-iphone-webkit/pens-freed.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        896
+      ],
+      "sha256": "8c7e5a7faba173d5d5b0b5ef101099b1ff3d4a2ff2f99a06255975c8872d3ef7"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "lift",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-lift-small-iphone-webkit/lift.png",
+      "rechecked": true,
+      "sourcePixels": [
+        640,
+        1064
+      ],
+      "sha256": "b594bc521441e0582743c60abc30d250b9c02d1c08059f62dbb17c304dc4c2df"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "lift-ready",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-lift-ready-small-iphone-webkit/lift-ready.png",
+      "rechecked": true,
+      "sourcePixels": [
+        640,
+        1062
+      ],
+      "sha256": "994e6a2a7106531d79906b1fa3475467e890769b47d9f9b136583922d1eb0821"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "lift-read",
+      "source": "gallery-final/journey-campaign-gallery-campaign-room-gallery-lift-read-small-iphone-webkit/lift-read.png",
+      "rechecked": true,
+      "sourcePixels": [
+        640,
+        1062
+      ],
+      "sha256": "0fe8204879d7f2afd596c60c80afb68a2cbe40015bdf7e1cad8d6b5e515d312c"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "thud-home",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-thud-home-small-iphone-webkit/thud-home.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1196
+      ],
+      "sha256": "1727667eace64d94639fc50fe09d5b39db49a43316639de8aea48e01f854b9c0"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "foundry",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-foundry-small-iphone-webkit/foundry.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1102
+      ],
+      "sha256": "ca626c3adf622f84898e62f57d9322eb196f813c897d0eb7dccacb456290ac57"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "foundry-ready",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-foundry-ready-small-iphone-webkit/foundry-ready.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1062
+      ],
+      "sha256": "f4fa3ce36444162953084e877b3a7b35e72c263fa416254c1de2f9089fd458c0"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "office",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-office-small-iphone-webkit/office.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1024
+      ],
+      "sha256": "99b92c17ef961e0e72d45789eb4af28871d80512dd86e20dcb5c2d62396524e3"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "office-authorized",
+      "source": "gallery/journey-campaign-gallery-c-6defa-m-gallery-office-authorized-small-iphone-webkit/office-authorized.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1024
+      ],
+      "sha256": "19ca131607773be31e81945d7a56aa2b6f05bafc7c277a286f3ab4f24425a93a"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "heart",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-heart-small-iphone-webkit/heart.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1062
+      ],
+      "sha256": "a4d9fe5b313674127734f82d2ff7ee8e8b0f2d60527484c5169a65fc2beead75"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "manifold-open",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-manifold-open-small-iphone-webkit/manifold-open.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        1062
+      ],
+      "sha256": "a20b1e15a1f453f1532fdd1c5e78f2ee59ffb611c55cf59a8047d9d0ece7bd92"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "surface-short",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-surface-short-small-iphone-webkit/surface-short.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        812
+      ],
+      "sha256": "3eea14146a4272fb5ee87bef9e84131d582145751df5e053eb0bd788634f96c9"
+    },
+    {
+      "platform": "small-iphone-webkit",
+      "checkpoint": "surface-heart",
+      "source": "gallery/journey-campaign-gallery-campaign-room-gallery-surface-heart-small-iphone-webkit/surface-heart.png",
+      "rechecked": false,
+      "sourcePixels": [
+        640,
+        812
+      ],
+      "sha256": "82a10e9011094a3fd87b5a420d55228940969ca4192200016c49b5fa39da6a35"
+    }
+  ],
+  "sourcePathsRelativeTo": "audit/living-dungeon-campaign-2026-10-04"
+}

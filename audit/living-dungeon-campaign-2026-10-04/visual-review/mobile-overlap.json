@@ -1,0 +1,159 @@
+{
+  "runtime": "d2dfe5e",
+  "synthetic": "thud-home campaign fixture, iPhone SE WebKit, APIs blocked",
+  "errors": [],
+  "snapshots": [
+    {
+      "name": "initial",
+      "text": "LitDecide what, if anything, you still want to do in the pens.",
+      "top": 748.078125,
+      "bottom": 798.890625,
+      "height": 50.8125,
+      "innerHeight": 568,
+      "scrollY": 0,
+      "maxScroll": 385,
+      "points": [
+        {
+          "y": 750.078125,
+          "visible": false,
+          "top": "<nav class=\"journey-module__3VJEeW__actionDock\" aria-label=\"Room actions\"><button class=\"journey-module__3VJEeW__rookAction\"><img alt=\"\" loading=\"lazy\" width=\"36\" height=\"36\" decoding=\"async\" data-nimg=\"1\" srcset=\"/_next",
+          "own": false
+        },
+        {
+          "y": 773.484375,
+          "visible": false,
+          "top": "<nav class=\"journey-module__3VJEeW__actionDock\" aria-label=\"Room actions\"><button class=\"journey-module__3VJEeW__rookAction\"><img alt=\"\" loading=\"lazy\" width=\"36\" height=\"36\" decoding=\"async\" data-nimg=\"1\" srcset=\"/_next",
+          "own": false
+        },
+        {
+          "y": 796.890625,
+          "visible": false,
+          "top": "<nav class=\"journey-module__3VJEeW__actionDock\" aria-label=\"Room actions\"><button class=\"journey-module__3VJEeW__rookAction\"><img alt=\"\" loading=\"lazy\" width=\"36\" height=\"36\" decoding=\"async\" data-nimg=\"1\" srcset=\"/_next",
+          "own": false
+        }
+      ]
+    },
+    {
+      "name": "room-scrolled",
+      "text": "LitDecide what, if anything, you still want to do in the pens.",
+      "top": 476.078125,
+      "bottom": 526.890625,
+      "height": 50.8125,
+      "innerHeight": 568,
+      "scrollY": 272,
+      "maxScroll": 385,
+      "points": [
+        {
+          "y": 478.078125,
+          "visible": true,
+          "top": "<div class=\"journey-module__3VJEeW__conditions\" aria-label=\"Room conditions\"><b>Lit</b><span>Decide what, if anything, you still want to do in the pens.</span></div>",
+          "own": true
+        },
+        {
+          "y": 501.484375,
+          "visible": true,
+          "top": "<nav class=\"journey-module__3VJEeW__actionDock\" aria-label=\"Room actions\"><button class=\"journey-module__3VJEeW__rookAction\"><img alt=\"\" loading=\"lazy\" width=\"36\" height=\"36\" decoding=\"async\" data-nimg=\"1\" srcset=\"/_next",
+          "own": false
+        },
+        {
+          "y": 524.890625,
+          "visible": true,
+          "top": "<button class=\"journey-module__3VJEeW__rookAction\"><img alt=\"\" loading=\"lazy\" width=\"36\" height=\"36\" decoding=\"async\" data-nimg=\"1\" srcset=\"/_next/image?url=%2Fcharacters%2Frook-fairy-portrait-v1.png&amp;w=48&amp;q=75 1x",
+          "own": false
+        }
+      ]
+    },
+    {
+      "name": "goal-scrolled",
+      "text": "LitDecide what, if anything, you still want to do in the pens.",
+      "top": 476.078125,
+      "bottom": 526.890625,
+      "height": 50.8125,
+      "innerHeight": 568,
+      "scrollY": 272,
+      "maxScroll": 385,
+      "points": [
+        {
+          "y": 478.078125,
+          "visible": true,
+          "top": "<div class=\"journey-module__3VJEeW__conditions\" aria-label=\"Room conditions\"><b>Lit</b><span>Decide what, if anything, you still want to do in the pens.</span></div>",
+          "own": true
+        },
+        {
+          "y": 501.484375,
+          "visible": true,
+          "top": "<nav class=\"journey-module__3VJEeW__actionDock\" aria-label=\"Room actions\"><button class=\"journey-module__3VJEeW__rookAction\"><img alt=\"\" loading=\"lazy\" width=\"36\" height=\"36\" decoding=\"async\" data-nimg=\"1\" srcset=\"/_next",
+          "own": false
+        },
+        {
+          "y": 524.890625,
+          "visible": true,
+          "top": "<button class=\"journey-module__3VJEeW__rookAction\"><img alt=\"\" loading=\"lazy\" width=\"36\" height=\"36\" decoding=\"async\" data-nimg=\"1\" srcset=\"/_next/image?url=%2Fcharacters%2Frook-fairy-portrait-v1.png&amp;w=48&amp;q=75 1x",
+          "own": false
+        }
+      ]
+    },
+    {
+      "name": "bottom",
+      "text": "LitDecide what, if anything, you still want to do in the pens.",
+      "top": 363.078125,
+      "bottom": 413.890625,
+      "height": 50.8125,
+      "innerHeight": 568,
+      "scrollY": 385,
+      "maxScroll": 385,
+      "points": [
+        {
+          "y": 365.078125,
+          "visible": true,
+          "top": "<div class=\"journey-module__3VJEeW__conditions\" aria-label=\"Room conditions\"><b>Lit</b><span>Decide what, if anything, you still want to do in the pens.</span></div>",
+          "own": true
+        },
+        {
+          "y": 388.484375,
+          "visible": true,
+          "top": "<span>Decide what, if anything, you still want to do in the pens.</span>",
+          "own": true
+        },
+        {
+          "y": 411.890625,
+          "visible": true,
+          "top": "<div class=\"journey-module__3VJEeW__conditions\" aria-label=\"Room conditions\"><b>Lit</b><span>Decide what, if anything, you still want to do in the pens.</span></div>",
+          "own": true
+        }
+      ]
+    },
+    {
+      "name": "exit-scrolled",
+      "text": "LitDecide what, if anything, you still want to do in the pens.",
+      "top": 363.078125,
+      "bottom": 413.890625,
+      "height": 50.8125,
+      "innerHeight": 568,
+      "scrollY": 385,
+      "maxScroll": 385,
+      "points": [
+        {
+          "y": 365.078125,
+          "visible": true,
+          "top": "<div class=\"journey-module__3VJEeW__conditions\" aria-label=\"Room conditions\"><b>Lit</b><span>Decide what, if anything, you still want to do in the pens.</span></div>",
+          "own": true
+        },
+        {
+          "y": 388.484375,
+          "visible": true,
+          "top": "<span>Decide what, if anything, you still want to do in the pens.</span>",
+          "own": true
+        },
+        {
+          "y": 411.890625,
+          "visible": true,
+          "top": "<div class=\"journey-module__3VJEeW__conditions\" aria-label=\"Room conditions\"><b>Lit</b><span>Decide what, if anything, you still want to do in the pens.</span></div>",
+          "own": true
+        }
+      ]
+    }
+  ],
+  "url": "http://127.0.0.1:3105/living-dungeon/campaign",
+  "methodNote": "Isolated fresh Playwright WebKit context using a synthetic campaign fixture; game API routes aborted; no user browser profile or existing save read."
+}

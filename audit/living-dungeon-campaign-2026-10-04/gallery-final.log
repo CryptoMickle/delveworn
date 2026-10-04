@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:29376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: alcove (6.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive (8.1s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive-read (3.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive-closed (7.8s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift (13.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift-ready (14.7s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift-read (6.4s)
+(node:29692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: alcove (7.8s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive (7.3s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive-read (3.6s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive-closed (8.1s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift (15.6s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift-ready (16.3s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift-read (8.1s)
+
+  14 passed (2.2m)

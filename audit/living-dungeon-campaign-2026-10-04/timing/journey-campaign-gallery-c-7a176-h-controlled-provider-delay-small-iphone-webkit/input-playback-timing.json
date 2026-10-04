@@ -1,0 +1,9 @@
+{
+  "fixture": "safe wait in fresh campaign",
+  "environment": "local dev server, intercepted provider, no TTS, not physical device",
+  "startedToFeedbackMs": 97,
+  "startedToRequestMs": 49,
+  "providerReplyReleasedMs": 108,
+  "startedToVisibleChangeMs": 217,
+  "startedToPlaybackDoneMs": 2066
+}

@@ -1,0 +1,12 @@
+✔ actual campaign response replays its recorded random outcome: dated-source (1987.974208ms)
+✔ actual campaign response replays its recorded random outcome: milos-account (1572.343125ms)
+✔ actual campaign response replays its recorded random outcome: informed-short-ending (4063.055541ms)
+✔ a free provider-boundary check keeps source attribution and chronology gaps explicit without altering the captured live reply (642.160791ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8639.309333

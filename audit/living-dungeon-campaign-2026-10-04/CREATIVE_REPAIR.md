@@ -1,0 +1,11 @@
+# Creative opening: actual clarification and bounded repair
+
+The first paid response on candidate `2474fcb` was a clarification, with one provider attempt (4920 ms), journey timing 5138 ms and CLI elapsed time 8605 ms. The exact request and response are kept in `live-ai.json` and copied without reinterpretation to `frontend/tests/fixtures/campaign-opening-live.json`. No action or random roll was executed. This is not a successful live creative test.
+
+A free motor investigation confirmed a real inconsistency: the original opening planks can force Milo’s chain at bold risk, but crafting those real planks with cloth removed their ID-based exception. The construction inferred only screen/brace because ordinary lever inference requires metal plus wood. The model’s refusal matched that restriction.
+
+The new campaign-only construction rule retains leverage when actual wooden material is made into an object with wooden and tool traits. It does not depend on the chosen name or a cloak/plank recipe. Original `functionsFor` and unmarked saves stay unchanged. Construction still consumes actual components and requires normal gathering and contact; force stays bold. A non-metal wooden constructed lever splinters after a failed chain-forcing step. The already completed construction remains, its inputs remain consumed, and the chain stays locked. AI instructions state the same extension after the older rules.
+
+Free regression evidence: `creative-review-first.log` includes the related existing suites and initial test-only failures; `creative-review-final.log` has 12/12 focused creative cases after correcting an invalid synthetic run ID and finishing prompt integration. Related existing chosen-release, living-world and campaign-rule cases all passed in the first combined run (53/53). The new cases preserve the actual paid clarification, cover arbitrary construction names, actual resource consumption, partial failure, required bold risk, unavailable materials, preview purity and old-opening replay. The AI-boundary check uses a mocked corrected proposal; it does not claim that a real provider has produced it.
+
+The paid creative idea will not be retried. A separate remaining-only runner can use the three unused primary requests while preserving prior usage and original evidence.

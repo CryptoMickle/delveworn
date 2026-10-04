@@ -1,0 +1,13 @@
+✔ entry reads only presence and routes new, earlier, expanded and two-save players (1.683542ms)
+✔ a saved longer journey is preferred without inspecting its contents (0.159041ms)
+✔ unavailable storage and loading never silently select a fresh expedition (0.131125ms)
+✔ a saved Heart journey continues separately even with older saved slots (0.153417ms)
+✔ an explicitly saved story journey resumes without replacing older slots (0.110958ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.103458

@@ -1,0 +1,51 @@
+✔ a peaceful short escape is complete with Thud still below and no forced rescue promise (25250.295917ms)
+✔ the repaired Lift takes free Thud home without taking his harness or reaching the Heart (27143.621833ms)
+✔ Office authority opens actual emergency routes, permits a first escape and a later personal return (40801.117792ms)
+✔ Foundry ingenuity reaches the manifold without a seal, Office visit or governor shutdown (24835.649792ms)
+✔ consuming the unread original record preserves only witnessed knowledge and never locks the short exit (9221.809625ms)
+✔ consuming the read original record preserves only witnessed knowledge and never locks the short exit (8410.997583ms)
+✔ all nine historical v1–v4 replay fingerprints remain exact and carry no campaign state (120.823375ms)
+✖ contact-sheet fixtures cover all eleven rooms using restorable saved actions (4997.384708ms)
+✔ only an explicit fresh campaign opts in; invalid flags, versions, origins and reserve combinations are rejected (3.073167ms)
+✔ unmarked opening world and journal retain exact pre-campaign fingerprints (1053.1495ms)
+✔ unseen sources and their contents are absent from opening AI context; room entry is not reading (9549.693667ms)
+✔ reading records exact provenance without advancing time, reports, combat, fire or NPC agendas (1088.317208ms)
+✔ remote, destroyed, burning, occupied and unreadable sources cannot reveal information (5677.739459ms)
+✔ canonical inspection cannot smuggle claims or a timed action; rereading cannot duplicate knowledge (805.115375ms)
+✔ the carried original can be read elsewhere; a document read never starts the Milo conversation (795.269833ms)
+✔ Milo’s revelation requires a local living free speaker and does not create player debt (989.505334ms)
+✔ read events and authored revelations survive JSON reload and real journal compaction exactly (7241.161584ms)
+✔ the Lift source gives a control diagram, not completed operations, rescues or remote knowledge (4.9025ms)
+✔ captured c65c93a milo-repair executes its real physical contribution and reloads exactly (8188.682875ms)
+✔ captured c65c93a sword-company executes its real physical contribution and reloads exactly (8047.27725ms)
+✔ captured c65c93a thud-home executes its real physical contribution and reloads exactly (20690.892791ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141766.458208
+
+✖ failing tests:
+
+test at tests/journey-campaign-paths.test.ts:2:10785
+✖ contact-sheet fixtures cover all eleven rooms using restorable saved actions (4997.384708ms)
+  AssertionError [ERR_ASSERTION]: Try our own approach.: Friendship does not grant access to that item. Arrange a handover, gift or trade, or allow for a risky attempt without permission.
+      at Object.step (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/fixtures/campaign.ts:22:12)
+      at campaignSceneSave (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/fixtures/campaign.ts:78:11)
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-campaign-paths.test.ts:141:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,13 @@
+✔ campaign preview and an uncommitted failed attempt never expose or consume a one-time reaction (3002.662042ms)
+✔ a real construction can consume the unread source without granting its content or making a stale read valid (30645.404333ms)
+✔ committed reading invalidates an in-flight action binding while harmless walking and archive packing do not (11937.005125ms)
+✔ same action journal under the campaign marker remains distinct from the original cache and never grants unread documents (4196.783625ms)
+✔ a fitted seal is not presented as active authority when the physical register or seal is damaged (1.254667ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50759.691958

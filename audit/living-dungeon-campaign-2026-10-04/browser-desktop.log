@@ -1,0 +1,12 @@
+
+Running 5 tests using 1 worker
+
+(node:24102) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:55:5 › reading reveals the actual source without a turn, stays visible on mobile, and survives journal/reload (19.1s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (2.4s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:110:5 › cancelled interpretation cannot overwrite a subsequently read source (6.8s)
+  ✓  4 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (12.4s)
+  ✓  5 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:162:5 › the completed campaign shows actual personal consequences and retains the full journal on reload (36.0s)
+
+  5 passed (1.3m)

@@ -1,0 +1,129 @@
+
+Running 50 tests using 1 worker
+
+(node:25862) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: opening (1.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: stores (7.6s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: stores-repaired (19.8s)
+  ✘   4 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: alcove (637ms)
+(node:25933) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive (13.5s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive-read (4.4s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive-closed (12.8s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: echo (15.0s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: surface-short (7.9s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: works (9.1s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: works-powered (14.2s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: pens (5.5s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: pens-freed (23.9s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift (11.8s)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift-ready (37.1s)
+  ✓  16 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift-read (10.6s)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: foundry (9.3s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: foundry-ready (12.4s)
+  ✓  19 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: office (8.4s)
+  ✓  20 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: office-authorized (8.9s)
+  ✓  21 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: heart (8.8s)
+  ✓  22 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: manifold-open (10.6s)
+  ✓  23 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: thud-home (9.4s)
+  ✓  24 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: surface-heart (9.7s)
+  ✓  25 [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:24:5 › campaign local input and playback timing baseline with controlled provider delay (3.1s)
+(node:27073) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: opening (2.8s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: stores (5.8s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: stores-repaired (7.3s)
+  ✘  29 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: alcove (547ms)
+(node:27142) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  30 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive (9.1s)
+  ✓  31 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive-read (3.9s)
+  ✓  32 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: archive-closed (8.7s)
+  ✓  33 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: echo (10.4s)
+  ✓  34 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: surface-short (6.4s)
+  ✓  35 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: works (6.2s)
+  ✓  36 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: works-powered (10.7s)
+  ✓  37 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: pens (4.1s)
+  ✓  38 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: pens-freed (12.7s)
+  ✓  39 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift (6.5s)
+  ✓  40 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift-ready (16.1s)
+  ✓  41 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: lift-read (7.5s)
+  ✓  42 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: foundry (8.3s)
+  ✓  43 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: foundry-ready (10.8s)
+  ✓  44 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: office (7.4s)
+  ✓  45 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: office-authorized (8.5s)
+  ✓  46 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: heart (8.5s)
+  ✓  47 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: manifold-open (9.2s)
+  ✓  48 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: thud-home (9.5s)
+  ✓  49 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: surface-heart (9.6s)
+  ✓  50 [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:24:5 › campaign local input and playback timing baseline with controlled provider delay (3.6s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: alcove 
+
+    AssertionError: Try our own approach.: Friendship does not grant access to that item. Arrange a handover, gift or trade, or allow for a risky attempt without permission.
+
+       at ../fixtures/campaign.ts:22
+
+      20 |   const step = (action: Proposal) => {
+      21 |     const checked = checkProposal(current, action);
+    > 22 |     assert.ok(checked.ok, `${action.understanding}: ${checked.reason}`);
+         |            ^
+      23 |     const result = resolve(current, action, 0);
+      24 |     assert.equal(result.success, true, result.changes.join(' '));
+      25 |     const scene = stageRoomTurn(current, action, result).positions;
+        at Object.step (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/fixtures/campaign.ts:22:12)
+        at campaignSceneSave (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/fixtures/campaign.ts:78:11)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-campaign-gallery.spec.ts:9:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-campaign-2026-10-04/gallery/journey-campaign-gallery-campaign-room-gallery-alcove-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-campaign-2026-10-04/gallery/journey-campaign-gallery-campaign-room-gallery-alcove-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-campaign-2026-10-04/gallery/journey-campaign-gallery-campaign-room-gallery-alcove-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-campaign-2026-10-04/gallery/journey-campaign-gallery-campaign-room-gallery-alcove-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: alcove 
+
+    AssertionError: Try our own approach.: Friendship does not grant access to that item. Arrange a handover, gift or trade, or allow for a risky attempt without permission.
+
+       at ../fixtures/campaign.ts:22
+
+      20 |   const step = (action: Proposal) => {
+      21 |     const checked = checkProposal(current, action);
+    > 22 |     assert.ok(checked.ok, `${action.understanding}: ${checked.reason}`);
+         |            ^
+      23 |     const result = resolve(current, action, 0);
+      24 |     assert.equal(result.success, true, result.changes.join(' '));
+      25 |     const scene = stageRoomTurn(current, action, result).positions;
+        at Object.step (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/fixtures/campaign.ts:22:12)
+        at campaignSceneSave (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/fixtures/campaign.ts:78:11)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-campaign-gallery.spec.ts:9:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-campaign-2026-10-04/gallery/journey-campaign-gallery-campaign-room-gallery-alcove-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-campaign-2026-10-04/gallery/journey-campaign-gallery-campaign-room-gallery-alcove-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-campaign-2026-10-04/gallery/journey-campaign-gallery-campaign-room-gallery-alcove-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-campaign-2026-10-04/gallery/journey-campaign-gallery-campaign-room-gallery-alcove-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: alcove 
+    [small-iphone-webkit] › tests/e2e/journey-campaign-gallery.spec.ts:8:56 › campaign room gallery: alcove 
+  48 passed (7.9m)

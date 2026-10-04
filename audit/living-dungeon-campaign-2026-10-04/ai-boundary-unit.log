@@ -1,0 +1,9 @@
+✔ provider boundary exposes read only for campaign and passes attributed local knowledge (9438.84825ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10456.610834

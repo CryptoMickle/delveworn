@@ -1,6 +1,22 @@
 # Arbeidsplan for en spennende og gripende Living Dungeon
 
-Dato: 4. oktober 2026. Status: planlagt arbeid, ikke nye implementerte eller publiserte spillendringer.
+Dato: 4. oktober 2026. Status: teknisk variant publisert; menneskelig vurdering og fysisk utstyr gjenstår.
+
+## Siste pakkestatus – gjennomført teknisk leveranse
+
+**Publisert:** [The promises we carry](https://delveworn.app/living-dungeon/campaign), runtime `ee8f824`, deployment `dpl_Hf4FJzNu5kzTWNwC87tsyRc3rAdh`. Ny separat elleveromsreise med `campaignVersion: 1` og egen lagringsplass. Standardreisen og historiske lagringer er bevart.
+
+HD01–HD08 er levert med Milo–Thud-tråd, egne attribuerte kunnskapskilder, konkrete personreaksjoner, tilstandsavhengige situasjoner og gyldige korte/lange avslutninger. HD09 har etterprøvbar oversikt over eksisterende risiko/motspill; betinget ny taktikk og Witness-agenda er ikke valgt uten menneskelig begrunnelse. HD10 har to nye malte kildegjenstander og kontroll av 24 tilstander på begge nettleserprofiler. HD11 har sammenhengende alternative forløp, ekte avgrensede AI-prøver og rettet inkonsistens i kreative treverktøy. HD12s tekniske utgivelsesdel er gjennomført; menneskeprøvene står åpne.
+
+Kontroll: 22 grunnlags-/gren-/historiske tilfeller, 21 fortellingsprøver, 5 uavhengige motortilfeller, 4 kø-/reaksjonsprøver, 1 AI-grensetest, 12 kreative regresjoner og 4 innfangede AI-/kildeprøver. Bred journey-suite bestod 913 av 915 i første kjøring; de to testforventningene for ny lagringsnøkkel er rettet og kontrollert med 5/5. Alle opprinnelige feil bevares i bevismappen. Lokale funksjonsprøver gir 10/10 unike desktop/WebKit-tilfeller; galleriets første Alcove-feil er lukket, og kildevisning er etterkontrollert med 14/14. Typekontroll, lint og produksjonsbygg er bestått. Offentlig kontroll bestod 22/22 funksjonsprøver og 2/2 heisplateprøver på desktop/WebKit.
+
+Fire hovedforespørsler og fire providerforsøk, null TTS. Første kreative forslag ble faktisk avvist på grunn av en motorinkonsistens; dette er rettet uten betalt omkjøring. De tre neste mekaniske AI-kontrollene bestod. En Milo-replikk la til ustøttet kronologi/kildeblanding; kildeinstruksjonen er strammet inn og kontrollert gratis. Det opprinnelige svaret står uendret, og den nye formuleringen er ikke fremstilt som live-verifisert. Modeller, Marin og kvoter er uendret.
+
+**Neste avgrensede oppgave krever mennesker:** følg [prøveprotokollen](audit/living-dungeon-campaign-2026-10-04/HUMAN_PLAYTEST.md) med tre nye spillere på dagens standard og tre andre på den nye varianten, samt én–to erfarne med egne ideer. Kontroller fysisk iPhone, mikrofon, hørbar Marin og VoiceOver separat. Ikke gjør den nye varianten til standard eller påstå bekreftet engasjement før observasjonene finnes. Ingen obligatorisk kodeleveranse er utsatt bak en ny ønskeliste.
+
+[Sluttrapport](audit/living-dungeon-campaign-2026-10-04/RESULTAT.md) · [HD01–HD12 og risikotabell](audit/living-dungeon-campaign-2026-10-04/PLAN_COVERAGE.md) · [Visuell kontroll](audit/living-dungeon-campaign-2026-10-04/visual-review/README.md) · [Faktisk AI-vurdering](audit/living-dungeon-campaign-2026-10-04/LIVE_SEMANTIC_REVIEW.md).
+
+Statusen over overstyrer historiske planformuleringer nedenfor. Designhypotesen om engasjement er fortsatt uavklart.
 
 Dette er den styrende planen for neste utviklingsrunde i **hele den eksisterende reisen med elleve rom**, inkludert forgreninger, retur, korte avslutninger, tale, mobil og gjenspilling. [Den første designplanen](LIVING_DUNGEON_SPENNING_OG_INNLEVELSE_2026-10-04.md) er grunnlaget for åpningen. [Forrige tekniske arbeidsplan](LIVING_DUNGEON_ARBEIDSPLAN_2026-10-03.md) beholder sin ferdigstatus og sine kontrollbevis. Historiske forslag til allerede utførte rettinger er ikke nye oppgaver her.
 
@@ -280,7 +296,7 @@ Belønning for gjenspilling skal først komme fra andre egne ideer, rutevalg, re
 
 ## Samlet leveranseliste
 
-Alle pakkene under har status **planlagt**. De omfatter hele reisen; menneskeprøven av åpningen er et beslutningspunkt i gjennomføringen, ikke en erstatning for planlegging av resten.
+Tabellen beskriver den avtalte leveransen. Teknisk status og bevis står øverst og i dekningsrapporten; menneske-/utstyrsprøvene er fortsatt uutført.
 
 | Pakke | Leveranse og avgrensning | Avhengighet | Ferdigbevis |
 | --- | --- | --- | --- |
@@ -313,12 +329,12 @@ Før utgivelsesbeslutningen fylles denne oversikten med faktiske resultater. All
 
 | Del som må vurderes | Teknisk status for ny variant | Menneskelig status for ny variant |
 | --- | --- | --- |
-| Watch, Kevin, Alcove, Archive og kort Echo-slutt | Planlagt | Uutført; skill inngangsprøve fra hel åpning. |
-| Works og vannkraft frem til Lift eller videre | Planlagt | Uutført; merk fri gjennomspilling eller styrt delprøve. |
-| Pens, Thud og manuell heis eller alternativ hjemvei | Planlagt | Uutført; vurder også frivillig avslag på redning. |
-| Foundry til Heart med eget utstyr | Planlagt | Uutført; prøv egen idé, ikke bare oppgitt oppskrift. |
-| Office til Heart med faktisk myndighet | Planlagt | Uutført; kontroller forstått avtale og kontroll. |
-| Retur, valgt slutt og nederlag | Planlagt | Uutført; skill tilfredsstillende slutt fra bare forstått status. |
+| Watch, Kevin, Alcove, Archive og kort Echo-slutt | Teknisk kontrollert; se sluttrapport | Uutført; skill inngangsprøve fra hel åpning. |
+| Works og vannkraft frem til Lift eller videre | Teknisk kontrollert; se sluttrapport | Uutført; merk fri gjennomspilling eller styrt delprøve. |
+| Pens, Thud og manuell heis eller alternativ hjemvei | Teknisk kontrollert; se sluttrapport | Uutført; vurder også frivillig avslag på redning. |
+| Foundry til Heart med eget utstyr | Teknisk kontrollert; se sluttrapport | Uutført; prøv egen idé, ikke bare oppgitt oppskrift. |
+| Office til Heart med faktisk myndighet | Teknisk kontrollert; se sluttrapport | Uutført; kontroller forstått avtale og kontroll. |
+| Retur, valgt slutt og nederlag | Teknisk kontrollert; se sluttrapport | Uutført; skill tilfredsstillende slutt fra bare forstått status. |
 
 Spilleren skal kunne stoppe, dra hjem, velge kamp eller ignorere Thud. Ikke fortell dem hvilken figur de skal bry seg om. Bruk engelsk nøytral introduksjon: “Play however you like. You can stop whenever you want.” Still spørsmål etterpå om hva de forsøkte, hvorfor de valgte det, og hva de mener forandret seg.
 

@@ -1,0 +1,12 @@
+✔ a new personal account pauses queued intentions, ordinary chatter and replay do not (253.745625ms)
+✔ source reading pauses a queue once but neither spends time nor duplicates its source (8.211125ms)
+✔ a committed Milo reaction follows the rescue frame and adds no invented walk or turn (240.056375ms)
+✔ campaign AI scene context offers optional current help without undiscovered document contents (1.334875ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 916.142042

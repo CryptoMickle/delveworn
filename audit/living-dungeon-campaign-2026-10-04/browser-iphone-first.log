@@ -1,0 +1,66 @@
+
+Running 5 tests using 1 worker
+
+(node:24469) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:55:5 › reading reveals the actual source without a turn, stays visible on mobile, and survives journal/reload (19.1s)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (3.0s)
+  ✓  3 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:110:5 › cancelled interpretation cannot overwrite a subsequently read source (10.0s)
+  ✘  4 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (1.5m)
+(node:24992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:162:5 › the completed campaign shows actual personal consequences and retains the full journal on reload (51.2s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Close panel', exact: true })
+        - locator resolved to <button aria-label="Close panel">✕</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        158 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+       at journey-navigation.ts:4
+
+      2 | export const onPhone = (page: Page) => (page.viewportSize()?.width ?? 1365) <= 700 || ((page.viewportSize()?.width ?? 1365) <= 1000 && (page.viewportSize()?.height ?? 900) <= 500);
+      3 | export async function closePanel(page: Page) {
+    > 4 |   if (await page.getByRole("button", { name: "Close panel", exact: true }).isVisible()) await page.getByRole("button", { name: "Close panel", exact: true }).click();
+        |                                                                                                                                                              ^
+      5 | }
+      6 | export async function openPanel(page: Page, panel: "rook" | "travel" | "things" | "journal") {
+      7 |   if (!onPhone(page)) return;
+        at closePanel (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-navigation.ts:4:158)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-campaign.spec.ts:151:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-campaign-2026-10-04/browser/iphone/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-campaign-2026-10-04/browser/iphone/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-campaign-2026-10-04/browser/iphone/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-campaign-2026-10-04/browser/iphone/journey-campaign-new-sourc-dd432-esume-uses-the-updated-save-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save 
+  4 passed (3.0m)

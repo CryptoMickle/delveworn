@@ -1,0 +1,31 @@
+
+Running 22 tests using 1 worker
+
+(node:32488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:55:5 › reading reveals the actual source without a turn, stays visible on mobile, and survives journal/reload (10.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (2.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:110:5 › cancelled interpretation cannot overwrite a subsequently read source (4.8s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (7.3s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:163:5 › the completed campaign shows actual personal consequences and retains the full journal on reload (19.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-entry.spec.ts:5:5 › the home page explains direct attempts and opens independent practice (1.8s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-entry.spec.ts:18:5 › practice guidance follows inspection without making a move or imposing a script (1.1s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-entry.spec.ts:38:5 › older modes keep their routes and make the current game easy to find (3.0s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (1.4s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (2.6s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (1.6s)
+(node:32602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:55:5 › reading reveals the actual source without a turn, stays visible on mobile, and survives journal/reload (11.4s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (1.7s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:110:5 › cancelled interpretation cannot overwrite a subsequently read source (5.8s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:133:5 › new source knowledge pauses queued ideas until an explicit resume uses the updated save (9.0s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:163:5 › the completed campaign shows actual personal consequences and retains the full journal on reload (22.2s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-entry.spec.ts:5:5 › the home page explains direct attempts and opens independent practice (2.0s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-entry.spec.ts:18:5 › practice guidance follows inspection without making a move or imposing a script (1.7s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-entry.spec.ts:38:5 › older modes keep their routes and make the current game easy to find (2.2s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (2.3s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (3.3s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.4s)
+
+  22 passed (2.0m)

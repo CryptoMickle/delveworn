@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-10-04T00:37:32.758080+00:00",
+  "publicUrl": "https://delveworn.app/living-dungeon/campaign",
+  "deploymentUrl": "https://delveworn-7ifjcf0i2-crypto-mickle.vercel.app",
+  "deploymentId": "dpl_Hf4FJzNu5kzTWNwC87tsyRc3rAdh",
+  "runtimeCommit": "ee8f824",
+  "httpStatus": 200,
+  "check": "Public HTML data-dpl-id matches the promoted ready deployment; no user save read."
+}
