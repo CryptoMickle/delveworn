@@ -1,6 +1,6 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
-Dato: 4. oktober 2026. Oppdatert med fullskjerm og sammenhengende talestyring. Status: planlagt. Ingen av arbeidspakkene nedenfor er startet eller publisert som del av denne planleveransen.
+Dato: 4. oktober 2026. Oppdatert med fullskjerm, sammenhengende talestyring og innføring ved første start. Status: planlagt. Ingen av arbeidspakkene nedenfor er startet eller publisert som del av denne planleveransen.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**
 
@@ -34,11 +34,12 @@ Brukerens tillegg 4. oktober: Den todimensjonale verdenen skal fylle skjermen, v
 | FL04 | Deretter | Overlevering og pant av spillerens faktiske sverd | Stabil avtale- og resultatbehandling | Ikke startet |
 | FL05 | Deretter | Fullskjermsvisning med nødvendig beslutningstekst i rommet | FL02 og FL03 | Ikke startet |
 | FL09 | Etter FL05 | Sammenhengende talestyring uten trykking under vanlig spilling | FL01–FL03 og FL05; egen teknisk prøve | Ikke startet |
+| FL10 | Sammen med den nye spillflaten | Forståelig innføring ved første start og en egen første idé | FL03/FL05; taleløftet krever FL09 | Ikke startet |
 | FL06 | Deretter | Én testbar variasjon i rytmen ved Kevins ferdig reparerte rampe | FL01–FL05 | Ikke startet |
 | FL07 | Før hver utgivelse | Sammenhengende teknisk kontroll og kontrollert publisering | Den aktuelle pakken; egen talekontroll for FL09 | Ikke startet |
 | FL08 | Etter teknisk kontroll | Menneskelig vurdering av innlevelse og fysisk utstyr | Stabil testversjon og faktiske deltakere | Uutført |
 
-FL04 og FL05 kan utvikles parallelt etter at kontrakten for faktisk utførelse og sluttresultat er avklart. FL09 er prioritert foran rytmeprototypen FL06 etter romvisningen. Nummereringen beholdes for sporbarhet. FL06 er en designhypotese med egen utprøving; ferdige feilrettinger skal kunne publiseres før den er vurdert av mennesker. En tidlig, isolert prøve av lytting og avbrudd i FL09 kan undersøkes parallelt uten å endre spillmotoren.
+FL04 og FL05 kan utvikles parallelt etter at kontrakten for faktisk utførelse og sluttresultat er avklart. FL09 er prioritert foran rytmeprototypen FL06 etter romvisningen. FL10 følger den nye spillflaten før den introduseres som standard for nye spillere. Forklaring for dagens tekst-/trykkmodus kan leveres tidligere, men må beskrive dagens betjening. Nummereringen beholdes for sporbarhet. FL06 er en designhypotese med egen utprøving; ferdige feilrettinger skal kunne publiseres før den er vurdert av mennesker. En tidlig, isolert prøve av lytting og avbrudd i FL09 kan undersøkes parallelt uten å endre spillmotoren.
 
 ## FL01 Pålitelig forhandling og fortsettelse
 
@@ -192,6 +193,52 @@ Før modusen omtales som fungerende på iPhone må en fysisk iPhone-prøve gjenn
 
 **Arbeidsområder:** `use-dictation.ts`, `use-tilly-voice.ts`, `voice-audio.ts`, `tilly-bubble.tsx`, `client.tsx`, romvisning, eksisterende transkripsjons-/taleendepunkter og tale-/kø-/avbruddstester. Bygg en felles styring av samtaletilstanden rundt eksisterende mekanikker; unngå en egen alternativ spillmotor.
 
+## FL10 En ordentlig innføring ved første start
+
+**Brukerens krav:** Nye spillere skal få en forklaring på hvordan man spiller fra begynnelsen. De skal forstå både friheten og hvordan en idé blir til en handling med konsekvenser. En lang regeltekst alene viser ikke at spilleren har forstått dette.
+
+**Kontrollert utgangspunkt:** `client.tsx` setter `guideOpen` fra `learning`; hovedreisen og kampanjen viser dermed ikke veiledningen som standard. `guidance.tsx` forklarer dagens betjening og grunnregler i den separate øvingen `/living-dungeon/learn`. `CampaignGuidance` og `OpeningGuidance` gir valgfrie situasjonshint. `/living-dungeon/tutorial` er uttrykkelig den eldre taktiske opplæringen og bruker en annen spillflyt. Gjenbruk innholdet og dagens øving der det passer; ikke send nye spillere til den gamle opplæringen for å lære den nye modusen. Funnene er fra kildekontroll, ikke en ny førstegangsprøve med mennesker.
+
+### Første møte og første egne forsøk
+
+1. **Vis situasjonen og hva slags spill dette er.** Rommet, spilleren, Tilly og den aktuelle situasjonen er synlige fra starten. Forklar kort at spilleren beskriver hva de vil forsøke og hvorfor: snakke, forhandle, slåss, bygge, distrahere eller bruke ting kreativt. Vanlig engelsk er nok. Et mål som å hjelpe Milo gir retning uten å foreskrive løsning eller utelukke at spilleren velger noe annet.
+2. **Forklar kontrakten før første handling.** Tilly hjelper med å forstå og utføre hensikten; det er spillerens figur og de faktiske personene/gjenstandene i rommet som handler. En idé er et forsøk, ikke en garanti eller en rett til å omskrive verden. Tilly spør ved uklarhet. Vis forskjellen mellom å spørre Tilly om råd, å undersøke noe og å be om en faktisk handling. Fortell tydelig når innsending skjer i valgt modus: knappen/sending av opptak i dagens løsning, automatisk avsluttet ytring i ferdig FL09. Ikke lov automatisk lytting før den er levert.
+3. **La spilleren orientere seg uten tidspress.** Inviter til å undersøke en valgfri person/gjenstand eller gå nærmere. Marker det valgte og vis én relevant opplysning i rombildet. Forklar at inspeksjon, vanlig gange og råd fra Tilly er gratis etter gjeldende regler; faktisk samtale med en person og andre forsøk kan bruke turer. Hjelpetekst, lytting og tenking skal ikke i seg selv bruke turer eller drive farer videre.
+4. **Inviter til en egen idé.** Spør hva spilleren vil prøve. Gi et valgfritt eksempel som «Ask Gary what he wants» og forklar formen «what you do + what you hope to achieve». Eksemplet er ikke fasiten. Andre lovlige hensikter skal fortsette direkte; innføringen må ikke kreve en bestemt formulering, NPC, byttehandel eller fredelig løsning. Hvis spilleren velger å handle før inspeksjonen, følger veiledningen med uten å blokkere.
+5. **Lær gjennom det faktiske resultatet.** Pek kort på hva som endret seg i rommet, turmåleren og de aktuelle eiendelene/personene. Ved avklaring: si at forsøket ennå ikke er utført. Ved delvis eller mislykket forsøk: skill dette fra teknisk feil og vis hva som faktisk skjedde. Forklar én relevant konsekvens når den oppstår, som eierskap, et løfte eller mistanke; ikke lever hele regellisten på forhånd. Ingen påtvunget feil eller garantert suksess for demonstrasjonens skyld.
+6. **Gi kontrollen videre.** Spilleren kan fortsette, endre tilnærming, spørre «How do I play?» eller «Explain that again», og hoppe over innføringen med «Skip the introduction» når talebetjening er tilgjengelig. Behold også synlig betjening for tekstmodus. Forklar stopp/ombestemmelse og at en allerede utført handling ikke gjøres ugjort ved å avbryte opplesningen. Hent mer hjelp ved behov; ikke legg inn et obligatorisk avsluttende kontrollspørsmål eller ekstra bekreftelse av vanlige turer.
+
+**Omfang og presentasjon:** Sikt mot 45–60 sekunder grunnforklaring, fordelt på korte deler som kan avbrytes, og omtrent 2–3 minutter med spillerens egne første forsøk. Dette er designmål, ingen tidsfrist for spilleren eller dokumentert effekt. Tilly leser bare i aktivert talemodus; teksten skal være fullgod alene. Rommet forblir synlig, og nødvendig tekst skal være lesbar uten rulling i normal størrelse. Ved stor tekst må hele forklaringen fortsatt kunne nås. Viktig handlingsinformasjon blir stående til den er brukt eller bevisst avvist.
+
+### Engelske tekstutkast
+
+Korte deler som skal tilpasses den faktiske spilltilstanden og valgt betjening. De kan brukes i både tekst og tale og holdes hver under eksisterende grense på 600 tegn for opplesning.
+
+**Premiss:**
+
+> “I’m Tilly. Tell me what you want your character to try, and what you hope will happen. Talk, bargain, fight, build, or find your own use for what’s here. People can refuse, plans can fail, and the room keeps the changes you make.”
+
+**Før første innsending, uavhengig av betjening:**
+
+> “Looking, walking and asking me for advice are free. Acting can spend turns, and people may react. I’ll ask if your idea is unclear; otherwise, sending it starts the attempt. You can take your time deciding.”
+
+**Første eget valg:**
+
+> “Look at anything that interests you, or tell me what you want to try.”
+
+Legg til én kort og korrekt setning om faktisk sending og avbrudd for valgt modus før mikrofon eller skrivefelt inviterer til handling. Ikke les både instruksjonen for trykk og den for automatisk tale etter hverandre. Ikke bruk «You:» og «Tilly:» som oppleste talerprefikser. Unngå å love at alle tenkelige handlinger støttes eller at enhver samtale er gratis.
+
+### Akseptanse og bevaring
+
+- En ny spiller i hovedreisen eller kampanjen får grunnforklaringen før første innsending uten å måtte finne «Show guidance». Det er lett å hoppe over, lese videre og gjenåpne; spilleren må ikke gjennomføre en bestemt oppskrift for å få spille.
+- Nye øvingsrunder bruker samme innføring med en presis beskjed om separat lagring. Ingen skjult bytting fra en produksjonsreise til øving. Den eldre taktiske opplæringen beholdes tydelig merket som eldre og endres ikke mekanisk.
+- Fortsettelse av en gammel reise viser aktuell situasjon, ikke at Milo nødvendigvis fortsatt er lenket eller at første møte gjentar seg. Vis en kort introduksjon til en ny betjeningsmodus ved behov. Lagre innføringsvalg separat fra verdenshistorikken; ingen replay-endring, ny tur, automatisk restart eller tap av utkast ved skip/reload/modusbytte.
+- Test førstegangsvisning, skip, gjenåpning og avsluttet intro i både tekst- og talemodus. Test en egen uventet idé, avklaring, faktisk avslag, delvis resultat og teknisk feil. Ingen av disse skal låse opplæringen. Hjelp må ikke gi bort ukjent historie, oppdiktede materialer eller en forhåndsbestemt seier.
+- FL05/FL09 kontrollerer tekstplassering, automatisk sending, avbrudd og tale uten nødvendige trykk etter oppstart. Bruk de eksisterende prøvebudsjettene; denne innføringen øker dem ikke. Ingen betalte taleprøver er utført i denne planoppdateringen.
+- Under FL08 skal en faktisk førstegangsspiller kunne forklare med egne ord hva de kan forsøke, når noe blir utført, hva som bruker turer, og hvordan de kan få hjelp eller endre mening. Spilleren skal prøve en egen idé og forstå ett faktisk utfall uten instruksjon fra testlederen. Målet er forståelse og selvstendighet, ikke bare at introduksjonen er blitt vist eller hørt. Menneskelig forståelse, fysisk mikrofon og hørbar tale forblir uutført til de faktisk er undersøkt.
+
+**Arbeidsområder:** `client.tsx`, `guidance.tsx`, `opening-view.tsx`, `campaign-view.tsx`, `tilly-bubble.tsx`, første visning i FL05/FL09 og `/living-dungeon/learn`. Én felles innføring med tilpasning til modus og faktisk tilstand; ingen ny separat opplæringsmotor eller romserie.
+
 ## FL06 Én avgrenset prøve av bedre spillrytme
 
 **Hypotese:** Ruten kan føles mindre som en serie passasjer hvis en av overgangene blir et konkret valg om det spilleren verdsetter. Den siste prøven viste allerede en slik mulighet ved Kevins hammer. Dette er ikke dokumentasjon på at høyere vanskelighet, kamp eller tidspress trengs.
@@ -225,7 +272,7 @@ En vellykket ekte AI-prøve dokumenterer ikke alle feilgrener. En ekte suksess f
 
 Bruk [den eksisterende menneskeprotokollen](audit/living-dungeon-campaign-2026-10-04/HUMAN_PLAYTEST.md). Ingen deltakere er rekruttert eller prøvd gjennom denne planen. Rekruttering, eksterne henvendelser og menneskesesjoner er ikke utført av agenten.
 
-Observer uten å lære bort løsningen: hva spilleren vil, om en egen idé blir forstått, hvordan de tolker et nederlag, om de husker en person og om de selv velger å fortsette. Skill en tilfredsstillende kort avslutning fra kjedsomhet, forvirring og teknisk avbrudd. Prøv også FL05/FL09 med en spiller som bruker tale og romvisning uten opplæring i en kommandoliste: kan vedkommende se grunnlaget for et valg, avbryte og forstå utfallet? Skill dette fra FL06, slik at endret grensesnitt ikke forveksles med endret spillinnhold. Prøv FL06 mot dagens overgang med separate førstegangsinntrykk; ikke tell samme persons nye forsøk som en uavhengig ny spiller.
+FL10s innføring skal være tilgjengelig slik en ny spiller faktisk møter den. Testlederen skal ikke supplere den med løsningen. Observer uten å lære bort løsningen: hva spilleren vil, om en egen idé blir forstått, hvordan de tolker et nederlag, om de husker en person og om de selv velger å fortsette. Skill en tilfredsstillende kort avslutning fra kjedsomhet, forvirring og teknisk avbrudd. Prøv også FL05/FL09 med en spiller som bruker tale og romvisning uten opplæring i en kommandoliste: kan vedkommende se grunnlaget for et valg, avbryte og forstå utfallet? Skill dette fra FL06, slik at endret grensesnitt ikke forveksles med endret spillinnhold. Prøv FL06 mot dagens overgang med separate førstegangsinntrykk; ikke tell samme persons nye forsøk som en uavhengig ny spiller.
 
 Mål faktisk sendetid, forståelig respons og tid til kontrollen er tilbake, adskilt fra modell-/nettverkstid. Registrer antall omformuleringer for samme hensikt, hjelpebehov, misforståtte utfall, tekniske avbrudd og en senere følge av eget valg som spilleren selv legger merke til. Lengre spilletid alene er ikke et suksesskriterium.
 
@@ -235,6 +282,6 @@ Fysisk iPhone/Safari, skjermtastatur, mikrofon, hørbar Marin, avbrudd under tal
 
 ## Leveranser og ferdigføring
 
-Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL09 har egen teknisk prøve og senere sammenhengende talekontroll før offentlig utgivelse. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
+Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL09 har egen teknisk prøve og senere sammenhengende talekontroll før offentlig utgivelse. FL10 følger den nye spillflaten med innføring og egne kontroller av førstegangsbruk. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
 
 **Neste konkrete oppgave ved gjennomføring:** Begynn med FL01. Reproduser Gary-forløpet i et navngitt syntetisk testoppsett, inspiser samtykke/risiko per delsteg og koble eksisterende API-feilmetadata til prøvebevisene. Ikke start med mer fortellingstekst eller flere hint før det er mulig å forklare hva som faktisk skjedde.
