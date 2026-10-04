@@ -29,7 +29,7 @@ export function roomLayout(world: World) {
   const scenic: Record<string, Point> = ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") ? world.room === 6 ? {
     "works-pump": {left:17,top:47}, "works-sluice": {left:77,top:47},
   } : world.room === 8 ? {"lift-winch":{left:77,top:47}} : world.room === 9 ? {"foundry-forge":{left:22,top:41},"foundry-basin":{left:73,top:47}} : world.room===10 ? {"office-register":{left:22,top:40}} : world.room===11 ? {"heart-manifold":{left:20,top:45},"heart-governor":{left:74,top:44}} : {} : {};
-  if (world.campaign && world.room === 8 && things.some(t => t.id === 'lift-route-plan' && t.place === 'table')) scenic['lift-route-plan'] = { left: 62, top: 27 };
+  if (world.campaign && world.room === 8 && things.some(t => t.id === 'lift-route-plan' && t.place === 'table')) scenic['lift-route-plan'] = { left: 25, top: 30 };
   const exitPoint: Point = world.scenario === "journey-heart-v1" && [9,10,11].includes(world.room) ? {left:88,top:44} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 8 ? {left:50,top:32} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 7 ? {left:83,top:34} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 6 ? {left:92,top:46} : EXIT_POSITION;
   const torchPoint: Point = ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && [6,7,8,9,10,11].includes(world.room) ? {left:8,top:26} : WALL_TORCH_POSITION;
   const points = new Map<string, Point>([[room.door, exitPoint], ["conduit", CONDUIT_POSITION], ...Object.entries(scenic)]);

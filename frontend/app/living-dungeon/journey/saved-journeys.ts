@@ -10,6 +10,7 @@ export function savedJourneys(storage: () => Pick<Storage, "getItem">): SavedJou
 export function journeyEntry(saved: SavedJourneys | null) {
   if (!saved) return { href: "/living-dungeon/journeys", label: "Finding your journeys…", note: "Checking this device for a saved journey." };
   if (saved.unavailable) return { href: "/living-dungeon/journeys", label: "Open your journeys", note: "Saved progress could not be checked. Choose a journey to see its recovery options." };
+  if (saved.campaign) return { href: "/living-dungeon/campaign", label: "Continue your story journey", note: "Open this journey with its own people, discoveries and choices. Your earlier journeys remain available." };
   if (saved.heart) return { href: "/living-dungeon/heart", label: "Open Heart journey", note: "Open your saved journey. If you reached the surface, you can return and keep exploring." };
   if (saved.deeper) return { href: "/living-dungeon/deeper", label: "Open longer journey", note: "Open your saved journey. If you reached the surface, you can return and explore below." };
   if (saved.expanded) return { href: "/living-dungeon/adventure", label: "Open saved alcove journey", note: saved.earlier ? "Two journeys are saved here. Open the alcove journey, or choose your earlier one below." : "Open the journey saved on this device, including its ending if you finished it." };

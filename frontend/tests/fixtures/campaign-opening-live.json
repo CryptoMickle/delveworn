@@ -1,0 +1,45 @@
+{
+  "provenance": {
+    "candidate": "https://delveworn-nd6bafx3m-crypto-mickle.vercel.app",
+    "method": "Actual first paid campaign response; clarify, no execution, no random roll, no rerun.",
+    "providers": 1,
+    "timing": "journey;dur=5138, replay;dur=3, authorization;dur=66, context;dur=138, provider_1;dur=4920",
+    "ms": 8605
+  },
+  "request": {
+    "save": {
+      "version": 16,
+      "scenario": "journey-heart-v1",
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "reportEntries": 0,
+      "soundEntries": 0,
+      "spacingEntries": 0,
+      "runId": "35b76ca1-3efa-40dc-ac50-e1328cd22500",
+      "entries": [],
+      "echoReserveVersion": 1,
+      "campaignVersion": 1
+    },
+    "text": "I roll the loose planks inside my old cloak into a long padded lever, wedge the bundle under Milo’s chain and use the table edge as a fulcrum. I want to pull the fastening free without swinging my sword at anyone.",
+    "requestId": "d69e2fd6-e9aa-413a-a7e3-4d185ad3fd16"
+  },
+  "reply": {
+    "revision": 0,
+    "runId": "35b76ca1-3efa-40dc-ac50-e1328cd22500",
+    "requestId": "d69e2fd6-e9aa-413a-a7e3-4d185ad3fd16",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "clarify",
+      "understanding": "You want to pad the planks with the cloak and lever Milo’s shackle against the table, without attacking anyone.",
+      "assumption": "The cloak-and-plank bundle is not a suitable chain lever under these conditions.",
+      "reason": "Use the loose planks directly in a bold attempt, or choose your equipped sword as the lever. Which do you want?",
+      "risk": "bold",
+      "agreements": [],
+      "effects": []
+    },
+    "message": ""
+  }
+}

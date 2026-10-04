@@ -29,18 +29,22 @@ export function openingChainContext(w: World) {
   };
 }
 
+function woodenCampaignLever(w: World, e: Effect): Thing | undefined {
+  if (w.campaign?.version !== 1 || e.kind !== "unshackle") return;
+  return w.things.find(t => t.id === e.materials[0] && t.tags.includes("wooden") && !t.tags.includes("metal") && w.living?.functions[t.id]?.includes("lever"));
+}
 export function openingUnshackleFailureText(w: World, e: Effect): string | undefined {
   if (!w.opening || e.kind !== "unshackle") return undefined;
   if (e.materials[0] === EQUIPPED_SWORD) return "Your equipped sword slips against the iron. Milo’s chain stays locked; you keep the sword equipped.";
   if (e.materials[0] === "planks") return "Loose planks splinter under the strain and become broken. Milo’s chain stays locked.";
+  const wooden = woodenCampaignLever(w, e);
+  if (wooden) return `${wooden.name} splinters under the strain and becomes broken. Milo’s chain stays locked.`;
 }
 export function afterUnshackleFailure(w: World, e: Effect, changes: string[]) {
   const text = openingUnshackleFailureText(w, e);
   if (!text) return;
-  if (e.materials[0] === "planks") {
-    const planks = w.things.find(t => t.id === "planks")!;
-    if (!planks.tags.includes("broken")) planks.tags.push("broken");
-  }
+  const fragile = e.materials[0] === "planks" ? w.things.find(t => t.id === "planks") : woodenCampaignLever(w, e);
+  if (fragile && !fragile.tags.includes("broken")) fragile.tags.push("broken");
   changes.push(text);
 }
 

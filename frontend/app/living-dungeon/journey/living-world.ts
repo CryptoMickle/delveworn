@@ -42,13 +42,24 @@ export function functionsFor(inputs: Thing[]): FunctionKind[] {
     traits.has("metal")&&traits.has("flexible")?"lure":null,
     traits.has("wooden")?"brace":null].filter((f):f is FunctionKind=>!!f);
 }
+/** Campaign tools retain the leverage of their real rigid wood even when padded.
+ * Explicit tool traits express the shape; names never grant a capability. */
+function constructionFunctions(w: World, e: Effect): FunctionKind[] {
+  const woodenTool = w.campaign?.version === 1 && e.kind === "craft" && e.traits.includes("wooden") && e.traits.includes("tool");
+  const inputs = e.materials.map(id => get(w, id)), functions = functionsFor(inputs);
+  if (woodenTool && inputs.some(t => t.tags.includes("wooden")) && !functions.includes("lever")) functions.push("lever");
+  return functions;
+}
+export const CAMPAIGN_CONSTRUCTION_INSTRUCTIONS = `
+Campaign construction extension: a craft made with a real rigid wooden component and traits including wooden,tool,portable can be a working wooden lever, including when wrapped or padded with cloth. A name alone grants nothing; soft cloth or food alone cannot become a lever. Preserve the player's chosen design and consume its actual components. Use craft followed by unshackle(target:milo,materials:[$craft:1]) when the player asks to build it and force Milo's chain; do not replace it with raw boards, the key or equipped sword. Construction and use remain separate real steps, with normal gathering, guarded contact and failure. Forcing the chain is bold even with a key available. A failed forcing attempt with a non-metal wooden constructed lever splinters that tool and leaves the chain locked; consumed components do not reappear. This extends only the marked campaign; other journeys keep their original material inference.
+`;
 export function validateLivingEffect(w:World,e:Effect) {
   if(!w.living)return;
   if(!["trigger","detach","place"].includes(e.kind)&&e.materials.some(id=>w.living!.links.some(a=>(a.material===id || currentRules(w)&&a.target===id))))throw new Error("That material is already in use. Detach it before using it for something else.");
   if(e.kind==="move"&&w.living.links.some(a=>a.material===e.target))throw new Error("Detach that material before moving it separately.");
   if(currentRules(w) && e.kind==="tag" && e.enabled && ["bound","disguised"].includes(e.tag) && !get(w,e.target).tags.includes(e.tag) && !personalMaterial(w,e))throw new Error(e.tag==="bound"?"Restraints need available loose rope. Detach occupied material before reusing it.":"A disguise needs loose clothing in your satchel. Detach occupied clothing first.");
   if(isConstruction(e)) {
-    const inputs=e.materials.map(id=>get(w,id)), fs=functionsFor(inputs);
+    const inputs=e.materials.map(id=>get(w,id)), fs=constructionFunctions(w,e);
     if(e.traits.includes("barrier")&&!fs.includes("screen")&&!fs.includes("brace"))throw new Error("A barrier needs sturdy wood, or cloth supported by wood. Food cannot support a screen.");
     if(e.traits.includes("tool")&&!inputs.some(t=>t.tags.includes("metal")||t.tags.includes("wooden")))throw new Error("A usable tool needs a rigid metal or wooden component.");
   }
@@ -61,7 +72,7 @@ export function afterLivingEffect(before:World,next:World,e:Effect,changes:strin
   const l=next.living;if(!l)return;
   if(isConstruction(e)) {
     const made=next.things.find(t=>!before.things.some(b=>b.id===t.id));
-    if(made){l.functions[made.id]=functionsFor(e.materials.map(id=>get(before,id)));changes.push(`${made.name} can ${l.functions[made.id].map(f=>({screen:"block a line of sight when placed on the floor",lever:"pry open a gate or release a chain",lure:"make a sound you can trigger remotely",brace:"support a damaged ramp or hold a gate","heat-guard":"protect your hands at hot controls","heavy-pry":"break heavy machinery"}[f])).join("; ")||"be used according to its materials"}.`);}
+    if(made){l.functions[made.id]=constructionFunctions(before,e);changes.push(`${made.name} can ${l.functions[made.id].map(f=>({screen:"block a line of sight when placed on the floor",lever:"pry open a gate or release a chain",lure:"make a sound you can trigger remotely",brace:"support a damaged ramp or hold a gate","heat-guard":"protect your hands at hot controls","heavy-pry":"break heavy machinery"}[f])).join("; ")||"be used according to its materials"}.`);}
   }
   if(e.kind==="tag"&&e.enabled&&e.tag==="disguised") {
     const cloth=currentRules(before)?personalMaterial(before,e):local(before).find(t=>held(t)&&t.tags.includes("cloth")&&available(before,t));

@@ -459,3 +459,8 @@
 .openingGoal button{margin:4px 8px 4px 0}
 .openingInlineWarning{padding:8px 10px;border-left:3px solid #d5b56f;background:#382f1ee6;font-size:.8rem}
 .openingDockWarning{flex:0 0 100%;padding:6px 9px;border-left:3px solid #d5b56f;background:#382f1ee6;color:#f0dfb6;font-size:.75rem;line-height:1.35}
+
+/* The archive sheet lies on the surface; inspection retains the readable full artwork. */
+.roomProp[data-scene-target="archive-thud-record"]>svg:first-child{transform:scaleY(.45) rotate(-12deg);transform-origin:center bottom}
+
+.page .roomProp[data-source=true]>small{display:block;background:#102018e6;padding:3px 5px;border-radius:3px;max-width:95px}
