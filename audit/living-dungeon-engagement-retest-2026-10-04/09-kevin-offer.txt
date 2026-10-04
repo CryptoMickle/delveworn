@@ -1,0 +1,202 @@
+- main:
+  - navigation:
+    - link "← Your journeys":
+      - /url: /living-dungeon/journeys
+    - generic: THE PROMISES WE CARRY · SEPARATE JOURNEY
+    - link "Learn by trying":
+      - /url: /living-dungeon/learn
+  - paragraph: YOUR IDEAS CHANGE THE JOURNEY
+  - heading "The Living Dungeon" [level=1]
+  - img "Tilly, your fairy companion"
+  - paragraph: Tell Tilly your idea. Watch what changes, then choose your next move.
+  - list "Your journey":
+    - text: 1The Watch Room
+    - generic: Visited
+    - listitem: 2Kevin’s Stores
+  - button "Show guidance"
+  - region "Your situation":
+    - text: Find a way past the ramp—and decide what to leave behind.
+    - paragraph: The repaired loading ramp crosses the gap. Part of what you brought is now holding Kevin’s workplace together.
+    - paragraph: "Quartermaster Kevin: A loading ramp again. I can use my stores now."
+  - region "Room and belongings":
+    - generic "The room as it is now":
+      - generic: Kevin’s Stores
+      - generic: Turn 14 · Suspicion 0/5
+      - group "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.":
+        - button "Examine loading ramp":
+          - img "Repaired loading ramp"
+        - group "Worktable":
+          - generic: WORKSPACE
+        - button "Inspect You":
+        - button "Inspect Milo Wrongturn":
+        - button "Inspect Quartermaster Kevin":
+        - generic: You
+        - generic: Milo
+        - generic: Kevin
+        - generic: ENTRANCE
+        - button "Inspect Onward door":
+          - text: OPEN
+          - text: RAMP REPAIRED
+        - button "Inspect Wall torch":
+          - generic: WALL TORCH
+        - button "Inspect Supply hatch":
+          - text: ALCOVE
+          - text: LOCKED
+        - status "Room action":
+          - generic: Spare ramp boards · Attached to Onward door
+      - generic "Room playback":
+        - generic: 10/13 · Spare ramp boards · Attached to Onward door
+        - button "Playback speed": 1×
+        - button "Pause"
+        - button "Next"
+        - button "Done"
+      - generic: Held open by Spare ramp boards
+      - generic: Belongs to Quartermaster Kevin. Return Kevin’s spare hammer intact to Quartermaster Kevin before escaping.
+      - generic: Belongs to Quartermaster Kevin.
+      - generic: Belongs to Quartermaster Kevin. · 2 water measures left
+      - generic: Belongs to Quartermaster Kevin. · Attached to Onward door
+      - generic: Belongs to Quartermaster Kevin.
+      - generic "Room conditions":
+        - generic: Lit · Gate braced
+        - generic: Find a way past the ramp—and decide what to leave behind.
+      - text: Find a person or object
+      - combobox "Find a person or object":
+        - option "Choose something to inspect" [selected]
+        - option "You — Right side of the room"
+        - option "Milo Wrongturn — Front of the room"
+        - option "Chalk — Your satchel"
+        - option "Onward door — Exit"
+        - option "Wall torch — Back wall"
+        - option "Quartermaster Kevin — Middle of the room"
+        - option "Kevin’s spare hammer — Your satchel"
+        - option "Spare canvas — Carried by Quartermaster Kevin"
+        - option "Kevin’s water jug — Carried by Quartermaster Kevin"
+        - option "Spare ramp boards — Attached to Onward door"
+        - option "Supply hatch — Left passage · to the supply alcove"
+        - option "Supply key — Carried by Quartermaster Kevin"
+      - generic: Looking costs nothing. Carried belongings are also in the list.
+    - generic "Room outcome":
+      - generic: WHAT ACTUALLY HAPPENED
+      - paragraph: "Kevin’s spare hammer is now in your satchel. Spare ramp boards is now in your satchel. Spare ramp boards forms a repaired ramp. The onward route is open. A loading ramp again. I can use my stores now. More in the full reply. Quartermaster Kevin: “Use them well. Bring my hammer back when the ramp is sound.”"
+      - button "Full details"
+    - region "Your health and combat":
+      - generic: "You: 24/24 health"
+      - generic: Sword equipped
+    - heading "What you can work with" [level=2]
+    - paragraph: Only carried belongings follow you. Everything else stays here until you return.
+    - button "Chalk Your satchel":
+      - generic: Chalk
+      - generic: Your satchel
+    - button "Onward door Exit gate · open Held open by Spare ramp boards":
+      - generic: Onward door
+      - generic: Exit gate · open
+      - generic: Held open by Spare ramp boards
+    - button "Wall torch Back wall · burning":
+      - generic: Wall torch
+      - generic: Back wall · burning
+    - button "Kevin’s spare hammer Your satchel Belongs to Quartermaster Kevin. Return Kevin’s spare hammer intact to Quartermaster Kevin before escaping.":
+      - generic: Kevin’s spare hammer
+      - generic: Your satchel
+      - generic: Belongs to Quartermaster Kevin. Return Kevin’s spare hammer intact to Quartermaster Kevin before escaping.
+    - button "Spare canvas Kevin carries Belongs to Quartermaster Kevin.":
+      - generic: Spare canvas
+      - generic: Kevin carries
+      - generic: Belongs to Quartermaster Kevin.
+    - button "Kevin’s water jug Kevin carries Belongs to Quartermaster Kevin. · 2 water measures left":
+      - generic: Kevin’s water jug
+      - generic: Kevin carries
+      - generic: Belongs to Quartermaster Kevin. · 2 water measures left
+    - button "Spare ramp boards Exit gate Belongs to Quartermaster Kevin. · Attached to Onward door":
+      - generic: Spare ramp boards
+      - generic: Exit gate
+      - generic: Belongs to Quartermaster Kevin. · Attached to Onward door
+    - button "Supply hatch Exit gate":
+      - generic: Supply hatch
+      - generic: Exit gate
+    - button "Supply key Kevin carries Belongs to Quartermaster Kevin.":
+      - generic: Supply key
+      - generic: Kevin carries
+      - generic: Belongs to Quartermaster Kevin.
+  - region "Your next attempt":
+    - region "Latest result":
+      - status:
+        - paragraph: WHAT ACTUALLY HAPPENED
+        - paragraph: "Kevin’s spare hammer is now in your satchel. Spare ramp boards is now in your satchel. Spare ramp boards forms a repaired ramp. The onward route is open. A loading ramp again. I can use my stores now. More in the full reply. Quartermaster Kevin: “Use them well. Bring my hammer back when the ramp is sound.”"
+      - generic "Last outcome"
+      - paragraph: "You promise Quartermaster Kevin: Return Kevin’s spare hammer intact to Quartermaster Kevin before escaping."
+      - paragraph: Kevin’s spare hammer → your satchel.
+      - paragraph: Spare ramp boards → your satchel.
+      - paragraph: Spare ramp boards forms a repaired ramp. The onward route is open.
+      - paragraph: You fit Spare ramp boards to the loading ramp using Kevin’s spare hammer. You keep the tool in your satchel. The part stays fitted here.
+      - paragraph: "Quartermaster Kevin: “Use them well. Bring my hammer back when the ramp is sound.”"
+      - paragraph: A loading ramp again. I can use my stores now.
+    - heading "What do you try?" [level=2]
+    - generic: Describe your action and what you hope it will do.
+    - textbox "Describe your action and what you hope it will do.":
+      - /placeholder: Explain which part supports the repaired ramp and what would happen if we reused it. Do not act yet.
+    - button "Try this" [disabled]
+    - button "🎙 Dictate your idea"
+    - paragraph: “Try this” sends your action to Tilly and carries it out. She asks if something is unclear.
+    - generic "What is sent and saved?"
+    - generic "Need a starting idea?"
+    - region "Action queue":
+      - button "Queue next"
+    - region "Travel between rooms":
+      - paragraph: TAKE YOUR CHOICES WITH YOU
+      - heading "Beyond this room" [level=2]
+      - paragraph: The supply alcove is optional. Its hatch is separate from the loading ramp to the archive. Ask Kevin about his key, try a tool, or skip the detour.
+      - group "Travel to The Listening Archive":
+        - button "Explore The Listening Archive"
+      - group "Travel to The Watch Room":
+        - button "Return to The Watch Room"
+      - group "Travel to The Supply Alcove":
+        - paragraph: Prying the supply hatch without its key needs a bold attempt; the lock may resist.
+        - button "Visit the supply alcove"
+      - paragraph: The alcove has a few spare materials. You decide whether they are worth a visit.
+      - paragraph: Travel advances time. Carried belongings come with you.
+    - region "Your journey record":
+      - region "What you have learned":
+        - heading "What you have learned" [level=3]
+        - paragraph: I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home.
+        - generic: "Source: Milo Wrongturn · turn 9"
+      - region "Tilly’s lasting memories":
+        - heading "What Tilly keeps in mind" [level=2]
+        - paragraph: Preferences guide Tilly. They do not rewrite what happened.
+        - region "Your chosen goal":
+          - generic: Your goal
+          - textbox "Your goal":
+            - /placeholder: What do you want to achieve?
+          - paragraph: Optional. Tilly keeps your words; you can change or clear them without spending a turn.
+          - button "Save goal · no turn" [disabled]
+        - text: A preference or correction
+        - textbox "A preference or correction":
+          - /placeholder: Avoid fire; I want to spare the guards.
+        - button "Remember this · no turn" [disabled]
+        - heading "Promises to people" [level=3]
+        - paragraph: Released means the person ended that obligation. Earlier broken promises remain in your history.
+        - paragraph: active · Return Kevin’s spare hammer intact to Quartermaster Kevin before escaping.
+      - paragraph: Your belongings, promises and actual outcomes travel with you.
+      - region "Your promises to Gary":
+        - paragraph: GARY REMEMBERS
+        - heading "Your word matters." [level=2]
+        - paragraph: Gary remembers you keeping your word.
+        - paragraph: Gary’s permission still applies at his gate.
+        - list:
+          - generic: Kept
+          - generic: Return Gary’s key intact before leaving the Watch Room.
+          - generic: Still owed
+          - generic: Start no new fires until the expedition ends.
+      - region "Journey memories":
+        - generic "Important events"
+        - generic "Recent outcomes"
+        - generic "Words and advice"
+        - generic "Full journey · 20 recorded outcomes"
+        - generic "All words and advice · 9 entries"
+  - text: A longer journey, shaped by what you do.
+  - paragraph: Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.
+  - generic "Older expeditions"
+  - button "Start another approach"
+  - complementary "Speak with Tilly":
+    - button "Speak with Tilly":
+      - generic: Speak with Tilly ✧
+- alert

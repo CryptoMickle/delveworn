@@ -1,0 +1,201 @@
+- main:
+  - navigation:
+    - link "← Your journeys":
+      - /url: /living-dungeon/journeys
+    - generic: THE PROMISES WE CARRY · SEPARATE JOURNEY
+    - link "Learn by trying":
+      - /url: /living-dungeon/learn
+  - paragraph: YOUR IDEAS CHANGE THE JOURNEY
+  - heading "The Living Dungeon" [level=1]
+  - img "Tilly, your fairy companion"
+  - paragraph: Tell Tilly your idea. Watch what changes, then choose your next move.
+  - list "Your journey":
+    - text: 1The Watch Room
+    - generic: Visited
+    - text: 2Kevin’s Stores
+    - generic: Visited
+    - listitem: 3The Listening Archive
+  - button "Show guidance"
+  - region "Your situation":
+    - text: Get through with as much of your story still yours as you want.
+    - paragraph: The archive holds the traces of what happened here. The conduit connects this room to the Chairman’s threshold.
+  - region "Room and belongings":
+    - generic "The room as it is now":
+      - generic: The Listening Archive
+      - generic: Turn 19 · Suspicion 0/5
+      - group "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.":
+        - group "Worktable":
+          - button "Inspect Dated custody record":
+            - generic: Dated custody record
+          - generic: WORKSPACE
+        - button "Inspect You":
+        - button "Inspect Milo Wrongturn":
+        - button "Inspect Miss Morgue (Witness)" [pressed]:
+        - generic: You
+        - generic: Milo
+        - text: Miss Morgue
+        - generic: (Witness)
+        - generic: ENTRANCE
+        - button "Inspect Onward door":
+          - generic: CLOSED
+        - button "Inspect Wall torch":
+          - generic: WALL TORCH
+        - button "Inspect Report conduit":
+          - text: CONDUIT
+          - text: OPEN
+        - button "Inspect Archive shelving boards":
+          - generic: Archive shelving boards
+        - status "Room action":
+          - generic: Miss Morgue (Witness)
+          - generic: I cannot vouch for a rescue you have not yet made, or for what waits below. I need to believe you will not turn this archive into a cover for harm.
+      - generic "Room playback":
+        - generic: 3/6 · Miss Morgue (Witness) speaks
+        - button "Playback speed": 1×
+        - button "Pause"
+        - button "Next"
+        - button "Done"
+      - generic "Room conditions":
+        - generic: Lit
+        - generic: Get through with as much of your story still yours as you want.
+      - text: Find a person or object
+      - combobox "Find a person or object":
+        - option "Choose something to inspect"
+        - option "You — Near Milo"
+        - option "Milo Wrongturn — Near you"
+        - option "Chalk — Your satchel"
+        - option "Onward door — Exit"
+        - option "Wall torch — Back wall"
+        - option "Miss Morgue (Witness) — Near you" [selected]
+        - option "Report conduit — Workspace"
+        - option "Archive shelving boards — Workspace"
+        - option "Dated custody record — Workspace"
+      - generic: Looking costs nothing. Carried belongings are also in the list.
+    - generic "Room outcome":
+      - generic: WHAT ACTUALLY HAPPENED
+      - paragraph: "The Witness is now friendly. The Witness opens Onward door. The Witness: “I cannot vouch for a rescue you have not yet made, or for what waits below. I need to believe you will not turn this archive into a cover for harm.”"
+      - button "Full details"
+    - region "Your health and combat":
+      - generic: "You: 24/24 health"
+      - generic: Sword equipped
+    - img "Portrait of Miss Morgue (Witness)"
+    - heading "Miss Morgue (Witness)" [level=3]
+    - paragraph: An exacting watcher who carries observed tricks to the report conduit. They must reach it, then spend another turn delivering. Distract them or block the route to delay them; cooperation, restraint or closing the conduit stops undelivered reports.
+    - region "What matters to them":
+      - paragraph:
+        - text: What matters to them
+        - text: Keep an accurate record of what they witness and control passage through the archive.
+      - paragraph: The Witness is cooperating and stops sending new reports.
+    - paragraph: 14/14 health
+    - button "Talk to Miss Morgue (Witness)"
+    - button "Give something"
+    - button "Attack Miss Morgue (Witness)"
+    - generic: Attacking starts a fight. They can strike back.
+    - paragraph: "Now: Right side of the room · friendly"
+    - heading "What you can work with" [level=2]
+    - paragraph: Only carried belongings follow you. Everything else stays here until you return.
+    - button "Chalk Your satchel":
+      - generic: Chalk
+      - generic: Your satchel
+    - button "Onward door Exit gate · open":
+      - generic: Onward door
+      - generic: Exit gate · open
+    - button "Wall torch Back wall · burning":
+      - generic: Wall torch
+      - generic: Back wall · burning
+    - button "Report conduit Worktable · open":
+      - generic: Report conduit
+      - generic: Worktable · open
+    - button "Archive shelving boards Worktable":
+      - generic: Archive shelving boards
+      - generic: Worktable
+    - button "Dated custody record Worktable":
+      - generic: Dated custody record
+      - generic: Worktable
+  - region "Your next attempt":
+    - region "Latest result":
+      - status:
+        - paragraph: WHAT ACTUALLY HAPPENED
+        - paragraph: "The Witness is now friendly. The Witness opens Onward door. The Witness: “I cannot vouch for a rescue you have not yet made, or for what waits below. I need to believe you will not turn this archive into a cover for harm.”"
+      - generic "Last outcome"
+      - paragraph: "You: “Miss Morgue, we want to find Thud and bring him home. I am not asking you to hide anything. What worries you about letting us pass?”"
+      - paragraph: "Miss Morgue (Witness): “I cannot vouch for a rescue you have not yet made, or for what waits below. I need to believe you will not turn this archive into a cover for harm.”"
+      - paragraph: "The Witness: now friendly."
+      - paragraph: The Witness opens Onward door.
+    - heading "What do you try?" [level=2]
+    - generic: Describe your action and what you hope it will do.
+    - paragraph:
+      - text: About The Witness
+      - button "Clear selected reference": ×
+    - textbox "Describe your action and what you hope it will do.":
+      - /placeholder: Ask the witness why they send reports, and what would persuade them to let us pass.
+    - button "Try this" [disabled]
+    - button "🎙 Dictate your idea"
+    - paragraph: “Try this” sends your action to Tilly and carries it out. She asks if something is unclear.
+    - generic "What is sent and saved?"
+    - generic "Need a starting idea?"
+    - region "Action queue":
+      - button "Queue next"
+    - region "Travel between rooms":
+      - paragraph: TAKE YOUR CHOICES WITH YOU
+      - heading "Beyond this room" [level=2]
+      - group "Travel to Echo’s Threshold":
+        - button "Explore Echo’s Threshold"
+      - group "Travel to Kevin’s Stores":
+        - button "Return to Kevin’s Stores"
+      - paragraph: Travel advances time. Carried belongings come with you.
+    - region "Your journey record":
+      - region "What you have learned":
+        - heading "What you have learned" [level=3]
+        - paragraph: I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home.
+        - generic: "Source: Milo Wrongturn · turn 9"
+        - paragraph: "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now."
+        - generic: "Source: Dated custody record · turn 18"
+        - paragraph: "A maintenance note on the same record, dated shift 18: Thud’s pen restraint was a lever clasp, not a key lock. The pen clerk wrote that a sturdy metal tool or working lever could release it. That gives you something to prepare; it is not a report of his condition now."
+        - generic: "Source: Dated custody record · turn 18"
+      - region "Tilly’s lasting memories":
+        - heading "What Tilly keeps in mind" [level=2]
+        - paragraph: Preferences guide Tilly. They do not rewrite what happened.
+        - region "Your chosen goal":
+          - generic: Your goal
+          - textbox "Your goal":
+            - /placeholder: What do you want to achieve?
+          - paragraph: Optional. Tilly keeps your words; you can change or clear them without spending a turn.
+          - button "Save goal · no turn" [disabled]
+        - text: A preference or correction
+        - textbox "A preference or correction":
+          - /placeholder: Avoid fire; I want to spare the guards.
+        - button "Remember this · no turn" [disabled]
+        - status: "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now. A maintenance note on the same record, dated shift 18: Thud’s pen restraint was a lever clasp, not a key lock. The pen clerk wrote that a sturdy metal tool or working lever could release it. That gives you something to prepare; it is not a report of his condition now."
+        - heading "Promises to people" [level=3]
+        - paragraph: Released means the person ended that obligation. Earlier broken promises remain in your history.
+        - paragraph: kept · Return Kevin’s spare hammer intact to Quartermaster Kevin before escaping.
+      - paragraph: Your belongings, promises and actual outcomes travel with you.
+      - region "What Echo knows":
+        - paragraph: THE DUNGEON LISTENS
+        - heading "What Echo knows" [level=2]
+        - paragraph: No report has reached Echo.
+        - paragraph: Close the conduit or win the witness’s cooperation to stop undelivered reports. Delivered reports remain known.
+      - region "Your promises to Gary":
+        - paragraph: GARY REMEMBERS
+        - heading "Your word matters." [level=2]
+        - paragraph: Gary remembers you keeping your word.
+        - paragraph: Gary’s permission still applies at his gate.
+        - list:
+          - generic: Kept
+          - generic: Return Gary’s key intact before leaving the Watch Room.
+          - generic: Still owed
+          - generic: Start no new fires until the expedition ends.
+      - region "Journey memories":
+        - generic "Important events"
+        - generic "Recent outcomes"
+        - generic "Words and advice"
+        - generic "Full journey · 27 recorded outcomes"
+        - generic "All words and advice · 13 entries"
+  - text: A longer journey, shaped by what you do.
+  - paragraph: Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.
+  - generic "Older expeditions"
+  - button "Start another approach"
+  - complementary "Speak with Tilly":
+    - button "Speak with Tilly":
+      - generic: Speak with Tilly ✧
+- alert

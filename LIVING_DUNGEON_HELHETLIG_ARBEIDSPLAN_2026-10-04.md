@@ -2,6 +2,16 @@
 
 Dato: 4. oktober 2026. Status: teknisk variant publisert; menneskelig vurdering og fysisk utstyr gjenstår.
 
+## Ny vurdering – sammenhengende spillerprøve av innlevelse
+
+En ny rollebasert prøve har fulgt den faktiske kampanjen fra tur 0 gjennom Watch Room, Kevin, Archive, et eget gjenbesøk hos Kevin og frem til Chairman. Ti ordinære fritekstinnsendinger, ingen testmock, ingen omstart og ingen TTS. Antall underliggende providerforsøk ble ikke målt i UI; dette er ikke påstått ti modellkall. Stoppen skyldtes prøvens forhåndssatte grense, ikke et menneskelig frafall.
+
+**Funn:** Milo–Thud-tråden, arkivets forberedelsesspor og Kevins gave etter reparasjon/tilbakelevering ga en sammenhengende følge av egne valg. Flyten ble brutt av et uklart mislykket ostebytte, ett manglende svar og at et tilbud om sverdet som pant ble avvist av spillets utstyrsmodell. I tillegg uttrykte Witness-replikken fortsatt usikkerhet etter at hun allerede hadde åpnet porten, og rampekvitteringen blandet mellomliggende og endelig plassering.
+
+**Anbefalt neste avgrensede arbeid:** forklar og diagnostiser de observerte avbruddene, støtt det konkrete sverdpant-tilfellet med faktisk eierskap/risiko, og samordne replikker/kortresultater med sluttstatus. Dette er nye vurderingsfunn, ikke utførte rettinger. Spillet er ikke dokumentert lett oppslukende; menneske- og fysisk-utstyrsprøvene står fortsatt åpne. Ingen kode eller ny deployment ble publisert som del av vurderingen.
+
+[Spillerprøve, prioriteringer og skjermbevis](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md).
+
 ## Siste pakkestatus – alle seks forbedringer etter spillerprøven levert
 
 **Publisert:** `be77200`, deployment `dpl_35mWSVcwCX56Uf59x4vLWahHnThG`, bekreftet på [delveworn.app](https://delveworn.app/living-dungeon/campaign). Kodepakken `ec0e219` gjennomfører de seks forbedringene; `be77200` retter i tillegg de konkrete dialogbruddene som de ekte AI-prøvene avdekket.

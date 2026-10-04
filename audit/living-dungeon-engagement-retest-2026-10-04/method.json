@@ -1,0 +1,11 @@
+{
+  "route": "https://delveworn-7hbsxwqp3-crypto-mickle.vercel.app/living-dungeon/campaign",
+  "version": "be77200",
+  "method": "Fresh turn-zero campaign through visible UI only; no walkthrough. AI roleplay, not human participant.",
+  "limits": {
+    "primaryRequests": 10,
+    "providerCeiling": 20,
+    "tts": 0
+  },
+  "userSaves": "Separate deployment origin; visible turn zero before interaction."
+}

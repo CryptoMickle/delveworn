@@ -1,0 +1,192 @@
+- main:
+  - navigation:
+    - link "← Your journeys":
+      - /url: /living-dungeon/journeys
+    - generic: THE PROMISES WE CARRY · SEPARATE JOURNEY
+    - link "Learn by trying":
+      - /url: /living-dungeon/learn
+  - paragraph: YOUR IDEAS CHANGE THE JOURNEY
+  - heading "The Living Dungeon" [level=1]
+  - img "Tilly, your fairy companion"
+  - paragraph: Tell Tilly your idea. Watch what changes, then choose your next move.
+  - list "Your journey":
+    - text: 1The Watch Room
+    - generic: Visited
+    - text: 2Kevin’s Stores
+    - generic: Visited
+    - text: 3The Listening Archive
+    - generic: Visited
+    - listitem: 4Echo’s Threshold
+  - button "Show guidance"
+  - region "Your situation":
+    - text: Get through on your own terms. The surface is close.
+    - paragraph: No report reached the Chairman. He has no reported account of your earlier tricks. A closed gate separates you from the paths beyond.
+  - region "Room and belongings":
+    - generic "The room as it is now":
+      - generic: The Listening Archive
+      - generic: Turn 25 · Suspicion 0/5
+      - group "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.":
+        - group "Worktable":
+          - button "Inspect Dated custody record":
+            - generic: Dated custody record
+          - generic: WORKSPACE
+        - button "Inspect You":
+        - button "Inspect Milo Wrongturn":
+        - button "Inspect Miss Morgue (Witness)" [pressed]:
+        - generic: You
+        - generic: Milo
+        - text: Miss Morgue
+        - generic: (Witness)
+        - generic: ENTRANCE
+        - button "Inspect Onward door":
+          - generic: OPEN
+        - button "Inspect Wall torch":
+          - generic: WALL TORCH
+        - button "Inspect Report conduit":
+          - text: CONDUIT
+          - text: OPEN
+        - button "Inspect Archive shelving boards":
+          - generic: Archive shelving boards
+        - status "Room action":
+          - generic: You approach Onward door.
+      - generic "Room playback":
+        - generic: 1/3 · You approach Onward door.
+        - button "Playback speed": 1×
+        - button "Pause"
+        - button "Next"
+        - button "Done"
+      - generic: Gift from Quartermaster Kevin. Yours to keep. Kevin’s thanks for the supported ramp and your kept return promise.
+      - generic "Room conditions":
+        - generic: Lit
+        - generic: Get through with as much of your story still yours as you want.
+      - text: Find a person or object
+      - combobox "Find a person or object":
+        - option "Choose something to inspect"
+        - option "You — Near Milo"
+        - option "Milo Wrongturn — Near you"
+        - option "Chalk — Your satchel"
+        - option "Onward door — Exit"
+        - option "Wall torch — Back wall"
+        - option "Kevin’s spare hammer — Your satchel"
+        - option "Miss Morgue (Witness) — Middle of the room" [selected]
+        - option "Report conduit — Workspace"
+        - option "Archive shelving boards — Workspace"
+        - option "Dated custody record — Workspace"
+      - generic: Looking costs nothing. Carried belongings are also in the list.
+    - generic "Room outcome":
+      - generic: WHAT ACTUALLY HAPPENED
+      - paragraph: You and Milo enter Echo’s Threshold. Get yourself and Milo through the final gate.
+      - button "Full details"
+    - region "Your health and combat":
+      - generic: "You: 24/24 health"
+      - generic: Sword equipped
+    - heading "What you can work with" [level=2]
+    - paragraph: Only carried belongings follow you. Everything else stays here until you return.
+    - button "Chalk Your satchel":
+      - generic: Chalk
+      - generic: Your satchel
+    - button "Final gate Exit gate":
+      - generic: Final gate
+      - generic: Exit gate
+    - button "Wall torch Back wall · burning":
+      - generic: Wall torch
+      - generic: Back wall · burning
+    - button "Kevin’s spare hammer Your satchel Gift from Quartermaster Kevin. Yours to keep. Kevin’s thanks for the supported ramp and your kept return promise.":
+      - generic: Kevin’s spare hammer
+      - generic: Your satchel
+      - generic: Gift from Quartermaster Kevin. Yours to keep. Kevin’s thanks for the supported ramp and your kept return promise.
+    - button "Echo’s reserve water jug On the floor · middle left Belongs to Echo. · 1 water measure left":
+      - generic: Echo’s reserve water jug
+      - generic: On the floor · middle left
+      - generic: Belongs to Echo. · 1 water measure left
+  - region "Your next attempt":
+    - region "Latest result":
+      - status:
+        - paragraph: WHAT ACTUALLY HAPPENED
+        - paragraph: You and Milo enter Echo’s Threshold. Get yourself and Milo through the final gate.
+      - generic "Last outcome"
+      - paragraph: "You bring: Chalk, Kevin’s spare hammer."
+      - paragraph: "Left in The Listening Archive: Archive shelving boards, Dated custody record. You can return for them."
+      - paragraph: You and Milo enter Echo’s Threshold. Get yourself and Milo through the final gate.
+      - paragraph: Your outstanding promises still apply in this room.
+    - heading "What do you try?" [level=2]
+    - generic: Describe your action and what you hope it will do.
+    - textbox "Describe your action and what you hope it will do.":
+      - /placeholder: Look at what Echo learned about us. Help me use a different approach to get Milo and me out.
+    - button "Try this" [disabled]
+    - button "🎙 Dictate your idea"
+    - paragraph: “Try this” sends your action to Tilly and carries it out. She asks if something is unclear.
+    - generic "What is sent and saved?"
+    - generic "Need a starting idea?"
+    - region "Action queue":
+      - button "Queue next"
+    - region "Travel between rooms":
+      - paragraph: TAKE YOUR CHOICES WITH YOU
+      - heading "Leave now or explore below" [level=2]
+      - group "Travel to the surface":
+        - paragraph: Opening a watched gate is a bold attempt; win the watcher’s help or divert them first.
+        - button "Leave for the surface · finish this journey"
+      - group "Travel to The Flooded Works":
+        - paragraph: Opening a watched gate is a bold attempt; win the watcher’s help or divert them first.
+        - button "Explore The Flooded Works"
+      - group "Travel to The Beast Pens":
+        - paragraph: Opening a watched gate is a bold attempt; win the watcher’s help or divert them first.
+        - button "Explore The Beast Pens"
+      - group "Travel to The Listening Archive":
+        - button "Return to The Listening Archive"
+      - paragraph: Travel advances time. Carried belongings come with you.
+    - region "Your journey record":
+      - region "What you have learned":
+        - heading "What you have learned" [level=3]
+        - paragraph: I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home.
+        - generic: "Source: Milo Wrongturn · turn 9"
+        - paragraph: "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now."
+        - generic: "Source: Dated custody record · turn 18"
+        - paragraph: "A maintenance note on the same record, dated shift 18: Thud’s pen restraint was a lever clasp, not a key lock. The pen clerk wrote that a sturdy metal tool or working lever could release it. That gives you something to prepare; it is not a report of his condition now."
+        - generic: "Source: Dated custody record · turn 18"
+      - region "Tilly’s lasting memories":
+        - heading "What Tilly keeps in mind" [level=2]
+        - paragraph: Preferences guide Tilly. They do not rewrite what happened.
+        - region "Your chosen goal":
+          - generic: Your goal
+          - textbox "Your goal":
+            - /placeholder: What do you want to achieve?
+          - paragraph: Optional. Tilly keeps your words; you can change or clear them without spending a turn.
+          - button "Save goal · no turn" [disabled]
+        - text: A preference or correction
+        - textbox "A preference or correction":
+          - /placeholder: Avoid fire; I want to spare the guards.
+        - button "Remember this · no turn" [disabled]
+        - status: "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now. A maintenance note on the same record, dated shift 18: Thud’s pen restraint was a lever clasp, not a key lock. The pen clerk wrote that a sturdy metal tool or working lever could release it. That gives you something to prepare; it is not a report of his condition now."
+        - heading "Promises to people" [level=3]
+        - paragraph: Released means the person ended that obligation. Earlier broken promises remain in your history.
+        - paragraph: kept · Return Kevin’s spare hammer intact to Quartermaster Kevin before escaping.
+      - paragraph: Your belongings, promises and actual outcomes travel with you.
+      - region "What Echo knows":
+        - paragraph: THE DUNGEON LISTENS
+        - heading "What Echo knows" [level=2]
+        - paragraph: No report has reached Echo.
+      - region "Your promises to Gary":
+        - paragraph: GARY REMEMBERS
+        - heading "Your word matters." [level=2]
+        - paragraph: Gary remembers you keeping your word.
+        - paragraph: Gary’s permission still applies at his gate.
+        - list:
+          - generic: Kept
+          - generic: Return Gary’s key intact before leaving the Watch Room.
+          - generic: Still owed
+          - generic: Start no new fires until the expedition ends.
+      - region "Journey memories":
+        - generic "Important events"
+        - generic "Recent outcomes"
+        - generic "Words and advice"
+        - generic "Full journey · 32 recorded outcomes"
+        - generic "All words and advice · 14 entries"
+  - text: A longer journey, shaped by what you do.
+  - paragraph: Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.
+  - generic "Older expeditions"
+  - button "Start another approach"
+  - complementary "Speak with Tilly":
+    - button "Speak with Tilly":
+      - generic: Speak with Tilly ✧
+- alert

@@ -1,0 +1,191 @@
+- main:
+  - navigation:
+    - link "← Your journeys":
+      - /url: /living-dungeon/journeys
+    - generic: THE PROMISES WE CARRY · SEPARATE JOURNEY
+    - link "Learn by trying":
+      - /url: /living-dungeon/learn
+  - paragraph: YOUR IDEAS CHANGE THE JOURNEY
+  - heading "The Living Dungeon" [level=1]
+  - img "Tilly, your fairy companion"
+  - paragraph: Tell Tilly your idea. Watch what changes, then choose your next move.
+  - list "Your journey":
+    - text: 1The Watch Room
+    - generic: Visited
+    - listitem: 2Kevin’s Stores
+  - button "Show guidance"
+  - region "Your situation":
+    - text: Find a way past the ramp—and decide what to leave behind.
+    - paragraph: Kevin’s loading ramp has collapsed beyond the gate. His spares could get you through—but he has a workplace to put back together too.
+  - region "Room and belongings":
+    - generic "The room as it is now":
+      - generic: Kevin’s Stores
+      - generic: Turn 10 · Suspicion 0/5
+      - group "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.":
+        - button "Examine loading ramp":
+          - img "Collapsed loading ramp"
+        - group "Worktable":
+          - generic: WORKSPACE
+        - button "Inspect You":
+        - button "Inspect Milo Wrongturn":
+        - button "Inspect Quartermaster Kevin":
+        - generic: You
+        - generic: Milo
+        - generic: Kevin
+        - generic: ENTRANCE
+        - button "Inspect Onward door":
+          - text: CLOSED
+          - text: RAMP BROKEN
+        - button "Inspect Wall torch":
+          - generic: WALL TORCH
+        - button "Inspect Supply hatch":
+          - text: ALCOVE
+          - text: LOCKED
+        - button "Inspect Spare ramp boards":
+          - generic: Spare ramp boards
+      - generic "Room playback":
+        - status: Turn 10 · Finished
+        - button "Playback speed": 1×
+        - button "Replay room action"
+      - generic: Belongs to Quartermaster Kevin.
+      - generic: Belongs to Quartermaster Kevin.
+      - generic: Belongs to Quartermaster Kevin. · 2 water measures left
+      - generic: Belongs to Quartermaster Kevin.
+      - generic: Belongs to Quartermaster Kevin.
+      - generic "Room conditions":
+        - generic: Lit
+        - generic: Find a way past the ramp—and decide what to leave behind.
+      - text: Find a person or object
+      - combobox "Find a person or object":
+        - option "Choose something to inspect" [selected]
+        - option "You — Near Milo"
+        - option "Milo Wrongturn — Near you"
+        - option "Chalk — Your satchel"
+        - option "Onward door — Exit"
+        - option "Wall torch — Back wall"
+        - option "Quartermaster Kevin — Middle of the room"
+        - option "Kevin’s spare hammer — Carried by Quartermaster Kevin"
+        - option "Spare canvas — Carried by Quartermaster Kevin"
+        - option "Kevin’s water jug — Carried by Quartermaster Kevin"
+        - option "Spare ramp boards — Workspace"
+        - option "Supply hatch — Left passage · to the supply alcove"
+        - option "Supply key — Carried by Quartermaster Kevin"
+      - generic: Looking costs nothing. Carried belongings are also in the list.
+    - generic "Room outcome":
+      - generic: WHAT ACTUALLY HAPPENED
+      - paragraph: "Milo Wrongturn: “Thud is someone I promised not to abandon. Alone, I think I would still look for him—then spend every step wishing I were already home.”"
+      - button "Full details"
+    - region "Your health and combat":
+      - generic: "You: 24/24 health"
+      - generic: Sword equipped
+    - heading "What you can work with" [level=2]
+    - paragraph: Only carried belongings follow you. Everything else stays here until you return.
+    - button "Chalk Your satchel":
+      - generic: Chalk
+      - generic: Your satchel
+    - button "Onward door Exit gate · broken":
+      - generic: Onward door
+      - generic: Exit gate · broken
+    - button "Wall torch Back wall · burning":
+      - generic: Wall torch
+      - generic: Back wall · burning
+    - button "Kevin’s spare hammer Kevin carries Belongs to Quartermaster Kevin.":
+      - generic: Kevin’s spare hammer
+      - generic: Kevin carries
+      - generic: Belongs to Quartermaster Kevin.
+    - button "Spare canvas Kevin carries Belongs to Quartermaster Kevin.":
+      - generic: Spare canvas
+      - generic: Kevin carries
+      - generic: Belongs to Quartermaster Kevin.
+    - button "Kevin’s water jug Kevin carries Belongs to Quartermaster Kevin. · 2 water measures left":
+      - generic: Kevin’s water jug
+      - generic: Kevin carries
+      - generic: Belongs to Quartermaster Kevin. · 2 water measures left
+    - button "Spare ramp boards Worktable Belongs to Quartermaster Kevin.":
+      - generic: Spare ramp boards
+      - generic: Worktable
+      - generic: Belongs to Quartermaster Kevin.
+    - button "Supply hatch Exit gate":
+      - generic: Supply hatch
+      - generic: Exit gate
+    - button "Supply key Kevin carries Belongs to Quartermaster Kevin.":
+      - generic: Supply key
+      - generic: Kevin carries
+      - generic: Belongs to Quartermaster Kevin.
+  - region "Your next attempt":
+    - region "Latest result":
+      - status:
+        - paragraph: WHAT ACTUALLY HAPPENED
+        - paragraph: "Milo Wrongturn: “Thud is someone I promised not to abandon. Alone, I think I would still look for him—then spend every step wishing I were already home.”"
+      - generic "Last outcome"
+      - paragraph: You talked.
+      - paragraph: "You: “Milo, who is Thud to you? What would you choose if I weren't here?”"
+      - paragraph: "Milo Wrongturn: “Thud is someone I promised not to abandon. Alone, I think I would still look for him—then spend every step wishing I were already home.”"
+    - heading "What do you try?" [level=2]
+    - generic: Describe your action and what you hope it will do.
+    - textbox "Describe your action and what you hope it will do.":
+      - /placeholder: How could we get past the collapsed ramp with the materials available here? Give me ideas without acting.
+    - button "Try this" [disabled]
+    - button "🎙 Dictate your idea"
+    - paragraph: “Try this” sends your action to Tilly and carries it out. She asks if something is unclear.
+    - generic "What is sent and saved?"
+    - generic "Need a starting idea?"
+    - region "Action queue":
+      - button "Queue next"
+    - region "Travel between rooms":
+      - paragraph: TAKE YOUR CHOICES WITH YOU
+      - heading "Beyond this room" [level=2]
+      - paragraph: The supply alcove is optional. Its hatch is separate from the loading ramp to the archive. Ask Kevin about his key, try a tool, or skip the detour.
+      - group "Travel to The Listening Archive":
+        - paragraph: The loading ramp has collapsed. Repair it with boards and a metal tool, or attempt a rope-assisted climb.
+        - button "Explore The Listening Archive"
+      - group "Travel to The Watch Room":
+        - button "Return to The Watch Room"
+      - group "Travel to The Supply Alcove":
+        - paragraph: The supply hatch needs Kevin’s supply key, or an intact metal tool or crafted lever that you or Milo carry.
+        - button "Visit the supply alcove"
+      - paragraph: The alcove has a few spare materials. You decide whether they are worth a visit.
+      - paragraph: Travel advances time. Carried belongings come with you.
+    - region "Your journey record":
+      - region "What you have learned":
+        - heading "What you have learned" [level=3]
+        - paragraph: I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home.
+        - generic: "Source: Milo Wrongturn · turn 9"
+      - region "Tilly’s lasting memories":
+        - heading "What Tilly keeps in mind" [level=2]
+        - paragraph: Preferences guide Tilly. They do not rewrite what happened.
+        - region "Your chosen goal":
+          - generic: Your goal
+          - textbox "Your goal":
+            - /placeholder: What do you want to achieve?
+          - paragraph: Optional. Tilly keeps your words; you can change or clear them without spending a turn.
+          - button "Save goal · no turn" [disabled]
+        - text: A preference or correction
+        - textbox "A preference or correction":
+          - /placeholder: Avoid fire; I want to spare the guards.
+        - button "Remember this · no turn" [disabled]
+      - paragraph: Your belongings, promises and actual outcomes travel with you.
+      - region "Your promises to Gary":
+        - paragraph: GARY REMEMBERS
+        - heading "Your word matters." [level=2]
+        - paragraph: Gary remembers you keeping your word.
+        - paragraph: Gary’s permission still applies at his gate.
+        - list:
+          - generic: Kept
+          - generic: Return Gary’s key intact before leaving the Watch Room.
+          - generic: Still owed
+          - generic: Start no new fires until the expedition ends.
+      - region "Journey memories":
+        - generic "Important events"
+        - generic "Recent outcomes"
+        - generic "Words and advice"
+        - generic "Full journey · 12 recorded outcomes"
+        - generic "All words and advice · 7 entries"
+  - text: A longer journey, shaped by what you do.
+  - paragraph: Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.
+  - generic "Older expeditions"
+  - button "Start another approach"
+  - complementary "Speak with Tilly":
+    - button "Speak with Tilly":
+      - generic: Speak with Tilly ✧
+- alert

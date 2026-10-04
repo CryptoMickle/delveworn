@@ -1,0 +1,172 @@
+- main:
+  - navigation:
+    - link "← Your journeys":
+      - /url: /living-dungeon/journeys
+    - generic: THE PROMISES WE CARRY · SEPARATE JOURNEY
+    - link "Learn by trying":
+      - /url: /living-dungeon/learn
+  - paragraph: YOUR IDEAS CHANGE THE JOURNEY
+  - heading "The Living Dungeon" [level=1]
+  - img "Tilly, your fairy companion"
+  - paragraph: Tell Tilly your idea. Watch what changes, then choose your next move.
+  - list "Your journey":
+    - listitem: 1The Watch Room
+  - button "Show guidance"
+  - region "Your situation":
+    - text: Get Milo free and find your way past Gary.
+    - paragraph: Milo is still held by the iron chain. Gary has not granted passage.
+  - region "Room and belongings":
+    - generic "The room as it is now":
+      - generic: The Watch Room
+      - generic: Turn 2 · Suspicion 1/5
+      - group "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.":
+        - group "Worktable":
+          - button "Inspect Water jug":
+            - generic: WATER 2
+          - button "Inspect Brass bell":
+            - generic: BELL
+          - generic: WORKSPACE
+        - button "Inspect You":
+        - button "Inspect Gary" [pressed]:
+        - button "Inspect Milo Wrongturn":
+        - generic: You
+        - generic: Gary
+        - text: Milo
+        - generic: Chained · locked
+        - generic: ENTRANCE
+        - button "Inspect Exit gate":
+          - generic: CLOSED
+        - button "Inspect Wall torch":
+          - generic: WALL TORCH
+        - button "Inspect Coil of rope":
+          - generic: Coil of rope
+        - button "Inspect Old cloak":
+          - generic: Old cloak
+      - generic: Tap clear floor to walk · no turn spent.
+      - generic "Materials · 1"
+      - generic: 2 water measures left
+      - generic: Locked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt.
+      - generic: Belongs to Gary.
+      - generic "Room conditions":
+        - generic: Lit
+        - generic: Get Milo free and find your way past Gary.
+      - text: Find a person or object
+      - combobox "Find a person or object":
+        - option "Choose something to inspect"
+        - option "Water jug — Workspace"
+        - option "You — Near Gary"
+        - option "Gary — Near you" [selected]
+        - option "Milo Wrongturn — Near you"
+        - option "Iron key — Carried by Gary"
+        - option "Exit gate — Exit"
+        - option "Coil of rope — Workspace"
+        - option "Old cloak — Workspace"
+        - option "Loose planks — Workspace"
+        - option "Brass bell — Workspace"
+        - option "Wrapped cheese — Your satchel"
+        - option "Chalk — Your satchel"
+        - option "Wall torch — Back wall"
+      - generic: Looking costs nothing. Carried belongings are also in the list. Open Materials in the room to see the remaining loose items.
+    - region "Your health and combat":
+      - generic: "You: 24/24 health"
+      - generic: Sword equipped
+    - img "Portrait of Gary"
+    - heading "Gary" [level=3]
+    - paragraph: A hungry goblin guard. Proud of his job, afraid of his supervisor. He can be persuaded, fooled or distracted; he does not obey wishes.
+    - region "What matters to them":
+      - paragraph:
+        - text: What matters to them
+        - text: Keep control of his post and have borrowed belongings returned.
+      - paragraph: Gary has not granted passage.
+    - paragraph: 12/12 health
+    - button "Talk to Gary"
+    - button "Give something"
+    - button "Attack Gary"
+    - generic: Attacking starts a fight. They can strike back.
+    - paragraph: "Now: Near you · No special condition"
+    - paragraph: Gary is still deciding whether to trust you. You have no agreement for his help.
+    - heading "What you can work with" [level=2]
+    - paragraph: Only carried belongings follow you. Everything else stays here until you return.
+    - button "Water jug Worktable 2 water measures left":
+      - generic: Water jug
+      - generic: Worktable
+      - generic: 2 water measures left
+    - button "Iron key Gary carries Belongs to Gary.":
+      - generic: Iron key
+      - generic: Gary carries
+      - generic: Belongs to Gary.
+    - button "Exit gate Exit gate":
+      - generic: Exit gate
+      - generic: Exit gate
+    - button "Coil of rope Worktable":
+      - generic: Coil of rope
+      - generic: Worktable
+    - button "Old cloak Worktable":
+      - generic: Old cloak
+      - generic: Worktable
+    - button "Loose planks Worktable":
+      - generic: Loose planks
+      - generic: Worktable
+    - button "Brass bell Worktable":
+      - generic: Brass bell
+      - generic: Worktable
+    - button "Wrapped cheese Your satchel":
+      - generic: Wrapped cheese
+      - generic: Your satchel
+    - button "Chalk Your satchel":
+      - generic: Chalk
+      - generic: Your satchel
+    - button "Wall torch Back wall · burning":
+      - generic: Wall torch
+      - generic: Back wall · burning
+  - region "Your next attempt":
+    - paragraph: YOUR IDEA
+    - paragraph: Gary, what stopped us? You asked for cheese and your key back. I agree to both, and to no fires. I hold out the cheese and wait for you to hand me the key in exchange.
+    - status: Tilly is considering your idea…
+    - button "Stop waiting"
+    - region "Action queue":
+      - button "Queue next" [expanded]
+      - paragraph: Draft another idea while Tilly thinks. Only ideas you add to this queue will run, one at a time after the previous result.
+      - list
+      - generic: Next idea
+      - textbox "Next idea"
+      - generic: About Gary
+      - button "Add to queue" [disabled]
+      - generic: Enter adds a new line. Ctrl+Enter or ⌘+Enter adds to the queue. Up to 5 ideas; questions or failed attempts pause it. Pausing the queue stops waiting ideas, not an action already underway. Unsent ideas clear when you leave or reload.
+    - region "Travel between rooms":
+      - paragraph: TAKE YOUR CHOICES WITH YOU
+      - heading "Beyond this room" [level=2]
+      - group "Travel to Kevin’s Stores":
+        - paragraph: Opening a watched gate is a bold attempt; win the watcher’s help or divert them first.
+        - button "Explore Kevin’s Stores"
+      - paragraph: Travel advances time. Carried belongings come with you.
+    - region "Your journey record":
+      - region "Tilly’s lasting memories":
+        - heading "What Tilly keeps in mind" [level=2]
+        - paragraph: Preferences guide Tilly. They do not rewrite what happened.
+        - region "Your chosen goal":
+          - generic: Your goal
+          - textbox "Your goal":
+            - /placeholder: What do you want to achieve?
+          - paragraph: Optional. Tilly keeps your words; you can change or clear them without spending a turn.
+          - button "Save goal · no turn" [disabled]
+        - text: A preference or correction
+        - textbox "A preference or correction":
+          - /placeholder: Avoid fire; I want to spare the guards.
+        - button "Remember this · no turn" [disabled]
+        - paragraph: You can change memories when Tilly finishes this idea.
+      - paragraph: Your belongings, promises and actual outcomes travel with you.
+      - region "Journey memories":
+        - generic "Important events"
+        - generic "Recent outcomes"
+        - generic "Words and advice"
+        - generic "Full journey · 1 recorded outcomes"
+        - generic "All words and advice · 1 entry"
+  - text: A longer journey, shaped by what you do.
+  - paragraph: Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.
+  - generic "Older expeditions"
+  - button "Start another approach"
+  - complementary "Speak with Tilly":
+    - button "Speak with Tilly":
+      - generic: Speak with Tilly ✧
+- alert
