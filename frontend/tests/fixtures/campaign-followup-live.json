@@ -1,0 +1,4821 @@
+[
+  {
+    "id": "dated-source",
+    "provenance": {
+      "candidate": "https://delveworn-dghmqw8wl-crypto-mickle.vercel.app",
+      "method": "Independent controlled Archive checkpoint replayed from a new campaign. The source is physically present and unread.",
+      "providers": 1,
+      "timing": "journey;dur=4062, replay;dur=1128, authorization;dur=71, context;dur=148, provider_1;dur=2690",
+      "ms": 7150,
+      "semanticReview": "Source-faithful response in the reviewed case."
+    },
+    "request": {
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "campaign-live-archive-closed-e3da32d7-d6de-42f1-8a31-fc01f71a8759",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "cloth",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 37.837325142375846,
+                "top": 74.31112107348724
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "planks",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 37.837325142375846,
+                "top": 74.31112107348724
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Return my key before leaving here. No fires on your journey, either."
+                },
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": [
+                "return-key",
+                "no-fire"
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 58.91344560986456,
+                "top": 58.88485935289517
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "unshackle",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "key"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 59.40779881161892,
+                "top": 62.378479175209236
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "gary",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "tag",
+                  "target": "door",
+                  "tag": "open",
+                  "enabled": true,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 81.63603896932108,
+                "top": 48.541170960538125
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to Kevin’s Stores.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "1",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "promise",
+                  "target": "kevin",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "hammer"
+                  ],
+                  "name": "return-item",
+                  "traits": [],
+                  "text": "I will return your hammer after repairing the ramp."
+                },
+                {
+                  "kind": "move",
+                  "target": "hammer",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 40,
+                "top": 40
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Milo holds the boards while I repair the ramp with Kevin’s hammer.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "assist-repair",
+                  "target": "stores-door",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "stores-boards",
+                    "hammer"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 90,
+                "top": 64
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "hammer",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "kevin",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 64,
+                "top": 40
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "agreement",
+                  "target": "kevin",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "hammer"
+                  ],
+                  "name": "gift",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 64,
+                "top": 40
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to The Listening Archive.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "2",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "witness": {
+                "left": 70,
+                "top": 52
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Close the report conduit, keeping Milo beside me.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "help",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "alongside",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "tag",
+                  "target": "conduit",
+                  "tag": "open",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 16.209517756015988,
+                "top": 47.23639408939154
+              },
+              "milo": {
+                "left": 20.801718944397066,
+                "top": 63.8579149141823
+              },
+              "witness": {
+                "left": 70,
+                "top": 52
+              }
+            }
+          }
+        ],
+        "echoReserveVersion": 1,
+        "campaignVersion": 1
+      },
+      "text": "Read the dated custody record in front of me and keep what it actually says in my journal.",
+      "requestId": "f51099e2-fd6f-4e58-85fb-deaf099a75a5"
+    },
+    "reply": {
+      "revision": 16,
+      "runId": "campaign-live-archive-closed-e3da32d7-d6de-42f1-8a31-fc01f71a8759",
+      "requestId": "f51099e2-fd6f-4e58-85fb-deaf099a75a5",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Read the dated custody record and retain its actual contents.",
+        "assumption": "The intact record is on the archive table and has not been read yet.",
+        "reason": "This records only what the dated sheet says, not any current events elsewhere.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "read",
+            "target": "archive-thud-record",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "player",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    },
+    "roll": 76,
+    "execution": {
+      "success": true,
+      "changes": [
+        "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now."
+      ],
+      "turnBefore": 16,
+      "turnAfter": 16,
+      "knowledge": [
+        {
+          "fact": "milo-promise",
+          "source": "milo",
+          "turn": 8,
+          "room": 1,
+          "text": "I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home."
+        },
+        {
+          "fact": "thud-record",
+          "source": "archive-thud-record",
+          "turn": 16,
+          "room": 2,
+          "text": "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now."
+        }
+      ],
+      "events": [
+        {
+          "id": "milo-freed",
+          "turn": 5,
+          "room": 0,
+          "speaker": "milo",
+          "text": "A lock. A key. I was making that much more complicated."
+        },
+        {
+          "id": "milo-promise",
+          "turn": 8,
+          "room": 1,
+          "speaker": "milo",
+          "text": "I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home."
+        },
+        {
+          "id": "kevin-repaired",
+          "turn": 11,
+          "room": 1,
+          "speaker": "kevin",
+          "text": "A loading ramp again. I can use my stores now."
+        },
+        {
+          "id": "thud-record-read",
+          "turn": 16,
+          "room": 2,
+          "text": "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now."
+        }
+      ],
+      "won": false,
+      "miloHome": null,
+      "thudHome": null,
+      "beats": [
+        {
+          "index": 0,
+          "kind": "notice",
+          "target": "player",
+          "name": "You",
+          "text": "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now."
+        }
+      ]
+    },
+    "afterSave": {
+      "version": 16,
+      "scenario": "journey-heart-v1",
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "reportEntries": 0,
+      "soundEntries": 0,
+      "spacingEntries": 0,
+      "runId": "campaign-live-archive-closed-e3da32d7-d6de-42f1-8a31-fc01f71a8759",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "cloth",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "planks",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "accepts-deal",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "say",
+                "target": "gary",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "Return my key before leaving here. No fires on your journey, either."
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": [
+              "return-key",
+              "no-fire"
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "unshackle",
+                "target": "milo",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "key"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 59.40779881161892,
+              "top": 62.378479175209236
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 81.63603896932108,
+              "top": 48.541170960538125
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "promise",
+                "target": "kevin",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "hammer"
+                ],
+                "name": "return-item",
+                "traits": [],
+                "text": "I will return your hammer after repairing the ramp."
+              },
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Milo holds the boards while I repair the ramp with Kevin’s hammer.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "assist-repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards",
+                  "hammer"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 90,
+              "top": 64
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "kevin",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 64,
+              "top": 40
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "agreement",
+                "target": "kevin",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "hammer"
+                ],
+                "name": "gift",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 64,
+              "top": 40
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Close the report conduit, keeping Milo beside me.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "help",
+                "target": "milo",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "alongside",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "conduit",
+                "tag": "open",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 16.209517756015988,
+              "top": 47.23639408939154
+            },
+            "milo": {
+              "left": 20.801718944397066,
+              "top": 63.8579149141823
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Read the dated custody record and retain its actual contents.",
+            "assumption": "The intact record is on the archive table and has not been read yet.",
+            "reason": "This records only what the dated sheet says, not any current events elsewhere.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "read",
+                "target": "archive-thud-record",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 76,
+          "scene": {
+            "player": {
+              "left": 16.209517756015988,
+              "top": 47.23639408939154
+            },
+            "milo": {
+              "left": 20.801718944397066,
+              "top": 63.8579149141823
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        }
+      ],
+      "echoReserveVersion": 1,
+      "campaignVersion": 1
+    }
+  },
+  {
+    "id": "milos-account",
+    "provenance": {
+      "candidate": "https://delveworn-dghmqw8wl-crypto-mickle.vercel.app",
+      "method": "Continues the actual preceding AI source-read save. Milo’s earlier local account is already recorded; no player obligation was accepted.",
+      "providers": 1,
+      "timing": "journey;dur=4343, replay;dur=842, authorization;dur=37, context;dur=111, provider_1;dur=3225",
+      "ms": 6928,
+      "semanticReview": "Observed limited prose defect: unsupported temporal order and document detail attributed as Milo eyewitness memory."
+    },
+    "request": {
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "campaign-live-archive-closed-e3da32d7-d6de-42f1-8a31-fc01f71a8759",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "cloth",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 37.837325142375846,
+                "top": 74.31112107348724
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "planks",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 37.837325142375846,
+                "top": 74.31112107348724
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Return my key before leaving here. No fires on your journey, either."
+                },
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": [
+                "return-key",
+                "no-fire"
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 58.91344560986456,
+                "top": 58.88485935289517
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "unshackle",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "key"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 59.40779881161892,
+                "top": 62.378479175209236
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "gary",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "tag",
+                  "target": "door",
+                  "tag": "open",
+                  "enabled": true,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 81.63603896932108,
+                "top": 48.541170960538125
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to Kevin’s Stores.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "1",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "promise",
+                  "target": "kevin",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "hammer"
+                  ],
+                  "name": "return-item",
+                  "traits": [],
+                  "text": "I will return your hammer after repairing the ramp."
+                },
+                {
+                  "kind": "move",
+                  "target": "hammer",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 40,
+                "top": 40
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Milo holds the boards while I repair the ramp with Kevin’s hammer.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "assist-repair",
+                  "target": "stores-door",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "stores-boards",
+                    "hammer"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 90,
+                "top": 64
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "hammer",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "kevin",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 64,
+                "top": 40
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "agreement",
+                  "target": "kevin",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "hammer"
+                  ],
+                  "name": "gift",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 64,
+                "top": 40
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to The Listening Archive.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "2",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "witness": {
+                "left": 70,
+                "top": 52
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Close the report conduit, keeping Milo beside me.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "help",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "alongside",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "tag",
+                  "target": "conduit",
+                  "tag": "open",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 16.209517756015988,
+                "top": 47.23639408939154
+              },
+              "milo": {
+                "left": 20.801718944397066,
+                "top": 63.8579149141823
+              },
+              "witness": {
+                "left": 70,
+                "top": 52
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Read the dated custody record and retain its actual contents.",
+              "assumption": "The intact record is on the archive table and has not been read yet.",
+              "reason": "This records only what the dated sheet says, not any current events elsewhere.",
+              "risk": "safe",
+              "agreements": [],
+              "effects": [
+                {
+                  "kind": "read",
+                  "target": "archive-thud-record",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 76,
+            "scene": {
+              "player": {
+                "left": 16.209517756015988,
+                "top": 47.23639408939154
+              },
+              "milo": {
+                "left": 20.801718944397066,
+                "top": 63.8579149141823
+              },
+              "witness": {
+                "left": 70,
+                "top": 52
+              }
+            }
+          }
+        ],
+        "echoReserveVersion": 1,
+        "campaignVersion": 1
+      },
+      "text": "Milo, you said you promised Thud a way out. I am hearing you out, not taking on that promise. What did you actually see when you last saw him, and what do we still not know about how he is doing now?",
+      "requestId": "524eb4b8-aab7-4b0c-8b35-a3296295a579"
+    },
+    "reply": {
+      "revision": 16,
+      "runId": "campaign-live-archive-closed-e3da32d7-d6de-42f1-8a31-fc01f71a8759",
+      "requestId": "524eb4b8-aab7-4b0c-8b35-a3296295a579",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "You tell Milo his promise is his own, then ask what he saw and what remains unknown.",
+        "assumption": "Milo can answer from his own memory, but cannot know Thud’s present condition.",
+        "reason": "This is a conversation only.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "say",
+            "target": "player",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "I’m hearing you out, Milo, not taking on your promise. What did you see, and what don’t we know now?"
+          },
+          {
+            "kind": "say",
+            "target": "milo",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": "I saw Thud held in the Beast Pens after they caught me checking exits. I don’t know his condition now, whether he is still restrained, or what has changed there."
+          }
+        ]
+      },
+      "message": ""
+    },
+    "roll": 99,
+    "execution": {
+      "success": true,
+      "changes": [
+        "You: “I’m hearing you out, Milo, not taking on your promise. What did you see, and what don’t we know now?”",
+        "Milo Wrongturn: “I saw Thud held in the Beast Pens after they caught me checking exits. I don’t know his condition now, whether he is still restrained, or what has changed there.”"
+      ],
+      "turnBefore": 16,
+      "turnAfter": 17,
+      "knowledge": [
+        {
+          "fact": "milo-promise",
+          "source": "milo",
+          "turn": 8,
+          "room": 1,
+          "text": "I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home."
+        },
+        {
+          "fact": "thud-record",
+          "source": "archive-thud-record",
+          "turn": 16,
+          "room": 2,
+          "text": "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now."
+        }
+      ],
+      "events": [
+        {
+          "id": "milo-freed",
+          "turn": 5,
+          "room": 0,
+          "speaker": "milo",
+          "text": "A lock. A key. I was making that much more complicated."
+        },
+        {
+          "id": "milo-promise",
+          "turn": 8,
+          "room": 1,
+          "speaker": "milo",
+          "text": "I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home."
+        },
+        {
+          "id": "kevin-repaired",
+          "turn": 11,
+          "room": 1,
+          "speaker": "kevin",
+          "text": "A loading ramp again. I can use my stores now."
+        },
+        {
+          "id": "thud-record-read",
+          "turn": 16,
+          "room": 2,
+          "text": "Archive custody record, dated shift 18, entered by the pen clerk: Thud was held in the Beast Pens when this entry was made. This is a dated record, not a report of his condition now."
+        }
+      ],
+      "won": false,
+      "miloHome": null,
+      "thudHome": null,
+      "beats": [
+        {
+          "index": 0,
+          "kind": "speech",
+          "target": "player",
+          "name": "You",
+          "text": "I’m hearing you out, Milo, not taking on your promise. What did you see, and what don’t we know now?"
+        },
+        {
+          "index": 1,
+          "kind": "speech",
+          "target": "milo",
+          "name": "Milo",
+          "text": "I saw Thud held in the Beast Pens after they caught me checking exits. I don’t know his condition now, whether he is still restrained, or what has changed there."
+        }
+      ]
+    },
+    "afterSave": {
+      "version": 16,
+      "scenario": "journey-heart-v1",
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "reportEntries": 0,
+      "soundEntries": 0,
+      "spacingEntries": 0,
+      "runId": "campaign-live-archive-closed-e3da32d7-d6de-42f1-8a31-fc01f71a8759",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "cloth",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "planks",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "accepts-deal",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "say",
+                "target": "gary",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "Return my key before leaving here. No fires on your journey, either."
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": [
+              "return-key",
+              "no-fire"
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "unshackle",
+                "target": "milo",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "key"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 59.40779881161892,
+              "top": 62.378479175209236
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 81.63603896932108,
+              "top": 48.541170960538125
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "promise",
+                "target": "kevin",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "hammer"
+                ],
+                "name": "return-item",
+                "traits": [],
+                "text": "I will return your hammer after repairing the ramp."
+              },
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Milo holds the boards while I repair the ramp with Kevin’s hammer.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "assist-repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards",
+                  "hammer"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 90,
+              "top": 64
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "kevin",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 64,
+              "top": 40
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "agreement",
+                "target": "kevin",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "hammer"
+                ],
+                "name": "gift",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 64,
+              "top": 40
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Close the report conduit, keeping Milo beside me.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "help",
+                "target": "milo",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "alongside",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "conduit",
+                "tag": "open",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 16.209517756015988,
+              "top": 47.23639408939154
+            },
+            "milo": {
+              "left": 20.801718944397066,
+              "top": 63.8579149141823
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Read the dated custody record and retain its actual contents.",
+            "assumption": "The intact record is on the archive table and has not been read yet.",
+            "reason": "This records only what the dated sheet says, not any current events elsewhere.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "read",
+                "target": "archive-thud-record",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 76,
+          "scene": {
+            "player": {
+              "left": 16.209517756015988,
+              "top": 47.23639408939154
+            },
+            "milo": {
+              "left": 20.801718944397066,
+              "top": 63.8579149141823
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "You tell Milo his promise is his own, then ask what he saw and what remains unknown.",
+            "assumption": "Milo can answer from his own memory, but cannot know Thud’s present condition.",
+            "reason": "This is a conversation only.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "say",
+                "target": "player",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "I’m hearing you out, Milo, not taking on your promise. What did you see, and what don’t we know now?"
+              },
+              {
+                "kind": "say",
+                "target": "milo",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "I saw Thud held in the Beast Pens after they caught me checking exits. I don’t know his condition now, whether he is still restrained, or what has changed there."
+              }
+            ]
+          },
+          "roll": 99,
+          "scene": {
+            "player": {
+              "left": 16.209517756015988,
+              "top": 47.23639408939154
+            },
+            "milo": {
+              "left": 20.801718944397066,
+              "top": 63.8579149141823
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        }
+      ],
+      "echoReserveVersion": 1,
+      "campaignVersion": 1
+    }
+  },
+  {
+    "id": "informed-short-ending",
+    "provenance": {
+      "candidate": "https://delveworn-dghmqw8wl-crypto-mickle.vercel.app",
+      "method": "Independent lift-ready campaign checkpoint plus a labelled free canonical source read. Not a claim that prior AI requests reached the lift.",
+      "providers": 1,
+      "timing": "journey;dur=4509, replay;dur=2319, authorization;dur=91, context;dur=50, provider_1;dur=1975",
+      "ms": 7108,
+      "semanticReview": "Source-faithful response in the reviewed case."
+    },
+    "request": {
+      "save": {
+        "version": 16,
+        "scenario": "journey-heart-v1",
+        "legacyEntries": 0,
+        "contactEntries": 0,
+        "materialEntries": 0,
+        "helperEntries": 0,
+        "reportEntries": 0,
+        "soundEntries": 0,
+        "spacingEntries": 0,
+        "runId": "campaign-live-lift-ready-2a4d2502-076c-42ee-828e-f9cd6583a2ec",
+        "entries": [
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "cloth",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 37.837325142375846,
+                "top": 74.31112107348724
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "planks",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 37.837325142375846,
+                "top": 74.31112107348724
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "accepts-deal",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "say",
+                  "target": "gary",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": "Return my key before leaving here. No fires on your journey, either."
+                },
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": [
+                "return-key",
+                "no-fire"
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 58.91344560986456,
+                "top": 58.88485935289517
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "unshackle",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "key"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 59.40779881161892,
+                "top": 62.378479175209236
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "key",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "gary",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "tag",
+                  "target": "door",
+                  "tag": "open",
+                  "enabled": true,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 81.63603896932108,
+                "top": 48.541170960538125
+              },
+              "gary": {
+                "left": 70,
+                "top": 52
+              },
+              "milo": {
+                "left": 64,
+                "top": 79
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to Kevin’s Stores.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "1",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "promise",
+                  "target": "kevin",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "hammer"
+                  ],
+                  "name": "return-item",
+                  "traits": [],
+                  "text": "I will return your hammer after repairing the ramp."
+                },
+                {
+                  "kind": "move",
+                  "target": "hammer",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 40,
+                "top": 40
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Milo holds the boards while I repair the ramp with Kevin’s hammer.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "assist-repair",
+                  "target": "stores-door",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "stores-boards",
+                    "hammer"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 90,
+                "top": 64
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "hammer",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "kevin",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 64,
+                "top": 40
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "agreement",
+                  "target": "kevin",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "hammer"
+                  ],
+                  "name": "gift",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 64,
+                "top": 40
+              },
+              "milo": {
+                "left": 77.2,
+                "top": 50
+              },
+              "kevin": {
+                "left": 52,
+                "top": 40
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to The Listening Archive.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "2",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 38,
+                "top": 84
+              },
+              "witness": {
+                "left": 70,
+                "top": 52
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Close the report conduit, keeping Milo beside me.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "help",
+                  "target": "milo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "alongside",
+                  "traits": [],
+                  "text": ""
+                },
+                {
+                  "kind": "tag",
+                  "target": "conduit",
+                  "tag": "open",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 16.209517756015988,
+                "top": 47.23639408939154
+              },
+              "milo": {
+                "left": 20.801718944397066,
+                "top": 63.8579149141823
+              },
+              "witness": {
+                "left": 70,
+                "top": 52
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Offer my cheese for the Witness opening the archive gate.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "agreement",
+                  "target": "witness",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "cheese",
+                    "archive-door"
+                  ],
+                  "name": "gate-toll",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 65.83732514237585,
+                "top": 45.311121073487236
+              },
+              "milo": {
+                "left": 61.24512395399477,
+                "top": 61.932641898278
+              },
+              "witness": {
+                "left": 77.83732514237585,
+                "top": 45.311121073487236
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to Echo’s Threshold.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "3",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 32,
+                "top": 82
+              },
+              "echo": {
+                "left": 80,
+                "top": 87
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Offer my own hammer for Echo opening the gate.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "agreement",
+                  "target": "echo",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "hammer",
+                    "echo-door"
+                  ],
+                  "name": "gate-toll",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 83.79048224398402,
+                "top": 72.22739858714266
+              },
+              "milo": {
+                "left": 71.79048224398402,
+                "top": 72.22739858714266
+              },
+              "echo": {
+                "left": 83.79048224398402,
+                "top": 54.23639408939154
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to The Beast Pens.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "7",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 32,
+                "top": 82
+              },
+              "thud": {
+                "left": 80,
+                "top": 77
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "move",
+                  "target": "pens-bar",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 32,
+                "top": 82
+              },
+              "thud": {
+                "left": 80,
+                "top": 77
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "tag",
+                  "target": "thud",
+                  "tag": "bound",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 68,
+                "top": 77
+              },
+              "milo": {
+                "left": 56,
+                "top": 77
+              },
+              "thud": {
+                "left": 80,
+                "top": 77
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "tag",
+                  "target": "thud",
+                  "tag": "friendly",
+                  "enabled": true,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 68,
+                "top": 77
+              },
+              "milo": {
+                "left": 56,
+                "top": 77
+              },
+              "thud": {
+                "left": 80,
+                "top": 77
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "uncertain",
+              "effects": [
+                {
+                  "kind": "agreement",
+                  "target": "thud",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "pens-harness"
+                  ],
+                  "name": "gift",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 68,
+                "top": 77
+              },
+              "milo": {
+                "left": 56,
+                "top": 77
+              },
+              "thud": {
+                "left": 80,
+                "top": 77
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "bold",
+              "effects": [
+                {
+                  "kind": "tag",
+                  "target": "pens-exit",
+                  "tag": "open",
+                  "enabled": true,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 78.79048224398402,
+                "top": 49.23639408939154
+              },
+              "milo": {
+                "left": 67.70392785384857,
+                "top": 56.12125344228671
+              },
+              "thud": {
+                "left": 80,
+                "top": 77
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "understanding": "Travel together to The Old Lift.",
+              "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+              "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "travel",
+                  "target": "8",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "entry",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 20,
+                "top": 82
+              },
+              "milo": {
+                "left": 32,
+                "top": 82
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "safe",
+              "effects": [
+                {
+                  "kind": "fit-repair",
+                  "target": "lift-winch",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "table",
+                  "materials": [
+                    "pens-harness"
+                  ],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 66.83732514237585,
+                "top": 53.311121073487236
+              },
+              "milo": {
+                "left": 58.35204376813728,
+                "top": 66.03268235420474
+              }
+            }
+          },
+          {
+            "proposal": {
+              "garyDecision": "none",
+              "status": "ready",
+              "understanding": "Try our own approach.",
+              "assumption": "Use what we actually have.",
+              "reason": "A plausible attempt with consequences.",
+              "risk": "bold",
+              "effects": [
+                {
+                  "kind": "tag",
+                  "target": "lift-exit",
+                  "tag": "open",
+                  "enabled": true,
+                  "place": "table",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ],
+              "agreements": []
+            },
+            "roll": 0,
+            "scene": {
+              "player": {
+                "left": 60.162674857624154,
+                "top": 38.311121073487236
+              },
+              "milo": {
+                "left": 68.64795623186272,
+                "top": 51.03268235420473
+              }
+            }
+          },
+          {
+            "proposal": {
+              "status": "ready",
+              "garyDecision": "none",
+              "agreements": [],
+              "risk": "safe",
+              "understanding": "Read plan.",
+              "assumption": "Read the actual source here without advancing time.",
+              "reason": "Only the source’s recorded information becomes known.",
+              "effects": [
+                {
+                  "kind": "read",
+                  "target": "lift-route-plan",
+                  "tag": "quiet",
+                  "enabled": false,
+                  "place": "player",
+                  "materials": [],
+                  "name": "",
+                  "traits": [],
+                  "text": ""
+                }
+              ]
+            },
+            "roll": 0
+          }
+        ],
+        "echoReserveVersion": 1,
+        "campaignVersion": 1
+      },
+      "text": "The route plan says the manifold only opens exits. I do not want to go deeper right now. Take Milo and me up in this working lift; leave the Heart controls alone.",
+      "requestId": "90225948-f604-4801-adbe-86b93246e0b3"
+    },
+    "reply": {
+      "revision": 28,
+      "runId": "campaign-live-lift-ready-2a4d2502-076c-42ee-828e-f9cd6583a2ec",
+      "requestId": "90225948-f604-4801-adbe-86b93246e0b3",
+      "source": "ai",
+      "proposal": {
+        "garyDecision": "none",
+        "status": "ready",
+        "understanding": "Take the open, working lift to the surface with Milo, leaving the Heart untouched.",
+        "assumption": "Milo is free and already following you; the lift exit is open and ready.",
+        "reason": "The surface route is available now.",
+        "risk": "safe",
+        "agreements": [],
+        "effects": [
+          {
+            "kind": "travel",
+            "target": "4",
+            "tag": "quiet",
+            "enabled": false,
+            "place": "table",
+            "materials": [],
+            "name": "",
+            "traits": [],
+            "text": ""
+          }
+        ]
+      },
+      "message": ""
+    },
+    "roll": 77,
+    "execution": {
+      "success": true,
+      "changes": [
+        "You bring: Old cloak, Loose planks, Chalk, Loose iron pry bar.",
+        "Left in The Old Lift: Thud’s hauling harness, Lift salvage. They remain behind when you escape.",
+        "Promise kept: Start no new fires until the expedition ends.",
+        "Gary remembers that you kept your word.",
+        "You and Milo raise the old lift and reach the surface together. Your choices brought you here.",
+        "Milo leaves with you; your following agreement is complete.",
+        "Daylight. The route you chose brought you out."
+      ],
+      "turnBefore": 28,
+      "turnAfter": 29,
+      "knowledge": [
+        {
+          "fact": "milo-promise",
+          "source": "milo",
+          "turn": 8,
+          "room": 1,
+          "text": "I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home."
+        },
+        {
+          "fact": "lift-plan",
+          "source": "lift-route-plan",
+          "turn": 28,
+          "room": 8,
+          "text": "The maintenance plan shows the Heart escape manifold connected to emergency exits from the Flooded Works, Beast Pens, Broken Foundry and Overseer’s Office. Opening it provides routes; it does not release restraints or move anyone. The governor is a separate control."
+        }
+      ],
+      "events": [
+        {
+          "id": "milo-freed",
+          "turn": 5,
+          "room": 0,
+          "speaker": "milo",
+          "text": "A lock. A key. I was making that much more complicated."
+        },
+        {
+          "id": "milo-promise",
+          "turn": 8,
+          "room": 1,
+          "speaker": "milo",
+          "text": "I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home."
+        },
+        {
+          "id": "kevin-repaired",
+          "turn": 11,
+          "room": 1,
+          "speaker": "kevin",
+          "text": "A loading ramp again. I can use my stores now."
+        },
+        {
+          "id": "thud-met",
+          "turn": 20,
+          "room": 7,
+          "speaker": "thud",
+          "text": "Milo. You came back. Tell me you found more than another corridor."
+        },
+        {
+          "id": "thud-freed",
+          "turn": 22,
+          "room": 7,
+          "speaker": "milo",
+          "text": "One clasp down, Thud. I have not forgotten what I promised."
+        },
+        {
+          "id": "lift-ready",
+          "turn": 27,
+          "room": 8,
+          "text": "Your repaired hand winch can raise the lift. The way home is now something you can use."
+        },
+        {
+          "id": "lift-plan-read",
+          "turn": 28,
+          "room": 8,
+          "text": "The maintenance plan shows the Heart escape manifold connected to emergency exits from the Flooded Works, Beast Pens, Broken Foundry and Overseer’s Office. Opening it provides routes; it does not release restraints or move anyone. The governor is a separate control."
+        },
+        {
+          "id": "surface-reached",
+          "turn": 29,
+          "room": 8,
+          "text": "Daylight. The route you chose brought you out."
+        }
+      ],
+      "won": true,
+      "miloHome": null,
+      "thudHome": null,
+      "beats": [
+        {
+          "index": 0,
+          "kind": "approach",
+          "target": "player",
+          "name": "You",
+          "text": "You approach the entrance."
+        },
+        {
+          "index": 1,
+          "kind": "approach",
+          "target": "milo",
+          "name": "Milo",
+          "text": "Milo Wrongturn approaches the entrance."
+        },
+        {
+          "index": 2,
+          "kind": "notice",
+          "target": "player",
+          "name": "You",
+          "text": "You and Milo reach the surface."
+        }
+      ]
+    },
+    "afterSave": {
+      "version": 16,
+      "scenario": "journey-heart-v1",
+      "legacyEntries": 0,
+      "contactEntries": 0,
+      "materialEntries": 0,
+      "helperEntries": 0,
+      "reportEntries": 0,
+      "soundEntries": 0,
+      "spacingEntries": 0,
+      "runId": "campaign-live-lift-ready-2a4d2502-076c-42ee-828e-f9cd6583a2ec",
+      "entries": [
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "cloth",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "planks",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 37.837325142375846,
+              "top": 74.31112107348724
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "accepts-deal",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "say",
+                "target": "gary",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": "Return my key before leaving here. No fires on your journey, either."
+              },
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": [
+              "return-key",
+              "no-fire"
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 58.91344560986456,
+              "top": 58.88485935289517
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "unshackle",
+                "target": "milo",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "key"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 59.40779881161892,
+              "top": 62.378479175209236
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "key",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "gary",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "door",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 81.63603896932108,
+              "top": 48.541170960538125
+            },
+            "gary": {
+              "left": 70,
+              "top": 52
+            },
+            "milo": {
+              "left": 64,
+              "top": 79
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Kevin’s Stores.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "1",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "promise",
+                "target": "kevin",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "hammer"
+                ],
+                "name": "return-item",
+                "traits": [],
+                "text": "I will return your hammer after repairing the ramp."
+              },
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 40,
+              "top": 40
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Milo holds the boards while I repair the ramp with Kevin’s hammer.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "assist-repair",
+                "target": "stores-door",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "stores-boards",
+                  "hammer"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 90,
+              "top": 64
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "hammer",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "kevin",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 64,
+              "top": 40
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "agreement",
+                "target": "kevin",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "hammer"
+                ],
+                "name": "gift",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 64,
+              "top": 40
+            },
+            "milo": {
+              "left": 77.2,
+              "top": 50
+            },
+            "kevin": {
+              "left": 52,
+              "top": 40
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Listening Archive.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "2",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 38,
+              "top": 84
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Close the report conduit, keeping Milo beside me.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "help",
+                "target": "milo",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "alongside",
+                "traits": [],
+                "text": ""
+              },
+              {
+                "kind": "tag",
+                "target": "conduit",
+                "tag": "open",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 16.209517756015988,
+              "top": 47.23639408939154
+            },
+            "milo": {
+              "left": 20.801718944397066,
+              "top": 63.8579149141823
+            },
+            "witness": {
+              "left": 70,
+              "top": 52
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Offer my cheese for the Witness opening the archive gate.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "agreement",
+                "target": "witness",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "cheese",
+                  "archive-door"
+                ],
+                "name": "gate-toll",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 65.83732514237585,
+              "top": 45.311121073487236
+            },
+            "milo": {
+              "left": 61.24512395399477,
+              "top": 61.932641898278
+            },
+            "witness": {
+              "left": 77.83732514237585,
+              "top": 45.311121073487236
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to Echo’s Threshold.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "3",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 32,
+              "top": 82
+            },
+            "echo": {
+              "left": 80,
+              "top": 87
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Offer my own hammer for Echo opening the gate.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "agreement",
+                "target": "echo",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "hammer",
+                  "echo-door"
+                ],
+                "name": "gate-toll",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 83.79048224398402,
+              "top": 72.22739858714266
+            },
+            "milo": {
+              "left": 71.79048224398402,
+              "top": 72.22739858714266
+            },
+            "echo": {
+              "left": 83.79048224398402,
+              "top": 54.23639408939154
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Beast Pens.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "7",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 32,
+              "top": 82
+            },
+            "thud": {
+              "left": 80,
+              "top": 77
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "move",
+                "target": "pens-bar",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 32,
+              "top": 82
+            },
+            "thud": {
+              "left": 80,
+              "top": 77
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "thud",
+                "tag": "bound",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 68,
+              "top": 77
+            },
+            "milo": {
+              "left": 56,
+              "top": 77
+            },
+            "thud": {
+              "left": 80,
+              "top": 77
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "thud",
+                "tag": "friendly",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 68,
+              "top": 77
+            },
+            "milo": {
+              "left": 56,
+              "top": 77
+            },
+            "thud": {
+              "left": 80,
+              "top": 77
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "uncertain",
+            "effects": [
+              {
+                "kind": "agreement",
+                "target": "thud",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "pens-harness"
+                ],
+                "name": "gift",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 68,
+              "top": 77
+            },
+            "milo": {
+              "left": 56,
+              "top": 77
+            },
+            "thud": {
+              "left": 80,
+              "top": 77
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "pens-exit",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 78.79048224398402,
+              "top": 49.23639408939154
+            },
+            "milo": {
+              "left": 67.70392785384857,
+              "top": 56.12125344228671
+            },
+            "thud": {
+              "left": 80,
+              "top": 77
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "understanding": "Travel together to The Old Lift.",
+            "assumption": "Only things you or Milo carry come with you. Loose belongings and supports remain in their room.",
+            "reason": "Walking between connected rooms costs one turn. Pending reports and fires still progress.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "8",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "entry",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 32,
+              "top": 82
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "safe",
+            "effects": [
+              {
+                "kind": "fit-repair",
+                "target": "lift-winch",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [
+                  "pens-harness"
+                ],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 66.83732514237585,
+              "top": 53.311121073487236
+            },
+            "milo": {
+              "left": 58.35204376813728,
+              "top": 66.03268235420474
+            }
+          }
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Try our own approach.",
+            "assumption": "Use what we actually have.",
+            "reason": "A plausible attempt with consequences.",
+            "risk": "bold",
+            "effects": [
+              {
+                "kind": "tag",
+                "target": "lift-exit",
+                "tag": "open",
+                "enabled": true,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ],
+            "agreements": []
+          },
+          "roll": 0,
+          "scene": {
+            "player": {
+              "left": 60.162674857624154,
+              "top": 38.311121073487236
+            },
+            "milo": {
+              "left": 68.64795623186272,
+              "top": 51.03268235420473
+            }
+          }
+        },
+        {
+          "proposal": {
+            "status": "ready",
+            "garyDecision": "none",
+            "agreements": [],
+            "risk": "safe",
+            "understanding": "Read plan.",
+            "assumption": "Read the actual source here without advancing time.",
+            "reason": "Only the source’s recorded information becomes known.",
+            "effects": [
+              {
+                "kind": "read",
+                "target": "lift-route-plan",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "player",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 0
+        },
+        {
+          "proposal": {
+            "garyDecision": "none",
+            "status": "ready",
+            "understanding": "Take the open, working lift to the surface with Milo, leaving the Heart untouched.",
+            "assumption": "Milo is free and already following you; the lift exit is open and ready.",
+            "reason": "The surface route is available now.",
+            "risk": "safe",
+            "agreements": [],
+            "effects": [
+              {
+                "kind": "travel",
+                "target": "4",
+                "tag": "quiet",
+                "enabled": false,
+                "place": "table",
+                "materials": [],
+                "name": "",
+                "traits": [],
+                "text": ""
+              }
+            ]
+          },
+          "roll": 77,
+          "scene": {
+            "player": {
+              "left": 20,
+              "top": 82
+            },
+            "milo": {
+              "left": 68,
+              "top": 63
+            }
+          }
+        }
+      ],
+      "echoReserveVersion": 1,
+      "campaignVersion": 1
+    }
+  }
+]
