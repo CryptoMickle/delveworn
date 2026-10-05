@@ -6,9 +6,9 @@ Brukerens nye bestilling er mer animasjon, særlig ved samhandling og gjenstands
 
 Avspillingen bevarer gangstilling og gjenstandsposisjon ved Pause og fartsbytte. Replay gjentar visningen; det utfører ikke handlingen igjen. Redusert bevegelse beholder statiske signaler og faktiske utfall. Oppplukking går til riktig hånd; å ta uten tillatelse skal ikke fremstilles som en frivillig gave.
 
-**Status:** implementert og lokalt kontrollert; produksjonsbygg består, publisering og offentlig etterkontroll pågår. 221/221 relevante enhetsprøver og 72 unike lokale nettlesertilfeller er dekket, med 18/18 siste samhandlingsprøver etter landingsrettingen. Spillregler, lagringsformater, modeller, Marin og kvoter er uendret. Ingen betalende API-prøver eller brukerlagringer brukes. [Leveranserapport og kontrollbevis](audit/living-dungeon-interaction-animation-2026-10-05/RESULTAT.md).
+**Status:** publisert spillkode `dc78d68`, bekreftet READY/production på delveworn.app som `dpl_3FLwLHZakdoRHEy4hU2pYvebBPj9`. Produksjonsbygg, typekontroll og avgrenset lint består. 221/221 relevante enhetsprøver og 72 unike lokale nettlesertilfeller er dekket, med 18/18 siste samhandlingsprøver etter landingsrettingen. Den offentlige etterkontrollen består 24/24; denne overlapper lokal dekning. Spillregler, lagringsformater, modeller, Marin og kvoter er uendret. Ingen betalende API-prøver eller brukerlagringer brukes. [Leveranserapport og kontrollbevis](audit/living-dungeon-interaction-animation-2026-10-05/RESULTAT.md).
 
-**Neste avgrensede steg:** fullfør etterkontrollen av denne pakken; deretter gjelder eksisterende menneske-/utstyrsprøver. Fysisk iPhone, mikrofon, hørbar lyd, VoiceOver og førstegangsspillere er fortsatt uutført. Animasjonene er kroppsstillinger og bevegelse av eksisterende rekvisitter, ikke en komplett ny hånd-/armrigg for alle figurer. Ingen ny parallell journey er opprettet.
+**Neste avgrensede steg:** denne pakken er ferdig publisert og kontrollert. Gjennomfør de eksisterende menneske-/utstyrsprøvene i den ene hovedreisen. Fysisk iPhone, mikrofon, hørbar lyd, VoiceOver og førstegangsspillere er fortsatt uutført. Animasjonene er kroppsstillinger og bevegelse av eksisterende rekvisitter, ikke en komplett ny hånd-/armrigg for alle figurer. Ingen ny parallell journey er opprettet.
 
 ## Gjeldende beslutning 5. oktober: én hovedreise
 

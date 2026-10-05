@@ -7,6 +7,7 @@ test('pause and speed changes preserve the walking pose, leg phase and actor rou
   const save=newLivingSave();
   const plan=proposal([effect({target:'player',text:'Gary, can you tell me about Milo?'}),effect({target:'gary',text:'I caught him measuring the exit.'})]);
   await page.addInitScript(({save,key,main})=>{localStorage.setItem(key,JSON.stringify(save));localStorage.setItem(main,'audit-main-sentinel');crypto.getRandomValues=((a:Uint32Array)=>{a.fill(0);return a;})as typeof crypto.getRandomValues;},{save,key:GUIDE_SAVE_KEY,main:SAVE_KEY});
+  await page.route('**/api/living-dungeon/**',route=>route.abort('blockedbyclient'));
   await page.route('**/api/living-dungeon/journey',route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;return route.fulfill({json:{source:'ai',proposal:plan,revision:w.turn,runId:w.runId,requestId:b.requestId}});});
   await page.goto('/living-dungeon/learn',{waitUntil:'networkidle'});
   await compose(page,'Speak with Gary.');await actionStarted(page);

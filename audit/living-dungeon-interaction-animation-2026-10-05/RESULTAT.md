@@ -1,6 +1,6 @@
 # Samhandling som vises i rommet
 
-Dato: 5. oktober 2026. Utgangspunkt: publisert spillkode `75abc84`, dokumentert i `94306df`. Status: implementert og lokalt kontrollert, produksjonsbygg består; publisering og offentlig etterkontroll pågår.
+Dato: 5. oktober 2026. Utgangspunkt: publisert spillkode `75abc84`, dokumentert i `94306df`. Status: spillkode `dc78d68` publisert og offentlig etterkontroll bestått.
 
 ## Hva som er endret
 
@@ -22,7 +22,7 @@ Ingen nye pakker eller eksterne grafikkressurser er lagt til. Den eksisterende m
 - [221/221 relevante enhetsprøver](evidence/unit-final.log) består: faktiske roller/materialer, avbrudd, NPC-operasjoner, kontakt, Milo, reparasjon, eierskap og eksisterende lydgrunnlag. Etter den siste landingsrettingen består også de [7/7 berørte ankertestene](evidence/landing-unit.log). De inngår i gruppen på 221 og skal ikke legges til som nye tester.
 - Den brede lokale nettlesergruppen ga først [66/68 bestått](final-local.log). To eldre timingtester målte første div, som nå var en ny beholder i stedet for den animerte gjenstanden. De er rettet til å kontrollere selve materialet og består [2/2 ved etterkontroll](preparation-final.log). Ingen spillretting er basert på å fjerne denne kontrollen.
 - Ni syntetiske samhandlingsforløp prøves på desktop Chromium og smal iPhone WebKit. De dekker Garys nøkkel, Kevins overlevering, vann og stoff, felles reparasjon, bygging, redusert bevegelse, samtale, oppplukking/tyveri og sverdets fall. Den [siste gruppen etter landingsrettingen består 18/18](local/browser-18-release.log). Samlet lokal dekning i denne leveransen er 72 unike nettlesertilfeller; overlappende gjentakelser skal ikke summeres. Landingen er også [kontrollert 2/2](local/browser-landing-final.log) med sammenligning av sprite-mål og senter før/etter Done.
-- Typekontroll, lint av endrede filer og differansekontroll består. [Produksjonsbygg](evidence/build-local.log) består; offentlig etterkontroll gjenstår.
+- Typekontroll, lint av endrede filer og differansekontroll består. [Produksjonsbygg](evidence/build-local.log) og [24/24 offentlige nettlesertilfeller](evidence/public-browser.log) består. Offentlige prøver gjentar berørte lokale forløp og skal ikke legges til som nye unike tilfeller.
 
 Nettleserprøvene kontrollerer faktisk materialgrafikk, pose, avspillingsklokker, Pause/2× og nøyaktige lagringsbytes. Done, Replay og reload bruker én allerede utført handling. Andre lagringsplasser har beskyttede syntetiske testverdier. Alle spill-/taleendepunkter er avskåret eller simulert; det er ingen betalende AI-, TTS- eller transkripsjonsprøver. Dette er avgrenset regresjonskontroll, ikke en ny full kjøring av prosjektets brede enhetspakke.
 
@@ -32,7 +32,11 @@ Utvalgte lastede kontrollbilder: [Garys egen nøkkel](screenshots/gary-key-unloc
 
 ## Publisering
 
-Venter på samlet sluttkontroll, produksjonsbygg, kontrollert kandidat og offentlig etterkontroll. Ingen ny produksjonsutgave hevdes ennå.
+Spillkode `dc78d68` er bygget og publisert som en beskyttet kandidat. Kandidaten ga HTTP 200 med riktig hovedreise; deretter er den promotert til [delveworn.app/living-dungeon](https://delveworn.app/living-dungeon). Domenet er bekreftet READY/production til `delveworn-7j94om8df-crypto-mickle.vercel.app`, `dpl_3FLwLHZakdoRHEy4hU2pYvebBPj9`.
+
+[Utgivelseslogg](evidence/deploy.log), [kandidatstatus](evidence/candidate-inspect.log), [kandidatens HTTP-svar](evidence/candidate-http.log), [promotering](evidence/promote.log) og [produksjonsstatus](evidence/production-inspect.log). Offentlig kontroll består 24/24: ni samhandlingsforløp, bevaring av gang-/benfase ved Pause/2× og eksisterende Watch Room-/Gary-ankomst, hver i desktop Chromium og iPhone WebKit. Alle endepunkter for spill og tale er avskåret eller simulert i nye nettleserkontekster. Den siste testendringen legger samme sperre på kontinuitetsprøven; dette endrer ikke den publiserte spillkoden. [Lint av offentlige tester](evidence/public-browser-lint.log) består.
+
+Lastede offentlige bilder er visuelt gjennomgått av root og kontrollagent: [Gary bruker nøkkelen](screenshots/public-gary-key-unlock-desktop-chromium.png), [Kevin overleverer hammeren](screenshots/public-kevin-hammer-handover-small-iphone-webkit.png) og [Milo/spilleren reparerer rampen](screenshots/public-player-repairs-ramp-small-iphone-webkit.png). Ingen ny grafikklekkasje eller landingshopp ble funnet. Loggene er beholdt med kun normalisert linje-/sluttblanktegn.
 
 ## Begrensninger
 
