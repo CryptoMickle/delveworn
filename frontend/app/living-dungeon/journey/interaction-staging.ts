@@ -5,7 +5,7 @@ import { isConstruction, isForging } from "./construction";
 import { collaborationPoint } from "./milo-collaboration";
 import { currentRules, characterCapabilities } from "./world-rules";
 import { contactRules, type ContactMotion } from "./physical-contact";
-import { materialRules } from "./material-reach";
+import { materialRules, materialWorkspacePoint } from "./material-reach";
 import { hasWorkbench } from "./discovery-scene";
 /** Choreography for a committed turn. Rules resolve once; these frames only
  * explain that result. Recorded end positions survive reloads without rerouting. */
@@ -367,10 +367,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       if(next.tags.includes("distracted") && after.lastSound && proposal.effects.some(e=>(e.kind==="sound"||e.kind==="trigger"))) approach(old.id,after.lastSound.point ?? destinationLayout.pointFor(after.lastSound.source),"object");
       else move(old.id,walkRoute(frame,destinationLayout.pointFor(old.id),point(old.id),old.id) ?? approachRoute(frame,old.id,destinationLayout.pointFor(old.id),"object"),`${shortName(old)} moves to the ${next.place}.`);
     } else if (beat.kind==="craft") {
-      // Use the worktable, and approach loose materials first when necessary.
+      // Work at the actual workspace, and approach loose materials first when necessary.
       for (const e of proposal.effects.filter(e=>isConstruction(e))) for (const id of e.materials) if(find(id) && !["player","milo"].includes(find(id)!.place)) approach("player",id,"object");
       const forge = proposal.effects.find(e=>isForging(e) && e.name.trim()===beat.item?.name);
-      approach("player",forge?.target ?? BENCH_POSITION,"object");
+      approach("player",forge?.target ?? materialWorkspacePoint(frame),"object");
     } else if (beat.kind==="strike") {
       approach(beat.source ?? "player",beat.target,"contact");
       beat.from=point(beat.source ?? "player");

@@ -110,6 +110,7 @@ function effectDescription(e:Effect,name:(id:string)=>string):string {
  if(e.kind==='tag')return `${e.enabled?'setting':'removing'} ${e.tag} on ${target}`;
  if(['fit-repair','assist-repair','repair'].includes(e.kind))return `repairing ${target}`;
  if(e.kind==='place')return `placing ${target}`;
+ if(e.kind==='operate'&&e.target==='safari-return'&&e.name==='climb'&&!e.materials.length)return 'the climb back upstairs';
  if(e.kind==='say')return `the conversation with ${target}`;
  return `${e.kind.replaceAll('-',' ')} involving ${target||'the room'}`;
 }

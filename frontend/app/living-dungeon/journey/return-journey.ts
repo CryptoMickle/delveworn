@@ -1,4 +1,4 @@
-import {canReturnFromSurface,restoreSave,returnFromSurfaceProposal,type Save} from './engine';
+import {canReturnFromSurface,restoreSave,returnFromSurfaceProposal,upgradeLivingSave,type Save} from './engine';
 import {prepareSave} from './save-commit';
 
 type JourneyStorage=Pick<Storage,'getItem'|'setItem'>;
@@ -10,7 +10,10 @@ export function commitSurfaceReturn(storage:JourneyStorage,key:string,expectedRa
   if(storage.getItem(key)!==expectedRaw)throw new Error('This journey changed in another tab. Reload before returning.');
   const source=JSON.parse(expectedRaw) as Save,world=restoreSave(source);
   if(!world||!canReturnFromSurface(world))throw new Error('This journey cannot return from the surface here.');
-  const prepared=prepareSave({...source,entries:[...source.entries,{proposal:returnFromSurfaceProposal(),roll:0}]});
+  // Historical completed endings stay exact. Apply future rules only after
+  // the real return has reopened the run, at its next replay boundary.
+  const resumed=upgradeLivingSave({...source,entries:[...source.entries,{proposal:returnFromSurfaceProposal(),roll:0}]});
+  const prepared=prepareSave(resumed);
   if(!prepared.ok)throw new Error(prepared.message);
   const backupKey=endingSaveKey(key,source),backup=storage.getItem(backupKey);
   if(backup!==null&&backup!==expectedRaw)throw new Error('A different completed ending is already saved here. Download this journey before continuing.');

@@ -9,6 +9,11 @@ import { looseMaterial, personalMaterial } from "./world-rules";
 import { BENCH_POSITION, roomLayout, type Point } from "./scene-layout";
 
 export const materialRules = (w: World) => (w.living?.rules ?? 0) >= 7;
+/** The river has no workbench: work on the actual dry side after gathering.
+ * Its former bench lies underwater and blocked every supported construction.
+ * All other rooms retain their exact historical workspace and replay route. */
+export const materialWorkspacePoint = (w: World): Point => w.discovery && w.room === 13
+  ? roomLayout(w).pointFor("player") : BENCH_POSITION;
 export type MaterialStep = { kind: "approach"; motion: ContactMotion } | { kind: "gather"; item: Thing; from: Point; point: Point };
 const local = (w: World) => w.things.filter(t => t.room === w.room || t.room === "party");
 const get = (w: World, id: string) => { const t = local(w).find(t => t.id === id); if (!t) throw new Error("Choose a material in this room."); return t; };
@@ -85,7 +90,7 @@ export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: Materi
     if (w.opening && e.kind === "unshackle" && id === EQUIPPED_SWORD) continue;
     gather(id);
   }
-  if (isConstruction(e) && !isForging(e)) reach(BENCH_POSITION);
+  if (isConstruction(e) && !isForging(e)) reach(materialWorkspacePoint(w));
   else if (target) reach(target.id);
 }
 

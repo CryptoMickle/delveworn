@@ -1,3 +1,27 @@
+import { ALCOVE, DEEPER_ROOMS, ROOMS } from './rooms';
+import { HEART_ROOMS } from './heart-rooms';
+import { DISCOVERY_ROOMS } from './discovery-rooms';
+
+const destinationName = (name: string) => name.toLowerCase().replace(/[’]/g, "'").replace(/^the\s+/, '').trim();
+const journeyDestinations = new Set([
+  ...ROOMS, ALCOVE, ...Object.values(DEEPER_ROOMS), ...Object.values(HEART_ROOMS), ...Object.values(DISCOVERY_ROOMS),
+].map(room => destinationName(room.name)).concat([
+  'watchroom', 'guard room', 'stores', 'storeroom', 'storerooms', "kevin's storeroom", "quartermaster's stores",
+  'archive', 'listening archive', 'threshold', 'supply alcove', 'supply closet',
+  'works', 'waterworks', 'flooded works', 'pens', 'animal pens', 'beast pens', 'lift', 'elevator', 'old lift',
+  'foundry', 'broken foundry', 'office', "overseer's office", 'overseer office', 'heart', 'heart chamber', 'dungeon heart',
+  'undercroft', 'cellar', 'basement', 'river', 'river crossing', 'safari', 'savanna', 'kenyan safari', 'kenyan savanna',
+  'face passage', 'stone passage', 'mouth passage', 'court', 'hidden court', 'royal court', "king's court", "queen's court",
+  'surface', 'outside', 'home',
+]));
+/** Journey destinations need checked travel, not a free walk to a local prop.
+ * Keep the original request intact so companions and route conditions survive. */
+function isJourneyDestination(target: string) {
+  const destination = target.replace(/\s+(?:with|without|via|through)\s+.+$/, '')
+    .replace(/(?:\s+(?:alone|together|now|again|first|next))+$/, '');
+  return journeyDestinations.has(destinationName(destination));
+}
+
 /** UI-only commands. Unmatched language remains an ordinary creative request. */
 export type VoiceCommand =
   | { kind: "pause-queue" | "resume-queue" | "clear-queue" | "show-queue" | "stop" | "end" | "repeat" | "inventory" | "journal" | "room" | "details" | "next" | "back" | "intro" | "skip-intro" | "retry" | "zoom-in" | "zoom-out" | "fit" }
@@ -39,6 +63,6 @@ export function parseVoiceCommand(transcript: string): VoiceCommand | null {
   const step = text.match(/^(?:(?:walk|move|go|step) )?(?:(?:a little|a bit|a few steps?) (?:to (?:the )?)?|to (?:the )?)(left|right|up|down)$/);
   if (step) return { kind: "step", direction: step[1] as "left" | "right" | "up" | "down", amount: 0.06 };
   const walk = text.match(/^(?:walk|move|go) (?:over |closer )?to (?:the )?(.+)$/);
-  if (walk && !/\b(?:room|archive|stores|surface|below|back|home|alcove|exit|gate|door|stairs)\b/.test(walk[1])) return { kind: "walk", target: walk[1] };
+  if (walk && !isJourneyDestination(walk[1]) && !/\b(?:room|archive|stores|surface|below|back|home|alcove|exit|gate|door|stairs)\b/.test(walk[1])) return { kind: "walk", target: walk[1] };
   return null;
 }

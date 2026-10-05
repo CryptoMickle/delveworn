@@ -214,7 +214,13 @@ test('a lost top-side anchor cannot silently pass the party but a real carried s
     const lostAnchor = structuredClone(run.world()); thing(lostAnchor, 'undercroft-line').tags.push('broken');
     const noticed = resolve(lostAnchor, p([e({ kind: 'say', target: 'player', text: 'The safety line has failed; I need another way back.' })]), 0).world;
     assert.equal(checkProposal(noticed, departureProposal(noticed, 0)).ok, false);
-    assert.equal(checkProposal(noticed, discoveryActionProposal(noticed, bottom, 'climb')).ok, false);
+    const unsupportedClimb = discoveryActionProposal(noticed, bottom, 'climb');
+    assert.equal(checkProposal(noticed, unsupportedClimb).ok, !mouth, 'Only the authored short river ledge permits a genuine no-line scramble.');
+    if (!mouth) {
+      assert.equal(unsupportedClimb.risk, 'bold');
+      assert.equal(checkProposal(noticed, { ...unsupportedClimb, risk: 'safe' }).ok, false);
+      assert.ok(checkProposal(noticed, unsupportedClimb).chance < 100);
+    }
     const climb = discoveryActionProposal(noticed, bottom, 'climb', '', ['rope']); assert.ok(checkProposal(noticed, climb).ok);
     const restored = resolve(noticed, climb, 0).world;
     assert.ok(restored.attachments.some(link => link.material === 'rope' && link.target === bottom));

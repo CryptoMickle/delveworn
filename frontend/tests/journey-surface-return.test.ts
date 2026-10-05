@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {restoreSave,resolve,checkProposal,continueDeeperSave,continueHeartSave,canReturnFromSurface,returnFromSurfaceProposal,travelProposal,type Save} from '../app/living-dungeon/journey/engine';
+import {restoreSave,resolve,checkProposal,continueDeeperSave,continueHeartSave,canReturnFromSurface,returnFromSurfaceProposal,travelProposal,upgradeLivingSave,type Save} from '../app/living-dungeon/journey/engine';
 import {commitSurfaceReturn,endingSaveKey} from '../app/living-dungeon/journey/return-journey';
 import {readJourney,recall} from '../app/living-dungeon/journey/journal-memory';
 import {compactSave,expandArchive} from '../app/living-dungeon/journey/save-archive';
@@ -8,6 +8,7 @@ import {DEEPER_SAVE_KEY,SAVE_KEY} from '../app/living-dungeon/journey/save-keys'
 import {expandedSave,expandedStep} from './fixtures/expanded-journey';
 import {deeperLiftSave} from './fixtures/heart-journey';
 import {effect,proposal} from './fixtures/journey';
+import {campaignSceneSave} from './fixtures/campaign';
 
 const original=expandedSave('won',false);
 const returnedCopy=continueDeeperSave(original);
@@ -19,7 +20,10 @@ test('a completed longer journey keeps its exact ending and every consequence wh
   const next=commitSurfaceReturn(store,DEEPER_SAVE_KEY,raw),after=restoreSave(next.save)!;
   assert.equal(store.getItem(next.backupKey),raw);assert.equal(store.getItem(SAVE_KEY),'protected-original');
   assert.equal(JSON.stringify(finished),raw);assert.deepEqual(next.save.origin,finished.origin);
-  assert.deepEqual({...after,won:before.won,memories:before.memories},before);
+  assert.equal(before.repairSupportRules,undefined);assert.equal(after.repairSupportRules,1);
+  assert.equal(next.save.repairSupportEntries,finished.entries.length+(finished.archive?.events.length??0)+1);
+  const preserved={...after};delete preserved.repairSupportRules;
+  assert.deepEqual({...preserved,won:before.won,memories:before.memories},before);
   assert.equal(after.won,false);assert.equal(after.turn,before.turn);
   assert.equal(restoreSave(JSON.parse(store.getItem(next.backupKey)!))?.won,true);
   assert.equal(checkProposal(after,travelProposal(after,6)).ok,true);
@@ -88,4 +92,43 @@ test('stale tabs, conflicting backups and a second return never overwrite anothe
   const store=storage();commitSurfaceReturn(store,DEEPER_SAVE_KEY,raw);const reopened=store.getItem(DEEPER_SAVE_KEY)!;
   assert.throws(()=>commitSurfaceReturn(store,DEEPER_SAVE_KEY,raw),/another tab/);
   assert.throws(()=>commitSurfaceReturn(store,DEEPER_SAVE_KEY,reopened),/cannot return/);assert.equal(store.getItem(DEEPER_SAVE_KEY),reopened);
+});
+
+test('returning from a historical repaired lift ending activates future material loss without rewriting the completed or archived past',()=>{
+  for(const archived of [false,true]){
+    const active=campaignSceneSave('lift-ready');delete active.repairSupportEntries;
+    const advice=proposal([effect({kind:'reflect',text:'The actual lift is repaired; we will keep its supports safe.'})]);
+    const source=archived?compactSave({...active,entries:[...active.entries,...Array.from({length:50},()=>({proposal:advice,roll:0}))]}):active;
+    if(archived)assert.ok(source.archive);
+    const ended=expandedStep(source,travelProposal(restoreSave(source)!,4)),endRaw=JSON.stringify(ended),before=restoreSave(ended)!;
+    assert.equal(before.won,true);assert.equal(before.repairSupportRules,undefined);
+    assert.equal(upgradeLivingSave(ended),ended,'A completed historical ending is never upgraded in place.');
+    const store=storage();store.setItem(DEEPER_SAVE_KEY,endRaw);
+    const next=commitSurfaceReturn(store,DEEPER_SAVE_KEY,endRaw),resumed=restoreSave(next.save)!;
+    assert.equal(next.save.repairSupportEntries,ended.entries.length+(ended.archive?.events.length??0)+1);
+    assert.equal(resumed.repairSupportRules,1);assert.equal(resumed.won,false);assert.equal(resumed.room,8);
+    assert.equal(store.getItem(next.backupKey),endRaw);assert.equal(store.getItem(SAVE_KEY),'protected-original');
+    assert.equal(JSON.stringify(ended),endRaw);assert.deepEqual(next.save.origin,ended.origin);
+    const preserved={...resumed};delete preserved.repairSupportRules;
+    assert.deepEqual({...preserved,won:before.won,memories:before.memories},before);
+    const broken=expandedStep(next.save,proposal([effect({kind:'tag',target:'pens-harness',tag:'broken',enabled:true})],{risk:'bold'}));
+    const after=restoreSave(broken)!;
+    assert.ok(after.things.find(t=>t.id==='lift-winch')!.tags.includes('broken'));
+    assert.equal(after.attachments.some(a=>a.material==='pens-harness'),false);
+    assert.equal(checkProposal(after,travelProposal(after,4)).ok,false,'The resumed run cannot escape on a nonexistent fitted part.');
+    assert.equal(store.getItem(next.backupKey),endRaw);
+    const kept=restoreSave(JSON.parse(endRaw))!;
+    assert.equal(kept.won,true);assert.equal(kept.repairSupportRules,undefined);
+    assert.ok(kept.attachments.some(a=>a.material==='pens-harness'));
+  }
+});
+test('unverified backup storage and a live change during backup prevent the resumed-rule write',()=>{
+  const unverified=storage();unverified.setItem=()=>{};
+  assert.throws(()=>commitSurfaceReturn(unverified,DEEPER_SAVE_KEY,raw),/could not be kept safely/);
+  assert.equal(unverified.getItem(DEEPER_SAVE_KEY),raw);assert.equal(unverified.data.size,2);
+  const concurrent=storage(),set=concurrent.setItem;
+  concurrent.setItem=(key,value)=>{set(key,value);if(key!==DEEPER_SAVE_KEY)set(DEEPER_SAVE_KEY,'newer-live-save');};
+  assert.throws(()=>commitSurfaceReturn(concurrent,DEEPER_SAVE_KEY,raw),/another tab/);
+  assert.equal(concurrent.getItem(DEEPER_SAVE_KEY),'newer-live-save');
+  assert.equal(concurrent.getItem(endingSaveKey(DEEPER_SAVE_KEY,finished)),raw);
 });

@@ -65,10 +65,10 @@ export type Agreement = { id: string; condition: Condition; status: "active" | "
 export type Proposal = { garyDecision: "none" | "accepts-deal" | "counteroffer"; status: "ready" | "clarify"; understanding: string; assumption: string; reason: string; risk: "safe" | "uncertain" | "bold"; effects: Effect[]; agreements: Condition[] };
 export type ActorPositions = Record<string, Point>;
 export type Entry = { proposal: Proposal; roll: number; scene?: ActorPositions } | { walk: Point; company?: CompanyPosition };
-export type Save = { discoveryVersion?: 1; discoveryEntries?: number; campaignVersion?: 1; echoReserveVersion?: 1; version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16; scenario?: JourneyScenario; origin?: Save; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; miloWaitEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
+export type Save = { repairSupportEntries?: number; discoveryVersion?: 1; discoveryEntries?: number; campaignVersion?: 1; echoReserveVersion?: 1; version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16; scenario?: JourneyScenario; origin?: Save; legacyEntries?: number; contactEntries?: number; materialEntries?: number; helperEntries?: number; reportEntries?: number; soundEntries?: number; spacingEntries?: number; miloWaitEntries?: number; runId: string; entries: Entry[]; archive?: JournalArchive };
 export type Attachment = { material: string; target: string; mode: "smother" | "muffle" | "brace" };
 export type Report = { id: string; kind: "fire" | "construction" | "restraint" | "theft" | "violence"; detail: string; madeAt: number; dueAt: number; status: "pending" | "sent" | "stopped"; physical?: true };
-export type World = { discovery?: DiscoveryState; swordCustody?: SwordCustody; campaign?: CampaignState; swordSheathed?: true; thudHome?: ThudHome; echoReserve?: EchoReserve; opening?: OpeningState; miloWaiting?: MiloWaiting; miloHome?: MiloHome; scenario?: JourneyScenario; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
+export type World = { repairSupportRules?: 1; discovery?: DiscoveryState; swordCustody?: SwordCustody; campaign?: CampaignState; swordSheathed?: true; thudHome?: ThudHome; echoReserve?: EchoReserve; opening?: OpeningState; miloWaiting?: MiloWaiting; miloHome?: MiloHome; scenario?: JourneyScenario; company?: MiloCompany; courier?: ReportCourier; helper?: MiloTask; living?: LivingState; actors?: ActorPositions; combat?: Combat; navigation?: { point: Point; anchorPlace: Place }; room: number; visited: number[]; reports: Report[]; runId: string; turn: number; alert: number; things: Thing[]; memories: string[]; won: boolean; agreements: Agreement[]; garyTrust: number; garyPermission: boolean; attachments: Attachment[]; lastSound: { source: string; place: Place; turn: number; point?: Point } | null };
 export const MAX_TURNS = 120;
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export const initialWorld = (runId: string): World => ({ room: 0, visited: [0], reports: [], runId, turn: 0, alert: 0, things: startingThings(), memories: [], won: false, agreements: [], garyTrust: 0, garyPermission: false, attachments: [], lastSound: null });
@@ -152,10 +152,17 @@ export function itemCondition(world: World, thing: Thing): string {
   const helper = activeHold(world) && ["milo",world.helper!.item,world.helper!.target].includes(thing.id) ? `Milo: ${helperStatus(world)} Stop or change his task to release the material.` : "";
   return [world.combat?.burns?.[thing.id] ? `On fire: 2 damage after each of the next ${Math.max(0,world.combat.burns[thing.id].litAt+2-world.turn)} room actions. Water puts it out; existing injuries remain.` : "", hasLockedChain(world, thing) ? "Locked iron chain. The Iron key opens the shackle; a suitable tool can force it in a bold attempt." : "", agreementDescription(world, thing.id), helper, linked ? `${{restraint:"Binding",disguise:"Disguise worn by",tether:"Tied to"}[linked.kind]} ${world.things.find(t=>t.id===linked.target)?.name}. Detach before reusing.` : "", ...(world.living?.links.filter(a=>a.target===thing.id)??[]).map(a=>`${{restraint:"Bound with",disguise:"Disguise",tether:"Connected cord"}[a.kind]}: ${world.things.find(t=>t.id===a.material)?.name}.`), ...(world.living?.functions[thing.id]??[]).map(f=>f==='heat-guard'?'Protects your hands at hot controls while carried.':f==='heavy-pry'?'Can break heavy machinery in a bold attempt while carried.':`Can act as a ${f}`), thing.water !== undefined ? `${thing.water} water ${thing.water === 1 ? "measure" : "measures"} left` : "", attached ? `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}` : "", ...support.map(a => `${a.mode === "brace" && deeperJourney(world) && ["works-pump","lift-winch","foundry-forge","office-register"].includes(thing.id) ? "Fitted with" : `${a.mode === "brace" ? "Held open" : a.mode === "muffle" ? "Muffled" : "Covered"} by`} ${world.things.find(t => t.id === a.material)?.name}`)].filter(Boolean).join(" · ");
 }
-function releaseAttachment(world: World, attachment: Attachment, changes: string[]) {
+function releaseAttachment(world: World, attachment: Attachment, changes: string[], damaged = false) {
   world.attachments = world.attachments.filter(a => a !== attachment);
   const target = world.things.find(t => t.id === attachment.target);
   if(world.living && target?.id==="stores-door" && attachment.mode==="brace") {target.tags=[...target.tags.filter(t=>t!=="open"),"broken"];changes.push("Without its supporting boards, the ramp is unsafe again.");}
+  // Automatic loss of a fitted repair must stop its machine. Old journals
+  // retain their original outcome until their explicit future-entry boundary.
+  if (damaged && world.repairSupportRules === 1 && attachment.mode === "brace" && target && ["works-pump", "lift-winch", "foundry-forge"].includes(target.id)) {
+    if (!target.tags.includes("broken")) target.tags.push("broken");
+    target.name = target.id === "works-pump" ? "Broken water pump" : target.id === "lift-winch" ? "Broken lift winch" : "Cracked forge";
+    changes.push(target.name + " stops working when its fitted repair part is lost.");
+  }
   if (target && attachment.mode === "muffle") target.tags = target.tags.filter(t => t !== "quiet");
   changes.push(`${world.things.find(t => t.id === attachment.material)?.name ?? "The material"} is no longer attached to ${target?.name ?? "the object"}.`);
 }
@@ -230,7 +237,7 @@ function passageOfTime(before: World, next: World, changes: string[], distracted
   }
   for (const a of [...next.attachments]) {
     const material = next.things.find(t => t.id === a.material), target = next.things.find(t => t.id === a.target);
-    if (!material || !target || material.tags.includes("broken") || material.tags.includes("burning")) releaseAttachment(next, a, changes);
+    if (!material || !target || material.tags.includes("broken") || material.tags.includes("burning")) releaseAttachment(next, a, changes, true);
     else { material.place = target.place; material.room = target.room; }
   }
   for (const gary of next.things.filter(t => t.kind === "person" && !["player", "milo"].includes(t.id))) {
@@ -595,7 +602,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
   try {
     if (!value || typeof value !== "object") return null;
     const s = value as Save;
-    const fields = ["version", "runId", "entries", ...(s.version >= 12 ? ["scenario"] : []), ...(s.version >= 14 && "origin" in s ? ["origin"] : []), ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : []), ...(s.version >= 11 && "miloWaitEntries" in s ? ["miloWaitEntries"] : []), ...("echoReserveVersion" in s ? ["echoReserveVersion"] : []), ...("campaignVersion" in s ? ["campaignVersion"] : []), ...("discoveryVersion" in s ? ["discoveryVersion"] : []), ...("discoveryEntries" in s ? ["discoveryEntries"] : [])];
+    const fields = ["version", "runId", "entries", ...("repairSupportEntries" in s ? ["repairSupportEntries"] : []), ...(s.version >= 12 ? ["scenario"] : []), ...(s.version >= 14 && "origin" in s ? ["origin"] : []), ...("archive" in s ? ["archive"] : []), ...(s.version >= 5 ? ["legacyEntries"] : []), ...(s.version >= 6 ? ["contactEntries"] : []), ...(s.version >= 7 ? ["materialEntries"] : []), ...(s.version >= 8 ? ["helperEntries"] : []), ...(s.version >= 9 ? ["reportEntries"] : []), ...(s.version >= 10 ? ["soundEntries"] : []), ...(s.version >= 11 ? ["spacingEntries"] : []), ...(s.version >= 11 && "miloWaitEntries" in s ? ["miloWaitEntries"] : []), ...("echoReserveVersion" in s ? ["echoReserveVersion"] : []), ...("campaignVersion" in s ? ["campaignVersion"] : []), ...("discoveryVersion" in s ? ["discoveryVersion"] : []), ...("discoveryEntries" in s ? ["discoveryEntries"] : [])];
     if (!keys(s, fields) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].includes(s.version) || !text(s.runId, 80) || !/^[\w-]{8,80}$/.test(s.runId) || !Array.isArray(s.entries) || s.entries.length > (s.version >= 4 ? 10000 : s.version === 1 ? MAX_TURNS : MAX_TURNS * 2 + 1)) return null;
     if("echoReserveVersion" in s && (s.version!==16||s.echoReserveVersion!==1))return null;
     if("campaignVersion" in s && (s.version!==16 || s.campaignVersion!==1 || s.echoReserveVersion!==1 || "origin" in s))return null;
@@ -603,6 +610,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if(s.archive && s.version<4)return null;
     const entries=[...(s.archive?expandArchive(s.archive):[]),...s.entries];
     if(entries.length>10000)return null;
+    if ("repairSupportEntries" in s && (s.version < 14 || !Number.isInteger(s.repairSupportEntries) || s.repairSupportEntries! < 0 || s.repairSupportEntries! > entries.length)) return null;
     if ("discoveryVersion" in s && (s.version < 12 || s.discoveryVersion !== 1)) return null;
     if ("discoveryEntries" in s && (s.discoveryVersion !== 1 || !Number.isInteger(s.discoveryEntries) || s.discoveryEntries! < 0 || s.discoveryEntries! > entries.length)) return null;
     if (s.version >= 5 && (!Number.isInteger(s.legacyEntries) || s.legacyEntries! < 0 || s.legacyEntries! > entries.length)) return null;
@@ -628,6 +636,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if(s.echoReserveVersion===1)w=seedEchoReserve(w);
     if(s.campaignVersion===1)w=seedCampaign(w);
     for (const [index,e] of entries.entries()) {
+      if (index === s.repairSupportEntries) w.repairSupportRules = 1;
       if (s.discoveryVersion === 1 && index === (s.discoveryEntries ?? 0)) seedDiscovery(w);
       if (s.version >= 5 && index === s.legacyEntries) adoptCurrentRules(w);
       if (s.version >= 6 && index === s.contactEntries) w.living!.rules = 6;
@@ -668,6 +677,7 @@ export function restoreSave(value: unknown, observeReplay?: ReplayObserver): Wor
     if (s.version >= 11 && s.spacingEntries === entries.length) w.living!.rules = 11;
     if (s.miloWaitEntries === entries.length) adoptLegacyWait(w);
     if (s.discoveryVersion === 1 && (s.discoveryEntries ?? 0) === entries.length) seedDiscovery(w);
+    if (s.repairSupportEntries === entries.length) w.repairSupportRules = 1;
     return w;
   } catch { return null; }
 }
@@ -722,7 +732,7 @@ export function checkpointCompanyWalk(save: Save, feet: {player:Point;milo:Point
 function saveWalkPosition(save: Save, walked: World, target: Point): Save {
   // Only the final position matters between attempts; repeated taps cannot grow the journal.
   const entries = save.entries.slice();
-  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0, save.reportEntries ?? 0, save.soundEntries ?? 0, save.spacingEntries ?? 0, save.miloWaitEntries ?? 0)) entries.pop();
+  if (entries.length && "walk" in entries[entries.length - 1] && entries.length + (save.archive?.events.length ?? 0) > Math.max(save.legacyEntries ?? 0, save.contactEntries ?? 0, save.materialEntries ?? 0, save.helperEntries ?? 0, save.reportEntries ?? 0, save.soundEntries ?? 0, save.spacingEntries ?? 0, save.miloWaitEntries ?? 0, save.repairSupportEntries ?? 0)) entries.pop();
   const version = save.version >= 3 ? save.version : 2;
   const base = restoreSave({ ...save, version, entries });
   const origin = base && roomLayout(base).pointFor("player");
@@ -776,14 +786,16 @@ export function saveEventCount(save:Save):number {
 }
 /** Upgrade only the future. Raw historical saves still replay their original rules. */
 export function upgradeLivingSave(save: Save): Save {
-  if (save.version === 16) return save;
+  const repairUpgrade = save.version >= 14 && save.repairSupportEntries === undefined;
+  if (save.version === 16 && !repairUpgrade) return save;
   const oldRules = [4,5,6,7,8,9,10].includes(save.version);
-  if (!oldRules && (save.version < 11 || save.miloWaitEntries !== undefined)) return save;
+  if (!repairUpgrade && !oldRules && (save.version < 11 || save.miloWaitEntries !== undefined)) return save;
   const before = restoreSave(save);
   if (!before) throw new Error("This journey could not be read.");
   if (before.won || journeyLost(before)) return save;
   const boundary = save.entries.length + (save.archive?.events.length ?? 0);
   let next: Save = oldRules ? { ...save, version: 11, legacyEntries: save.version >= 5 ? save.legacyEntries : boundary, contactEntries: save.version >= 6 ? save.contactEntries : boundary, materialEntries: save.version >= 7 ? save.materialEntries : boundary, helperEntries: save.version >= 8 ? save.helperEntries : boundary, reportEntries: save.version >= 9 ? save.reportEntries : boundary, soundEntries: save.version >= 10 ? save.soundEntries : boundary, spacingEntries: boundary } : save;
+  if (repairUpgrade) next = {...next,repairSupportEntries:boundary};
   if (hasLegacyWait(before)) next = {...next,miloWaitEntries:boundary};
   if (next === save) return save;
   if (!restoreSave(next)) throw new Error("This journey could not continue safely.");

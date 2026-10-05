@@ -542,6 +542,13 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if (!chosen.ok) { setMessage(chosen.reason); setActivePanel("travel"); return; }
     prepareManualAction(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); act({ proposal: chosen.proposal, snapshot: binding(save) });
   }
+  function recoverTravel(destination: number) {
+    if (!world || !save || conflict) return;
+    const recovery=travelFeedback(world,destination).recovery;
+    if (!recovery) { setMessage("That return is no longer available. Check the room first."); return; }
+    prepareManualAction(); setActivePanel("rook"); stop(""); setResult([]); setMessage("");
+    act({proposal:recovery.proposal,snapshot:binding(save)});
+  }
   function walk(target: Point, from?: Point, miloFrom?: Point): WalkMotion | null {
     const latest = current.current;
     if (!latest || conflict) return null;
@@ -688,8 +695,9 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     {sideTrip(world)&&world.room===1&&<p>The supply alcove is optional. Its hatch is separate from the loading ramp to the archive. Ask Kevin about his key, try a tool, or skip the detour.</p>}
     {connections.map((c,i)=><div key={c.destination} className={styles.travelRoute} role="group" aria-label={`Travel to ${destinationName(c.destination)}`}>
       {c.feedback.blocked ? <p id={`travel-note-${c.destination}`} className={styles.small}>{c.feedback.blocked}</p> : c.feedback.brokenPromises.length > 0 && <div id={`travel-note-${c.destination}`} className={styles.travelConsequence} role="note"><b>{c.feedback.brokenPromises.length === 1 ? "Leaving now breaks a promise" : "Leaving now breaks these promises"}</b><ul>{c.feedback.brokenPromises.map((text,index)=><li key={index}>{text}</li>)}</ul></div>}
+      {c.feedback.recovery && <button disabled={conflict} onClick={()=>recoverTravel(c.destination)}>Risk the climb and return upstairs · {c.feedback.recovery.chance}% chance</button>}
       {c.feedback.opensDoor && <p className={styles.small}>{travelsAlone(world) ? "You open the passage, then walk through alone." : "You open the passage, then walk through with Milo."}</p>}
-      <button onClick={()=>prepareTravel(c.destination)} disabled={conflict} aria-describedby={c.feedback.blocked || c.feedback.brokenPromises.length ? `travel-note-${c.destination}` : undefined}>{c.optional && c.destination === 5 ? "Visit the supply alcove" : c.destination===4 ? deeperJourney(world) ? "Leave for the surface · finish this journey" : "Leave for the surface" : deeperJourney(world) ? `${world.visited.includes(c.destination)?"Return to":"Explore"} ${destinationName(c.destination)}` : world.room===5||i>0 ? `Return to ${destinationName(c.destination)}` : `Go to ${destinationName(c.destination)}`}</button>
+      {!c.feedback.recovery && <button onClick={()=>prepareTravel(c.destination)} disabled={conflict} aria-describedby={c.feedback.blocked || c.feedback.brokenPromises.length ? `travel-note-${c.destination}` : undefined}>{c.optional && c.destination === 5 ? "Visit the supply alcove" : c.destination===4 ? deeperJourney(world) ? "Leave for the surface · finish this journey" : "Leave for the surface" : deeperJourney(world) ? `${world.visited.includes(c.destination)?"Return to":"Explore"} ${destinationName(c.destination)}` : world.room===5||i>0 ? `Return to ${destinationName(c.destination)}` : `Go to ${destinationName(c.destination)}`}</button>}
     </div>)}
     {sideTrip(world)&&world.room===1&&<p className={styles.small}>{world.visited.includes(5)?"You have visited the alcove. Anything left there is still there.":"The alcove has a few spare materials. You decide whether they are worth a visit."}</p>}
     {alcoveSupplies(world).length>0 && <details aria-label="What the detour changed"><summary>What the detour changed</summary><ul>{alcoveSupplies(world).map(item=><li key={item.id}><b>{item.name}</b> · {item.status}</li>)}</ul></details>}
