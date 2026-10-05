@@ -11,3 +11,13 @@ export function strandedRiverSave(){
  run.go(13);run.step(p([e({kind:'detach',target:'rope'})]));run.step(p([e({kind:'consume',target:'rope'})]));
  run.take('safari-rope');run.step(p([e({kind:'consume',target:'safari-rope'})]));return run.save();
 }
+
+/** Real synthetic play: cross with the local line, detach it on the bank,
+ * then build a ground raft from those actual boards and the recovered line. */
+export function bankGroundCraftSave(){
+ const run=discoveryJourney(discoverySceneSave('safari-ledge'));
+ run.take('safari-boards');run.take('safari-rope');run.act('safari-river','cross','',['safari-rope']);
+ run.step(p([e({kind:'detach',target:'safari-rope'})]));
+ run.step(p([e({kind:'craft',target:'',name:'Bank raft',text:'Actual driftwood boards secured with the real ledge safety line.',materials:['safari-boards','safari-rope'],traits:['wooden','flexible','portable','barrier'],place:'table'})],{risk:'uncertain'}));
+ return run.save();
+}

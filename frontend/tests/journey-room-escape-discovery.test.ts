@@ -216,3 +216,43 @@ test('the explicit risky climb-and-return request stops before travel on failure
   assert.equal(object(run, 'milo').room, 0); assert.ok(object(run, 'milo').tags.includes('bound'));
   assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(run.save()))), run.world());
 });
+
+const groundRiverCraft = (name: string) => p([e({ kind: 'craft', target: '', name, text: 'Actual driftwood boards secured with the real ledge safety line.', materials: ['safari-boards', 'safari-rope'], traits: ['wooden', 'flexible', 'portable', 'barrier'], place: 'table' })], { risk: 'uncertain' });
+
+test('a formerly reachable ledge ground construction keeps its exact historical point and can support a real crossing after reload', () => {
+  const run = discoveryJourney(discoverySceneSave('safari-ledge'));
+  const build = groundRiverCraft('Ledge raft');
+  run.step(build);
+  const made = run.world().things.find(t => t.name === 'Ledge raft')!;
+  assert.ok(made); assert.equal(made.position, undefined);
+  assert.deepEqual(roomLayout(run.world()).pointFor(made.id), { left: 38, top: 34 });
+  const restored = discoveryJourney(JSON.parse(JSON.stringify(run.save())));
+  assert.deepEqual(restored.world(), run.world());
+  restored.act('safari-river', 'cross', '', [made.id]);
+  assert.ok(restored.world().attachments.some(a => a.material === made.id && a.target === 'safari-river'));
+  restored.act('safari-river', 'return'); restored.act('safari-river', 'cross'); restored.act('safari-river', 'return'); restored.go(0);
+  assert.equal(restored.world().room, 0);
+});
+
+test('a far-bank ground construction is placed on reachable dry floor and its real result can later support repeated crossings', () => {
+  const run = discoveryJourney(discoverySceneSave('safari-ledge'));
+  run.take('safari-boards'); run.take('safari-rope'); run.act('safari-river', 'cross', '', ['safari-rope']);
+  run.step(p([e({ kind: 'detach', target: 'safari-rope' })]));
+  const build = groundRiverCraft('Bank raft'), before = run.world();
+  const checked = checkProposal(before, build);
+  assert.ok(checked.ok, `Construction on the actual dry bank must not deposit its result on the opposite ledge: ${checked.reason}`);
+  const built = run.step(build), made = run.world().things.find(t => t.name === 'Bank raft')!;
+  assert.equal(made.room, 13); assert.equal(made.place, 'table');
+  assert.ok(made.position && made.position.left >= 69);
+  const staged = stageRoomTurn(before, build, built), drop = staged.beats.find(b => b.kind === 'transfer' && b.target === made.id)!;
+  assert.ok(drop); assert.deepEqual(drop.point, made.position);
+  assert.ok(roomLayout(drop.frame!).pointFor(made.id).left >= 69);
+  const restored = discoveryJourney(JSON.parse(JSON.stringify(run.save())));
+  assert.deepEqual(restored.world(), run.world());
+  restored.take(made.id); assert.equal(object(restored, made.id).place, 'player');
+  restored.act('safari-river', 'return'); restored.act('safari-river', 'cross', '', [made.id]);
+  assert.ok(restored.world().attachments.some(a => a.material === made.id && a.target === 'safari-river'));
+  restored.act('safari-river', 'return'); restored.act('safari-river', 'cross'); restored.act('safari-river', 'return'); restored.go(0);
+  assert.equal(restored.world().room, 0);
+  assert.deepEqual(restoreSave(JSON.parse(JSON.stringify(restored.save()))), restored.world());
+});

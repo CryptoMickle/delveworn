@@ -1,7 +1,9 @@
 import {test,expect,type Page} from '@playwright/test';
 import {restoreSave} from '../../app/living-dungeon/journey/engine';
-import {CAMPAIGN_SAVE_KEY,SAVE_KEY,SIDE_SAVE_KEY,EXPEDITION_SAVE_KEY,DEEPER_SAVE_KEY,HEART_SAVE_KEY} from '../../app/living-dungeon/journey/save-keys';
-import {strandedRiverSave} from '../fixtures/room-escape';
+import {CAMPAIGN_SAVE_KEY,SAVE_KEY,SIDE_SAVE_KEY,EXPEDITION_SAVE_KEY,DEEPER_SAVE_KEY,HEART_SAVE_KEY,GUIDE_SAVE_KEY,OPENING_SAVE_KEY} from '../../app/living-dungeon/journey/save-keys';
+import {strandedRiverSave,bankGroundCraftSave} from '../fixtures/room-escape';
+import {effect as e,proposal as p} from '../fixtures/journey';
+import {roomLayout} from '../../app/living-dungeon/journey/scene-layout';
 import {INTRODUCTION_KEY} from '../../app/living-dungeon/journey/introduction';
 import {destinationName} from '../../app/living-dungeon/journey/side-trip';
 import {campaignSceneSave,type CampaignSceneCheckpoint} from '../fixtures/campaign';
@@ -74,4 +76,68 @@ for(const draw of [0,99])test(`stranded river UI: explicit recovery with control
  expect(await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY)).toBe(raw);
  expect(await page.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),protectedKeys)).toEqual(protectedKeys.map(()=>'synthetic-original-preserved'));
  expect(providerCalls).toBe(0);
+});
+
+// The only simulated provider reply is a concrete pickup proposal. Crafting,
+// contact, turns, departure, browser persistence and replay use the real game.
+test('Safari ground output: inspect, pick up, reload and return upstairs with one simulated proposal',async({page},info)=>{
+ test.setTimeout(120000);
+ info.annotations.push({type:'simulation',description:'Exactly one journey API reply is a simulated Bank raft pickup proposal; all other provider endpoints are blocked. No paid AI or audio.'});
+ const save=bankGroundCraftSave(),before=restoreSave(save)!;
+ const made=before.things.find(t=>t.name==='Bank raft')!;
+ expect(before.room).toBe(13);expect(before.discovery?.riverSide).toBe('bank');
+ expect(made.position?.left).toBeGreaterThanOrEqual(69);expect(roomLayout(before).pointFor(made.id)).toEqual(made.position);
+ const oldKeys=[...protectedKeys,GUIDE_SAVE_KEY,OPENING_SAVE_KEY];
+ const blocked:string[]=[],errors:string[]=[];let simulatedReplies=0;
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.route('**/api/living-dungeon/**',route=>{blocked.push(route.request().url());return route.abort('blockedbyclient');});
+ await page.route('**/api/living-dungeon/journey',async route=>{
+  if(simulatedReplies || route.request().method()!=='POST'){blocked.push(route.request().url());return route.abort('blockedbyclient');}
+  const body=route.request().postDataJSON(),world=restoreSave(body.save)!;
+  expect(body.text).toBe('Pick up the Bank raft into my satchel.');
+  expect(world.room).toBe(13);expect(world.things.find(t=>t.id===made.id)?.position).toEqual(made.position);
+  const pickup=p([e({kind:'move',target:made.id,place:'player'})],{understanding:'Pick up the actual Bank raft into your satchel.'});
+  simulatedReplies++;
+  await route.fulfill({json:{source:'ai',proposal:pickup,revision:world.turn,runId:world.runId,requestId:body.requestId}});
+ });
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(({save,key,keys,intro})=>{
+  if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(save));
+  for(const k of keys)if(!localStorage.getItem(k))localStorage.setItem(k,'synthetic-original-preserved');
+  localStorage.setItem(intro,'seen');localStorage.setItem('delveworn-room-view-v1','room');
+  crypto.getRandomValues=((a:Uint32Array)=>{a.fill(0);return a;}) as typeof crypto.getRandomValues;
+ },{save,key:CAMPAIGN_SAVE_KEY,keys:oldKeys,intro:INTRODUCTION_KEY});
+ await page.goto('/living-dungeon/campaign');
+ const room=page.getByLabel('The room as it is now'),raft=room.getByRole('button',{name:'Inspect Bank raft',exact:true});
+ await expect(room).toBeVisible();await expect(raft).toBeVisible();
+ await expect(raft).toHaveAttribute('style',new RegExp(`left: ${made.position!.left}%`));
+ await expect(raft).toHaveAttribute('style',new RegExp(`top: ${made.position!.top}%`));
+ await page.screenshot({path:info.outputPath('safari-bank-ground-output-before-pickup.png')});
+ await raft.click();await expect(page.getByRole('heading',{name:'Bank raft',exact:true,level:3})).toBeVisible();
+ expect((await current(page)).turn).toBe(before.turn);
+ await page.getByRole('button',{name:'Back to the room',exact:true}).click();
+ await page.getByRole('button',{name:'Write',exact:true}).click();
+ await page.getByLabel('Describe your action and what you hope it will do.').fill('Pick up the Bank raft into my satchel.');
+ await page.getByRole('button',{name:'Try this',exact:true}).click();
+ await expect.poll(async()=>(await current(page)).things.find(t=>t.id===made.id)?.place,{timeout:30000}).toBe('player');
+ await expect(page.locator('[data-room-event]')).toHaveCount(0,{timeout:30000});
+ const collected=await current(page);expect(collected.turn).toBe(before.turn+1);
+ expect(collected.things.find(t=>t.id===made.id)?.room).toBe('party');
+ expect(collected.things.find(t=>t.id===made.id)?.position).toBeUndefined();
+ expect(collected.things.filter(t=>t.id===made.id)).toHaveLength(1);
+ await page.getByRole('button',{name:'Things',exact:true}).click();
+ await expect(page.getByRole('button',{name:/Bank raft.*Your satchel/})).toBeVisible();
+ const raw=await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY);
+ await page.reload();await expect(room).toBeVisible();
+ expect(await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY)).toBe(raw);
+ expect(await current(page)).toEqual(collected);
+ await page.getByRole('button',{name:'Journey',exact:true}).click();
+ const route=page.getByRole('group',{name:'Travel to The Watch Room',exact:true});
+ await expect(route).toBeVisible();await route.getByRole('button').click();
+ await expect.poll(async()=>(await current(page)).room,{timeout:30000}).toBe(0);
+ await expect(page.locator('[data-room-event]')).toHaveCount(0,{timeout:30000});
+ const returned=await current(page);expect(returned.things.find(t=>t.id===made.id)?.place).toBe('player');
+ expect(returned.miloWaiting).toEqual(before.miloWaiting);
+ expect(await page.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),oldKeys)).toEqual(oldKeys.map(()=>'synthetic-original-preserved'));
+ expect(simulatedReplies).toBe(1);expect(blocked).toEqual([]);expect(errors).toEqual([]);
 });

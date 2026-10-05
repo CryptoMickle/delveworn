@@ -27,7 +27,11 @@ test('the longer-journey entry reopens a completed Echo ending without resetting
   await expect(travel.getByRole('button',{name:'Explore The Flooded Works',exact:true})).toBeVisible();
   const read=async()=>JSON.parse((await page.evaluate(key=>localStorage.getItem(key),DEEPER_SAVE_KEY))!);
   const returned=restoreSave(await read())!;
-  expect(returned.won).toBe(false);expect({...returned,won:before.won,memories:before.memories}).toEqual(before);
+  expect(returned.won).toBe(false);expect(returned.repairSupportRules).toBe(1);
+  const historical={...returned,won:before.won,memories:before.memories};
+  if(before.repairSupportRules===undefined)delete historical.repairSupportRules;
+  else historical.repairSupportRules=before.repairSupportRules;
+  expect(historical).toEqual(before);
   expect(await page.evaluate(key=>localStorage.getItem(key),endingSaveKey(DEEPER_SAVE_KEY,finished))).toBe(raw);
   await travel.getByRole('button',{name:'Explore The Flooded Works',exact:true}).click();
   await finishAction(page);await closePanel(page);

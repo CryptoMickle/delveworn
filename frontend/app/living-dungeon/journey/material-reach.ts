@@ -4,7 +4,8 @@ import { prepareThrow } from "./projectiles";
 import { isConstruction, isForging } from "./construction";
 /** Rule 7: gathering, work and placement are ordered parts of one attempt. */
 import type { Effect, Proposal, Thing, World } from "./engine";
-import { approachForEffect, type ContactMotion } from "./physical-contact";
+import { approachForEffect, contactRoute, type ContactMotion } from "./physical-contact";
+import { clearPlacement } from "./object-placement";
 import { looseMaterial, personalMaterial } from "./world-rules";
 import { BENCH_POSITION, roomLayout, type Point } from "./scene-layout";
 
@@ -98,5 +99,22 @@ export function prepareMaterials(w: World, e: Effect, p: Proposal, steps: Materi
 export function completeMaterials(w: World, e: Effect, motions: ContactMotion[]) {
   if (!materialRules(w) || !isConstruction(e) || e.place === "player") return;
   const made = w.things.at(-1)!;
+  // Preserve every accepted historical placement. Only the river's unreachable
+  // legacy output grid needs a new spot beside the actual dry workpoint.
+  if (w.discovery && w.room === 13 && contactRoute(w, "player", made.id, "object") === null) {
+    const workpoint = materialWorkspacePoint(w);
+    const candidates = [11, 15, 19].flatMap(radius => Array.from({ length: 16 }, (_, i) => {
+      const angle = i * Math.PI / 8;
+      return { left: Math.round((workpoint.left + Math.cos(angle) * radius) * 100) / 100,
+        top: Math.round((workpoint.top + Math.sin(angle) * radius / .667) * 100) / 100 };
+    }));
+    const point = candidates.find(candidate => {
+      if (!clearPlacement(w, made, candidate)) return false;
+      const placed = structuredClone(w);
+      placed.things.find(t => t.id === made.id)!.position = candidate;
+      return contactRoute(placed, "player", made.id, "object") !== null;
+    });
+    if (point) made.position = point;
+  }
   approachForEffect(w, "player", made.id, "object", motions);
 }
