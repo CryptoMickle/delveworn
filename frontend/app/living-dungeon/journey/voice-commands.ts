@@ -1,6 +1,6 @@
 /** UI-only commands. Unmatched language remains an ordinary creative request. */
 export type VoiceCommand =
-  | { kind: "stop" | "end" | "repeat" | "inventory" | "journal" | "room" | "details" | "next" | "back" | "intro" | "skip-intro" | "retry" | "zoom-in" | "zoom-out" | "fit" }
+  | { kind: "pause-queue" | "resume-queue" | "clear-queue" | "show-queue" | "stop" | "end" | "repeat" | "inventory" | "journal" | "room" | "details" | "next" | "back" | "intro" | "skip-intro" | "retry" | "zoom-in" | "zoom-out" | "fit" }
   | { kind: "inspect" | "walk"; target: string }
   | { kind: "pan"; direction: "left" | "right" | "up" | "down" }
   | { kind: "step"; direction: "left" | "right" | "up" | "down"; amount: number };
@@ -9,6 +9,10 @@ export function parseVoiceCommand(transcript: string): VoiceCommand | null {
   const text = transcript.toLowerCase().replace(/[’]/g, "'").replace(/[.!?]+$/g, "").trim()
     .replace(/^(?:hey\s+)?tilly[,!]?\s+/, "").replace(/^please\s+/, "").replace(/,?\s+please$/, "").trim();
   const commands: [VoiceCommand["kind"], RegExp][] = [
+    ["pause-queue", /^(?:pause|stop|hold) (?:the |my )?(?:queue|queued (?:actions|ideas))$/],
+    ["resume-queue", /^(?:resume|continue|restart) (?:the |my )?(?:queue|queued (?:actions|ideas))$/],
+    ["clear-queue", /^(?:clear|cancel|remove) (?:the |my )?(?:queue|queued (?:actions|ideas))$/],
+    ["show-queue", /^(?:(?:show|read)(?: me)? (?:the |my )?queue|what(?: is|'s) (?:in (?:the |my )?queue|queued))$/],
     ["zoom-in", /^(?:zoom in|closer view)$/],
     ["zoom-out", /^(?:zoom out|wider view)$/],
     ["fit", /^(?:show(?: me)? the whole room|fit (?:the )?room|reset (?:the )?(?:camera|view))$/],

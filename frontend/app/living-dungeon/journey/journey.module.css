@@ -412,6 +412,7 @@
 .page .inspectionOptions button{flex:1 1 110px;min-height:44px;padding:8px 12px;font-size:.85rem;line-height:1.25;text-align:center;background:#293f2d;border-color:#9daf7d;overflow-wrap:anywhere}
 
 .queueStatus{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.6rem 1rem;background:#172b20;border:1px solid #455542;font-size:.8rem}
+.queueStatus ol{list-style:decimal;flex-basis:100%;margin:0;padding-left:1.4rem;overflow-wrap:anywhere}
 .queueStatus button{min-height:44px;padding:.35rem .6rem}
 
 /* Thrown props keep the same painted art while following a visible arc. */

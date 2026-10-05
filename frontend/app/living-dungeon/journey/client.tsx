@@ -83,7 +83,7 @@ import { canReturnFromSurface } from "./engine";
 import { commitSurfaceReturn } from "./return-journey";
 
 type Reviewed = { proposal: Proposal; snapshot: string };
-type FailedIdea = { text: string; context: ConversationContext; snapshot: string; message: string; retryAt: number };
+type FailedIdea = { text: string; context: ConversationContext; snapshot: string; message: string; retryAt: number; continuation: boolean };
 const exampleWords = ["Fight Gary with my sword.", "Disarm Gary so his attacks are less dangerous.", "Soak the cloak with water, then use it to smother the torch. Leave Gary alone for now.", "Wrap the bell in the cloak so I can carry it quietly.", "Ask Gary why he is guarding Milo, and listen to his answer.", "Ask Gary to lend me his key. I promise to return it before we leave.", "Build a screen from the planks and cloak, so I can use it to hide what I do next."];
 const placeName = (place: string) => ({ player: "Your satchel", gary: "Gary carries", kevin: "Kevin carries", witness: "Miss Morgue carries", echo: "The Chairman Below carries", thud:"Thud carries", overseer:"Overseer carries", milo: "Milo carries", entry: "Entrance", table: "Worktable", gate: "Exit gate" }[place] ?? place);
 export default function JourneyClient({ learning = false, sidePractice = false, expanded = false, deeper = false, heart: heartMode = false, opening: openingMode = false, campaign = false }: { learning?: boolean; sidePractice?: boolean; expanded?: boolean; deeper?: boolean; heart?: boolean; opening?: boolean; campaign?: boolean }) {
@@ -110,7 +110,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const [voiceHelpOpen, setVoiceHelpOpen] = useState(false);
   const reading = useRef({ pages: [] as string[], page: 0 });
   const voiceChoice = useRef<{kind:'inspect'|'walk'; ids:string[]}|null>(null);
-  const pendingIdea = useRef<{text: string; context: ConversationContext} | null>(null);
+  const pendingIdea = useRef<{text: string; context: ConversationContext; continuation: boolean} | null>(null);
   const sceneControl = useRef<SceneControl | null>(null);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -325,6 +325,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       const lines = committedOutcomeLines(now, action.proposal, outcome);
       const warning = openingWarning(outcome) ?? campaignDecisionPause(now, outcome);
       if(warning)queue.pause(warning);
+      else if(action.proposal.garyDecision==='counteroffer')queue.pause("New terms were offered. Decide whether to accept them before resuming the queue.");
       else if(!outcome.success)queue.pause("The attempt did not finish as planned. Check the outcome before resuming.");
       if(opening){const reaction = campaignReaction(now,outcome); setOpeningRemark(campaign ? reaction ? `${reaction.speaker ? `${world?.things.find(t=>t.id===reaction.speaker)?.name ?? reaction.speaker}: ` : ""}${reaction.text}` : null : openingReaction(now,outcome));setResumingOpening(false);}
       setResult(lines); reading.current={pages:readingPages(lines.join(" ")),page:0};
@@ -362,7 +363,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     spoken = spoken || handsFree.active;
     voiceMode.current = spoken;
     if (spoken) voice.unlock();
-    void ask(failedIdea.text, spoken, failedIdea.context);
+    void ask(failedIdea.text, spoken, failedIdea.context, failedIdea.continuation);
   }
   function submitPromptOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
     // Enter used to confirm an IME character must not send the whole idea.
@@ -380,7 +381,9 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if (!spoken) { cancelConversationRef.current(); voiceMode.current = false; setVoiceOpen(false); }
     voice.stop();
     if (spoken) { setSpokenCaption(""); setSpokenPhase("idea"); }
-    setVoiceNotice(''); pendingIdea.current = { text, context };
+    const continuation=queued || context.turns.length>0 && queue.hasPlan();
+    const queueTicket=queue.ticket();
+    setVoiceNotice(''); pendingIdea.current = { text, context, continuation };
 
     const snapshot = actionBinding(save), generation = ++request.current.generation, requestId = crypto.randomUUID();
     const controller = new AbortController(); request.current.controller = controller;
@@ -389,13 +392,13 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       if (request.current.generation !== generation || !current.current || actionBinding(current.current) !== snapshot) return;
       queue.pause("Tilly could not reply. Retry or change this idea before resuming the queue.");
       const seconds = Number.isFinite(retrySeconds) ? Math.max(0, Math.min(86400, Math.ceil(retrySeconds))) : 0;
-      setFailedIdea({ text, context, snapshot, message: note, retryAt: Date.now() + seconds * 1000 });
+      setFailedIdea({ text, context, snapshot, message: note, retryAt: Date.now() + seconds * 1000, continuation });
       setIdeaRetryIn(seconds); setMessage("");
       if (spoken) setSpokenCaption("");
     };
     const timeout = setTimeout(() => controller.abort(), 21000);
     try {
-      const response = await fetch("/api/living-dungeon/journey", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ text, save, requestId, conversation: context }) });
+      const response = await fetch("/api/living-dungeon/journey", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ text, save, requestId, conversation: context, sequenceContinuation: continuation }) });
       if (!response.ok) {
         keepIdea("Tilly’s reply was interrupted. Your idea is kept here; nothing happened in the room.", Number(response.headers.get("retry-after")));
         return;
@@ -404,13 +407,22 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       if (request.current.generation !== generation || !current.current || actionBinding(current.current) !== snapshot) return;
       if (reply.runId !== save.runId || reply.revision !== world.turn || reply.requestId !== requestId) throw new Error("stale reply");
       if (reply.source === "ai" && reply.proposal) {
+        if(reply.queuedActions?.length){
+          if(continuation){keepIdea("Tilly tried to change the waiting plan. Your current idea is kept; nothing happened.");return;}
+          const adopted=queue.adopt(reply.queuedActions,queueTicket);
+          if(adopted!=='added'){
+            keepIdea(adopted==='full'?"Your queue is full. Remove waiting ideas and retry this request. None of its steps were carried out.":adopted==='cancelled'?"You cleared the queue while Tilly was thinking. This request is kept; none of its steps were carried out.":"Tilly’s plan could not be read safely. Your request is kept; nothing happened.");
+            return;
+          }
+          setQueueExpanded(true);
+        }
         const ready = { proposal: reply.proposal, snapshot: binding(current.current) };
         if (checkProposal(restoreSave(current.current)!, reply.proposal).ok) { if(!act(ready))queue.pause("The room changed. Check your next idea before resuming."); }
         else {
           queue.pause("Tilly needs a detail. Answer her question before resuming the queue.");
           setReview(ready); reading.current={pages:readingPages(spokenClarification(world,reply.proposal)),page:0};
           setWords("");
-          setConversation(() => ({ selected: context.selected, turns: [...context.turns, { attempt: text, question: reply.proposal!.reason || reply.proposal!.understanding, selected: context.selected }].slice(-4) }));
+          setConversation(() => ({ selected: context.selected, turns: [...context.turns, { attempt: reply.firstAction || text, question: reply.proposal!.reason || reply.proposal!.understanding, selected: context.selected }].slice(-4) }));
           if (spoken && voiceMode.current) { const caption = spokenClarification(world, reply.proposal); setSpokenCaption(caption); setSpokenPhase("proposal"); void voice.say(caption); }
           else requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
         }
@@ -433,6 +445,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if (voiceMode.current && pages.length) void voice.say(pages[0]);
   }
   function voiceInterrupt() {
+    queue.pause("Queue paused after an interruption. Check the room before resuming.");
     sound.stopEffects(); voice.stop(); sceneControl.current?.stop();
     if (request.current.controller) {
       const interrupted = pendingIdea.current;
@@ -456,6 +469,15 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       const first = /^(?:the )?first(?: one| door| key)?[.!?]?$/i.test(text.trim());
       const target = named.length === 1 ? named[0] : options.length === 2 && second ? options[1] : first ? options[0] : undefined;
       if (target) command = {kind:pending.kind,target:target.id};
+    }
+    if(command?.kind==='pause-queue'){queue.pause('Resume when you are ready.');announce('Queue paused. The current completed action stays unchanged.');return;}
+    if(command?.kind==='clear-queue'){queue.clear();announce('Waiting actions cleared. Completed actions stay unchanged.');return;}
+    if(command?.kind==='show-queue'){setQueueExpanded(true);setActivePanel('rook');announce(queue.state.items.length?queue.state.items.map((item,i)=>`${i+1}. ${item.text}`).join(' '):'There are no waiting actions.');return;}
+    if(command?.kind==='resume-queue'){
+      if(queueBlocked){announce(queueBlocked);return;}
+      if(queue.state.editing){announce('Finish editing the queued idea first.');return;}
+      if(!queue.state.items.length){announce('There are no waiting actions.');return;}
+      queue.resume();announce('Resuming the queue. Each step uses what happens in the room.');return;
     }
     if (command?.kind === 'retry') { if (failedIdea) retryIdea(true); else announce('There is no failed idea waiting to retry.'); return; }
     if (!command) { voiceChoice.current=null; setWords(text); void ask(text, true); return; }
@@ -553,19 +575,19 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const playbackPending=!!moment && moment.room===world?.room && moment.id!==finishedMoment;
   const queueBlocked=conflict?'Reload the updated room first.':review?'Answer Tilly’s question first.':failedIdea?'Retry or change the interrupted idea first.':world&&(world.won||journeyLost(world)||world.turn>=turnLimit(world))?'This journey has ended.':null;
   const dispatchQueued=useEffectEvent(()=>{
-    if(!world||!save||request.current.controller||document.hidden||voiceMode.current||dictation.active||conversationMic.active||queueBlocked||playbackPending||busy)return;
+    if(!world||!save||request.current.controller||document.hidden||voice.active||handsFree.status==='hearing'||handsFree.status==='transcribing'||handsFree.status==='permission'||dictation.active||conversationMic.active||queueBlocked||playbackPending||busy)return;
     if(save.entries.length+(save.archive?.events.length??0)>=MAX_JOURNAL_EVENTS){queue.pause(JOURNAL_FULL);return;}
     const head=queue.peek();if(!head)return;
     if(head.selected&&!here(world).some(t=>t.id===head.selected)){queue.pause("The person or object you meant is no longer here. Edit or remove that queued idea.");return;}
     const item=queue.take();if(!item)return;
     setWords(item.text);
-    void ask(item.text,false,{selected:item.selected,turns:[]},true);
+    void ask(item.text,voiceMode.current,{selected:item.selected,turns:[]},true);
   });
   useEffect(()=>{
     if(!queue.state.items.length||queue.state.paused||queue.state.editing||queueBlocked||busy||playbackPending)return;
     const timer=setTimeout(()=>dispatchQueued(),0);
     return ()=>clearTimeout(timer);
-  },[queue.state,queueBlocked,busy,playbackPending,save,dictation.active,conversationMic.active]);
+  },[queue.state,queueBlocked,busy,playbackPending,save,dictation.active,conversationMic.active,voice.active,handsFree.status]);
   if (!world) return <main className={styles.page}><p>Opening your expedition…</p></main>;
   const earlierSaveNotice = campaign && world.turn === 0 && savedGames && !savedGames.campaign && hasEarlierSavedGames(savedGames) ? "Your earlier progress is safe. Find it in Saved games in Help." : "";
   const room = roomDefinition(world.room);
@@ -637,7 +659,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
 
               {dictation.error && <p role="alert" className={styles.notice}>{dictation.error}</p>}{dictation.canRetry && <button onClick={dictation.retry} disabled={dictation.retryIn > 0}>{dictation.retryIn ? `Retry in ${dictation.retryIn}s` : "Retry sending recording"}</button>}
               {extraDictation && <div className={styles.notice}><p>Your draft is full. Your new dictation is kept here so you can choose what to use:</p><p>{extraDictation}</p><button onClick={() => { edit(extraDictation); setExtraDictation(""); }}>Replace draft with dictation</button><button onClick={() => setExtraDictation("")}>Keep original draft</button></div>}
-            </div><p className={styles.small}>“Try this” sends your action to Tilly and carries it out. She asks if something is unclear.</p><details className={styles.privacy}><summary>What is sent and saved?</summary><p>Your words, room, carried belongings and earlier outcomes go to OpenAI when you ask. Interpretations, outcomes and dialogue are saved on this device and inform the next answer. Raw audio is not stored in the game.</p></details>
+            </div><p className={styles.small}>“Try this” sends your idea to Tilly. You can give several steps at once; they queue in order. She asks when something is unclear.</p><details className={styles.privacy}><summary>What is sent and saved?</summary><p>Your words, room, carried belongings and earlier outcomes go to OpenAI when you ask. Interpretations, outcomes and dialogue are saved on this device and inform the next answer. Raw audio is not stored in the game.</p></details>
 
             {world.turn >= turnLimit(world) && <p>This expedition has reached 120 attempts. Start again to explore another approach.</p>}
             <details className={styles.examples}><summary>Need a starting idea?</summary><p>These fill the box. Edit them or write something entirely different.</p>{startingIdeas.map(line => <button key={line} disabled={dictation.active} onClick={() => { edit(line); if(mobile) requestAnimationFrame(() => document.getElementById("journey-words")?.scrollIntoView({block:"center"})); }}>{line}</button>)}</details></>}
@@ -688,7 +710,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const arrivalView = arrival && world && <CampaignArrivalView key={world.runId} world={world} arrival={arrival} onDismiss={() => setDismissedArrival(world.runId)} />;
   const introView = <Introduction step={introduction.step} handsFree={immersive || handsFree.active} practice={learning||sidePractice} onNext={introduction.next} onSkip={introduction.close} onRead={text=>{voice.unlock();voiceMode.current=true;announce(text);}} />;
   const roomThings = <div className={styles.thingList}>{available.map(t=><button key={t.id} onClick={()=>selectThing(t.id)}><b>{characterName(t)}</b><small>{sceneLocation(world,t)}{itemCondition(world,t)&&` · ${itemCondition(world,t)}`}</small></button>)}</div>;
-  if (immersive) return <main className={styles.page} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}><RoomMode soundControls={<SoundControls sound={sound} />}
+  const queueStatus = queue.state.items.length>0?<aside className={styles.queueStatus} aria-label="Queue status"><span>{queue.state.items.length} {queue.state.items.length===1?'idea':'ideas'} waiting · {queue.state.paused?`Paused: ${queue.state.paused}`:queueBlocked?`Paused: ${queueBlocked}`:busy?'Waiting for Tilly’s reply':playbackPending||voice.active?'Waiting for the previous result to finish':'Ready to send'}</span><ol>{queue.state.items.map(item=><li key={item.id}>{item.text}</li>)}</ol><button onClick={()=>{setQueueExpanded(true);setActivePanel('rook');if(!mobile&&!immersive)panel.current?.scrollIntoView({block:'start'});}}>View queue</button><button disabled={!!queueBlocked||!!queue.state.editing} onClick={()=>queue.state.paused?queue.resume():queue.pause()}>{queue.state.paused?'Resume queue':'Pause queue'}</button><button onClick={queue.clear}>Clear queue</button></aside>:null;
+  if (immersive) return <main className={styles.page} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}><RoomMode queueStatus={queueStatus} soundControls={<SoundControls sound={sound} />}
     camera={camera} onCamera={setCamera} scene={<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
     panel={activePanel} panelContent={activePanel==='rook'?attempt:activePanel==='inspect'?inspection:activePanel==='things'?roomThings:activePanel==='journal'?journal:activePanel==='travel'?travel:menu}
     onRetry={handsFree.canRetry ? ()=>{voiceMode.current=true;void handsFree.retry();} : failedIdea ? ()=>retryIdea(true) : undefined} retryIn={handsFree.canRetry?handsFree.retryIn:ideaRetryIn}
@@ -720,7 +743,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     <div className={styles.layout}>
       <section className={styles.world} aria-label="Room and belongings">{introView}<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
         {result.length > 0 && !mobile && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{outcomeReceipt}</p><button onClick={voiceDetails}>Full details</button></div>}
-        {queue.state.items.length>0&&<div className={styles.queueStatus} aria-label="Queue status"><span>{queue.state.items.length} {queue.state.items.length===1?'idea':'ideas'} waiting · {queue.state.paused?`Paused: ${queue.state.paused}`:queueBlocked?`Paused: ${queueBlocked}`:busy?'Waiting for Tilly’s reply':playbackPending?'Waiting for the previous result to finish':'Ready to send'}</span><button onClick={()=>{setQueueExpanded(true);setActivePanel('rook');if(!mobile)panel.current?.scrollIntoView({block:'start'});}}>View queue</button><button disabled={!!queueBlocked||!!queue.state.editing} onClick={()=>queue.state.paused?queue.resume():queue.pause()}>{queue.state.paused?'Resume queue':'Pause queue'}</button></div>}
+        {queueStatus}
         {!mobile && <>{health}{inspection}{belongings}</>}
       </section>
       {!mobile && <section className={styles.decisions} aria-label="Your next attempt">{attempt}{travel}{journal}</section>}
