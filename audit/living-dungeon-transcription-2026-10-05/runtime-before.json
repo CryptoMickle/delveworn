@@ -1,0 +1,15 @@
+{
+  "queriedWindow": "4h",
+  "maximumEntries": 100,
+  "returnedEntries": 100,
+  "sampleOnly": true,
+  "httpStatusCounts": {
+    "502": 28,
+    "200": 72
+  },
+  "hasProviderDiagnosticLogs": false,
+  "latestObservedFailureUtc": "2026-10-05T13:38:41.409000+00:00",
+  "activeDeploymentAtInvestigation": "dpl_45WNYMBRnSR5KjLi2F4YwQ23AnSp",
+  "conclusion": "Exact screenshot message originates only from upstream non-OK response. Historical upstream status/body were discarded; these request logs cannot determine the provider rejection reason.",
+  "tools": "Connector log queries returned403; existing authorized CLI returnedrequestlogs. All-production-env pull was rejected by automaticreview; notretried."
+}

@@ -1,0 +1,100 @@
+✔ ordinary voice navigation is local; creative, compound and hypothetical requests keep the AI path (5.97725ms)
+✔ silence/noise stays local; onset retains first sound; two-second thinking pause is not sent (17.370542ms)
+✔ clicks are ignored; sustained barge-in is detected within 300ms; overlong speech is never partially executed (5.640916ms)
+✔ WAV has the accepted route signature and stays within the existing upload cap (29.723958ms)
+✔ additional echo matching rejects partial/reordered playback leaks without swallowing a different correction (0.350708ms)
+✔ 20 consecutive utterances keep one mic session; silence never uploads; hide closes and invalidates audio (57.095209ms)
+✔ speech onset aborts old STT before new words arrive; delayed text is rejected (3.895375ms)
+✔ stop during pending permission closes late stream and never says Listening (0.221ms)
+✔ without confirmed echo cancellation playback suppresses input and pauses; listening then resumes (3.761375ms)
+✔ known effects hold confirmed-AEC input before VAD and discard the held PCM (3.40175ms)
+✔ known output interrupts an unfinished VAD segment without uploading a command fragment (2.200583ms)
+✔ releasing the effect hold preserves Tilly's existing AEC barge-in path (3.488583ms)
+✔ playback leakage cannot become an action; a different interruption can (2.433791ms)
+✔ rate limits close mic, keep one recording, never auto-retry or ignore retry delay (3.643917ms)
+✔ explicit retry reuses recording once and never silently reopens microphone (2.024958ms)
+✔ lost microphone releases resources and rejects outstanding upload (0.576542ms)
+✔ interrupt discards pending transcription and partial speech while the same mic remains ready (6.495042ms)
+✔ interrupt rejects a delayed kept-recording retry without reopening the mic (4.91275ms)
+✔ no_speech keeps the same capture ready and sends nothing until the next utterance (10.241542ms)
+✔ no_speech on a kept-recording retry stays off and never reopens the microphone (5.944542ms)
+✔ malformed or unclassified transcription replies still end the microphone session (5.135458ms)
+✔ microphone denial ends without sending anything; only explicit retry acquires another capture (3.068ms)
+✔ capture-stage audio restriction is not reported as denied microphone permission (0.196ms)
+✔ 44100Hz worklet-sized samples become a complete WAV and identical server multipart file (41.060666ms)
+✔ 44100Hz maximum supported utterance remains complete and under the upload cap (104.261042ms)
+✔ 48000Hz worklet-sized samples become a complete WAV and identical server multipart file (12.687417ms)
+✔ 48000Hz maximum supported utterance remains complete and under the upload cap (98.026083ms)
+✔ 96000Hz worklet-sized samples become a complete WAV and identical server multipart file (21.625875ms)
+✔ 96000Hz maximum supported utterance remains complete and under the upload cap (178.46225ms)
+✔ positive and negative out-of-range microphone samples clamp to valid PCM16 without wrapping (0.231209ms)
+Living Dungeon transcription {
+  event: 'transcription_provider_error',
+  status: 401,
+  category: 'access',
+  format: 'wav',
+  audioBytes: 96,
+  providerCode: 'other',
+  providerParameter: 'other'
+}
+Living Dungeon transcription {
+  event: 'transcription_provider_error',
+  status: 200,
+  category: 'response',
+  format: 'wav',
+  audioBytes: 96,
+  providerCode: 'other',
+  providerParameter: 'other'
+}
+✔ dictation forwards bounded audio with server credentials and returns only editable text (19.564209ms)
+✔ cross-origin, disabled, unsupported, oversized and invalid recordings never call OpenAI (3.5275ms)
+✔ Safari MP4 and WebM recordings preserve the correct upload filename and type (1.045375ms)
+✔ provider limits and errors expose no credentials or raw provider response (5.296959ms)
+Living Dungeon transcription {
+  event: 'transcription_provider_error',
+  status: 200,
+  category: 'timeout',
+  format: 'wav',
+  audioBytes: 96,
+  providerCode: 'other',
+  providerParameter: 'other'
+}
+✔ stalled upload and stalled provider body both stop within their time budget (25.056041ms)
+✔ minute throttling and shared capacity have different recovery messages (0.650875ms)
+✔ only a valid blank transcript returns the recoverable no_speech code (1.825209ms)
+✔ upstream 401/invalid_api_key has safe actionable transcription recovery (0.739041ms)
+✔ upstream 403/unknown has safe actionable transcription recovery (0.55825ms)
+✔ upstream 404/model_not_found has safe actionable transcription recovery (0.322625ms)
+✔ upstream 400/model has safe actionable transcription recovery (0.334ms)
+✔ upstream 400/response_format has safe actionable transcription recovery (0.265041ms)
+✔ upstream 400/file has safe actionable transcription recovery (0.412667ms)
+✔ upstream 400/invalid_request_error has safe actionable transcription recovery (0.28725ms)
+✔ upstream 400/audio_decode_error has safe actionable transcription recovery (0.336666ms)
+✔ upstream 400/unsupported_format has safe actionable transcription recovery (0.258875ms)
+✔ upstream 400/unsupported_format has safe actionable transcription recovery (0.437166ms)
+✔ upstream 422/unsupported_format has safe actionable transcription recovery (0.236833ms)
+✔ upstream 400/private-custom-error has safe actionable transcription recovery (0.349916ms)
+✔ upstream 429/insufficient_quota has safe actionable transcription recovery (0.235291ms)
+✔ upstream 429/project_spend_limit_exceeded has safe actionable transcription recovery (0.288458ms)
+✔ upstream 429/rate_limit_exceeded has safe actionable transcription recovery (0.293209ms)
+✔ upstream 503/server_is_overloaded has safe actionable transcription recovery (0.196334ms)
+✔ upstream 500/invalid_audio has safe actionable transcription recovery (0.321959ms)
+✔ provider retry delays are bounded, explicit and never cause automatic resending (1.955416ms)
+✔ malformed and oversized provider errors close their streams and expose no untrusted body (1.025083ms)
+✔ a stalled provider error is cancelled within the same deadline and cannot leak or resend (22.704667ms)
+✔ cancelling while reading a provider error closes it and rejects its late completion (3.895708ms)
+✔ default operational logging and a failing diagnostic hook never expose upstream content (0.865666ms)
+✔ pitch and synthesis rate together match the selected nominal tempo (0.517416ms)
+✔ PCM handles arbitrary byte boundaries without changing voiced samples (10.275334ms)
+✔ long pauses shorten to 180ms and short pauses to 80ms, regardless of network chunking (5.246125ms)
+✔ clarifications ask for missing details without a turn-cost confirmation (1.180083ms)
+✔ outcomes are spoken naturally and never conceal a lost journey (0.768833ms)
+✔ a blocked action explains the obstacle rather than claiming success (4.6535ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 65
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 595.3235

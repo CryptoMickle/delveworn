@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "a5dd755",
+  "unitTests": {
+    "passed": 65,
+    "failed": 0
+  },
+  "localBrowserFinal": {
+    "passed": 14,
+    "failed": 0,
+    "projects": [
+      "desktop-chromium",
+      "small-iphone-webkit"
+    ]
+  },
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "productionBuild": "PASS",
+  "localVisualReview": "PASS",
+  "paidProviderCalls": 0,
+  "oldPaidBudgetKnown": false,
+  "physicalMicrophone": "NOT PERFORMED",
+  "originalProviderReason": "UNKNOWN; historical response discarded",
+  "fixed": "Provider diagnostics, distinct recovery messages, bounded error response reading, explicit retry cooldown consistency",
+  "rootCauseResolved": false,
+  "publicBrowser": {
+    "passed": 14,
+    "failed": 0,
+    "overlapsLocal": true
+  },
+  "publicVisualReview": "PASS",
+  "productionDeploymentId": "dpl_C86uYCSoWoXhbDXuvHAofE7dxMav",
+  "productionUrl": "https://delveworn-eleyxxsm0-crypto-mickle.vercel.app",
+  "publicDomain": "https://delveworn.app",
+  "postPublishHumanTranscriptionRequestsObserved": 0,
+  "nextRequiredEvidence": "A fresh human recording after refresh; then inspect provider diagnostics",
+  "automation": "PAUSED unchanged"
+}

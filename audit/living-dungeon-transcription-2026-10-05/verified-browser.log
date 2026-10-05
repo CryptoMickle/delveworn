@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:29468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:424:7 › transcription transcription_access is readable and never retries or changes the world automatically (2.3s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:424:7 › transcription invalid_recording is readable and never retries or changes the world automatically (1.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-voice-recovery.spec.ts:100:5 › denied voice input stays compact and offers reachable help while historical saves stay discoverable (4.5s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice-recovery.spec.ts:135:5 › a fresh retry clears denial only after microphone permission is granted and delivers live listening (1.4s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:300:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture (5.1s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:346:5 › closing a failed voice input discards its recording and stale error (1.9s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-voice.spec.ts:369:5 › provider cooldown longer than a minute keeps the recording and prevents early manual retry (1.7s)
+(node:29554) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:424:7 › transcription transcription_access is readable and never retries or changes the world automatically (3.1s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:424:7 › transcription invalid_recording is readable and never retries or changes the world automatically (2.1s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-voice-recovery.spec.ts:100:5 › denied voice input stays compact and offers reachable help while historical saves stay discoverable (2.2s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-voice-recovery.spec.ts:135:5 › a fresh retry clears denial only after microphone permission is granted and delivers live listening (1.6s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:300:5 › a throttled follow-up keeps the recording, separates the previous outcome and retries without another microphone capture (5.5s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:346:5 › closing a failed voice input discards its recording and stale error (2.0s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-voice.spec.ts:369:5 › provider cooldown longer than a minute keeps the recording and prevents early manual retry (2.1s)
+
+  14 passed (39.1s)
