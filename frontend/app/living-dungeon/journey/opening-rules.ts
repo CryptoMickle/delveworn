@@ -1,3 +1,4 @@
+import { isNpcUnshackle } from "./npc-unshackle";
 import {finishEchoReserveRequest} from './echo-reserve';
 /** The opt-in opening rules advance once per completed player request.
  * Saved journals, rather than clocks or dialogue claims, are the authority. */
@@ -87,6 +88,7 @@ function hostile(w: World, e: Effect, id: Person, proposal: Proposal) {
 function cooperation(before: World, after: World, segments: ReturnType<typeof leaves>, id: Person) {
   return id === 'gary' && !before.garyPermission && after.garyPermission
     || segments.some(s => s.result.success && s.proposal.effects.some(e => e.target === id && (e.kind === 'agreement' || e.kind === 'promise' || e.kind === 'tag' && e.tag === 'friendly' && e.enabled)
+      || id === 'gary' && isNpcUnshackle(e) && e.name === id
       || e.kind === 'move' && e.place === id && local(s.before,e.target)?.kind === 'object'));
 }
 /** Called only at the outer request boundary, including pure validation previews.

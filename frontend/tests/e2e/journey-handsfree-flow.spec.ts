@@ -5,11 +5,12 @@ import { INTRODUCTION_KEY } from "../../app/living-dungeon/journey/introduction"
 import { append } from "../fixtures/journey-memory";
 import { effect, proposal, loan, rescue } from "../fixtures/journey";
 
-type VoiceHarness = { emit(ms: number, volume?: number): void; microphoneStarts: number; microphoneStops: number; audioStarts: number; audioStops: number; speechRequests: number; clicks: number; captureRate: number };
+type VoiceHarness = { emit(ms: number, volume?: number): void; microphoneStarts: number; microphoneStops: number; audioStarts: number; audioStops: number; effectStarts: number; injectEffectPCM: boolean; injectedEffectPCM: boolean; speechRequests: number; clicks: number; captureRate: number };
 const saved = (page: Page) => page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY);
 const world = async (page: Page) => restoreSave(JSON.parse((await saved(page))!))!;
-const metrics = (page: Page) => page.evaluate(() => { const v = (window as unknown as { handsFreeTest: VoiceHarness }).handsFreeTest; return { microphoneStarts: v.microphoneStarts, microphoneStops: v.microphoneStops, audioStarts: v.audioStarts, audioStops: v.audioStops, speechRequests: v.speechRequests, clicks: v.clicks }; });
+const metrics = (page: Page) => page.evaluate(() => { const v = (window as unknown as { handsFreeTest: VoiceHarness }).handsFreeTest; return { microphoneStarts: v.microphoneStarts, microphoneStops: v.microphoneStops, audioStarts: v.audioStarts, audioStops: v.audioStops, effectStarts: v.effectStarts, injectedEffectPCM: v.injectedEffectPCM, speechRequests: v.speechRequests, clicks: v.clicks }; });
 const emit = (page: Page, ms: number, volume = 0) => page.evaluate(({ms, volume}) => (window as unknown as { handsFreeTest: VoiceHarness }).handsFreeTest.emit(ms, volume), { ms, volume });
+const listening = (page: Page) => expect(page.getByRole('button', {name:'End voice mode',exact:true})).toHaveAttribute('data-voice-state', 'Listening');
 
 async function install(page: Page) {
   const initial = newLivingSave(); append(initial, loan); append(initial, rescue);
@@ -18,7 +19,7 @@ async function install(page: Page) {
     for (const key of preserve) localStorage.setItem(key, `preserved:${key}`);
     localStorage.setItem(introKey, 'seen'); localStorage.setItem('delveworn-room-view-v1', 'room');
     crypto.getRandomValues = ((array: Uint32Array) => { array.fill(0); return array; }) as typeof crypto.getRandomValues;
-    const state: VoiceHarness = { emit() {}, microphoneStarts: 0, microphoneStops: 0, audioStarts: 0, audioStops: 0, speechRequests: 0, clicks: 0, captureRate: 48000 };
+    const state: VoiceHarness = { emit() {}, microphoneStarts: 0, microphoneStops: 0, audioStarts: 0, audioStops: 0, effectStarts: 0, injectEffectPCM: false, injectedEffectPCM: false, speechRequests: 0, clicks: 0, captureRate: 48000 };
     Object.assign(window, { handsFreeTest: state }); document.addEventListener('click', () => state.clicks++);
     let input: ((event: {data: Float32Array}) => void) | null = null;
     const track = { stop() { state.microphoneStops++; }, addEventListener() {}, getSettings() { return { echoCancellation: true }; } };
@@ -37,7 +38,21 @@ async function install(page: Page) {
     };
     setInterval(() => state.emit(100), 100); // Realistic live silent frames keep the device watchdog meaningful.
     const nativeStart = AudioBufferSourceNode.prototype.start, nativeStop = AudioBufferSourceNode.prototype.stop;
-    AudioBufferSourceNode.prototype.start = function(...args) { if ((this.buffer?.length ?? 0) > 1) state.audioStarts++; return nativeStart.apply(this,args); };
+    AudioBufferSourceNode.prototype.start = function(...args) {
+      if ((this.buffer?.length ?? 0) > 1) state.audioStarts++;
+      const effect = !this.loop && !!this.buffer && this.buffer.length > 1 && this.buffer.duration < 2;
+      const result = nativeStart.apply(this,args);
+      if (effect) {
+        state.effectStarts++;
+        if (state.injectEffectPCM) {
+          state.injectEffectPCM = false;
+          // The native source is already scheduled. Deliver loud synthetic mic
+          // input in the same event turn, before any React pause label updates.
+          queueMicrotask(() => { state.emit(400, .9); state.emit(2400); state.injectedEffectPCM = true; });
+        }
+      }
+      return result;
+    };
     AudioBufferSourceNode.prototype.stop = function(...args) { state.audioStops++; return nativeStop.apply(this,args); };
     const originalFetch = window.fetch.bind(window);
     window.fetch = async (url, init) => {
@@ -52,7 +67,7 @@ async function install(page: Page) {
   await page.goto('/living-dungeon/learn');
   await expect(page.locator('[data-room-mode="immersive"]')).toBeVisible();
   await page.getByRole('button', {name:'Start voice play',exact:true}).click();
-  await expect(page.getByRole('button', {name:'End voice mode',exact:true})).toContainText('Listening');
+  await listening(page);
   return initial;
 }
 async function reply(route: Route, next: Proposal) {
@@ -67,7 +82,9 @@ function speechInput(page: Page) {
     await route.fulfill({ json: {text} });
   });
   return { sent, async say(text: string) {
-    await ready; texts.push(text); await emit(page, 400, .08); await emit(page, 2400);
+    // Normal requests follow the displayed listening state. Deliberate Tilly
+    // interruption tests below still inject PCM directly while output plays.
+    await ready; await listening(page); texts.push(text); await emit(page, 400, .08); await emit(page, 2400);
     await expect(page.getByLabel('What matters now')).toContainText(`Heard: “${text}”`);
   }, queue(text: string) { texts.push(text); } };
 }
@@ -101,6 +118,28 @@ test('twenty synthetic utterances across two rooms need no further clicks and pr
   expect(input.sent).toHaveLength(20); expect(requests).toHaveLength(3);
   expect((await metrics(page)).clicks).toBe(1); expect((await metrics(page)).microphoneStarts).toBe(1); expect((await metrics(page)).microphoneStops).toBe(1);
   await preserved(page);
+});
+
+test('a real action cue holds synthetic mic input before React updates, then the same mic accepts fresh speech', async ({page}) => {
+  const input = speechInput(page); let plans = 0;
+  await page.route('**/api/living-dungeon/journey', async route => {
+    plans++;
+    await reply(route, proposal([effect({kind:'sound',target:'bell'})], {risk:'uncertain'}));
+  });
+  await install(page);
+  await page.evaluate(() => { (window as unknown as {handsFreeTest:VoiceHarness}).handsFreeTest.injectEffectPCM = true; });
+  await input.say('Ring the bell');
+  await expect.poll(async () => (await metrics(page)).injectedEffectPCM).toBe(true);
+  await expect(page.getByLabel('What matters now')).toContainText('Listening resumes after playback.');
+  expect(input.sent).toEqual(['Ring the bell']);
+  expect((await metrics(page)).effectStarts).toBeGreaterThan(0);
+  await listening(page);
+  expect(input.sent, 'held loud PCM never turns into a delayed transcription').toEqual(['Ring the bell']);
+  await input.say('Look at Gary');
+  expect(input.sent).toEqual(['Ring the bell','Look at Gary']);
+  expect(plans).toBe(1);
+  expect((await metrics(page)).microphoneStarts).toBe(1); expect((await metrics(page)).microphoneStops).toBe(0);
+  await input.say('End voice mode'); await preserved(page);
 });
 
 test('a spoken change of mind cancels pending planning before transcript and refuses its delayed result', async ({page}) => {
@@ -160,7 +199,7 @@ test('the real shipped AudioWorklet captures local PCM without feeding sound to 
   await page.evaluate(()=>{
     const result={frames:0,inputPeak:0,outputPeak:0,closed:false,error:''};Object.assign(window,{workletProof:result});
     document.addEventListener('click',function start(event){
-      if(!(event.target instanceof HTMLElement)||event.target.textContent!=='Fullscreen')return;
+      if(!(event.target instanceof Element)||event.target.closest('button')?.getAttribute('aria-label')!=='Help and options')return;
       document.removeEventListener('click',start);
       const context=new AudioContext({latencyHint:'interactive'});
       void(async()=>{
@@ -176,7 +215,7 @@ test('the real shipped AudioWorklet captures local PCM without feeding sound to 
       })().catch(error=>{result.error=String(error);result.closed=true;void context.close();});
     });
   });
-  await page.getByRole('button',{name:'Fullscreen',exact:true}).click();
+  await page.getByRole('button',{name:'Help and options',exact:true}).click();
   await expect.poll(()=>page.evaluate(()=>(window as unknown as {workletProof:{closed:boolean}}).workletProof.closed)).toBe(true);
   const proof=await page.evaluate(()=>(window as unknown as {workletProof:{frames:number;inputPeak:number;outputPeak:number;error:string}}).workletProof);
   expect(proof.error).toBe('');expect(proof.frames).toBeGreaterThanOrEqual(3);expect(proof.inputPeak).toBeGreaterThan(.05);expect(proof.outputPeak).toBe(0);
@@ -205,6 +244,7 @@ test('camera zoom keeps walk retargeting and spoken Stop at the visible feet', a
     if (motion) { motion.pause(); motion.currentTime = Number(motion.effect!.getTiming().duration)*.35; }
   }));
   const before = await feet();
+  const beforeWalkingEffects = (await metrics(page)).effectStarts;
   await floor.focus(); await page.keyboard.press('ArrowRight');
   await expect(player).toHaveAttribute('data-walking','true');
   const first = await player.evaluate(el => (el.getAnimations()[0].effect as KeyframeEffect).getKeyframes()[0]);
@@ -217,6 +257,7 @@ test('camera zoom keeps walk retargeting and spoken Stop at the visible feet', a
   expect(parseFloat(String(redirected.top))).toBeCloseTo(paused.top,1);
   expect(parseFloat(String(redirected.width))).toBeCloseTo(paused.width,1);
   const stopped = await feet();
+  expect((await metrics(page)).effectStarts, 'handsfree walking omits repeating footfalls so Stop remains available').toBe(beforeWalkingEffects);
   input.queue('Stop there'); await emit(page,180,.08);
   await expect(player).not.toHaveAttribute('data-walking','true');
   const checkpoint = (await world(page)).navigation!.point;

@@ -173,3 +173,9 @@
  .roomMode .stage :global([class*=sceneSpeech]),.roomMode .stage :global([class*=momentLabel]){font-size:1em;max-width:min(420px,55%)}
  .roomMode[data-panel-open=true] .stage :global([data-room-information]),.roomMode:has(>.introduction) .stage :global([data-room-information]),.roomMode[data-panel-open=true] .readout,.roomMode:has(>.introduction) .readout{visibility:hidden}
 }
+
+.soundOptions{width:100%;font-size:inherit}.soundOptions>summary{cursor:pointer;padding:10px;min-height:44px;color:#e5e8cf}
+
+@media(min-width:1024px) and (min-height:600px){.roomMode .stage :global([data-arrival-speaker]){font-size:.85em}}
+
+@media(max-width:1023px) and (orientation:portrait){.soundOptions{display:none}}

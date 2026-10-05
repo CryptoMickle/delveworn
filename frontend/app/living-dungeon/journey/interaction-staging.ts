@@ -318,6 +318,9 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       for (const e of proposal.effects.filter(e=>isConstruction(e))) for (const id of e.materials) if(find(id) && !["player","milo"].includes(find(id)!.place)) approach("player",id,"object");
       const forge = proposal.effects.find(e=>isForging(e) && e.name.trim()===beat.item?.name);
       approach("player",forge?.target ?? BENCH_POSITION,"object");
+    } else if (beat.kind==="strike") {
+      approach(beat.source ?? "player",beat.target,"contact");
+      beat.from=point(beat.source ?? "player");
     } else if (beat.kind==="damage") {
       const attacker=beat.target==="player" ? proposal.effects.find(e=>["strike","disarm"].includes(e.kind))?.target ?? roomDefinition(frame.room).watcher : "player";
       if (attacker && beat.target!=="player") approach("player",beat.target,"contact");

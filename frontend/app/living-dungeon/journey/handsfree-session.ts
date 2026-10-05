@@ -9,7 +9,7 @@ type Callbacks = {
   onSpeechStart(): void;
   onEnd(reason: HandsFreeEndReason): void;
   onChange(snapshot: HandsFreeSnapshot): void;
-  output(): { active: boolean; text?: string };
+  output(): { active: boolean; text?: string; hold?: boolean };
 };
 type ActiveSession = { generation: number; capture?: VoiceCapture; activity?: VoiceActivity; abort?: AbortController; utterance: number; echoText: string; echoGuard: boolean; lastOutputAt: number; lastOutputText: string; lastFrame: number; watchdog?: ReturnType<typeof setInterval> };
 
@@ -89,7 +89,7 @@ export class HandsFreeSession {
     session.lastFrame = Date.now();
     const output = this.callbacks.output();
     if (output.active) { session.lastOutputAt = Date.now(); session.lastOutputText = output.text ?? ""; }
-    if (output.active && !session.capture.echoCancellation) {
+    if (output.hold || output.active && !session.capture.echoCancellation) {
       session.activity.reset(); this.change({ status: "paused" }); return;
     }
     if (this.snapshot.status === "permission" || this.snapshot.status === "paused") this.change({ status: "listening" });

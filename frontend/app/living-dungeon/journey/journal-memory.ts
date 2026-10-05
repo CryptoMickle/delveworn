@@ -12,6 +12,7 @@ import { aiContext, here, PROMISES, restoreSave, type Proposal, type ReplayObser
 import { recordAttempt, interruptedAttemptLines, ATTEMPT_MEMORY_INSTRUCTIONS, type AttemptRecord } from "./attempt-memory";
 import { vitality } from "./combat";
 import { roomDefinition } from "./rooms";
+import { isNpcUnshackle } from "./npc-unshackle";
 import { currentRules, looseMaterial } from "./world-rules";
 import { CONTACT_GESTURES } from "./physical-contact";
 
@@ -87,6 +88,11 @@ function recordStep(memory: JourneyMemory, index: number, step: number, before: 
       const was = prior.tags.includes(tag), is = now.tags.includes(tag);
       if (was === is) continue;
       if (prior.id === "milo" && tag === "bound" && !is) {
+        const service = result.success ? p.effects.find(isNpcUnshackle) : undefined;
+        if (service) {
+          add("rescue", ["gary", "milo", "key"], "Gary freed Milo Wrongturn by unlocking his chain with the Iron key. Gary kept his key.", true, "rescue:milo", "gary");
+          continue;
+        }
         const release = !!detachedRestraint || direct && p.effects.some(e=>e.kind==="unshackle"||e.kind==="tag"&&e.tag==="bound"&&!e.enabled);
         const method = detachedRestraint ? {text:`by untying ${name(before,detachedRestraint.material)}`,subjects:[detachedRestraint.material]} : release ? rescueMethod(before,p) : null;
         add("rescue",["player","milo",...(method?.subjects??[])],release ? `You freed Milo Wrongturn ${method!.text}.` : "Milo Wrongturn became free when his restraints were released.",true,"rescue:milo",release?"player":"world");

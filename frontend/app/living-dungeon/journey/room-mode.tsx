@@ -8,10 +8,10 @@ import { ROOK_PORTRAIT } from '../mind/art';
 import type { MobilePanel } from './mobile-sheet';
 import styles from './room-mode.module.css';
 const titles: Record<MobilePanel, string> = { rook: 'Your idea', inspect: 'Look closer', things: 'People & things', journal: 'Your journal', travel: 'Your journey', menu: 'Help & options' };
-export function RoomMode({ camera, onCamera, scene, children, panel, panelContent, onPanel, onLeave, onVoice, onStopVoice, onInterrupt, onRetry, retryIn, voiceActive, voiceState, voiceError, heard, caption, outcome, notice, health, warning, introduction, goal, routes, actionActive }: {
+export function RoomMode({ camera, onCamera, scene, children, panel, panelContent, onPanel, onLeave, onVoice, onStopVoice, onInterrupt, onRetry, retryIn, voiceActive, voiceState, voiceError, heard, caption, outcome, notice, health, warning, introduction, goal, routes, actionActive, soundControls }: {
   camera:{zoom:number;x:number;y:number};onCamera:(value:{zoom:number;x:number;y:number})=>void;scene: ReactNode; children?: ReactNode; panel: MobilePanel | null; panelContent: ReactNode; onPanel: (panel: MobilePanel | null) => void; onLeave: () => void;
   onVoice: () => void; onStopVoice: () => void; onInterrupt: () => void; onRetry?: () => void; retryIn: number; voiceActive: boolean; voiceState: string; voiceError: string; heard: string; caption: string; outcome: string; notice: string;
-  health: string; warning: string; introduction: ReactNode; goal: string; routes: string[]; actionActive: boolean;
+  health: string; warning: string; introduction: ReactNode; soundControls?: ReactNode; goal: string; routes: string[]; actionActive: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null), details = useRef<HTMLDivElement>(null), toolbar = useRef<HTMLElement>(null), controls = useRef<HTMLDivElement>(null);
   const fullscreenHelp = useRef<HTMLDialogElement>(null), fullscreenTrigger = useRef<HTMLButtonElement>(null);
@@ -128,7 +128,7 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
       <div ref={viewTools} id={viewToolsId} className={styles.viewTools} data-open={viewToolsOpen} role="group" aria-label="Room display options">
         {(!standalone || nativeFullscreen) && <button ref={fullscreenTrigger} onClick={fullscreen} disabled={fullscreenPending}>{nativeFullscreen ? 'Exit fullscreen' : 'Fullscreen'}</button>}
         <button onClick={leaveRoomView}>Page view</button>
-        <label className={styles.interfaceSize}>Interface size<select value={interfaceSize} onChange={event => changeInterfaceSize(event.target.value)}><option value="standard">Standard</option><option value="large">Large</option></select></label>
+        {soundControls && <details className={styles.soundOptions}><summary>Sound settings</summary>{soundControls}</details>}<label className={styles.interfaceSize}>Interface size<select value={interfaceSize} onChange={event => changeInterfaceSize(event.target.value)}><option value="standard">Standard</option><option value="large">Large</option></select></label>
         <div className={styles.camera}>
           <button onClick={()=>onCamera({...camera,zoom:Math.min(2,camera.zoom+.25)})} aria-label="Zoom in">+</button>
           <button onClick={()=>onCamera({zoom:1,x:50,y:50})} aria-label="Show the whole room">Fit</button>

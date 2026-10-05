@@ -1,3 +1,4 @@
+import { applyNpcUnshackle, isNpcUnshackle, GARY_RELEASE_REFUSAL } from "./npc-unshackle";
 import { livingSequenceOrder, atomicSequence } from './execution-order';
 import { applySwordCustody, isSwordCustodyEffect, isSwordEscortEffect, finishSwordCustodyTurn, swordPassageConsent, swordCustodyContext, validateSwordEscortTravel, type SwordCustody } from "./sword-custody";
 import { seedCampaign, applyCampaignRead, finishCampaignRequest, campaignContext, type CampaignState } from './campaign-rules';
@@ -290,6 +291,12 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
       followPromises(next,tag,changes); afterLivingEffect(prior,next,tag,changes); afterDeepEffect(prior,next,tag,changes); afterHeartEffect(prior,next,tag,changes);
       continue;
     }
+    if (e.kind === "operate" && isNpcUnshackle(e)) {
+      const prior = clone(next);
+      applyNpcUnshackle(next, e, proposal, changes, approaches);
+      afterLivingEffect(prior, next, e, changes);
+      continue;
+    }
     if (e.kind === "operate") {
       const tag = operationTag(e);
       validateOperation(next, e, proposal);
@@ -460,6 +467,7 @@ export function chance(world: World, p: Proposal): number {
 function outcome(world: World, p: Proposal, success: boolean, requestedPlayer?: Point, prepared?: ReturnType<typeof applyEffects>) {
   const result: { world: World; changes: string[] } & PhysicalPhases = success ? prepared ?? applyEffects(world, p, requestedPlayer) : { world: clone(world), changes: [world.living ? "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain." : "The attempt fails. The dungeon becomes more suspicious. None of your proposed changes happen; time still passes."] };
   if (!success) {
+    if (p.effects.some(isNpcUnshackle)) result.changes.push(GARY_RELEASE_REFUSAL);
     prepareSwordUse(result.world,p,result.changes);
     if (contactRules(world) && !p.effects.some(e=>isGateToll(e)||isSwordCustodyEffect(e))) {
       result.approaches = []; if (materialRules(world)) result.preparations = [];
@@ -899,6 +907,7 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
     if(!(e.kind==="move" && t && openingTakeRisk(next,t,e.place) && openingTakeRisk(next,t,e.place)!=="safe") && !(currentRules(next) && physicalRisk(next,effects)!=="safe") && (i>0 || !p.agreements.length && p.garyDecision==="none")&&!effects.some(x=>["strike","disarm","throw","climb","trigger","promise"].includes(x.kind)) && (effects.every(x=>x.kind==="say")||e.kind==="move"&&t?.kind==="object"&&(["player","milo","table","entry","gate"].includes(t.place)||(openingItemPermission(next,t) ?? next.things.find(n=>n.id===t.place)?.tags.includes("friendly"))||t.id==="key"&&next.garyPermission)||e.kind==="unshackle"&&e.materials[0]==="key"||e.kind==="tag"&&e.target==="milo"&&e.tag==="bound"&&!e.enabled||e.kind==="tag"&&e.target===roomDefinition(next.room).door&&e.tag==="open"&&e.enabled&&(!watcher(next)||swordPassageConsent(next,watcher(next)!.id)||(openingGateConsent(next,watcher(next)!) ?? watcher(next)!.tags.some(t=>["friendly","bound","distracted"].includes(t)))||next.room===0&&next.garyPermission)))risk="safe";
     const unit:Proposal={...p,risk,effects,agreements:i===0?p.agreements:[],garyDecision:i===0?p.garyDecision:"none"};
     if (units.length>1 && (e.kind === "sword" && !isSwordCustodyEffect(e) || isSwordEscortEffect(e) || e.kind === "help" && e.name === "alongside")) unit.risk="safe";
+    if (effects.some(isNpcUnshackle) && next.garyPermission) unit.risk="safe";
     if(sequencedOperation && e.kind==="operate") {
       // Earlier negotiation risk must not reroll cooperation already won.
       // Only new compound operations use this; old single exchanges replay unchanged.

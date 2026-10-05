@@ -4,6 +4,7 @@ import {aiContext, itemCondition, restoreSave, travelProposal, type World} from 
 import {chapterDescription, chapterItemLocation, chapterRoomStory} from '../app/living-dungeon/journey/chapter-description';
 import {currentGoal} from '../app/living-dungeon/journey/presentation';
 import {npcMotive} from '../app/living-dungeon/journey/npc-motives';
+import {restraintDescription} from '../app/living-dungeon/journey/restraint-description';
 import {heartSave} from './fixtures/heart-journey';
 import {expandedSave, expandedStep} from './fixtures/expanded-journey';
 import {effect as e, proposal as p, open} from './fixtures/journey';
@@ -20,6 +21,7 @@ function unchangedProjection(w:World) {
 test('returning to the Pens remembers freed Thud and the harness actually fitted at the Lift',()=>{
  let save=heartSave(8);save=expandedStep(save,travelProposal(restoreSave(save)!,7));
  const w=restoreSave(save)!;
+ assert.equal(restraintDescription(w,w.things.find(t=>t.id==='thud')!),description(w,'thud'),'inspection and spoken description preserve current harness and departure facts');
  for(const text of [description(w,'thud'),currentGoal(w),chapterRoomStory(w)!]){
   assert.match(text,/Thud is free|He is free/);
   assert.match(text,/fitted to Working lift winch in The Old Lift/);
@@ -38,6 +40,7 @@ test('reused or destroyed harness does not crash Thud’s inspection or the AI p
  w.things=w.things.filter(t=>t.id!=='pens-harness');
  w.attachments=w.attachments.filter(a=>a.material!=='pens-harness');
  assert.match(description(w,'thud'),/no longer available as a separate item/);
+ assert.equal(restraintDescription(w,w.things.find(t=>t.id==='thud')!),description(w,'thud'));
  assert.doesNotThrow(()=>npcMotive(w,'thud'));unchangedProjection(w);
 });
 

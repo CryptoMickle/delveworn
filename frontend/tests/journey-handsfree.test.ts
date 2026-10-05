@@ -45,7 +45,7 @@ test("additional echo matching rejects partial/reordered playback leaks without 
 });
 
 function harness(options: { echo?: boolean; fetcher?: typeof fetch; capture?: VoiceCaptureFactory } = {}) {
-  const state = { receive: (_pcm: Float32Array) => { void _pcm; }, lost: () => {}, closed: 0, starts: 0, texts: [] as string[], ended: [] as HandsFreeEndReason[], snapshots: [] as HandsFreeSnapshot[], requests: [] as RequestInit[], output: { active: false, text: "" } };
+  const state = { receive: (_pcm: Float32Array) => { void _pcm; }, lost: () => {}, closed: 0, starts: 0, texts: [] as string[], ended: [] as HandsFreeEndReason[], snapshots: [] as HandsFreeSnapshot[], requests: [] as RequestInit[], output: { active: false, text: "" } as { active: boolean; text: string; hold?: boolean } };
   const capture: VoiceCaptureFactory = options.capture ?? (async (receive, lost) => { state.receive = receive; state.lost = lost; return { sampleRate: 1000, echoCancellation: options.echo !== false, close() { state.closed++; } }; });
   const fetcher = options.fetcher ?? (async (_url, init) => { state.requests.push(init!); return Response.json({ text: "Look at Gary" }); });
   const session = new HandsFreeSession({ onText(text) { state.texts.push(text); }, onSpeechStart() { state.starts++; }, onEnd(reason) { state.ended.push(reason); }, onChange(snapshot) { state.snapshots.push(snapshot); }, output: () => state.output }, capture, fetcher);
@@ -86,6 +86,52 @@ test("without confirmed echo cancellation playback suppresses input and pauses; 
   try {
     h.state.output = { active: true, text: "Attack Gary" }; h.phrase(); await settle(); assert.equal(h.state.requests.length, 0); assert.equal(h.state.starts, 0); assert.equal(h.state.snapshots.at(-1)?.status, "paused");
     h.state.output.active = false; h.feed(500); assert.equal(h.state.snapshots.at(-1)?.status, "listening"); h.phrase(); await settle(); assert.equal(h.state.texts.length, 1);
+  } finally { h.session.stop(); }
+});
+
+test("known effects hold confirmed-AEC input before VAD and discard the held PCM", async () => {
+  const h = harness({ echo: true }); await h.session.start();
+  try {
+    h.state.output = { active: false, text: "", hold: true };
+    h.feed(1200, .9); h.feed(2400); await settle();
+    assert.equal(h.state.snapshots.at(-1)?.status, "paused");
+    assert.equal(h.state.snapshots.at(-1)?.bargeIn, true, "AEC capability is preserved during the temporary hold");
+    assert.equal(h.state.requests.length, 0); assert.equal(h.state.starts, 0); assert.equal(h.state.closed, 0);
+    h.state.output.hold = false;
+    h.feed(80, .08); assert.equal(h.state.starts, 0, "held frames never seed the next onset");
+    h.feed(320, .08); h.feed(2400); await settle();
+    assert.equal(h.state.starts, 1); assert.equal(h.state.requests.length, 1);
+    assert.deepEqual(h.state.texts, ["Look at Gary"]); assert.equal(h.state.closed, 0);
+    const bytes = await (h.state.requests[0].body as Blob).arrayBuffer(), view = new DataView(bytes);
+    let peak = 0;
+    for (let offset = 44; offset < bytes.byteLength; offset += 2) peak = Math.max(peak, Math.abs(view.getInt16(offset, true) / 32768));
+    assert.ok(peak < .081, "the loud effect was never included in the uploaded utterance");
+  } finally { h.session.stop(); }
+});
+
+test("known output interrupts an unfinished VAD segment without uploading a command fragment", async () => {
+  const h = harness(); await h.session.start();
+  try {
+    h.feed(220, .08); assert.equal(h.state.starts, 1);
+    h.state.output.hold = true; h.feed(400, .9);
+    h.state.output.hold = false; h.feed(3000); await settle();
+    assert.equal(h.state.requests.length, 0, "pre-effect speech cannot become a delayed partial command");
+    assert.equal(h.state.snapshots.at(-1)?.status, "listening");
+    h.phrase(); await settle();
+    assert.equal(h.state.requests.length, 1); assert.equal(h.state.starts, 2); assert.equal(h.state.closed, 0);
+  } finally { h.session.stop(); }
+});
+
+test("releasing the effect hold preserves Tilly's existing AEC barge-in path", async () => {
+  const h = harness({ echo: true }); await h.session.start();
+  try {
+    h.state.output = { active: true, text: "Gary waits by the locked door", hold: true };
+    h.phrase(); await settle(); assert.equal(h.state.starts, 0); assert.equal(h.state.requests.length, 0);
+    h.state.output.hold = false;
+    h.feed(140, .08); assert.equal(h.state.starts, 0);
+    h.feed(20, .08); assert.equal(h.state.starts, 1, "voice can still be interrupted after the short effect");
+    h.feed(240, .08); h.feed(2400); await settle();
+    assert.equal(h.state.requests.length, 1); assert.deepEqual(h.state.texts, ["Look at Gary"]);
   } finally { h.session.stop(); }
 });
 

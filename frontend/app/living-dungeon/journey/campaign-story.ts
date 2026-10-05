@@ -1,6 +1,8 @@
+import { campaignArrival } from "./campaign-arrival";
 import { thudEscortDescription } from "./sword-custody";
 import type { Proposal, Resolution, World } from './engine';
 import type { JourneyMemory } from './journal-memory';
+import { isNpcUnshackle } from "./npc-unshackle";
 import { characterCapabilities, looseMaterial } from './world-rules';
 import { journeyLost, opponents, vitality } from './combat';
 import { liftReady, worksCrossing, worksPassable, worksPowered } from './deep-rules';
@@ -151,8 +153,8 @@ export function campaignEventText(id: string, before: World, after: World, propo
       const captive = thing(before, 'milo');
       if (!captive?.tags.includes('bound') || thing(after, 'milo')?.tags.includes('bound')) return null;
       if (!hasLockedChain(before, captive)) return speak('milo', 'My wrists are free. I would like to keep them that way.');
-      const release = proposal?.effects.find(e => e.target === 'milo' && (e.kind === 'unshackle' || e.kind === 'tag' && e.tag === 'bound' && !e.enabled));
-      const tool = release?.kind === 'unshackle' ? release.materials[0] : undefined;
+      const release = proposal?.effects.find(e => e.target === 'milo' && (isNpcUnshackle(e) || e.kind === 'unshackle' || e.kind === 'tag' && e.tag === 'bound' && !e.enabled));
+      const tool = release && (isNpcUnshackle(release) || release.kind === 'unshackle') ? release.materials[0] : undefined;
       const text = tool === 'key' ? 'A lock. A key. I was making that much more complicated.'
         : tool === 'equipped-sword' ? 'I thought swords were for making prisoners. That is a much better use.'
         : tool === 'planks' ? 'Wood against iron. I am glad you did not ask my opinion first.'
@@ -248,11 +250,11 @@ export function campaignEnding(w: World): CampaignEnding | null {
 
 export function campaignStoryContext(w: World) {
   if (!enabled(w)) return undefined;
-  return { situation: campaignRoomStory(w), suggestedGoal: campaignRoomGoal(w), playerGoal: openingSavedGoal(w), knownAccounts: w.campaign!.knowledge, guidance: campaignGuidance(w), ending: campaignEnding(w) };
+  return { ...(campaignArrival(w) ? { arrival: campaignArrival(w) } : {}), situation: campaignRoomStory(w), suggestedGoal: campaignRoomGoal(w), playerGoal: openingSavedGoal(w), knownAccounts: w.campaign!.knowledge, guidance: campaignGuidance(w), ending: campaignEnding(w) };
 }
 
 export const CAMPAIGN_STORY_INSTRUCTIONS = `
-This is the opt-in campaign. Use campaign knowledge as attributed accounts, not remote current knowledge. Milo's promise belongs to Milo; learning it never creates the player's debt or a required rescue. Do not reveal it before the campaign records its local source. The dated intake entry and its maintenance note establish only what their learned accounts say was recorded then; the note is not known until explicitly read. They never establish Thud’s current condition or guarantee that a proposed tool works now. Learning a routing plan does not open routes. Nobody absent, home or defeated speaks here. Respect original identities: Miss Morgue (Witness) and The Chairman Below (Echo).
+This is the opt-in campaign. When world.campaignStory.arrival is present, its exact speaker lines have introduced the scene: Milo offered an inspector bluff and Gary asked what the visitor is here to inspect. Interpret an immediate short reply such as "the locks" as an answer to Gary, not an unexplained new task. The player can reject the role ("I am not an inspector"), play along, or ignore it and attempt something physical. Never force an inspector role, credentials, password or opening script. These authored lines are scene context, not player words, consent, an accepted goal or a saved event; the latest actual conversation takes precedence over the arrival. Use campaign knowledge as attributed accounts, not remote current knowledge. Milo's promise belongs to Milo; learning it never creates the player's debt or a required rescue. Do not reveal it before the campaign records its local source. The dated intake entry and its maintenance note establish only what their learned accounts say was recorded then; the note is not known until explicitly read. They never establish Thud’s current condition or guarantee that a proposed tool works now. Learning a routing plan does not open routes. Nobody absent, home or defeated speaks here. Respect original identities: Miss Morgue (Witness) and The Chairman Below (Echo).
 When recounting established campaign history, keep each source separate: an NPC may paraphrase only what their recorded account establishes as firsthand, and must attribute details learned from a document to that document. Do not add temporal order, causal links or observed conditions that those accounts do not state, including implied earlier states; preserve such gaps as unknown instead of connecting them into new history.
 Keep unsolicited descriptions short and observable. Questions about a situation get observations; questions for ideas get possibilities; a request for exact steps may get a direct explanation. Never turn optional guidance into an action or an accepted promise. Player goals and corrections can guide suggestions without changing historical facts. A good shortcut may skip a scene, spare everyone or end the journey early. Do not add a new obstacle, fee or guilt to recover a skipped scene.
 The surface is a complete ending. The lift can get Thud home without the Heart. Opening emergency routes does not free restraints or teleport anyone. The governor affects its own machinery, not water power, the lift or cooling. Seal authority is physical and is not technically limited by the wording of a promise. Distinguish custody, ownership and accepted terms. No generic praise after each action and no extra response just to repeat a stored campaign reaction.

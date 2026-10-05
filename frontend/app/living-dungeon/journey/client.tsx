@@ -1,4 +1,8 @@
 "use client";
+import { SoundControls, useJourneySound } from "./use-journey-sound";
+import { campaignArrival } from "./campaign-arrival";
+import { CampaignArrivalView } from "./campaign-arrival-view";
+import { travelSelection } from "./travel-selection";
 import { swordCustodyDescription, swordCustodyItem, swordHeldByPlayer } from './sword-custody';
 import { equippedSwordAvailable } from './unshackle';
 import { rampDecision, type RampDecision } from './ramp-decision';
@@ -38,7 +42,7 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState, type KeyboardEven
 import Link from "next/link";
 import Image from "next/image";
 import { ROOK_PORTRAIT } from "../mind/art";
-import { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, turnLimit, roomConditions, upgradeLivingSave, newLivingSave, continueDeeperSave, continueHeartSave, walkingStep, checkpointCompanyWalk, type WalkMotion, here, departureProposal, echoKnowledge, itemCondition, PROMISES, relationship, binding, checkProposal, resolve, restoreSave, type Proposal, type Save } from "./engine";
+import { SAVE_KEY, GUIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, turnLimit, roomConditions, upgradeLivingSave, newLivingSave, continueDeeperSave, continueHeartSave, walkingStep, checkpointCompanyWalk, type WalkMotion, here, echoKnowledge, itemCondition, PROMISES, relationship, binding, checkProposal, resolve, restoreSave, type Proposal, type Save } from "./engine";
 import { combatProposal, combatStatus, journeyLost, opponents, subdued, vitality } from "./combat";
 import { committedOutcomeLines } from "./outcome-lines";
 import type { Reply } from "./ai.server";
@@ -125,6 +129,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
 
   const cancelConversationRef = useRef<() => void>(() => {});
   const voice = useTillyVoice();
+  const sound = useJourneySound();
+  const setRoomSoundMix = sound.setMix;
   const longer=deeper||heart;
   const saveKey = campaign ? CAMPAIGN_SAVE_KEY : opening ? OPENING_SAVE_KEY : heart ? HEART_SAVE_KEY : deeper ? DEEPER_SAVE_KEY : expanded ? EXPEDITION_SAVE_KEY : sidePractice ? SIDE_SAVE_KEY : learning ? GUIDE_SAVE_KEY : SAVE_KEY;
   const [continuation, setContinuation] = useState<{key:string;name:string}|null>(null);
@@ -169,7 +175,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     request.current.generation++; request.current.controller?.abort(); request.current.controller = null; setBusy(false); setMessage(message);
   }
   const externalSaveChanged=useEffectEvent(()=>{stop("Another tab changed this journey. Reload to continue with that room.");setReview(null);setConflict(true);});
-  const handsFree = useHandsFreeVoice({ onText: handleVoiceText, onSpeechStart: voiceInterrupt, onEnd: reason => { voiceMode.current=false; if (reason==='hidden'||reason==='error') voiceInterrupt(); }, outputActive: voice.active, outputText: spokenCaption });
+  const handsFree = useHandsFreeVoice({ onText: handleVoiceText, onSpeechStart: voiceInterrupt, onEnd: reason => { voiceMode.current=false; if (reason==='hidden'||reason==='error') voiceInterrupt(); }, outputActive: voice.active, outputText: spokenCaption, outputHeld: sound.isOutputActive });
   function edit(value: string) { queue.pause("You are changing your approach. Resume the queue when ready."); setFailedIdea(null); cancelConversationRef.current(); voiceMode.current = handsFree.interrupt(); voice.stop(); setSpokenCaption(""); if (busy) stop(""); setWords(value); setReview(null); setResult([]); setMessage(""); }
   const dictation = useDictation(text => {
     const combined = [words.trim(), text].filter(Boolean).join(" ");
@@ -259,7 +265,9 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }, [saveKey, sidePractice, expanded, deeper, heart, longer, opening, campaign]);
   const replay = useMemo(() => save ? readJourney(save) : null, [save]);
   const world = replay?.world ?? null;
-  const introduction = useIntroduction(Boolean(save), Boolean(save && !save.entries.length && !save.origin && !save.archive));
+  const [dismissedArrival, setDismissedArrival] = useState<string | null>(null);
+  const arrival = world && dismissedArrival !== world.runId ? campaignArrival(world) : null;
+  const introduction = useIntroduction(Boolean(save), Boolean(!campaign && save && !save.entries.length && !save.origin && !save.archive));
   const visibleThings = world ? [...here(world), ...[swordCustodyItem(world)].filter((t): t is NonNullable<typeof t> => !!t && (t.room === world.room || t.room === 'party'))] : [];
   const inspected = visibleThings.find(t => t.id === selected);
   const fetchable = !!(world && !world.won && !journeyLost(world) && inspected && inspected.id!=="equipped-sword" && canMiloFetch(world,inspected));
@@ -413,13 +421,14 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if (combined.length > 1000) { setExtraDictation(text); voice.stop(); voiceMode.current = false; setVoiceOpen(false); setActivePanel("rook"); setReview(null); setResult([]); return; }
     setWords(combined); void ask(combined, true);
   });
+  useEffect(() => { setRoomSoundMix({ voiceActive: voice.active, microphoneBusy: handsFree.status === "hearing" || dictation.active || conversationMic.active, voiceListening: handsFree.active }); }, [setRoomSoundMix, voice.active, handsFree.status, handsFree.active, dictation.active, conversationMic.active]);
   function announce(text: string) {
     const pages = readingPages(text); reading.current = { pages, page: 0 };
     setVoiceNotice(pages[0] ?? text); setSpokenCaption(pages[0] ?? text);
     if (voiceMode.current && pages.length) void voice.say(pages[0]);
   }
   function voiceInterrupt() {
-    voice.stop(); sceneControl.current?.stop();
+    sound.stopEffects(); voice.stop(); sceneControl.current?.stop();
     if (request.current.controller) {
       const interrupted = pendingIdea.current;
       stop('You interrupted the pending idea. Nothing from that request was carried out.');
@@ -464,7 +473,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       if (text) { setVoiceNotice(text); setSpokenCaption(text); void voice.say(text); }
       const panel = document.querySelector<HTMLElement>('[data-room-details]'); panel?.scrollBy({top:(command.kind === 'next' ? 1 : -1)*panel.clientHeight*.8}); return;
     }
-    if (command.kind === 'repeat') { const copy = introduction.step === null ? null : introductionCopy(INTRODUCTION_STEPS[introduction.step],true); announce(copy ? [copy.text,copy.control].filter(Boolean).join(' ') : reading.current.pages[reading.current.page] || spokenCaption || result.join(' ') || message || 'Look around, then tell me what you want to try.'); return; }
+    if (command.kind === 'repeat') { const copy = introduction.step === null ? null : introductionCopy(INTRODUCTION_STEPS[introduction.step],true); announce(copy ? [copy.text,copy.control].filter(Boolean).join(' ') : reading.current.pages[reading.current.page] || spokenCaption || result.join(' ') || message || (arrival ? arrival.lines.map(line => line.text).join(' ') + ' ' + arrival.hint : '') || 'Look around, then tell me what you want to try.'); return; }
     if (command.kind === 'inventory') { setActivePanel('things'); if (world) announce(visibleThings.filter(t=>t.kind==='object'&&t.place==='player').map(t=>`${characterName(t)}. ${itemCondition(world,t) ?? ''}`).join(' ') || 'Your satchel is empty.'); return; }
     if (command.kind === 'journal') { setActivePanel('journal'); if (world) announce([...world.agreements.filter(a=>a.status==='active').map(a=>PROMISES[a.condition]), ...(world.living?.debts.filter(d=>d.status==='active').map(d=>d.text) ?? [])].join('. ') || 'No active promises. Your full journal is here.'); return; }
     if (command.kind === 'details') { setShowLastOutcome(true); setActivePanel('rook'); announce(result.join(' ') || review?.proposal.reason || message || 'There is no earlier result to read yet.'); return; }
@@ -500,7 +509,9 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }, []);
   function prepareTravel(destination: number) {
     if (!world || !save || conflict) return;
-    prepareManualAction(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); act({ proposal: departureProposal(world, destination), snapshot: binding(save) });
+    const chosen = travelSelection(world, destination);
+    if (!chosen.ok) { setMessage(chosen.reason); setActivePanel("travel"); return; }
+    prepareManualAction(); setActivePanel("rook"); stop(""); setResult([]); setMessage(""); act({ proposal: chosen.proposal, snapshot: binding(save) });
   }
   function walk(target: Point, from?: Point, miloFrom?: Point): WalkMotion | null {
     const latest = current.current;
@@ -628,7 +639,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
           {message && <p role="status" className={styles.notice}>{message}</p>}
 
         </div></>;
-  const travel = <>{canReturnFromSurface(world)&&<section><p>This ending is saved. You can return with your belongings and earlier choices.</p><button disabled={conflict||Boolean(storageNotice)} onClick={returnToDungeon}>Return to {room.name}</button></section>}{longer&&!opening&&continuation&&!save?.origin&&!save?.entries.length&&!conflict&&<button onClick={continueExisting}>{heart?"Continue from the Old Lift":"Continue from Echo"}</button>}{!world.won && !journeyLost(world) && <section className={styles.travel} aria-label="Travel between rooms">
+  const travel = <>{message && <p role="status" className={styles.notice}>{message}</p>}{canReturnFromSurface(world)&&<section><p>This ending is saved. You can return with your belongings and earlier choices.</p><button disabled={conflict||Boolean(storageNotice)} onClick={returnToDungeon}>Return to {room.name}</button></section>}{longer&&!opening&&continuation&&!save?.origin&&!save?.entries.length&&!conflict&&<button onClick={continueExisting}>{heart?"Continue from the Old Lift":"Continue from Echo"}</button>}{!world.won && !journeyLost(world) && <section className={styles.travel} aria-label="Travel between rooms">
     {!mobile && <p className={styles.eyebrow}>{world.room===5?"OPTIONAL DETOUR · RETURN THE WAY YOU CAME":"TAKE YOUR CHOICES WITH YOU"}</p>}
     <h2>{world.room===5?"Back to Kevin’s stores":deeperJourney(world)&&world.room===3?"Leave now or explore below":world.room===3?"The way to the surface":deeperJourney(world)&&world.room===8?heartJourney(world)?"Go home or explore the Heart":"The lift and the way home":"Beyond this room"}</h2>
     {sideTrip(world)&&world.room===1&&<p>The supply alcove is optional. Its hatch is separate from the loading ramp to the archive. Ask Kevin about his key, try a tool, or skip the detour.</p>}
@@ -656,7 +667,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
           {(reminderReports.length > 0 || owedKey) && <button className={styles.consequenceBadge} onClick={() => navigate("journal")}>{reminderReports.length > 0 && `Report: ${reportStatus(world,reminderReports[0])}`}{reminderReports.length > 0 && owedKey && " · "}{owedKey && "Gary’s key is still owed"}</button>}
           {result.length === 0 && (learning && !sidePractice ? <button className={styles.practiceHint} aria-label="Practice help" onClick={() => { setGuideOpen(true); navigate("menu"); }}>{practiceHint(world, Boolean(selected), Boolean(review))}<small>How it works →</small></button> : <p className={styles.roomHint}>Tap someone or something to look closer.</p>)}
         </>;
-  const menu = <>
+  const menu = <><SoundControls sound={sound} />
     <label><input type="checkbox" checked={rampPrototype} onChange={e=>{setRampPrototype(e.target.checked);if(!e.target.checked)setRampChoice(null);try{seenRampChoices.current=JSON.parse(localStorage.getItem("delveworn-ramp-prototype-seen-v1")||"[]");}catch{seenRampChoices.current=[];}}}/> Try the optional Kevin transition experiment</label><p className={styles.small}>Shows one reminder after a real ramp repair and outstanding tool loan. It changes no rules or save history.</p>
     {conflict && <button onClick={()=>window.location.reload()}>Reload this journey</button>}
     {world.swordCustody && <p>{swordCustodyDescription(world)}</p>}
@@ -666,20 +677,21 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     <p><Link href="/living-dungeon/journeys">Your journeys · start or continue</Link></p>
     <p>{!campaign&&reportRules(world)&&world.room===2?reportIntroduction:story}</p><p><Link href={learning ? "/living-dungeon/journeys" : "/living-dungeon/learn"}>{learning ? "Return to your journeys" : "Learn by trying · separate practice"}</Link></p>
 <footer className={styles.footer}><div><b>{longer ? "Your own way through. Your choice of when to go home." : sidePractice || expanded ? "An optional detour. Your own way onward." : "Your own way through four rooms."}</b><p>Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.</p><details><summary>Older expeditions</summary><p>These versions use different rules and separate saves.</p><p><Link href="/living-dungeon/classic">Continue your original expedition</Link> · <Link href="/living-dungeon/expedition">Earlier six-room expedition</Link> · <Link href="/living-dungeon/freeplay">Your single-room free play</Link></p></details></div><div>{confirmReset ? <><p>Replace only this {learning ? "learning practice" : "free expedition"}?</p><button onClick={restart} disabled={conflict}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</div></footer></>;
+  const arrivalView = arrival && world && <CampaignArrivalView key={world.runId} world={world} arrival={arrival} onDismiss={() => setDismissedArrival(world.runId)} />;
   const introView = <Introduction step={introduction.step} handsFree={immersive || handsFree.active} practice={learning||sidePractice} onNext={introduction.next} onSkip={introduction.close} onRead={text=>{voice.unlock();voiceMode.current=true;announce(text);}} />;
   const roomThings = <div className={styles.thingList}>{available.map(t=><button key={t.id} onClick={()=>selectThing(t.id)}><b>{characterName(t)}</b><small>{sceneLocation(world,t)}{itemCondition(world,t)&&` · ${itemCondition(world,t)}`}</small></button>)}</div>;
-  if (immersive) return <main className={styles.page}><RoomMode
-    camera={camera} onCamera={setCamera} scene={<JourneyScene sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
+  if (immersive) return <main className={styles.page} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}><RoomMode soundControls={<SoundControls sound={sound} />}
+    camera={camera} onCamera={setCamera} scene={<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
     panel={activePanel} panelContent={activePanel==='rook'?attempt:activePanel==='inspect'?inspection:activePanel==='things'?roomThings:activePanel==='journal'?journal:activePanel==='travel'?travel:menu}
     onRetry={handsFree.canRetry ? ()=>{voiceMode.current=true;void handsFree.retry();} : failedIdea ? ()=>retryIdea(true) : undefined} retryIn={handsFree.canRetry?handsFree.retryIn:ideaRetryIn}
     onPanel={navigate} onLeave={()=>{closeVoice();setRoomMode(false);}} onVoice={startHandsFree} onStopVoice={closeVoice} onInterrupt={stopCurrentAction}
     voiceActive={handsFree.active} voiceState={handsFree.status==='permission'?'Allow microphone':handsFree.status==='hearing'?'Hearing you':handsFree.status==='transcribing'?'Understanding words':busy?'Thinking':voice.status==='speaking'?'Speaking':voice.status==='loading'?'Preparing reply':handsFree.status==='paused'?'Listening paused':handsFree.active?'Listening':'Microphone off'}
-    voiceError={handsFree.error||voice.error||(handsFree.status==='paused'?'Listening resumes after Tilly finishes.':'')} heard={voiceHeard} caption={spokenCaption}
+    voiceError={handsFree.error||voice.error||(handsFree.status==='paused'?'Listening resumes after playback.':'')} heard={voiceHeard} caption={spokenCaption}
     outcome={outcomeReceipt || campaignRoomGoal(world) || currentGoal(world)} notice={[rampChoice ? `${rampChoice.title} ${rampChoice.lines.join(' ')}${rampChoice.statedGoal?` Your stated goal: ${rampChoice.statedGoal}`:''}`:'',storageNotice,continuationNotice,conflict?'This journey changed in another tab. Reload before acting.':'',voiceNotice,review ? `${review.proposal.understanding} ${review.proposal.reason}`:'',failedIdea?.message??'',message].filter(Boolean).join(' ')}
     actionActive={playbackPending || busy} goal={campaignRoomGoal(world) || currentGoal(world)} routes={!world.won && !journeyLost(world) ? connections.filter(c => !c.feedback.blocked).map(c => destinationName(c.destination)) : []}
     health={`${roomConditions(world).dark?"Dark":"Lit"}${roomConditions(world).smoke?" · Smoke":""} · Health ${vitality(world,'player').health}/${vitality(world,'player').max}${!swordHeldByPlayer(world)?' · Unarmed':''}`} warning={pendingOpeningWarning??''} introduction={introView}
   >{rampChoice&&<button className={styles.dismissExperiment} onClick={()=>setRampChoice(null)}>Dismiss transition reminder</button>}</RoomMode></main>;
-  return <main className={`${styles.page} ${mobile ? styles.mobilePage : ""}`}>
+  return <main className={`${styles.page} ${mobile ? styles.mobilePage : ""}`} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}>
     {mobile ? <header className={styles.mobileHeader}><div><Link href={expanded || longer ? "/living-dungeon/journeys" : learning ? "/living-dungeon/journeys" : "/"}>{expanded || longer ? "← Your journeys" : learning ? "← Your journeys · Separate practice" : "← Delveworn"}</Link><h1>The Living Dungeon</h1>{opening && <small>{campaign ? "The promises we carry · Separate save" : "Test opening · Separate save"}</small>}</div><button aria-label="Open journey" onClick={() => navigate("travel")}>{world.room === 5 ? "Detour" : longer ? `Ch ${world.room >= 9 ? 3 : world.room <= 3 || world.room===5 ? 1 : 2}` : `${world.room + 1}/4`}</button><button aria-label="Help and options" onClick={() => navigate("menu")}>⋯</button></header> : <>    <nav className={styles.nav}><Link href="/living-dungeon/journeys">← Your journeys</Link><span>{campaign ? "THE PROMISES WE CARRY · SEPARATE JOURNEY" : opening ? "TEST OPENING · SEPARATE JOURNEY" : learning ? "LEARN BY TRYING · SEPARATE PRACTICE" : "THE LIVING DUNGEON"}</span><Link href={learning ? "/living-dungeon/journeys" : "/living-dungeon/learn"}>{learning ? "Return to your journeys" : "Learn by trying"}</Link></nav>
     <header className={styles.header}><div><p className={styles.eyebrow}>YOUR IDEAS CHANGE THE JOURNEY</p><h1>{sidePractice ? "A detour worth trying." : learning ? "Try something of your own." : "The Living Dungeon"}</h1></div><Image src={ROOK_PORTRAIT} alt="Tilly, your fairy companion" width={92} height={92} /></header>
     <p className={styles.intro}>Tell Tilly your idea. Watch what changes, then choose your next move.</p>
@@ -696,7 +708,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     {opening && openingStatus(world).length > 0 && <section className={styles.openingWarning} aria-label="What may happen next" role="status">{openingStatus(world).map(line=><p key={line}>{line}</p>)}</section>}
     {campaign && resumingOpening && replay && <CampaignResume world={world} memory={replay.memory} onJournal={()=>{setFullHistoryRequest(n=>n+1);if(mobile)navigate("journal");}} />}{opening && !campaign && resumingOpening && replay && <OpeningResume world={world} memory={replay.memory} onJournal={()=>{setFullHistoryRequest(n=>n+1);if(mobile)navigate("journal");}} />}
     <div className={styles.layout}>
-      <section className={styles.world} aria-label="Room and belongings">{introView}<JourneyScene sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
+      <section className={styles.world} aria-label="Room and belongings">{introView}<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
         {result.length > 0 && !mobile && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{outcomeReceipt}</p><button onClick={voiceDetails}>Full details</button></div>}
         {queue.state.items.length>0&&<div className={styles.queueStatus} aria-label="Queue status"><span>{queue.state.items.length} {queue.state.items.length===1?'idea':'ideas'} waiting · {queue.state.paused?`Paused: ${queue.state.paused}`:queueBlocked?`Paused: ${queueBlocked}`:busy?'Waiting for Tilly’s reply':playbackPending?'Waiting for the previous result to finish':'Ready to send'}</span><button onClick={()=>{setQueueExpanded(true);setActivePanel('rook');if(!mobile)panel.current?.scrollIntoView({block:'start'});}}>View queue</button><button disabled={!!queueBlocked||!!queue.state.editing} onClick={()=>queue.state.paused?queue.resume():queue.pause()}>{queue.state.paused?'Resume queue':'Pause queue'}</button></div>}
         {!mobile && <>{health}{inspection}{belongings}</>}

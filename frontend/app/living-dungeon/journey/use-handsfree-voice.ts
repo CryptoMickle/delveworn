@@ -7,6 +7,7 @@ export type HandsFreeVoiceOptions = {
   onEnd?(reason: HandsFreeEndReason): void;
   outputActive: boolean;
   outputText?: string;
+  outputHeld?: () => boolean;
 };
 export function useHandsFreeVoice(options: HandsFreeVoiceOptions) {
   const callbacks = useRef(options);
@@ -24,7 +25,7 @@ export function useHandsFreeVoice(options: HandsFreeVoiceOptions) {
     onSpeechStart: () => callbacks.current.onSpeechStart(),
     onEnd: reason => callbacks.current.onEnd?.(reason),
     onChange: value => { if (mounted) setSnapshot(value); },
-    output: () => ({ active: callbacks.current.outputActive, text: callbacks.current.outputText }),
+    output: () => { const hold = callbacks.current.outputHeld?.() ?? false; return { active: callbacks.current.outputActive || hold, text: callbacks.current.outputText, hold }; },
     }, captureHandsFreeMicrophone);
     session.current = active;
     const hidden = () => { if (document.hidden) active.stop("hidden"); };

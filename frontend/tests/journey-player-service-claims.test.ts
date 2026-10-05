@@ -38,11 +38,11 @@ test('the narrow service guard allows questions, explicit refusals and permissio
   for (const text of [
     'I will unlock Milo myself.',
     'Then I’ll unshackle him.',
-    'If you promise not to burn my post, I can free him myself.',
     'I promise to personally release Milo after that.',
     'I can release his shackle.',
   ]) assert.equal(hasUnsupportedCampaignServicePromise(world, changeReply(text)), true, text);
   for (const text of [
+    'If you promise not to burn my post, I can free him myself.',
     'You want me to unlock Milo?',
     'You think I will unlock him without knowing you?',
     'I will not unlock Milo.',
@@ -64,8 +64,8 @@ test('campaign capability context distinguishes a retained key, local testimony 
   const gary = campaignConversationContext(restoreSave(save)!)!.gary!;
   assert.match(gary.authority, /only to a proposed key loan/);
   assert.match(gary.authority, /retains the key.*nothing.*promise to return/);
-  assert.match(gary.releaseCapability, /has no Gary actor/);
-  assert.match(gary.releaseCapability, /even as a conditional future offer/);
+  assert.match(gary.releaseCapability, /Gary can personally unlock Milo/);
+  assert.match(gary.releaseCapability, /conditional offer is not a completed release/);
   const witness = campaignConversationContext(restoreSave(campaignSceneSave('archive'))!)!.witness!;
   assert.match(witness.reportCapability, /cannot create or transmit a report to Echo/);
   assert.match(witness.passageCapability, /opens the door once.*does not make her cooperative/);
@@ -95,7 +95,7 @@ test('final campaign instructions supersede the key-loan template after opening 
     assert.match(body.instructions, /An operate action alone opens a gate once and does not grant ongoing cooperation/);
     assert.match(body.instructions, /Only a sent report supports saying Echo received it/);
     const context = JSON.parse(body.input[0].content[0].text);
-    assert.match(context.world.campaignRules.conversations.gary.releaseCapability, /no Gary actor/);
+    assert.match(context.world.campaignRules.conversations.gary.releaseCapability, /Gary can personally unlock Milo/);
     return provider(honest);
   }) as typeof fetch })).json();
   assert.equal(calls, 1); assert.equal(reply.source, 'ai');
@@ -108,7 +108,7 @@ test('bounded NPC-only rewrite can replace the captured promise without changing
     calls++; const body = JSON.parse(String(init.body));
     if (calls === 2) {
       assert.match(body.instructions, /REWRITE ONLY/);
-      assert.match(body.instructions, /do not promise his personally unlocking Milo, even conditionally/);
+      assert.match(body.instructions, /do not claim his personally unlocking Milo without the corresponding operate/);
       assert.deepEqual(JSON.parse(body.input[0].content[0].text).draft, bad);
     }
     return provider(calls === 1 ? bad : honest);
