@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-10-05T18:21:11.028994+00:00",
+  "status": "foundation_verified_pending_partner_access",
+  "unit": {
+    "passed": 159,
+    "failed": 0,
+    "newProviderFundingGuards": 35
+  },
+  "localBrowser": {
+    "passed": 8,
+    "failed": 0,
+    "profiles": [
+      "desktop-chromium",
+      "small-iphone-webkit"
+    ],
+    "syntheticOnly": true,
+    "userSavesTouched": false
+  },
+  "types": "pass",
+  "lint": "pass",
+  "productionBuild": "pass",
+  "visualReview": {
+    "desktop": true,
+    "emulatedSmallIphone": true
+  },
+  "paidProviderCalls": 0,
+  "partnerRequestSubmitted": false,
+  "partnerApprovalVerified": false,
+  "oauthSessionImplementationComplete": false,
+  "playerChatgptSignInActive": false,
+  "voiceBillingChanged": false,
+  "gameEngineChanged": false,
+  "saveFormatsChanged": false,
+  "modelSettingsChanged": false,
+  "quotaSettingsChanged": false,
+  "physicalIphone": "unperformed",
+  "microphone": "unperformed",
+  "audibleMarin": "unperformed",
+  "VoiceOver": "unperformed",
+  "deployment": null
+}

@@ -1,5 +1,11 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
+## Ny retning 5. oktober: valgfri bruk av spillerens ChatGPT-abonnement
+
+**Kontrollert teknisk grunnlag:** Separat Responses-transport og betrodd finansieringsvalg gir støtte for fullførte strømmede abonnementsforslag uten endring av spillmotor eller lagringer. Konto, tillatelse, modell og utløp kontrolleres før cache; feil eller kvoter skifter aldri automatisk til vår API-betaling. Delvise/avbrutte svar kan ikke utføre handlinger. 159/159 enhets-/integrasjonsprøver (35 nye), 8/8 lokale desktop-/mobiltilfeller, typekontroll, lint og produksjonsbygg består; bilder er visuelt kontrollert.
+
+**Neste konkrete oppgave krever ekstern tilgang:** Delveworn er fjernhostet og må få OpenAI-partnergodkjenning. En konkret usendt partnerforespørsel og nødvendige kontaktfelter er klare i [tilkoblingsplanen](LIVING_DUNGEON_CHATGPT_PLAN_2026-10-05.md). Ingen forespørsel er sendt. OAuth/sesjoner, faktisk konto-modelloppdagelse og innloggingsvalg er ennå ikke implementert; offentlig rute bruker dagens API. Dette grunnlaget aktiverer ikke abonnement og løser ikke tom transkripsjonskreditt. Tale/Marin, modeller, kvoter og alle lagringer beholdes. Ingen betalte prøver; fysisk iPhone, mikrofon, hørbar tale og VoiceOver er uutført. Automasjonen forblir PAUSED. [Kontrollbevis](audit/living-dungeon-chatgpt-plan-2026-10-05/RESULTAT.md).
+
 ## Bekreftet årsak 5. oktober: API-kreditten er tom
 
 Et nytt opptak fra brukerens fysiske iPhone-visning er fulgt til den publiserte serverloggen: route 503, upstream 429, `credit_balance_exhausted`, kategori capacity, gyldig lokalt WAV-hode og 54 700 byte sendt. OpenAIs offisielle feilkodedokumentasjon oppgir tom forhåndsbetalt API-kreditt og påfyll i Billing som løsning. Dette er ingen midlertidig forespørselsgrense; venting/gjentatt retry gjenoppretter ikke tjenesten. Det er ikke innhentet kontosaldo, beløp eller hemmeligheter.
