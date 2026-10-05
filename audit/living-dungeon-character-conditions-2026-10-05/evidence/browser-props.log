@@ -1,0 +1,16 @@
+Running 8 tests using 1 worker
+
+(node:8344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-painted-props.spec.ts:9:74 › painted props in broken retain state and inspection (5.1s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-painted-props.spec.ts:9:74 › painted props in repaired retain state and inspection (2.8s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-painted-props.spec.ts:9:74 › painted props in alcove retain state and inspection (3.5s)
+  ✓  4 [desktop-chromium] › tests/e2e/journey-painted-props.spec.ts:9:74 › painted props in witness retain state and inspection (8.1s)
+(node:8401) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-painted-props.spec.ts:9:74 › painted props in broken retain state and inspection (5.5s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-painted-props.spec.ts:9:74 › painted props in repaired retain state and inspection (3.4s)
+  ✓  7 [small-iphone-webkit] › tests/e2e/journey-painted-props.spec.ts:9:74 › painted props in alcove retain state and inspection (4.2s)
+  ✓  8 [small-iphone-webkit] › tests/e2e/journey-painted-props.spec.ts:9:74 › painted props in witness retain state and inspection (8.7s)
+
+  8 passed (43.0s)

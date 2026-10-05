@@ -1,5 +1,13 @@
 # Arbeidsplan for en spennende og gripende Living Dungeon
 
+## Ny grafikkretting 5. oktober: forkledning uten flate overlegg
+
+Brukerens brune form over spilleren var en gammel forkledningsplassholder i figurens kroppslag. Den er fjernet sammen med store vennskapshaker og distraksjonstegn. Faktisk Disguised, Wet, Distracted og Friendly vises diskret ved navnet. Våte personer får en svak fargeendring; rekvisittenes vannmarkering, malte lenker, tau og andre fysiske signaler bevares. Plaggtilknytning, virkningen av forkledning, helse og lagringer er uendret.
+
+**Publisert spillkode `967ad9f`:** delveworn.app er bekreftet READY/production til `delveworn-5ztdeh462-crypto-mickle.vercel.app`, `dpl_2sGZkZVVH1uWAeXrtKSoeFPRitqZ`. Typekontroll, lint og produksjonsbygg består. 66/66 relevante enhetsprøver og 12/12 lokale nettlesertilfeller består. De samme 12/12 består offentlig; dette er overlappende etterkontroll. Root og separate agenter har kontrollert desktop- og mobilbilder. Ingen betalte API-kall eller brukerlagringer er brukt. [Endringer og kontrollbevis](audit/living-dungeon-character-conditions-2026-10-05/RESULTAT.md).
+
+**Neste avgrensede grafikkoppgave:** en malt påkledd forkledning som følger spillerens kropp og gangstillinger. Den er ikke levert i denne pakken; dagens retting fjerner den påviste plassholderen og bevarer spilltilstanden. Eksisterende fysiske mikrofon-/lyd-, iPhone-, VoiceOver- og førstegangsspillerprøver er fortsatt uutført. Modeller, Marin, kvoter og den ene hovedreisen er uendret; automasjonen forblir PAUSED.
+
 ## Ny mikrofonretting 5. oktober: kort feil og hjelp for Chrome
 
 Brukeren melder at mikrofonens tillatelsesboks uteblir i Chrome. Koden kunne tidligere kalle lydoppstartsfeil et mikrofonavslag, også før en mikrofonforespørsel. Feiltrinnene skilles nå. Rommet får en kort melding med Try again, Microphone help og Write instead. Hjelpen åpner relevante tillatelsesinstruksjoner først; full taleveiledning og meldingen om historiske lagringer ligger i Help. Skriveutkast, alle lagringsplasser og eksisterende retry-/avbruddsgrenser bevares.
