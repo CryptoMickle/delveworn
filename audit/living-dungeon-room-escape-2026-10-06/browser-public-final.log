@@ -1,0 +1,27 @@
+
+Running 14 tests using 2 workers
+
+(node:3051) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-blocked-travel-draft.spec.ts:8:5 › a blocked route keeps its explanation in Journey and preserves an unrelated draft without submitting it (2.0s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-door-travel.spec.ts:13:5 › one request opens and enters; navigation opens the return latch without another question (6.4s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-door-travel.spec.ts:42:5 › a locked hatch without a key explains the obstacle and spends no turn (707ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 0 (10.8s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-surface-return.spec.ts:8:5 › the longer-journey entry reopens a completed Echo ending without resetting it (14.2s)
+(node:3108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 99 (9.0s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-blocked-travel-draft.spec.ts:8:5 › a blocked route keeps its explanation in Journey and preserves an unrelated draft without submitting it (1.9s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-door-travel.spec.ts:13:5 › one request opens and enters; navigation opens the return latch without another question (8.5s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-door-travel.spec.ts:42:5 › a locked hatch without a key explains the obstacle and spends no turn (1.1s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:92:5 › Safari ground output: inspect, pick up, reload and return upstairs with one simulated proposal (13.4s)
+(node:3139) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 0 (18.0s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-surface-return.spec.ts:8:5 › the longer-journey entry reopens a completed Echo ending without resetting it (17.6s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 99 (13.9s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:92:5 › Safari ground output: inspect, pick up, reload and return upstairs with one simulated proposal (32.7s)
+
+  14 passed (1.7m)

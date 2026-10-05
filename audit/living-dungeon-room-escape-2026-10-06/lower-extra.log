@@ -1,0 +1,10 @@
+✔ fitted repair boundary: malformed marker is rejected; walk coalescence cannot erase its historical boundary (29190.561459ms)
+✔ pens and lift: a borrowed harness stays Thud’s, can be detached and actually returned without trapping the player (8653.348875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38314.990042

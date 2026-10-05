@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_4QLugwiJPgK261LY4YvRncbJQNxc",
+    "url": "https://delveworn-kefzx5dn2-crypto-mickle.vercel.app",
+    "productionUrl": "https://delveworn-app-crypto-mickle.vercel.app",
+    "inspectorUrl": "https://vercel.com/crypto-mickle/delveworn-app/4QLugwiJPgK261LY4YvRncbJQNxc",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_4QLugwiJPgK261LY4YvRncbJQNxc",
+    "buildMachine": {
+      "cores": 4,
+      "memory": 8192,
+      "machine": "standard",
+      "selectionType": "elastic",
+      "selectionSource": "elastic-algorithm"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment delveworn-kefzx5dn2-crypto-mickle.vercel.app ready. Production URL: https://delveworn-app-crypto-mickle.vercel.app",
+  "next": [
+    {
+      "command": "vercel curl https://delveworn-app-crypto-mickle.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect delveworn-kefzx5dn2-crypto-mickle.vercel.app --scope crypto-mickle",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope crypto-mickle",
+      "when": "Promote to production"
+    }
+  ]
+}

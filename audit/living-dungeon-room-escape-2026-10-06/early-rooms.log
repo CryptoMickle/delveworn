@@ -1,0 +1,30 @@
+✔ room 0: a local waiting companion does not trap an independent explorer (1763.014959ms)
+✔ room 1: a local waiting companion does not trap an independent explorer (4794.177875ms)
+✔ room 2: a local waiting companion does not trap an independent explorer (2679.343792ms)
+✔ room 3: a local waiting companion does not trap an independent explorer (6781.177625ms)
+✔ room 5: a local waiting companion does not trap an independent explorer (2398.533ms)
+✔ Watch Room: a failed attack can be retreated from and a peaceful rescue can still finish (1418.118167ms)
+✔ Watch Room: a consumed iron key has a genuine crafted-tool rescue alternative (1819.177541ms)
+✔ Kevin’s Stores: consuming the original boards does not remove the real rope route (2183.03275ms)
+✔ Kevin’s Stores: removing both a ramp support and its rope fallback allows backtracking for finite alcove material (7429.865166ms)
+✔ Supply Alcove: the closed inside latch stays openable after its key and all spares are used (2362.5275ms)
+✔ Supply Alcove: a tool-broken hatch stays traversable after the tool is consumed (1486.420458ms)
+✔ room 1: failed kevin combat can retreat through the actual unguarded back route (1379.184875ms)
+✔ room 2: failed witness combat can retreat through the actual unguarded back route (2591.140125ms)
+✔ room 3: failed echo combat can retreat through the actual unguarded back route (3518.454708ms)
+✔ room 2: closing a negotiated gate does not block returning to earlier rooms (4929.588875ms)
+✔ room 3: closing a negotiated gate does not block returning to earlier rooms (7382.392667ms)
+✔ surface: an independent escape preserves waiting Milo and the exact return needed to collect him (6930.348417ms)
+✔ early room graph always exposes an independent non-random back route once reached (8136.305416ms)
+✔ room 0: a closed gate with actual watcher cooperation can open during the departure request (2026.878375ms)
+✔ room 2: a closed gate with actual watcher cooperation can open during the departure request (2428.4715ms)
+✔ room 3: a closed gate with actual watcher cooperation can open during the departure request (3375.065625ms)
+✔ an Echo gate service really expires after a later action, but another reachable service and the back route remain available (5159.449583ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83244.117708

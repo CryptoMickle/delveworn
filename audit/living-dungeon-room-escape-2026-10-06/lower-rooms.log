@@ -1,0 +1,40 @@
+✔ room 5: an actual local return remains reachable with Milo waiting; return and reunite (5103.152458ms)
+✔ room 6: an actual local return remains reachable with Milo waiting; return and reunite (10308.556625ms)
+✔ room 7: an actual local return remains reachable with Milo waiting; return and reunite (4913.498708ms)
+✔ room 8: an actual local return remains reachable with Milo waiting; return and reunite (13871.173875ms)
+✔ room 9: an actual local return remains reachable with Milo waiting; return and reunite (7669.572084ms)
+✔ room 10: an actual local return remains reachable with Milo waiting; return and reunite (5679.65525ms)
+✔ room 11: an actual local return remains reachable with Milo waiting; return and reunite (8768.615708ms)
+✔ alcove: every spare can be consumed and the inside latch still returns without Kevin’s key (938.802583ms)
+✔ works: a failed repair retains the real materials and a retry can drain/power the lift (2967.497041ms)
+✔ works: an unsupported sluice can close after departure without trapping the player at the lift (2424.992584ms)
+✔ works: destroying the anchored safety line blocks the onward flood crossing but leaves the return to Echo (2784.449791ms)
+✔ works: destroying the fitted timber stops the pump, and an unused spar remains a real repair alternative (2105.905584ms)
+✔ lift: destroying the fitted harness stops the winch, but the actual local metal salvage repairs it (2919.870208ms)
+✔ lift: deliberately consuming all local salvage before a failure still permits retreat to both lower branches (6221.96425ms)
+✔ pens: release alone does not teleport Thud home, and an explored working lift supplies his real route (4064.563791ms)
+✔ office: refusal and combat after a failed seal theft permit actual retreat, then return via the lift (6604.938375ms)
+✔ office: a broken wired register does not eat the actual seal or strand the player (5829.05875ms)
+✔ foundry: a failed forge repair preserves patch and water cooling; retry is valid (6975.6815ms)
+✔ foundry: damaging a fitted patch breaks the forge while the branch retains both exits (11386.96425ms)
+✔ heart: changing machinery does not close the physical surface exit; returning keeps every outcome (5052.492166ms)
+✔ heart: waiting Milo can remain below while the player returns from the surface to collect him (4141.290792ms)
+✔ fitted repair boundary: historical works-timber damage and its journal keep exact pre-fix hashes (21203.556209ms)
+✔ fitted repair boundary: historical pens-harness damage and its journal keep exact pre-fix hashes (15692.966791ms)
+✔ fitted repair boundary: historical foundry-patch damage and its journal keep exact pre-fix hashes (19404.348541ms)
+✔ fitted repair boundary: a future damaged works-timber stops its actual machine after upgrade (8347.689ms)
+✔ fitted repair boundary: a future damaged pens-harness stops its actual machine after upgrade (7661.155542ms)
+✔ fitted repair boundary: a future damaged foundry-patch stops its actual machine after upgrade (8771.654792ms)
+✔ fitted repair boundary: burning works-timber immediately invalidates its machine, without undoing the fire (2352.255417ms)
+✔ fitted repair boundary: burning pens-harness immediately invalidates its machine, without undoing the fire (2134.348833ms)
+✔ fitted repair boundary: malformed marker is rejected; walk coalescence cannot erase its historical boundary (16393.144417ms)
+✔ fitted repair boundary: one v16 upgrade also adopts an old Milo stay order instead of blocking room travel (11404.011417ms)
+✔ fitted repair boundary: packed journal entries count toward the marker and stay unchanged (10309.1175ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 244874.03175

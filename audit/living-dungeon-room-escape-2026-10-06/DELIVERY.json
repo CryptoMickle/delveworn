@@ -1,0 +1,132 @@
+{
+  "status": "published-and-verified",
+  "completedAt": "2026-10-05T23:13:49.210644+00:00",
+  "sourceCommit": "c043653779cdeac474cfba857fc9f5a496e91826",
+  "deployment": {
+    "id": "dpl_4QLugwiJPgK261LY4YvRncbJQNxc",
+    "url": "https://delveworn-kefzx5dn2-crypto-mickle.vercel.app",
+    "verifiedPublicUrl": "https://delveworn.app",
+    "inspectionResolvedFrom": "https://delveworn.app",
+    "aliasesReported": [
+      "delveworn-app-crypto-mickle.vercel.app"
+    ],
+    "readyState": "READY",
+    "target": "production",
+    "sourceCommit": "c043653779cdeac474cfba857fc9f5a496e91826",
+    "checkedAt": "2026-10-05T23:12:26.011476+00:00"
+  },
+  "candidate": {
+    "id": "dpl_4QLugwiJPgK261LY4YvRncbJQNxc",
+    "url": "https://delveworn-kefzx5dn2-crypto-mickle.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "priorProduction": {
+    "sourceCommit": "c3137b0",
+    "id": "dpl_J3rgHBzf5q5BcsNbKHGKUDczTx2i"
+  },
+  "physicalRooms": 15,
+  "candidateBrowser": {
+    "passed": 44,
+    "failed": 0,
+    "newCases": 36,
+    "legacyCases": 8
+  },
+  "publicBrowser": {
+    "passed": 14,
+    "failed": 0,
+    "overlapsCandidate": true
+  },
+  "regressionGroups": [
+    {
+      "group": "early rooms",
+      "passed": 22,
+      "evidence": "early-rooms.log"
+    },
+    {
+      "group": "lower rooms",
+      "uniqueNewCasesPassed": 33,
+      "evidence": [
+        "lower-rooms.log",
+        "lower-extra.log"
+      ]
+    },
+    {
+      "group": "lower legacy compatibility",
+      "passed": 23,
+      "evidence": "lower-compatibility.log"
+    },
+    {
+      "group": "final return, discovery, material, route-help and memory regressions",
+      "passed": 142,
+      "newEscapeCasesIncluded": 31,
+      "newReturnCasesIncluded": 6,
+      "evidence": "return-final-regressions.log"
+    },
+    {
+      "group": "travel/contact/report/scene regressions",
+      "passed": 96,
+      "evidence": "root-regression.log"
+    },
+    {
+      "group": "final route help and attempt memory",
+      "passed": 15,
+      "newRouteHelpCasesIncluded": 6,
+      "includedIn142": true,
+      "evidence": "return-final-regressions.log"
+    },
+    {
+      "group": "voice-command/handsfree strings",
+      "passed": 27,
+      "evidence": "captured agent tool output f64474, exit0"
+    },
+    {
+      "group": "surface return",
+      "passed": 9,
+      "evidence": "captured agent tool output d0c964/session45385, exit0"
+    }
+  ],
+  "typecheck": "passed",
+  "affectedLintFiles": 24,
+  "lint": "passed",
+  "localBuild": "passed",
+  "remoteBuild": "passed",
+  "paidProviderAttempts": 0,
+  "paidSpeechRequests": 0,
+  "paidTranscriptionRequests": 0,
+  "syntheticReplies": "Planner replies in specified tests are simulated; no live AI, speech or transcription tests are performed.",
+  "userSavesAccessed": false,
+  "historicalReplayPreserved": true,
+  "automation": "PAUSED",
+  "visualReview": {
+    "rootAndIndependentReviewer": true,
+    "physicalDevice": false,
+    "evidence": [
+      "visuals/river-return-desktop.png",
+      "visuals/river-return-mobile.png",
+      "visuals/river-failed-return-mobile.png",
+      "visuals/river-ground-craft-mobile.png"
+    ],
+    "publicRootEvidence": "visuals/river-ground-craft-public-mobile.png"
+  },
+  "knownLayoutLimitation": "The initial smallest mobile Journey panel requires inner scrolling to show the whole return button. The route is operable and chance/cost are visible.",
+  "manualChecksUnperformed": [
+    "physical iPhone",
+    "physical microphone",
+    "audible Marin and effects",
+    "VoiceOver",
+    "human first-time engagement"
+  ],
+  "independentReviewEvidence": [
+    "captured agent tool output 94c028: following and waiting Milo, partial return and reload",
+    "captured agent tool output fbbc16: identical historical proposal hashes"
+  ],
+  "broadSuite": "Not rerun in this audit. Prior 1365/1367 retained: stale repair beat index and historical 30 percent playback reduction target.",
+  "logFormatting": {
+    "normalized": [
+      "browser-candidate-final.log",
+      "build-final.log"
+    ],
+    "change": "Only trailing whitespace and terminal line endings; unchanged evidence content. Raw copies retained in raw-log-formatting."
+  }
+}

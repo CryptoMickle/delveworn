@@ -1,0 +1,31 @@
+✔ flood cannot be wished away; a finite pump repair and fixed sluice power the lift (1062.262583ms)
+✔ an unwedged sluice springs back after the next action (112.126791ms)
+✔ removing a fitted part stops its machine and permits deliberate reuse (405.811208ms)
+✔ a safety line crosses flooded works but leaves the lift unpowered; local salvage repairs it (268.769458ms)
+✔ Milo can hold the sluice temporarily and releases it on departure (437.328375ms)
+✔ Thud can be freed, trusted and asked for his real harness; it works the winch (488.942291ms)
+✔ food is physical evidence of goodwill; taking the harness without consent has consequences (386.684958ms)
+✔ v14 exact worlds stay unchanged while the v15 map has its own boundary (73574.848584ms)
+✔ nested origins cannot hide journal capacity or fabricate an invalid continuation (18658.308ms)
+✔ the Foundry branch independently makes protection and changes the Heart through saved actions (28091.918833ms)
+✔ the Office branch uses an actual negotiated seal; registering and detaching changes authority (29428.669333ms)
+✔ a real forged pry bar can permanently shut down the Heart; ordinary hammer cannot (24731.397375ms)
+✔ leaving Heart without altering the machinery is a real ending, not a soft lock (9182.541417ms)
+✔ detaching the fitted forge patch breaks only that forge and returns one actual part (17145.329417ms)
+✔ opening and closing escape routes changes actual travel, with no remote rescue or automatic shutdown (58.845666ms)
+✔ failed forging spends a turn without creating equipment; a failed seal theft creates resistance (579.852125ms)
+✔ loading an old waiting order adopts it without rewriting history, moving Milo or spending a turn (6623.924959ms)
+✔ one ordinary travel leaves waiting Milo behind and reload returns him to his saved place (4177.284584ms)
+✔ archived actions and a final free walk remain before the adoption boundary when walking again (4178.83025ms)
+✔ current ordinary, practice and continued journeys can adopt old waiting; unrelated journeys are unchanged (9922.716708ms)
+✔ malformed or misplaced adoption boundaries cannot reinterpret unrelated records (1136.6455ms)
+✔ Milos carried materials remain in the stores on the first travel after adoption (2097.802541ms)
+✔ the actual AI answer leaves alone after an old wait with no duplicate instruction (927.310833ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235110.4085

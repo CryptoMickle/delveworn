@@ -1,5 +1,15 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
+## Ny spilltest 6. oktober: alle rom og det å bli sittende fast
+
+**Publisert og kontrollert — `c043653`, `dpl_4QLugwiJPgK261LY4YvRncbJQNxc`:** Alle 15 fysiske rom og retur fra avslutningen er kontrollert i egne spillerforløp. Den påviste permanente elveblindveien får et uttrykkelig risikabelt returvalg; mislykket klatring bruker én tur og reiser ikke. Romnavn i tale behandles som reise, ikke bare lokal gange. Elvebygging bruker faktisk tørt arbeidssted og tilgjengelig resultatplassering. Nye ødelagte reparasjonsdeler stopper pumpe/heis/smie; gamle journaler og skadetilstander bevares gjennom en fremtidig regelgrense. Journey forklarer faktiske sperrer og ventende Milo.
+
+**Kontrollbevis:** 44/44 på endelig kontrollversjon, 14/14 overlappende offentlige etterkontroller, siste retur-/material-/discovery-/hjelpegruppe 142/142, relevant reisegruppe 96/96, siste hjelp-/minnegruppe 15/15 og kompatibilitet 23/23 består; øvrige grupper står presist i [rapporten](audit/living-dungeon-room-escape-2026-10-06/RESULTAT.md) og [leveranseposten](audit/living-dungeon-room-escape-2026-10-06/DELIVERY.json). Typekontroll, 24-filers lint og begge produksjonsbygg består. Visuelle kontroller bruker egne syntetiske profiler. Ingen nye betalende AI-/tale-/transkripsjonsforsøk eller brukerlagringer. Modeller, Marin og kvoter er uendret.
+
+**Gjenstående layoutsvakhet:** Returknappen krever litt intern Journey-skrolling på den minste mobilprofilen; sjanse og turkostnad er synlige og valget fungerer. Kortere returpresentasjon er en avgrenset UI-rest, ikke en påvist permanent romlås.
+
+**Neste avgrensede kontroll:** faktisk mikrofon/enhet og observasjon av en førstegangsspiller. Fysisk iPhone, hørbar lyd, VoiceOver og menneskelig innlevelse er uutført. Tidligere lukket AI-prøveramme er ikke gjenåpnet; den brede historiske 1365/1367-kjøringen er ikke kjørt på nytt her. Eventuell ny konkret romlås reproduseres avgrenset med rom og forespørsel. Ingen ny endeløs ønskeliste; eldre grafikk-/tempoarbeid beholdes under. Automasjonen forblir PAUSED. Denne ferdigstatusen overstyrer tidligere neste-punkter om selve romgjennomgangen.
+
 ## Ny avgrenset bestilling 5. oktober: trapper, elv og skjult hoff
 
 **Publisert og offentlig kontrollert — `c3137b0`, `dpl_J3rgHBzf5q5BcsNbKHGKUDczTx2i`:** Brukerens nye romidé er gjennomført i **den ene hovedreisen**: trapper til Undercroft med ekte passordkiste og Rune Keeper; veggbrekk til en kort landingshylle ved kenyansk savanneelv, krokodiller og gnu med faktisk kryssing og ridning; munnpassasje, skjult hoff og en samtykkebasert gjestekonge/-dronningrolle. Tolv nye malte grafikkfiler. Eksisterende uferdige hovedlagringer velger **Explore new paths** i Journey/Help og får en verifisert eksakt før-kopi; historisk avspilling er uendret. Ingen ny parallell journey. En påvist feil i rytterens navn er rettet og kontrollert mens begge figurer faktisk beveger seg.

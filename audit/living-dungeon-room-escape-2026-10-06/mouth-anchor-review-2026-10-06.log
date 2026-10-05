@@ -1,0 +1,6 @@
+Captured stdout from the inline synthetic mouth-anchor check.
+Executed in the canonical frontend with node --import tsx; exit 0.
+Tool output: c3ac3b. The saved reproduction script was recorded after this run and was not rerun.
+
+{"probe":"Supported mouth line cannot be removed remotely or duplicated at the inner fixture","room":14,"checks":[{"name":"brace second inner anchor","ok":false,"reason":"Open the gate first, then hold it with loose wood, a barrier or a flexible line."},{"name":"operate second inner anchor","ok":false,"reason":"This route is already supported. Use its existing passage."},{"name":"detach original from wrong room","ok":false,"reason":"Choose a material in this room."},{"name":"consume original from wrong room","ok":false,"reason":"Choose a material in this room."},{"name":"damage original from wrong room","ok":false,"reason":"Choose a material in this room."},{"name":"open remote lip with actual carried hammer","ok":false,"reason":"Reach this actual discovery object with your hands free."}],"actualReturnReady":true}
+{"probe":"Removing the real outside anchor closes re-entry; reopening the local lip with actual tool restores a truthful return","success":true,"finalRoom":0,"mouthNeedsLine":false}

@@ -1,0 +1,34 @@
+{
+  "crafted": {
+    "id": "made-13-0",
+    "name": "Bank raft",
+    "kind": "object",
+    "room": 13,
+    "place": "table",
+    "tags": [
+      "wooden",
+      "flexible",
+      "portable",
+      "barrier"
+    ],
+    "description": "Actual driftwood boards secured with the real ledge safety line.",
+    "position": {
+      "left": 83.16,
+      "top": 69.69
+    }
+  },
+  "point": {
+    "left": 83.16,
+    "top": 69.69
+  },
+  "playerFeet": {
+    "left": 73,
+    "top": 76
+  },
+  "dropPoint": {
+    "left": 83.16,
+    "top": 69.69
+  },
+  "replayExact": true
+}
+{"finalRoom":0,"supportStillReal":true,"replayExact":true}
