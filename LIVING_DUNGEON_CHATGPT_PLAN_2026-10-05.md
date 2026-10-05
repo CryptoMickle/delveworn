@@ -23,7 +23,9 @@ Den offentlig dokumenterte flyten gjelder kvalifiserte Responses-forespørsler. 
 
 ## Forberedt partnerforespørsel – ikke sendt
 
-Nødvendige kontaktfelter: arbeids-e-post, fornavn, etternavn og juridisk selskapsnavn. Stillingsbetegnelse er valgfri. Disse må bekreftes av brukeren før innsending. Tidligere instruks om ikke å sende meldinger til andre gjelder; innsending krever uttrykkelig autorisering.
+Brukeren har nå uttrykkelig autorisert innsending til OpenAI med «Tillatt, kjør på». Tillatelse skal ikke etterspørres på nytt for denne søknaden. Nettadresse, ønsket kapasitet og den godkjente produktteksten er lagt inn i OpenAIs synlige skjema; Submit er ikke brukt.
+
+Obligatoriske kontaktfelter mangler fortsatt: arbeids-e-post, fornavn, etternavn og selskapsnavn. Stillingsbetegnelse er valgfri. En avgrenset gjennomgang av vanlige prosjektdokumenter og offentlig kildekode fant ingen pålitelige kontaktopplysninger. Brukeren er spurt bare om disse opplysningene. Git-noreply-adresse og filsystembrukernavn skal ikke brukes som søknadsidentitet.
 
 Website URL: `https://delveworn.app`
 
@@ -37,7 +39,7 @@ Product description:
 
 ## Neste avgrensede leveranse
 
-1. Brukeren bekrefter kontaktopplysninger og autoriserer eventuell innsending av teksten ovenfor, eller gir en eksisterende, ikke-hemmelig partnergodkjenning. Ikke be om nøkler i chatten.
+1. Motta arbeids-e-post, fullt navn og selskapsnavn; fyll de gjenstående kontaktfeltene og send den allerede autoriserte forespørselen. Registrer innsending bare etter synlig bekreftelse fra OpenAI. Ikke spør på nytt om tillatelse og ikke be om nøkler i chatten.
 2. Etter godkjent tilgang: implementer registrert HTTPS-innlogging, identitets-/tillatelseskontroll og beskyttet serverlagring med eksplisitt kontovalgt finansiering. Oppslag, modelloppdagelse og fornyelse må følge samme forespørselsfrist, og ugyldige/frakoblede sesjoner skal aldri gi cachetilgang.
 3. Vis engelsk, frivillig tilkobling og aktiv finansiering/bruksgrense. Gi et eksplisitt valg ved brukte kvoter; ingen automatisk betalingsendring. Behold inngang for spillere uten abonnement.
 4. Utfør en avgrenset ekte innloggings-/Responses-kontroll når tilgang og prøvebudsjett er avklart. Tale testes separat. Aktiver først etter dette.

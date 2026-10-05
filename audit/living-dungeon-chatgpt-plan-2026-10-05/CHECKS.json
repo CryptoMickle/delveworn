@@ -66,5 +66,14 @@
     "attempted": 8,
     "page": "Log in to Vercel",
     "productChecksReached": false
-  }
+  },
+  "partnerRequestAuthorized": true,
+  "partnerRequestFormPrepared": true,
+  "partnerRequestMissingFields": [
+    "work email",
+    "first name",
+    "last name",
+    "company name"
+  ],
+  "partnerRequestPreparationCheckedAt": "2026-10-05T18:36:20.773735+00:00"
 }
