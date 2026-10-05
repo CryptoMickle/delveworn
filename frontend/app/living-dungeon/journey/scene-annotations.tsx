@@ -11,6 +11,8 @@ import {swordCustodyItem, swordCustodyDescription} from "./sword-custody";
 import {restraintLabel} from "./restraint-description";
 import styles from "./journey.module.css";
 
+const CHARACTER_CONDITIONS = [["disguised", "Disguised"], ["wet", "Wet"], ["distracted", "Distracted"], ["friendly", "Friendly"]] as const;
+
 /** Read displayed feet, including paused/retargeted WAAPI motion. Updating these
  * decorative anchors never changes a route, a turn, or the persisted world. */
 export function SceneAnnotations({ world, painting, figures, moving, focus, selected, onSelect, descriptionPrefix }: {
@@ -110,6 +112,7 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
     </svg>
     {layout.people.map(t => { const spot = initialLabels.get(t.id)!, identity=characterIdentity(t.id); return <span key={t.id} ref={node => { if (node) labels.current.set(t.id, node); else labels.current.delete(t.id); }} className={styles.actorLabel} data-label-for={t.id} aria-hidden="true" data-selected={selected === t.id || undefined} style={{ left: `${spot.left}%`, top: `${spot.top}%` }}>
       {identity ? <>{identity.name}<small>({identity.role})</small></> : shortName(t)}{combatStatus(world, t.id) ? <small>{combatStatus(world, t.id)} · {vitality(world, t.id).health}/{vitality(world, t.id).max}</small> : t.tags.includes("bound") ? <small>{restraintLabel(world, t)}</small> : null}
+      {CHARACTER_CONDITIONS.some(([tag]) => t.tags.includes(tag)) && <small data-character-conditions>{CHARACTER_CONDITIONS.filter(([tag]) => t.tags.includes(tag)).map(([, label]) => label).join(" · ")}</small>}
       {world.swordCustody?.holder===t.id && t.id!=="player" && <small>{world.swordCustody.owner==="player" ? "Holding your sword" : "Holding gifted sword"}</small>}
     </span>; })}
     <svg className={styles.materialLines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

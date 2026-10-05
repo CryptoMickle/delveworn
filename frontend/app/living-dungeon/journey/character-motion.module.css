@@ -6,6 +6,7 @@
 .facing{position:relative}
 .facing>svg{display:block;width:100%;height:100%;overflow:visible}
 .facing>svg[data-condition-art]{position:absolute;inset:0}
+.actor[data-character-wet] .facing>svg:first-child{filter:brightness(.86) saturate(.85)}
 .shadow{position:absolute;left:18%;right:18%;bottom:-1%;height:6%;border-radius:50%;background:#05090575;filter:blur(2px)}
 .actor[data-character-motion=defeated] .body{opacity:.5;filter:grayscale(.8);transform:rotate(-12deg) scale(.85)}
 .actor[data-character-motion=holding]{--character-rest:scaleY(.97)}

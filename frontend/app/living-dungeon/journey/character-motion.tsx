@@ -38,7 +38,7 @@ export function CharacterMotion({ thing, world, walking, reaction, acting, pause
   const actor = useRef<HTMLSpanElement>(null);
   useAnimationPhase(actor, rate, [durationMs, state, pose, reaction].join(":"));
   return <span ref={actor} className={styles.actor} style={motionStyle} data-character={thing.id} data-character-motion={state}
-    data-character-facing={facing} data-acting={pose} data-reaction={reaction} data-action-motion={actionMotion}
+    data-character-wet={thing.tags.includes("wet") || undefined} data-character-facing={facing} data-acting={pose} data-reaction={reaction} data-action-motion={actionMotion}
     data-motion-paused={paused ? "true" : undefined} aria-hidden="true">
     <span className={styles.shadow} />
     <span className={styles.body}><span className={styles.facing} style={{transform:thing.id!=="player" && facing==="left" ? "scaleX(-1)" : undefined}}>{children}</span></span>

@@ -32,10 +32,7 @@ export function ConditionArt({ thing: t, world, covered = false }: { thing: Thin
     {world && burningPerson(world,t.id) && <g data-burning-person={t.id} className="person-flames">{[15,38,60].map((x,i)=><svg key={x} x={x} y={31+i%2*13} width="30" height="53" viewBox="345 30 320 520"><image href="/living-dungeon/items/wall-torch-lit-v1.webp" width="1024" height="1536"/></svg>)}</g>}
     {chained ? <image href="/living-dungeon/items/locked-chain-v1.webp" x="20" y="58" width="62" height="28"/> : t.tags.includes("bound") && <image href="/living-dungeon/items/rope-restraint-v1.webp" x="20" y="58" width="62" height="24"/>}
     {(t.kind === "object" && t.tags.includes("quiet") || covered) && <image href="/living-dungeon/items/muffling-cloth-v1.webp" x="8" y="42" width="84" height="48"/>}
-    {t.tags.includes("disguised") && <path d="M25 30q25-25 50 0l4 15-57 1Z" fill="#524632" stroke="#b49b6f" strokeWidth="2" />}
-    {t.tags.includes("wet") && <g fill="#a8d6dd" stroke="#437986" strokeWidth="1">{[20,48,77].map((x,i)=><path key={x} d={`M${x} ${35+i*12}q-10 16 0 16t0-16Z`} />)}</g>}
+    {t.kind !== "person" && t.tags.includes("wet") && <g fill="#a8d6dd" stroke="#437986" strokeWidth="1">{[20,48,77].map((x,i)=><path key={x} d={`M${x} ${35+i*12}q-10 16 0 16t0-16Z`} />)}</g>}
     {t.tags.includes("broken") && <g><rect x="23" y="79" width="54" height="18" rx="4" fill="#261c17e6"/><text x="50" y="92" textAnchor="middle" fill="#efc29e" fontSize="11">Broken</text></g>}
-    {t.tags.includes("distracted") && <text x="70" y="22" fill="#f1d799" stroke="#1a2119" strokeWidth="3" paintOrder="stroke" fontSize="26" fontWeight="bold">?</text>}
-    {t.tags.includes("friendly") && <path d="m73 16 5 5 10-11" fill="none" stroke="#bade9f" strokeWidth="4" />}
   </svg>;
 }
