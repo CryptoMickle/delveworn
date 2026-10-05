@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-10-05T18:21:11.028994+00:00",
-  "status": "foundation_verified_pending_partner_access",
+  "checkedAt": "2026-10-05T18:29:35.292905+00:00",
+  "status": "foundation_published_pending_partner_access",
   "unit": {
     "passed": 159,
     "failed": 0,
@@ -21,7 +21,9 @@
   "productionBuild": "pass",
   "visualReview": {
     "desktop": true,
-    "emulatedSmallIphone": true
+    "emulatedSmallIphone": true,
+    "publicDesktop": true,
+    "publicEmulatedSmallIphone": true
   },
   "paidProviderCalls": 0,
   "partnerRequestSubmitted": false,
@@ -37,5 +39,32 @@
   "microphone": "unperformed",
   "audibleMarin": "unperformed",
   "VoiceOver": "unperformed",
-  "deployment": null
+  "deployment": {
+    "codeCommit": "ad69369",
+    "id": "dpl_D2Hf8rPBroMeusX4W9W4yaX6U9Nb",
+    "url": "https://delveworn-o1lnfe7bs-crypto-mickle.vercel.app",
+    "publicAlias": "https://delveworn.app",
+    "aliasVerifiedBy": "Vercel inspect https://delveworn.app",
+    "readyState": "READY",
+    "target": "production",
+    "chatgptPlanConfiguredEnabled": false
+  },
+  "publicBrowser": {
+    "passed": 8,
+    "failed": 0,
+    "overlapsLocalCases": true,
+    "profiles": [
+      "desktop-chromium",
+      "small-iphone-webkit"
+    ],
+    "simulatedApiReplies": true,
+    "syntheticOnly": true,
+    "userSavesTouched": false
+  },
+  "candidateBrowser": {
+    "status": "blocked_by_vercel_authentication",
+    "attempted": 8,
+    "page": "Log in to Vercel",
+    "productChecksReached": false
+  }
 }

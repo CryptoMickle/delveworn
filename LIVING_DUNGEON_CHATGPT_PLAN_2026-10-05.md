@@ -44,6 +44,6 @@ Product description:
 
 ## Kontroll og publisering
 
-Resultater og publisert versjon føres i `audit/living-dungeon-chatgpt-plan-2026-10-05/RESULTAT.md` og `CHECKS.json` når avsluttende kontroll er ferdig.
+Publisert spillkode `ad69369` er READY/production på delveworn.app, deployment `dpl_D2Hf8rPBroMeusX4W9W4yaX6U9Nb`. ChatGPT-planvalg er konfigurert avslått. 159/159 enhets-/integrasjonsprøver (35 nye), åtte lokale desktop-/mobiltilfeller og de samme åtte offentlige etterkontrollene består. Typekontroll, berørt lint, produksjonsbygg og lokale/offentlige bilder er kontrollert. Nettleserprøvene bruker simulerte AI-svar. Fullt bevis og kandidatens innloggingsgrense står i [leveranserapporten](audit/living-dungeon-chatgpt-plan-2026-10-05/RESULTAT.md) og `CHECKS.json`.
 
 Ingen betalte AI-/tale-/transkripsjonsprøver, nøkkelhenting, ekstern kontakt, betaling eller abonnement er gjennomført. Simulerte svar dokumenterer adapteren og spillreglene; de beviser ikke OpenAIs godkjenning eller støtte i en virkelig konto. Fysisk iPhone, mikrofon, hørbar Marin, VoiceOver og førstegangsspillere er uutført i denne leveransen.
