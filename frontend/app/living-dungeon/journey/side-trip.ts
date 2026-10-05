@@ -1,3 +1,5 @@
+import { discoveryConnections } from './discovery-rules';
+import { UNDERCROFT_ROOM, SAFARI_ROOM, FACE_PASSAGE_ROOM } from './discovery-rooms';
 import type { Effect, Proposal, Save, World } from "./engine";
 import { looseMaterial } from "./world-rules";
 import { ALCOVE_ROOM, WORKS_ROOM, PENS_ROOM, LIFT_ROOM, ROOMS, DEEPER_ROOMS, roomDefinition } from "./rooms";
@@ -25,7 +27,7 @@ export function newDeeperSave(): Save {
 }
 export function newOpeningSave(): Save { return {...newDeeperSave(),version:16,echoReserveVersion:1,scenario:HEART_SCENARIO}; }
 /** A new campaign starts its own journal; historical openings are never upgraded. */
-export function newCampaignSave(): Save { return {...newOpeningSave(),campaignVersion:1}; }
+export function newCampaignSave(): Save { return {...newOpeningSave(),campaignVersion:1,discoveryVersion:1,discoveryEntries:0}; }
 export function newHeartSave(): Save { return {...newDeeperSave(),version:15,scenario:HEART_SCENARIO}; }
 export function seedHeartJourney(w: World): World { return extendHeartJourney(seedDeeperJourney(w)); }
 export function seedExpandedJourney(w: World): World {
@@ -81,7 +83,10 @@ function addAlcoveThings(w: World): World {
 }
 export type RoomConnection = { destination: number; door: string | null; optional?: boolean };
 export function roomConnections(w: World): RoomConnection[] {
+  const discoveries=discoveryConnections(w);
+  if(discoveries)return discoveries;
   const routes=baseConnections(w);
+  if(w.discovery && w.room===0) routes.push({destination:UNDERCROFT_ROOM,door:"discovery-stairs",optional:true},{destination:SAFARI_ROOM,door:"discovery-wall",optional:true},{destination:FACE_PASSAGE_ROOM,door:"discovery-face",optional:true});
   // Operating the manifold opens real escape routes on the map, not just an epilogue line.
   if(heartJourney(w)&&w.things.find(t=>t.id==='heart-manifold')?.tags.includes('open')&&[6,7,9,10].includes(w.room))return [{destination:4,door:null},...routes];
   return routes;

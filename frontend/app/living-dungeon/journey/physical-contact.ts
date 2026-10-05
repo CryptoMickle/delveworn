@@ -14,12 +14,17 @@ const reach = { contact: 12, object: 11, conversation: 21, throw: 45 };
 const local = (w: World, id: string) => w.things.find(t => t.id === id && (t.room === w.room || t.room === "party"));
 const length = (route: Point[]) => route.slice(1).reduce((sum, p, i) => sum + floorDistance(route[i], p), 0);
 const inside = (b: ReturnType<typeof floorObstacles>[number], p: Point) => p.left > b.left && p.left < b.right && p.top > b.top && p.top < b.bottom;
+// Secured crossing materials are handled from this bank’s actual anchor,
+// rather than by trying to stand in the middle of the water.
+const contactPoint = (w: World, target: string | Point, kind: Reach): Point => typeof target !== "string" ? target
+  : w.discovery && w.room === 13 && target === "safari-river" && kind === "object" ? {left:w.discovery.riverSide === "bank" ? 73 : 36,top:74}
+  : roomLayout(w).pointFor(target);
 
 export function clearContact(w: World, actor: string, target: string | Point, start: Point, kind: Reach = "contact", ignorePeople = false) {
-  const focus = typeof target === "string" ? roomLayout(w).pointFor(target) : target;
+  const focus = contactPoint(w,target,kind);
   const obstacles = floorObstacles(w, actor).filter(b => b.id !== target
     // A thrown object arcs over the low worktable; standing screens still block it.
-    && !(kind === "throw" && b.id === "workbench")
+    && !(kind === "throw" && (b.id === "workbench" || w.discovery && b.id === "safari-water"))
     // A maintained grip is not severed by another person's passing footprint.
     && !(ignorePeople && w.things.some(t => t.kind === "person" && t.id === b.id))
     // Reach onto a surface from its edge; people cannot reach through furniture.
@@ -32,7 +37,7 @@ export function clearContact(w: World, actor: string, target: string | Point, st
 export function contactRoute(w: World, actor: string, target: string | Point, kind: Reach = "contact", stepLimit?:number): Point[] | null {
   const person = local(w, actor), other = typeof target === "string" ? local(w, target) : null;
   if (!person || person.kind !== "person" || typeof target === "string" && !other) return null;
-  const layout = roomLayout(w), start = layout.pointFor(actor), focus = typeof target === "string" ? layout.pointFor(target) : target;
+  const layout = roomLayout(w), start = layout.pointFor(actor), focus = contactPoint(w,target,kind);
   const clear = (p: Point) => kind === "conversation" || clearContact(w, actor, target, p, kind);
   const alreadyClose=floorDistance(start, focus) <= reach[kind] + .1 && clear(start);
   if (alreadyClose && (!spacingRules(w) || crowdingAt(w,actor,start)<.08)) return [];
@@ -57,7 +62,7 @@ export function approachForEffect(w: World, actor: string, target: string | Poin
     throw new Error(`${who} cannot reach ${what}. ${local(w, actor)?.tags.includes("bound") ? "Free the bound person first." : "Clear a path or bring the target closer first."}`);
   }
   if (route.length) {
-    const focus = typeof target === "string" ? roomLayout(w).pointFor(target) : target;
+    const focus = contactPoint(w,target,kind);
     motions.push({ actor, route, focus }); w.actors = { ...w.actors, [actor]: route.at(-1)! };
     if (actor === "player" && w.navigation) w.navigation.point = route.at(-1)!;
   }

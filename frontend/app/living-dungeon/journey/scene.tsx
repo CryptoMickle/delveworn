@@ -8,7 +8,7 @@ import { isMountedTorch, isWallTorch } from "./rooms";
 import { useEffect, useImperativeHandle, useId, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { getEnemyArt } from "../../dungeon/scene";
 import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
-import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_ART, WITNESS_FACE, RookSprite } from "../mind/art";
+import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_ART, WITNESS_FACE, RookSprite, MountedAvatar } from "../mind/art";
 import { kevinThankYouOffer } from "./item-agreements";
 import { vitality } from "./combat";
 import { activeCompany, following } from "./milo-company";
@@ -24,7 +24,7 @@ import { CHARACTER_SCALE, CHARACTER_ART_SCALE, visibleActorHeight, PROP_SCALE, s
 import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
 import {GateArtwork} from "./painted-props";
 import {loadingRampState} from "./repair-description";
-import { CrossingArt, EchoPreparations } from "./world-art";
+import { CrossingArt, EchoPreparations, DiscoveryStatus, DiscoveryScenery } from "./world-art";
 import { roomLayout, sceneLocation, BENCH_POSITION } from "./scene-layout";
 import { roomMaterials } from "./scene-details";
 import { SceneAnnotations, RoomMaterials } from "./scene-annotations";
@@ -45,6 +45,7 @@ import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments"
 import { useActorMotion } from "./use-actor-motion";
 import {sceneInspectionTargets} from './scene-inspection';
 import {SceneInspectionChoice} from './scene-inspection-choice';
+import { discoveryProp, discoveryPortal, discoveryPropLabel, discoveryTerrain, discoveryRoom, hasWorkbench } from "./discovery-scene";
 import {tiedOpenMaterial} from './tied-support';
 export type SceneControl = { walkTo(point: Point): void; stop(): void; position(): Point };
 export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, moment = null, onPlaybackComplete, children, onHelperAction, onEmergencyEscape, helperDisabled = false }: { arrivalHint?: string; arrival?: ReactNode; sound?: JourneySoundBridge; sceneControlRef?: RefObject<SceneControl | null>; onPlaybackComplete?: (id:string)=>void; walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; onEmergencyEscape?: () => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; compact?: boolean; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
@@ -117,7 +118,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
     const target = { left: Math.round(point.left * 100) / 100, top: Math.round(point.top * 100) / 100 };
     const startingWidth = player.current ? `${parseFloat(getComputedStyle(player.current).width) / player.current.parentElement!.clientWidth * 100}%` : undefined;
     const motionPlan = onWalk(target, currentPosition(), currentPosition("milo"));
-    if (!motionPlan) { setWalkHint(animation.current ? "That spot is blocked. Still walking to your last destination." : "Choose a clear spot on the floor."); return; }
+    if (!motionPlan) { setWalkHint(world.discovery?.riding ? "Dismount before choosing another spot on the bank." : animation.current ? "That spot is blocked. Still walking to your last destination." : "Choose a clear spot on the floor."); return; }
     const {route,companionRoute} = motionPlan;
     setCompanionWalk({room:resolvedWorld.room,turn:resolvedWorld.turn,key:++companionSerial.current,beat:companionRoute.length > 1 ? {kind:"approach",target:"milo",name:"Milo",text:"Milo follows you.",from:companionRoute[0],point:companionRoute.at(-1)!,route:companionRoute} : null});
     // Replace the old movement only after the new route is accepted. Detach its
@@ -181,16 +182,16 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
   }));
   const remaining = Math.min(...things.filter(t => conditions.fires.includes(t.id)).map(t => Math.max(0, (t.litAt ?? world.turn) + 2 - world.turn)));
   const renderProp = (t: Thing, benchIndex?: number) => {
-    const bench = benchIndex !== undefined, torch = isMountedTorch(t), door = t.id === room.door || t.id === "supply-hatch";
+    const bench = benchIndex !== undefined, torch = isMountedTorch(t), door = t.id === room.door || t.id === "supply-hatch" || discoveryPortal(world, t.id);
     const spot = bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : t.id === "equipped-sword" && t.position ? t.position : layout.pointFor(t.id);
-    const machine = machineArtState(t,world);
-    const size = t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.wallTorch : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : t.id === "bell" ? PROP_SCALE.bell : displayPropSize(t,world.living?.functions[t.id]);
-    return <button key={t.id} data-scene-target={t.id} data-machine={machine ? true : undefined} data-source={t.id === "lift-route-plan" || undefined} data-in-transit={playback.beat?.kind === "transfer" && playback.beat.target === t.id && playback.beat.interaction?.kind === "place" || undefined} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...sceneSize(size, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%`, zIndex: bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${characterName(t)}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!torch && !door && t.id !== "conduit" && t.id !== "bell" && t.id !== "lift-route-plan" && t.id !== "archive-thud-record" && t.water === undefined || undefined}>
-      {t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : door ? <GateArtwork thing={t}/> : t.id === "conduit" ? <AtlasSprite part="relay" /> : <LoosePropArt thing={t} world={world} />}
+    const machine = machineArtState(t,world), discovery = discoveryProp(t, world), discoveryLabel = discoveryPropLabel(t, world), terrain = discoveryTerrain(world, t.id);
+    const size = terrain ? { height: 130, aspect: t.id === "safari-river" ? 1.7 : 1.1 } : discovery ?? (t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.wallTorch : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : t.id === "bell" ? PROP_SCALE.bell : displayPropSize(t,world.living?.functions[t.id]));
+    return <button key={t.id} data-scene-target={t.id} data-discovery-terrain={terrain ? t.id : undefined} data-machine={machine ? true : undefined} data-source={t.id === "lift-route-plan" || undefined} data-in-transit={playback.beat?.kind === "transfer" && playback.beat.target === t.id && playback.beat.interaction?.kind === "place" || undefined} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...sceneSize(size, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%`, zIndex: bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-label={`Inspect ${characterName(t)}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!torch && !door && t.id !== "conduit" && t.id !== "bell" && t.id !== "lift-route-plan" && t.id !== "archive-thud-record" && t.water === undefined || undefined}>
+      {terrain ? <span className={styles.terrainTarget} aria-hidden="true" /> : discovery ? <LoosePropArt thing={t} world={world} /> : t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : door ? <GateArtwork thing={t}/> : t.id === "conduit" ? <AtlasSprite part="relay" /> : <LoosePropArt thing={t} world={world} />}
 
       {(t.water !== undefined || torch || door || t.id === "conduit" || t.id === "bell") && <ConditionArt thing={t.id==="stores-door"?{...t,tags:t.tags.filter(tag=>tag!=="broken")}:t} covered={world.attachments.some(a => a.target === t.id && a.mode === "smother")} />}
       {door && t.id !== "stores-door" && t.id === room.door && conditions.braced && !holdingGate(world) && !tiedOpenMaterial(world,t.id) && <span className={styles.doorBrace} role="img" aria-label="The gate is held open by a support" />}
-      <small data-object-label={t.id}>{torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? t.id === "supply-hatch" ? <>ALCOVE<br/>{t.tags.includes("open")?"OPEN":"LOCKED"}</> : t.id === "alcove-return" ? <>TO KEVIN<br/>{t.tags.includes("open")?"OPEN":"LATCH CLOSED"}</> : t.id === "stores-door" && world.living ? <>{t.tags.includes("open")?"OPEN":"CLOSED"}<br/>{loadingRampState(world)==="rope"?"LINE SECURED":loadingRampState(world)==="broken"?"RAMP BROKEN":"RAMP REPAIRED"}</> : holdingGate(world) ? "MILO HOLDS" : conditions.braced ? tiedOpenMaterial(world,t.id) ? "TIED OPEN" : "BRACED OPEN" : t.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? <>CONDUIT<br />{t.tags.includes("open") && !t.tags.includes("broken") ? "OPEN" : "STOPPED"}</> : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : t.water !== undefined ? t.id === "echo-water" ? t.water > 0 ? `RESERVE ${t.water}` : "EMPTY RESERVE" : `WATER ${t.water}` : <>{characterName(t)}{machine&&<><br/><span data-machine-label={t.id}>{machine.label}</span></>}</>}</small>
+      <small data-object-label={t.id}>{discoveryLabel ?? (torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? t.id === "supply-hatch" ? <>ALCOVE<br/>{t.tags.includes("open")?"OPEN":"LOCKED"}</> : t.id === "alcove-return" ? <>TO KEVIN<br/>{t.tags.includes("open")?"OPEN":"LATCH CLOSED"}</> : t.id === "stores-door" && world.living ? <>{t.tags.includes("open")?"OPEN":"CLOSED"}<br/>{loadingRampState(world)==="rope"?"LINE SECURED":loadingRampState(world)==="broken"?"RAMP BROKEN":"RAMP REPAIRED"}</> : holdingGate(world) ? "MILO HOLDS" : conditions.braced ? tiedOpenMaterial(world,t.id) ? "TIED OPEN" : "BRACED OPEN" : t.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? <>CONDUIT<br />{t.tags.includes("open") && !t.tags.includes("broken") ? "OPEN" : "STOPPED"}</> : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : t.water !== undefined ? t.id === "echo-water" ? t.water > 0 ? `RESERVE ${t.water}` : "EMPTY RESERVE" : `WATER ${t.water}` : <>{characterName(t)}{machine&&<><br/><span data-machine-label={t.id}>{machine.label}</span></>}</>)}</small>
     </button>;
   };
   const lastSoundThing = world.lastSound && things.find(t => t.id === world.lastSound!.source);
@@ -198,7 +199,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
   return <div id="journey-room" className={styles.room} aria-label="The room as it is now">
     <div className={styles.roomCanvas} data-room-canvas>
     <div className={styles.roomTop}><span>{room.name}</span><span>Turn {world.turn} · Suspicion {world.alert}/5</span></div>
-    <div ref={painting} data-room-painting className={`${styles.painting} ${onWalk ? styles.walkable : ""} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} style={{ backgroundImage: `url('${room.art}')`, "--item-play-state": playback.paused ? "paused" : "running", "--room-reveal-duration": `${1000/playback.speed}ms` } as CSSProperties} data-light={conditions.dark ? "dark" : "lit"} data-walking={!!destination || undefined}
+    <div ref={painting} data-room-painting className={`${styles.painting} ${onWalk ? styles.walkable : ""} ${conditions.dark ? styles.darkRoom : ""} ${conditions.smoke ? styles.smokyRoom : ""}`} style={{ backgroundImage: `url('${room.art}')`, "--item-play-state": playback.paused ? "paused" : "running", "--room-reveal-duration": `${1000/playback.speed}ms` } as CSSProperties} data-discovery-room={discoveryRoom(world) ? world.room : undefined} data-river-side={world.room === 13 ? world.discovery?.riverSide : undefined} data-light={conditions.dark ? "dark" : "lit"} data-walking={!!destination || undefined}
       role={onWalk ? "group" : undefined} aria-label={onWalk ? "Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused." : undefined} tabIndex={onWalk ? 0 : undefined}
       onPointerDown={event => { pointer.current = { x: event.clientX, y: event.clientY }; }} onPointerCancel={() => { pointer.current = null; }}
       onClickCapture={event=>{
@@ -236,13 +237,16 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
         <path d={worksPassable(world)?"M780 230Q900 210 1000 232V574Q865 562 735 550Z":"M680 209Q862 177 1000 210V591Q838 579 657 532Z"} fill="url(#works-water-fade)"/>
         <path d={worksPassable(world)?"M860 267Q930 258 1000 266":"M765 247Q882 235 1000 250"} fill="none" stroke="#b6d6d0" strokeWidth="3" opacity={worksPassable(world)?".25":".55"}/>
       </svg>}
+      <DiscoveryScenery world={world} />
       <CrossingArt world={world} onSelect={onSelect} /><EchoPreparations world={world} />
-      <div className={styles.workspace} style={{ left: `${BENCH_POSITION.left}%`, top: `${BENCH_POSITION.top}%`, width: `${WORKBENCH_WIDTH / 10}%`, aspectRatio: String(WORKBENCH_ASPECT), zIndex: Math.round(BENCH_POSITION.top * 10) }} role="group" aria-label="Worktable">
+      {hasWorkbench(world) && <div className={styles.workspace} style={{ left: `${BENCH_POSITION.left}%`, top: `${BENCH_POSITION.top}%`, width: `${WORKBENCH_WIDTH / 10}%`, aspectRatio: String(WORKBENCH_ASPECT), zIndex: Math.round(BENCH_POSITION.top * 10) }} role="group" aria-label="Worktable">
         <WorkbenchArtwork />{layout.bench.map((t, i) => materials.bench.includes(t) ? renderProp(t, i) : null)}
         <span data-room-landmark="workspace" className={styles.zoneTable}>WORKSPACE</span>
-      </div>
+      </div>}
       {layout.people.map(t => {
-        const spot = layout.pointFor(t.id), size = CHARACTER_ART_SCALE[t.id as SceneCharacter];
+        const mounted = t.id === "player" && world.room === 13 && !!world.discovery?.riding;
+        const animal = layout.pointFor("safari-wildebeest");
+        const spot = mounted ? {left:animal.left+3,top:animal.top-13} : layout.pointFor(t.id), size = mounted ? {height:112,aspect:1060/650} : CHARACTER_ART_SCALE[t.id as SceneCharacter];
         const walking = t.id === "player" && !!destination || acting.moving === t.id || companionMotion.moving === t.id;
         const pose = characterInteraction(playback.beat, t.id);
         const reaction = interactionReaction(playback.beat, t.id);
@@ -256,13 +260,13 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
           direction = { facing: movementFacing(from, to, direction.facing), orientation: movementOrientation(from, to, direction.orientation) };
         }
         return <button key={t.id} data-scene-target={t.id} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); if (t.id === "player") player.current = node; }}
-          data-person-id={t.id} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined}
+          data-person-id={t.id} data-mounted={mounted || undefined} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined}
           data-back-wall={spot.top < 35 || undefined} data-interaction-role={pose} className={styles.figure}
-          style={{ ...sceneSize({ ...size, height: visibleActorHeight(size.height * floorScale(spot), spot.top) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) }}
+          style={{ ...sceneSize({ ...size, height: visibleActorHeight(size.height * floorScale(spot), spot.top) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: mounted ? Math.round(animal.top*10)+1 : Math.round(spot.top * 10) }}
           onClick={() => onSelect(t.id)} aria-label={`Inspect ${characterName(t)}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={reaction}>
           <CharacterMotion key={`${playback.beat ? playback.key : "idle"}:${t.id}`} thing={t} world={world} walking={walking} facing={direction.facing}
             reaction={reaction} acting={pose} paused={playback.paused} speed={playback.speed} duration={playback.beat ? beatDuration(playback.beat) : undefined}>
-            {t.id === "player" && (world.swordSheathed || !swordHeldByPlayer(world)) ? <SheathedAvatar unarmed={!swordHeldByPlayer(world)} orientation={direction.orientation} facing={direction.facing} walking={walking} />
+            {mounted ? <MountedAvatar facing={direction.facing} /> : t.id === "player" && (world.swordSheathed || !swordHeldByPlayer(world)) ? <SheathedAvatar unarmed={!swordHeldByPlayer(world)} orientation={direction.orientation} facing={direction.facing} walking={walking} />
               : <CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} />}
             <ConditionArt thing={t} world={world} />
           </CharacterMotion>
@@ -305,6 +309,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
       </div>
       <button onClick={onEmergencyEscape} disabled={helperDisabled || !!playback.beat || !!emergencyExit.blocked} aria-describedby={`${descriptionPrefix}-escape-summary${emergencyExit.blocked || emergencyExit.brokenPromises.length ? ` ${descriptionPrefix}-escape-note` : ""}`}>Leave via emergency route</button>
     </section>}
+    <DiscoveryStatus world={world} />
     <ReportStatus world={world} onSelect={onSelect} onWait={onHelperAction?()=>onHelperAction("wait"):undefined} disabled={helperDisabled} />
     {activeHelper(world) && <section className={styles.helperStatus} aria-label={activeHold(world) ? "Milo’s support" : "Milo's errand"}>
       <p role="status"><b>Milo:</b> {helperStatus(world)}</p>
@@ -330,8 +335,9 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
 }
 
 export function JourneyPortrait({ person }: { person: Thing }) {
-  const art = person.id === "gary" ? getEnemyArt(1,1) : person.id === "echo" ? getEnemyArt(3,31) : person.id === "witness" ? WITNESS_ART : person.id === "thud" ? getEnemyArt(2,1) : person.id === "overseer" ? getEnemyArt(3,21) : null;
+  const art = person.id === "gary" ? getEnemyArt(1,1) : person.id === "echo" ? getEnemyArt(3,31) : person.id === "witness" ? WITNESS_ART : person.id === "thud" ? getEnemyArt(2,1) : person.id === "overseer" ? getEnemyArt(3,21) : person.id === "rune-keeper" ? getEnemyArt(2,21) : person.id === "court-king" ? getEnemyArt(3,31) : person.id === "court-queen" ? getEnemyArt(0,31) : null;
+  if (person.id === "safari-crocodile" || person.id === "safari-wildebeest") return <svg className={styles.portrait} viewBox={person.id === "safari-crocodile" ? "65 15 1470 973" : "0 20 1208 1267"} role="img" aria-label={`Portrait of ${person.name}`}><image href={`/living-dungeon/discovery/${person.id}-v1.webp`} width={person.id === "safari-crocodile" ? 1536 : 1222} height={person.id === "safari-crocodile" ? 1024 : 1287} /></svg>;
   const src = art?.src ?? (person.id === "kevin" ? "/characters/merchant-quartermaster-kevin.webp" : person.id === "milo" ? MILO_PORTRAIT : "/dungeon/adventurer-south.webp");
-  const box = person.id === "gary" ? "205 25 330 330" : person.id === "echo" ? "650 45 400 400" : person.id === "kevin" ? "585 85 280 280" : person.id === "witness" ? WITNESS_FACE : person.id === "thud" ? "675 135 350 350" : person.id === "overseer" ? "620 40 360 360" : person.id === "milo" ? "0 0 1254 1254" : "155 15 195 195";
+  const box = person.id === "gary" ? "205 25 330 330" : person.id === "echo" ? "650 45 400 400" : person.id === "kevin" ? "585 85 280 280" : person.id === "witness" ? WITNESS_FACE : person.id === "thud" ? "675 135 350 350" : person.id === "overseer" ? "620 40 360 360" : person.id === "milo" ? "0 0 1254 1254" : person.id === "rune-keeper" ? "645 135 410 410" : person.id === "court-king" ? "650 45 400 400" : person.id === "court-queen" ? "705 35 320 320" : "155 15 195 195";
   return <svg className={styles.portrait} viewBox={box} role="img" aria-label={`Portrait of ${characterName(person)}`}><image href={src} width={art?.width ?? (person.id === "kevin" ? 1672 : person.id === "player" ? 480 : 1254)} height={art?.height ?? (person.id === "kevin" ? 941 : person.id === "player" ? 499 : 1254)} /></svg>;
 }

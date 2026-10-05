@@ -10,6 +10,11 @@ export const CHARACTER_SCALE = {
   echo: { height: 270, aspect: 970 / 885 },
   thud: { height: 205, aspect: 590 / 635 },
   overseer: { height: 198, aspect: 900 / 930 },
+  "rune-keeper": { height: 210, aspect: 735 / 637 },
+  "safari-crocodile": { height: 112, aspect: 1470 / 973 },
+  "safari-wildebeest": { height: 135, aspect: 1208 / 1267 },
+  "court-king": { height: 225, aspect: 1206 / 1245 },
+  "court-queen": { height: 188, aspect: 680 / 910 },
 } as const;
 // Keep CHARACTER_SCALE's historic placement footprint for saved walking routes.
 // Artwork can have a different silhouette without rearranging the room or its obstacles.

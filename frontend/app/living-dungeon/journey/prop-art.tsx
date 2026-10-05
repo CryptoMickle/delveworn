@@ -8,9 +8,13 @@ import { machineArtState } from "./machine-art-state";
 import { isWallTorch } from "./rooms";
 import { burningPerson } from "./projectiles";
 import { hasLockedChain } from "./restraint-description";
+import { discoveryProp, discoveryImageGeometry } from "./discovery-scene";
 
 /** Painted material families preserve arbitrary player names and checked abilities. */
 export function LoosePropArt({thing:t,world}:{thing:Thing;world?:World}) {
+  const discovery = discoveryProp(t, world);
+  const geometry=discovery ? discoveryImageGeometry(discovery.asset) : null;
+  if (discovery && geometry) return <svg viewBox={geometry.viewBox} aria-hidden="true" data-discovery-art={t.id} data-prop-condition={t.tags.includes("open") ? "open" : "intact"}><image href={discovery.asset} width={geometry.width} height={geometry.height} /></svg>;
   if(t.id==="equipped-sword")return <svg viewBox="0 0 1024 1024" aria-hidden="true" data-item-art="adventurer-sword"><image href="/living-dungeon/items/adventurer-sword-v1.webp" width="1024" height="1024"/></svg>;
   if(isWallTorch(t.id))return <HandTorchArtwork lit={t.tags.includes("burning")} fallen={!!t.position}/>;
   if(t.water!==undefined)return <WaterJugArtwork/>;

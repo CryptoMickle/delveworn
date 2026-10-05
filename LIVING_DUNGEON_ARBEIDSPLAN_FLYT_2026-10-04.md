@@ -1,5 +1,10 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
+## Ny avgrenset bestilling 5. oktober: trapper, elv og skjult hoff
+
+Brukerens nye romidé gjennomføres i **den ene hovedreisen**: undercroft med ekte passordkiste, veggbrekk til en kort landingshylle ved savanneelv, krokodiller og gnu, samt munnpassasje og skjult hoff. Eksisterende lagringer får et uttrykkelig valg og eksakt før-kopi; historisk avspilling endres ikke. [Avgrensninger og leveransekontroll](LIVING_DUNGEON_DISCOVERY_2026-10-05.md). Status: under utvikling og lokal kontroll, ikke publisert. Denne bestillingen overstyrer eldre neste-punkter for denne leveransen; det opprettes ingen ny parallell journey.
+
+
 ## Gjenopprettet 5. oktober kl. 21:21: tale og AI fungerer på serveren igjen
 
 Brukeren bekreftet API-påfyll. Tre små, virkelige og isolerte prøver på **delveworn.app** besto: transkribering ga korrekt tekst (HTTP 200, 2,357 s), Marin ga gyldig PCM (HTTP 200, 2,267 s total transport / 1,761 s første lydbyte), og kreativ AI ga et motorvalidert dialogforslag (HTTP 200, `source: ai`, 3,974 s). Gary svarte relevant på inspector-bløffen uten å innvilge uforespurte handlinger. Ingen handling eller brukerlagring er utført. Dette dokumenterer serverfunksjon etter påfyll, ikke en fysisk mikrofon-/hørbarhetstest eller en før/etter-hastighetsgevinst.

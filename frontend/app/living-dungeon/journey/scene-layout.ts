@@ -5,6 +5,7 @@ import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } f
 import type { Thing, World } from "./engine";
 import { roomDefinition, isMountedTorch } from "./rooms";
 import { loosePropSize } from "./prop-shape";
+import { discoveryPositions, discoveryPersonPosition, discoveryPersonPlacementAllowed, discoveryTorchPosition, hasWorkbench } from "./discovery-scene";
 
 export type Point = { left: number; top: number };
 export const EXIT_POSITION = { left: 88, top: 39 };
@@ -29,9 +30,10 @@ export function roomLayout(world: World) {
   const scenic: Record<string, Point> = ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") ? world.room === 6 ? {
     "works-pump": {left:17,top:47}, "works-sluice": {left:77,top:47},
   } : world.room === 8 ? {"lift-winch":{left:77,top:47}} : world.room === 9 ? {"foundry-forge":{left:22,top:41},"foundry-basin":{left:73,top:47}} : world.room===10 ? {"office-register":{left:22,top:40}} : world.room===11 ? {"heart-manifold":{left:20,top:45},"heart-governor":{left:74,top:44}} : {} : {};
+  Object.assign(scenic, discoveryPositions(world));
   if (world.campaign && world.room === 8 && things.some(t => t.id === 'lift-route-plan' && t.place === 'table')) scenic['lift-route-plan'] = { left: 25, top: 30 };
-  const exitPoint: Point = world.scenario === "journey-heart-v1" && [9,10,11].includes(world.room) ? {left:88,top:44} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 8 ? {left:50,top:32} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 7 ? {left:83,top:34} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 6 ? {left:92,top:46} : EXIT_POSITION;
-  const torchPoint: Point = ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && [6,7,8,9,10,11].includes(world.room) ? {left:8,top:26} : WALL_TORCH_POSITION;
+  const exitPoint: Point = discoveryPositions(world)[room.door] ?? (world.scenario === "journey-heart-v1" && [9,10,11].includes(world.room) ? {left:88,top:44} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 8 ? {left:50,top:32} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 7 ? {left:83,top:34} : ["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && world.room === 6 ? {left:92,top:46} : EXIT_POSITION);
+  const torchPoint: Point = discoveryTorchPosition(world) ?? (["journey-deeper-v1","journey-heart-v1"].includes(world.scenario??"") && [6,7,8,9,10,11].includes(world.room) ? {left:8,top:26} : WALL_TORCH_POSITION);
   const points = new Map<string, Point>([[room.door, exitPoint], ["conduit", CONDUIT_POSITION], ...Object.entries(scenic)]);
   if(things.some(t=>t.id===room.torch && isMountedTorch(t))) points.set(room.torch,torchPoint);
   if(sideTrip(world)&&world.room===1)points.set("supply-hatch",HATCH_POSITION);
@@ -44,32 +46,32 @@ export function roomLayout(world: World) {
   const workbench = box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67);
   for (const t of [...people].sort((a, b) => CHARACTER_SCALE[b.id as SceneCharacter].height - CHARACTER_SCALE[a.id as SceneCharacter].height)) {
     const size = CHARACTER_SCALE[t.id as SceneCharacter];
-    const start = preferred[t.id === "player" ? world.navigation?.anchorPlace ?? t.place : t.place]?.[t.id === "player" || t.id === "milo" ? t.id : "npc"] ?? preferred.entry.player;
+    const start = discoveryPersonPosition(world, t) ?? preferred[t.id === "player" ? world.navigation?.anchorPlace ?? t.place : t.place]?.[t.id === "player" || t.id === "milo" ? t.id : "npc"] ?? preferred.entry.player;
     const candidates = [start];
     for (const y of [start.top, 40, 49, 62, 77, 84, 87]) for (const x of [18, 28, 40, 55, 68, 80, 87]) candidates.push({ left: x, top: y });
     candidates.sort((a, b) => Math.abs(a.left - start.left) + Math.abs(a.top - start.top) - Math.abs(b.left - start.left) - Math.abs(b.top - start.top));
     const bounds = (p: Point) => box(p, Math.max(size.height * size.aspect / 10, Math.min(30, Math.max(15, shortName(t).length * 1.9))), size.height / 6.67, 8);
-    const point = candidates.find(p => inside(bounds(p)) && !occupied.some(b => overlaps(bounds(p), b))
+    const point = candidates.find(p => inside(bounds(p)) && discoveryPersonPlacementAllowed(world,t.id,p) && !occupied.some(b => overlaps(bounds(p), b))
       // A person can stand behind the worktable, but not through its front or surface.
-      && (p.top <= BENCH_POSITION.top - 14 || !overlaps(box(p, size.height * size.aspect / 10, size.height / 6.67), workbench))
+      && (!hasWorkbench(world) || p.top <= BENCH_POSITION.top - 14 || !overlaps(box(p, size.height * size.aspect / 10, size.height / 6.67), workbench))
       && !fixtures.some(b => overlaps(box(p, size.height * size.aspect / 10, size.height / 6.67), b))) ?? start;
     points.set(t.id, point); occupied.push(bounds(point));
     bodies.push(box(point, size.height * size.aspect / 10, size.height / 6.67));
   }
   // Small floor props can sit beside a figure without reserving the entire name caption.
   const floorOccupied = [...bodies, ...fixtures];
-  floorOccupied.push(box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67, 7, 5));
+  if (hasWorkbench(world)) floorOccupied.push(box(BENCH_POSITION, WORKBENCH_WIDTH / 10, WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67, 7, 5));
   const loose = things.filter(t => t.kind === "object" && zones.includes(t.place) && !isMountedTorch(t) && t.id !== room.door && t.id !== "conduit" && t.id !== "supply-hatch" && !world.attachments.some(a => a.material === t.id));
   const positioned = loose.filter(t => t.position || scenic[t.id]);
   for (const t of positioned) { const point=t.position ?? scenic[t.id]; points.set(t.id,point); floorOccupied.push(box(point,12,14,0,6)); }
-  const bench = loose.filter(t => !t.position && !scenic[t.id] && onWorkbench(t));
+  const bench = loose.filter(t => !t.position && !scenic[t.id] && hasWorkbench(world) && onWorkbench(t));
   bench.forEach((t, i) => {
     const x = [26, 60, 86][i];
     if (x !== undefined) points.set(t.id, { left: BENCH_POSITION.left - WORKBENCH_WIDTH / 20 + x / 100 * WORKBENCH_WIDTH / 10, top: BENCH_POSITION.top - WORKBENCH_WIDTH / WORKBENCH_ASPECT / 6.67 * (1 - (24 + i * 5) / 100) });
   });
   // Existing placements also validate saved walks. Keep them identical, then fill gaps with small materials.
-  const legacyFloor = loose.filter(t => !t.position && !scenic[t.id] && !onWorkbench(t) && (hasPaintedProp(t) || t.id.startsWith("made-")));
-  const floor = [...legacyFloor, ...loose.filter(t => !t.position && !scenic[t.id] && !onWorkbench(t) && !legacyFloor.includes(t))];
+  const legacyFloor = loose.filter(t => !t.position && !scenic[t.id] && (!hasWorkbench(world) || !onWorkbench(t)) && (hasPaintedProp(t) || t.id.startsWith("made-")));
+  const floor = [...legacyFloor, ...loose.filter(t => !t.position && !scenic[t.id] && (!hasWorkbench(world) || !onWorkbench(t)) && !legacyFloor.includes(t))];
   const renderedFloor: Thing[] = [...positioned];
   for (const t of floor) {
     const columns = t.place === "entry" ? [8, 36, 24] : t.place === "gate" ? [90, 76, 65] : [38, 48, 60, 72];

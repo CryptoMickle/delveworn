@@ -1,3 +1,4 @@
+import { DISCOVERY_ROOMS } from './discovery-rooms';
 import { INITIAL } from "../freeplay/v3/engine";
 import type { Thing } from "./engine";
 import { HEART_ROOMS } from './heart-rooms';
@@ -19,7 +20,7 @@ export const DEEPER_ROOMS = {
 export const ALCOVE_ROOM = 5;
 export const ALCOVE = {name:"The Supply Alcove",art:"/living-dungeon/overgrown-room-v1.webp",watcher:null,door:"alcove-return",torch:"alcove-torch",goal:"Choose what to take, then return to Kevin’s stores.",story:"A forgotten supply nook. Cord, fabric and slats wait on the floor. Take what helps your idea, ask Milo to carry something, or leave it for later. The hatch leads back to Kevin.",example:"Ask Milo to bring me the spare cord, then return together to Kevin’s stores."};
 export function roomDefinition(index: number) {
-  const room = index === ALCOVE_ROOM ? ALCOVE : HEART_ROOMS[index as keyof typeof HEART_ROOMS] ?? DEEPER_ROOMS[index as keyof typeof DEEPER_ROOMS] ?? ROOMS[index];
+  const room = index === ALCOVE_ROOM ? ALCOVE : DISCOVERY_ROOMS[index as keyof typeof DISCOVERY_ROOMS] ?? HEART_ROOMS[index as keyof typeof HEART_ROOMS] ?? DEEPER_ROOMS[index as keyof typeof DEEPER_ROOMS] ?? ROOMS[index];
   if (!room) throw new Error("That room is not connected to this journey.");
   return room;
 }
@@ -29,7 +30,7 @@ export function roomDisplayDefinition(index: number) {
   return index === WORKS_ROOM ? { ...room, goal: "Make a way past the floodwater to the old lift." } : room;
 }
 export const isMountedTorch = (t: Thing) => isWallTorch(t.id) && !t.tags.includes("portable");
-export const isWallTorch = (id: string) => ROOMS.some(r=>r.torch===id) || id===ALCOVE.torch || [...Object.values(DEEPER_ROOMS),...Object.values(HEART_ROOMS)].some(r=>r.torch===id);
+export const isWallTorch = (id: string) => ROOMS.some(r=>r.torch===id) || id===ALCOVE.torch || [...Object.values(DEEPER_ROOMS),...Object.values(HEART_ROOMS),...Object.values(DISCOVERY_ROOMS)].some(r=>r.torch===id);
 export function startingThings(): Thing[] {
   const first: Thing[] = INITIAL.map(t => ({ ...t, tags: [...t.tags], room: t.id === "player" || t.id === "milo" || t.place === "player" ? "party" : 0 }));
   first.find(t => t.id === "door")!.description = "The gate leads to Kevin’s stores. Open it and free Milo before travelling together. You can return for belongings you leave here.";

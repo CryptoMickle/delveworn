@@ -26,11 +26,11 @@ const bytes = (value: string) => new TextEncoder().encode(value).byteLength;
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 const exactKeys = (value: Record<string, unknown>, keys: string[]) => Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 export function transferSlot(key: string) {
-  return JOURNEY_TRANSFER_SLOTS.find(slot => key === slot.key || (key.startsWith(`${slot.key}:ending:`) && /^[\w-]{8,80}:\d{1,6}$/.test(key.slice(slot.key.length + 8))));
+  return JOURNEY_TRANSFER_SLOTS.find(slot => key === slot.key || [":ending:", ":before-paths:"].some(suffix => key.startsWith(`${slot.key}${suffix}`) && /^[\w-]{8,80}:\d{1,6}$/.test(key.slice(slot.key.length + suffix.length))));
 }
 export function transferEntryName(key: string) {
   const slot = transferSlot(key);
-  return slot ? `${slot.name}${key === slot.key ? '' : ' · completed ending'}` : 'Unrecognized journey';
+  return slot ? `${slot.name}${key === slot.key ? '' : key.startsWith(`${slot.key}:before-paths:`) ? ' · before new paths' : ' · completed ending'}` : 'Unrecognized journey';
 }
 /** Export only known game slots. Raw strings, even unreadable ones, are kept
  * byte-for-byte. No account data, preferences or unrelated games are read. */
@@ -76,7 +76,8 @@ export function parseJourneyTransfer(raw: string): JourneyTransfer {
     try { save = JSON.parse(entry.raw) as Save; } catch { throw new Error(`${transferEntryName(entry.key)} cannot be read. Keep this backup and the original browser data; automatic restore is unavailable. Nothing was changed.`); }
     const world = restoreSave(save);
     if (!world || !matchesSlot(slot.key, save)) throw new Error(`${transferEntryName(entry.key)} is unreadable or belongs to a different journey. Keep the backup and original browser data. Nothing was changed.`);
-    if (entry.key !== slot.key && (!world.won || entry.key !== `${slot.key}:ending:${save.runId}:${world.turn}`)) throw new Error('A completed ending does not match its saved identity. Nothing was changed.');
+    if (entry.key.startsWith(`${slot.key}:before-paths:`) && (save.discoveryVersion || entry.key !== `${slot.key}:before-paths:${save.runId}:${world.turn}`)) throw new Error("An earlier copy does not match its saved identity. Nothing was changed.");
+    if (entry.key.startsWith(`${slot.key}:ending:`) && (!world.won || entry.key !== `${slot.key}:ending:${save.runId}:${world.turn}`)) throw new Error('A completed ending does not match its saved identity. Nothing was changed.');
   }
   return value as JourneyTransfer;
 }

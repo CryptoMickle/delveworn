@@ -1,0 +1,210 @@
+[
+  {
+    "id": "safari-river",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-dfce41d9-449e-4d5f-8cb7-647c54209632.png",
+    "path": "/living-dungeon/discovery/safari-river-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "alpha": null,
+    "bbox": null,
+    "tool": "built-in image_gen",
+    "mode": "edit",
+    "description": "Painted Delveworn game background"
+  },
+  {
+    "id": "face-passage",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-6d7af799-4428-4166-9855-0bed6209f820.png",
+    "path": "/living-dungeon/discovery/face-passage-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "alpha": null,
+    "bbox": null,
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn game background"
+  },
+  {
+    "id": "undercroft",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-29db6b47-48b3-4883-82b2-809505eaa254.png",
+    "path": "/living-dungeon/discovery/undercroft-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "alpha": null,
+    "bbox": null,
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn game background"
+  },
+  {
+    "id": "hidden-court",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-eb458e94-e1b9-475d-a40a-ce333e4cdeb4.png",
+    "path": "/living-dungeon/discovery/hidden-court-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "alpha": null,
+    "bbox": null,
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn game background"
+  },
+  {
+    "id": "safari-crocodile",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-ec70617e-6813-4127-b14f-90695478fed9.png",
+    "path": "/living-dungeon/discovery/safari-crocodile-v1.webp",
+    "width": 1536,
+    "height": 1024,
+    "alpha": [
+      0,
+      254
+    ],
+    "bbox": [
+      65,
+      15,
+      1535,
+      988
+    ],
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn transparent sprite"
+  },
+  {
+    "id": "safari-wildebeest",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-5ed5a48e-1fa3-46b9-b354-37f4ed8bb0a1.png",
+    "path": "/living-dungeon/discovery/safari-wildebeest-v1.webp",
+    "width": 1222,
+    "height": 1287,
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      20,
+      1208,
+      1287
+    ],
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn transparent sprite"
+  },
+  {
+    "id": "password-chest-closed",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-ad24940f-b637-4b90-b9b5-45de07b79240.png",
+    "path": "/living-dungeon/discovery/password-chest-closed-v1.webp",
+    "width": 1374,
+    "height": 1145,
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      19,
+      1348,
+      1145
+    ],
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn transparent sprite"
+  },
+  {
+    "id": "password-chest-open",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-8657d9e0-ea31-4660-ab85-08f316dc9ade.png",
+    "path": "/living-dungeon/discovery/password-chest-open-v1.webp",
+    "width": 1283,
+    "height": 1226,
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      0,
+      1263,
+      1226
+    ],
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn transparent sprite"
+  },
+  {
+    "id": "weak-wall-intact",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-fd37553c-7064-4608-9a6c-ad35471f4e2f.png",
+    "path": "/living-dungeon/discovery/weak-wall-intact-v1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      4,
+      1102,
+      1402
+    ],
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn transparent sprite"
+  },
+  {
+    "id": "weak-wall-broken",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-ea75cb69-429c-4600-9b5d-73c65f310534.png",
+    "path": "/living-dungeon/discovery/weak-wall-broken-v1.webp",
+    "width": 1312,
+    "height": 1199,
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      39,
+      21,
+      1294,
+      1199
+    ],
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn transparent sprite"
+  },
+  {
+    "id": "carved-mouth",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-78527fd2-e559-454f-8a10-aa0939809391.png",
+    "path": "/living-dungeon/discovery/carved-mouth-v1.webp",
+    "width": 1227,
+    "height": 1282,
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      0,
+      1227,
+      1282
+    ],
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn transparent sprite"
+  },
+  {
+    "id": "throne",
+    "source": "/Users/mikkelraaholt/.codex/generated_images/01a0c312-e2cf-7410-ab38-fdd6c3401e1d/exec-a72d7f19-f675-424b-987a-7e410ef2641e.png",
+    "path": "/living-dungeon/discovery/throne-v1.webp",
+    "width": 1145,
+    "height": 1374,
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      41,
+      16,
+      1123,
+      1334
+    ],
+    "tool": "built-in image_gen",
+    "mode": "generate",
+    "description": "Painted Delveworn transparent sprite"
+  }
+]

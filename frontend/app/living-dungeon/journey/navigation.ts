@@ -2,6 +2,7 @@ import type { Place, World } from "./engine";
 import { roomLayout, BENCH_POSITION, type Point } from "./scene-layout";
 import { sideTrip } from "./side-trip";
 import { roomDefinition } from "./rooms";
+import { discoveryFloorObstacles, hasWorkbench } from "./discovery-scene";
 
 export type { Point } from "./scene-layout";
 // Foot positions inside the painted walls, not a box that must fit the entire sprite.
@@ -21,7 +22,7 @@ const contains = (b: Obstacle, p: Point) => p.left > b.left && p.left < b.right 
 
 export function floorObstacles(world: World, actor = "player"): Obstacle[] {
   const layout = roomLayout(world);
-  return [{ id: "workbench", left: BENCH_POSITION.left - 18, right: BENCH_POSITION.left + 18, top: BENCH_POSITION.top - ((world.living?.rules ?? 0) >= 6 ? 13 : 15), bottom: BENCH_POSITION.top + 3 },
+  return [...(hasWorkbench(world) ? [{ id: "workbench", left: BENCH_POSITION.left - 18, right: BENCH_POSITION.left + 18, top: BENCH_POSITION.top - ((world.living?.rules ?? 0) >= 6 ? 13 : 15), bottom: BENCH_POSITION.top + 3 }] : []), ...discoveryFloorObstacles(world),
     ...layout.people.filter(t => t.id !== actor).map(t => {
       const p = layout.pointFor(t.id), radius = t.id === "echo" ? 8 : 5;
       return { id: t.id, left: p.left - radius, right: p.left + radius, top: p.top - 3, bottom: p.top + 3 };
@@ -32,6 +33,7 @@ export function floorObstacles(world: World, actor = "player"): Obstacle[] {
 
 /** Footprints on the floor, not the tall paintings above them. No visible grid. */
 export function walkRoute(world: World, target: Point, from?: Point, actor = "player"): Point[] | null {
+  if (actor === "player" && world.discovery?.riding) return null;
   if (!validPoint(target) || world.won || world.things.find(t => t.id === actor)?.tags.includes("bound")) return null;
   if (from && !validPoint(from)) return null;
   const layout = roomLayout(world), start = from ?? layout.pointFor(actor);

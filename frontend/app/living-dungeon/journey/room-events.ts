@@ -1,3 +1,4 @@
+import { isDiscoveryOperation } from "./discovery-rules";
 import { isNpcUnshackle, GARY_RELEASE_REFUSAL } from "./npc-unshackle";
 import { campaignRoomStory } from './campaign-story';
 import { travelsAlone, waitingMessage } from "./milo-wait";
@@ -24,7 +25,7 @@ export type RoomInteraction = {
 export type RoomBeat = {
   kind: "strike" | "throw" | "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice" | "interrupted";
   target: string; name: string; text: string; point: Point; from?: Point; item?: Thing;
-  route?: Point[]; frame?: World; face?: Record<string, Point>;
+  route?: Point[]; rider?: string; frame?: World; face?: Record<string, Point>;
   /** Presentation evidence only. A swing is distinct from damage actually dealt. */
   source?: string; weapon?: string; cause?: "melee" | "throw" | "fire" | "other";
   condition?: { tag: Tag; enabled: boolean };
@@ -69,7 +70,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       const operation=proposal.effects.find(e=>e.kind==="operate");
       const release = proposal.effects.find(e => e.kind === "unshackle");
       const failure = release ? openingUnshackleFailureText(before, release) : undefined;
-      add("miss", operation?.name ?? proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", operation ? isNpcUnshackle(operation) ? GARY_RELEASE_REFUSAL : "The request was refused." : failure && outcome.changes.includes(failure) ? failure : "This step failed. Time still passed.");
+      add("miss", (operation && isDiscoveryOperation(before, operation) ? operation.target : operation?.name) ?? proposal.effects.find(e => e.target && e.kind !== "say")?.target ?? "player", operation ? isDiscoveryOperation(before, operation) ? outcome.changes[0] ?? "The attempt failed. Time still passed." : isNpcUnshackle(operation) ? GARY_RELEASE_REFUSAL : "The request was refused." : failure && outcome.changes.includes(failure) ? failure : "This step failed. Time still passed.");
     }
     const targetOrder = [...new Set(proposal.effects.filter(e => e.kind !== "say").map(e => e.target))];
     const order = (t: Thing) => targetOrder.includes(t.id) ? targetOrder.indexOf(t.id) : targetOrder.length;
@@ -104,7 +105,7 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
         const service = tag === "bound" && !t.tags.includes(tag) && outcome.success ? proposal.effects.find(e => e.target === t.id && isNpcUnshackle(e)) : undefined;
         const tool = chosen ? chainToolName(before, chosen) : undefined;
         const operation=tag==="open"&&outcome.success ? proposal.effects.find(e=>e.kind==="operate"&&e.target===t.id) : undefined;
-        add(t.tags.includes(tag) ? gained : removed, t.id, service ? "Gary unlocks Milo’s chain · Iron key" : operation ? `${earlier.find(person=>person.id===operation.name)!.name} ${operation.enabled?"opened":"closed"} the gate` : tool ? `${t.id === "thud" ? "Clasp forced open" : chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool}` : t.tags.includes(tag) ? label : tag === "broken" && outcome.success && proposal.effects.some(e=>(e.kind==="fit-repair"||e.kind==="assist-repair")&&e.target===t.id) ? outcome.changes.find(line=>line.startsWith("You fit ")) ?? undo : undo);
+        add(t.tags.includes(tag) ? gained : removed, t.id, service ? "Gary unlocks Milo’s chain · Iron key" : operation ? isDiscoveryOperation(before, operation) ? `${t.name} ${t.tags.includes("open") ? "opens" : "closes"}.` : `${earlier.find(person=>person.id===operation.name)?.name ?? "You"} ${operation.enabled?"opened":"closed"} the gate` : tool ? `${t.id === "thud" ? "Clasp forced open" : chosen === "key" ? "Unlocked" : "Chain forced open"} · ${tool}` : t.tags.includes(tag) ? label : tag === "broken" && outcome.success && proposal.effects.some(e=>(e.kind==="fit-repair"||e.kind==="assist-repair")&&e.target===t.id) ? outcome.changes.find(line=>line.startsWith("You fit ")) ?? undo : undo);
         if ((before.living?.rules ?? 0) >= 7) beats.at(-1)!.condition = { tag, enabled: t.tags.includes(tag) };
       }
     }
@@ -148,6 +149,28 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
       ?? (e.kind === "detach" ? "The material is released from its current use." : material.length ? `${material.join(" + ")} used at ${target.name}.` : outcome.changes[0]);
     if (receipt) add("notice", target.id, receipt, e.kind === "read" ? target : undefined);
   }
+  // Discovery operations can change a river side, riding or consent without
+  // changing an object's tag. Keep a receipt at the actual object, including
+  // a wrong password that genuinely leaves its chest closed.
+  if (before.room === after.room && outcome.success && after.discovery) for (const e of proposal.effects.filter(e=>isDiscoveryOperation(before,e))) {
+    const prefixes: Record<string, readonly string[]> = {
+      "password-chest": ["The speaking lock", "The lock accepts", "The tool breaks"],
+      "discovery-wall": ["The hammer or lever", "You find a foothold", "You secure the line"],
+      "discovery-face": ["The line secures", "The tool lifts"],
+      "hidden-court-door": ["You press the seam"],
+      "safari-river": ["You return across", "While the crocodile", ...e.materials.map(id=>earlier.find(t=>t.id===id)?.name ?? "")],
+      "safari-crocodile": ["You throw the actual food"],
+      "safari-wildebeest": ["You offer the actual food", "The settled wildebeest", "You step down"],
+      "court-charter": ["King Aldren accepts", "Queen Iona accepts"],
+      "court-crown": ["The court recognises", "You take the actual crown"],
+    };
+    const receipt=outcome.changes.find(line=>(prefixes[e.target]??[]).some(prefix=>prefix && line.startsWith(prefix)));
+    if(receipt && !beats.some(b=>b.target===e.target && b.text===receipt)) add("notice",e.target,receipt);
+  }
+  if (before.discovery?.crocodilesDistracted && after.discovery && !after.discovery.crocodilesDistracted) {
+    const text=outcome.changes.find(line=>line.startsWith("The crocodiles finish"));
+    if(text) add("notice","safari-crocodile",text);
+  }
   if (!beats.length) add("notice", "player", outcome.changes[0] ?? "One turn passes.");
   for (const beat of beats) beat.interaction = receiptInteraction(before, proposal, outcome, beat, beats);
   return { id: `${after.runId}:${after.turn}`, room: after.room, turn: after.turn, beats };
@@ -190,7 +213,7 @@ function receiptInteraction(before: World, proposal: Proposal, outcome: { world:
     if (e.kind === "muffle") return beat.kind === "quiet";
     if (["repair", "fit-repair", "assist-repair"].includes(e.kind)) return beat.kind === "notice" && local(before, e.target)?.tags.includes("broken") && !local(after, e.target)?.tags.includes("broken");
     if (e.kind === "unshackle" || isNpcUnshackle(e)) return beat.kind === "free";
-    if (e.kind === "operate") return beat.kind === "open" || beat.kind === "closed";
+    if (e.kind === "operate") return beat.kind === "open" || beat.kind === "closed" || isDiscoveryOperation(before, e) && ["notice", "broken", "friendly", "distracted"].includes(beat.kind);
     if (e.kind === "tag" && e.tag === "quiet" && local(before,e.target)?.kind === "person") return false;
     if (e.kind === "tag") return (beat.condition ? beat.condition.tag === e.tag && beat.condition.enabled === e.enabled : ({bound:["bound","free"],open:["open","closed"],burning:["fire","dark"],quiet:["quiet"],broken:["broken"],disguised:["disguised"]} as Partial<Record<Tag,string[]>>)[e.tag]?.includes(beat.kind));
     return ["brace", "connect", "detach", "consume", "read", "rest"].includes(e.kind) && beat.kind === "notice" || e.kind === "sound" && beat.kind === "sound";
@@ -204,14 +227,17 @@ function receiptInteraction(before: World, proposal: Proposal, outcome: { world:
   else if (e.kind === "pour" || e.kind === "smother" || e.kind === "consume" || e.kind === "read") kind = e.kind;
   else if (e.kind === "muffle" || e.kind === "tag" && ["bound", "disguised"].includes(e.tag) && e.enabled) kind = "wrap";
   else if (e.kind === "rest") kind = "contact";
-  else if (e.kind === "operate" && !isNpcUnshackle(e) || e.kind === "tag" && e.tag === "open") kind = "gate";
+  else if (isDiscoveryOperation(before,e) && e.target === "court-charter") kind = "conversation";
+  else if (isDiscoveryOperation(before,e) && e.target === "safari-wildebeest" && ["ride","dismount"].includes(e.name)) kind = "contact";
+  else if (e.kind === "operate" && !isNpcUnshackle(e) && !isDiscoveryOperation(before, e) || e.kind === "tag" && e.tag === "open") kind = "gate";
   const materials = e.materials.length ? e.materials : e.kind === "consume" || e.kind === "detach" ? [e.target] : [];
   const used = materials.length ? snapshots(materials) : snapshots([...after.attachments, ...(after.living?.links ?? [])]
     .filter(link => link.target === e.target && ![...before.attachments, ...(before.living?.links ?? [])].some(old => old.target === link.target && old.material === link.material)).map(link => link.material));
   const anchor = e.kind === "detach" ? [...before.attachments, ...(before.living?.links ?? [])].find(link=>link.material === e.target)?.target : undefined;
-  return {kind,actor:e.kind === "operate" ? e.name : e.kind === "rest" ? "kevin" : "player",target:anchor ?? beat.target,
-    ...(e.kind === "contact" ? {partner:e.target} : e.kind === "assist-repair" ? {partner:"milo"} : e.kind === "rest" ? {partner:"player"} : {}),
-    ...(used.length ? {materials:used} : {}),gesture:e.kind === "contact" ? e.name : e.kind === "rest" ? "treat" : kind === "gate" ? e.enabled ? "open" : "close" : e.kind};
+  const courtPartner=kind==="conversation" && e.target==="court-charter" ? here(before).find(person=>person.kind==="person" && outcome.changes.some(line=>line.startsWith(`${person.name} accepts`)))?.id : undefined;
+  return {kind,actor:e.kind === "operate" && !isDiscoveryOperation(before, e) ? e.name : e.kind === "rest" ? "kevin" : "player",target:anchor ?? beat.target,
+    ...(courtPartner ? {partner:courtPartner} : e.kind === "contact" || kind === "contact" && e.target === "safari-wildebeest" ? {partner:e.target} : e.kind === "assist-repair" ? {partner:"milo"} : e.kind === "rest" ? {partner:"player"} : {}),
+    ...(used.length ? {materials:used} : {}),gesture:e.kind === "operate" && isDiscoveryOperation(before, e) ? e.name : e.kind === "contact" ? e.name : e.kind === "rest" ? "treat" : kind === "gate" ? e.enabled ? "open" : "close" : e.kind};
 }
 
 /** Keep every physical route and consequential frame. Only their dwell changes. */

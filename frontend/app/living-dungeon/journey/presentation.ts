@@ -15,6 +15,13 @@ export function currentGoal(w: World): string {
   if (w.won) return "You and Milo reached the surface. Your journey is complete.";
   if (journeyLost(w)) return "Your journey has ended. Your journal remembers what happened.";
   if (opponents(w).length) return "Find an opening, disarm your opponent or retreat.";
+  if (w.discovery && w.room >= 12 && w.room <= 15) {
+    const goal = w.room === 12 ? w.things.find(t => t.id === "password-chest")?.tags.includes("open") ? "The chest is open. Take what you need, meet the keeper, or return upstairs." : "Find the chest’s password, guess it, or try a real tool. The stairs remain open."
+      : w.room === 13 ? w.discovery.riding ? "You are riding on dry land. Dismount before crossing back to the dungeon." : w.discovery.riverSide === "bank" ? "You reached dry land. Meet the wildebeest, or cross back to the landing ledge." : "Find your own way across the crocodile river using real supplies."
+      : w.room === 14 ? w.discovery.known.includes("face-inscription") ? "You found the concealed door. Open it to meet the court, or return through the mouth." : "Read the inscription to find the concealed court doorway, or return through the mouth."
+      : w.discovery.crown ? `You are the court’s guest ${w.discovery.crown}. Talk to the rulers or take your crown back into the dungeon.` : "Meet the rulers, read their charter, and decide whether to seek the crown.";
+    return `${goal}${w.miloWaiting ? ` ${waitingMessage(w)}` : ""}`;
+  }
   if (w.miloWaiting) return `${waitingMessage(w)} You can explore and return for him.`;
   if (w.things.find(t => t.id === "milo")?.tags.includes("bound")) return w.room===0 ? "Free Milo and find a way past Gary." : "Free Milo before travelling together.";
   if (w.company?.status === "waiting" && here(w).find(t => t.id === roomDefinition(w.room).door)?.tags.includes("open")) return "The gate is open. Call Milo back before leaving together.";

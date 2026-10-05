@@ -13,9 +13,9 @@ function towards(from:Point,to:Point,previous:Heading): Heading {
   return {facing:movementFacing(a,b,previous.facing),orientation:movementOrientation(a,b,previous.orientation)};
 }
 export function useActorMotion(beat: RoomBeat | null, key: string, paused: boolean, figures: RefObject<Map<string,HTMLButtonElement>>, speed = 1) {
-  const motion=useRef<Animation|null>(null), headings=useRef<Record<string,Heading>>({});
+  const motion=useRef<Animation|null>(null), riderMotion=useRef<Animation|null>(null), headings=useRef<Record<string,Heading>>({});
   const [step,setStep]=useState<{key:string;heading:Heading;done:boolean}>({key:"",heading:initial,done:false});
-  const route=beat?.route, actor=route ? beat!.target : null;
+  const route=beat?.route, actor=route ? beat!.target : null, rider=beat?.rider;
   useLayoutEffect(()=>{
     if(!route || route.length<2 || !actor) return;
     const node=figures.current.get(actor);if(!node)return;
@@ -27,6 +27,12 @@ export function useActorMotion(beat: RoomBeat | null, key: string, paused: boole
     const duration=reduced?1:walkDuration(route);
     const animation=node.animate(route.map((p,i)=>({left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...size,height:visibleActorHeight(size.height*floorScale(p),p.top)}).width,zIndex:String(Math.round(p.top*10)),offset:offsets[i]})),{duration,fill:"forwards",easing:"linear"});
     motion.current=animation;
+    const riderNode=rider ? figures.current.get(rider) : undefined;
+    const mounted=riderNode?.animate(route.map((p,i)=>{
+      const spot={left:p.left+3,top:p.top-13};
+      return {left:`${spot.left}%`,top:`${spot.top}%`,width:sceneSize({height:visibleActorHeight(112*floorScale(spot),spot.top),aspect:1060/650}).width,zIndex:String(Math.round(p.top*10)+1),offset:offsets[i]};
+    }),{duration,fill:"forwards",easing:"linear"});
+    riderMotion.current=mounted ?? null;
     let raf=0,segment=-1;
     const tick=()=>{
       let next=0;const progress=Number(animation.currentTime ?? 0)/duration;
@@ -36,15 +42,15 @@ export function useActorMotion(beat: RoomBeat | null, key: string, paused: boole
     };
     raf=requestAnimationFrame(tick);
     animation.onfinish=()=>{cancelAnimationFrame(raf);headings.current[actor]=directions.at(-1)!;setStep({key,heading:directions.at(-1)!,done:true});};
-    return()=>{cancelAnimationFrame(raf);animation.onfinish=null;animation.cancel();if(motion.current===animation)motion.current=null;};
-  },[actor,route,key,figures]);
-  useLayoutEffect(()=>{if(motion.current && motion.current.playState!=="finished") {motion.current.updatePlaybackRate(speed);if(paused)motion.current.pause();else motion.current.play();}},[paused,key,speed,actor,route]);
+    return()=>{cancelAnimationFrame(raf);animation.onfinish=null;animation.cancel();if(motion.current===animation)motion.current=null;mounted?.cancel();if(riderMotion.current===mounted)riderMotion.current=null;};
+  },[actor,route,key,figures,rider]);
+  useLayoutEffect(()=>{for(const animation of [motion.current,riderMotion.current]) if(animation && animation.playState!=="finished") {animation.updatePlaybackRate(speed);if(paused)animation.pause();else animation.play();}},[paused,key,speed,actor,route,rider]);
   // A paused route is still a walk. Keep its leg artwork mounted so pause
   // freezes the existing pose instead of replacing it with a standing image.
   const moving=actor && !(step.key===key && step.done) ? actor : null;
   const headingFor=(id:string,point:Point): Heading => {
     const previous=headings.current[id] ?? initial;
-    if(id===actor && route) return step.key===key ? step.heading : towards(route[0],route[1],previous);
+    if((id===actor || id===rider) && route) return step.key===key ? step.heading : towards(route[0],route[1],previous);
     return beat?.face?.[id] ? towards(point,beat.face[id],previous) : previous;
   };
   return {moving,headingFor};

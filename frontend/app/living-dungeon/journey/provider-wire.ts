@@ -7,7 +7,7 @@ export const wireFields: Record<Effect["kind"], readonly Field[]> = {
   craft: ["materials", "name", "traits", "text", "place"],
   "forge-guard": ["target", "materials", "name", "traits", "text", "place"],
   "forge-pry": ["target", "materials", "name", "traits", "text", "place"],
-  operate: ["target", "name", "tag", "enabled", "materials"],
+  operate: ["target", "name", "tag", "enabled", "materials", "text", "place"],
   help: ["target", "name", "materials", "place"],
   agreement: ["target", "name", "materials", "text"],
   promise: ["target", "name", "materials"], place: ["target", "name", "materials"],
@@ -60,7 +60,9 @@ export function expandProviderProposal(value: unknown, allowed: readonly string[
     const effect = raw as Record<string, unknown>, kind = effect.kind;
     if (typeof kind !== "string" || !allowed.includes(kind) || !Object.hasOwn(wireFields, kind)) return null;
     const required = ["kind", ...wireFields[kind as Effect["kind"]]];
-    if (Object.keys(effect).sort().join() !== [...required].sort().join()) return null;
+    const actual = Object.keys(effect).sort().join();
+    const legacyOperate = kind === "operate" && actual === required.filter(field => field !== "text" && field !== "place").sort().join();
+    if (actual !== [...required].sort().join() && !legacyOperate) return null;
     effects.push({ target: "", tag: "quiet", enabled: false, place: kind === "read" ? "player" : "table", materials: [], name: "", traits: [], text: "", ...effect });
   }
   const expanded = { ...candidate, effects };
@@ -69,6 +71,7 @@ export function expandProviderProposal(value: unknown, allowed: readonly string[
 
 export const COMPACT_OUTPUT_INSTRUCTIONS = `
 Provider output format: each effect uses ONLY the fields required by its kind's schema variant. Do not print irrelevant fields or filler defaults. The server restores unchanged engine defaults (empty strings/arrays, quiet, false, table; read uses player). Names, chosen materials, operators, speaker identity, promises and future intents must retain their exact meaning.
+operate.text preserves an actual password, court pledge or chosen royal role for checked discovery operations. Ordinary NPC operations use an empty text string.
 Keep understanding to one short action sentence. Leave assumption empty unless there is a real uncertain premise worth stating. Leave reason empty for an ordinary ready action unless an important consequence needs explaining. For clarify, reason asks one concrete missing-choice question. For advice, the complete substantive answer belongs in reflect.text. NPC dialogue is concise exact speech with a real answer, never a direction or an omitted condition. Brevity must not discard player intent, consent, uncertainty or consequences.
 `;
 

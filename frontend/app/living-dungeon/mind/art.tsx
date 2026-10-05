@@ -26,6 +26,10 @@ export const LAST_WITNESS_SPRITE = "/characters/last-witness-v1.png";
 
 /** Tight silhouette windows keep padding in the source art out of world scale. */
 export function CastSprite({ character, orientation = "north", walking = false, facing = "right" }: { character: SceneCharacter; orientation?: "north" | "south"; walking?: boolean; facing?: "left" | "right" }) {
+  if (character === "rune-keeper") return <EnemySprite type={2} room={21} />;
+  if (character === "court-king") return <EnemySprite type={3} room={31} />;
+  if (character === "court-queen") return <EnemySprite type={0} room={31} />;
+  if (character === "safari-crocodile" || character === "safari-wildebeest") return <svg viewBox={character === "safari-crocodile" ? "65 15 1470 973" : "0 20 1208 1267"} aria-hidden="true" data-discovery-character={character}><image href={`/living-dungeon/discovery/${character}-v1.webp`} width={character === "safari-crocodile" ? 1536 : 1222} height={character === "safari-crocodile" ? 1024 : 1287} /></svg>;
   if (character === "gary") return <EnemySprite type={1} room={1} />;
   if (character === "witness") return <EnemySprite type={0} room={11} />;
   if (character === "echo") return <EnemySprite type={3} room={31} />;
@@ -35,6 +39,12 @@ export function CastSprite({ character, orientation = "north", walking = false, 
   if (character === "player") return <svg viewBox={orientation === "north" ? "140 90 1060 1080" : "175 65 1030 1110"} style={{ transform: facing === "left" ? "scaleX(-1)" : undefined, transformOrigin: "50% 50%" }} data-avatar-facing={facing} aria-hidden="true"><svg width="1230" height="1278" style={{ width: 1230, height: 1278 }}><AvatarSprite orientation={orientation} walking={walking} /></svg></svg>;
   const source = { milo: [MILO_SPRITE, "190 20 850 1210"], nell: [NELL_SPRITE, "275 0 700 1245"], "last-witness": [LAST_WITNESS_SPRITE, "355 0 550 1240"] }[character];
   return <svg viewBox={source[1]} aria-hidden="true"><image href={source[0]} width="1254" height="1254" data-character={character} /></svg>;
+}
+
+/** A mounted rider uses the same adventurer painting; lower legs sit behind
+ * the animal instead of a second standing adventurer on the floor. */
+export function MountedAvatar({facing="right"}:{facing?: "left" | "right"}) {
+  return <svg viewBox="140 90 1060 650" style={{transform:facing==="left"?"scaleX(-1)":undefined,overflow:"hidden"}} aria-hidden="true" data-mounted-avatar><svg width="1230" height="1278" style={{width:1230,height:1278}}><AvatarSprite orientation="north" /></svg></svg>;
 }
 
 // Face-and-shoulder windows into the original paintings preserve each character's identity.

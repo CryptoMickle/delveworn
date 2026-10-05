@@ -1,3 +1,4 @@
+import { isDiscoveryOperation } from "./discovery-rules";
 import { isSwordCustodyEffect, isSwordEscortEffect, swordCustodyItem } from "./sword-custody";
 import { travelsAlone } from "./milo-wait";
 import { isConstruction, isForging } from "./construction";
@@ -5,6 +6,7 @@ import { collaborationPoint } from "./milo-collaboration";
 import { currentRules, characterCapabilities } from "./world-rules";
 import { contactRules, type ContactMotion } from "./physical-contact";
 import { materialRules } from "./material-reach";
+import { hasWorkbench } from "./discovery-scene";
 /** Choreography for a committed turn. Rules resolve once; these frames only
  * explain that result. Recorded end positions survive reloads without rerouting. */
 import { here, type Resolution, type ActorPositions, type Proposal, type Thing, type World } from "./engine";
@@ -21,7 +23,7 @@ export const interactionDistance = { conversation: 21, contact: 12, object: 9 } 
 type Distance = keyof typeof interactionDistance;
 const positions = (w: World): ActorPositions => Object.fromEntries(here(w).filter(t => t.kind === "person").map(t => [t.id, roomLayout(w).pointFor(t.id)]));
 const pathLength = (route: Point[]) => route.slice(1).reduce((sum,p,i) => sum + floorDistance(p,route[i]),0);
-const clearReach = (a:Point,b:Point) => Array.from({length:20},(_,i)=>{
+const clearReach = (world:World,a:Point,b:Point) => !hasWorkbench(world) || Array.from({length:20},(_,i)=>{
   const x=a.left+(b.left-a.left)*i/20,y=a.top+(b.top-a.top)*i/20;
   return !(x>BENCH_POSITION.left-18 && x<BENCH_POSITION.left+18 && y>BENCH_POSITION.top-11 && y<BENCH_POSITION.top);
 }).every(Boolean);
@@ -32,7 +34,7 @@ export function approachRoute(world: World, actor: string, focus: Point, distanc
   const start = roomLayout(world).pointFor(actor), wanted = interactionDistance[distance];
   const person = here(world).find(t => t.id === actor);
   if (!person || (currentRules(world) ? !characterCapabilities(world,actor).canMove : person.tags.includes("bound") || vitality(world, actor).health === 0)) return null;
-  const alreadyClose=floorDistance(start,focus) <= wanted + 2.1 && (distance!=="contact" || clearReach(start,focus));
+  const alreadyClose=floorDistance(start,focus) <= wanted + 2.1 && (distance!=="contact" || clearReach(world,start,focus));
   if (alreadyClose && (!spacingRules(world) || crowdingAt(world,actor,start)<.08)) return null;
   const candidates: Point[] = [];
   for (const radius of [wanted, wanted + 2, Math.max(7,wanted - 2)]) {
@@ -41,7 +43,7 @@ export function approachRoute(world: World, actor: string, focus: Point, distanc
       candidates.push({left:focus.left+Math.cos(angle)*radius,top:focus.top+Math.sin(angle)*radius/.667});
     }
   }
-  const routes=candidates.filter(p=>validPoint(p) && (distance!=="contact" || clearReach(p,focus))).map(p => walkRoute(world,p,start,actor)).filter((route): route is Point[] => !!route);
+  const routes=candidates.filter(p=>validPoint(p) && (distance!=="contact" || clearReach(world,p,focus))).map(p => walkRoute(world,p,start,actor)).filter((route): route is Point[] => !!route);
   return spacingRules(world) ? chooseApproach(world,actor,routes,alreadyClose) : routes.sort((a,b) => pathLength(a)-pathLength(b))[0] ?? null;
 }
 
@@ -163,7 +165,17 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     if (typeof focus === "string" && find(focus)?.kind === "person") face[focus]=point(actor);
   };
   const checkedMoves = (motions: ContactMotion[] = []) => {
-    for (const movement of motions) {
+    for (let index = 0; index < motions.length; index++) {
+      const movement = motions[index], rider = motions[index + 1];
+      if (after.discovery?.riding && !before.discovery?.riding && movement.actor === "safari-wildebeest" && rider?.actor === "player" && JSON.stringify(movement.route) === JSON.stringify(rider.route)) {
+        frame.discovery = { ...frame.discovery!, riding: true };
+        frame.actors!.player = movement.route[0];
+        emit({ kind: "notice", target: "player", name: "You", text: "You climb onto the settled wildebeest.", point: movement.route[0], interaction: { kind: "contact", actor: "player", target: "safari-wildebeest", partner: "safari-wildebeest", gesture: "ride" } });
+        face[movement.actor] = movement.focus; face.player = movement.focus;
+        emit({ kind: "approach", target: movement.actor, rider: "player", name: "The Wildebeest", text: "You ride together along the dry bank.", point: movement.route.at(-1)!, from: movement.route[0], route: movement.route });
+        frame.actors![movement.actor] = movement.route.at(-1)!; frame.actors!.player = rider.route.at(-1)!;
+        index++; continue;
+      }
       face[movement.actor] = movement.focus;
       move(movement.actor, movement.route, `${movement.actor === "player" ? "You move" : `${find(movement.actor)?.name} moves`} within reach.`);
     }
@@ -206,6 +218,13 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     emit({kind:"notice",target:"player",name:"Thud is safe",text:outcome.changes.find(line=>line.startsWith("Thud chooses to leave")) ?? "Thud reaches the surface. You stay here.",point:point("player")});
     for(const beat of raw.beats.filter(b=>b.target!=="thud"&&!dropped.some(t=>t.id===b.target)))emit(beat);
     return {...raw,beats,positions:frame.actors};
+  }
+  // Show a real dismount before either checked walk, so the mounted torso
+  // cannot drift alone towards the ground or over the river.
+  if (before.discovery?.riding && after.discovery && !after.discovery.riding && outcome.success
+    && proposal.effects.some(e=>isDiscoveryOperation(before,e) && (e.target==="safari-river" && e.name==="return" || e.target==="safari-wildebeest" && e.name==="dismount"))) {
+    frame.discovery!.riding=false;
+    emit({kind:"notice",target:"safari-wildebeest",name:"The Wildebeest",text:proposal.effects.some(e=>e.target==="safari-river") ? "You step down before returning across the river. The wildebeest stays on its bank." : "You step down onto a clear part of the dry bank. The wildebeest stays beside you.",point:point("safari-wildebeest"),interaction:{kind:"contact",actor:"player",target:"safari-wildebeest",partner:"safari-wildebeest",gesture:"dismount"}});
   }
   if (contactRules(before)) checkedMoves(outcome.approaches);
   if (outcome.support) {
@@ -303,6 +322,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
   }
   if (materialRules(before)) ordered.sort((a,b) => Number(a.kind === "damage" && a.target === "player") - Number(b.kind === "damage" && b.target === "player"));
   let responsesShown = false;
+  const discoveryOperation=proposal.effects.find(e=>isDiscoveryOperation(before,e));
   for (const free of ordered.filter(b=>b.kind==="free")) {
     const movement=ordered.findIndex(b=>b.kind==="move" && b.target===free.target), release=ordered.indexOf(free);
     if(movement>=0 && release>movement) { ordered.splice(release,1);ordered.splice(movement,0,free); }
@@ -318,7 +338,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     }
     if (beat.kind==="speech") {
       const listener=beat.target==="player" ? partner : beat.target;
-      if (listener && !calling && !proposal.effects.some(e=>e.kind==="operate")) approach("player",listener,closeConversation ? "contact" : "conversation");
+      if (listener && !calling && !proposal.effects.some(e=>e.kind==="operate" && !isDiscoveryOperation(before, e))) approach("player",listener,closeConversation ? "contact" : "conversation");
       if (listener) { face.player=point(listener);face[listener]=point("player"); }
     } else if (beat.kind==="transfer" && old && next) {
       // A carried gift comes from its holder; a loose thing is collected where
@@ -360,7 +380,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       else if(attacker) approach(attacker,"player","contact");
     } else if (beat.kind==="miss") {
       const attempt=proposal.effects.find(e=>e.kind!=="say" && e.target);
-      if (attempt && !isGateToll(attempt) && !isSwordCustodyEffect(attempt) && find(attempt.target) && !["wait","travel","defend","retreat","operate"].includes(attempt.kind)) {
+      if (attempt && !isGateToll(attempt) && !isSwordCustodyEffect(attempt) && find(attempt.target) && (!["wait","travel","defend","retreat","operate"].includes(attempt.kind) || isDiscoveryOperation(before, attempt))) {
         const target=find(attempt.target)!,holder=find(target.place),focus=holder?.kind==="person" ? holder : target;
         approach("player",focus.id,focus.kind!=="person" ? "object" : attempt.kind==="tag" && ["friendly","distracted"].includes(attempt.tag) && !closeConversation ? "conversation" : "contact");
       }
@@ -368,10 +388,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       approach("player",beat.target,closeConversation ? "contact" : "conversation");
     } else if (["free","bound","wet","open","dark","fire","broken","quiet"].includes(beat.kind)) {
       // Expiring fire and automatic reactions are not player interactions.
-      if (beat.target!=="player" && proposal.effects.some(e=>e.target===beat.target && !["say","operate"].includes(e.kind))) approach("player",beat.target,old?.kind==="person" ? "contact" : "object");
+      if (beat.target!=="player" && proposal.effects.some(e=>e.target===beat.target && (!["say","operate"].includes(e.kind) || isDiscoveryOperation(before, e)))) approach("player",beat.target,old?.kind==="person" ? "contact" : "object");
     } else if (beat.kind==="closed") {
       if (outcome.changes.some(line=>line.includes("shuts the unbraced gate.")) && roomDefinition(frame.room).watcher) approach(roomDefinition(frame.room).watcher!,beat.target,"object");
-      else if(!proposal.effects.some(e=>e.kind==="operate"&&e.target===beat.target)) approach("player",beat.target,"object");
+      else if(!proposal.effects.some(e=>e.kind==="operate"&&e.target===beat.target && !isDiscoveryOperation(before, e))) approach("player",beat.target,"object");
     } else if(beat.kind==="notice" && proposal.effects.some(e=>e.target===beat.target && (e.kind==="disarm" || e.kind==="rearm"))) {
       approach("player",beat.target,"contact");
     }
@@ -406,6 +426,18 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       continue;
     }
     if(!next && old && beat.kind==="notice") frame.things=frame.things.filter(t=>t.id!==old.id);
+    if (after.discovery && before.discovery) {
+      const sourceRead=proposal.effects.some(e=>e.kind==="read" && e.target===beat.target) && beat.kind==="notice";
+      const operationReceipt=discoveryOperation && (beat.target===discoveryOperation.target || discoveryOperation.target==="safari-river" && beat.target==="safari-bank") && !["approach","move","damage","miss"].includes(beat.kind);
+      const animalConsequence=beat.target==="safari-crocodile" && beat.text.startsWith("The crocodiles finish") || beat.target==="safari-wildebeest" && ["damage","friendly","bound"].includes(beat.kind);
+      if(sourceRead || operationReceipt || animalConsequence) {
+        frame.discovery=copy(after.discovery);
+        if(operationReceipt) revealConnections();
+        if(beat.target==="password-chest" && beat.kind==="open") {
+          for(const item of here(after)) if(!frame.things.some(existing=>existing.id===item.id)) frame.things.push(copy(item));
+        }
+      }
+    }
     if(beat.kind==="report") frame.reports=copy(after.reports);
     beat.point=find(beat.target) ? point(beat.target) : source ?? point("player");
     emit(beat);
