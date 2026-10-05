@@ -16,7 +16,8 @@ test('the longer-journey entry reopens a completed Echo ending without resetting
   },{key:DEEPER_SAVE_KEY,raw,slots:protectedSlots});
   let requests=0;await page.route('**/api/living-dungeon/**',route=>{requests++;return route.abort();});
   await page.goto('/living-dungeon/journeys');
-  await page.getByRole('link',{name:'Open longer journey',exact:true}).click();
+  await page.getByText('Earlier saved games',{exact:true}).click();
+  await page.getByRole('link',{name:'Open saved below echo',exact:true}).click();
   const card=page.getByRole('region',{name:'Keep exploring after your ending'});
   await expect(card.getByRole('heading',{name:'There is more below Echo.'})).toBeVisible();
   expect(await page.evaluate(key=>localStorage.getItem(key),DEEPER_SAVE_KEY)).toBe(raw);

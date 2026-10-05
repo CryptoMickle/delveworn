@@ -127,3 +127,12 @@ test('archived historical journals and continuation origins are never upgraded d
   restoreJourneyTransfer(destination,pack([{key:DEEPER_SAVE_KEY,raw:continuedRaw}]));
   assert.equal(destination.getItem(DEEPER_SAVE_KEY),continuedRaw);assert.deepEqual(JSON.parse(destination.getItem(DEEPER_SAVE_KEY)!).origin,continued.origin);
 });
+
+test('original save links to its archive route and keeps the original storage identity', () => {
+  const original = transferSlot(SAVE_KEY);
+  assert.equal(original?.key, SAVE_KEY);
+  assert.equal(original?.href, '/living-dungeon/archive/original');
+  const campaign = transferSlot(CAMPAIGN_SAVE_KEY);
+  assert.equal(campaign?.key, CAMPAIGN_SAVE_KEY);
+  assert.notEqual(original?.href, campaign?.href);
+});

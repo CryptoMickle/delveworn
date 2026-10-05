@@ -37,7 +37,7 @@ async function snapshot(page:Page,path:string){
 test('a tied gate shows its real cord; untying shuts the gate and frees the same cord for a bell',async({page},info)=>{
  test.setTimeout(180_000);
  const tieText='Tie the open gate back with my rope. Save the wood for later.',undo='Untie the rope from the gate and connect it to the bell. Do not ring it.';
- await install(page,openGateSave(),SAVE_KEY,'/living-dungeon',{[tieText]:tie('door'),[undo]:p([...untie().effects,e({kind:'connect',target:'bell',materials:['rope']})])});
+ await install(page,openGateSave(),SAVE_KEY,'/living-dungeon/archive/original',{[tieText]:tie('door'),[undo]:p([...untie().effects,e({kind:'connect',target:'bell',materials:['rope']})])});
  await act(page,tieText);
  await expect(page.locator('[data-link-material="rope"][data-link-target="door"]')).toHaveAttribute('d',/^M/);
  await expect(page.getByText('TIED OPEN',{exact:true})).toBeVisible();

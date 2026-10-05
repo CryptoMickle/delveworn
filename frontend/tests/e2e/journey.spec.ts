@@ -21,7 +21,7 @@ test("a free expedition reaches Kevin, Witness and Echo with its actual possessi
  const original=JSON.stringify(envelope(createRun(20260922,"original-journey-test")));
  await page.addInitScript(({key,value})=>localStorage.setItem(key,value),{key:ORIGINAL_KEY,value:original});
  await setup(page,[loan,rescue,pack,supplies,proposal([effect({kind:"tag",target:"conduit",tag:"open",enabled:false})]),open("archive-door"),open("echo-door")]);
- await page.goto("/living-dungeon");await expect(page.getByRole("heading",{name:"The Living Dungeon",exact:true})).toBeVisible();
+ await page.goto("/living-dungeon/archive/original");await expect(page.getByRole("heading",{name:"The Living Dungeon",exact:true})).toBeVisible();
  await expect(page.getByRole("img",{name:"Portrait of Milo Wrongturn"})).toHaveCount(0);
  await page.getByRole("button",{name:"Inspect Gary",exact:true}).click();await expect(page.getByRole("img",{name:"Portrait of Gary"})).toBeVisible();
  await page.screenshot({path:info.outputPath("watch-room.png"),fullPage:true});await closePanel(page);await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("watch-room-scene.png")});
@@ -49,7 +49,7 @@ test("the guide follows an original idea and writes only to its separate practic
 });
 test("reports have visible pending and delivered outcomes, and Echo uses only delivered information",async({page},info)=>{
  await seed(page,2);await setup(page,[proposal([effect({kind:"craft",materials:["archive-boards","canvas"],name:"Archive screen",traits:["wooden","cloth","portable","barrier"],text:"A second screen.",place:"player"})]),open("archive-door"),open("echo-door")]);
- await page.goto("/living-dungeon");await ask(page,"Build another screen from the boards and canvas.");await act(page);
+ await page.goto("/living-dungeon/archive/original");await ask(page,"Build another screen from the boards and canvas.");await act(page);
  await checkJournal(page,"Pending · 2 turns");
  await ask(page,"Open the onward door.");await act(page);await travelTo(page,"Go to Echo’s Threshold");await act(page);
  await checkJournal(page,"Delivered");await ask(page,"Try the screen against Echo.");await act(page);await page.screenshot({path:info.outputPath("echo-adapts.png"),fullPage:true});
@@ -57,7 +57,7 @@ test("reports have visible pending and delivered outcomes, and Echo uses only de
 test("backtracking retrieves the same room while an old pending AI response cannot execute after travel",async({page})=>{
  await seed(page,1);let release!:()=>void;
  await page.route("**/api/living-dungeon/journey",async route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;await new Promise<void>(r=>release=r);await route.fulfill({contentType:"application/json",body:JSON.stringify({source:"ai",proposal:wait,message:"",revision:w.turn,runId:w.runId,requestId:b.requestId})}).catch(()=>{});});
- await page.goto("/living-dungeon");await ask(page,"Wait with Kevin.");await expect(page.getByText("Tilly is considering your idea…")).toBeVisible();await travelTo(page,"Return to The Watch Room");release();await act(page);await currentRoom(page,"The Watch Room");await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toBeVisible();
+ await page.goto("/living-dungeon/archive/original");await ask(page,"Wait with Kevin.");await expect(page.getByText("Tilly is considering your idea…")).toBeVisible();await travelTo(page,"Return to The Watch Room");release();await act(page);await currentRoom(page,"The Watch Room");await expect(page.getByRole("button",{name:"Inspect Gary",exact:true})).toBeVisible();
  expect(restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY))!))!.room).toBe(0);
 });
 test("stopping a queued report and extinguishing a flame are reflected in the room",async({page},info)=>{
@@ -65,7 +65,7 @@ test("stopping a queued report and extinguishing a flame are reflected in the ro
   proposal([effect({kind:"craft",materials:["archive-boards"],name:"Archive lever",traits:["wooden","portable","tool"],text:"A sturdy wooden lever.",place:"player"})]),
   proposal([effect({kind:"tag",target:"conduit",tag:"open",enabled:false}),effect({kind:"pour",target:"archive-torch",materials:["water-jug"]})]),
  ]);
- await page.goto("/living-dungeon");
+ await page.goto("/living-dungeon/archive/original");
  const torch=page.getByRole("button",{name:"Inspect Wall torch",exact:true});
  await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-lit-v1.webp");
  await closePanel(page);await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","lit");
@@ -84,13 +84,13 @@ test("stopping a queued report and extinguishing a flame are reflected in the ro
  await page.reload();await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-unlit-v1.webp");
 });
 test("corrupt and cross-tab saves cannot be overwritten",async({page})=>{
- await page.addInitScript(key=>localStorage.setItem(key,"broken"),SAVE_KEY);await setup(page,[wait]);await page.goto("/living-dungeon");await expect(page.getByText(/Existing data has been left untouched/)).toBeVisible();await ask(page,"Wait a moment.");await act(page);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("broken");
+ await page.addInitScript(key=>localStorage.setItem(key,"broken"),SAVE_KEY);await setup(page,[wait]);await page.goto("/living-dungeon/archive/original");await expect(page.getByText(/Existing data has been left untouched/)).toBeVisible();await ask(page,"Wait a moment.");await act(page);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("broken");
  await page.evaluate(key=>window.dispatchEvent(new StorageEvent("storage",{key,newValue:"changed"})),SAVE_KEY);await closePanel(page);await expect(page.getByRole("button",{name:"Reload the updated room"})).toBeVisible();if(onPhone(page))await expect(page.getByRole("button",{name:"Write to Tilly"})).toBeDisabled();else await expect(page.getByRole("button",{name:"Try this",exact:true})).toBeDisabled();
 });
 
 test("asking Gary for terms is a conversation, not a successful rescue or accepted deal",async({page},info)=>{
  await setup(page,[proposal([effect({target:"player",text:"What do you want in exchange for freeing Milo?"}),effect({text:"Promise to bring my key back before you leave. I need to keep this job."})])]);
- await page.goto("/living-dungeon");await ask(page,"Ask Gary what he wants in exchange for freeing Milo.");
+ await page.goto("/living-dungeon/archive/original");await ask(page,"Ask Gary what he wants in exchange for freeing Milo.");
  await expect(page.getByText("100% chance",{exact:true})).toHaveCount(0);
  await act(page);
  if(onPhone(page))await openPanel(page,"rook");

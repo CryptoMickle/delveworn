@@ -72,7 +72,7 @@ test('main four-room journey accepts new explicit custody and restores combat on
  test.setTimeout(90_000);const save=newLivingSave();let calls=0;
  await page.addInitScript(({key,save})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(save));},{key:SAVE_KEY,save});
  await page.route('**/api/living-dungeon/**',async route=>{if(!route.request().url().endsWith('/journey'))return route.abort();const body=route.request().postDataJSON(),w=restoreSave(body.save)!;await route.fulfill({json:{source:'ai',proposal:sword(calls++?'collect':'drop'),revision:w.turn,runId:w.runId,requestId:body.requestId}});});
- await page.goto('/living-dungeon');await expect(scene(page)).toBeVisible();
+ await page.goto('/living-dungeon/archive/original');await expect(scene(page)).toBeVisible();
  await compose(page,'Set my sword down here.');await finishAction(page);await closePanel(page);await expect(actor(page).locator('[data-sword-stance="unarmed"]')).toBeVisible();
  const inspect=scene(page).getByRole('button',{name:'Inspect Your sword',exact:true});await expect(inspect).toBeVisible();await expect(inspect).toHaveAccessibleDescription(/sword lies on the floor/);
  await scene(page).getByRole('button',{name:'Inspect Gary',exact:true}).click();await expect(page.getByRole('button',{name:'Attack Gary',exact:true})).toBeDisabled();await closePanel(page);

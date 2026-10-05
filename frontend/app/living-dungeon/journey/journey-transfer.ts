@@ -8,14 +8,14 @@ export const MAX_TRANSFER_BYTES = 24 * 1024 * 1024;
 export const MAX_TRANSFER_ENTRIES = 40;
 export const MAX_TRANSFER_RAW_BYTES = 2 * 1024 * 1024;
 export const JOURNEY_TRANSFER_SLOTS = [
-  { key: SAVE_KEY, name: 'Original four-room journey', href: '/living-dungeon' },
+  { key: SAVE_KEY, name: 'Original four-room journey', href: '/living-dungeon/archive/original' },
   { key: GUIDE_SAVE_KEY, name: 'Practice from the beginning', href: '/living-dungeon/learn' },
   { key: EXPEDITION_SAVE_KEY, name: 'Echo and the supply alcove', href: '/living-dungeon/adventure' },
   { key: DEEPER_SAVE_KEY, name: 'Below Echo', href: '/living-dungeon/deeper' },
   { key: HEART_SAVE_KEY, name: 'Heart journey', href: '/living-dungeon/heart' },
   { key: SIDE_SAVE_KEY, name: 'Supply alcove practice', href: '/living-dungeon/side-trip' },
   { key: OPENING_SAVE_KEY, name: 'Test opening', href: '/living-dungeon/opening' },
-  { key: CAMPAIGN_SAVE_KEY, name: 'The promises we carry', href: '/living-dungeon/campaign' },
+  { key: CAMPAIGN_SAVE_KEY, name: 'The Living Dungeon', href: '/living-dungeon' },
 ] as const;
 export type JourneyTransferEntry = { key: string; raw: string };
 export type JourneyTransfer = { format: typeof JOURNEY_TRANSFER_FORMAT; version: 1; entries: JourneyTransferEntry[] };

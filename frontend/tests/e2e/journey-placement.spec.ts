@@ -6,7 +6,7 @@ import { closePanel, openPanel, onPhone } from "./journey-navigation";
 
 async function seed(page: Page, save: Save) {
   await page.addInitScript(({key,value}) => localStorage.setItem(key,value), {key:SAVE_KEY,value:JSON.stringify(save)});
-  await page.goto("/living-dungeon");
+  await page.goto("/living-dungeon/archive/original");
   await expect(page.getByLabel("The room as it is now")).toBeVisible();
 }
 function add(save: Save, p: Proposal) {

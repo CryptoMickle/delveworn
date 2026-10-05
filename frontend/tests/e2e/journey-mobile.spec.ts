@@ -59,7 +59,7 @@ test("dictation appends editable text without sending an idea or changing the sa
   let transcriptions = 0, ideas = 0;
   await page.route("**/api/living-dungeon/transcribe", async route => { transcriptions++; await route.fulfill({ json: { text: "Ask Gary about Milo." } }); });
   await page.route("**/api/living-dungeon/journey", async route => { ideas++; const b = route.request().postDataJSON(), w = restoreSave(b.save)!; await route.fulfill({ json: { source: "ai", proposal: wait, message: "", revision: w.turn, runId: w.runId, requestId: b.requestId } }); });
-  await page.goto("/living-dungeon"); await openPanel(page, "rook"); await draft(page).fill("Keep the bell quiet.");
+  await page.goto("/living-dungeon/archive/original"); await openPanel(page, "rook"); await draft(page).fill("Keep the bell quiet.");
   await page.getByRole("button", { name: "🎙 Dictate your idea", exact: true }).click();
   await expect(page.getByText("Listening · 0s / 60s", { exact: true })).toBeVisible();
   await page.screenshot({ path: info.outputPath("recording.png") });
@@ -77,7 +77,7 @@ test("dictation appends editable text without sending an idea or changing the sa
   await page.screenshot({ path: info.outputPath("outcome.png") });
 });
 test("closing, denying or abandoning microphone permission preserves the draft and stops tracks", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 667 }); await mockMic(page, "pending"); await page.goto("/living-dungeon");
+  await page.setViewportSize({ width: 375, height: 667 }); await mockMic(page, "pending"); await page.goto("/living-dungeon/archive/original");
   await openPanel(page, "rook"); await draft(page).fill("My original idea."); await page.getByRole("button", { name: "🎙 Dictate your idea", exact: true }).click();
   await expect(page.getByText("Allow microphone access to begin…", { exact: true })).toBeVisible();
   await closePanel(page);
@@ -89,7 +89,7 @@ test("closing, denying or abandoning microphone permission preserves the draft a
   await expect(draft(page)).toHaveValue("My original idea.");
 });
 test("microphone denial offers writing, and a failed transcription cannot erase text", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 667 }); await mockMic(page, "denied"); await page.goto("/living-dungeon");
+  await page.setViewportSize({ width: 375, height: 667 }); await mockMic(page, "denied"); await page.goto("/living-dungeon/archive/original");
   await startVoice(page); await expect(page.getByRole("dialog").getByRole("alert")).toContainText("Microphone access was not allowed");
   await draft(page).click(); await expect(draft(page)).toBeFocused(); await draft(page).fill("Ask about the key.");
   await closePanel(page); await mockMic(page); await page.reload();
@@ -100,7 +100,7 @@ test("microphone denial offers writing, and a failed transcription cannot erase 
 test("late transcription after closing is discarded and full drafts are never overwritten", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await mockMic(page); let release!: () => void;
   await page.route("**/api/living-dungeon/transcribe", async route => { await new Promise<void>(r => release = r); await route.fulfill({ json: { text: "Hjelp Milo og distraher Gary." } }).catch(() => {}); });
-  await page.goto("/living-dungeon"); await openPanel(page, "rook"); await draft(page).fill("a".repeat(990)); await page.getByRole("button", { name: "🎙 Dictate your idea", exact: true }).click(); await page.getByRole("button", { name: "Stop and transcribe", exact: true }).click();
+  await page.goto("/living-dungeon/archive/original"); await openPanel(page, "rook"); await draft(page).fill("a".repeat(990)); await page.getByRole("button", { name: "🎙 Dictate your idea", exact: true }).click(); await page.getByRole("button", { name: "Stop and transcribe", exact: true }).click();
   await expect(page.getByText("Turning your voice into text…", { exact: true })).toBeVisible(); await closePanel(page); release();
   await openPanel(page, "things"); await page.getByRole("navigation", { name: "Switch panel" }).getByRole("button", { name: "Tilly", exact: true }).click(); await expect(draft(page)).toHaveValue("a".repeat(990));
   await page.unroute("**/api/living-dungeon/transcribe"); await page.route("**/api/living-dungeon/transcribe", route => route.fulfill({ json: { text: "Hjelp Milo og distraher Gary." } }));
@@ -108,7 +108,7 @@ test("late transcription after closing is discarded and full drafts are never ov
   await expect(page.getByText("Hjelp Milo og distraher Gary.", { exact: true })).toBeVisible(); await expect(draft(page)).toHaveValue("a".repeat(990)); await page.getByRole("button", { name: "Keep original draft", exact: true }).click();
 });
 test("small landscape and enlarged text keep panel controls reachable without horizontal overflow", async ({ page }, info) => {
-  await page.setViewportSize({ width: 667, height: 320 }); await page.goto("/living-dungeon");
+  await page.setViewportSize({ width: 667, height: 320 }); await page.goto("/living-dungeon/archive/original");
   await page.addStyleTag({ content: "html,main{font-size:24px !important}" }); await openPanel(page, "rook");
   await page.getByRole("button", { name: "Expand panel", exact: true }).click(); await draft(page).click(); await draft(page).fill("Ask Gary a question.");
   await expect(page.getByRole("button", { name: "Try this", exact: true })).toBeEnabled(); await page.getByRole("button", { name: "Try this", exact: true }).scrollIntoViewIfNeeded();
@@ -135,7 +135,7 @@ test("a real browser encoder records synthetic audio using a supported container
     };
   });
   await page.route("**/api/living-dungeon/transcribe", route => route.fulfill({ json: { text: "Synthetic audio check." } }));
-  await page.goto("/living-dungeon"); await startVoice(page);
+  await page.goto("/living-dungeon/archive/original"); await startVoice(page);
   await expect(page.getByText(/Listening · [2-9]s/)).toBeVisible();
   await page.getByRole("button", { name: "Stop and transcribe", exact: true }).click(); await expect(draft(page)).toHaveValue("Synthetic audio check.");
   const encoded = await page.evaluate(() => (window as unknown as { encodedAudio: { audioBytes: number; contentType: string; signature: number[] } }).encodedAudio);

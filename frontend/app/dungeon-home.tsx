@@ -138,9 +138,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
                 </button>
                 <p className={styles.note}>{content.note}</p>
                 {mode === "living-dungeon" && <div className={styles.journeyLinks}>
-                  {livingSaves?.earlier && livingSaves.expanded && <Link className={styles.practiceLink} href="/living-dungeon">Continue earlier journey →</Link>}
-                  {(livingSaves?.earlier || livingSaves?.expanded) && <Link className={styles.practiceLink} href="/living-dungeon/journeys">Other journeys →</Link>}
-                  <Link className={styles.practiceLink} href="/living-dungeon/learn">Learn by trying · separate practice →</Link>
+                  <Link className={styles.practiceLink} href="/living-dungeon/journeys">Saved games →</Link>
                 </div>}
               </div>
             </div>

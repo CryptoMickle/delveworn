@@ -38,7 +38,7 @@ test('choosing a file previews it without writing; explicit restore adds exact c
   await preview.getByRole('button',{name:'Restore backup',exact:true}).click();
   await expect(page.getByRole('status')).toContainText('2 saved journeys were copied here.');
   expect(await browserSaves(page)).toEqual({...before,heart:heartRaw,guide:guideRaw});
-  await expect(page.getByRole('link',{name:'Open Heart journey',exact:true})).toHaveAttribute('href','/living-dungeon/heart?view=room');
+  await expect(page.getByRole('link',{name:'Start your journey',exact:true})).toHaveAttribute('href','/living-dungeon?view=room');
   await expect(preview.getByRole('button',{name:'Restore backup',exact:true})).toBeDisabled();
   await page.setViewportSize({width:844,height:390});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
@@ -62,19 +62,19 @@ test('an unreadable or wrong-format backup never produces a restore action',asyn
 test('installed Continue requests room view once without rewriting the saved page-view preference',async({page})=>{
   await start(page,[[HEART_SAVE_KEY,heartRaw],['delveworn-room-view-v1','page']],true);
   const before=await browserSaves(page);
-  const next=page.getByRole('link',{name:'Open Heart journey',exact:true});
-  await expect(next).toHaveAttribute('href','/living-dungeon/heart?view=room');await next.click();
+  const next=page.getByRole('link',{name:'Start your journey',exact:true});
+  await expect(next).toHaveAttribute('href','/living-dungeon?view=room');await next.click();
   await expect(page.locator('[data-room-mode="immersive"]')).toBeVisible();
-  await expect(page).toHaveURL(/\/living-dungeon\/heart$/);
+  await expect(page).toHaveURL(/\/living-dungeon$/);
   expect(await page.evaluate(()=>localStorage.getItem('delveworn-room-view-v1'))).toBe('page');
   expect(await browserSaves(page)).toEqual(before);
 });
-test('Safari Continue respects page view and a saved practice is offered even when unreadable',async({page})=>{
+test('Safari Continue respects page view and leaves unreadable practice in Saved games',async({page})=>{
   await start(page,[[GUIDE_SAVE_KEY,'unreadable-original'],['delveworn-room-view-v1','page']]);
-  const next=page.getByRole('link',{name:'Open practice from the beginning',exact:true});
-  await expect(next).toHaveAttribute('href','/living-dungeon/learn');
-  await expect(page.getByRole('link',{name:'Start your journey',exact:true})).toHaveCount(0);
-  await next.click();await expect(page.getByText('This room is running for this visit only:',{exact:false})).toBeVisible();
+  const next=page.getByRole('link',{name:'Start your journey',exact:true});
+  await expect(next).toHaveAttribute('href','/living-dungeon');
+  await expect(page.getByRole('link',{name:'Saved games',exact:true})).toHaveAttribute('href','/living-dungeon/journeys');
+  await next.click();await expect(page.getByLabel('The room as it is now')).toBeVisible();
   await expect(page.locator('[data-room-mode="immersive"]')).toHaveCount(0);
   expect((await browserSaves(page)).guide).toBe('unreadable-original');
   expect(await page.evaluate(()=>localStorage.getItem('delveworn-room-view-v1'))).toBe('page');

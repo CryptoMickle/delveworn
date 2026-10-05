@@ -85,7 +85,7 @@ test('reading reveals the actual source without a turn, stays visible on mobile,
 test('campaign entry and optional help spend nothing, while restart replaces only the campaign slot', async ({ page }, info) => {
   await seed(page, newCampaignSave()); const calls = await rejectApis(page);
   await page.goto('/living-dungeon/journeys');
-  await page.getByRole('link', { name: 'Continue The promises we carry', exact: true }).click();
+  await page.getByRole('link', { name: 'Continue your journey', exact: true }).click();
   await expect(scene(page)).toBeVisible();
   const initial = await saved(page);
   await expect(page.getByLabel('Optional journey help', { exact: true })).toHaveCount(0);

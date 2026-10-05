@@ -49,7 +49,7 @@ test("walking preserves a pending AI response and the next request includes the 
     if(calls===2)expect(world.navigation!.point.left).toBeCloseTo(74,0);
     await route.fulfill({json:{source:"ai",proposal:wait,message:"",revision:world.turn,runId:world.runId,requestId:body.requestId}}).catch(()=>{});
   });
-  await page.goto("/living-dungeon");await compose(page,"Watch Gary for a moment.");await expect(page.getByText("Tilly is considering your idea…")).toBeVisible();await closePanel(page);
+  await page.goto("/living-dungeon/archive/original");await compose(page,"Watch Gary for a moment.");await expect(page.getByText("Tilly is considering your idea…")).toBeVisible();await closePanel(page);
   await walk(page,74,85);release();
   await expect(page.getByRole("button",{name:"Try it · 1 turn",exact:true})).toHaveCount(0);
   await expect.poll(async()=>restoreSave(JSON.parse((await saved(page,SAVE_KEY))!))!.turn).toBe(1);

@@ -5,7 +5,7 @@ import MindBeneathClient from "../mind/client";
 const description =
   "Teach Tilly who you are. Convince the dungeon you are someone else. A persistent, tactical expedition beneath Delveworn.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { robots: { index: false, follow: false },
   title: "The Mind Beneath · The Living Dungeon · Delveworn",
   description,
   alternates: { canonical: "/living-dungeon/classic" },
