@@ -1,5 +1,11 @@
 # Arbeidsplan for en spennende og gripende Living Dungeon
 
+## Bekreftet årsak 5. oktober: API-kreditten er tom
+
+Et nytt opptak fra brukerens fysiske iPhone-visning er fulgt til den publiserte serverloggen: route 503, upstream 429, `credit_balance_exhausted`, kategori capacity, gyldig lokalt WAV-hode og 54 700 byte sendt. OpenAIs offisielle feilkodedokumentasjon oppgir tom forhåndsbetalt API-kreditt og påfyll i Billing som løsning. Dette er ingen midlertidig forespørselsgrense; venting/gjentatt retry gjenoppretter ikke tjenesten. Det er ikke innhentet kontosaldo, beløp eller hemmeligheter.
+
+**Neste konkrete steg krever brukerens betalingshandling:** fyll på API-kreditt i organisasjonen som den publiserte `OPENAI_API_KEY` tilhører. Ingen betaling, kredittpåfyll, kvoteendring, nytt abonnement eller ny agentkjørt API-prøve er gjort. Spillets frie tolkning bruker samme nøkkel, mens TTS kan ha en separat `OPENAI_VOICE_API_KEY`; status for dens organisasjon er ikke kontrollert. Hele feilårsaken er nå identifisert, men transkripsjon er ikke gjenopprettet eller dokumentert vellykket etter påfyll. Fysiske hørbarhets-/VoiceOver-kontroller er fortsatt uutført, og automasjonen forblir PAUSED. [Sikkert loggbevis](audit/living-dungeon-transcription-2026-10-05/confirmed-credit-error.json). Denne ferdigmeldingen om årsaken overstyrer eldre punkter om manglende ny transkripsjonslogg.
+
 ## Ny feilretting 5. oktober: transkripsjon og riktig gjenoppretting
 
 **Publisert spillkode `a5dd755`:** Serveren skjulte tidligere alle ikke-vellykkede transkripsjonssvar bak samme generiske 502. Nå skilles tilgang, konfigurasjon, kapasitet, midlertidig begrensning og tydelig avvist lyd. Sikre logger inneholder bare status, fast feilkategori, tillatt feilkode/feltnavn, format og filstørrelse. Feilsvar leses innen 8 KB / ett sekund og samme overordnede tidsgrense; strømmer lukkes ved avbrudd. Tvetydige feil bevarer opptaket i minnet for eksplisitt retry. Bare entydige lydfeilkoder krever nytt opptak. Diktasjon respekterer også leverandørens ventetid inntil 3600 sekunder, som håndfri tale allerede gjorde. Ingen automatisk retry, modell-, Marin-, kvote- eller lagringsendring.

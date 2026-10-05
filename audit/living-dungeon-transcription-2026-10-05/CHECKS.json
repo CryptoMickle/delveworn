@@ -19,7 +19,7 @@
   "paidProviderCalls": 0,
   "oldPaidBudgetKnown": false,
   "physicalMicrophone": "NOT PERFORMED",
-  "originalProviderReason": "UNKNOWN; historical response discarded",
+  "originalProviderReason": "CONFIRMED: credit_balance_exhausted",
   "fixed": "Provider diagnostics, distinct recovery messages, bounded error response reading, explicit retry cooldown consistency",
   "rootCauseResolved": false,
   "publicBrowser": {
@@ -31,7 +31,7 @@
   "productionDeploymentId": "dpl_C86uYCSoWoXhbDXuvHAofE7dxMav",
   "productionUrl": "https://delveworn-eleyxxsm0-crypto-mickle.vercel.app",
   "publicDomain": "https://delveworn.app",
-  "postPublishHumanTranscriptionRequestsObserved": 0,
-  "nextRequiredEvidence": "A fresh human recording after refresh; then inspect provider diagnostics",
+  "postPublishHumanTranscriptionRequestsObserved": 1,
+  "nextRequiredEvidence": "User replenishes the OpenAI API credits for the organization backing the deployed key; then verify one normal recording",
   "automation": "PAUSED unchanged"
 }
