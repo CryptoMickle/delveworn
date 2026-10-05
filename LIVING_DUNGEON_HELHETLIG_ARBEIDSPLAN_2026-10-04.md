@@ -1,5 +1,13 @@
 # Arbeidsplan for en spennende og gripende Living Dungeon
 
+## Ny leveranse 5. oktober: flere handlinger fra én beskjed
+
+**Publisert spillkode `56cb8a9`:** En sammensatt forespørsel kan bli en nummerert handlingskø fra første tolkning. Kun første handling utføres nå. Senere intensjoner sendes én om gangen etter avspilling/opplesning, med den faktiske oppdaterte verdenen. Køen vises og kan endres både i rommet og skrivepanelet på desktop/mobil. Tale gir Pause queue, Resume queue, Clear queue og Show queue. Feil, spørsmål, mottilbud og avbrudd pauser resten; normal vellykket videreføring trenger ingen ny turbekreftelse. Full kø gir ingen stille bortfall eller første utførelse. Eldre åpne klienter beholder historisk svarform; lagringsformat og gamle handlinger er uendret.
+
+**Kontroll:** 74/74 relevante enhetsprøver, 58 unike lokale nettlesertilfeller og 34/34 offentlige etterkontroller består. Fire visuelle omkontroller er overlapp. Typekontroll, lint og produksjonsbygg består. Root og separat agent har vurdert bilder av nummererte køsteg i desktop/smal mobil. delveworn.app er bekreftet READY/production til `delveworn-p55kdnaai-crypto-mickle.vercel.app`, `dpl_Aj3V79JEijeCiBbjxQa1LKk8GsGU`. [Endringer, logger og bilder](audit/living-dungeon-compound-queue-2026-10-05/RESULTAT.md).
+
+**Neste avgrensede kontroll:** virkelig AI-oppdeling av en sammensatt ordre, betingelse og rent låneformål i separat syntetisk øving når tidligere ukjent providerforbruk er avklart. Denne pakken bruker simulerte AI-/talesvar og ingen nye betalende kall; vilkårlig faktisk modelltolking er ikke bevist. Fysisk iPhone, mikrofon, hørbar lyd, VoiceOver og førstegangsspillerprøve er fortsatt uutført. Marin, modeller, kvoter, lagringsplasser og den ene hovedreisen er beholdt; automasjonen er fortsatt PAUSED. Tidligere grafikkrester står fortsatt i planen.
+
 ## Ny grafikkretting 5. oktober: forkledning uten flate overlegg
 
 Brukerens brune form over spilleren var en gammel forkledningsplassholder i figurens kroppslag. Den er fjernet sammen med store vennskapshaker og distraksjonstegn. Faktisk Disguised, Wet, Distracted og Friendly vises diskret ved navnet. Våte personer får en svak fargeendring; rekvisittenes vannmarkering, malte lenker, tau og andre fysiske signaler bevares. Plaggtilknytning, virkningen av forkledning, helse og lagringer er uendret.

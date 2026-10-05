@@ -1,0 +1,43 @@
+{
+  "productCommit": "56cb8a9",
+  "productionUrl": "https://delveworn.app",
+  "deploymentUrl": "https://delveworn-p55kdnaai-crypto-mickle.vercel.app",
+  "deploymentId": "dpl_Aj3V79JEijeCiBbjxQa1LKk8GsGU",
+  "readyState": "READY",
+  "unit": {
+    "passed": 74,
+    "failed": 0,
+    "evidence": "evidence/unit.log"
+  },
+  "localBrowser": {
+    "uniquePassed": 58,
+    "failedFinal": 0,
+    "compound": 18,
+    "existingQueueAndHandsfree": 40,
+    "compoundEvidence": "browser/.last-run.json",
+    "regressionEvidence": "evidence/browser-regression.log",
+    "visualRechecks": 4,
+    "visualEvidence": "visual/.last-run.json",
+    "note": "Visual rechecks overlap; local compound stdout confirmed by browser agent sessions88037 and87176."
+  },
+  "publicBrowser": {
+    "passed": 34,
+    "failed": 0,
+    "evidence": "evidence/browser-public.log",
+    "note": "Public rechecks overlap local cases."
+  },
+  "types": "passed",
+  "lint": "passed",
+  "build": "passed",
+  "otherSaveSlotsPreserved": 7,
+  "newPaidProviderCalls": 0,
+  "newTtsCalls": 0,
+  "newSttCalls": 0,
+  "unperformed": [
+    "Real model interpretation of new compound phrases",
+    "Physical iPhone",
+    "Physical microphone and audible playback",
+    "VoiceOver"
+  ],
+  "browserVerification": "Project Playwright used; agent-browser CLI unavailable."
+}
