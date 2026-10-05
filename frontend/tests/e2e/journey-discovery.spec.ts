@@ -160,12 +160,34 @@ test('a real ride plays both actors together, honours pause and speed, and reloa
     await route.fulfill({ json: { source: 'ai', proposal: discoveryActionProposal(world, 'safari-wildebeest', 'ride'), revision: world.turn, runId: world.runId, requestId: body.requestId } });
   });
   await page.goto('/living-dungeon/campaign'); await expect(scene(page)).toBeVisible();
+  const animal = floor(page).locator('[data-person-id="safari-wildebeest"]');
+  const player = floor(page).locator('[data-person-id="player"]');
+  const playerLabel = floor(page).locator('[data-label-for="player"]');
+  await expect(player).not.toHaveAttribute('data-mounted', 'true'); await expect(playerLabel).toBeVisible();
+  expect((await current(page)).discovery?.riding).toBe(false);
+  const captionGeometry = async () => floor(page).evaluate(node => {
+    const avatar = node.querySelector<SVGElement>('[data-person-id="player"] svg[data-mounted-avatar]');
+    const label = node.querySelector<HTMLElement>('[data-label-for="player"]');
+    if (!avatar || !label) throw new Error('A mounted rider needs visible artwork and its own caption.');
+    const floor = node.getBoundingClientRect(), art = avatar.getBoundingClientRect(), caption = label.getBoundingClientRect();
+    return {
+      separation: Math.abs(caption.x + caption.width / 2 - art.x - art.width / 2) / floor.width,
+      captionLeft: (caption.left - floor.left) / floor.width,
+      avatarCentre: (art.x + art.width / 2 - floor.left) / floor.width,
+    };
+  });
+  const assertRiderCaption = async () => {
+    await expect(playerLabel).toBeVisible();
+    // A collision-avoidance label may move above or below the rider, but must
+    // stay recognisably attached to the visible avatar on the actual dry bank.
+    await expect.poll(async () => (await captionGeometry()).separation, { message: 'You must stay centred on the moving mounted avatar.' }).toBeLessThanOrEqual(.04);
+    await expect.poll(async () => (await captionGeometry()).captionLeft, { message: 'The mounted player caption must remain on the dry bank.' }).toBeGreaterThanOrEqual(.66);
+    await expect.poll(async () => (await captionGeometry()).avatarCentre).toBeGreaterThanOrEqual(.68);
+  };
   await compose(page, 'Mount the settled wildebeest and ride along the dry bank.');
   const controls = page.getByLabel('Room playback'); await expect(controls).toBeVisible();
   const pause = controls.getByRole('button', { name: 'Pause', exact: true }); if (await pause.isVisible()) await pause.click();
   await closePanel(page);
-  const animal = floor(page).locator('[data-person-id="safari-wildebeest"]');
-  const player = floor(page).locator('[data-person-id="player"]');
   for (let n = 0; n < 35; n++) {
     if (await animal.getAttribute('data-reaction') === 'approach' && await player.getAttribute('data-mounted') === 'true') break;
     await controls.getByRole('button', { name: 'Next', exact: true }).click();
@@ -177,19 +199,24 @@ test('a real ride plays both actors together, honours pause and speed, and reloa
     if (!animation) throw new Error('Both actual actors need native left/top route animations.');
     return { state: animation.playState, time: Number(animation.currentTime), duration: Number(animation.effect!.getTiming().duration), rate: animation.playbackRate, frames: (animation.effect as KeyframeEffect).getKeyframes() };
   }));
-  await pair.evaluateAll(nodes => nodes.forEach(node => {
-    const animation = node.getAnimations().find(animation => (animation.effect as KeyframeEffect).getKeyframes().some(frame => frame.left !== undefined && frame.top !== undefined));
-    if (!animation) throw new Error('A coupled ride is missing an actor animation.');
-    animation.pause(); animation.currentTime = Number(animation.effect!.getTiming().duration) * .4;
-  }));
+  for (const progress of [.15, .5, .85, .4]) {
+    await pair.evaluateAll((nodes, progress) => nodes.forEach(node => {
+      const animation = node.getAnimations().find(animation => (animation.effect as KeyframeEffect).getKeyframes().some(frame => frame.left !== undefined && frame.top !== undefined));
+      if (!animation) throw new Error('A coupled ride is missing an actor animation.');
+      animation.pause(); animation.currentTime = Number(animation.effect!.getTiming().duration) * progress;
+    }), progress);
+    await assertRiderCaption();
+  }
   const frozen = await pose(); expect(frozen).toHaveLength(2); expect(frozen.every(actor => actor.state === 'paused')).toBe(true);
   expect(frozen[0].duration).toBe(frozen[1].duration); expect(frozen[0].time).toBe(frozen[1].time);
   expect(frozen[0].frames.map(frame => frame.offset)).toEqual(frozen[1].frames.map(frame => frame.offset));
   await page.waitForTimeout(180); expect((await pose()).map(actor => actor.time)).toEqual(frozen.map(actor => actor.time));
+  await assertRiderCaption();
   await controls.getByRole('button', { name: 'Playback speed', exact: true }).click();
   await expect(controls.getByRole('button', { name: 'Playback speed', exact: true })).toHaveText('2×');
   await expect.poll(async () => (await pose()).map(actor => actor.rate)).toEqual([2, 2]);
   expect((await pose()).map(actor => actor.time)).toEqual(frozen.map(actor => actor.time));
+  await assertRiderCaption();
   await page.screenshot({ path: info.outputPath('coupled-ride-paused.png'), animations: 'allow' });
   const committed = await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY), after = await current(page);
   expect(after.turn).toBe(before.turn + 1); expect(after.discovery?.riding).toBe(true);
@@ -197,9 +224,11 @@ test('a real ride plays both actors together, honours pause and speed, and reloa
   expect(endpoints.pointFor('safari-wildebeest')).not.toEqual(roomLayout(before).pointFor('safari-wildebeest'));
   await controls.getByRole('button', { name: 'Play', exact: true }).click();
   await expect.poll(async () => (await pose()).every(actor => actor.time > frozen[0].time)).toBe(true);
+  await assertRiderCaption();
   await controls.getByRole('button', { name: 'Done', exact: true }).click();
   expect(await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY)).toBe(committed);
   await page.reload(); await expect(scene(page)).toBeVisible(); await expect(player).toHaveAttribute('data-mounted', 'true');
+  await assertRiderCaption();
   expect(await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY)).toBe(committed);
   expect(roomLayout(await current(page)).pointFor('player')).toEqual(endpoints.pointFor('player'));
   expect(calls).toBe(1); expect(errors).toEqual([]); await protectedSaves(page);

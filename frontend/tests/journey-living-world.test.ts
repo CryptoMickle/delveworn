@@ -211,12 +211,15 @@ test("Tilly can recall a lasting preference without speaking through an NPC or s
 });
 
 test("a bounded provider envelope can include metadata beyond 32KB without discarding a valid agreement",async()=>{
- for(const bytes of [50000,130000]){
-  journeyAiInternals.clearCache();
-  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save:newLivingSave(),text:'Promise to spare Gary.',requestId:`provider-size-${bytes}`})}),{
-   env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed',fetchImpl:(async()=>Response.json({status:'completed',instructions:'x'.repeat(bytes),output_text:JSON.stringify(proposal([effect({kind:'promise',target:'gary',name:'spare'})],{risk:'uncertain'}))})) as typeof fetch,
+ for(const bytes of [50000,130000,513000]){
+  journeyAiInternals.clearCache();let calls=0;
+  const save=newLivingSave(),before=JSON.stringify(save);
+  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Promise to spare Gary.',requestId:`provider-size-${bytes}`})}),{
+   env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed',fetchImpl:(async()=>{calls++;return Response.json({status:'completed',instructions:'x'.repeat(bytes),output_text:JSON.stringify(proposal([effect({kind:'promise',target:'gary',name:'spare'})],{risk:'uncertain'}))});}) as typeof fetch,
   });
-  const body=await response.json();assert.equal(Boolean(body.proposal),bytes===50000);
+  const body=await response.json();assert.equal(Boolean(body.proposal),bytes<512000);
+  if(bytes>512000){assert.equal(body.source,'unavailable');assert.equal(body.proposal,null);assert.equal(body.failureCode,'format');assert.equal(body.providerResponseCode,'response_too_large');}
+  assert.equal(calls,1);assert.equal(JSON.stringify(save),before);
  }
 });
 

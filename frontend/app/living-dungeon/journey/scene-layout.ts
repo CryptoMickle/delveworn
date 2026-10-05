@@ -147,7 +147,11 @@ export function characterLabels(world: World, focus: string | null = null, visib
   captions.sort((a,b)=>Number(b.id===focus)-Number(a.id===focus));
   for (const caption of captions) {
     const {width,height}=caption, candidates:Point[]=[];
-    for(const dy of [0,-7,7,-14,14,21,-21,28,-28]) for(const dx of [0,-14,14,-25,25,-40,40]) {
+    // The mounted avatar and animal share a physical route. Keep the rider
+    // caption above that rendered avatar; collision avoidance may stack it
+    // vertically, but must not suggest a separate rider out over the river.
+    const mountedRider = caption.id === "player" && world.room === 13 && !!world.discovery?.riding;
+    for(const dy of [0,-7,7,-14,14,21,-21,28,-28]) for(const dx of mountedRider ? [0] : [0,-14,14,-25,25,-40,40]) {
       const point={left:Math.max(width/2+1,Math.min(99-width/2,caption.left+dx)),top:Math.max(height/2+1,Math.min(99-height/2,caption.top+dy))};
       if(!candidates.some(p=>p.left===point.left&&p.top===point.top))candidates.push(point);
     }
