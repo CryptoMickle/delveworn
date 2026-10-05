@@ -1,5 +1,9 @@
 # Living Dungeon: valgfritt ChatGPT-abonnement
 
+## API-gjenoppretting 5. oktober kl. 21:21
+
+Etter brukerens kredittpåfyll er dagens publiserte API-finansiering kontrollert med tre isolerte virkelige prøver: korrekt transkribering, gyldig Marin-PCM og et motorvalidert kreativt AI-dialogforslag, alle HTTP 200. [Rapport og bevis](audit/living-dungeon-credit-recovery-2026-10-05/RESULTAT.md). Spillkode `ad69369`, modeller, kvoter, Marin og lagringer er uendret. Gjenopprettingen aktiverer ikke ChatGPT-abonnement; partnergodkjenning og faktisk OAuth/sesjonsarbeid gjenstår. Fysisk mikrofon, iPhone og hørbar tale er fortsatt uutført. Historiske kontrollpakker nedenfor brukte ingen betalte prøver; den nye avgrensede gjenopprettingen har ett faktisk forsøk for hver tjeneste.
+
 ## Status 5. oktober 2026
 
 Brukeren har autorisert at vi gjennomfører den anbefalte hybridretningen. Spillerens kreativitet forblir sentral. Koden for å skille serverens API-finansiering fra en betrodd ChatGPT-tilkobling er bygget. Dette er et grunnlag for senere aktivering, ikke en ferdig innlogging eller et løfte om inkludert tale.

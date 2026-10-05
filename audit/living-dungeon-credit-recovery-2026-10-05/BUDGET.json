@@ -1,0 +1,95 @@
+{
+  "scope": "Fresh explicitly authorized recovery batch after user confirmed API credit top-up following promised STT, AI and TTS checks. Not a resumption of the old paid plan.",
+  "authorization": "User: Gjort, confirming top-up after three checks were proposed.",
+  "historicalLedger": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-flow-2026-10-04/PAID_CHECK_BUDGET.json",
+  "historicalLedgerSha256": "c2c4fd71bd4b5be03e30186351a360055708bffaa957ad453b3ea2848296e260",
+  "historicalKnown": false,
+  "historicalUnknownPreserved": [
+    {
+      "category": "FL01-FL07",
+      "id": "observer-ui-20261004-01",
+      "requestId": "not-captured-ui-observation",
+      "primaryRequests": 1,
+      "providerAttempts": null,
+      "maximumProviderAttempts": 2,
+      "status": "ui-result-received-provider-count-unknown",
+      "evidence": "audit/living-dungeon-observer-2026-10-04/05-unnecessary-clarification.txt",
+      "note": "One visible form submission. Navigation returned to the isolated deployment origin, so the local counting proxy did not see the response header. No further paid calls allowed; observed result was a loan/trade clarification at turn 0."
+    }
+  ],
+  "historicalConservativeUpper": {
+    "planningRequests": 9,
+    "planningProviders": 10,
+    "transcriptionAttempts": 1,
+    "speechAttempts": 1,
+    "speechSeconds": 2.5508333333333297
+  },
+  "limits": {
+    "planningRequests": 1,
+    "planningProviders": 2,
+    "transcriptionAttempts": 1,
+    "speechAttempts": 2,
+    "speechSeconds": 42
+  },
+  "cumulativeCeiling": {
+    "planningRequests": 10,
+    "planningProviders": 12,
+    "transcriptionAttempts": 2,
+    "speechAttempts": 3,
+    "speechSeconds": 44.55083333333333
+  },
+  "limitsMeaning": "Conservative testing allowances, not verified billed usage. Unseen cancelled speech duration remains unknown.",
+  "records": [
+    {
+      "kind": "transcription",
+      "reservation": {
+        "transcriptionAttempts": 1
+      },
+      "outcome": "response-received",
+      "startedAt": "2026-10-05T19:21:08.654Z",
+      "observedAttempts": 1,
+      "attemptEvidence": "Current published transcription code has one upstream fetch and no retry; no attempt header is emitted."
+    },
+    {
+      "kind": "speech",
+      "reservation": {
+        "speechAttempts": 2,
+        "speechSeconds": 42
+      },
+      "outcome": "response-received",
+      "startedAt": "2026-10-05T19:21:11.014Z",
+      "observedAttempts": 1,
+      "durationKnown": true,
+      "receivedSeconds": 2.4563333333333333,
+      "durationNote": "Only received audio duration measured; not proof of a billing amount."
+    },
+    {
+      "kind": "planning",
+      "reservation": {
+        "planningRequests": 1,
+        "planningProviders": 2
+      },
+      "outcome": "response-received",
+      "startedAt": "2026-10-05T19:21:13.298Z",
+      "observedAttempts": 1
+    }
+  ],
+  "batchUsageFullyObserved": true,
+  "oldUnknownRemainsUnresolved": true,
+  "used": {
+    "planningRequests": 1,
+    "planningProviders": 1,
+    "transcriptionAttempts": 1,
+    "speechAttempts": 1,
+    "speechSeconds": 2.4563333333333333
+  },
+  "cumulativeConservativeUpperAfterObservedBatch": {
+    "planningRequests": 10,
+    "planningProviders": 11,
+    "transcriptionAttempts": 2,
+    "speechAttempts": 2,
+    "speechSeconds": 5.007166666666663
+  },
+  "batchClosed": true,
+  "noFurtherRequestsAuthorizedByThisRecoveryBatch": true
+}

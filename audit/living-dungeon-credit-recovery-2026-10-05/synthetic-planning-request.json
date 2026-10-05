@@ -1,0 +1,20 @@
+{
+  "save": {
+    "version": 16,
+    "scenario": "journey-heart-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "synthetic-credit-recovery-6f40b57b-d205-4216-8a78-f394788f169b",
+    "entries": [],
+    "echoReserveVersion": 1,
+    "campaignVersion": 1
+  },
+  "text": "I will play along with Milo’s suggested inspector bluff for a moment. Gary, what is this inspection about?",
+  "requestId": "dbadacc9-18f3-482e-bd20-90c5f668e6cb",
+  "sequenceContinuation": false
+}

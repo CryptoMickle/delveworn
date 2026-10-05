@@ -1,5 +1,13 @@
 # Arbeidsplan for en spennende og gripende Living Dungeon
 
+## Gjenopprettet 5. oktober kl. 21:21: tale og AI fungerer på serveren igjen
+
+Brukeren bekreftet API-påfyll. Tre små, virkelige og isolerte prøver på **delveworn.app** besto: transkribering ga korrekt tekst (HTTP 200, 2,357 s), Marin ga gyldig PCM (HTTP 200, 2,267 s total transport / 1,761 s første lydbyte), og kreativ AI ga et motorvalidert dialogforslag (HTTP 200, `source: ai`, 3,974 s). Gary svarte relevant på inspector-bløffen uten å innvilge uforespurte handlinger. Ingen handling eller brukerlagring er utført. Dette dokumenterer serverfunksjon etter påfyll, ikke en fysisk mikrofon-/hørbarhetstest eller en før/etter-hastighetsgevinst.
+
+**Kontrollbevis og forbruk:** [gjenopprettingsrapport](audit/living-dungeon-credit-recovery-2026-10-05/RESULTAT.md), [faktiske svar og målinger](audit/living-dungeon-credit-recovery-2026-10-05/CHECKS.json) og [avsluttet liten prøveramme](audit/living-dungeon-credit-recovery-2026-10-05/BUDGET.json). Én planforespørsel / ett providerforsøk, én transkripsjon og ett taleforsøk; ingen manuell retry. Det gamle ukjente prøveantallet er bevart uavklart og regnet konservativt. Spillkode `ad69369` er uendret og krever ingen ny publisering. Marin, modeller, kvoter og alle lagringer er beholdt.
+
+**Neste avgrensede kontroll:** faktisk Voice play med brukerens mikrofon. Fysisk iPhone/Chrome/Safari, hørbar Marin, VoiceOver og førstegangsspillere er fortsatt uutført. Ved en ny feil følges konkret sikker feildiagnose. Denne lille rammen åpner ikke en ny ubegrenset serie betalende prøver. Øvrige eksisterende rester (malt forkledning og utvidet virkelig kø-/reparasjonsmåling) står fortsatt åpne. ChatGPT-abonnementsbruk venter på partnergodkjenning og er avslått; automasjonen forblir PAUSED. Denne nye statusen overstyrer eldre punkter nedenfor om behov for påfyll eller manglende gjenoppretting.
+
 ## Ny retning 5. oktober: valgfri bruk av spillerens ChatGPT-abonnement
 
 **Publisert teknisk grunnlag `ad69369`:** Separat Responses-transport og betrodd finansieringsvalg gir støtte for fullførte strømmede abonnementsforslag uten endring av spillmotor eller lagringer. Konto, tillatelse, modell og utløp kontrolleres før cache; feil eller kvoter skifter aldri automatisk til vår API-betaling. Delvise/avbrutte svar kan ikke utføre handlinger. 159/159 enhets-/integrasjonsprøver (35 nye), 8/8 lokale desktop-/mobiltilfeller og de samme 8/8 offentlige etterkontrollene med simulerte AI-svar består, sammen med typekontroll, lint og produksjonsbygg. Lokale/offentlige bilder er visuelt kontrollert. delveworn.app er bekreftet READY/production til `dpl_D2Hf8rPBroMeusX4W9W4yaX6U9Nb`; abonnementsvalget er konfigurert avslått.

@@ -1,0 +1,149 @@
+{
+  "runId": "synthetic-credit-recovery-6f40b57b-d205-4216-8a78-f394788f169b",
+  "base": "https://delveworn.app",
+  "publishedCode": "ad69369",
+  "startedAt": "2026-10-05T19:21:08.648Z",
+  "method": "Three real published server routes, fixed synthetic audio and a new synthetic campaign save. No game proposal is executed; no browser storage or user save is accessed.",
+  "executedActions": 0,
+  "physicalMicrophone": false,
+  "physicalIPhone": false,
+  "audibleVoiceAssessment": false,
+  "voiceOver": false,
+  "humanPlaytest": false,
+  "noManualRetries": true,
+  "checks": [
+    {
+      "kind": "transcription",
+      "route": "/api/living-dungeon/transcribe",
+      "responseReceived": true,
+      "ok": true,
+      "headerMs": 2349,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "firstBodyMs": 2355,
+      "bytes": 41,
+      "totalMs": 2357,
+      "timingMeaning": "Client network timings and server phases; not first audible playback or a population latency estimate.",
+      "reply": {
+        "text": "Look at Gary. Show my satchel."
+      },
+      "inputSynthetic": true,
+      "inputSha256": "aa28f5b96119d61b622980dfa2ffe1c23cceb680beb9bc1bb41947a52d1dfc05",
+      "expectedWords": "Look at Gary. Show my satchel."
+    },
+    {
+      "kind": "speech",
+      "route": "/api/living-dungeon/speak",
+      "responseReceived": true,
+      "ok": true,
+      "headerMs": 1751,
+      "status": 200,
+      "headers": {
+        "content-type": "audio/pcm",
+        "server-timing": "voice_upload;dur=0.9, voice_authorization;dur=11.5, voice_headers;dur=1556.8, voice_first_audio;dur=1.3, voice_audio;dur=0.2, voice_response;dur=1570.8",
+        "x-voice-attempts": "1",
+        "x-voice-phase": "audio"
+      },
+      "firstBodyMs": 1761,
+      "bytes": 117904,
+      "totalMs": 2267,
+      "timingMeaning": "Client network timings and server phases; not first audible playback or a population latency estimate.",
+      "voice": "marin",
+      "requestedText": "Look at Gary. Show my satchel.",
+      "receivedSeconds": 2.4563333333333333,
+      "peak": 14529,
+      "sampleRate": 24000
+    },
+    {
+      "kind": "planning",
+      "route": "/api/living-dungeon/journey",
+      "responseReceived": true,
+      "ok": true,
+      "headerMs": 3971,
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "server-timing": "journey;dur=3702, replay;dur=3, authorization;dur=7, rules;dur=0, context;dur=105, provider_started;dur=0, provider_1;dur=2812",
+        "x-journey-provider-attempts": "1",
+        "x-journey-input-tokens": "24397",
+        "x-journey-output-tokens": "181",
+        "x-journey-total-tokens": "24578",
+        "x-journey-cached-input-tokens": "0"
+      },
+      "firstBodyMs": 3973,
+      "bytes": 768,
+      "totalMs": 3974,
+      "timingMeaning": "Client network timings and server phases; not first audible playback or a population latency estimate.",
+      "reply": {
+        "revision": 0,
+        "runId": "synthetic-credit-recovery-6f40b57b-d205-4216-8a78-f394788f169b",
+        "requestId": "dbadacc9-18f3-482e-bd20-90c5f668e6cb",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Play along as an inspector and ask Gary what the inspection concerns.",
+          "assumption": "",
+          "reason": "",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "I am here to inspect your post. What is this inspection about?",
+              "kind": "say"
+            },
+            {
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "My post, apparently. What authority do you have to inspect it?",
+              "kind": "say"
+            }
+          ]
+        },
+        "queuedActions": [],
+        "message": ""
+      },
+      "validation": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "You: “I am here to inspect your post. What is this inspection about?”",
+          "Gary: “My post, apparently. What authority do you have to inspect it?”"
+        ],
+        "failureChanges": [
+          "You: “I am here to inspect your post. What is this inspection about?”",
+          "Gary: “My post, apparently. What authority do you have to inspect it?”"
+        ],
+        "chance": 100
+      },
+      "proposalExecuted": false,
+      "semanticReviewRequired": false,
+      "semanticReview": {
+        "complete": true,
+        "reviewers": [
+          "root",
+          "post_topup_test_review"
+        ],
+        "finding": "Relevant Gary dialogue only. No invented consent, ownership transfer, release or gate opening."
+      }
+    }
+  ],
+  "complete": true,
+  "historicalLedgerUnchanged": true,
+  "finishedAt": "2026-10-05T19:21:17.342Z",
+  "independentEvidenceReview": "passed"
+}
