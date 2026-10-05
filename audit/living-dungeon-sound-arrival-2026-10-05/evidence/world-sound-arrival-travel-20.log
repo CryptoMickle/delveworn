@@ -1,0 +1,29 @@
+
+Running 20 tests using 1 worker
+
+(node:69810) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-arrival-gary-release.spec.ts:40:5 › a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available (3.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-arrival-gary-release.spec.ts:63:5 › Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key (4.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-blocked-travel-draft.spec.ts:8:5 › a blocked route keeps its explanation in Journey and preserves an unrelated draft without submitting it (2.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:136:5 › world audio waits for interaction, exposes independent levels, and mute survives reload without touching saves (3.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:157:5 › a bell sounds with its confirmed visible beat; pause, Next and Done cannot leak queued or duplicate cues (5.8s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:187:5 › a clarification never plays a success cue or changes the world (2.1s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:196:5 › unlock and gate effects follow their own beats, explicit Replay repeats them, and reload plays no saved history (12.5s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:218:5 › free-walk steps follow actual movement, redirect and Escape stop the previous route, and reduced motion does not invent a walk (3.2s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:233:5 › extinguishing a real torch changes its ambience at the displayed state and mute stops every loop (7.5s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:252:5 › losing focus stops native sound and resuming cannot replay footsteps queued before the blur (3.7s)
+(node:69999) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-arrival-gary-release.spec.ts:40:5 › a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available (6.6s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-arrival-gary-release.spec.ts:63:5 › Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key (6.8s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-blocked-travel-draft.spec.ts:8:5 › a blocked route keeps its explanation in Journey and preserves an unrelated draft without submitting it (3.7s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:136:5 › world audio waits for interaction, exposes independent levels, and mute survives reload without touching saves (5.4s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:157:5 › a bell sounds with its confirmed visible beat; pause, Next and Done cannot leak queued or duplicate cues (6.9s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:187:5 › a clarification never plays a success cue or changes the world (3.3s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:196:5 › unlock and gate effects follow their own beats, explicit Replay repeats them, and reload plays no saved history (17.2s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:218:5 › free-walk steps follow actual movement, redirect and Escape stop the previous route, and reduced motion does not invent a walk (4.6s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:233:5 › extinguishing a real torch changes its ambience at the displayed state and mute stops every loop (9.1s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:252:5 › losing focus stops native sound and resuming cannot replay footsteps queued before the blur (4.7s)
+
+  20 passed (2.1m)

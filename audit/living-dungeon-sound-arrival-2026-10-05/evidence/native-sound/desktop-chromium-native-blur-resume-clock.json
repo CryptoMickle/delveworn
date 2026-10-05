@@ -1,0 +1,51 @@
+{
+  "supported": true,
+  "sources": [
+    {
+      "id": 0,
+      "kind": "buffer",
+      "phase": "",
+      "text": "",
+      "walking": false,
+      "when": 0.005333333333333333,
+      "now": 0.005333333333333333,
+      "wall": 1470,
+      "loop": true,
+      "duration": 8,
+      "stopAt": 0.17066666666666666,
+      "ended": true,
+      "scheduled": false
+    },
+    {
+      "id": 1,
+      "kind": "buffer",
+      "phase": "",
+      "text": "",
+      "walking": true,
+      "when": 0.128,
+      "now": 0.128,
+      "wall": 1642.800000011921,
+      "loop": false,
+      "duration": 0.28002083333333333,
+      "stopAt": 0.17066666666666666,
+      "ended": true,
+      "scheduled": false
+    },
+    {
+      "id": 2,
+      "kind": "buffer",
+      "phase": "",
+      "text": "",
+      "walking": true,
+      "when": 0.176,
+      "now": 0.176,
+      "wall": 1893.5999999940395,
+      "loop": true,
+      "duration": 8,
+      "stopAt": null,
+      "ended": false,
+      "scheduled": true
+    }
+  ],
+  "runningContexts": 1
+}

@@ -1,0 +1,291 @@
+
+Running 42 tests using 1 worker
+
+(node:68617) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 1365x900 fits the whole room beside a readable adjacent rail (3.9s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 1920x1080 fits the whole room beside a readable adjacent rail (3.9s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 3440x1440 fits the whole room beside a readable adjacent rail (6.7s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:117:5 › desktop panels stay in the rail and retain unsent writing and every saved journey (5.7s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:137:5 › interface size enlarges the HUD independently of world zoom and persists outside the saves (3.9s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:155:5 › 200 percent text keeps room context, View options and writing reachable (3.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:177:5 › active voice and a synthetic reply keep the room, stop control and goal visible (3.6s)
+  ✘   8 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey (48.7s)
+(node:68842) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:260:5 › a short desktop with Large text keeps writing and Back reachable after a long outcome (3.7s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:287:5 › leaving the writing panel keeps Stop available while an idea is still pending (2.1s)
+  ✘  11 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot (16.8s)
+(node:68888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:106:5 › a spoken change of mind cancels pending planning before transcript and refuses its delayed result (6.8s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:127:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (4.6s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:140:5 › a failed plan can be retried by voice exactly once without spending a turn on the failure (6.8s)
+  ✘  15 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (47.5s)
+(node:69066) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  16 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (21.4s)
+(node:69251) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:232:5 › button travel and helper actions keep the current voice session (8.6s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:266:5 › Escape closes details and Stop interrupts a typed plan without ending voice play (4.2s)
+  ✓  19 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:294:5 › hiding the page closes voice input and rejects delayed words without automatically restarting (2.8s)
+  ✓  20 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:320:5 › Stop rejects an in-flight transcript and the next utterance uses the same microphone (3.2s)
+  ✓  21 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:344:5 › unclear speech keeps listening and the next utterance needs no microphone restart (3.1s)
+(node:69427) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 1365x900 fits the whole room beside a readable adjacent rail (5.7s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 1920x1080 fits the whole room beside a readable adjacent rail (6.0s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 3440x1440 fits the whole room beside a readable adjacent rail (8.9s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:117:5 › desktop panels stay in the rail and retain unsent writing and every saved journey (10.0s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:137:5 › interface size enlarges the HUD independently of world zoom and persists outside the saves (6.2s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:155:5 › 200 percent text keeps room context, View options and writing reachable (4.8s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:177:5 › active voice and a synthetic reply keep the room, stop control and goal visible (6.5s)
+  ✘  29 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey (1.1m)
+(node:69930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  30 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:260:5 › a short desktop with Large text keeps writing and Back reachable after a long outcome (6.5s)
+  ✓  31 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:287:5 › leaving the writing panel keeps Stop available while an idea is still pending (6.1s)
+  ✘  32 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot (20.8s)
+(node:70099) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  33 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:106:5 › a spoken change of mind cancels pending planning before transcript and refuses its delayed result (11.3s)
+  ✓  34 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:127:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (8.6s)
+  ✓  35 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:140:5 › a failed plan can be retried by voice exactly once without spending a turn on the failure (13.7s)
+  ✓  36 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (3.6s)
+  ✓  37 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (9.6s)
+  ✓  38 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:232:5 › button travel and helper actions keep the current voice session (9.5s)
+  ✓  39 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:266:5 › Escape closes details and Stop interrupts a typed plan without ending voice play (5.7s)
+  ✓  40 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:294:5 › hiding the page closes voice input and rejects delayed words without automatically restarting (3.7s)
+  ✓  41 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:320:5 › Stop rejects an in-flight transcript and the next utterance uses the same microphone (4.3s)
+  ✓  42 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:344:5 › unclear speech keeps listening and the next utterance needs no microphone restart (5.8s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.evaluate: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for locator('[data-room-mode="immersive"]')
+
+
+      42 | }
+      43 | async function artwork(page: Page) {
+    > 44 |   const loaded = await room(page).evaluate(async root => {
+         |                                   ^
+      45 |     const sources = new Set<string>();
+      46 |     root.querySelectorAll('img').forEach(image => sources.add(image.currentSrc || image.src));
+      47 |     root.querySelectorAll('svg image').forEach(image => { const href = image.getAttribute('href'); if (href) sources.add(href); });
+        at artwork (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-desktop-room.spec.ts:44:35)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-desktop-room.spec.ts:243:91
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-desktop-room-the-O-76148-ithout-changing-the-journey-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-world-room-voice/journey-desktop-room-the-O-76148-ithout-changing-the-journey-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-desktop-room-the-O-76148-ithout-changing-the-journey-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-world-room-voice/journey-desktop-room-the-O-76148-ithout-changing-the-journey-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('What matters now')
+    Expected substring: "Heard: “A little to the left”"
+    Received string:    "Back in the room.IN THIS ROOMThe gate is open. Choose what to take, then go together.Ways onwardKevin’s StoresReview routes and consequences →Heard: “Walk over to Gary”"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByLabel('What matters now') with timeout 10000ms
+      - waiting for getByLabel('What matters now')
+        5 × locator resolved to <section aria-label="What matters now" class="room-mode-module__l9ykKW__readout">…</section>
+          - unexpected value "Listening resumes after playback.Back in the room.IN THIS ROOMThe gate is open. Choose what to take, then go together.Ways onwardKevin’s StoresReview routes and consequences →Heard: “Walk over to Gary”"
+        19 × locator resolved to <section aria-label="What matters now" class="room-mode-module__l9ykKW__readout">…</section>
+           - unexpected value "Back in the room.IN THIS ROOMThe gate is open. Choose what to take, then go together.Ways onwardKevin’s StoresReview routes and consequences →Heard: “Walk over to Gary”"
+
+
+      69 |   return { sent, async say(text: string) {
+      70 |     await ready; texts.push(text); await emit(page, 400, .08); await emit(page, 2400);
+    > 71 |     await expect(page.getByLabel('What matters now')).toContainText(`Heard: “${text}”`);
+         |                                                       ^
+      72 |   }, queue(text: string) { texts.push(text); } };
+      73 | }
+      74 | async function preserved(page: Page) {
+        at Object.say (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-handsfree-flow.spec.ts:71:55)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-handsfree-flow.spec.ts:90:252
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-twe-34c83-serve-every-other-save-slot-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-twe-34c83-serve-every-other-save-slot-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-twe-34c83-serve-every-other-save-slot-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-twe-34c83-serve-every-other-save-slot-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Fullscreen', exact: true })
+
+
+      177 |     });
+      178 |   });
+    > 179 |   await page.getByRole('button',{name:'Fullscreen',exact:true}).click();
+          |                                                                 ^
+      180 |   await expect.poll(()=>page.evaluate(()=>(window as unknown as {workletProof:{closed:boolean}}).workletProof.closed)).toBe(true);
+      181 |   const proof=await page.evaluate(()=>(window as unknown as {workletProof:{frames:number;inputPeak:number;outputPeak:number;error:string}}).workletProof);
+      182 |   expect(proof.error).toBe('');expect(proof.frames).toBeGreaterThanOrEqual(3);expect(proof.inputPeak).toBeGreaterThan(.05);expect(proof.outputPeak).toBe(0);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-handsfree-flow.spec.ts:179:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-the-c747d-feeding-sound-to-its-output-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-the-c747d-feeding-sound-to-its-output-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-the-c747d-feeding-sound-to-its-output-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-the-c747d-feeding-sound-to-its-output-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet 
+
+    Error: expect(locator).not.toHaveAttribute(expected) failed
+
+    Locator:  getByRole('button', { name: 'Inspect You', exact: true })
+    Expected: not "true"
+    Received: "true"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "not toHaveAttribute" getByRole('button', { name: 'Inspect You', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Inspect You', exact: true })
+        23 × locator resolved to <button data-walking="true" aria-pressed="false" data-person-id="player" aria-label="Inspect You" data-scene-target="player" aria-describedby="_r_1_-player" class="journey-module__3VJEeW__figure">…</button>
+           - unexpected value "true"
+
+
+      219 |   const stopped = await feet();
+      220 |   input.queue('Stop there'); await emit(page,180,.08);
+    > 221 |   await expect(player).not.toHaveAttribute('data-walking','true');
+          |                            ^
+      222 |   const checkpoint = (await world(page)).navigation!.point;
+      223 |   expect(checkpoint.left).toBeCloseTo(stopped.left,1);
+      224 |   expect(checkpoint.top).toBeCloseTo(stopped.top,1);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-handsfree-flow.spec.ts:221:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-cam-df982-en-Stop-at-the-visible-feet-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-cam-df982-en-Stop-at-the-visible-feet-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-cam-df982-en-Stop-at-the-visible-feet-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-cam-df982-en-Stop-at-the-visible-feet-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: page.goto: Test timeout of 45000ms exceeded.
+    Call log:
+      - navigating to "http://127.0.0.1:3100/living-dungeon/heart", waiting until "load"
+
+
+      241 |   }, { raw, heart: HEART_SAVE_KEY, guide: GUIDE_SAVE_KEY, introduction: INTRODUCTION_KEY });
+      242 |   await page.route('**/api/living-dungeon/**', route => route.abort('blockedbyclient'));
+    > 243 |   await page.goto('/living-dungeon/heart'); await expect(room(page)).toBeVisible(); await artwork(page);
+          |              ^
+      244 |   await expect(page.locator('[data-room-canvas]')).toContainText('The Old Lift');
+      245 |   const situation = page.getByLabel('Current situation', { exact: true });
+      246 |   await inside(page, situation);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-desktop-room.spec.ts:243:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-desktop-room-the-O-76148-ithout-changing-the-journey-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-world-room-voice/journey-desktop-room-the-O-76148-ithout-changing-the-journey-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-desktop-room-the-O-76148-ithout-changing-the-journey-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-world-room-voice/journey-desktop-room-the-O-76148-ithout-changing-the-journey-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('What matters now')
+    Expected substring: "Heard: “A little to the left”"
+    Received string:    "Back in the room.IN THIS ROOMThe gate is open. Choose what to take, then go together.Ways onwardKevin’s StoresReview routes and consequences →Heard: “Walk over to Gary”"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByLabel('What matters now') with timeout 10000ms
+      - waiting for getByLabel('What matters now')
+        2 × locator resolved to <section aria-label="What matters now" class="room-mode-module__l9ykKW__readout">…</section>
+          - unexpected value "Listening resumes after playback.Back in the room.IN THIS ROOMThe gate is open. Choose what to take, then go together.Ways onwardKevin’s StoresReview routes and consequences →Heard: “Walk over to Gary”"
+        21 × locator resolved to <section aria-label="What matters now" class="room-mode-module__l9ykKW__readout">…</section>
+           - unexpected value "Back in the room.IN THIS ROOMThe gate is open. Choose what to take, then go together.Ways onwardKevin’s StoresReview routes and consequences →Heard: “Walk over to Gary”"
+
+
+      69 |   return { sent, async say(text: string) {
+      70 |     await ready; texts.push(text); await emit(page, 400, .08); await emit(page, 2400);
+    > 71 |     await expect(page.getByLabel('What matters now')).toContainText(`Heard: “${text}”`);
+         |                                                       ^
+      72 |   }, queue(text: string) { texts.push(text); } };
+      73 | }
+      74 | async function preserved(page: Page) {
+        at Object.say (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-handsfree-flow.spec.ts:71:55)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-handsfree-flow.spec.ts:90:252
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-twe-34c83-serve-every-other-save-slot-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-twe-34c83-serve-every-other-save-slot-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-twe-34c83-serve-every-other-save-slot-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-world-room-voice/journey-handsfree-flow-twe-34c83-serve-every-other-save-slot-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey 
+    [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot 
+    [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:156:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output 
+    [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:187:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet 
+    [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey 
+    [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:78:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot 
+  36 passed (7.9m)

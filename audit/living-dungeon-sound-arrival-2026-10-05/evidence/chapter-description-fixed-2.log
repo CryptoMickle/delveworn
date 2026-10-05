@@ -1,0 +1,10 @@
+✔ returning to the Pens remembers freed Thud and the harness actually fitted at the Lift (37355.961083ms)
+✔ reused or destroyed harness does not crash Thud’s inspection or the AI projection (1568.107209ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40220.589458

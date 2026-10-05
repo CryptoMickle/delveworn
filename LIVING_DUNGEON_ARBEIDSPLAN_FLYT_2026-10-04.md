@@ -1,18 +1,32 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
-Dato: 4. oktober 2026, oppdatert 5. oktober. Oppdatert med større desktop- og liggende mobilrom, fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `601375d` (følger `86829d4` og tidligere mobil-/flytpakker). Siste desktopoppfølging er publisert; 62 offentlige nettleserprøver og avsluttende visuell kontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
+Dato: 4. oktober 2026, oppdatert 5. oktober. Status: de gjennomførbare kodeleveransene er publisert på delveworn.app fra spillkode `bb51e99` (lydpakken `f6695f2` med en siste visningsretting), etter desktoppakken `601375d`. Siste pakke gjennomfører romlyd, spillbar Watch Room-ankomst, Garys egen frigjøring av Milo og retting av sperret reise og Thud-beskrivelse. 72 offentlige nettlesertilfeller besto på lydpakken; 24 berørte offentlige tilfeller besto etter siste visningsretting. FL08, fysisk tale/lyd og den avgrensede virkelige modelloppfølgingen er fortsatt uutført.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**
 
 Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve ved `89ba6a5`. Hovedplanen er [Arbeidsplan for en spennende og gripende Living Dungeon](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md). Denne planen styrer de nye rettingene; tidligere ferdige pakker skal ikke gjøres om til nye oppgaver.
 
+## Siste leveranse 5. oktober: lyd og spillbar ankomst
+
+**Publisert kode `f6695f2`:** 17 korte lydeffekter og fire romteksturer følger bekreftede handlinger og faktiske tilstander. Skritt, klokke, nøkkel/lenke, dører, overlevering, kamp, treverk, vann, ild og maskineri har egne lyder. Mute og nivåer lagres utenfor spillhistorikken; romlyd og effekter kan justeres uten å endre Marin. Aktiv tale prioriteres, og kontinuerlig voice play holder romtekstur og skritt stille slik at «Stop» ikke sperres av gjentatte fottrinn. Korte handlingslyder beholdes med en kort pause i lyttingen. Historiske handlinger spilles ikke på nytt ved reload.
+
+En fersk kampanje åpner med Milos inspektørbløff og Garys spørsmål synlig i rommet. Tilly gir én kort forklaring; full How to play finnes i Help. Scenen bruker ingen tur og velger ingen handling. Spilleren kan avvise bløffen eller finne på sin egen fremgangsmåte. Gary kan nå faktisk gå til Milo og låse opp den opprinnelige lenken med sin egen nøkkel når spilleren får ham med. Spilleren blir stående, og Gary beholder nøkkelen. AI-kontekst og simulerte tolkinger dekker scenen; dette er ikke en ny virkelig modellprøve.
+
+Blokkerte reiser forklares nå i Journey uten å åpne et urelatert skriveutkast. Den brede regresjonskjøringen fant også en feil i frigjort Thuds beskrivelse og tre tilfeller der en sammensatt forespørsel fikk feil frigjøringsaktør. Alle fem funn er rettet og etterkontrollert. Historiske referanseverdener er bevart.
+
+En siste visuell kontroll fant at den gjentatte handlingsteksten dekket Milo under frigjøringen. `bb51e99` fjerner denne overflødige boksen fra fysiske hendelser; teksten står fortsatt ved avspillingskontrollene. Replikker og forklaringer på avbrudd beholdes. Frigjøringen kan nå ses uten tekst over figuren.
+
+**Kontroll:** Den brede kjøringen ga først 1679/1684 bestått; de fem funnene besto deretter i relevante grupper på 2/2 og 41/41. Hele suiten er ikke kjørt om etter rettingene. Lokale nettlesergrupper dekker 72 unike tilfeller i Chromium og smal WebKit, inkludert native lydavspilling, taleavbrudd, lagringsbevaring, mobilåpning, 200 % tekst og ultrabred desktop. Produksjonsbygg, typekontroll og lint består. 72/72 offentlige tilfeller besto på `f6695f2`. Visningsrettingen besto deretter 18 lokale lyd-/ankomsttilfeller og seks tale-/avbruddstilfeller, samt nytt bygg. Offentlig etterkontroll av `bb51e99` besto 24/24. Disse omfatter 18 tidligere tilfeller og seks tale-/avbruddsprøver; tallene skal ikke summeres til 96 unike tester. Domenet er bekreftet READY/production til `delveworn-ikzeht4y8-crypto-mickle.vercel.app`, `dpl_BcFNCuKJ3rMczCw7MNZPfUBntrXq`. Root har visuelt kontrollert offentlig ankomst, Garys frigjøring uten tekstoverlapp, lydinnstillinger og Old Lift. [Endelig rapport, logger, bilder og lydprøve](audit/living-dungeon-sound-arrival-2026-10-05/RESULTAT.md).
+
+**Grenser:** Ingen nye betalende AI-/tale-/transkripsjonskall, ingen endring av Marin/modeller/kvoter og ingen tilgang til brukerlagringer. FL08, fysisk iPhone, mikrofon, akustisk ekko, hørbar lydkvalitet og VoiceOver er uutført. Menneskelig innlevelse er ikke dokumentert av testresultatene. Nattutviklingsautomasjonen er fortsatt PAUSED. Denne statusen overstyrer eldre formuleringer om neste kodeleveranse nedenfor.
+
 ## Ny prioritet: hørbare handlinger og et levende rom
 
 Brukerens tilbakemelding 5. oktober: Living Dungeon trenger lydeffekter. Lyd var omtalt som «eventuelle» rom-/handlingslyder i HD10, men ble ikke prioritert som en konkret leveranse. Dette er et hull i opplevelsen og i leveranseplanen, ikke en ny mekanisk spillregel.
 
-**Bekreftet i kode:** Den nåværende reisen bruker `journey/client.tsx` og har Tilly-opplesning, men ingen hørbar handlingslyd. `game-audio.ts`/`use-game-audio.ts` brukes i andre/eldre spillklienter, mens `mind/audio.ts` har en separat enkel motivmotor. `journey-sound-response`-testene gjelder personenes reaksjon på lyd i verdensmodellen; de dokumenterer ikke faktisk avspilling. De eksisterende syntetiske tonene er et teknisk utgangspunkt, ikke en ferdig lydpalett som automatisk passer den malte romgrafikken.
+**Utgangspunkt før `f6695f2`:** Den daværende reisen bruker `journey/client.tsx` og har Tilly-opplesning, men ingen hørbar handlingslyd. `game-audio.ts`/`use-game-audio.ts` brukes i andre/eldre spillklienter, mens `mind/audio.ts` har en separat enkel motivmotor. `journey-sound-response`-testene gjelder personenes reaksjon på lyd i verdensmodellen; de dokumenterer ikke faktisk avspilling. De eksisterende syntetiske tonene er et teknisk utgangspunkt, ikke en ferdig lydpalett som automatisk passer den malte romgrafikken.
 
-**Neste konkrete leveranse, før videre åpning/romarbeid:** En sammenhengende lydsatt Watch Room-prøve med dempet romtone, skritt på stein, bjelle, nøkkel/lås, fallende lenke, dør, gjenstandsoverlevering og kampforsøk/treff. Lyd skal følge det øyeblikket en faktisk bevegelse eller hendelse vises, med tydelig skille mellom forsøk og bekreftet utfall. Ingen seierslyd bare fordi AI-en foreslo en vellykket handling. Materialer bør høres som tre, stein og metall; ingen generisk pipelyd ved hvert klikk.
+**Opprinnelig leveranseavgrensning, nå implementert:** En sammenhengende lydsatt Watch Room-prøve med dempet romtone, skritt på stein, bjelle, nøkkel/lås, fallende lenke, dør, gjenstandsoverlevering og kampforsøk/treff. Lyd skal følge det øyeblikket en faktisk bevegelse eller hendelse vises, med tydelig skille mellom forsøk og bekreftet utfall. Ingen seierslyd bare fordi AI-en foreslo en vellykket handling. Materialer bør høres som tre, stein og metall; ingen generisk pipelyd ved hvert klikk.
 
 1. Knytt korte effekter til den eksisterende avspillingen av romhendelser og faktisk gratis gange. Ikke spill hele den lagrede turen ved commit, gjenåpning, inspeksjon eller omlasting. Pause, Next, Done, Stop og ombestemmelse må ikke utløse doble eller forsinkede effekter. Visningen skal aldri endre spilltilstand eller kast.
 2. Gi romlyd og effekter egen demping/lydnivå uavhengig av Marin. Prioriter Tilly og spillerens innsnakk. Lyd starter etter spillerens samhandling og stanser ved skjult fane eller avbrudd; gamle planlagte lyder skal ikke samle seg opp og spilles ved retur.
@@ -21,7 +35,7 @@ Brukerens tilbakemelding 5. oktober: Living Dungeon trenger lydeffekter. Lyd var
 
 **Deretter innen samme lydarbeid:** Tilpass den kontrollerte løsningen til vann, maskineri, ild og de andre rommenes faktiske tilstander. Diskret atmosfære kan endres når en kilde stopper eller slukkes. Bakgrunnsmusikk og dramatiske faresignaler er ikke førsteprioritet; ingen oppdiktede fiender, fare eller tidspress gjennom lyd. Alt nødvendig skal fortsatt være forståelig uten lyd.
 
-**Status:** Prioritet og første leveranse er konkretisert; ingen ny lydeffekt er implementert eller publisert i denne gjennomgangen. Ingen betalte API-kall eller brukerlagringer er brukt. Gary/Watch Room-ankomsten beholdes som neste designoppgave etter den første kontrollerte lydpakken.
+**Status 5. oktober:** Implementert og publisert i `f6695f2`, inklusive vann, maskineri og ild. Native avspilling og signalnivå er kontrollert. Lydprøve finnes i leveranserapporten; hørbar kvalitet og fysisk ekko er fortsatt uutført.
 
 ## Siste oppfølging: desktoprom med lesbar betjening ved siden av
 
@@ -31,7 +45,7 @@ Brukerens tilbakemelding 5. oktober: Living Dungeon trenger lydeffekter. Lyd var
 
 Ingen spillregler, modeller, Marin eller kvoter er endret; ingen betalte API-kall eller tilgang til brukerlagringer. Fysisk iPhone, mikrofon, hørbar tale, VoiceOver og faktisk fullskjerm på brukerens maskin er fortsatt uutført. Helt kantfylt ultrabred romgrafikk og følgende kamera var senere alternativer og er ikke implementert her.
 
-**Neste konkrete designoppgave:** Watch Room-ankomsten og Garys faktiske mulighet til å låse opp Milo, som avgrenset nedenfor. Desktopforbedringen skal ikke forveksles med dokumentert bedre innlevelse i åpningen.
+**Oppfølging gjennomført i `f6695f2`:** Watch Room-ankomsten og Garys egen frigjøring er implementert. Desktopforbedring eller ankomstscene skal ikke forveksles med dokumentert bedre menneskelig innlevelse.
 
 ## Siste oppfølging: rommet bruker hele tilgjengelige høyden
 
@@ -82,7 +96,7 @@ Ny avgrenset gjennomgang av kode og offentlig UI 4. oktober bekrefter:
 
 Før scenen vurderes som bedre må dens egne naturlige svar fungere: Gary kan forsøke å låse opp Milo med nøkkelen han faktisk holder dersom spilleren får ham med; avslag må være et karaktervalg med forståelig begrunnelse, ikke et skjult manglende motorverb. Første egen idé skal gi en konkret synlig endring eller et forståelig svar som åpner en ny mulighet. Kontroller minst bløff, ærlig forhandling og en uforberedt fysisk idé. Brukerens neste faktiske opplevelse av starten avgjør om denne retningen hjelper; ikke merk engasjement bestått ut fra automatiske tester.
 
-**Status:** Diagnose og prioritert prototype er dokumentert; scenen og Gary-handlingen er ikke implementert eller publisert i denne gjennomgangen. Eksisterende lagringer, spilltilstander og standardreise er ikke endret. Den uavklarte tidligere API-prøvetellingen står fortsatt åpen; ingen nye betalte kall er gjort. Dette er én avgrenset videreutvikling, ikke en ny plan for alle elleve rom.
+**Status 5. oktober:** Scenen og Gary-handlingen er implementert og publisert i `f6695f2`. Fersk kampanje viser ankomsten; gamle lagringer og standardreise beholdes. Samtykke, faktisk nøkkel, riktig aktør, stengt gangvei og historisk replay er kontrollert. Den tidligere API-prøvetellingen står fortsatt åpen, og ingen nye betalende kall er gjort. Førstegangsspillerens opplevelse gjenstår.
 
 ## Ny observatørprøve etter publisering
 
@@ -90,7 +104,7 @@ Brukerens bestilling om at agenten tar observatørjobben er utført i nettlesere
 
 **Oppfølging publisert – `303e20d`:** Motstridende instrukser om betalt lån og permanent eierskifte er rettet. Korte svar beholder den opprinnelige hensikten: et ja til Tillys tolkning er ikke automatisk aksept av en NPC-avtale. Spørsmål skal få Garys konkrete vilkår eller avslag, uten betaling eller nøkkeloverføring. Avklaringspanelet viser nå spørsmål, svarfelt og knapper før gjentatt kontekst. 92 regresjonstester og 12 offentlige nettleserprøver består; desktop og WebKit-mobil er visuelt kontrollert. Ingen spillmotor-/lagringsendring. [Leveransebevis](audit/living-dungeon-paid-loan-2026-10-04/RESULTAT.md). Domenet er bekreftet til `dpl_9mGzhFNwmZfLcBdyDZJ2jBNVuNto`, `delveworn-m6fzj1x74-crypto-mickle.vercel.app`, READY/production.
 
-**Åpent arbeid:** Ny reell modellprøve av lånespørsmålet og kort oppfølging gjenstår når den uavklarte prøvetellingen er avklart. De nye testene bruker simulerte providersvar og beviser ikke modellens faktiske tolkning. Undersøk deretter den mindre friksjonen når en sperret reiseknapp åpner et skrivefelt med et annet utkast. Menneskelig innlevelse og fysisk tale er fortsatt uutført.
+**Åpent arbeid:** Ny reell modellprøve av lånespørsmålet og kort oppfølging gjenstår når den uavklarte prøvetellingen er avklart. De nye testene bruker simulerte providersvar og beviser ikke modellens faktiske tolkning. Friksjonen der en sperret reiseknapp åpnet et skrivefelt med et annet utkast er rettet i `f6695f2`. Menneskelig innlevelse og fysisk tale er fortsatt uutført.
 
 ## Siste pakkestatus
 
@@ -384,4 +398,4 @@ Fysisk iPhone/Safari, skjermtastatur, mikrofon, hørbar Marin, avbrudd under tal
 
 Etter hver kodeleveranse oppdateres statusraden, berørte filer, kontrollbevis, eventuell publisert versjon og neste avgrensede oppgave i denne planen. Feilrettinger kan leveres samlet som FL01–FL03, sverdpant som FL04 og visning som FL05. FL09 har egen teknisk prøve og senere sammenhengende talekontroll før offentlig utgivelse. FL10 følger den nye spillflaten med innføring og egne kontroller av førstegangsbruk. FL06 har egen beslutning om prototype, revisjon eller forkasting. FL07 bekrefter utgivelsen; FL08 vurderer opplevelsen.
 
-**Neste konkrete oppgave:** Den avgrensede Watch Room-ankomstscenen og Garys egen frigjøring av Milo, beskrevet under «Ny brukervurdering», er neste designleveranse. Lånespørsmål/avklaringspanel (`303e20d`), Thud/voice play (`746fb1a`) og Safari/mobil (`6449285`) med større romflate (`86829d4`) er allerede levert og skal ikke gjentas. Parallelt gjenstår FL08 på faktisk utstyr: iPhone/mikrofon/høyttaler, avbrudd og VoiceOver, samt en førstegangsspillers forståelse og innlevelse. TV får én avgrenset sofaprøve før eventuell apputvikling. Disse manuelle prøvene er uutførte. Ingen nye betalte AI-prøver før tidligere ukjent forbruk er avklart. Den tidligere nattutviklingsautomasjonen er PAUSED og er ikke startet på nytt.
+**Neste konkrete oppgave krever ekstern kontroll:** De avgrensede tekniske leveransene er gjennomført. Gjennomfør FL08 med en faktisk førstegangsspiller og identifisert fysisk utstyr: iPhone/Safari, mikrofon/høyttaler, avbrudd, hørbar Marin/romlyd og VoiceOver. Bruk eksisterende protokoll; TV har kun en avgrenset sofaprøve før eventuell appbeslutning. Disse prøvene er uutførte. Avklar tidligere ukjent API-forbruk før den allerede avgrensede virkelige modelloppfølgingen av lånespørsmål og åpningen. Ingen nye kodeoppgaver eller ny automatisk ønskeliste er opprettet. Nattutviklingsautomasjonen er kontrollert PAUSED og er ikke startet på nytt.

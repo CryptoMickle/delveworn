@@ -1,0 +1,37 @@
+✔ the committed sword swing is distinct from the actual impact and follows approach (1198.933125ms)
+✔ a missed swing still has a swing beat and never invents an impact on its target (599.895417ms)
+✔ fire damage is not a sword impact, including after a failed attack (572.164375ms)
+✔ an improvised weapon keeps its material identity and a thrown hit stays a projectile impact (842.786292ms)
+✔ invalid, uncommitted attacks produce no strike beat (67.599125ms)
+✔ Gary actually unlocks Milo with his held key, without lending it or granting broader permission (1011.708125ms)
+✔ Gary moves before the chain opens; the player stays put and the reply follows the visible result (365.769791ms)
+✔ before actual consent the service may be refused, with no release, key transfer or invented success speech (212.876708ms)
+✔ existing release permission is sufficient and is not charged with a new persuasion risk (622.745625ms)
+✔ the service cannot bypass missing key (1.851167ms)
+✔ the service cannot bypass key in the player satchel (1.773125ms)
+✔ the service cannot bypass broken key (1.093708ms)
+✔ the service cannot bypass key in use as material (0.592375ms)
+✔ the service cannot bypass Gary bound (0.572042ms)
+✔ the service cannot bypass Gary absent (2.727917ms)
+✔ the service cannot bypass Milo absent (3.46825ms)
+✔ the service cannot bypass already free (2.52875ms)
+✔ the service cannot bypass actual rope restraint (2.920709ms)
+✔ the service cannot bypass Gary defeated (2.399209ms)
+✔ the service cannot bypass Milo dead (0.639584ms)
+✔ a blocked path cannot unlock Milo at a distance (280.752291ms)
+✔ only the explicit Gary, Milo and Iron key service is accepted (160.024416ms)
+✔ the saved result, actor positions and rescue author survive exact replay and compaction (595.866791ms)
+✔ fresh interpretation preserves a named rescuer, supported service and conditional offer (133.283417ms)
+✔ AI receives the supported service and keeps the requested actor through one bounded repair (1929.440667ms)
+✔ campaign arrival is optional presentation, not a saved claim, turn, role or countdown (49.144208ms)
+✔ arrival context supports short-bluff without forcing the inspector role (2050.404458ms)
+✔ arrival context supports honest-role-rejection without forcing the inspector role (2293.495791ms)
+✔ arrival context supports ignore-bluff-and-pry without forcing the inspector role (4585.0265ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16935.787375

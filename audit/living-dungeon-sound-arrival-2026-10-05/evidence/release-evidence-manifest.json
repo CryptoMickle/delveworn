@@ -1,0 +1,304 @@
+{
+  "release": "bb51e992aa1e5630f44cae3cc343add7335ecc79",
+  "deploymentId": "dpl_BcFNCuKJ3rMczCw7MNZPfUBntrXq",
+  "publicTestStatus": "72/72 on f6695f2; later 24/24 on bb51e99. Overlapping coverage, not 96 unique tests.",
+  "files": [
+    {
+      "source": "/tmp/living-world-build-verified.log",
+      "archived": "evidence/production-build-f6695f2.log",
+      "bytes": 1929,
+      "sha256": "4cbef057d0f55624c0bdbf141d0557f805cb14edf77777b0a99a0b6a70c00a25"
+    },
+    {
+      "source": "/tmp/living-world-deploy.log",
+      "archived": "evidence/production-deploy-f6695f2.log",
+      "bytes": 6041,
+      "sha256": "e5efc0b8a17650da8a01bcfd52507afe4a874e485f5b648eee8fb98bf1b01f25"
+    },
+    {
+      "source": "/tmp/living-world-promote.log",
+      "archived": "evidence/production-promote-f6695f2.log",
+      "bytes": 448,
+      "sha256": "67044b542f1ca91ef5c7b91153d8bf1260744c71a2598c63493dfea29c546ea0"
+    },
+    {
+      "source": "/tmp/living-world-production-inspect.log",
+      "archived": "evidence/production-inspect-f6695f2.log",
+      "bytes": 1266,
+      "sha256": "52393c2dc8026174d0d94837e614cc17a279eac18a0d2d2fe5eff6fda9f48881"
+    },
+    {
+      "source": "/tmp/living-world-old-lift-final.log",
+      "archived": "evidence/old-lift-final-2.log",
+      "bytes": 721,
+      "sha256": "00a38a9ab3a50d04d0feaf8696242b210460afa0f88719585dde7ff793f72efb"
+    },
+    {
+      "source": "/tmp/living-world-room-voice.log",
+      "archived": "evidence/room-voice-first-42.log",
+      "bytes": 28943,
+      "sha256": "31e1e78019440a3545c5ce41205e80f517001b9f2deaf5ba6a6ff45ef259f4c9"
+    },
+    {
+      "source": "/tmp/living-world-types-last.log",
+      "archived": "evidence/production-types-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/living-world-lint-release.log",
+      "archived": "evidence/production-lint-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/living-dungeon-arrival-visible-final.log",
+      "archived": "evidence/arrival-visible-final-2.log",
+      "bytes": 791,
+      "sha256": "1caaab61926255e26179b2ffc1cadd859d400b86e1319cc734b2f1783abfacc7"
+    },
+    {
+      "source": "/tmp/living-dungeon-sound-arrival-travel-final.json",
+      "archived": "evidence/world-sound-arrival-travel-20.json",
+      "bytes": 59752,
+      "sha256": "b841f9a1ba6be919a87f7a1e6c772042b0f9a1be440eeb438f9077bea6a22eb4"
+    },
+    {
+      "source": "/tmp/living-dungeon-arrival-visible-final/journey-arrival-gary-relea-a6eac-eaves-How-to-play-available-small-iphone-webkit/arrival-milo.png",
+      "archived": "evidence/screenshots/local-iphone-arrival-milo.png",
+      "bytes": 606212,
+      "sha256": "0710837cf783038c2fd51294f7de49246fff56838d3087f869163a254a0bd9b4"
+    },
+    {
+      "source": "/tmp/living-dungeon-arrival-visible-final/journey-arrival-gary-relea-a6eac-eaves-How-to-play-available-small-iphone-webkit/arrival-gary.png",
+      "archived": "evidence/screenshots/local-iphone-arrival-gary.png",
+      "bytes": 619646,
+      "sha256": "cc949b98efe0663c259236db5769a2ae23a4a1ffe6469a39e9a71fdd16d23f72"
+    },
+    {
+      "source": "/tmp/living-dungeon-sound-arrival-travel-final/journey-arrival-gary-relea-e7a11--put-and-Gary-keeps-the-key-small-iphone-webkit/gary-approaches-locked-milo.png",
+      "archived": "evidence/screenshots/local-iphone-gary-approaches.png",
+      "bytes": 558988,
+      "sha256": "fd94b1ec4716517034525315fba8b660991bdf736ae9d75e2385995870f212ff"
+    },
+    {
+      "source": "/tmp/living-dungeon-sound-arrival-travel-final/journey-arrival-gary-relea-e7a11--put-and-Gary-keeps-the-key-small-iphone-webkit/gary-unlocks-milo.png",
+      "archived": "evidence/screenshots/local-iphone-gary-unlocks.png",
+      "bytes": 543129,
+      "sha256": "8d0487b671542c44cd3fbd7bf524fd87fa5b2c0cabd03eca5b127f7b8617479a"
+    },
+    {
+      "source": "/tmp/living-dungeon-sound-arrival-travel-final/journey-world-sound-world--4cd8b-load-without-touching-saves-small-iphone-webkit/world-sound-settings.png",
+      "archived": "evidence/screenshots/local-iphone-sound-settings.png",
+      "bytes": 358937,
+      "sha256": "6dfeb3f056443a539ca31103b4c3c2163258bd0ec15eee99d51e8c26b991660e"
+    },
+    {
+      "source": "/tmp/living-world-public.log",
+      "archived": "evidence/public-f6695f2-72.log",
+      "bytes": 13300,
+      "sha256": "503c8c992513bc43ff8be0ac14d1ebd7a74dc7d7225113679d2108dc0beede11"
+    },
+    {
+      "source": "/tmp/living-world-caption-local.log",
+      "archived": "evidence/caption-local-bb51e99-18.log",
+      "bytes": 3854,
+      "sha256": "7255304ab8bda69dc304b716b7b01b455343bcb479bac1069e85c7fb2fe24b64"
+    },
+    {
+      "source": "/tmp/living-world-caption-speech.log",
+      "archived": "evidence/caption-speech-bb51e99-6.log",
+      "bytes": 1374,
+      "sha256": "069bbb9f8b0b385f23e965cb1f26089537f56a26792f7f4db1b249b88e486988"
+    },
+    {
+      "source": "/tmp/living-world-caption-lint.log",
+      "archived": "evidence/caption-lint-bb51e99.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/living-world-caption-build.log",
+      "archived": "evidence/caption-build-bb51e99.log",
+      "bytes": 1929,
+      "sha256": "1df83ef003eff6efccd7cd2c5c8f5f3377c4dc3553c809b51a4678b7e271f23d"
+    },
+    {
+      "source": "/tmp/living-world-caption-local/journey-arrival-gary-relea-e7a11--put-and-Gary-keeps-the-key-small-iphone-webkit/gary-unlocks-milo.png",
+      "archived": "evidence/screenshots/caption-bb51e99-iphone-gary-unlocks.png",
+      "bytes": 561923,
+      "sha256": "0084a4e89ece53163cb249df534501e63e9e2b87e8f1786b5bf0596331a2d9bb"
+    },
+    {
+      "source": "/tmp/living-world-caption-local/journey-arrival-gary-relea-e7a11--put-and-Gary-keeps-the-key-desktop-chromium/gary-unlocks-milo.png",
+      "archived": "evidence/screenshots/caption-bb51e99-desktop-gary-unlocks.png",
+      "bytes": 1394944,
+      "sha256": "bf2121b4449e191a0e341399c410c09eb64046bf265ad9eebfc5af35c0ba97b3"
+    },
+    {
+      "source": "/tmp/living-world-caption-speech/journey-room-interruption--66acc-at-320\u00d7568-with-larger-text-small-iphone-webkit/narrow-receipt.png",
+      "archived": "evidence/screenshots/caption-bb51e99-iphone-interruption.png",
+      "bytes": 627347,
+      "sha256": "4cfdb7aebe1813ed0c67e0f060a90e458546c049a7cf5cb489a2883559c19d5f"
+    },
+    {
+      "source": "/tmp/living-world-caption-public.log",
+      "archived": "evidence/public-bb51e99-24.log",
+      "codeVersion": "bb51e99",
+      "bytes": 4853,
+      "sha256": "9ba07f2f5908f7f82508a5fc29eee159e2eb7f3ddb5a9212d357257056889d8d"
+    },
+    {
+      "source": "/tmp/living-world-caption-deploy.log",
+      "archived": "evidence/production-deploy-bb51e99.log",
+      "codeVersion": "bb51e99",
+      "bytes": 6038,
+      "sha256": "61a04adeb7a58c50d76df23eff57784bc2154eba18f18e34042a1a7891794639"
+    },
+    {
+      "source": "/tmp/living-world-caption-promote.log",
+      "archived": "evidence/production-promote-bb51e99.log",
+      "codeVersion": "bb51e99",
+      "bytes": 432,
+      "sha256": "06b1c122f9299013e588a520b87dd4ef526b2c82e3fa0f1d37f6b24234ddb35a"
+    },
+    {
+      "source": "/tmp/living-world-caption-production-inspect.log",
+      "archived": "evidence/production-inspect-bb51e99.log",
+      "codeVersion": "bb51e99",
+      "bytes": 1264,
+      "sha256": "d31dde1d1032baedcd358e5269c0e99c2c7aeb6ec7137e08db3e7a7c2c25848e"
+    },
+    {
+      "source": "/tmp/living-world-caption-candidate.log",
+      "archived": "evidence/production-candidate-bb51e99.log",
+      "codeVersion": "bb51e99",
+      "bytes": 406,
+      "sha256": "c3de1988f59456735f1bb13fb2f116aae150cf4b2cf2d8e369371e7f8a971e19"
+    },
+    {
+      "source": "/tmp/living-world-caption-public/journey-arrival-gary-relea-e7a11--put-and-Gary-keeps-the-key-small-iphone-webkit/gary-unlocks-milo.png",
+      "archived": "evidence/screenshots/public-bb51e99-iphone-gary-unlocks.png",
+      "codeVersion": "bb51e99",
+      "bytes": 561456,
+      "sha256": "7f1701fb12fa1236e742ff0600045bff0345a662f8ed25f08fa518800ee10716"
+    },
+    {
+      "source": "/tmp/living-world-caption-public/journey-world-sound-world--4cd8b-load-without-touching-saves-small-iphone-webkit/world-sound-settings.png",
+      "archived": "evidence/screenshots/public-bb51e99-iphone-sound-settings.png",
+      "codeVersion": "bb51e99",
+      "bytes": 359394,
+      "sha256": "03108ba7a17c5bdc6dde98c1a2e38fddc14bbe85af15f7963b0afa4eada72992"
+    },
+    {
+      "source": "/tmp/living-world-public/journey-arrival-gary-relea-e7a11--put-and-Gary-keeps-the-key-desktop-chromium/gary-unlocks-milo.png",
+      "archived": "evidence/screenshots/public-f6695f2-desktop-gary-unlocks.png",
+      "codeVersion": "f6695f2",
+      "bytes": 1385938,
+      "sha256": "212b1c33510a7873c3189f3fbc87ab39e9426270cac2ceaed329b62efcbb25d6"
+    },
+    {
+      "source": "/tmp/living-world-public/journey-desktop-room-the-O-76148-ithout-changing-the-journey-desktop-chromium/desktop-old-lift-3440-1440.png",
+      "archived": "evidence/screenshots/public-f6695f2-desktop-old-lift.png",
+      "codeVersion": "f6695f2",
+      "bytes": 4441664,
+      "sha256": "8bc9cd7c80f1c93461a95de5a852db4a1b28b83b84368842e2f89f5ac07bb712"
+    }
+  ],
+  "nativeSoundTraces": [
+    {
+      "project": "desktop-chromium",
+      "name": "native-bell-clock",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/desktop-chromium-native-bell-clock.json",
+      "sha256": "39c752c3b5ed9ec49b49f30c8c4cc4b37c9234c7b581bb01ab439b60d3171a16"
+    },
+    {
+      "project": "desktop-chromium",
+      "name": "native-unlock-gate-clock",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/desktop-chromium-native-unlock-gate-clock.json",
+      "sha256": "bc0dcc4c4a4bb50f877973db90c450f4440faf08dc086598efca191c4788cbef"
+    },
+    {
+      "project": "desktop-chromium",
+      "name": "native-footstep-clock",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/desktop-chromium-native-footstep-clock.json",
+      "sha256": "79723bebce5b868b6c576f0ba7a84e2bf1f77605a0f6055a660eef7efffb40d0"
+    },
+    {
+      "project": "desktop-chromium",
+      "name": "native-extinguished-ambience",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/desktop-chromium-native-extinguished-ambience.json",
+      "sha256": "466745b43f86fd75584be4c5588ab958c4a785f231c5925d7b1dcb197609faa6"
+    },
+    {
+      "project": "desktop-chromium",
+      "name": "native-blur-resume-clock",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/desktop-chromium-native-blur-resume-clock.json",
+      "sha256": "f574ecbf225d12f4210de0fb39b41f70dd0d9c1e24ac0b6fdd13b72b7aa17b7f"
+    },
+    {
+      "project": "small-iphone-webkit",
+      "name": "native-bell-clock",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/small-iphone-webkit-native-bell-clock.json",
+      "sha256": "ff609538da202dc41d0bd6dd4e605373fb9c63e6aac47c0cc20aac5be03ac57d"
+    },
+    {
+      "project": "small-iphone-webkit",
+      "name": "native-unlock-gate-clock",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/small-iphone-webkit-native-unlock-gate-clock.json",
+      "sha256": "0266436d1514e909cf722bddbe21b1c43b9046bd368d945c23063106294c13b8"
+    },
+    {
+      "project": "small-iphone-webkit",
+      "name": "native-footstep-clock",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/small-iphone-webkit-native-footstep-clock.json",
+      "sha256": "53a40df468a361753970074f18c63c6ae9717f3289b5b2b1d76ba24727e212a8"
+    },
+    {
+      "project": "small-iphone-webkit",
+      "name": "native-extinguished-ambience",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/small-iphone-webkit-native-extinguished-ambience.json",
+      "sha256": "e8b924b8a6dbe23abaee4eb5f0668c30e647a50e5d15413121dd81e8996c7786"
+    },
+    {
+      "project": "small-iphone-webkit",
+      "name": "native-blur-resume-clock",
+      "testStatus": "passed",
+      "source": "evidence/world-sound-arrival-travel-20.json",
+      "archived": "evidence/native-sound/small-iphone-webkit-native-blur-resume-clock.json",
+      "sha256": "103b0fb7ab97cdd47b2c6d9e9535af3bed43ad875d96f09a84ddacfdfe3522e9"
+    }
+  ],
+  "note": "Screenshots are unmodified local test captures. Native JSON is decoded from saved test attachments; no new sound test or paid call.",
+  "previousRelease": {
+    "code": "f6695f207996373d34956144c7d71ee23312a756",
+    "deploymentId": "dpl_HNsoKb6EkTJ3TQkzLTAWYgHQuNFE",
+    "publicBrowserTests": "72/72 passed"
+  },
+  "productionUrl": "https://delveworn-ikzeht4y8-crypto-mickle.vercel.app",
+  "correctiveRelease": {
+    "code": "bb51e99",
+    "localBrowserTests": "18/18 sound+arrival and 6/6 speech/interruption",
+    "build": "passed",
+    "deployment": "Ready in production; public delveworn.app inspection confirms dpl_BcFNCuKJ3rMczCw7MNZPfUBntrXq",
+    "publicFollowup": "24/24 passed in 1.4 minutes"
+  }
+}

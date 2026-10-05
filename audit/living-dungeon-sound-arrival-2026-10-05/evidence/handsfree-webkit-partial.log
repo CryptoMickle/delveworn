@@ -1,0 +1,48 @@
+
+Running 4 tests using 1 worker
+
+(node:70880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:95:5 › twenty synthetic utterances across two rooms need no further clicks and preserve every other save slot (1.4m)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:123:5 › a real action cue holds synthetic mic input before React updates, then the same mic accepts fresh speech (18.1s)
+  ✘  3 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:195:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (46.8s)
+(node:71459) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (9.8s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:195:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'View controls', exact: true })
+
+
+      216 |     });
+      217 |   });
+    > 218 |   await page.getByRole('button',{name:'View controls',exact:true}).click();
+          |                                                                    ^
+      219 |   await expect.poll(()=>page.evaluate(()=>(window as unknown as {workletProof:{closed:boolean}}).workletProof.closed)).toBe(true);
+      220 |   const proof=await page.evaluate(()=>(window as unknown as {workletProof:{frames:number;inputPeak:number;outputPeak:number;error:string}}).workletProof);
+      221 |   expect(proof.error).toBe('');expect(proof.frames).toBeGreaterThanOrEqual(3);expect(proof.inputPeak).toBeGreaterThan(.05);expect(proof.outputPeak).toBe(0);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-handsfree-flow.spec.ts:218:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-handsfree-sound-webkit/journey-handsfree-flow-the-c747d-feeding-sound-to-its-output-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../tmp/living-handsfree-sound-webkit/journey-handsfree-flow-the-c747d-feeding-sound-to-its-output-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../../tmp/living-handsfree-sound-webkit/journey-handsfree-flow-the-c747d-feeding-sound-to-its-output-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../../tmp/living-handsfree-sound-webkit/journey-handsfree-flow-the-c747d-feeding-sound-to-its-output-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:195:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output 
+  3 passed (2.8m)

@@ -1,0 +1,19 @@
+Living Dungeon material sound comparison (24 seconds)
+
+Generated locally from the shipping PCM palette. No paid API or external asset.
+Default effects mix: 0.65 x 0.5; ambience: 0.24. Mono presentation.
+
+00.00 / 00.43 / 00.86  Stone footsteps, three material variations
+01.80  Short bell (.82 seconds; no synthesized success cue)
+03.10  Key and lock; 03.34 falling chain
+04.80  Wooden door opening; 06.05 door closing
+07.20  Cloth/material handover
+08.20  Sword swing; 08.70 confirmed metal contact
+10.00  Sword attempt alone, with no hit afterward
+11.20  Wood breaking
+12.50  Splash; 13.20-15.20 quiet water texture
+15.90  Ignition; 16.20-18.20 quiet fire texture; 18.30 extinguishing
+19.70  Machinery starting; 20.50-22.50 quiet machine texture; 22.60 stopping
+
+Header, duration, peak and no-clipping are checked mathematically in sound-sample-verification.json.
+No claim of subjective listening quality, physical microphone isolation or iPhone validation.

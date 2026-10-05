@@ -1,0 +1,58 @@
+✖ returning to the Pens remembers freed Thud and the harness actually fitted at the Lift (64880.829917ms)
+✖ reused or destroyed harness does not crash Thud’s inspection or the AI projection (4771.433042ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70273.625042
+
+✖ failing tests:
+
+test at tests/journey-chapter-description.test.ts:2:2229
+✖ returning to the Pens remembers freed Thud and the harness actually fitted at the Lift (64880.829917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'An orc once imprisoned under a sign that calls him a beast. He can speak and refuses to be owned. He is free of restraints.'
+  - 'An orc the dungeon calls a beast. He values his freedom. He is free of restraints. The hauling harness is fitted to Working lift winch in The Old Lift. A checked way home is available. You can invite him to leave, or continue exploring.'
+  
+      at unchangedProjection (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-chapter-description.test.ts:14:39)
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-chapter-description.test.ts:32:2)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'An orc once imprisoned under a sign that calls him a beast. He can speak and refuses to be owned. He is free of restraints.',
+    expected: 'An orc the dungeon calls a beast. He values his freedom. He is free of restraints. The hauling harness is fitted to Working lift winch in The Old Lift. A checked way home is available. You can invite him to leave, or continue exploring.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/journey-chapter-description.test.ts:2:3626
+✖ reused or destroyed harness does not crash Thud’s inspection or the AI projection (4771.433042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'An orc once imprisoned under a sign that calls him a beast. He can speak and refuses to be owned. He is free of restraints.'
+  - 'An orc the dungeon calls a beast. He values his freedom. He is free of restraints. The hauling harness is no longer available as a separate item. A checked way home is available. You can invite him to leave, or continue exploring.'
+  
+      at unchangedProjection (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-chapter-description.test.ts:14:39)
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-chapter-description.test.ts:41:47)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'An orc once imprisoned under a sign that calls him a beast. He can speak and refuses to be owned. He is free of restraints.',
+    expected: 'An orc the dungeon calls a beast. He values his freedom. He is free of restraints. The hauling harness is no longer available as a separate item. A checked way home is available. You can invite him to leave, or continue exploring.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

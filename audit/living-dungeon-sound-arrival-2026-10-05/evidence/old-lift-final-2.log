@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:71422) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey (53.9s)
+(node:71696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey (44.3s)
+
+  2 passed (1.7m)

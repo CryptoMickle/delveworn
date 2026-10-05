@@ -1,0 +1,27 @@
+
+Running 18 tests using 1 worker
+
+(node:74841) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-arrival-gary-release.spec.ts:54:5 › a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available (4.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-arrival-gary-release.spec.ts:77:5 › Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key (5.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:136:5 › world audio waits for interaction, exposes independent levels, and mute survives reload without touching saves (5.5s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:157:5 › a bell sounds with its confirmed visible beat; pause, Next and Done cannot leak queued or duplicate cues (5.4s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:187:5 › a clarification never plays a success cue or changes the world (1.4s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:196:5 › unlock and gate effects follow their own beats, explicit Replay repeats them, and reload plays no saved history (9.7s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:218:5 › free-walk steps follow actual movement, redirect and Escape stop the previous route, and reduced motion does not invent a walk (1.8s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:233:5 › extinguishing a real torch changes its ambience at the displayed state and mute stops every loop (5.8s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:252:5 › losing focus stops native sound and resuming cannot replay footsteps queued before the blur (2.7s)
+(node:75011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-arrival-gary-release.spec.ts:54:5 › a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available (3.1s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-arrival-gary-release.spec.ts:77:5 › Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key (2.7s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:136:5 › world audio waits for interaction, exposes independent levels, and mute survives reload without touching saves (2.0s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:157:5 › a bell sounds with its confirmed visible beat; pause, Next and Done cannot leak queued or duplicate cues (4.6s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:187:5 › a clarification never plays a success cue or changes the world (1.6s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:196:5 › unlock and gate effects follow their own beats, explicit Replay repeats them, and reload plays no saved history (12.3s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:218:5 › free-walk steps follow actual movement, redirect and Escape stop the previous route, and reduced motion does not invent a walk (7.9s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:233:5 › extinguishing a real torch changes its ambience at the displayed state and mute stops every loop (9.9s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:252:5 › losing focus stops native sound and resuming cannot replay footsteps queued before the blur (5.0s)
+
+  18 passed (1.6m)

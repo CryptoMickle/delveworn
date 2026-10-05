@@ -1,0 +1,902 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.19.0/bin/node",
+      "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/node_modules/.bin/playwright",
+      "test",
+      "tests/e2e/journey-world-sound.spec.ts",
+      "tests/e2e/journey-arrival-gary-release.spec.ts",
+      "tests/e2e/journey-blocked-travel-draft.spec.ts",
+      "--project=desktop-chromium",
+      "--project=small-iphone-webkit",
+      "--reporter=list,json",
+      "--output=/tmp/living-dungeon-sound-arrival-travel-final"
+    ],
+    "configFile": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/playwright.config.ts",
+    "rootDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/living-dungeon-sound-arrival-travel-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chromium",
+        "name": "desktop-chromium",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/tmp/living-dungeon-sound-arrival-travel-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "android-chromium",
+        "name": "android-chromium",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/tmp/living-dungeon-sound-arrival-travel-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "small-iphone-webkit",
+        "name": "small-iphone-webkit",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/tmp/living-dungeon-sound-arrival-travel-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iphone-11-pro-webkit",
+        "name": "iphone-11-pro-webkit",
+        "testDir": "/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:descent|weekly-grid|experience|living-dungeon)\\.spec\\.ts/"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --hostname 127.0.0.1 --port 3100",
+      "url": "http://127.0.0.1:3100",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "NEXT_PUBLIC_DEPLOYMENT": "somniaShannon",
+        "NEXT_PUBLIC_SOMNIA_SHANNON_DUNGEON_ADDRESS": "0x07c5D071132ae95C3708031790b3feC740F4c292",
+        "NEXT_PUBLIC_SOMNIA_SESSION_KEYS_ENABLED": "false"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "journey-arrival-gary-release.spec.ts",
+      "file": "journey-arrival-gary-release.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3810,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:01:51.754Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9374612b70229746c7b-a17761e032f6a979ea68",
+          "file": "journey-arrival-gary-release.spec.ts",
+          "line": 40,
+          "column": 5
+        },
+        {
+          "title": "Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 65000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4313,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:01:55.973Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9374612b70229746c7b-683b7a66b108a8834b0d",
+          "file": "journey-arrival-gary-release.spec.ts",
+          "line": 63,
+          "column": 5
+        },
+        {
+          "title": "a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6627,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:43.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9374612b70229746c7b-235fb15c84d635f0af0c",
+          "file": "journey-arrival-gary-release.spec.ts",
+          "line": 40,
+          "column": 5
+        },
+        {
+          "title": "Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 65000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6796,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:50.758Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a9374612b70229746c7b-dc0ae17515750b16a4da",
+          "file": "journey-arrival-gary-release.spec.ts",
+          "line": 63,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "journey-blocked-travel-draft.spec.ts",
+      "file": "journey-blocked-travel-draft.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a blocked route keeps its explanation in Journey and preserves an unrelated draft without submitting it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2292,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:00.316Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77e3ca9ff9e0d2500ff5-a648e661f7273e4bebf3",
+          "file": "journey-blocked-travel-draft.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "a blocked route keeps its explanation in Journey and preserves an unrelated draft without submitting it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3663,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:57.581Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77e3ca9ff9e0d2500ff5-4261b14775d824cc7bf7",
+          "file": "journey-blocked-travel-draft.spec.ts",
+          "line": 8,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "journey-world-sound.spec.ts",
+      "file": "journey-world-sound.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "world audio waits for interaction, exposes independent levels, and mute survives reload without touching saves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:02.644Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-89c8c0bbe4ace08a2e67",
+          "file": "journey-world-sound.spec.ts",
+          "line": 136,
+          "column": 5
+        },
+        {
+          "title": "a bell sounds with its confirmed visible beat; pause, Next and Done cannot leak queued or duplicate cues",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5849,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:06.236Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-bell-clock",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAwLjAwNTMzMzMzMzMzMzMzMzMzMywKICAgICAgIm5vdyI6IDAuMDA1MzMzMzMzMzMzMzMzMzMzLAogICAgICAid2FsbCI6IDk4MC4wOTk5OTk5OTQwMzk1LAogICAgICAibG9vcCI6IHRydWUsCiAgICAgICJkdXJhdGlvbiI6IDgsCiAgICAgICJzdG9wQXQiOiBudWxsLAogICAgICAiZW5kZWQiOiBmYWxzZSwKICAgICAgInNjaGVkdWxlZCI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDEsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJhcHByb2FjaCIsCiAgICAgICJ0ZXh0IjogIllvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogMC43ODQsCiAgICAgICJub3ciOiAwLjc4NCwKICAgICAgIndhbGwiOiAxODgxLjgwMDAwMDAxMTkyMSwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC4yODAwMjA4MzMzMzMzMzMzMywKICAgICAgInN0b3BBdCI6IDEuMDY0MDIwODMzMzMzMzMzNCwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAyLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJZb3UgbW92ZSB3aXRoaW4gcmVhY2guIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDEuMiwKICAgICAgIm5vdyI6IDEuMiwKICAgICAgIndhbGwiOiAyMzAxLjU5OTk5OTk5NDAzOTUsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAxLjQ4MDAyMDgzMzMzMzMzMzMsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMywKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImFwcHJvYWNoIiwKICAgICAgInRleHQiOiAiWW91IG1vdmUgd2l0aGluIHJlYWNoLiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiAxLjYyNjY2NjY2NjY2NjY2NjcsCiAgICAgICJub3ciOiAxLjYyNjY2NjY2NjY2NjY2NjcsCiAgICAgICJ3YWxsIjogMjcyNiwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC4yODAwMjA4MzMzMzMzMzMzMywKICAgICAgInN0b3BBdCI6IDEuNzQ0LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDQsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJzb3VuZCIsCiAgICAgICJ0ZXh0IjogIkJyYXNzIGJlbGwgcmluZ3MuIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAxLjc3MDY2NjY2NjY2NjY2NjYsCiAgICAgICJub3ciOiAxLjc3MDY2NjY2NjY2NjY2NjYsCiAgICAgICJ3YWxsIjogMjg2OS42OTk5OTk5ODgwNzksCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuODIsCiAgICAgICJzdG9wQXQiOiAyLjU5MDY2NjY2NjY2NjY2NjUsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfQogIF0sCiAgInJ1bm5pbmdDb250ZXh0cyI6IDEKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-6adbc8fd79b212e881d8",
+          "file": "journey-world-sound.spec.ts",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "a clarification never plays a success cue or changes the world",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2128,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:12.099Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-10396b96b2f7afd2e7e5",
+          "file": "journey-world-sound.spec.ts",
+          "line": 187,
+          "column": 5
+        },
+        {
+          "title": "unlock and gate effects follow their own beats, explicit Replay repeats them, and reload plays no saved history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 75000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:14.243Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-unlock-gate-clock",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAwLjAwNTMzMzMzMzMzMzMzMzMzMywKICAgICAgIm5vdyI6IDAuMDA1MzMzMzMzMzMzMzMzMzMzLAogICAgICAid2FsbCI6IDEzNjUuMDk5OTk5OTk0MDM5NSwKICAgICAgImxvb3AiOiB0cnVlLAogICAgICAiZHVyYXRpb24iOiA4LAogICAgICAic3RvcEF0IjogbnVsbCwKICAgICAgImVuZGVkIjogZmFsc2UsCiAgICAgICJzY2hlZHVsZWQiOiB0cnVlCiAgICB9LAogICAgewogICAgICAiaWQiOiAxLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJZb3UgbW92ZSB3aXRoaW4gcmVhY2guIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDEuNDEzMzMzMzMzMzMzMzMzMywKICAgICAgIm5vdyI6IDEuNDEzMzMzMzMzMzMzMzMzMywKICAgICAgIndhbGwiOiAyODMwLAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogMS42MjY2NjY2NjY2NjY2NjY3LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDIsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJmcmVlIiwKICAgICAgInRleHQiOiAiVW5sb2NrZWQgwrcgSXJvbiBrZXkiLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDEuNjQ4LAogICAgICAibm93IjogMS42NDgsCiAgICAgICJ3YWxsIjogMzA2NS4xOTk5OTk5ODgwNzksCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuNDYsCiAgICAgICJzdG9wQXQiOiAyLjEwOCwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAzLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiZnJlZSIsCiAgICAgICJ0ZXh0IjogIlVubG9ja2VkIMK3IElyb24ga2V5IiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAxLjc5MiwKICAgICAgIm5vdyI6IDEuNzkyLAogICAgICAid2FsbCI6IDMyMDYuOTAwMDAwMDA1OTYwNSwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC45MiwKICAgICAgInN0b3BBdCI6IDIuNzEyLAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDQsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJhcHByb2FjaCIsCiAgICAgICJ0ZXh0IjogIllvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogMy40NDUzMzMzMzMzMzMzMzMsCiAgICAgICJub3ciOiAzLjQ0NTMzMzMzMzMzMzMzMywKICAgICAgIndhbGwiOiA0ODYyLjUsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAzLjcyNTM1NDE2NjY2NjY2NjUsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogNSwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImFwcHJvYWNoIiwKICAgICAgInRleHQiOiAiWW91IG1vdmUgd2l0aGluIHJlYWNoLiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiAzLjg3NzMzMzMzMzMzMzMzMzUsCiAgICAgICJub3ciOiAzLjg3NzMzMzMzMzMzMzMzMzUsCiAgICAgICJ3YWxsIjogNTI5MS42OTk5OTk5ODgwNzksCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiA0LjA4NTMzMzMzMzMzMzMzNCwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiA2LAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAib3BlbiIsCiAgICAgICJ0ZXh0IjogIk9wZW5lZCIsCiAgICAgICJ3YWxraW5nIjogZmFsc2UsCiAgICAgICJ3aGVuIjogNC4xMDY2NjY2NjY2NjY2NjY1LAogICAgICAibm93IjogNC4xMDY2NjY2NjY2NjY2NjY1LAogICAgICAid2FsbCI6IDU1MjQuOTAwMDAwMDA1OTYwNSwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC45NSwKICAgICAgInN0b3BBdCI6IDQuODQ4LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDcsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJhcHByb2FjaCIsCiAgICAgICJ0ZXh0IjogIllvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogNS4wNjY2NjY2NjY2NjY2NjYsCiAgICAgICJub3ciOiA1LjA2NjY2NjY2NjY2NjY2NiwKICAgICAgIndhbGwiOiA2NDgwLAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogNS4yNzQ2NjY2NjY2NjY2NjcsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogOCwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImZyZWUiLAogICAgICAidGV4dCI6ICJVbmxvY2tlZCDCtyBJcm9uIGtleSIsCiAgICAgICJ3YWxraW5nIjogZmFsc2UsCiAgICAgICJ3aGVuIjogNS4yODUzMzMzMzMzMzMzMzMsCiAgICAgICJub3ciOiA1LjI4NTMzMzMzMzMzMzMzMywKICAgICAgIndhbGwiOiA2NzAxLjQwMDAwMDAwNTk2MDUsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuNDYsCiAgICAgICJzdG9wQXQiOiA1Ljc0NTMzMzMzMzMzMzMzMywKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiA5LAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiZnJlZSIsCiAgICAgICJ0ZXh0IjogIlVubG9ja2VkIMK3IElyb24ga2V5IiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiA1LjQ1MDY2NjY2NjY2NjY2NywKICAgICAgIm5vdyI6IDUuNDUwNjY2NjY2NjY2NjY3LAogICAgICAid2FsbCI6IDY4NjUuNjk5OTk5OTg4MDc5LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjkyLAogICAgICAic3RvcEF0IjogNi4zNzA2NjY2NjY2NjY2NjcsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMTAsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJhcHByb2FjaCIsCiAgICAgICJ0ZXh0IjogIllvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogNy4xMDQsCiAgICAgICJub3ciOiA3LjEwNCwKICAgICAgIndhbGwiOiA4NTIyLjA5OTk5OTk5NDA0LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogNy4zODQwMjA4MzMzMzMzMzM1LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDExLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJZb3UgbW92ZSB3aXRoaW4gcmVhY2guIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDcuNTI1MzMzMzMzMzMzMzMzLAogICAgICAibm93IjogNy41MjUzMzMzMzMzMzMzMzMsCiAgICAgICJ3YWxsIjogODk0Mi45MDAwMDAwMDU5NiwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC4yODAwMjA4MzMzMzMzMzMzMywKICAgICAgInN0b3BBdCI6IDcuNzMzMzMzMzMzMzMzMzMzLAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDEyLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAib3BlbiIsCiAgICAgICJ0ZXh0IjogIk9wZW5lZCIsCiAgICAgICJ3YWxraW5nIjogZmFsc2UsCiAgICAgICJ3aGVuIjogNy43NiwKICAgICAgIm5vdyI6IDcuNzYsCiAgICAgICJ3YWxsIjogOTE3Ni44MDAwMDAwMTE5MjEsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuOTUsCiAgICAgICJzdG9wQXQiOiA4LjUxNzMzMzMzMzMzMzMzMywKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9CiAgXSwKICAicnVubmluZ0NvbnRleHRzIjogMQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-7a0465b6b1c18bdc4efa",
+          "file": "journey-world-sound.spec.ts",
+          "line": 196,
+          "column": 5
+        },
+        {
+          "title": "free-walk steps follow actual movement, redirect and Escape stop the previous route, and reduced motion does not invent a walk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3211,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:26.747Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-footstep-clock",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAwLjAwNTMzMzMzMzMzMzMzMzMzMywKICAgICAgIm5vdyI6IDAuMDA1MzMzMzMzMzMzMzMzMzMzLAogICAgICAid2FsbCI6IDEzMjkuOTAwMDAwMDA1OTYwNSwKICAgICAgImxvb3AiOiB0cnVlLAogICAgICAiZHVyYXRpb24iOiA4LAogICAgICAic3RvcEF0IjogbnVsbCwKICAgICAgImVuZGVkIjogZmFsc2UsCiAgICAgICJzY2hlZHVsZWQiOiB0cnVlCiAgICB9LAogICAgewogICAgICAiaWQiOiAxLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDAuMDkwNjY2NjY2NjY2NjY2NjcsCiAgICAgICJub3ciOiAwLjA5MDY2NjY2NjY2NjY2NjY3LAogICAgICAid2FsbCI6IDE1MDksCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAwLjM2OCwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAyLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDAuMzg5MzMzMzMzMzMzMzMzMywKICAgICAgIm5vdyI6IDAuMzg5MzMzMzMzMzMzMzMzMywKICAgICAgIndhbGwiOiAxODA2LjA5OTk5OTk5NDAzOTUsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAwLjQyNjY2NjY2NjY2NjY2NjcsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfQogIF0sCiAgInJ1bm5pbmdDb250ZXh0cyI6IDEKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-dd41751248e0eb94cf45",
+          "file": "journey-world-sound.spec.ts",
+          "line": 218,
+          "column": 5
+        },
+        {
+          "title": "extinguishing a real torch changes its ambience at the displayed state and mute stops every loop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7512,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:29.986Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-extinguished-ambience",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAwLAogICAgICAibm93IjogMCwKICAgICAgIndhbGwiOiAxMTE3LjQwMDAwMDAwNTk2MDUsCiAgICAgICJsb29wIjogdHJ1ZSwKICAgICAgImR1cmF0aW9uIjogOCwKICAgICAgInN0b3BBdCI6IDIuNjM0NjY2NjY2NjY2NjY2NSwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAxLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJQcmVwYXJpbmcgbWF0ZXJpYWxzIMK3IFlvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogMS4xNjgsCiAgICAgICJub3ciOiAxLjE2OCwKICAgICAgIndhbGwiOiAyMzQ5LjU5OTk5OTk5NDAzOTUsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAxLjQ0ODAyMDgzMzMzMzMzMzMsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMiwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImFwcHJvYWNoIiwKICAgICAgInRleHQiOiAiUHJlcGFyaW5nIG1hdGVyaWFscyDCtyBZb3UgbW92ZSB3aXRoaW4gcmVhY2guIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDEuNTc4NjY2NjY2NjY2NjY2NywKICAgICAgIm5vdyI6IDEuNTc4NjY2NjY2NjY2NjY2NywKICAgICAgIndhbGwiOiAyNzYzLjE5OTk5OTk4ODA3OSwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC4yODAwMjA4MzMzMzMzMzMzMywKICAgICAgInN0b3BBdCI6IDEuODU4Njg3NSwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAzLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAidHJhbnNmZXIiLAogICAgICAidGV4dCI6ICJQcmVwYXJpbmcgbWF0ZXJpYWxzIMK3IFdhdGVyIGp1ZyBjb2xsZWN0ZWQgZm9yIHRoaXMgYXR0ZW1wdC4iLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDEuODkzMzMzMzMzMzMzMzMzMywKICAgICAgIm5vdyI6IDEuODkzMzMzMzMzMzMzMzMzMywKICAgICAgIndhbGwiOiAzMDc3LjY5OTk5OTk4ODA3OSwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC40OCwKICAgICAgInN0b3BBdCI6IDIuMzczMzMzMzMzMzMzMzMzLAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDQsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJhcHByb2FjaCIsCiAgICAgICJ0ZXh0IjogIlByZXBhcmluZyBtYXRlcmlhbHMgwrcgWW91IG1vdmUgd2l0aGluIHJlYWNoLiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiAyLjQsCiAgICAgICJub3ciOiAyLjQsCiAgICAgICJ3YWxsIjogMzU4Mi41OTk5OTk5OTQwMzk1LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogMi42MzQ2NjY2NjY2NjY2NjY1LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDUsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJ3ZXQiLAogICAgICAidGV4dCI6ICJTb2FrZWQiLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDIuNjU2LAogICAgICAibm93IjogMi42NTYsCiAgICAgICJ3YWxsIjogMzgzOS40MDAwMDAwMDU5NjA1LAogICAgICAibG9vcCI6IHRydWUsCiAgICAgICJkdXJhdGlvbiI6IDgsCiAgICAgICJzdG9wQXQiOiA1Ljg2MTMzMzMzMzMzMzMzMzUsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogNiwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogIndldCIsCiAgICAgICJ0ZXh0IjogIlNvYWtlZCIsCiAgICAgICJ3YWxraW5nIjogZmFsc2UsCiAgICAgICJ3aGVuIjogMi42NjY2NjY2NjY2NjY2NjY1LAogICAgICAibm93IjogMi42NjY2NjY2NjY2NjY2NjY1LAogICAgICAid2FsbCI6IDM4NDcuMTk5OTk5OTg4MDc5LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjg1LAogICAgICAic3RvcEF0IjogMy41MTY2NjY2NjY2NjY2NjY2LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDcsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJkYXJrIiwKICAgICAgInRleHQiOiAiRmxhbWUgb3V0IiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiA0LjQ1ODY2NjY2NjY2NjY2NywKICAgICAgIm5vdyI6IDQuNDU4NjY2NjY2NjY2NjY3LAogICAgICAid2FsbCI6IDU2MzksCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuNzIsCiAgICAgICJzdG9wQXQiOiA1LjE3ODY2NjY2NjY2NjY2NjUsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfQogIF0sCiAgInJ1bm5pbmdDb250ZXh0cyI6IDEKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-a2ceea87a3a8785f5267",
+          "file": "journey-world-sound.spec.ts",
+          "line": 233,
+          "column": 5
+        },
+        {
+          "title": "losing focus stops native sound and resuming cannot replay footsteps queued before the blur",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:02:37.529Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-blur-resume-clock",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAwLjAwNTMzMzMzMzMzMzMzMzMzMywKICAgICAgIm5vdyI6IDAuMDA1MzMzMzMzMzMzMzMzMzMzLAogICAgICAid2FsbCI6IDE0NzAsCiAgICAgICJsb29wIjogdHJ1ZSwKICAgICAgImR1cmF0aW9uIjogOCwKICAgICAgInN0b3BBdCI6IDAuMTcwNjY2NjY2NjY2NjY2NjYsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMSwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogIiIsCiAgICAgICJ0ZXh0IjogIiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiAwLjEyOCwKICAgICAgIm5vdyI6IDAuMTI4LAogICAgICAid2FsbCI6IDE2NDIuODAwMDAwMDExOTIxLAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogMC4xNzA2NjY2NjY2NjY2NjY2NiwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAyLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDAuMTc2LAogICAgICAibm93IjogMC4xNzYsCiAgICAgICJ3YWxsIjogMTg5My41OTk5OTk5OTQwMzk1LAogICAgICAibG9vcCI6IHRydWUsCiAgICAgICJkdXJhdGlvbiI6IDgsCiAgICAgICJzdG9wQXQiOiBudWxsLAogICAgICAiZW5kZWQiOiBmYWxzZSwKICAgICAgInNjaGVkdWxlZCI6IHRydWUKICAgIH0KICBdLAogICJydW5uaW5nQ29udGV4dHMiOiAxCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-64d2fcbe4b19e7f1c282",
+          "file": "journey-world-sound.spec.ts",
+          "line": 252,
+          "column": 5
+        },
+        {
+          "title": "world audio waits for interaction, exposes independent levels, and mute survives reload without touching saves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5382,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:03:01.295Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-ff72dd749d97550322ed",
+          "file": "journey-world-sound.spec.ts",
+          "line": 136,
+          "column": 5
+        },
+        {
+          "title": "a bell sounds with its confirmed visible beat; pause, Next and Done cannot leak queued or duplicate cues",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6929,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:03:06.689Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-bell-clock",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAwLAogICAgICAibm93IjogMCwKICAgICAgIndhbGwiOiAxOTk2LAogICAgICAibG9vcCI6IHRydWUsCiAgICAgICJkdXJhdGlvbiI6IDgsCiAgICAgICJzdG9wQXQiOiBudWxsLAogICAgICAiZW5kZWQiOiBmYWxzZSwKICAgICAgInNjaGVkdWxlZCI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDEsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJhcHByb2FjaCIsCiAgICAgICJ0ZXh0IjogIllvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogMC45MjI2NjY2NjY2NjY2NjY2LAogICAgICAibm93IjogMC45MjI2NjY2NjY2NjY2NjY2LAogICAgICAid2FsbCI6IDI5ODAsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAxLjIwMjY4NzUsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMiwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImFwcHJvYWNoIiwKICAgICAgInRleHQiOiAiWW91IG1vdmUgd2l0aGluIHJlYWNoLiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiAxLjMzODY2NjY2NjY2NjY2NjcsCiAgICAgICJub3ciOiAxLjMzODY2NjY2NjY2NjY2NjcsCiAgICAgICJ3YWxsIjogMzM5NywKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC4yODAwMjA4MzMzMzMzMzMzMywKICAgICAgInN0b3BBdCI6IDEuNjE4Njg3NSwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAzLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJZb3UgbW92ZSB3aXRoaW4gcmVhY2guIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDEuNzY4LAogICAgICAibm93IjogMS43NjgsCiAgICAgICJ3YWxsIjogMzgyNSwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC4yODAwMjA4MzMzMzMzMzMzMywKICAgICAgInN0b3BBdCI6IDEuODcyLAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDQsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJzb3VuZCIsCiAgICAgICJ0ZXh0IjogIkJyYXNzIGJlbGwgcmluZ3MuIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAxLjkwNjY2NjY2NjY2NjY2NjcsCiAgICAgICJub3ciOiAxLjkwNjY2NjY2NjY2NjY2NjcsCiAgICAgICJ3YWxsIjogMzk2NCwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC44MiwKICAgICAgInN0b3BBdCI6IDIuNzI2NjY2NjY2NjY2NjY2NiwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9CiAgXSwKICAicnVubmluZ0NvbnRleHRzIjogMQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-8661fc9bbf97fec1fcc2",
+          "file": "journey-world-sound.spec.ts",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "a clarification never plays a success cue or changes the world",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3341,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:03:13.636Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-d85d3c6730055e91787f",
+          "file": "journey-world-sound.spec.ts",
+          "line": 187,
+          "column": 5
+        },
+        {
+          "title": "unlock and gate effects follow their own beats, explicit Replay repeats them, and reload plays no saved history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 75000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17187,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:03:17.004Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-unlock-gate-clock",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAwLAogICAgICAibm93IjogMCwKICAgICAgIndhbGwiOiAzNTUwLAogICAgICAibG9vcCI6IHRydWUsCiAgICAgICJkdXJhdGlvbiI6IDgsCiAgICAgICJzdG9wQXQiOiBudWxsLAogICAgICAiZW5kZWQiOiBmYWxzZSwKICAgICAgInNjaGVkdWxlZCI6IHRydWUKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDEsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJhcHByb2FjaCIsCiAgICAgICJ0ZXh0IjogIllvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDEuNjQyNjY2NjY2NjY2NjY2NywKICAgICAgIm5vdyI6IDEuNjQyNjY2NjY2NjY2NjY2NywKICAgICAgIndhbGwiOiA1MTk2LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogMS44NTYsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMiwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImZyZWUiLAogICAgICAidGV4dCI6ICJVbmxvY2tlZCDCtyBJcm9uIGtleSIsCiAgICAgICJ3YWxraW5nIjogZmFsc2UsCiAgICAgICJ3aGVuIjogMS44ODUzMzMzMzMzMzMzMzMzLAogICAgICAibm93IjogMS44ODUzMzMzMzMzMzMzMzMzLAogICAgICAid2FsbCI6IDU0NDEsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuNDYsCiAgICAgICJzdG9wQXQiOiAyLjM0NTMzMzMzMzMzMzMzMzUsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMywKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImZyZWUiLAogICAgICAidGV4dCI6ICJVbmxvY2tlZCDCtyBJcm9uIGtleSIsCiAgICAgICJ3YWxraW5nIjogZmFsc2UsCiAgICAgICJ3aGVuIjogMi4wMzczMzMzMzMzMzMzMzMsCiAgICAgICJub3ciOiAyLjAzNzMzMzMzMzMzMzMzMywKICAgICAgIndhbGwiOiA1NTkxLAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjkyLAogICAgICAic3RvcEF0IjogMi45NTczMzMzMzMzMzMzMzMsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogNCwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImFwcHJvYWNoIiwKICAgICAgInRleHQiOiAiWW91IG1vdmUgd2l0aGluIHJlYWNoLiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiAzLjY4OCwKICAgICAgIm5vdyI6IDMuNjg4LAogICAgICAid2FsbCI6IDcyNDIsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAzLjk2ODAyMDgzMzMzMzMzMzYsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogNSwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImFwcHJvYWNoIiwKICAgICAgInRleHQiOiAiWW91IG1vdmUgd2l0aGluIHJlYWNoLiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiA0LjEwOTMzMzMzMzMzMzMzNCwKICAgICAgIm5vdyI6IDQuMTA5MzMzMzMzMzMzMzM0LAogICAgICAid2FsbCI6IDc2NjUsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiA0LjMyLAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDYsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJvcGVuIiwKICAgICAgInRleHQiOiAiT3BlbmVkIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiA0LjM1MiwKICAgICAgIm5vdyI6IDQuMzUyLAogICAgICAid2FsbCI6IDc5MDYsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuOTUsCiAgICAgICJzdG9wQXQiOiA1LjIyNjY2NjY2NjY2NjY2NywKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiA3LAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJZb3UgbW92ZSB3aXRoaW4gcmVhY2guIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDUuNTc4NjY2NjY2NjY2NjY3LAogICAgICAibm93IjogNS41Nzg2NjY2NjY2NjY2NjcsCiAgICAgICJ3YWxsIjogOTEzMiwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC4yODAwMjA4MzMzMzMzMzMzMywKICAgICAgInN0b3BBdCI6IDUuODAyNjY2NjY2NjY2NjY3LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDgsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJmcmVlIiwKICAgICAgInRleHQiOiAiVW5sb2NrZWQgwrcgSXJvbiBrZXkiLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDUuODE2LAogICAgICAibm93IjogNS44MTYsCiAgICAgICJ3YWxsIjogOTM3MCwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC40NiwKICAgICAgInN0b3BBdCI6IDYuMjc2LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDksCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJmcmVlIiwKICAgICAgInRleHQiOiAiVW5sb2NrZWQgwrcgSXJvbiBrZXkiLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDUuOTgxMzMzMzMzMzMzMzM0LAogICAgICAibm93IjogNS45ODEzMzMzMzMzMzMzMzQsCiAgICAgICJ3YWxsIjogOTUzNiwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC45MiwKICAgICAgInN0b3BBdCI6IDYuOTAxMzMzMzMzMzMzMzMzNSwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAxMCwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImFwcHJvYWNoIiwKICAgICAgInRleHQiOiAiWW91IG1vdmUgd2l0aGluIHJlYWNoLiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiA3LjYzNDY2NjY2NjY2NjY2NywKICAgICAgIm5vdyI6IDcuNjM0NjY2NjY2NjY2NjY3LAogICAgICAid2FsbCI6IDExMTg5LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogNy45MTQ2ODc1LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDExLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJZb3UgbW92ZSB3aXRoaW4gcmVhY2guIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDguMDU2LAogICAgICAibm93IjogOC4wNTYsCiAgICAgICJ3YWxsIjogMTE2MTEsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiA4LjI2NCwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAxMiwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogIm9wZW4iLAogICAgICAidGV4dCI6ICJPcGVuZWQiLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDguMzAxMzMzMzMzMzMzMzM0LAogICAgICAibm93IjogOC4zMDEzMzMzMzMzMzMzMzQsCiAgICAgICJ3YWxsIjogMTE4NTYsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuOTUsCiAgICAgICJzdG9wQXQiOiA5LjA3MiwKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9CiAgXSwKICAicnVubmluZ0NvbnRleHRzIjogMQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-ec3d9c1726ac625c1415",
+          "file": "journey-world-sound.spec.ts",
+          "line": 196,
+          "column": 5
+        },
+        {
+          "title": "free-walk steps follow actual movement, redirect and Escape stop the previous route, and reduced motion does not invent a walk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4557,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:03:34.218Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-footstep-clock",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDAsCiAgICAgICJub3ciOiAwLAogICAgICAid2FsbCI6IDE4MTIsCiAgICAgICJsb29wIjogdHJ1ZSwKICAgICAgImR1cmF0aW9uIjogOCwKICAgICAgInN0b3BBdCI6IG51bGwsCiAgICAgICJlbmRlZCI6IGZhbHNlLAogICAgICAic2NoZWR1bGVkIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMSwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogIiIsCiAgICAgICJ0ZXh0IjogIiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiAwLjI2NjY2NjY2NjY2NjY2NjY2LAogICAgICAibm93IjogMC4yNjY2NjY2NjY2NjY2NjY2NiwKICAgICAgIndhbGwiOiAyMTE0LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogMC41MTQ2NjY2NjY2NjY2NjY3LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDIsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICIiLAogICAgICAidGV4dCI6ICIiLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogMC41MjUzMzMzMzMzMzMzMzMzLAogICAgICAibm93IjogMC41MjUzMzMzMzMzMzMzMzMzLAogICAgICAid2FsbCI6IDIzNzIsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAwLjYsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfQogIF0sCiAgInJ1bm5pbmdDb250ZXh0cyI6IDEKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-bb9997843975b520ffdd",
+          "file": "journey-world-sound.spec.ts",
+          "line": 218,
+          "column": 5
+        },
+        {
+          "title": "extinguishing a real torch changes its ambience at the displayed state and mute stops every loop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 50000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9148,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:03:38.808Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-extinguished-ambience",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAwLAogICAgICAibm93IjogMCwKICAgICAgIndhbGwiOiAyMTg0LAogICAgICAibG9vcCI6IHRydWUsCiAgICAgICJkdXJhdGlvbiI6IDgsCiAgICAgICJzdG9wQXQiOiAzLjMwNjY2NjY2NjY2NjY2NjYsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMSwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImFwcHJvYWNoIiwKICAgICAgInRleHQiOiAiUHJlcGFyaW5nIG1hdGVyaWFscyDCtyBZb3UgbW92ZSB3aXRoaW4gcmVhY2guIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDEuODgsCiAgICAgICJub3ciOiAxLjg4MjY2NjY2NjY2NjY2NjcsCiAgICAgICJ3YWxsIjogNDA2NSwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC4yODAwMjA4MzMzMzMzMzMzMywKICAgICAgInN0b3BBdCI6IDIuMDc3MzMzMzMzMzMzMzMzMywKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiAyLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJQcmVwYXJpbmcgbWF0ZXJpYWxzIMK3IFlvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogMi4yNTA2NjY2NjY2NjY2NjY2LAogICAgICAibm93IjogMi4yNTA2NjY2NjY2NjY2NjY2LAogICAgICAid2FsbCI6IDQ0MzQsCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuMjgwMDIwODMzMzMzMzMzMzMsCiAgICAgICJzdG9wQXQiOiAyLjUzMDY4NzUsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMywKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogInRyYW5zZmVyIiwKICAgICAgInRleHQiOiAiUHJlcGFyaW5nIG1hdGVyaWFscyDCtyBXYXRlciBqdWcgY29sbGVjdGVkIGZvciB0aGlzIGF0dGVtcHQuIiwKICAgICAgIndhbGtpbmciOiBmYWxzZSwKICAgICAgIndoZW4iOiAyLjU1NDY2NjY2NjY2NjY2NywKICAgICAgIm5vdyI6IDIuNTU0NjY2NjY2NjY2NjY3LAogICAgICAid2FsbCI6IDQ3MzksCiAgICAgICJsb29wIjogZmFsc2UsCiAgICAgICJkdXJhdGlvbiI6IDAuNDgsCiAgICAgICJzdG9wQXQiOiAzLjAzNDY2NjY2NjY2NjY2NywKICAgICAgImVuZGVkIjogdHJ1ZSwKICAgICAgInNjaGVkdWxlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiaWQiOiA0LAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiYXBwcm9hY2giLAogICAgICAidGV4dCI6ICJQcmVwYXJpbmcgbWF0ZXJpYWxzIMK3IFlvdSBtb3ZlIHdpdGhpbiByZWFjaC4iLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogMy4wODI2NjY2NjY2NjY2NjcsCiAgICAgICJub3ciOiAzLjA4MjY2NjY2NjY2NjY2NywKICAgICAgIndhbGwiOiA1MjY3LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogMy4zMDY2NjY2NjY2NjY2NjY2LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDUsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJ3ZXQiLAogICAgICAidGV4dCI6ICJTb2FrZWQiLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDMuMzIsCiAgICAgICJub3ciOiAzLjMyLAogICAgICAid2FsbCI6IDU1MDMsCiAgICAgICJsb29wIjogdHJ1ZSwKICAgICAgImR1cmF0aW9uIjogOCwKICAgICAgInN0b3BBdCI6IDYuMTY1MzMzMzMzMzMzMzM0LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDYsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICJ3ZXQiLAogICAgICAidGV4dCI6ICJTb2FrZWQiLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDMuMzI1MzMzMzMzMzMzMzMzNSwKICAgICAgIm5vdyI6IDMuMzI1MzMzMzMzMzMzMzMzNSwKICAgICAgIndhbGwiOiA1NTEwLAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjg1LAogICAgICAic3RvcEF0IjogNC4xNzUzMzMzMzMzMzMzMzQsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogNywKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogImRhcmsiLAogICAgICAidGV4dCI6ICJGbGFtZSBvdXQiLAogICAgICAid2Fsa2luZyI6IGZhbHNlLAogICAgICAid2hlbiI6IDUuMTMzMzMzMzMzMzMzMzM0LAogICAgICAibm93IjogNS4xMzMzMzMzMzMzMzMzMzQsCiAgICAgICJ3YWxsIjogNzMxNiwKICAgICAgImxvb3AiOiBmYWxzZSwKICAgICAgImR1cmF0aW9uIjogMC43MiwKICAgICAgInN0b3BBdCI6IDUuNzIyNjY2NjY2NjY2NjY3LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0KICBdLAogICJydW5uaW5nQ29udGV4dHMiOiAxCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-f7a5a43f686c0d2f9f5d",
+          "file": "journey-world-sound.spec.ts",
+          "line": 233,
+          "column": 5
+        },
+        {
+          "title": "losing focus stops native sound and resuming cannot replay footsteps queued before the blur",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "small-iphone-webkit",
+              "projectName": "small-iphone-webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4670,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T09:03:48.005Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-blur-resume-clock",
+                      "contentType": "application/json",
+                      "body": "ewogICJzdXBwb3J0ZWQiOiB0cnVlLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAiaWQiOiAwLAogICAgICAia2luZCI6ICJidWZmZXIiLAogICAgICAicGhhc2UiOiAiIiwKICAgICAgInRleHQiOiAiIiwKICAgICAgIndhbGtpbmciOiB0cnVlLAogICAgICAid2hlbiI6IDAsCiAgICAgICJub3ciOiAwLAogICAgICAid2FsbCI6IDIxNTcsCiAgICAgICJsb29wIjogdHJ1ZSwKICAgICAgImR1cmF0aW9uIjogOCwKICAgICAgInN0b3BBdCI6IDAuNjQsCiAgICAgICJlbmRlZCI6IHRydWUsCiAgICAgICJzY2hlZHVsZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgImlkIjogMSwKICAgICAgImtpbmQiOiAiYnVmZmVyIiwKICAgICAgInBoYXNlIjogIiIsCiAgICAgICJ0ZXh0IjogIiIsCiAgICAgICJ3YWxraW5nIjogdHJ1ZSwKICAgICAgIndoZW4iOiAwLjMxNDY2NjY2NjY2NjY2NjY1LAogICAgICAibm93IjogMC4zMTQ2NjY2NjY2NjY2NjY2NSwKICAgICAgIndhbGwiOiAyNTA5LAogICAgICAibG9vcCI6IGZhbHNlLAogICAgICAiZHVyYXRpb24iOiAwLjI4MDAyMDgzMzMzMzMzMzMzLAogICAgICAic3RvcEF0IjogMC41OTQ2ODc1LAogICAgICAiZW5kZWQiOiB0cnVlLAogICAgICAic2NoZWR1bGVkIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDIsCiAgICAgICJraW5kIjogImJ1ZmZlciIsCiAgICAgICJwaGFzZSI6ICIiLAogICAgICAidGV4dCI6ICIiLAogICAgICAid2Fsa2luZyI6IHRydWUsCiAgICAgICJ3aGVuIjogMC42NjQsCiAgICAgICJub3ciOiAwLjY2NCwKICAgICAgIndhbGwiOiAzMDM1LAogICAgICAibG9vcCI6IHRydWUsCiAgICAgICJkdXJhdGlvbiI6IDgsCiAgICAgICJzdG9wQXQiOiBudWxsLAogICAgICAiZW5kZWQiOiBmYWxzZSwKICAgICAgInNjaGVkdWxlZCI6IHRydWUKICAgIH0KICBdLAogICJydW5uaW5nQ29udGV4dHMiOiAxCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e398c9a5c41328919676-a9195363fcf1a91d9859",
+          "file": "journey-world-sound.spec.ts",
+          "line": 252,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-05T09:01:49.622Z",
+    "duration": 123346.75499999999,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "supported": true,
+  "sources": [
+    {
+      "id": 0,
+      "kind": "buffer",
+      "phase": "",
+      "text": "",
+      "walking": false,
+      "when": 0,
+      "now": 0,
+      "wall": 1996,
+      "loop": true,
+      "duration": 8,
+      "stopAt": null,
+      "ended": false,
+      "scheduled": true
+    },
+    {
+      "id": 1,
+      "kind": "buffer",
+      "phase": "approach",
+      "text": "You move within reach.",
+      "walking": true,
+      "when": 0.9226666666666666,
+      "now": 0.9226666666666666,
+      "wall": 2980,
+      "loop": false,
+      "duration": 0.28002083333333333,
+      "stopAt": 1.2026875,
+      "ended": true,
+      "scheduled": false
+    },
+    {
+      "id": 2,
+      "kind": "buffer",
+      "phase": "approach",
+      "text": "You move within reach.",
+      "walking": true,
+      "when": 1.3386666666666667,
+      "now": 1.3386666666666667,
+      "wall": 3397,
+      "loop": false,
+      "duration": 0.28002083333333333,
+      "stopAt": 1.6186875,
+      "ended": true,
+      "scheduled": false
+    },
+    {
+      "id": 3,
+      "kind": "buffer",
+      "phase": "approach",
+      "text": "You move within reach.",
+      "walking": true,
+      "when": 1.768,
+      "now": 1.768,
+      "wall": 3825,
+      "loop": false,
+      "duration": 0.28002083333333333,
+      "stopAt": 1.872,
+      "ended": true,
+      "scheduled": false
+    },
+    {
+      "id": 4,
+      "kind": "buffer",
+      "phase": "sound",
+      "text": "Brass bell rings.",
+      "walking": false,
+      "when": 1.9066666666666667,
+      "now": 1.9066666666666667,
+      "wall": 3964,
+      "loop": false,
+      "duration": 0.82,
+      "stopAt": 2.7266666666666666,
+      "ended": true,
+      "scheduled": false
+    }
+  ],
+  "runningContexts": 1
+}

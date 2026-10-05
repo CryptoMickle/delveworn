@@ -1,0 +1,16 @@
+{
+  "format": "PCM WAV",
+  "channels": 1,
+  "sampleRate": 24000,
+  "bitsPerSample": 16,
+  "durationSeconds": 24,
+  "frames": 576000,
+  "bytes": 1152044,
+  "peak": 0.22749999165534973,
+  "peakDbFS": -12.860372298733916,
+  "rms": 0.0233985846005207,
+  "clippingSamples": 0,
+  "verifiedHeader": true,
+  "audibleJudgment": "Not performed",
+  "physicalMicrophoneOrIPhone": "Not tested"
+}

@@ -1,12 +1,20 @@
 # Arbeidsplan for en spennende og gripende Living Dungeon
 
-Dato: 4. oktober 2026. Status: teknisk variant publisert; menneskelig vurdering og fysisk utstyr gjenstår.
+Dato: 4. oktober 2026, oppdatert 5. oktober. Status: avgrensede tekniske leveranser publisert til og med `bb51e99`; menneskelig vurdering, fysisk utstyr og avgrenset virkelig modelloppfølging gjenstår.
+
+## Siste ferdigstilling 5. oktober
+
+Romlyd, spillbar Watch Room-ankomst, Garys egen frigjøring av Milo, bevart skriveutkast ved blokkert reise og korrigert Thud-beskrivelse er publisert i `f6695f2`. Den avsluttende visningsrettingen `bb51e99` gjør frigjøringen synlig uten en overflødig tekstboks over Milo. Dette følger de publiserte mobil-, tale- og desktop/fullskjermpakkene. Spillerens egne valg og alle eksisterende lagringer bevares. Den nye åpningen gjelder den eksisterende kampanjevarianten; standardreisen er ikke byttet ut.
+
+Den brede testen ga først 1679/1684 bestått. Fem konkrete funn er rettet og etterkontrollert; dette er ikke en påstand om en ny full grønn kjøring. Produksjonsbygg og målrettet kontroll består. 72/72 offentlige nettlesertilfeller besto på `f6695f2`; 24 lokale etterkontroller og nytt bygg besto for `bb51e99`. Den siste offentlige etterkontrollen besto også 24/24. Domenet er bekreftet READY/production til `dpl_BcFNCuKJ3rMczCw7MNZPfUBntrXq`. Se [siste leveranserapport](audit/living-dungeon-sound-arrival-2026-10-05/RESULTAT.md) og [styrende flytplan](LIVING_DUNGEON_ARBEIDSPLAN_FLYT_2026-10-04.md) for gjeldende bevis og avgrensninger.
+
+De gjennomførbare kodepunktene er ferdige. HD12/FL08 krever fortsatt faktiske mennesker og fysisk utstyr; ny virkelig modelloppfølging venter på avklart tidligere prøveforbruk. Ingen av disse merkene er fylt med automatiske testresultater. Den eksisterende automasjonen er PAUSED. Nyeste ferdigstatus her og i flytplanen overstyrer eldre «neste»-formuleringer i historikken nedenfor.
 
 ## Gjeldende arbeidsplan for de nye innlevelsesbruddene
 
 [Arbeidsplan for bedre flyt og handlefrihet](LIVING_DUNGEON_ARBEIDSPLAN_FLYT_2026-10-04.md) konkretiserer den siste spillerprøvens funn og brukerens tillegg i ti pakker: pålitelig forhandling, forståelige nederlag, samsvar mellom dialog og sluttstatus, sverd som faktisk eiendel og pant, fullskjerm med beslutningstekst i rommet, sammenhengende talestyring, innføring ved første start, én avgrenset rytmeprototype, teknisk utgivelseskontroll og menneskelige prøver. Brukerens tillegg om spilling uten trykking er innarbeidet i FL05 og nye FL09: vanlig spilling med stemmen etter oppstart/tillatelse, synlig rom og avbrudd uten samtalepanel. FL09 prioriteres foran rytmeprototypen; eksisterende stemmenavn, kvoter og lagringer beholdes. Nye FL10 gir grunnforklaring før første handling og en spillbar introduksjon der spilleren prøver en egen idé. Innføringen kan hoppes over eller hentes frem igjen, bruker riktig betjening for valgt modus og skal ikke tvinge frem én løsning.
 
-**Status:** flytpakkene og den siste observatørrettingen er publisert som `303e20d`. Lån/kjøp-instruksjonene og korte oppfølgingssvar er presisert; avklaringspanelet holder spørsmål, svarfelt og knapper synlige. 92 regresjonstester og 12 offentlige nettleserprøver består. Ny reell modellprøve gjenstår fordi tidligere API-prøvetelling er uavklart; simulerte svar er ikke bevis på modellens faktiske tolkning. Se [leveransebevis](audit/living-dungeon-paid-loan-2026-10-04/RESULTAT.md) og den styrende flytplanen. Menneskelig vurdering og fysiske kontroller er fortsatt uutført; tidligere leveranser beholder sine kontrollbevis.
+**Historisk status før senere mobil-, desktop- og lydpakker:** flytpakkene og observatørrettingen ble publisert som `303e20d`. Lån/kjøp-instruksjonene og korte oppfølgingssvar er presisert; avklaringspanelet holder spørsmål, svarfelt og knapper synlige. 92 regresjonstester og 12 offentlige nettleserprøver består. Ny reell modellprøve gjenstår fordi tidligere API-prøvetelling er uavklart; simulerte svar er ikke bevis på modellens faktiske tolkning. Se [leveransebevis](audit/living-dungeon-paid-loan-2026-10-04/RESULTAT.md) og den styrende flytplanen. Menneskelig vurdering og fysiske kontroller er fortsatt uutført; tidligere leveranser beholder sine kontrollbevis.
 
 ## Ny vurdering – sammenhengende spillerprøve av innlevelse
 
