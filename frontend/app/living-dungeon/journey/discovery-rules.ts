@@ -55,14 +55,38 @@ export function discoveryActionProposal(w: World, target: string, action: string
   const risk = reuseCrossing ? 'safe' : ['break', 'force', 'descend', 'drop', 'climb'].includes(action) || target === 'court-crown' && action === 'take' || action === 'cross' && materials.some(id => local(w,id)?.tags.includes('flexible')) ? 'bold' : ['pledge', 'distract', 'settle', 'cross'].includes(action) || riskyReturn || target === 'discovery-face' && action === 'open' ? 'uncertain' : 'safe';
   return { status: 'ready', garyDecision: 'none', agreements: [], risk, understanding: `${action[0]?.toUpperCase()}${action.slice(1)} ${local(w, target)?.name ?? target}${text ? `: ${text}` : ''}.`, assumption: 'Use the actual local route, consent and materials.', reason: 'This is a real action; it can change the room only when its prerequisites hold.', effects: [{ ...baseEffect(target), name: action, text, materials }] };
 }
-/** A lost final line must not strand a living player on the authored short
- * landing ledge. This only prepares the real risky climb; it never travels. */
+/** This discriminator marks only new explicit Journey return compositions.
+ * It uses an existing validated effect string; old proposals keep their risk. */
+const JOURNEY_RETURN = 'journey-return-upstairs:v1';
+/** A return may first cross from the actual bank, then reopen a lost wall line.
+ * These are preparations only: the caller appends a distinct final travel. */
 export function discoveryReturnProposal(w: World): Proposal | null {
-  if (!w.discovery || w.room !== SAFARI_ROOM || w.discovery.riverSide !== 'ledge' || !w.discovery.wallNeedsLine || wallSupported(w)) return null;
-  return { ...discoveryActionProposal(w, 'safari-return', 'climb'),
-    understanding: 'Scramble up the actual short ledge to reopen the way back.',
-    assumption: 'Use the exposed footholds without pretending a safety line exists.',
-    reason: 'This bold climb can fail. Enter the Watch Room only after the route is actually reopened.' };
+  if (!w.discovery || w.room !== SAFARI_ROOM) return null;
+  const bank = w.discovery.riverSide === 'bank', climb = w.discovery.wallNeedsLine && !wallSupported(w);
+  if (!bank && !climb) return null;
+  const crossing = bank ? discoveryActionProposal(w, 'safari-river', 'return') : null;
+  if (crossing) crossing.effects[0].text = JOURNEY_RETURN;
+  const scramble = climb ? discoveryActionProposal(w, 'safari-return', 'climb') : null;
+  const risk = scramble ? 'bold' : crossing!.risk;
+  const label = !bank ? 'Risk the climb and return upstairs'
+    : climb ? crossing!.risk === 'safe' ? 'Cross back, risk the climb and return upstairs' : 'Risk the crossing and climb upstairs'
+    : crossing!.risk === 'safe' ? 'Cross back and return upstairs' : 'Risk the crossing and return upstairs';
+  return { ...(crossing ?? scramble!), risk, understanding: label + '.',
+    assumption: 'Use the actual river side, secured supports and exposed short ledge; carried materials are not secured supports.',
+    reason: 'Every crossing and climb takes a real turn. Failed steps stop the plan before travelling upstairs.',
+    effects: [...(crossing?.effects ?? []), ...(scramble?.effects ?? [])] };
+}
+/** Normalize only the newly marked return workflow beyond its future boundary.
+ * Existing marked saves without this exact workflow discriminator replay as before. */
+export function discoveryJourneyReturnStepRisk(w: World, p: Proposal, e: Effect): Proposal['risk'] | undefined {
+  if (w.repairSupportRules !== 1 || !w.discovery || w.room !== SAFARI_ROOM) return undefined;
+  const steps = p.effects.filter(step => step.kind !== 'travel');
+  const first = steps[0], last = steps[1];
+  if (steps.length < 1 || steps.length > 2 || first.kind !== 'operate' || first.target !== 'safari-river' || first.name !== 'return' || first.text !== JOURNEY_RETURN || first.materials.length
+    || last && (last.kind !== 'operate' || last.target !== 'safari-return' || last.name !== 'climb' || last.materials.length)) return undefined;
+  if (e.kind === 'operate' && e.target === 'safari-river' && e.name === 'return') return riverSupport(w) || crocodilesSafe(w) ? 'safe' : 'uncertain';
+  if (e.kind === 'operate' && e.target === 'safari-return' && e.name === 'climb') return 'bold';
+  return undefined;
 }
 const operations: Record<string, readonly string[]> = {
   'password-chest': ['password', 'force'], 'discovery-wall': ['break', 'descend', 'drop'], 'discovery-face': ['open', 'climb'], 'hidden-court-door': ['open'], 'safari-return':['climb'], 'face-return':['climb'], 'safari-river': ['cross', 'return'], 'safari-crocodile': ['distract'], 'safari-wildebeest': ['settle', 'ride', 'dismount'], 'court-charter': ['pledge'], 'court-crown': ['claim', 'take'],

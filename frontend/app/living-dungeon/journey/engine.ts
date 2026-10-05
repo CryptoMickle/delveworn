@@ -1,5 +1,5 @@
 import { seedDiscovery, type DiscoveryState } from './discovery-rooms';
-import { applyDiscoveryRead, applyDiscoveryEffect, isDiscoveryOperation, validateDiscoveryEffect, prepareDiscoveryTravel, finishDiscoveryTurn, afterDiscoveryFailure, discoveryContext } from './discovery-rules';
+import { applyDiscoveryRead, applyDiscoveryEffect, isDiscoveryOperation, validateDiscoveryEffect, prepareDiscoveryTravel, finishDiscoveryTurn, afterDiscoveryFailure, discoveryContext, discoveryJourneyReturnStepRisk } from './discovery-rules';
 import { applyNpcUnshackle, isNpcUnshackle, GARY_RELEASE_REFUSAL } from "./npc-unshackle";
 import { livingSequenceOrder, atomicSequence } from './execution-order';
 import { applySwordCustody, isSwordCustodyEffect, isSwordEscortEffect, finishSwordCustodyTurn, swordPassageConsent, swordCustodyContext, validateSwordEscortTravel, type SwordCustody } from "./sword-custody";
@@ -942,8 +942,12 @@ function resolveLivingSequence(world: World, p: Proposal, roll: number): Resolut
     if(sequencedOperation && e.kind==="operate") {
       // Earlier negotiation risk must not reroll cooperation already won.
       // Only new compound operations use this; old single exchanges replay unchanged.
-      try { validateOperation(next,e,{...unit,risk:"safe"});unit.risk="safe"; }
-      catch { /* Keep the requested risk when actual consent or another prerequisite is missing. */ }
+      const discoveryReturnRisk=discoveryJourneyReturnStepRisk(next,p,e);
+      if(discoveryReturnRisk)unit.risk=discoveryReturnRisk;
+      else {
+        try { validateOperation(next,e,{...unit,risk:"safe"});unit.risk="safe"; }
+        catch { /* Keep the requested risk when actual consent or another prerequisite is missing. */ }
+      }
     }
     let prepared: ReturnType<typeof applyEffects>;
     try { prepared=applyEffects(next,unit,requestedPlayer); } catch(error) { changes.push(`The remaining plan stops: ${error instanceof Error?error.message:"the room has changed"}`);all=false;break; }

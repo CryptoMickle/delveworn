@@ -10,6 +10,15 @@ import {campaignSceneSave,type CampaignSceneCheckpoint} from '../fixtures/campai
 import {discoverySceneSave,type DiscoveryCheckpoint} from '../fixtures/discovery';
 
 const protectedKeys=[SAVE_KEY,SIDE_SAVE_KEY,EXPEDITION_SAVE_KEY,DEEPER_SAVE_KEY,HEART_SAVE_KEY];
+async function readyRoomArt(page:Page){
+ await page.getByRole('group',{name:/^Room floor/}).evaluate(async floor=>{
+  const sources=Array.from(floor.querySelectorAll<SVGImageElement>('image'),image=>image.href.baseVal);
+  const background=getComputedStyle(floor).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+  if(background)sources.push(background);
+  await Promise.all([...new Set(sources)].map(async src=>{const image=new Image();image.src=src;await image.decode();}));
+  await Promise.all(Array.from(floor.querySelectorAll('img'),image=>image.decode()));
+ });
+}
 const current=async(page:Page)=>restoreSave(JSON.parse((await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY))!))!;
 const cases:readonly [CampaignSceneCheckpoint|DiscoveryCheckpoint,number,boolean][]=[
  ['opening',12,false],['stores-repaired',0,false],['archive',1,false],['echo',2,false],
@@ -41,7 +50,7 @@ for(const [checkpoint,destination,discovery] of cases)test(`room exit UI: ${chec
  const world=await current(page);expect(world.turn).toBeGreaterThan(start.turn);
  expect(world.visited).toContain(destination);expect(world.won).toBe(false);
  await expect(page.locator('[data-room-event]')).toHaveCount(0,{timeout:30000});
- await page.screenshot({path:info.outputPath(`exit-${checkpoint}.png`)});
+ await readyRoomArt(page);await page.screenshot({path:info.outputPath(`exit-${checkpoint}.png`)});
  const raw=await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY);
  await page.reload();await expect(page.getByLabel('The room as it is now')).toBeVisible();
  expect(await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY)).toBe(raw);
@@ -65,13 +74,13 @@ for(const draw of [0,99])test(`stranded river UI: explicit recovery with control
  const route=page.getByRole('group',{name:'Travel to The Watch Room',exact:true});
  await expect(route).toContainText(/risk scrambling up the short ledge/i);
  const recovery=route.getByRole('button',{name:/Risk the climb and return upstairs/});await expect(recovery).toBeVisible();await expect(route.getByRole('button')).toHaveCount(1);
- await page.screenshot({path:info.outputPath(`stranded-return-${draw}-before.png`)});
+ await readyRoomArt(page);await page.screenshot({path:info.outputPath(`stranded-return-${draw}-before.png`)});
  await recovery.click();await expect.poll(async()=>(await current(page)).turn).toBeGreaterThan(before.turn);
  await expect(page.locator('[data-room-event]')).toHaveCount(0,{timeout:30000});
  const result=await current(page);expect(result.room).toBe(draw===0?0:13);
  expect(result.discovery?.wallNeedsLine).toBe(draw!==0);expect(result.miloWaiting?.room).toBe(0);
  const raw=await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY);
- await page.screenshot({path:info.outputPath(`stranded-return-${draw}-after.png`)});
+ await readyRoomArt(page);await page.screenshot({path:info.outputPath(`stranded-return-${draw}-after.png`)});
  await page.reload();await expect(page.getByLabel('The room as it is now')).toBeVisible();
  expect(await page.evaluate(key=>localStorage.getItem(key),CAMPAIGN_SAVE_KEY)).toBe(raw);
  expect(await page.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),protectedKeys)).toEqual(protectedKeys.map(()=>'synthetic-original-preserved'));
@@ -112,7 +121,7 @@ test('Safari ground output: inspect, pick up, reload and return upstairs with on
  await expect(room).toBeVisible();await expect(raft).toBeVisible();
  await expect(raft).toHaveAttribute('style',new RegExp(`left: ${made.position!.left}%`));
  await expect(raft).toHaveAttribute('style',new RegExp(`top: ${made.position!.top}%`));
- await page.screenshot({path:info.outputPath('safari-bank-ground-output-before-pickup.png')});
+ await readyRoomArt(page);await page.screenshot({path:info.outputPath('safari-bank-ground-output-before-pickup.png')});
  await raft.click();await expect(page.getByRole('heading',{name:'Bank raft',exact:true,level:3})).toBeVisible();
  expect((await current(page)).turn).toBe(before.turn);
  await page.getByRole('button',{name:'Back to the room',exact:true}).click();
@@ -133,7 +142,9 @@ test('Safari ground output: inspect, pick up, reload and return upstairs with on
  expect(await current(page)).toEqual(collected);
  await page.getByRole('button',{name:'Journey',exact:true}).click();
  const route=page.getByRole('group',{name:'Travel to The Watch Room',exact:true});
- await expect(route).toBeVisible();await route.getByRole('button').click();
+ await expect(route).toBeVisible();
+ await expect(route).toContainText(/River crossing:.*chance.*2 turns/i);
+ await route.getByRole('button',{name:/Risk the crossing and return upstairs/}).click();
  await expect.poll(async()=>(await current(page)).room,{timeout:30000}).toBe(0);
  await expect(page.locator('[data-room-event]')).toHaveCount(0,{timeout:30000});
  const returned=await current(page);expect(returned.things.find(t=>t.id===made.id)?.place).toBe('player');

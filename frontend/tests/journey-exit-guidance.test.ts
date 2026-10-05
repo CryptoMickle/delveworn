@@ -30,8 +30,15 @@ test('a stranded river return exposes an explicit checked risk; failure cannot t
  assert.equal(success.world.turn,w.turn+2);
 });
 
-test('a normal river return and a far-bank player never get an unrequested risky climb',()=>{
- for(const checkpoint of ['safari-ledge','safari-bank'] as const){const w=restoreSave(discoverySceneSave(checkpoint))!;assert.equal(travelFeedback(w,0).recovery,null);}
+test('a normal ledge return stays direct and a secured far-bank return offers checked safe crossing without an extra climb',()=>{
+ const ledge=restoreSave(discoverySceneSave('safari-ledge'))!;assert.equal(travelFeedback(ledge,0).recovery,null);
+ const bank=restoreSave(discoverySceneSave('safari-bank'))!,before=JSON.stringify(bank),feedback=travelFeedback(bank,0);
+ assert.ok(feedback.recovery);assert.equal(feedback.recovery.label,'Cross back and return upstairs');
+ assert.equal(feedback.recovery.proposal.risk,'safe');assert.equal(feedback.recovery.chance,100);
+ assert.match(feedback.recovery.detail,/River crossing: safe.*2 turns/i);
+ assert.ok(!feedback.recovery.proposal.effects.some(e=>e.kind==='operate'&&e.name==='climb'));
+ const returned=resolve(bank,feedback.recovery.proposal,99);assert.equal(returned.success,true);assert.equal(returned.world.room,0);
+ assert.equal(returned.world.turn,bank.turn+2);assert.equal(JSON.stringify(bank),before);
 });
 
 test('rule adoption changes a pending action snapshot without making floor walks into actions',()=>{
