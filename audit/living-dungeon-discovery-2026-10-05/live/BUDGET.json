@@ -1,0 +1,61 @@
+{
+  "authorization": "Current room expansion and standing authorization for limited actual AI tests in isolated synthetic journeys.",
+  "limits": {
+    "requests": 2,
+    "providers": 4,
+    "transcription": 0,
+    "speech": 0
+  },
+  "historicalLedgerSha256": "c2c4fd71bd4b5be03e30186351a360055708bffaa957ad453b3ea2848296e260",
+  "historicalKnown": false,
+  "historicalUnknownPreserved": [
+    {
+      "category": "FL01-FL07",
+      "id": "observer-ui-20261004-01",
+      "requestId": "not-captured-ui-observation",
+      "primaryRequests": 1,
+      "providerAttempts": null,
+      "maximumProviderAttempts": 2,
+      "status": "ui-result-received-provider-count-unknown",
+      "evidence": "audit/living-dungeon-observer-2026-10-04/05-unnecessary-clarification.txt",
+      "note": "One visible form submission. Navigation returned to the isolated deployment origin, so the local counting proxy did not see the response header. No further paid calls allowed; observed result was a loan/trade clarification at turn 0."
+    }
+  ],
+  "priorConservativeUpper": {
+    "planningRequests": 10,
+    "planningProviders": 11,
+    "transcriptionAttempts": 2,
+    "speechAttempts": 2,
+    "speechSeconds": 5.007166666666663
+  },
+  "reservedRequests": 1,
+  "reservedProviders": 2,
+  "observedProviders": 1,
+  "closed": true,
+  "records": [
+    {
+      "id": "password",
+      "startedAt": "2026-10-05T20:55:56.107Z",
+      "preparation": "Separate controlled checkpoint, never user save data.",
+      "status": "received",
+      "reservedProviderMaximum": 2,
+      "requestedText": "I say dawn to the chest’s speaking lock. Open it, but leave its contents here for now.",
+      "totalMs": 8219,
+      "httpStatus": 200,
+      "serverTiming": "journey;dur=5520, replay;dur=55, authorization;dur=117, rules;dur=0, context;dur=100, provider_started;dur=0, provider_1;dur=5238",
+      "providerAttempts": 1,
+      "reply": {
+        "revision": 1,
+        "runId": "synthetic-discovery-live-password-c2ac3c51-8ef6-4015-b419-0f694160e3fa",
+        "requestId": "3dca861b-48e4-4542-a1ed-8cab4948f6c5",
+        "source": "unavailable",
+        "proposal": null,
+        "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+        "failureCode": "format",
+        "validationIssues": [
+          "provider-json"
+        ]
+      }
+    }
+  ]
+}

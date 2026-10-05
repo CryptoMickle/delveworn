@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:81999) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:154:5 › a real ride plays both actors together, honours pause and speed, and reloads the same committed feet (8.6s)
+(node:82086) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:154:5 › a real ride plays both actors together, honours pause and speed, and reloads the same committed feet (10.4s)
+
+  2 passed (22.0s)

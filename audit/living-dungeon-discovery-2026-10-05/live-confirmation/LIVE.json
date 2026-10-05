@@ -1,0 +1,73 @@
+{
+  "base": "https://delveworn-3oedd1ekf-crypto-mickle.vercel.app/",
+  "method": "One counted confirmation after the first format failure, within the original two-request cap; synthetic controlled preparation and an actual outcome sampled once.",
+  "physicalIPhone": false,
+  "physicalMicrophone": false,
+  "audibleSpeech": false,
+  "humanEnjoyment": false,
+  "passed": true,
+  "records": [
+    {
+      "id": "password",
+      "startedAt": "2026-10-05T21:08:27.603Z",
+      "preparation": "Separate controlled checkpoint, never user save data.",
+      "status": "received",
+      "reservedProviderMaximum": 2,
+      "requestedText": "I say dawn to the chest’s speaking lock. Open it, but leave its contents here for now.",
+      "totalMs": 6044,
+      "httpStatus": 200,
+      "serverTiming": "journey;dur=3717, replay;dur=46, authorization;dur=92, rules;dur=0, context;dur=96, provider_started;dur=0, provider_1;dur=2861",
+      "providerAttempts": 1,
+      "reply": {
+        "revision": 1,
+        "runId": "synthetic-discovery-live-password-4e687704-fb3b-44a4-add5-e8561166e59a",
+        "requestId": "8656381b-9172-4d46-ba00-1ff8768b85b1",
+        "source": "ai",
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Speak the known password to open the chest, leaving its contents untouched.",
+          "assumption": "",
+          "reason": "",
+          "risk": "safe",
+          "agreements": [],
+          "effects": [
+            {
+              "target": "password-chest",
+              "tag": "open",
+              "enabled": true,
+              "place": "player",
+              "materials": [],
+              "name": "password",
+              "traits": [],
+              "text": "dawn",
+              "kind": "operate"
+            }
+          ]
+        },
+        "queuedActions": [],
+        "message": ""
+      },
+      "checked": {
+        "ok": true,
+        "reason": "",
+        "changes": [
+          "The lock accepts DAWN. The chest opens.",
+          "The keeper lifts his travel hammer from the chest. A climbing line and a Dawn medallion remain inside for you to take."
+        ],
+        "failureChanges": [
+          "The lock accepts DAWN. The chest opens.",
+          "The keeper lifts his travel hammer from the chest. A climbing line and a Dawn medallion remain inside for you to take."
+        ],
+        "chance": 100
+      },
+      "roll": 21,
+      "success": true,
+      "actualChanges": [
+        "The lock accepts DAWN. The chest opens.",
+        "The keeper lifts his travel hammer from the chest. A climbing line and a Dawn medallion remain inside for you to take."
+      ],
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+✔ new exploration preserves the historical worktable and adds no paths to an unmarked save (3.142583ms)
+✔ the authored exploration fixtures remain inspectable without invisible worktables (3411.082125ms)
+✔ river sides are physical and free walking cannot perform an unchecked crossing (1947.294833ms)
+✔ the chest and claimed crown graphics follow resolved facts (2061.807292ms)
+✔ clue and opened chest facts appear in the frame that actually explains them (34.873833ms)
+✔ riding is presented only after contact and dismount restores actual free walking (1734.869416ms)
+✔ returning from a ride visibly dismounts before the checked crossing (1731.764792ms)
+✔ new rules are opt-in by save version; historical saves retain atomic timing and room layout (49.305833ms)
+✔ successful earlier steps survive a later failed attempt (25.867584ms)
+✔ room suspicion calms down and does not leak into an unvisited room (117.516583ms)
+✔ notes are free, editable and persist beyond twenty conversations (40.585084ms)
+✔ material functions cannot turn food into a barrier (0.843541ms)
+✔ a disguise reserves its real garment until removed (22.273958ms)
+✔ a connected lure works remotely and cannot reuse its attached cord (48.364167ms)
+✔ Kevin’s room has two mechanically different crossing solutions (314.332416ms)
+✔ Kevin can heal wounds once, and promises with NPCs have actual consequences (140.651625ms)
+✔ placed screens affect line of sight and the actual chance (0.916167ms)
+✔ a missed attack still breaks a promise to spare its target (62.538333ms)
+✔ v4 journals replay deterministically and continue beyond 120 turns (257.821041ms)
+✔ summary prioritises rescue, gifts and victory; objectives change with state (1.77675ms)
+✔ walking does not change the pending action binding; another real action does (0.812042ms)
+✔ the API grounds a short follow-up in its unresolved conversation and selection (406.823125ms)
+✔ removing a ramp's real support closes that crossing again (158.020333ms)
+✔ a restraint remains visible with its captive and can be detached, freeing them (61.138917ms)
+✔ staged sequential ownership retains both a loan and its return (87.411083ms)
+✔ new name labels stay separate even when saved actors stand together (3.353459ms)
+✔ unsupported gift narration is caught without inventing a transfer (223.134959ms)
+✔ one bounded mechanical repair retains intent instead of returning the first invalid plan (421.106375ms)
+✔ long journals compress without losing an action, location, preference or outcome (5492.665583ms)
+✔ an aggressive four-room route can win using disarm and Kevin's limited help (364.073958ms)
+✔ a resourceful route can rescue Milo, climb the ramp and stop reports without combat (246.645ms)
+✔ Tilly can recall a lasting preference without speaking through an NPC or spending a turn (37.503583ms)
+✔ a bounded provider envelope can include metadata beyond 32KB without discarding a valid agreement (49.5695ms)
+✔ dialogue about health or escape cannot hide a gift or announce a false victory (0.465792ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11148.146833

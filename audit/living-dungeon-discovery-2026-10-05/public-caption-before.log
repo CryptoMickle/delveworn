@@ -1,0 +1,48 @@
+
+Running 1 test using 1 worker
+
+(node:80009) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:154:5 › a real ride plays both actors together, honours pause and speed, and reloads the same committed feet (15.0s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:154:5 › a real ride plays both actors together, honours pause and speed, and reloads the same committed feet 
+
+    Error: You must stay centred on the moving mounted avatar.
+
+    You must stay centred on the moving mounted avatar.
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.04
+    Received:    0.2500737028301887
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      181 |     // A collision-avoidance label may move above or below the rider, but must
+      182 |     // stay recognisably attached to the visible avatar on the actual dry bank.
+    > 183 |     await expect.poll(async () => (await captionGeometry()).separation, { message: 'You must stay centred on the moving mounted avatar.' }).toBeLessThanOrEqual(.04);
+          |                                                                                                                                             ^
+      184 |     await expect.poll(async () => (await captionGeometry()).captionLeft, { message: 'The mounted player caption must remain on the dry bank.' }).toBeGreaterThanOrEqual(.66);
+      185 |     await expect.poll(async () => (await captionGeometry()).avatarCentre).toBeGreaterThanOrEqual(.68);
+      186 |   };
+        at assertRiderCaption (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-discovery.spec.ts:183:141)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-discovery.spec.ts:208:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-discovery-2026-10-05/public-caption-before/journey-discovery-a-real-r-e2126-ads-the-same-committed-feet-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-discovery-2026-10-05/public-caption-before/journey-discovery-a-real-r-e2126-ads-the-same-committed-feet-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-discovery-2026-10-05/public-caption-before/journey-discovery-a-real-r-e2126-ads-the-same-committed-feet-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-discovery-2026-10-05/public-caption-before/journey-discovery-a-real-r-e2126-ads-the-same-committed-feet-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:154:5 › a real ride plays both actors together, honours pause and speed, and reloads the same committed feet 

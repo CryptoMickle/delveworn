@@ -1,0 +1,52 @@
+✔ default API funding preserves configured model and opaque cache scope (2.410167ms)
+✔ plan selection requires approval configuration, live verified grant, permission and an account model (0.6545ms)
+✔ funding cache follows account and grant, survives token refresh, and remains opaque (0.176ms)
+✔ streamed plan proposal uses the same guards, saveable engine and usage metadata (598.848542ms)
+✔ the same idea cannot borrow another account or payment method's cached interpretation (1104.68475ms)
+✔ plan limit during HTTP admission stops without fallback, retry or cache (32.890042ms)
+✔ plan limit during stream stops without fallback, retry or cache (32.6585ms)
+✔ disabled, missing and expired plan choices never call developer fallback (0.662041ms)
+✔ player bodies cannot choose funding, inject OAuth tokens or bypass server connection selection (0.391375ms)
+✔ exact rules still use authorization and make no provider call in a valid plan session (2.862458ms)
+✔ plan allowance, temporary throttling and exhausted credits have distinct recovery advice (0.121208ms)
+✔ cancellation after a complete streamed envelope prevents execution and cache insertion (700.636208ms)
+✔ provider rate_limit_exceeded stays unavailable, uncached and does not trigger automatic retries (117.04025ms)
+✔ provider credit_balance_exhausted stays unavailable, uncached and does not trigger automatic retries (48.1805ms)
+✔ provider project_spend_limit_exceeded stays unavailable, uncached and does not trigger automatic retries (34.51325ms)
+✔ provider server_is_overloaded stays unavailable, uncached and does not trigger automatic retries (41.589166ms)
+✔ unknown provider text and invalid retry headers cannot escape in diagnostics (18.678458ms)
+✔ an unreadable provider error still reports only its status (14.513041ms)
+✔ a provider failure during structural repair is classified as provider, not the earlier schema failure (17.861417ms)
+✔ api-key accepts a completed envelope echoing the real instructions/schema above the former 128 KB bound (523.230959ms)
+ℹ Echoed envelope 132593 bytes; delivered 132593 bytes.
+✔ chatgpt-plan accepts a completed envelope echoing the real instructions/schema above the former 128 KB bound (396.504583ms)
+ℹ Echoed envelope 132595 bytes; delivered 137841 bytes.
+✔ api-key exposes only malformed_response without retries, save changes or upstream text (18.222875ms)
+✔ api-key exposes only response_too_large without retries, save changes or upstream text (20.227625ms)
+✔ chatgpt-plan exposes only malformed_response without retries, save changes or upstream text (17.733584ms)
+✔ chatgpt-plan exposes only response_too_large without retries, save changes or upstream text (31.133833ms)
+✔ API-key transport preserves the existing body and completed JSON envelope (34.537792ms)
+✔ plan transport uses only the public route, required HTTP fields and full explicit input (1.092417ms)
+✔ invalid plan input and missing credentials stop before any provider request (0.588541ms)
+✔ request cancellation prevents calls and closes a late response even when fetch ignores abort (5.376584ms)
+✔ network failures expose neither provider text nor the credential (0.323792ms)
+✔ SSE split UTF-8, CRLF, multiline data and comments return only the completed envelope (25.900166ms)
+✔ partial text cannot resolve the request before completion, and successful completion closes the stream (2.1625ms)
+✔ error after partial output retains only the safe subscription failure (0.452792ms)
+✔ response.failed after partial output retains only the safe subscription failure (0.298708ms)
+✔ plan admission errors preserve HTTP status and allowlisted account/permission codes only (1.6305ms)
+✔ unknown streamed errors, malformed admission bodies and provider failures cannot leak upstream content (0.356584ms)
+✔ incomplete, truncated and internally unfinished envelopes never become an executed result (1.393667ms)
+✔ malformed SSE JSON, mismatched event names, invalid UTF-8 and non-SSE success bodies are rejected (0.559917ms)
+✔ oversized JSON envelopes, SSE events and cumulative SSE traffic are bounded and cancelled (165.778542ms)
+✔ abort closes stalled JSON, stalled SSE and stalled plan admission errors without accepting partial output (5.898916ms)
+✔ already cancelled reads close both funding paths immediately (0.346292ms)
+✔ malformed API-key JSON retains safe bounded failure handling (0.222208ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2813.702125

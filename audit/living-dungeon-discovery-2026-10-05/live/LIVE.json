@@ -1,0 +1,36 @@
+{
+  "base": "https://delveworn-ao1y2jpkl-crypto-mickle.vercel.app/",
+  "method": "Two independent synthetic checkpoints prepared with checked controlled roll 0 actions; actual provider replies checked and actual local outcomes sampled once.",
+  "physicalIPhone": false,
+  "physicalMicrophone": false,
+  "audibleSpeech": false,
+  "humanEnjoyment": false,
+  "passed": false,
+  "records": [
+    {
+      "id": "password",
+      "startedAt": "2026-10-05T20:55:56.107Z",
+      "preparation": "Separate controlled checkpoint, never user save data.",
+      "status": "received",
+      "reservedProviderMaximum": 2,
+      "requestedText": "I say dawn to the chest’s speaking lock. Open it, but leave its contents here for now.",
+      "totalMs": 8219,
+      "httpStatus": 200,
+      "serverTiming": "journey;dur=5520, replay;dur=55, authorization;dur=117, rules;dur=0, context;dur=100, provider_started;dur=0, provider_1;dur=5238",
+      "providerAttempts": 1,
+      "reply": {
+        "revision": 1,
+        "runId": "synthetic-discovery-live-password-c2ac3c51-8ef6-4015-b419-0f694160e3fa",
+        "requestId": "3dca861b-48e4-4542-a1ed-8cab4948f6c5",
+        "source": "unavailable",
+        "proposal": null,
+        "message": "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.",
+        "failureCode": "format",
+        "validationIssues": [
+          "provider-json"
+        ]
+      }
+    }
+  ],
+  "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unavailable'\n- 'ai'\n"
+}

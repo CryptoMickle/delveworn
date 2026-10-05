@@ -1,0 +1,47 @@
+{
+  "closed": true,
+  "limits": {
+    "planningRequests": 2,
+    "planningProviders": 4,
+    "transcriptionAttempts": 0,
+    "speechAttempts": 0
+  },
+  "planningRequests": 2,
+  "observedPlanningProviders": 2,
+  "reservedProviderMaximum": 4,
+  "historicalKnown": false,
+  "historicalUnknownPreserved": [
+    {
+      "category": "FL01-FL07",
+      "id": "observer-ui-20261004-01",
+      "requestId": "not-captured-ui-observation",
+      "primaryRequests": 1,
+      "providerAttempts": null,
+      "maximumProviderAttempts": 2,
+      "status": "ui-result-received-provider-count-unknown",
+      "evidence": "audit/living-dungeon-observer-2026-10-04/05-unnecessary-clarification.txt",
+      "note": "One visible form submission. Navigation returned to the isolated deployment origin, so the local counting proxy did not see the response header. No further paid calls allowed; observed result was a loan/trade clarification at turn 0."
+    }
+  ],
+  "cumulativeConservativeUpper": {
+    "planningRequests": 12,
+    "planningProviders": 13,
+    "transcriptionAttempts": 2,
+    "speechAttempts": 2,
+    "speechSeconds": 5.007166666666663
+  },
+  "results": [
+    {
+      "path": "live/LIVE.json",
+      "outcome": "First password check stopped at provider-json format failure; no action executed; exact upstream cause unknown."
+    },
+    {
+      "path": "live-confirmation/LIVE.json",
+      "outcome": "Corrected candidate returned a checked real AI password operation; sampled once, chest opened and contents remained local."
+    }
+  ],
+  "notPerformed": [
+    "Independent real AI river request; remaining budget used for password confirmation.",
+    "New transcription or speech request."
+  ]
+}

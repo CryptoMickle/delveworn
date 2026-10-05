@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/living-dungeon/discovery/safari-river-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 717686,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/face-passage-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 443756,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/undercroft-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 441968,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/hidden-court-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 418790,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/safari-crocodile-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 311202,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/safari-wildebeest-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 334284,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/password-chest-closed-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 546694,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/password-chest-open-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 485378,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/weak-wall-intact-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 440808,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/weak-wall-broken-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 494340,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/carved-mouth-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 597182,
+    "riff": "RIFF",
+    "format": "WEBP"
+  },
+  {
+    "path": "/living-dungeon/discovery/throne-v1.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 311308,
+    "riff": "RIFF",
+    "format": "WEBP"
+  }
+]

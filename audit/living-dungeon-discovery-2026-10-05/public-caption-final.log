@@ -1,0 +1,37 @@
+
+Running 28 tests using 1 worker
+
+(node:84429) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-arrival-gary-release.spec.ts:54:5 › a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available (3.0s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-arrival-gary-release.spec.ts:77:5 › Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key (1.9s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:49:5 › historical saved routes remain accessible without creating current progress or altering their sources (20.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: undercroft has visible art and accessible targets (1.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: safari-ledge has visible art and accessible targets (3.7s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: safari-bank has visible art and accessible targets (3.6s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: safari-riding has visible art and accessible targets (4.0s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: face-passage has visible art and accessible targets (3.7s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: court has visible art and accessible targets (3.9s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: queen has visible art and accessible targets (4.0s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:80:5 › taking the stairs leaves locked Milo in the right room and the open return stays usable (1.3s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:101:5 › an English password request opens the actual chest after reading and preserves it on reload (1.9s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:130:5 › an existing campaign adds the new paths explicitly and keeps its exact earlier backup (1.2s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-discovery.spec.ts:154:5 › a real ride plays both actors together, honours pause and speed, and reloads the same committed feet (5.3s)
+(node:84679) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-arrival-gary-release.spec.ts:54:5 › a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available (2.5s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-arrival-gary-release.spec.ts:77:5 › Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key (2.6s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:49:5 › historical saved routes remain accessible without creating current progress or altering their sources (19.7s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: undercroft has visible art and accessible targets (1.5s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: safari-ledge has visible art and accessible targets (3.8s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: safari-bank has visible art and accessible targets (3.5s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: safari-riding has visible art and accessible targets (4.6s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: face-passage has visible art and accessible targets (3.6s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: court has visible art and accessible targets (4.0s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:45:7 › new place gallery: queen has visible art and accessible targets (4.9s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:80:5 › taking the stairs leaves locked Milo in the right room and the open return stays usable (2.6s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:101:5 › an English password request opens the actual chest after reading and preserves it on reload (3.0s)
+  ✓  27 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:130:5 › an existing campaign adds the new paths explicitly and keeps its exact earlier backup (1.8s)
+  ✓  28 [small-iphone-webkit] › tests/e2e/journey-discovery.spec.ts:154:5 › a real ride plays both actors together, honours pause and speed, and reloads the same committed feet (8.0s)
+
+  28 passed (2.1m)

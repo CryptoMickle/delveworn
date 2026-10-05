@@ -1,0 +1,17 @@
+✔ new exploration preserves the historical worktable and adds no paths to an unmarked save (3.31625ms)
+✔ the authored exploration fixtures remain inspectable without invisible worktables (4186.473792ms)
+✔ river sides are physical and free walking cannot perform an unchecked crossing (2126.006958ms)
+✔ the chest and claimed crown graphics follow resolved facts (2093.428625ms)
+✔ clue and opened chest facts appear in the frame that actually explains them (35.261875ms)
+✔ riding is presented only after contact and dismount restores actual free walking (1827.094791ms)
+✔ returning from a ride visibly dismounts before the checked crossing (2010.578791ms)
+✔ every loose object is painted or discoverable without changing the saved navigation layout (3.6555ms)
+✔ occupied materials have one visible use and both ends remain inspectable (265.810833ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12543.48375

@@ -1,0 +1,51 @@
+{
+  "code": "c3137b0",
+  "featureCode": "6fe92d8",
+  "deploymentId": "dpl_J3rgHBzf5q5BcsNbKHGKUDczTx2i",
+  "deployment": "https://delveworn-9m4yjzywb-crypto-mickle.vercel.app",
+  "public": "https://delveworn.app",
+  "promoted": true,
+  "publicBrowserVerification": "passed",
+  "targetedDiscoveryTests": {
+    "pass": 39,
+    "fail": 0
+  },
+  "transportTests": {
+    "pass": 42,
+    "fail": 0
+  },
+  "stagingAndWireTests": {
+    "pass": 61,
+    "fail": 0,
+    "overlapsOtherGroups": true
+  },
+  "broaderJourneyTests": {
+    "pass": 1365,
+    "fail": 2,
+    "bothFailuresReproducedAt": "bb9dcf5",
+    "total": 1367,
+    "log": "journey-regression-final.log"
+  },
+  "localBrowserCases": 28,
+  "newLocalBrowserCases": 22,
+  "historicalLocalBrowserCases": 6,
+  "paintedAssets": 12,
+  "actualAiPasswordVerified": true,
+  "actualAiRiverVerified": false,
+  "physicalIPhone": false,
+  "physicalMicrophone": false,
+  "audibleVoice": false,
+  "voiceOver": false,
+  "firstTimeHumanTester": false,
+  "humanEnjoyment": false,
+  "MarinModelsAndFinancialQuotasChanged": false,
+  "automationRemainsPaused": true,
+  "transportCode": "c8fb83d",
+  "publicBrowserCases": 28,
+  "newPublicBrowserCases": 22,
+  "historicalPublicBrowserCases": 6,
+  "publicVerificationLog": "public-caption-final.log",
+  "mountedCaptionCorrected": true,
+  "mountedCaptionPublicRegressionCaughtBeforeFix": true,
+  "localHttpsProductionCaptionChecks": 2
+}

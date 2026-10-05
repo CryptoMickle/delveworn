@@ -1,0 +1,47 @@
+✔ adding paths first preserves exact historical bytes and marks the future after all previous events (5564.98425ms)
+✔ a stale tab or conflicting historical backup stops before any write (1530.900167ms)
+✔ an identical existing backup is reused and never replaced (2099.375125ms)
+✔ backup quota failures and dropped backup writes leave the live journey byte identical (3139.377875ms)
+✔ a newer live save appearing while the backup is written is not overwritten (1623.681125ms)
+✔ failed, partial and silently dropped live writes all retain the exact recoverable original (4449.024834ms)
+✔ historical copies and the new live journey safely export and restore without account data (2756.209667ms)
+✔ forged historical backup identities and post-adoption copies cannot masquerade as the earlier save (1852.066458ms)
+✔ new exploration preserves the historical worktable and adds no paths to an unmarked save (2.91925ms)
+✔ the authored exploration fixtures remain inspectable without invisible worktables (3946.697584ms)
+✔ river sides are physical and free walking cannot perform an unchecked crossing (2106.101166ms)
+✔ the chest and claimed crown graphics follow resolved facts (2601.023791ms)
+✔ clue and opened chest facts appear in the frame that actually explains them (76.84675ms)
+✔ riding is presented only after contact and dismount restores actual free walking (2513.03325ms)
+✔ returning from a ride visibly dismounts before the checked crossing (2088.037167ms)
+✔ new campaigns can discover optional routes while every old unmarked world restores exactly (4.556334ms)
+✔ explicit discovery adoption is a replay boundary and does not edit earlier turns or inventory (12.296375ms)
+✔ stairs do not silently free or teleport Milo; returning can reunite the party after a real rescue (1062.868333ms)
+✔ a freed Milo and the real item he carries wait in the Undercroft while the player explores alone (1677.799375ms)
+✔ actual correct guesses work, wrong passwords and fake open tags cannot create treasure (161.088875ms)
+✔ wall escape needs an actual carried tool and descent; missing tools or a distant room cannot bypass it (978.84475ms)
+✔ a wall break, anchored descent and departure resolve in order and stop after a failed first step (756.229084ms)
+✔ river crossings have several grounded approaches and edible bait is finite (5268.75325ms)
+✔ detaching a real descent or mouth line closes both directions until an actual new approach restores it (6294.312209ms)
+✔ a loose line is gathered before climbing and the player actually finishes beside the stone mouth (277.235791ms)
+✔ a lost top-side anchor cannot silently pass the party but a real carried spare line restores a climb from below (2253.951459ms)
+✔ a detached crossing line can be recovered on either real bank and reused without inventing a crossing (3598.415917ms)
+✔ a real projectile can strike crocodiles across water, and a miss releases the same finite object (1298.238292ms)
+✔ a secured river crossing is reusable on a later visit without respawning or spending its material again (4221.683625ms)
+✔ riding moves both real actors together, then dismounting and remounting preserve the actual dry-bank route (2422.345708ms)
+✔ the face passage, hidden door and court have real return paths and a crown needs consent (2380.369417ms)
+✔ taking the actual crown can succeed or fail but possession alone never grants a royal title (1948.610708ms)
+✔ new human characters can receive an actual carried item rather than only describe a gift (3859.942458ms)
+✔ the Keeper can hand over and genuinely give his own hammer, while other rulers cannot invent ownership (2546.494ms)
+✔ all authored discovery checkpoints JSON replay and archive without duplicating finite rewards (11216.552583ms)
+✔ AI context gives current connected possibilities without granting password knowledge through dialogue (75.977083ms)
+✔ only genuinely read source texts enter AI memory, and all five stay known after travel and archive replay (1742.045666ms)
+✔ compact AI transport preserves a real password instead of dropping its meaningful words (227.685958ms)
+✔ historical compact NPC operations retain their meaning while partial new operation shapes are rejected (0.328958ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54551.244333
