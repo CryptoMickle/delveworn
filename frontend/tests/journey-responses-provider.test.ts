@@ -150,8 +150,8 @@ test("malformed SSE JSON, mismatched event names, invalid UTF-8 and non-SSE succ
 
 test("oversized JSON envelopes, SSE events and cumulative SSE traffic are bounded and cancelled", async () => {
   const cases = [
-    ["api-key", JSON.stringify({ output_text: "x".repeat(128_000) })],
-    ["chatgpt-plan", event("response.output_text.delta", { delta: "x".repeat(128_000) })],
+    ["api-key", JSON.stringify({ output_text: "x".repeat(512_000) })],
+    ["chatgpt-plan", event("response.output_text.delta", { delta: "x".repeat(512_000) })],
     ["chatgpt-plan", event("response.output_text.delta", { delta: "x".repeat(1000) }).repeat(600)],
   ] as const;
   for (const [kind, text] of cases) {

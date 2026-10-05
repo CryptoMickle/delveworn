@@ -31,7 +31,9 @@ export function isResponsesProviderError(value: unknown): value is ResponsesProv
 }
 
 const ENDPOINT = "https://api.openai.com/v1/responses";
-const MAX_ENVELOPE_BYTES = 128_000;
+// Completed Responses envelopes may echo the full instructions and output schema.
+// Bound that transport wrapper independently of the proposal validation limits.
+const MAX_ENVELOPE_BYTES = 512_000;
 const MAX_STREAM_BYTES = 512_000;
 // Official HTTP preview exclusions; keep ordinary API-key request bodies unchanged.
 const PLAN_UNSUPPORTED_FIELDS = [

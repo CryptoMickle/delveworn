@@ -1,5 +1,5 @@
 import { DISCOVERY_INSTRUCTIONS } from "./discovery-rules";
-import { requestResponses, readResponses, ResponsesProviderError } from "./responses-provider.server";
+import { requestResponses, readResponses, ResponsesProviderError, type ResponsesFailureCode } from "./responses-provider.server";
 import { selectAiFunding, chatgptPlanFailureMessage, type AiFunding } from "./ai-funding.server";
 import { compactEffectSchema, compactEffectDefinitions, expandProviderProposal, COMPACT_OUTPUT_INSTRUCTIONS, providerUsage, type ProviderUsage } from "./provider-wire";
 import { fastAction } from "./fast-action";
@@ -54,7 +54,7 @@ import { CONDITIONS, PLACES, TAGS, turnLimit, checkProposal, resolve, validPropo
 import { isConversation, hasUnresolvedPassageReply, hasReversedKeyPromise, hasDialogueDirection, hasUnsupportedOutcomeClaim, hasUnsupportedPassageClaim, passageFacts, repairDialogue } from "./dialogue";
 
 type Options = { funding?: AiFunding; env?: Record<string, string | undefined>; fetchImpl?: typeof fetch; authorize?: AiProviderCheck; timeoutMs?: number; timing?: (name: string, ms: number) => void; usage?: (usage: ProviderUsage) => void };
-export type Reply = { source: "ai" | "rules" | "unavailable"; proposal: Proposal | null; queuedActions?: string[]; firstAction?: string; message: string; revision: number; runId: string; requestId: string; failureCode?: "provider" | "incomplete" | "format" | "schema" | "timeout"; validationIssues?: string[]; providerFailure?: { status: number; code: string; retryAfterSeconds?: number } };
+export type Reply = { source: "ai" | "rules" | "unavailable"; proposal: Proposal | null; queuedActions?: string[]; firstAction?: string; message: string; revision: number; runId: string; requestId: string; failureCode?: "provider" | "incomplete" | "format" | "schema" | "timeout"; validationIssues?: string[]; providerResponseCode?: ResponsesFailureCode; providerFailure?: { status: number; code: string; retryAfterSeconds?: number } };
 function proposalIssues(value: unknown): string[] {
   if (!value || typeof value !== "object") return ["object"];
   const p = value as Proposal, issues: string[] = [];
@@ -301,7 +301,9 @@ export async function interpret(text: string, save: Save, world: World, requestI
       });
     return result;
   } catch (error) {
-    if (credential.kind === "chatgpt-plan" && error instanceof ResponsesProviderError) {
+    // Preserve only a fixed transport code, for both funding paths; never raw provider content.
+    const providerResponseCode = error instanceof ResponsesProviderError ? error.code : undefined;
+    if (error instanceof ResponsesProviderError) {
       if (error.code === "incomplete_response") failureCode = "incomplete";
       else if (error.code === "malformed_response" || error.code === "response_too_large") failureCode = "format";
       else if (error.code !== "aborted") {
@@ -312,7 +314,7 @@ export async function interpret(text: string, save: Save, world: World, requestI
     const message = credential.kind === "chatgpt-plan" && providerFailure
       ? chatgptPlanFailureMessage(providerFailure.code, providerFailure.status)
       : "Tilly could not finish considering that idea. Nothing happened. You can edit it or try again.";
-    return { ...unavailable(message), failureCode: controller.signal.aborted ? "timeout" : failureCode, ...(providerFailure ? { providerFailure } : {}), ...(["format"].includes(failureCode) ? {validationIssues:[formatStage]} : {}) };
+    return { ...unavailable(message), failureCode: controller.signal.aborted ? "timeout" : failureCode, ...(providerFailure ? { providerFailure } : {}), ...(providerResponseCode ? { providerResponseCode } : {}), ...(["format"].includes(failureCode) ? {validationIssues:[formatStage]} : {}) };
   }
   finally { deadline.close(); }
 }
