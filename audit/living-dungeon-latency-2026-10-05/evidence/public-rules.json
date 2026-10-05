@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "command": "Wait one turn",
+      "source": "rules",
+      "providerAttempts": 0,
+      "requestMilliseconds": 584,
+      "serverTiming": "journey;dur=113, replay;dur=3, authorization;dur=72, rules;dur=27",
+      "resolvedTurn": 1,
+      "savedEntries": 0
+    },
+    {
+      "command": "Sheathe my sword",
+      "source": "rules",
+      "providerAttempts": 0,
+      "requestMilliseconds": 195,
+      "serverTiming": "journey;dur=17, replay;dur=0, authorization;dur=11, rules;dur=5",
+      "resolvedTurn": 1,
+      "savedEntries": 0
+    }
+  ],
+  "productionSavesAccessed": false,
+  "paidProviderCalls": 0
+}

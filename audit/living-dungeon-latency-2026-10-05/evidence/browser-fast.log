@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:23256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:64:5 › rules replies execute waiting and sword stance exactly once and replay after reload (4.9s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:91:5 › an AI compound plan continues with rules replies and each queued step receives the changed world (3.1s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:129:5 › a rules clarification for an already drawn sword costs no turn and creates no effects (1.6s)
+(node:23335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:64:5 › rules replies execute waiting and sword stance exactly once and replay after reload (5.2s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:91:5 › an AI compound plan continues with rules replies and each queued step receives the changed world (3.7s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:129:5 › a rules clarification for an already drawn sword costs no turn and creates no effects (1.9s)
+
+  6 passed (24.8s)

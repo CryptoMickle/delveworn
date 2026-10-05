@@ -1,0 +1,11 @@
+{
+  "instructionsCharacters": 100040,
+  "inputCharacters": 13841,
+  "schemaCharacters": 6749,
+  "envelopeCharacters": 122181,
+  "model": "gpt-5.6-terra",
+  "outputLimit": 2200,
+  "providerAttempts": 1,
+  "paidProviderCalls": 0,
+  "savedEntries": 0
+}

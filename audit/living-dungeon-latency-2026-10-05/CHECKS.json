@@ -1,0 +1,93 @@
+{
+  "productCommit": "85a0d07",
+  "productionUrl": "https://delveworn.app",
+  "deploymentUrl": "https://delveworn-i7bt1jzk3-crypto-mickle.vercel.app",
+  "deploymentId": "dpl_45WNYMBRnSR5KjLi2F4YwQ23AnSp",
+  "deploymentStatus": "READY/production",
+  "unit": {
+    "passed": 229,
+    "failed": 0
+  },
+  "localBrowser": {
+    "newRulesCases": 6,
+    "compoundAndHandsFreeRegression": 42,
+    "uniquePassed": 48
+  },
+  "publicBrowser": {
+    "passed": 24,
+    "overlapsLocal": true
+  },
+  "types": "pass",
+  "lint": "pass",
+  "build": "pass",
+  "rootVisualReview": "local and public desktop/mobile screenshots",
+  "requestEnvelope": {
+    "syntheticBefore": {
+      "instructionsCharacters": 104868,
+      "inputCharacters": 13841,
+      "schemaCharacters": 3164,
+      "envelopeCharacters": 123433,
+      "model": "gpt-5.6-terra",
+      "outputLimit": 2200,
+      "providerAttempts": 1,
+      "paidProviderCalls": 0,
+      "savedEntries": 0
+    },
+    "syntheticAfter": {
+      "instructionsCharacters": 100040,
+      "inputCharacters": 13841,
+      "schemaCharacters": 6749,
+      "envelopeCharacters": 122181,
+      "model": "gpt-5.6-terra",
+      "outputLimit": 2200,
+      "providerAttempts": 1,
+      "paidProviderCalls": 0,
+      "savedEntries": 0
+    },
+    "charactersReduced": 1252,
+    "tokensNotMeasured": true
+  },
+  "duplicateInstructionCharactersRemoved": 5631,
+  "syntheticResponseExample": {
+    "beforeCharacters": 673,
+    "afterCharacters": 459,
+    "percentShorterRounded": 32,
+    "sameCanonicalProposal": true
+  },
+  "publicNonModelChecks": {
+    "results": [
+      {
+        "command": "Wait one turn",
+        "source": "rules",
+        "providerAttempts": 0,
+        "requestMilliseconds": 584,
+        "serverTiming": "journey;dur=113, replay;dur=3, authorization;dur=72, rules;dur=27",
+        "resolvedTurn": 1,
+        "savedEntries": 0
+      },
+      {
+        "command": "Sheathe my sword",
+        "source": "rules",
+        "providerAttempts": 0,
+        "requestMilliseconds": 195,
+        "serverTiming": "journey;dur=17, replay;dur=0, authorization;dur=11, rules;dur=5",
+        "resolvedTurn": 1,
+        "savedEntries": 0
+      }
+    ],
+    "productionSavesAccessed": false,
+    "paidProviderCalls": 0
+  },
+  "newPaidAiTtsTranscriptionCalls": 0,
+  "creativeProviderLatencyMeasured": false,
+  "productionSavesOpenedOrChanged": false,
+  "saveFormatsModelsMarinAndQuotasChanged": false,
+  "unperformed": [
+    "physical iPhone",
+    "physical microphone",
+    "audible voice",
+    "VoiceOver",
+    "first-time human players",
+    "paired real creative-provider timing and new schema acceptance"
+  ]
+}
