@@ -6,6 +6,23 @@ Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerpr
 
 Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve ved `89ba6a5`. Hovedplanen er [Arbeidsplan for en spennende og gripende Living Dungeon](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md). Denne planen styrer de nye rettingene; tidligere ferdige pakker skal ikke gjøres om til nye oppgaver.
 
+## Ny prioritet: hørbare handlinger og et levende rom
+
+Brukerens tilbakemelding 5. oktober: Living Dungeon trenger lydeffekter. Lyd var omtalt som «eventuelle» rom-/handlingslyder i HD10, men ble ikke prioritert som en konkret leveranse. Dette er et hull i opplevelsen og i leveranseplanen, ikke en ny mekanisk spillregel.
+
+**Bekreftet i kode:** Den nåværende reisen bruker `journey/client.tsx` og har Tilly-opplesning, men ingen hørbar handlingslyd. `game-audio.ts`/`use-game-audio.ts` brukes i andre/eldre spillklienter, mens `mind/audio.ts` har en separat enkel motivmotor. `journey-sound-response`-testene gjelder personenes reaksjon på lyd i verdensmodellen; de dokumenterer ikke faktisk avspilling. De eksisterende syntetiske tonene er et teknisk utgangspunkt, ikke en ferdig lydpalett som automatisk passer den malte romgrafikken.
+
+**Neste konkrete leveranse, før videre åpning/romarbeid:** En sammenhengende lydsatt Watch Room-prøve med dempet romtone, skritt på stein, bjelle, nøkkel/lås, fallende lenke, dør, gjenstandsoverlevering og kampforsøk/treff. Lyd skal følge det øyeblikket en faktisk bevegelse eller hendelse vises, med tydelig skille mellom forsøk og bekreftet utfall. Ingen seierslyd bare fordi AI-en foreslo en vellykket handling. Materialer bør høres som tre, stein og metall; ingen generisk pipelyd ved hvert klikk.
+
+1. Knytt korte effekter til den eksisterende avspillingen av romhendelser og faktisk gratis gange. Ikke spill hele den lagrede turen ved commit, gjenåpning, inspeksjon eller omlasting. Pause, Next, Done, Stop og ombestemmelse må ikke utløse doble eller forsinkede effekter. Visningen skal aldri endre spilltilstand eller kast.
+2. Gi romlyd og effekter egen demping/lydnivå uavhengig av Marin. Prioriter Tilly og spillerens innsnakk. Lyd starter etter spillerens samhandling og stanser ved skjult fane eller avbrudd; gamle planlagte lyder skal ikke samle seg opp og spilles ved retur.
+3. Samordne lydutgangen med eksisterende mikrofonstyring. I dag kjenner handsfree bare `voice.active`; nye lyder må ikke bli oppfattet som en kommando eller utløse selvavbrudd. Hele lydlaget skal ikke deaktiveres permanent bare fordi voice play er aktiv. Prøv kjente utgangslyder, demping og faktisk innsnakk med høyttaler/hodetelefoner; et ekkokanselleringsflagg er ikke bestått fysisk prøve.
+4. Kontroller hendelse → lyd, mute, volum, pause/skip/stop, redusert bevegelse, lagringsbevaring og manglende lydstøtte syntetisk. Lag en kort hørbar sammenligningsprøve før lydene kalles ferdig designet. Fysisk iPhone, hørbar balanse og mikrofonekko merkes uutført der det ikke er kontrollert.
+
+**Deretter innen samme lydarbeid:** Tilpass den kontrollerte løsningen til vann, maskineri, ild og de andre rommenes faktiske tilstander. Diskret atmosfære kan endres når en kilde stopper eller slukkes. Bakgrunnsmusikk og dramatiske faresignaler er ikke førsteprioritet; ingen oppdiktede fiender, fare eller tidspress gjennom lyd. Alt nødvendig skal fortsatt være forståelig uten lyd.
+
+**Status:** Prioritet og første leveranse er konkretisert; ingen ny lydeffekt er implementert eller publisert i denne gjennomgangen. Ingen betalte API-kall eller brukerlagringer er brukt. Gary/Watch Room-ankomsten beholdes som neste designoppgave etter den første kontrollerte lydpakken.
+
 ## Siste oppfølging: desktoprom med lesbar betjening ved siden av
 
 **Publisert 5. oktober – `601375d`:** Rommet bruker tilgjengelig høyde med hele motivet og naturlige proporsjoner. Desktop får en tilstøtende sidekolonne med status, rommål, faktiske reisemål, utfall, Tilly og paneler. Skriving og førsteinnføring åpnes i kolonnen. View samler kamera/fullskjerm og separat Interface size → Standard/Large. Større tekst endrer ikke kamerazoom eller spillhistorikk. Advarsler kommer først; aktiv opplesning får eget tekstfelt, og Stop er tilgjengelig under forespørsel/avspilling også etter at skrivepanelet lukkes.

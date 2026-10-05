@@ -312,7 +312,7 @@ Gi romgruppene forskjellig sanselig karakter gjennom eksisterende miljøer: varm
 
 Bruk reell handling til å motivere bevegelser: nærme seg før samtale og overføring, frigjøre lenke ved personen, undersøke luken ved luken, bære rapporten og faktisk forlate rommet ved avreise. Eksisterende gangretning og kontakt beholdes. Stillestående personer kan ha diskret liv og blikk, men tilfeldig vandring skal ikke endre taktiske forhold uten en verdenshandling.
 
-Eventuelle korte rom- og handlingslyder skal følge tilstanden og kunne dempes. Ikke la atmosfære konkurrere med Tillys stemme. Alle nødvendige opplysninger må fungere uten lyd og uten animasjon. På mobil skal det viktigste utfallet være synlig i rommet med én tydelig vei tilbake til handling; ingen stor dialogflate over hele det hendelsen gjelder.
+Rom- og handlingslyd er en konkret prioritert leveranse etter brukerens tilbakemelding 5. oktober, med første avgrensede Watch Room-pakke i [gjeldende flytplan](LIVING_DUNGEON_ARBEIDSPLAN_FLYT_2026-10-04.md#ny-prioritet-hørbare-handlinger-og-et-levende-rom). Lydene skal følge faktisk tilstand og synlige hendelser og kunne dempes. Ikke la atmosfære konkurrere med Tillys stemme. Alle nødvendige opplysninger må fungere uten lyd og uten animasjon. På mobil skal det viktigste utfallet være synlig i rommet med én tydelig vei tilbake til handling; ingen stor dialogflate over hele det hendelsen gjelder.
 
 ## Lærebarhet, tilbakekomst og gjenspilling
 
