@@ -364,3 +364,20 @@ test("speaking an idea never includes an abandoned typed attack draft",async({pa
  await page.getByRole("button",{name:"Speak with Tilly",exact:true}).click();await send(page);await actionStarted(page);
  expect(sent).toBe("Pick up the brass bell.");expect(sent).not.toContain("Attack");await finishAction(page);
 });
+
+
+test("provider cooldown longer than a minute keeps the recording and prevents early manual retry", async ({page}) => {
+  await setup(page); let attempts=0;
+  await page.route("**/api/living-dungeon/transcribe",route=>{
+    attempts++;
+    return route.fulfill({status:429,json:{code:"rate_limited",retryAfterSeconds:120,message:"Voice input is busy. Retry this recording after a short pause, or type instead; your draft is safe."}});
+  });
+  await open(page); await send(page);
+  await expect(bubble(page).getByRole("alert")).toContainText("Voice input is busy");
+  const retry=bubble(page).getByRole("button",{name:"Retry sending",exact:true});
+  await expect(retry).toBeDisabled();
+  await expect(bubble(page).getByText(/^Retry in \d+s$/)).toHaveText(/Retry in 1[12]\ds/);
+  expect(attempts).toBe(1); expect((await metrics(page)).started).toBe(1);
+  expect(await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)).toBeNull();
+  expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("untouched-expedition");
+});

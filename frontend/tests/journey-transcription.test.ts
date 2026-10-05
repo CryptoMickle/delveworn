@@ -79,3 +79,76 @@ test("only a valid blank transcript returns the recoverable no_speech code", asy
     assert.equal(calls, 1);
   }
 });
+
+const privateProviderText = "private-provider-payload test-key SECRET_ACCOUNT";
+for (const example of [
+  { status:401, code:"invalid_api_key", param:null, expected:503, publicCode:"transcription_access", category:"access" },
+  { status:403, code:null, param:null, expected:503, publicCode:"transcription_access", category:"access" },
+  { status:404, code:"model_not_found", param:"model", expected:503, publicCode:"transcription_configuration", category:"configuration" },
+  { status:400, code:null, param:"model", expected:503, publicCode:"transcription_configuration", category:"configuration" },
+  { status:400, code:null, param:"response_format", expected:503, publicCode:"transcription_configuration", category:"configuration" },
+  { status:400, code:null, param:"file", expected:503, publicCode:"transcription_unavailable", category:"other" },
+  { status:400, code:"invalid_request_error", param:"file", expected:503, publicCode:"transcription_unavailable", category:"other" },
+  { status:400, code:"audio_decode_error", param:null, expected:422, publicCode:"invalid_recording", category:"audio" },
+  { status:400, code:"unsupported_format", param:"file", expected:422, publicCode:"invalid_recording", category:"audio" },
+  { status:400, code:"unsupported_format", param:null, expected:503, publicCode:"transcription_unavailable", category:"other" },
+  { status:422, code:"unsupported_format", param:"response_format", expected:503, publicCode:"transcription_configuration", category:"configuration" },
+  { status:400, code:"private-custom-error", param:"secret-field", expected:503, publicCode:"transcription_unavailable", category:"other" },
+  { status:429, code:"insufficient_quota", param:null, expected:503, publicCode:"transcription_capacity", category:"capacity" },
+  { status:429, code:"project_spend_limit_exceeded", param:null, expected:503, publicCode:"transcription_capacity", category:"capacity" },
+  { status:429, code:"rate_limit_exceeded", param:null, expected:429, publicCode:"rate_limited", category:"rate-limit" },
+  { status:503, code:"server_is_overloaded", param:null, expected:503, publicCode:"transcription_unavailable", category:"temporary" },
+  { status:500, code:"invalid_audio", param:"file", expected:503, publicCode:"transcription_unavailable", category:"temporary" },
+] as const) test(`upstream ${example.status}/${example.code ?? example.param ?? "unknown"} has safe actionable transcription recovery`,async()=>{
+  let calls=0;const diagnostics:unknown[]=[];
+  const response=await transcribe(request(),{env,authorize:allowed,diagnostic:value=>diagnostics.push(value),fetchImpl:async()=>{
+    calls++;return Response.json({error:{code:example.code,param:example.param,message:privateProviderText,type:privateProviderText},private:privateProviderText},{status:example.status,headers:{"Retry-After":"12.5","x-secret":privateProviderText}});
+  }});
+  assert.equal(response.status,example.expected);const result=await response.json();assert.equal(result.code,example.publicCode);assert.equal(calls,1);
+  assert.deepEqual(diagnostics,[{event:"transcription_provider_error",status:example.status,category:example.category,format:"wav",audioBytes:96,providerCode:example.code && !["private-custom-error","invalid_request_error"].includes(example.code)?example.code:"other",providerParameter:example.param && example.param!=="secret-field"?example.param:"other"}]);
+  assert.doesNotMatch(JSON.stringify({result,diagnostics,headers:[...response.headers]}),/private|test-key|SECRET_ACCOUNT|secret-field/);
+  if(example.expected===429){assert.equal(result.retryAfterSeconds,13);assert.equal(response.headers.get("Retry-After"),"13");}
+  else {assert.equal(result.retryAfterSeconds,undefined);assert.equal(response.headers.get("Retry-After"),null);}
+});
+
+test("provider retry delays are bounded, explicit and never cause automatic resending",async()=>{
+  for(const [header,seconds] of [["999999",3600],["0",0],["-1",60],["secret",60],["",60],[null,60]] as const){
+    let calls=0;
+    const response=await transcribe(request(),{env,authorize:allowed,diagnostic:()=>undefined,fetchImpl:async()=>{calls++;return Response.json({error:{code:"rate_limit_exceeded"}},{status:429,headers:header===null?{}:{"Retry-After":header}});}});
+    assert.equal(response.status,429);assert.equal((await response.json()).retryAfterSeconds,seconds);assert.equal(calls,1);
+  }
+});
+
+test("malformed and oversized provider errors close their streams and expose no untrusted body",async()=>{
+  for(const payload of [privateProviderText,privateProviderText.repeat(1000)]) {
+    let cancelled=false;const diagnostics:unknown[]=[];
+    const response=await transcribe(request(),{env,authorize:allowed,diagnostic:value=>diagnostics.push(value),fetchImpl:async()=>new Response(new ReadableStream<Uint8Array>({start(controller){controller.enqueue(new TextEncoder().encode(payload));if(payload.length<8000)controller.close();},cancel(){cancelled=true;}}),{status:401})});
+    const result=await response.json();assert.equal(response.status,503);assert.equal(result.code,"transcription_access");assert.doesNotMatch(JSON.stringify({result,diagnostics}),/private|test-key|SECRET_ACCOUNT/);
+    if(payload.length>8000)assert.equal(cancelled,true);
+  }
+});
+
+test("a stalled provider error is cancelled within the same deadline and cannot leak or resend",async()=>{
+  let cancelled=false,calls=0;const diagnostics:unknown[]=[];
+  const response=await transcribe(request(),{env,authorize:allowed,timeoutMs:20,diagnostic:value=>diagnostics.push(value),fetchImpl:async()=>{
+    calls++;return new Response(new ReadableStream<Uint8Array>({start(controller){controller.enqueue(new TextEncoder().encode('{"error":{"message":"SECRET'));},cancel(){cancelled=true;}}),{status:503});
+  }});
+  assert.equal(response.status,502);assert.equal(cancelled,true);assert.equal(calls,1);assert.doesNotMatch(await response.text(),/SECRET/);
+  assert.deepEqual(diagnostics,[{event:"transcription_provider_error",status:503,category:"timeout",format:"wav",audioBytes:96,providerCode:"other",providerParameter:"other"}]);
+});
+
+test("cancelling while reading a provider error closes it and rejects its late completion",async()=>{
+  const controller=new AbortController();let cancelled=false,started!:()=>void;const ready=new Promise<void>(resolve=>{started=resolve;});
+  const pending=transcribe(new Request(request(),{signal:controller.signal}),{env,authorize:allowed,diagnostic:()=>undefined,fetchImpl:async()=>new Response(new ReadableStream<Uint8Array>({start(stream){stream.enqueue(new TextEncoder().encode('{"error":'));started();},cancel(){cancelled=true;}}),{status:429})});
+  await ready;controller.abort();const response=await pending;assert.equal(response.status,502);assert.equal(cancelled,true);assert.match((await response.json()).message,/interrupted/);
+});
+
+test("default operational logging and a failing diagnostic hook never expose upstream content",async()=>{
+  const seen:unknown[]=[];const original=console.warn;console.warn=(...values)=>seen.push(values);
+  try {
+    const response=await transcribe(request(),{env,authorize:allowed,fetchImpl:async()=>Response.json({error:{code:"invalid_api_key",message:privateProviderText}},{status:401})});
+    assert.equal(response.status,503);assert.equal(seen.length,1);assert.doesNotMatch(JSON.stringify(seen),/private|test-key|SECRET_ACCOUNT/);assert.match(JSON.stringify(seen),/invalid_api_key/);
+  } finally { console.warn=original; }
+  const response=await transcribe(request(),{env,authorize:allowed,diagnostic:()=>{throw new Error(privateProviderText);},fetchImpl:async()=>Response.json({error:{code:"invalid_audio",param:"file",message:privateProviderText}},{status:400})});
+  assert.equal(response.status,422);assert.doesNotMatch(await response.text(),/private|SECRET_ACCOUNT/);
+});

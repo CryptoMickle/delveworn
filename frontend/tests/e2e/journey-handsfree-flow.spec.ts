@@ -415,3 +415,37 @@ test('unclear speech keeps listening and the next utterance needs no microphone 
   expect((await metrics(page)).microphoneStops).toBe(1);
   await preserved(page);
 });
+
+
+for (const failure of [
+  { code: 'transcription_access', status: 503, message: 'Voice input needs a service repair. Your draft is safe; type instead for now.', retry: true },
+  { code: 'invalid_recording', status: 422, message: 'This recording could not be decoded. Record a new short idea or type instead; your draft is safe.', retry: false },
+]) {
+  test(`transcription ${failure.code} is readable and never retries or changes the world automatically`, async ({page}, info) => {
+    let transcriptions = 0, plans = 0;
+    await page.route('**/api/living-dungeon/transcribe', route => {
+      transcriptions++;
+      return transcriptions === 1
+        ? route.fulfill({status:failure.status,json:failure})
+        : route.fulfill({json:{text:'Look at Gary'}});
+    });
+    await page.route('**/api/living-dungeon/journey', route => { plans++; return route.abort('blockedbyclient'); });
+    await install(page); const before = await saved(page);
+    await emit(page,400,.08); await emit(page,2400);
+    await expect(page.getByLabel('What matters now').getByRole('alert')).toHaveText(failure.message);
+    const retry = page.getByRole('button',{name:'Retry kept request',exact:true});
+    await expect(retry).toHaveCount(failure.retry ? 1 : 0);
+    expect((await metrics(page)).microphoneStarts).toBe(1);
+    expect((await metrics(page)).microphoneStops).toBe(1);
+    await emit(page,40_000); expect(transcriptions).toBe(1);
+    expect(plans).toBe(0); expect(await saved(page)).toBe(before);
+    await page.screenshot({path:info.outputPath(`transcription-${failure.code}.png`)});
+    if (failure.retry) {
+      await retry.click();
+      await expect(page.getByLabel('What matters now')).toContainText('Heard: “Look at Gary”');
+      expect(transcriptions).toBe(2);
+      expect((await metrics(page)).microphoneStarts).toBe(1);
+    }
+    expect(plans).toBe(0); expect(await saved(page)).toBe(before); await preserved(page);
+  });
+}

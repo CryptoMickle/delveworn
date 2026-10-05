@@ -39,7 +39,7 @@ export function useDictation(onText: (text: string) => void) {
       if (session.current !== s) return;
       if (!response.ok || typeof body.text !== "string" || !body.text.trim() || body.text.length > 1000) {
         retryable = response.status === 429 || response.status >= 500;
-        if (response.status === 429 && Number.isFinite(body.retryAfterSeconds)) setRetryIn(Math.max(0, Math.min(60, Math.ceil(body.retryAfterSeconds))));
+        if (response.status === 429 && Number.isFinite(body.retryAfterSeconds)) setRetryIn(Math.max(0, Math.min(3600, Math.ceil(body.retryAfterSeconds))));
         throw new Error(body.message || "No words were recognised. Try again or type instead.");
       }
       pending.current = null; setCanRetry(false); setRetryIn(0);
