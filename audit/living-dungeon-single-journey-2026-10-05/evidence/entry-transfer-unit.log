@@ -1,0 +1,31 @@
+✔ a new player has one canonical start, with no archive options (1.365083ms)
+✔ only the campaign slot determines Continue; even unreadable or empty progress is preserved (0.133667ms)
+✔ each historical slot stays explicit in the archive and never becomes the primary game (0.43175ms)
+✔ all saved versions remain available while campaign has the only primary Continue (0.148292ms)
+✔ loading and unavailable storage do not claim a new game or route to a historical mode (0.108625ms)
+✔ a later read failure keeps known saved progress visible without claiming absent slots (0.115417ms)
+✔ all eight supported journeys round-trip as exact strings, without reading unrelated browser values (3.935167ms)
+✔ unreadable original strings are exported verbatim but cannot be imported or replaced (0.305791ms)
+✔ completed endings carry their precise slot, run identity and turn (7250.667834ms)
+✔ preview is read-only and reports identical copies separately from empty and conflicting slots (0.288291ms)
+✔ one conflicting slot prevents every write, including unrelated empty slots in the bundle (0.212125ms)
+✔ a save added since preview is not overwritten when Restore is pressed (0.172875ms)
+✔ quota failure rolls back new additions while leaving existing and unrelated values untouched (0.275791ms)
+✔ a write that partially succeeds before throwing is included in rollback (0.176375ms)
+✔ rollback failures are explicit and never remove a changed value from another writer (0.278875ms)
+✔ a storage implementation that silently drops writes cannot claim restoration (0.333958ms)
+✔ bundle format rejects unknown keys, duplicate slots, extra fields and unexpected versions (0.322541ms)
+✔ valid saves cannot be placed into another journey slot or turn campaign into a historical opening (0.582167ms)
+✔ bounds reject oversized strings and excessive entries before applying anything (23.005ms)
+✔ an empty backup does not create a new game or alter any preference (0.170166ms)
+✔ every historical base version remains byte-identical through original and tutorial transfer (5.380791ms)
+✔ archived historical journals and continuation origins are never upgraded during transfer (8543.289375ms)
+✔ original save links to its archive route and keeps the original storage identity (0.137208ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16362.651667

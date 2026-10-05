@@ -30,6 +30,28 @@ async function home(page: Page) {
   await page.getByRole('button', { name: 'The Living Dungeon · Experimental', exact: true }).click();
 }
 
+async function artwork(page: Page) {
+  const loaded = await page.getByRole('main').evaluate(async root => {
+    const sources = new Set<string>();
+    const visibleImages = Array.from(root.querySelectorAll('img')).filter(image => image.getClientRects().length > 0 && getComputedStyle(image).visibility !== 'hidden');
+    visibleImages.forEach(image => sources.add(image.currentSrc || image.src));
+    root.querySelectorAll('svg image').forEach(image => { const href = image.getAttribute('href'); if (href) sources.add(href); });
+    const painting = root.querySelector('[data-room-painting]');
+    const background = painting ? getComputedStyle(painting).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1] : undefined;
+    if (background) sources.add(background);
+    const results = await Promise.all([...sources].filter(Boolean).map(async src => {
+      const image = new Image(); image.src = src;
+      try { await image.decode(); return { src, loaded: image.naturalWidth > 0 }; }
+      catch { return { src, loaded: false }; }
+    }));
+    await Promise.all(visibleImages.map(image => image.decode()));
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    return results;
+  });
+  expect(loaded.length).toBeGreaterThan(1);
+  expect(loaded.filter(image => !image.loaded), 'decode room background, sprites and visible portraits before keeping visual evidence').toEqual([]);
+}
+
 test('a fresh player enters the full campaign directly without choosing a version', async ({ page }, info) => {
   const requests = await setup(page);
   await home(page);
@@ -41,6 +63,7 @@ test('a fresh player enters the full campaign directly without choosing a versio
   await expect(page.getByLabel('Your arrival', { exact: true })).toBeVisible();
   expect(Object.values(await stored(page)).every(raw => raw === null)).toBe(true);
   expect(requests).toHaveLength(0);
+  await artwork(page);
   await page.screenshot({ path: info.outputPath('one-journey-fresh.png'), fullPage: false });
 });
 

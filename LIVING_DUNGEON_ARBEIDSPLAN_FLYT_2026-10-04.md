@@ -1,5 +1,19 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
+## Gjeldende beslutning 5. oktober: én hovedreise
+
+Brukeren ønsker **én bra journey**, ikke flere parallelle varianter. Den eksisterende elleveromskampanjen med Milo–Thud-tråden samles derfor som **The Living Dungeon** på `/living-dungeon`. `/living-dungeon/campaign` er en kompatibel aliasadresse med samme lagringsplass. Hjemmeside og installert inngang tilbyr ett spill; **Saved games** bevarer uttrykkelig tilgang til historiske plasser som faktisk finnes. Originalens fire-romsdata åpnes på `/living-dungeon/archive/original` med samme gamle nøkkel. Ingen lagringer konverteres, overskrives eller automatisk byttes mellom varianter.
+
+**Brukerbeslutningen overstyrer de historiske føringene nedenfor om separat kampanje, uendret standardreise og krav om menneskelig sammenligning før valg av standard.** Det er en produktbeslutning, ikke dokumentasjon på bedre menneskelig engasjement. Spillerens kreativitet, frivillige forgreninger og mulighet for en kort avslutning står fast. Videre forbedringer hører hjemme i denne ene reisen.
+
+**Lokal kontroll:** 23/23 enhets-/overføringsprøver og 73 unike nettlesertilfeller består. Første nettlesergruppe ga 50 bestått og én utdatert legacy-layoutforventning; den kanoniske forventningen og øvrige inngangsadaptere besto i en gruppe på 21, og originalarkivets skriving besto 2/2. Én unik mobilinstans av en desktopprøve er bevisst utelatt. Root har visuelt kontrollert fersk desktop/mobil, Saved games og stor tekst. Ingen nye betalte API-kall eller brukerlagringer er brukt; Marin og kvoter er uendret.
+
+**Publisert spillkode `75abc84`:** typekontroll, avgrenset lint og endelig produksjonsbygg består. Siste samlede lokale kontroll besto 53 tilfeller med én bevisst utelatt mobilinstans av en desktopprøve. Offentlig kontroll på delveworn.app besto de samme 53 tilfellene med samme avgrensning. Disse inngår i den lokale dekningen ovenfor og skal ikke summeres som nye unike prøver. Domenet er bekreftet READY/production til `delveworn-5e43ypbig-crypto-mickle.vercel.app`, `dpl_EZMDHGAkWQso4wfUbHBatuugzjmY`. [Ny rapport og varige kontrollbevis](audit/living-dungeon-single-journey-2026-10-05/RESULTAT.md).
+
+**Neste konkrete oppgave krever ekstern kontroll:** én-reiseinngangen er ferdig publisert og funksjonskontrollert. Gjennomfør eksisterende menneske-/utstyrsprøver på denne ene reisen og avklar tidligere API-prøveforbruk; fysisk iPhone, mikrofon, hørbar tale/lyd, VoiceOver og førstegangsspillere er fortsatt uutført. Eldre leveranser og kontrollbevis nedenfor beholdes som historikk og skal ikke utløse nye parallelle journeys.
+
+## Historikk før beslutningen om én hovedreise
+
 Dato: 4. oktober 2026, oppdatert 5. oktober. Status: de gjennomførbare kodeleveransene er publisert på delveworn.app fra spillkode `bb51e99` (lydpakken `f6695f2` med en siste visningsretting), etter desktoppakken `601375d`. Siste pakke gjennomfører romlyd, spillbar Watch Room-ankomst, Garys egen frigjøring av Milo og retting av sperret reise og Thud-beskrivelse. 72 offentlige nettlesertilfeller besto på lydpakken; 24 berørte offentlige tilfeller besto etter siste visningsretting. FL08, fysisk tale/lyd og den avgrensede virkelige modelloppfølgingen er fortsatt uutført.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**

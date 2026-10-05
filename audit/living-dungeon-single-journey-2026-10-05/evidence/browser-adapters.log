@@ -1,0 +1,32 @@
+
+Running 22 tests using 1 worker
+
+(node:79404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (1.9s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-choice-clarity.spec.ts:92:5 › desktop current opening shows the room sooner and presents its situation once (831ms)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-ending.spec.ts:11:68 › home opens the current game with new historical saves and preserves every slot (1.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-ending.spec.ts:11:68 › home opens the current game with earlier historical saves and preserves every slot (996ms)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-ending.spec.ts:11:68 › home opens the current game with expanded historical saves and preserves every slot (937ms)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-ending.spec.ts:11:68 › home opens the current game with both historical saves and preserves every slot (1.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-ending.spec.ts:23:5 › entry updates for another tab and preserves an unreadable current saved journey (978ms)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-ending.spec.ts:29:5 › blocked storage opens current recovery without silently starting over (908ms)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:17:5 › a preserved direct expanded address still starts and resumes without replacing earlier slots (2.5s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-expanded.spec.ts:24:5 › saved-game entry fits narrow screens, larger text and landscape (630ms)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-surface-return.spec.ts:8:5 › the longer-journey entry reopens a completed Echo ending without resetting it (12.2s)
+(node:79472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-campaign.spec.ts:85:5 › campaign entry and optional help spend nothing, while restart replaces only the campaign slot (2.1s)
+  -  13 [small-iphone-webkit] › tests/e2e/journey-choice-clarity.spec.ts:92:5 › desktop current opening shows the room sooner and presents its situation once
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-ending.spec.ts:11:68 › home opens the current game with new historical saves and preserves every slot (1.7s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-ending.spec.ts:11:68 › home opens the current game with earlier historical saves and preserves every slot (1.4s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-ending.spec.ts:11:68 › home opens the current game with expanded historical saves and preserves every slot (1.4s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-ending.spec.ts:11:68 › home opens the current game with both historical saves and preserves every slot (1.8s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-ending.spec.ts:23:5 › entry updates for another tab and preserves an unreadable current saved journey (1.3s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-ending.spec.ts:29:5 › blocked storage opens current recovery without silently starting over (1.3s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:17:5 › a preserved direct expanded address still starts and resumes without replacing earlier slots (3.3s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-expanded.spec.ts:24:5 › saved-game entry fits narrow screens, larger text and landscape (897ms)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-surface-return.spec.ts:8:5 › the longer-journey entry reopens a completed Echo ending without resetting it (14.7s)
+
+  1 skipped
+  21 passed (56.3s)
