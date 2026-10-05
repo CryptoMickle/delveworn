@@ -39,7 +39,9 @@ export function useActorMotion(beat: RoomBeat | null, key: string, paused: boole
     return()=>{cancelAnimationFrame(raf);animation.onfinish=null;animation.cancel();if(motion.current===animation)motion.current=null;};
   },[actor,route,key,figures]);
   useLayoutEffect(()=>{if(motion.current && motion.current.playState!=="finished") {motion.current.updatePlaybackRate(speed);if(paused)motion.current.pause();else motion.current.play();}},[paused,key,speed,actor,route]);
-  const moving=actor && !(step.key===key && step.done) && !paused ? actor : null;
+  // A paused route is still a walk. Keep its leg artwork mounted so pause
+  // freezes the existing pose instead of replacing it with a standing image.
+  const moving=actor && !(step.key===key && step.done) ? actor : null;
   const headingFor=(id:string,point:Point): Heading => {
     const previous=headings.current[id] ?? initial;
     if(id===actor && route) return step.key===key ? step.heading : towards(route[0],route[1],previous);

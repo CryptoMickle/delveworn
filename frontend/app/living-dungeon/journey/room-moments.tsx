@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { beatDuration, preparationGroup, type RoomBeat, type RoomTurn } from "./room-events";
 import type { World } from "./engine";
 import { LoosePropArt } from "./prop-art";
+import { InteractionArt } from "./interaction-art";
+import { useAnimationPhase } from "./use-animation-phase";
 import styles from "./journey.module.css";
 
 export function useRoomPlayback(moment: RoomTurn | null) {
@@ -29,17 +31,20 @@ export function useRoomPlayback(moment: RoomTurn | null) {
 }
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
 export function RoomMoment({ beat, world, speed = 1, paused = false, preparing = false }: { beat: RoomBeat; world: World; speed?: number; paused?: boolean; preparing?: boolean }) {
+  const art = useRef<HTMLDivElement>(null);
+  useAnimationPhase(art, speed, beatDuration(beat));
   const { point } = beat;
   const textPoint = { left: `${clamp(point.left, 43, 57)}%`, top: `${beat.kind === "speech" ? clamp(point.top - 55, 4, 22) : clamp(point.top + 7, 10, 70)}%` };
   const motion = { left: `${point.left}%`, top: `${point.top - 5}%`, "--from-left": `${beat.from?.left ?? point.left}%`, "--from-top": `${(beat.from?.top ?? point.top) - 5}%` } as CSSProperties;
   const animation = { "--item-duration": `${Math.min(1100, beatDuration(beat) - 50) / speed}ms`, "--item-play-state": paused ? "paused" : "running" } as CSSProperties;
-  return <div style={animation} className={styles.roomMoment} aria-label="Room action" role="status" aria-live="polite" data-room-event={beat.kind}>
+  return <div ref={art} style={animation} className={styles.roomMoment} aria-label="Room action" role="status" aria-live="polite" data-room-event={beat.kind}>
+    <InteractionArt beat={beat} world={world} />
     {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{characterName({id:beat.target,name:beat.name})}</b><q>{beat.text}</q></div>
       : <>
-        {beat.item && ["transfer", "craft", "throw"].includes(beat.kind) && <div className={styles.momentItem} data-projectile={beat.kind === "throw" || undefined} style={motion}><LoosePropArt thing={beat.kind === "throw" ? {...beat.item,position:undefined} : beat.item} world={world} /></div>}
-        {!(["approach", "interrupted"].includes(beat.kind)) && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
+        {!beat.interaction && beat.item && ["transfer", "craft", "throw"].includes(beat.kind) && <div className={styles.momentItem} data-projectile={beat.kind === "throw" || undefined} style={motion}><LoosePropArt thing={beat.kind === "throw" ? {...beat.item,position:undefined} : beat.item} world={world} /></div>}
+        {!beat.interaction && !(["approach", "interrupted"].includes(beat.kind)) && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
         <div className={styles.momentLabel} data-moving={beat.kind === "approach" || undefined} data-interrupted={beat.kind === "interrupted" || undefined} style={beat.kind === "interrupted" ? {left:"50%",top:"34%"} : textPoint}>{beat.kind === "interrupted" && <b>Plan stopped</b>}{preparing && <b>Preparing materials · </b>}<span>{beat.text}</span></div>
-        {beat.kind === "wet" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m50 60-25-20m25 20 28-28m-28 28 7-41m-7 41-30 2m30-2 29 9" fill="none" stroke="#bbdce3" strokeWidth="4" strokeLinecap="round" /></svg>}
+        {!beat.interaction && beat.kind === "wet" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m50 60-25-20m25 20 28-28m-28 28 7-41m-7 41-30 2m30-2 29 9" fill="none" stroke="#bbdce3" strokeWidth="4" strokeLinecap="round" /></svg>}
         {beat.kind === "damage" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m20 75 60-60M35 88 58 32" fill="none" stroke="#f0b392" strokeWidth="5" /></svg>}
       </>}
   </div>;

@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:96355) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:292:5 › Gary drops the gifted sword when bound; one falling sword replaces the floor prop until playback ends (6.0s)
+(node:96447) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:292:5 › Gary drops the gifted sword when bound; one falling sword replaces the floor prop until playback ends (7.3s)
+
+  2 passed (15.8s)

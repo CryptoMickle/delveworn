@@ -1,5 +1,15 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
+## Ny samhandlingspakke 5. oktober: personer og ting i bevegelse
+
+Brukerens nye bestilling er mer animasjon, særlig ved samhandling og gjenstandsbruk. Dette videreutvikler den ene hovedreisen. Den nye presentasjonen følger bekreftede handlinger: taler og lytter vender seg mot hverandre, giver og mottaker har forskjellige bevegelser, og faktiske malte gjenstander følger hender og arbeidssted. Garys nøkkelbruk, vann fra kannen, stoff som dekker en flamme, Milos støtte og spillerens reparasjon vises hver for seg. Reparasjonen kommer før den ferdige porten åpner.
+
+Avspillingen bevarer gangstilling og gjenstandsposisjon ved Pause og fartsbytte. Replay gjentar visningen; det utfører ikke handlingen igjen. Redusert bevegelse beholder statiske signaler og faktiske utfall. Oppplukking går til riktig hånd; å ta uten tillatelse skal ikke fremstilles som en frivillig gave.
+
+**Status:** implementert og lokalt kontrollert; produksjonsbygg består, publisering og offentlig etterkontroll pågår. 221/221 relevante enhetsprøver og 72 unike lokale nettlesertilfeller er dekket, med 18/18 siste samhandlingsprøver etter landingsrettingen. Spillregler, lagringsformater, modeller, Marin og kvoter er uendret. Ingen betalende API-prøver eller brukerlagringer brukes. [Leveranserapport og kontrollbevis](audit/living-dungeon-interaction-animation-2026-10-05/RESULTAT.md).
+
+**Neste avgrensede steg:** fullfør etterkontrollen av denne pakken; deretter gjelder eksisterende menneske-/utstyrsprøver. Fysisk iPhone, mikrofon, hørbar lyd, VoiceOver og førstegangsspillere er fortsatt uutført. Animasjonene er kroppsstillinger og bevegelse av eksisterende rekvisitter, ikke en komplett ny hånd-/armrigg for alle figurer. Ingen ny parallell journey er opprettet.
+
 ## Gjeldende beslutning 5. oktober: én hovedreise
 
 Brukeren ønsker **én bra journey**, ikke flere parallelle varianter. Den eksisterende elleveromskampanjen med Milo–Thud-tråden samles derfor som **The Living Dungeon** på `/living-dungeon`. `/living-dungeon/campaign` er en kompatibel aliasadresse med samme lagringsplass. Hjemmeside og installert inngang tilbyr ett spill; **Saved games** bevarer uttrykkelig tilgang til historiske plasser som faktisk finnes. Originalens fire-romsdata åpnes på `/living-dungeon/archive/original` med samme gamle nøkkel. Ingen lagringer konverteres, overskrives eller automatisk byttes mellom varianter.

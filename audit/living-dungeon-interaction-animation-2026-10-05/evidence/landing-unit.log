@@ -1,0 +1,15 @@
+✔ Kevin hands the hammer from his body to the actual receiver, rather than from one floor icon to another (51.956917ms)
+✔ Gary unlocking Milo with his retained key poses Gary and the captive, without posing the distant player (54.886625ms)
+✔ consuming a carried item stays at the player’s hand and face after that item disappears from the world (3.443375ms)
+✔ Milo keeps working through the confirmed joint repair rather than falling back to his idle animation (327.682958ms)
+✔ collecting the actual loose bell reaches the receiving hand while its snapshot retains the table source (46.282459ms)
+✔ confirmed theft reaches from Gary without posing a willing gift, while a bold negotiated gift still has offering and receiving roles (229.985292ms)
+✔ a bound sword holder drops the actual sword without offering it, while voluntary placement remains deliberate (132.133875ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1307.138292

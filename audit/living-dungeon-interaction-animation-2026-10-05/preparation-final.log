@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:94267) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:71:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay (12.0s)
+(node:94350) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:71:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay (16.4s)
+
+  2 passed (58.7s)

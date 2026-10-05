@@ -1,0 +1,147 @@
+
+Running 68 tests using 1 worker
+
+(node:91552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-arrival-gary-release.spec.ts:54:5 › a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available (2.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-arrival-gary-release.spec.ts:77:5 › Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key (2.7s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:109:5 › Gary uses his key to unlock Milo; only Gary reaches, pause freezes acting, and replay never repeats the action (4.1s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:145:5 › Kevin offers the actual hammer to the player at handover and ownership changes once (7.3s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:159:5 › the player pours real jug water onto cloth then applies that same wet cloth to the flame (5.8s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:180:5 › Milo steadies the actual ramp part while the player repairs using the kept hammer (8.7s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:199:5 › crafting shows the selected real ingredients and the one made object without replay consuming them twice (4.8s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:213:5 › reduced motion retains the tool and final outcome without animated action poses or effects (2.5s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:224:5 › a conversation names the actual speaker and listener, faces them toward each other, and replay only presents the reply (3.6s)
+{"project":"desktop-chromium","before":{"left":35.29842233009708,"top":73.022664468073,"animations":[{"state":"paused","time":394.29419358610403,"duration":788.5883871722081}]},"immediate":{"left":35.29842233009708,"top":73.022664468073,"animations":[{"state":"paused","time":394.29419358610403,"duration":788.5883871722081}]},"later":{"left":35.29842233009708,"top":73.022664468073,"animations":[{"state":"paused","time":394.29419358610403,"duration":788.5883871722081}]},"poseBefore":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.0319065, -0.0319065, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.0717402, 0.0717402, 0.997423, -2.34696, 1.81581)"}],"animations":[{"state":"paused","time":179.20000000000002,"duration":560},{"state":"paused","time":179.20000000000002,"duration":560}]},"poseImmediate":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.0319065, -0.0319065, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.0717402, 0.0717402, 0.997423, -2.34696, 1.81581)"}],"animations":[{"state":"paused","time":89.60000000000001,"duration":280},{"state":"paused","time":89.60000000000001,"duration":280}]},"poseLater":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.0319065, -0.0319065, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.0717402, 0.0717402, 0.997423, -2.34696, 1.81581)"}],"animations":[{"state":"paused","time":89.60000000000001,"duration":280},{"state":"paused","time":89.60000000000001,"duration":280}]},"uiStillPaused":true,"movedWhilePaused":false,"saveUnchanged":true}
+  ✓  10 [desktop-chromium] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › pause and speed changes preserve the walking pose, leg phase and actor route (3.0s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 1 measures actual browser playback without paid calls (14.6s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 2 measures actual browser playback without paid calls (15.5s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 3 measures actual browser playback without paid calls (16.5s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 4 measures actual browser playback without paid calls (13.2s)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 5 measures actual browser playback without paid calls (13.8s)
+  ✓  16 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 6 measures actual browser playback without paid calls (10.2s)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › short conversation measures actual browser playback without paid calls (9.6s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › item handover measures actual browser playback without paid calls (10.6s)
+  ✓  19 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › failed attempt measures actual browser playback without paid calls (4.0s)
+  ✓  20 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › report delivery measures actual browser playback without paid calls (7.7s)
+  ✓  21 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › room transition measures actual browser playback without paid calls (6.3s)
+  ✘  22 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:71:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay (6.7s)
+(node:92140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  23 [desktop-chromium] › tests/e2e/journey-room-interruption.spec.ts:31:5 › a blocked later step appears in the room, survives Done, and clears after a corrected plan (5.7s)
+  ✓  24 [desktop-chromium] › tests/e2e/journey-room-interruption.spec.ts:52:92 › failed lure playback explains that the lure stays in your satchel (6.5s)
+  ✓  25 [desktop-chromium] › tests/e2e/journey-room-interruption.spec.ts:52:92 › failed lure playback explains that the lure stays where you placed it (5.5s)
+  ✓  26 [desktop-chromium] › tests/e2e/journey-room-interruption.spec.ts:64:75 › stopped-plan explanation is unclipped at 320×568 with larger text (2.2s)
+  ✓  27 [desktop-chromium] › tests/e2e/journey-room-interruption.spec.ts:64:75 › stopped-plan explanation is unclipped at 740×360 with larger text (2.4s)
+  ✓  28 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:136:5 › world audio waits for interaction, exposes independent levels, and mute survives reload without touching saves (2.4s)
+  ✓  29 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:157:5 › a bell sounds with its confirmed visible beat; pause, Next and Done cannot leak queued or duplicate cues (5.0s)
+  ✓  30 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:187:5 › a clarification never plays a success cue or changes the world (1.4s)
+  ✓  31 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:196:5 › unlock and gate effects follow their own beats, explicit Replay repeats them, and reload plays no saved history (10.0s)
+  ✓  32 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:218:5 › free-walk steps follow actual movement, redirect and Escape stop the previous route, and reduced motion does not invent a walk (2.0s)
+  ✓  33 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:233:5 › extinguishing a real torch changes its ambience at the displayed state and mute stops every loop (6.1s)
+  ✓  34 [desktop-chromium] › tests/e2e/journey-world-sound.spec.ts:252:5 › losing focus stops native sound and resuming cannot replay footsteps queued before the blur (2.3s)
+(node:92268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  35 [small-iphone-webkit] › tests/e2e/journey-arrival-gary-release.spec.ts:54:5 › a fresh campaign opens with Milo and Gary in the room, preserves all saves, and leaves How to play available (3.6s)
+  ✓  36 [small-iphone-webkit] › tests/e2e/journey-arrival-gary-release.spec.ts:77:5 › Gary walks to Milo and unlocks the actual chain while the player stays put and Gary keeps the key (4.0s)
+  ✓  37 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:109:5 › Gary uses his key to unlock Milo; only Gary reaches, pause freezes acting, and replay never repeats the action (4.9s)
+  ✓  38 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:145:5 › Kevin offers the actual hammer to the player at handover and ownership changes once (8.1s)
+  ✓  39 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:159:5 › the player pours real jug water onto cloth then applies that same wet cloth to the flame (6.0s)
+  ✓  40 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:180:5 › Milo steadies the actual ramp part while the player repairs using the kept hammer (7.0s)
+  ✓  41 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:199:5 › crafting shows the selected real ingredients and the one made object without replay consuming them twice (4.2s)
+  ✓  42 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:213:5 › reduced motion retains the tool and final outcome without animated action poses or effects (2.9s)
+  ✓  43 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:224:5 › a conversation names the actual speaker and listener, faces them toward each other, and replay only presents the reply (4.0s)
+{"project":"small-iphone-webkit","before":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"immediate":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"later":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"poseBefore":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":179.2,"duration":560},{"state":"paused","time":179.2,"duration":560}]},"poseImmediate":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":89.6,"duration":280},{"state":"paused","time":89.6,"duration":280}]},"poseLater":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":89.6,"duration":280},{"state":"paused","time":89.6,"duration":280}]},"uiStillPaused":true,"movedWhilePaused":false,"saveUnchanged":true}
+  ✓  44 [small-iphone-webkit] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › pause and speed changes preserve the walking pose, leg phase and actor route (3.4s)
+  ✓  45 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 1 measures actual browser playback without paid calls (15.9s)
+  ✓  46 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 2 measures actual browser playback without paid calls (17.3s)
+  ✓  47 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 3 measures actual browser playback without paid calls (21.2s)
+  ✓  48 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 4 measures actual browser playback without paid calls (15.6s)
+  ✓  49 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 5 measures actual browser playback without paid calls (16.2s)
+  ✓  50 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 6 measures actual browser playback without paid calls (14.8s)
+  ✓  51 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › short conversation measures actual browser playback without paid calls (11.2s)
+  ✓  52 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › item handover measures actual browser playback without paid calls (11.2s)
+  ✓  53 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › failed attempt measures actual browser playback without paid calls (4.0s)
+  ✓  54 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › report delivery measures actual browser playback without paid calls (10.6s)
+  ✓  55 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › room transition measures actual browser playback without paid calls (8.3s)
+  ✘  56 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:71:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay (10.7s)
+(node:93163) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  57 [small-iphone-webkit] › tests/e2e/journey-room-interruption.spec.ts:31:5 › a blocked later step appears in the room, survives Done, and clears after a corrected plan (7.5s)
+  ✓  58 [small-iphone-webkit] › tests/e2e/journey-room-interruption.spec.ts:52:92 › failed lure playback explains that the lure stays in your satchel (7.8s)
+  ✓  59 [small-iphone-webkit] › tests/e2e/journey-room-interruption.spec.ts:52:92 › failed lure playback explains that the lure stays where you placed it (8.1s)
+  ✓  60 [small-iphone-webkit] › tests/e2e/journey-room-interruption.spec.ts:64:75 › stopped-plan explanation is unclipped at 320×568 with larger text (3.8s)
+  ✓  61 [small-iphone-webkit] › tests/e2e/journey-room-interruption.spec.ts:64:75 › stopped-plan explanation is unclipped at 740×360 with larger text (4.4s)
+  ✓  62 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:136:5 › world audio waits for interaction, exposes independent levels, and mute survives reload without touching saves (3.2s)
+  ✓  63 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:157:5 › a bell sounds with its confirmed visible beat; pause, Next and Done cannot leak queued or duplicate cues (6.1s)
+  ✓  64 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:187:5 › a clarification never plays a success cue or changes the world (3.1s)
+  ✓  65 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:196:5 › unlock and gate effects follow their own beats, explicit Replay repeats them, and reload plays no saved history (10.5s)
+  ✓  66 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:218:5 › free-walk steps follow actual movement, redirect and Escape stop the previous route, and reduced motion does not invent a walk (3.5s)
+  ✓  67 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:233:5 › extinguishing a real torch changes its ambience at the displayed state and mute stops every loop (6.4s)
+  ✓  68 [small-iphone-webkit] › tests/e2e/journey-world-sound.spec.ts:252:5 › losing focus stops native sound and resuming cannot replay footsteps queued before the blur (2.9s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:71:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "paused"
+    Received: "running"
+
+      82 |  for(let i=0;i<12&&await action.getAttribute('data-room-event')!=='transfer';i++)await controls.getByRole('button',{name:'Next',exact:true}).click();
+      83 |  await expect(action).toContainText('Preparing materials');
+    > 84 |  const item=action.locator('div').first();expect(await item.evaluate(el=>getComputedStyle(el).animationPlayState)).toBe('paused');
+         |                                                                                                                    ^
+      85 |  await controls.getByRole('button',{name:'Playback speed',exact:true}).click();
+      86 |  await expect(controls.getByRole('button',{name:'Playback speed',exact:true})).toHaveText('2×');
+      87 |  expect(await item.evaluate(el=>parseFloat(getComputedStyle(el).animationDuration))).toBeLessThanOrEqual(.25);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-playback-timing.spec.ts:84:116
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-interaction-animation-2026-10-05/final-local/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-interaction-animation-2026-10-05/final-local/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-interaction-animation-2026-10-05/final-local/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-interaction-animation-2026-10-05/final-local/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:71:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "paused"
+    Received: "running"
+
+      82 |  for(let i=0;i<12&&await action.getAttribute('data-room-event')!=='transfer';i++)await controls.getByRole('button',{name:'Next',exact:true}).click();
+      83 |  await expect(action).toContainText('Preparing materials');
+    > 84 |  const item=action.locator('div').first();expect(await item.evaluate(el=>getComputedStyle(el).animationPlayState)).toBe('paused');
+         |                                                                                                                    ^
+      85 |  await controls.getByRole('button',{name:'Playback speed',exact:true}).click();
+      86 |  await expect(controls.getByRole('button',{name:'Playback speed',exact:true})).toHaveText('2×');
+      87 |  expect(await item.evaluate(el=>parseFloat(getComputedStyle(el).animationDuration))).toBeLessThanOrEqual(.25);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-playback-timing.spec.ts:84:116
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-interaction-animation-2026-10-05/final-local/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-interaction-animation-2026-10-05/final-local/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-interaction-animation-2026-10-05/final-local/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-interaction-animation-2026-10-05/final-local/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:71:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay
+    [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:71:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay
+  66 passed (8.7m)

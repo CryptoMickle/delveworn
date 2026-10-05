@@ -1,6 +1,7 @@
 import { isSwordCustodyEffect, isSwordEscortEffect, swordCustodyItem } from "./sword-custody";
 import { travelsAlone } from "./milo-wait";
 import { isConstruction, isForging } from "./construction";
+import { collaborationPoint } from "./milo-collaboration";
 import { currentRules, characterCapabilities } from "./world-rules";
 import { contactRules, type ContactMotion } from "./physical-contact";
 import { materialRules } from "./material-reach";
@@ -10,7 +11,7 @@ import { here, type Resolution, type ActorPositions, type Proposal, type Thing, 
 import { vitality } from "./combat";
 import { floorDistance, validPoint, walkRoute } from "./navigation";
 import { roomLayout, shortName, BENCH_POSITION, type Point } from "./scene-layout";
-import { roomTurn, type RoomBeat, type RoomTurn } from "./room-events";
+import { roomTurn, type RoomBeat, type RoomTurn, type RoomInteraction } from "./room-events";
 import { roomConnections } from "./side-trip";
 import { roomDefinition } from "./rooms";
 import { spacingRules, crowdingAt, chooseApproach } from "./approach-spacing";
@@ -46,6 +47,22 @@ export function approachRoute(world: World, actor: string, focus: Point, distanc
 
 import {isGateToll} from './gate-toll';
 
+/** Receipt coordinates belong to the staged contact frame, after its checked
+ * walks, rather than the start-of-turn positions in the world diff. */
+function interactionAt(beat: RoomBeat, frame: World): RoomBeat {
+  if (!beat.interaction) return beat;
+  const interaction = copy(beat.interaction), layout = roomLayout(frame);
+  const present = (id: string) => here(frame).some(t => t.id === id);
+  interaction.from = interaction.kind === "handover" || interaction.kind === "place" ? copy(beat.from ?? layout.pointFor(interaction.actor)) : layout.pointFor(interaction.actor);
+  interaction.to = interaction.to ?? (interaction.kind === "conversation" || interaction.kind === "contact" ? layout.pointFor(interaction.partner ?? interaction.target)
+    : present(interaction.target) ? layout.pointFor(interaction.target) : copy(beat.point));
+  return {...beat,interaction};
+}
+const transferInteraction = (actor: string, item: Thing, recipient?: string): RoomInteraction => ({
+  kind:recipient ? "handover" : "place",actor,target:item.id,materials:[copy(item)],
+  ...(recipient && recipient !== actor ? {partner:recipient} : {}),gesture:recipient === actor ? "pickup" : recipient ? "give" : "place",
+});
+
 export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolution): RoomTurn {
   const staged = stageResolvedTurn(before, proposal, outcome);
   // Authored reactions are committed once after the complete request. Sequence
@@ -56,7 +73,7 @@ export function stageRoomTurn(before: World, proposal: Proposal, outcome: Resolu
       if (!event.speaker || before.campaign.events.some(old => old.id === event.id) || !outcome.changes.includes(event.text)) continue;
       const person = here(frame).find(t => t.id === event.speaker);
       if (!person || !characterCapabilities(frame, person.id).canSpeak) continue;
-      staged.beats.push({ kind: 'speech', target: person.id, name: shortName(person), text: event.text, point: roomLayout(frame).pointFor(person.id), frame: copy(frame) });
+      staged.beats.push(interactionAt({ kind: 'speech', target: person.id, name: shortName(person), text: event.text, point: roomLayout(frame).pointFor(person.id), frame: copy(frame), interaction:{kind:'conversation',actor:person.id,target:'player',partner:'player',gesture:'talk'} },frame));
     }
   }
   if (outcome.success) return staged;
@@ -102,7 +119,13 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
   }
   if(outcome.helperBefore) {
     const primary = stageResolvedTurn(before, proposal, {...outcome, world:outcome.helperBefore, helperBefore:undefined, helperBeats:undefined});
-    const helperBeats = (outcome.helperBeats ?? []).map(beat => ({...beat, frame:beat.frame ? {...beat.frame, actors:{...primary.positions, milo:roomLayout(beat.frame).pointFor("milo")}} : undefined}));
+    const helperBeats = (outcome.helperBeats ?? []).map(beat => {
+      const frame = beat.frame ? {...beat.frame, actors:{...primary.positions, milo:roomLayout(beat.frame).pointFor("milo")}} : outcome.world;
+      const old = here(outcome.helperBefore!).find(t=>t.id === beat.target), item = beat.item;
+      const giver = old && here(outcome.helperBefore!).find(t=>t.id === old.place && t.kind === "person");
+      const interaction = item && beat.kind === "transfer" ? transferInteraction(item.place === "player" ? "milo" : giver?.id ?? "milo",item,item.place === "player" ? "player" : "milo") : undefined;
+      return interactionAt({...beat,frame,...(interaction ? {interaction} : {})},frame);
+    });
     return {...primary, beats:[...primary.beats,...helperBeats], positions:{...primary.positions, milo:roomLayout(outcome.world).pointFor("milo")}};
   }
   if(outcome.reportBefore) {
@@ -118,7 +141,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
   const face: Record<string,Point> = {};
   const find = (id: string) => here(frame).find(t => t.id === id);
   const point = (id: string) => roomLayout(frame).pointFor(id);
-  const emit = (beat: RoomBeat) => beats.push({...beat, frame:copy(frame),face:copy(face)});
+  const emit = (beat: RoomBeat) => {
+    const repair = beat.interaction?.kind === "repair" && beat.interaction.partner === "milo" ? proposal.effects.find(e=>e.kind === "assist-repair" && e.target === beat.interaction!.target) : undefined;
+    beats.push(interactionAt({...beat, frame:copy(frame),face:copy(face),...(repair ? {interaction:{...beat.interaction!,to:collaborationPoint(frame,repair)}} : {})},frame));
+  };
   const move = (actor: string, route: Point[] | null, text: string) => {
     if (!route?.length) return;
     const t=find(actor); if(!t || (currentRules(frame) ? !characterCapabilities(frame,actor).canMove : t.tags.includes("bound") || vitality(frame,actor).health===0)) return;
@@ -149,16 +175,16 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
   for (const step of outcome.preparations ?? []) {
     if (step.kind === "approach") checkedMoves([step.motion]);
     else {
-      const item = find(step.item.id);
+      const item = find(step.item.id), giver = find(step.item.place);
       if (item) { if(proposal.effects.some(e=>e.kind === "throw" && e.materials[0] === item.id)) Object.assign(item,copy(step.item)); item.place = "player"; item.room = "party"; delete item.position; }
-      emit({ kind: "transfer", target: step.item.id, name: step.item.name, text: `${step.item.name} collected for this attempt.`, preparation: true, item: copy(item), from: step.from, point: step.point });
+      emit({ kind: "transfer", target: step.item.id, name: step.item.name, text: `${step.item.name} collected for this attempt.`, preparation: true, item: copy(item), from: step.from, point: step.point, interaction: transferInteraction(giver?.kind === "person" ? giver.id : "player", step.item, "player") });
     }
   }
   if (!before.miloHome && after.miloHome) {
     const dropped = here(after).filter(t => t.kind === "object" && here(before).some(old => old.id === t.id && old.place === "milo"));
     for (const item of dropped) {
       Object.assign(find(item.id)!, copy(item));
-      emit({kind:"transfer",target:item.id,name:item.name,text:`Milo sets down ${item.name} before leaving.`,item:copy(item),from:point("milo"),point:roomLayout(frame).pointFor(item.id)});
+      emit({kind:"transfer",target:item.id,name:item.name,text:`Milo sets down ${item.name} before leaving.`,item:copy(item),from:point("milo"),point:roomLayout(frame).pointFor(item.id),interaction:transferInteraction("milo",item)});
     }
     checkedMoves(outcome.approaches);
     frame = copy(after); frame.actors = positions(after);
@@ -170,7 +196,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     const dropped=here(after).filter(t=>t.kind === "object" && here(before).some(old=>old.id===t.id&&old.place==="thud") && t.place !== "thud");
     for(const item of dropped) {
       Object.assign(find(item.id)!,copy(item));
-      emit({kind:"transfer",target:item.id,name:item.name,text:`Thud sets down ${item.name} before leaving.`,item:copy(item),from:point("thud"),point:roomLayout(frame).pointFor(item.id)});
+      emit({kind:"transfer",target:item.id,name:item.name,text:`Thud sets down ${item.name} before leaving.`,item:copy(item),from:point("thud"),point:roomLayout(frame).pointFor(item.id),interaction:transferInteraction("thud",item)});
     }
     if(frame.living && after.living)frame.living.links=copy(after.living.links);
     const leaving=find("thud"),departed=after.things.find(t=>t.id === "thud");
@@ -184,7 +210,8 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
   if (contactRules(before)) checkedMoves(outcome.approaches);
   if (outcome.support) {
     frame=copy(outcome.support.frame!); frame.turn=after.turn; frame.alert=after.alert; frame.actors=positions(outcome.support.frame!);
-    emit({...outcome.support,frame:undefined});
+    const repair = proposal.effects.find(e => e.kind === "assist-repair");
+    emit({...outcome.support,frame:undefined,...(outcome.success && repair ? {interaction:{kind:"tool" as const,actor:"milo",target:repair.target,partner:"player",gesture:"steady",to:collaborationPoint(frame,repair),materials:repair.materials.slice(0,1).map(id=>copy(find(id)!))}} : {})});
   }
   const toll=before.opening?proposal.effects.find(isGateToll):undefined;
   if (toll && outcome.success) {
@@ -192,8 +219,8 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     const from=point("player");
     frame=copy(after); frame.actors=positions(after);
     const gate=find(toll.materials[1])!, item=find(toll.materials[0])!, person=find(toll.target)!;
-    emit({kind:"open",target:gate.id,name:gate.name,text:`${person.name} opened ${gate.name}.`,point:point(gate.id)});
-    emit({kind:"transfer",target:item.id,name:item.name,text:`You pay ${item.name} to ${person.name} for opening ${gate.name}. ${person.name} now owns it.`,item:copy(item),from,point:point(person.id)});
+    emit({kind:"open",target:gate.id,name:gate.name,text:`${person.name} opened ${gate.name}.`,point:point(gate.id),interaction:{kind:"gate",actor:person.id,target:gate.id,gesture:"open"}});
+    emit({kind:"transfer",target:item.id,name:item.name,text:`You pay ${item.name} to ${person.name} for opening ${gate.name}. ${person.name} now owns it.`,item:copy(item),from,point:point(person.id),interaction:transferInteraction("player",item,person.id)});
     for (const beat of raw.beats.filter(b=>!(b.kind==="open"&&b.target===gate.id||b.kind==="transfer"&&b.target===item.id||b.kind==="notice"&&b.target===person.id&&b.text==="The agreement changed."))) emit(beat);
     return {...raw,beats,positions:frame.actors};
   }
@@ -206,14 +233,14 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     const holder = after.swordCustody!.holder;
     const at = holder === "floor" ? after.swordCustody!.position! : point(holder);
     if (sword.name.startsWith("pledge") && !before.things.find(t=>t.id==="echo-door")!.tags.includes("open"))
-      emit({kind:"open",target:"echo-door",name:find("echo-door")!.name,text:`${find("echo")!.name} opens the gate under your sword pledge.`,point:point("echo-door")});
+      emit({kind:"open",target:"echo-door",name:find("echo-door")!.name,text:`${find("echo")!.name} opens the gate under your sword pledge.`,point:point("echo-door"),interaction:{kind:"gate",actor:"echo",target:"echo-door",gesture:"open"}});
     const transferText=sword.name==='pledge-thud' ? 'Chairman holds your sword until you return with Thud.'
       : sword.name==='pledge' ? 'Chairman holds your sword. It still belongs to you.'
       : sword.name==='reclaim' ? 'Chairman returns your sword. You can use it again.'
       : sword.name==='give' ? 'You give away your sword. It now belongs to its holder.'
       : sword.name==='drop' ? 'Your sword is on the floor. Pick it up to use it.'
       : 'You pick up your sword. It is yours to use again.';
-    emit({kind:"transfer",target:item.id,name:item.name,text:transferText,item,from,point:at});
+    emit({kind:"transfer",target:item.id,name:item.name,text:transferText,item,from,point:at,interaction:transferInteraction(oldHolder === "floor" ? holder : oldHolder,item,holder === "floor" ? undefined : holder)});
     for (const beat of raw.beats.filter(b=>!(b.kind==="open"&&b.target==="echo-door"))) emit(beat);
     return {...raw,beats,positions:frame.actors};
   }
@@ -263,6 +290,12 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     }
   };
   const ordered=[...raw.beats];
+  // Repair the surface first; an opening caused by that repair follows the
+  // fitted part, rather than announcing a usable route before any work.
+  for (const repair of ordered.filter(beat=>beat.interaction?.kind === "repair")) {
+    const opening = ordered.findIndex(beat=>beat.kind === "open" && beat.target === repair.target), completion = ordered.indexOf(repair);
+    if(opening >= 0 && completion > opening) { ordered.splice(completion,1);ordered.splice(opening,0,repair); }
+  }
   if(before.helper?.kind === "hold" && ["working","blocked"].includes(before.helper.status) && after.helper?.status === "cancelled") {
     const release=ordered.findIndex(b=>b.kind === "notice" && b.target === "milo" && b.text === after.helper!.message);
     // Show the released grip before a move, reused support or guard closure.
@@ -302,7 +335,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
         if(!holder) {
           approach(carrier,old.id,"object");const pickup=point(old.id);
           old.place="player";old.room="party";
-          emit({kind:"transfer",target:old.id,name:old.name,text:`${old.name} picked up.`,preparation:true,item:copy(old),from:pickup,point:point(carrier)});
+          emit({kind:"transfer",target:old.id,name:old.name,text:`${old.name} picked up.`,preparation:true,item:copy(old),from:pickup,point:point(carrier),interaction:transferInteraction(carrier,old,carrier)});
         }
         approach(carrier,destinationLayout.pointFor(next.id),"object");beat.from=point(carrier);
       }
@@ -368,7 +401,7 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
         const recipient=find(next.place);
         approach("player",recipient?.kind==="person" ? recipient.id : destinationLayout.pointFor(next.id),recipient?.kind==="person" ? "contact" : "object");
         const from=point("player");made.place=next.place;made.room=next.room;
-        emit({kind:"transfer",target:made.id,name:made.name,text:beat.text,item:copy(made),from,point:point(made.id)});
+        emit({kind:"transfer",target:made.id,name:made.name,text:beat.text,item:copy(made),from,point:point(made.id),interaction:transferInteraction("player",made,recipient?.kind === "person" ? recipient.id : undefined)});
       }
       continue;
     }
@@ -382,14 +415,14 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       emit({kind:'fire',target:'echo',name:'Echo',text:'The burning hit catches Echo alight. The impact injury remains.',point:point('echo')});
       frame.combat=copy(q.after.combat);frame.echoReserve=copy(q.after.echoReserve);
       const reserve=find('echo-water'),used=q.after.things.find(t=>t.id==='echo-water');if(reserve&&used)reserve.water=used.water;
-      emit({kind:'wet',target:'echo',name:'Echo',text:q.text,point:point('echo')});
+      emit({kind:'wet',target:'echo',name:'Echo',text:q.text,point:point('echo'),interaction:{kind:'pour',actor:'echo',target:'echo',materials:q.before.things.filter(t=>t.id==='echo-water').map(copy),gesture:'pour'}});
     }
   }
   if (contactRules(before) && !responsesShown) checkedMoves(outcome.responses);
   if (after.swordCustody && before.swordCustody?.holder !== after.swordCustody.holder) {
     frame.swordCustody=copy(after.swordCustody);
     const item=swordCustodyItem(after)!;
-    emit({kind:"transfer",target:item.id,name:item.name,text:"The sword falls to the floor. Its ownership has not changed.",item,point:after.swordCustody.position ?? point("player")});
+    emit({kind:"transfer",target:item.id,name:item.name,text:"The sword falls to the floor. Its ownership has not changed.",item,point:after.swordCustody.position ?? point("player"),interaction:{...transferInteraction(before.swordCustody?.holder ?? "player",item),gesture:"fall"}});
   }
   return {...raw,beats,positions:copy(frame.actors!)};
 }

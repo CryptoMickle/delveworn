@@ -1,14 +1,17 @@
 /* Keep the hit target, name, health and fairy outside the acting transform.
-   Feet are the pivot: ground characters lean and breathe instead of floating. */
+   Whole-body poses pivot at the feet; scene playback owns actual travel. */
 .actor,.body,.facing{display:block;width:100%;height:100%;aspect-ratio:inherit;pointer-events:none}
-.actor{position:relative}
+.actor{position:relative;--character-rest:rotate(0deg) scaleY(1)}
 .body{position:relative;transform-origin:50% 98%}
 .facing{position:relative}
 .facing>svg{display:block;width:100%;height:100%;overflow:visible}
 .facing>svg[data-condition-art]{position:absolute;inset:0}
 .shadow{position:absolute;left:18%;right:18%;bottom:-1%;height:6%;border-radius:50%;background:#05090575;filter:blur(2px)}
 .actor[data-character-motion=defeated] .body{opacity:.5;filter:grayscale(.8);transform:rotate(-12deg) scale(.85)}
-.actor[data-character-motion=holding] .body{transform:scaleY(.97)}
+.actor[data-character-motion=holding]{--character-rest:scaleY(.97)}
+.actor[data-character-motion=holding] .body{transform:var(--character-rest)}
+.actor[data-character-motion=yielded]{--character-rest:rotate(calc(4deg * var(--character-direction))) scaleY(.95)}
+.actor[data-character-motion=yielded] .body{transform:var(--character-rest)}
 
 @media(prefers-reduced-motion:no-preference){
   .actor[data-character-motion=idle] .body{animation:breathe 4.6s ease-in-out infinite}
@@ -18,31 +21,52 @@
   .actor[data-character=witness][data-character-motion=idle] .body{animation:watch 8s ease-in-out infinite;animation-delay:-2.6s}
   .actor[data-character=echo][data-character-motion=idle] .body{animation:loom 6.2s ease-in-out infinite;animation-delay:-1.8s}
   .actor[data-character-motion=bound] .body{animation:bound 5.2s ease-in-out infinite;animation-delay:-.6s}
-  .actor[data-character-motion=yielded] .body{animation:breathe 6s ease-in-out infinite}
   .actor[data-character-motion=distracted] .body{animation:listen 4.2s ease-in-out infinite}
   .actor[data-character-motion=fighting] .body{animation:guard 2.4s ease-in-out infinite}
   .actor[data-character-motion=holding] .body{animation:holding 3.2s ease-in-out infinite}
-  .actor[data-acting=speech]:not([data-character-motion=defeated]):not([data-character-motion=bound]):not([data-character-motion=walking]):not([data-character-motion=holding]) .body{animation:speaking 1.6s ease-in-out infinite}
-  .actor[data-character-motion=walking]:not([data-character=player]) .body{animation:step .38s ease-in-out infinite}
-  .actor[data-acting=damage] .facing>svg:first-child{animation:hit .55s ease-in-out 2}
+  .actor[data-character-motion=walking]:not([data-character=player]) .body{animation:step var(--character-step-duration) ease-in-out infinite}
+  .actor[data-character=player] .facing :global(.dungeon-avatar-leg){animation-duration:var(--character-gait-duration)}
+
+  /* A speaker and listener share attention without sharing the same gesture. */
+  .actor[data-action-motion=full][data-acting=speaking] .body{animation:speaking var(--character-action-duration) ease-in-out infinite}
+  .actor[data-action-motion=full][data-acting=listening] .body{animation:attentive var(--character-action-duration) ease-in-out infinite}
+  .actor[data-action-motion=full][data-acting=offering] .body{animation:offer var(--character-action-duration) ease-in-out both}
+  .actor[data-action-motion=full][data-acting=receiving] .body{animation:receive var(--character-action-duration) ease-in-out both}
+  .actor[data-action-motion=full][data-acting=reaching] .body{animation:reach var(--character-action-duration) ease-in-out both}
+  .actor[data-action-motion=full][data-acting=working] .body{animation:work var(--character-action-duration) ease-in-out both}
+  .actor[data-action-motion=full][data-acting=pouring] .body{animation:pour var(--character-action-duration) ease-in-out both}
+  .actor[data-action-motion=full][data-acting=contact] .body{animation:contact var(--character-action-duration) ease-in-out both}
+  .actor[data-action-motion=full][data-acting=reading] .body{animation:read var(--character-action-duration) ease-in-out both}
+  .actor[data-action-motion=full][data-acting=relief] .body{animation:relief var(--character-action-duration) ease-in-out both}
+  .actor[data-action-motion=restrained] .body{animation:restrained var(--character-action-duration) ease-in-out infinite}
+  .actor[data-reaction=damage]:not([data-character-motion=defeated]) .facing>svg:first-child{animation:hit var(--character-hit-duration) ease-in-out 2}
 }
-@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025) rotate(.6deg)}}
+
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.02) rotate(.5deg)}}
 @keyframes holding{0%,100%{transform:scaleY(.97)}50%{transform:scaleY(.98)}}
-@keyframes guard{0%,100%{transform:rotate(-1deg)}25%{transform:rotate(2.5deg) scaleY(.96)}45%{transform:rotate(2.5deg)}65%{transform:rotate(-2deg) scaleY(.98)}80%{transform:rotate(-2deg)}}
-@keyframes curious{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg) scaleY(1.015)}65%{transform:rotate(1.5deg) scaleY(.985)}}
-@keyframes welcome{0%,100%{transform:rotate(0)}20%{transform:rotate(2deg) scaleY(1.015)}34%{transform:rotate(1deg) scaleY(.98)}46%{transform:rotate(2deg) scaleY(1.015)}75%{transform:rotate(-1deg)}}
-@keyframes watch{0%,100%{transform:skewX(0) rotate(-1deg)}28%,42%{transform:skewX(-2deg) rotate(2deg) scaleY(1.015)}68%,80%{transform:skewX(1.5deg) rotate(-2deg)}}
-@keyframes loom{0%,100%{transform:scaleY(1) rotate(-.5deg)}50%{transform:scaleY(1.022) rotate(1deg)}}
-@keyframes bound{0%,20%,65%,100%{transform:rotate(0) scaleY(1)}30%{transform:rotate(-1.5deg) scaleY(.985)}38%{transform:rotate(1.5deg)}46%{transform:rotate(-1deg)}55%{transform:rotate(.6deg) scaleY(1.01)}}
-@keyframes listen{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(-4deg) scaleY(1.025)}}
-@keyframes speaking{0%,100%{transform:rotate(0)}35%{transform:rotate(1.4deg) scaleY(.98)}65%{transform:rotate(-.7deg) scaleY(1.015)}}
+@keyframes guard{0%,100%{transform:rotate(-1deg)}25%{transform:rotate(2deg) scaleY(.97)}45%{transform:rotate(2deg)}65%{transform:rotate(-1.5deg) scaleY(.99)}80%{transform:rotate(-1.5deg)}}
+@keyframes curious{0%,100%{transform:rotate(0)}30%{transform:rotate(-2deg) scaleY(1.01)}65%{transform:rotate(1.5deg) scaleY(.99)}}
+@keyframes welcome{0%,100%{transform:rotate(0)}20%{transform:rotate(1.5deg) scaleY(1.01)}34%{transform:rotate(1deg) scaleY(.985)}46%{transform:rotate(1.5deg) scaleY(1.01)}75%{transform:rotate(-1deg)}}
+@keyframes watch{0%,100%{transform:skewX(0) rotate(-1deg)}28%,42%{transform:skewX(-1.5deg) rotate(1.5deg) scaleY(1.01)}68%,80%{transform:skewX(1deg) rotate(-1.5deg)}}
+@keyframes loom{0%,100%{transform:scaleY(1) rotate(-.5deg)}50%{transform:scaleY(1.02) rotate(1deg)}}
+@keyframes bound{0%,20%,65%,100%{transform:rotate(0) scaleY(1)}30%{transform:rotate(-1.2deg) scaleY(.99)}38%{transform:rotate(1.2deg)}46%{transform:rotate(-.8deg)}55%{transform:rotate(.6deg) scaleY(1.005)}}
+@keyframes listen{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-3deg) scaleY(1.02)}}
+@keyframes speaking{0%,100%{transform:var(--character-rest)}24%{transform:rotate(calc(2.5deg * var(--character-direction))) scaleY(.985)}48%{transform:rotate(calc(1deg * var(--character-direction))) scaleY(1.01)}72%{transform:rotate(calc(2deg * var(--character-direction))) scaleY(.995)}}
+@keyframes attentive{0%,100%{transform:var(--character-rest)}32%,62%{transform:rotate(calc(2.2deg * var(--character-direction))) scaleY(.995)}76%{transform:rotate(calc(1deg * var(--character-direction))) scaleY(.985)}}
+@keyframes offer{0%,100%{transform:var(--character-rest)}24%{transform:rotate(calc(2deg * var(--character-direction))) scaleY(.98)}44%,66%{transform:rotate(calc(6deg * var(--character-direction))) scaleY(.965)}82%{transform:rotate(calc(2deg * var(--character-direction))) scaleY(.99)}}
+@keyframes receive{0%,100%{transform:var(--character-rest)}34%{transform:rotate(calc(1.5deg * var(--character-direction)))}52%,72%{transform:rotate(calc(4deg * var(--character-direction))) scaleY(.96)}85%{transform:rotate(calc(1deg * var(--character-direction))) scaleY(1.01)}}
+@keyframes reach{0%,100%{transform:var(--character-rest)}34%,68%{transform:rotate(calc(7deg * var(--character-direction))) scaleY(.96)}82%{transform:rotate(calc(2deg * var(--character-direction))) scaleY(.99)}}
+@keyframes work{0%,100%{transform:var(--character-rest)}22%,58%{transform:rotate(calc(5deg * var(--character-direction))) scaleY(.94)}38%,74%{transform:rotate(calc(2deg * var(--character-direction))) scaleY(.99)}}
+@keyframes pour{0%,100%{transform:var(--character-rest)}30%{transform:rotate(calc(4deg * var(--character-direction))) scaleY(.97)}45%,72%{transform:rotate(calc(7deg * var(--character-direction))) scaleY(.965)}85%{transform:rotate(calc(2deg * var(--character-direction))) scaleY(.99)}}
+@keyframes contact{0%,100%{transform:var(--character-rest)}30%,72%{transform:rotate(calc(4deg * var(--character-direction))) scaleY(.985)}}
+@keyframes read{0%,100%{transform:var(--character-rest)}32%,76%{transform:rotate(calc(2deg * var(--character-direction))) scaleY(.955)}52%{transform:rotate(calc(3deg * var(--character-direction))) scaleY(.96)}}
+@keyframes restrained{0%,100%{transform:var(--character-rest)}35%{transform:rotate(calc(1deg * var(--character-direction))) scaleY(.995)}65%{transform:rotate(calc(.5deg * var(--character-direction))) scaleY(1.005)}}
+@keyframes relief{0%{transform:scaleY(.95)}45%{transform:scaleY(1.04) rotate(calc(-2deg * var(--character-direction)))}100%{transform:var(--character-rest)}}
 @keyframes hit{0%,100%{filter:none}35%{filter:brightness(1.8) sepia(.8) saturate(2)}}
 @keyframes step{0%,100%{transform:rotate(-1.5deg) scaleY(.98)}50%{transform:rotate(1.5deg) translateY(-1.5%)}}
 
-@media(prefers-reduced-motion:no-preference){
- .actor[data-acting=handover] .body{animation:offer 1.4s ease-in-out}
- .actor[data-acting=free] .body{animation:relief 1.4s ease-in-out}
- .actor[data-character-motion=yielded] .body{transform:rotate(5deg) scaleY(.94);animation:none}
+/* Freeze the current pose, including walking art, without changing the save. */
+.actor[data-motion-paused=true],.actor[data-motion-paused=true] *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  .actor,.actor *{animation:none!important}
 }
-@keyframes offer{0%,100%{transform:rotate(0)}45%,65%{transform:rotate(9deg) translateX(5%) scaleY(.96)}}
-@keyframes relief{0%{transform:scaleY(.95)}45%{transform:scaleY(1.06) rotate(-3deg)}100%{transform:scaleY(1)}}

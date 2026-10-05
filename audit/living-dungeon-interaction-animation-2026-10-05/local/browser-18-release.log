@@ -1,0 +1,27 @@
+
+Running 18 tests using 1 worker
+
+(node:96633) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:109:5 › Gary uses his key to unlock Milo; only Gary reaches, pause freezes acting, and replay never repeats the action (3.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:145:5 › Kevin offers the actual hammer to the player at handover and ownership changes once (6.1s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:159:5 › the player pours real jug water onto cloth then applies that same wet cloth to the flame (4.3s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:180:5 › Milo steadies the actual ramp part while the player repairs using the kept hammer (6.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:199:5 › crafting shows the selected real ingredients and the one made object without replay consuming them twice (3.6s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:213:5 › reduced motion retains the tool and final outcome without animated action poses or effects (2.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:224:5 › a conversation names the actual speaker and listener, faces them toward each other, and replay only presents the reply (4.0s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:254:5 › a loose bell is picked up at the hand, while a stolen key shows the taker reaching without Gary offering it (4.4s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:292:5 › Gary drops the gifted sword when bound; one falling sword replaces the floor prop until playback ends (5.8s)
+(node:96759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:109:5 › Gary uses his key to unlock Milo; only Gary reaches, pause freezes acting, and replay never repeats the action (5.7s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:145:5 › Kevin offers the actual hammer to the player at handover and ownership changes once (7.8s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:159:5 › the player pours real jug water onto cloth then applies that same wet cloth to the flame (4.9s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:180:5 › Milo steadies the actual ramp part while the player repairs using the kept hammer (7.5s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:199:5 › crafting shows the selected real ingredients and the one made object without replay consuming them twice (4.3s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:213:5 › reduced motion retains the tool and final outcome without animated action poses or effects (2.5s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:224:5 › a conversation names the actual speaker and listener, faces them toward each other, and replay only presents the reply (3.5s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:254:5 › a loose bell is picked up at the hand, while a stolen key shows the taker reaching without Gary offering it (4.1s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:292:5 › Gary drops the gifted sword when bound; one falling sword replaces the floor prop until playback ends (4.5s)
+
+  18 passed (1.5m)

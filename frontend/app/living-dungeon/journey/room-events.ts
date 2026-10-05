@@ -7,12 +7,20 @@ import { isConstruction } from "./construction";
 import { isGiftAgreement } from "./item-agreements";
 /** Visual receipts of a resolved turn. Never used for previews or to change the simulation. */
 import { vitality } from "./combat";
-import { here, type Proposal, type Tag, type Thing, type World } from "./engine";
+import { here, type Effect, type Proposal, type Tag, type Thing, type World } from "./engine";
 import { roomLayout, sceneLocation, shortName, type Point } from "./scene-layout";
 import { roomDefinition } from "./rooms";
 import { walkDuration } from "./navigation";
 import { reportRules, reportIntroduction } from "./report-delivery";
 
+/** Animation evidence captured from a committed effect, never an instruction
+ * to the engine. Materials are independent snapshots, including used-up parts. */
+export type RoomInteraction = {
+  kind: "conversation" | "handover" | "contact" | "tool" | "craft" | "repair" | "pour" | "smother" | "wrap" | "gate" | "place" | "consume" | "read";
+  actor: string; target: string; partner?: string; materials?: Thing[]; gesture?: string;
+  /** Refreshed after checked approaches, at the moment this receipt is shown. */
+  from?: Point; to?: Point;
+};
 export type RoomBeat = {
   kind: "strike" | "throw" | "approach" | "sound" | "speech" | "transfer" | "move" | "craft" | "damage" | "free" | "bound" | "wet" | "open" | "closed" | "dark" | "fire" | "quiet" | "friendly" | "distracted" | "broken" | "disguised" | "report" | "miss" | "notice" | "interrupted";
   target: string; name: string; text: string; point: Point; from?: Point; item?: Thing;
@@ -22,6 +30,7 @@ export type RoomBeat = {
   condition?: { tag: Tag; enabled: boolean };
   /** Presentation only: an ingredient pickup on the way to the real action. */
   preparation?: boolean;
+  interaction?: RoomInteraction;
 };
 export type RoomTurn = { id: string; room: number; turn: number; beats: RoomBeat[]; interruption?: string; positions?: Record<string, Point> };
 export function roomTurn(before: World, proposal: Proposal, outcome: { world: World; changes: string[]; success: boolean }): RoomTurn {
@@ -121,9 +130,90 @@ export function roomTurn(before: World, proposal: Proposal, outcome: { world: Wo
     const enemy = visible.find(t => t.kind === "person" && line.startsWith(`${t.name} cannot reach`));
     if (enemy) add("notice", enemy.id, line);
   }
+  // These uses can complete without a changed tag (for example attaching a
+  // support to an already open gate). Show their actual receipt, not a fallback
+  // caption about an earlier pickup. A successful no-op has no work animation.
+  if (before.room === after.room && outcome.success) for (const e of proposal.effects) {
+    const target = earlier.find(t => t.id === e.target);
+    if (!target || !["read", "brace", "connect", "detach", "rest"].includes(e.kind)) continue;
+    const attached = [...after.attachments, ...(after.living?.links ?? [])].some(link => link.target === e.target && e.materials.includes(link.material)
+      && ![...before.attachments, ...(before.living?.links ?? [])].some(old => old.target === link.target && old.material === link.material));
+    const detached = [...before.attachments, ...(before.living?.links ?? [])].some(link => link.material === e.target
+      && ![...after.attachments, ...(after.living?.links ?? [])].some(next => next.target === link.target && next.material === link.material));
+    const healed = e.kind === "rest" && vitality(after, "player").health > vitality(before, "player").health;
+    if (!(e.kind === "read" && outcome.changes.length || attached || detached || healed)) continue;
+    if (beats.some(beat => beat.target === e.target && beat.kind === "notice")) continue;
+    const material = e.materials.map(id => earlier.find(t => t.id === id)?.name).filter(Boolean);
+    const receipt = outcome.changes.find(line => line.includes(target.name) && (e.kind !== "detach" || /releas|detach|untie|unwrap/i.test(line)))
+      ?? (e.kind === "detach" ? "The material is released from its current use." : material.length ? `${material.join(" + ")} used at ${target.name}.` : outcome.changes[0]);
+    if (receipt) add("notice", target.id, receipt, e.kind === "read" ? target : undefined);
+  }
   if (!beats.length) add("notice", "player", outcome.changes[0] ?? "One turn passes.");
+  for (const beat of beats) beat.interaction = receiptInteraction(before, proposal, outcome, beat, beats);
   return { id: `${after.runId}:${after.turn}`, room: after.room, turn: after.turn, beats };
 }
+/** Attribute only an accepted line or a physical difference that is already
+ * in the receipt. In particular, a refused proposal is not a completed use. */
+function receiptInteraction(before: World, proposal: Proposal, outcome: { world: World; changes: string[]; success: boolean }, beat: RoomBeat, beats: RoomBeat[]): RoomInteraction | undefined {
+  const after = outcome.world, local = (w: World, id: string) => here(w).find(t => t.id === id);
+  const snapshots = (ids: string[]) => ids.map(id => local(before, id) ?? local(after, id)).filter((t): t is Thing => !!t).map(t => structuredClone(t));
+  if (beat.kind === "speech" && beat.name !== "Tilly") {
+    const partner = beat.target === "player" ? proposal.effects.find(e => e.kind === "say" && e.target !== "player" && local(before, e.target)?.kind === "person")?.target : "player";
+    return {kind:"conversation",actor:beat.target,target:partner ?? beat.target,...(partner ? {partner} : {}),gesture:/\b(?:shout|yell|call across|from across)\b/i.test(proposal.understanding) ? "call" : "talk"};
+  }
+  if (beat.kind === "transfer") {
+    const old = local(before, beat.target), next = local(after, beat.target), giver = old && local(before, old.place), receiver = next && local(after, next.place);
+    const actor = giver?.kind === "person" ? giver.id : receiver?.kind === "person" ? receiver.id : "player";
+    // A resolved theft has a physical source but no willing offering gesture.
+    // Risk alone is not evidence: a negotiated gift can also be bold.
+    const taken = giver?.kind === "person" && receiver?.kind === "person" && receiver.id !== giver.id
+      && outcome.changes.includes(`You take ${old!.name} without permission. Ownership does not change.`);
+    return {kind:receiver?.kind === "person" ? "handover" : "place",actor,target:beat.target,
+      ...(giver?.kind === "person" && receiver?.kind === "person" && receiver.id !== actor ? {partner:receiver.id} : {}),
+      materials:snapshots([beat.target]),gesture:taken ? "take" : giver?.kind === "person" ? receiver?.kind === "person" ? "give" : "place" : "pickup"};
+  }
+  // This physical reaction remains true even when the player's attempt failed.
+  if (beat.kind === "closed" && beat.text === "The guard shuts the gate again" && roomDefinition(before.room).watcher)
+    return {kind:"gate",actor:roomDefinition(before.room).watcher!,target:beat.target,gesture:"close"};
+  if (!outcome.success || ["approach", "move", "damage", "miss", "interrupted", "report", "strike", "throw"].includes(beat.kind)) return;
+  const effect = proposal.effects.find(e => {
+    if (beat.kind === "craft") return isConstruction(e) && e.name.trim() === beat.item?.name;
+    if (e.target !== beat.target) return false;
+    if (e.kind === "contact") return beat.kind === "notice" && beat.text.startsWith("You ") && beat.text.endsWith(`${local(before,e.target)?.name}.`);
+    if (e.kind === "pour") {
+      // A single measure may produce wet, flame-out and injury receipts. Show
+      // its one physical use once; later condition receipts are consequences.
+      const pour = beats.find(b=>b.target === e.target && b.kind === "wet") ?? beats.find(b=>b.target === e.target && b.kind === "dark") ?? beats.find(b=>b.target === e.target && b.kind === "notice");
+      return beat === pour;
+    }
+    if (e.kind === "smother") return beat.kind === "dark";
+    if (e.kind === "muffle") return beat.kind === "quiet";
+    if (["repair", "fit-repair", "assist-repair"].includes(e.kind)) return beat.kind === "notice" && local(before, e.target)?.tags.includes("broken") && !local(after, e.target)?.tags.includes("broken");
+    if (e.kind === "unshackle" || isNpcUnshackle(e)) return beat.kind === "free";
+    if (e.kind === "operate") return beat.kind === "open" || beat.kind === "closed";
+    if (e.kind === "tag" && e.tag === "quiet" && local(before,e.target)?.kind === "person") return false;
+    if (e.kind === "tag") return (beat.condition ? beat.condition.tag === e.tag && beat.condition.enabled === e.enabled : ({bound:["bound","free"],open:["open","closed"],burning:["fire","dark"],quiet:["quiet"],broken:["broken"],disguised:["disguised"]} as Partial<Record<Tag,string[]>>)[e.tag]?.includes(beat.kind));
+    return ["brace", "connect", "detach", "consume", "read", "rest"].includes(e.kind) && beat.kind === "notice" || e.kind === "sound" && beat.kind === "sound";
+  });
+  if (!effect) return;
+  const e: Effect = effect;
+  let kind: RoomInteraction["kind"] = "tool";
+  if (e.kind === "contact") kind = "contact";
+  else if (isConstruction(e)) kind = "craft";
+  else if (["repair", "fit-repair", "assist-repair"].includes(e.kind)) kind = "repair";
+  else if (e.kind === "pour" || e.kind === "smother" || e.kind === "consume" || e.kind === "read") kind = e.kind;
+  else if (e.kind === "muffle" || e.kind === "tag" && ["bound", "disguised"].includes(e.tag) && e.enabled) kind = "wrap";
+  else if (e.kind === "rest") kind = "contact";
+  else if (e.kind === "operate" && !isNpcUnshackle(e) || e.kind === "tag" && e.tag === "open") kind = "gate";
+  const materials = e.materials.length ? e.materials : e.kind === "consume" || e.kind === "detach" ? [e.target] : [];
+  const used = materials.length ? snapshots(materials) : snapshots([...after.attachments, ...(after.living?.links ?? [])]
+    .filter(link => link.target === e.target && ![...before.attachments, ...(before.living?.links ?? [])].some(old => old.target === link.target && old.material === link.material)).map(link => link.material));
+  const anchor = e.kind === "detach" ? [...before.attachments, ...(before.living?.links ?? [])].find(link=>link.material === e.target)?.target : undefined;
+  return {kind,actor:e.kind === "operate" ? e.name : e.kind === "rest" ? "kevin" : "player",target:anchor ?? beat.target,
+    ...(e.kind === "contact" ? {partner:e.target} : e.kind === "assist-repair" ? {partner:"milo"} : e.kind === "rest" ? {partner:"player"} : {}),
+    ...(used.length ? {materials:used} : {}),gesture:e.kind === "contact" ? e.name : e.kind === "rest" ? "treat" : kind === "gate" ? e.enabled ? "open" : "close" : e.kind};
+}
+
 /** Keep every physical route and consequential frame. Only their dwell changes. */
 export function beatDuration(beat: RoomBeat): number {
   if (beat.route) return walkDuration(beat.route) + 40;
