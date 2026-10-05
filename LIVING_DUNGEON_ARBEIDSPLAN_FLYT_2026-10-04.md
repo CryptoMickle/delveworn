@@ -1,10 +1,20 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
-Dato: 4. oktober 2026, oppdatert 5. oktober. Oppdatert med større liggende romflate, fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `86829d4` (følger `6449285`, inkluderer mobilpakken `a881560` og tidligere `746fb1a`, `303e20d`, `4c56482`, `3561e4b` og `392cdff`). Siste mobiloppfølging er publisert; 42 offentlige nettleserprøver og avsluttende visuell kontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
+Dato: 4. oktober 2026, oppdatert 5. oktober. Oppdatert med større desktop- og liggende mobilrom, fullskjerm, sammenhengende talestyring og innføring ved første start. Status: tekniske leveranser publisert på delveworn.app fra spillkode `601375d` (følger `86829d4` og tidligere mobil-/flytpakker). Siste desktopoppfølging er publisert; 62 offentlige nettleserprøver og avsluttende visuell kontroll er bestått. FL08 og fysiske talekontroller er fortsatt uutført.
 
 Denne planen skal rette de konkrete innlevelsesbruddene fra [den siste spillerprøven](audit/living-dungeon-engagement-retest-2026-10-04/RESULTAT.md): den ubegripelige Gary-feilen, det manglende svaret, sverdet som ikke kan tilbys som sikkerhet, motstridende resultattekst og et grensesnitt som trekker oppmerksomheten bort fra rommet. Deretter skal én avgrenset endring i spillrytmen prøves. **Spillerens kreativitet skal forbli sentral.**
 
 Arbeidet bygger på publisert spillkode `be77200` og dokumentert spillerprøve ved `89ba6a5`. Hovedplanen er [Arbeidsplan for en spennende og gripende Living Dungeon](LIVING_DUNGEON_HELHETLIG_ARBEIDSPLAN_2026-10-04.md). Denne planen styrer de nye rettingene; tidligere ferdige pakker skal ikke gjøres om til nye oppgaver.
+
+## Siste oppfølging: desktoprom med lesbar betjening ved siden av
+
+**Publisert 5. oktober – `601375d`:** Rommet bruker tilgjengelig høyde med hele motivet og naturlige proporsjoner. Desktop får en tilstøtende sidekolonne med status, rommål, faktiske reisemål, utfall, Tilly og paneler. Skriving og førsteinnføring åpnes i kolonnen. View samler kamera/fullskjerm og separat Interface size → Standard/Large. Større tekst endrer ikke kamerazoom eller spillhistorikk. Advarsler kommer først; aktiv opplesning får eget tekstfelt, og Stop er tilgjengelig under forespørsel/avspilling også etter at skrivepanelet lukkes.
+
+**Kontroll:** 49 unike lokale og 62 offentlige nettlesertilfeller består, med Chromium og WebKit, 3440 × 1440, 1920 × 1080, 1365 × 900, lav desktop, Large, 200 % tekst og mobilregresjoner. TypeScript, lint og produksjonsbygg består. Root har kontrollert offentlige bilder av Old Lift, standard/Large, syntetisk tale og mobil. Domenet er bekreftet READY/production til `delveworn-2zpvawpqy-crypto-mickle.vercel.app`, `dpl_GxxdjCjrWaY4GghCBQ98tABcaN7r`. [Kontrollbevis og før/etter-bilder](audit/living-dungeon-desktop-room-2026-10-05/RESULTAT.md).
+
+Ingen spillregler, modeller, Marin eller kvoter er endret; ingen betalte API-kall eller tilgang til brukerlagringer. Fysisk iPhone, mikrofon, hørbar tale, VoiceOver og faktisk fullskjerm på brukerens maskin er fortsatt uutført. Helt kantfylt ultrabred romgrafikk og følgende kamera var senere alternativer og er ikke implementert her.
+
+**Neste konkrete designoppgave:** Watch Room-ankomsten og Garys faktiske mulighet til å låse opp Milo, som avgrenset nedenfor. Desktopforbedringen skal ikke forveksles med dokumentert bedre innlevelse i åpningen.
 
 ## Siste oppfølging: rommet bruker hele tilgjengelige høyden
 

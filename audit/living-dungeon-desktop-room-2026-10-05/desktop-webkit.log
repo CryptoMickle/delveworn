@@ -1,0 +1,17 @@
+
+Running 10 tests using 1 worker
+
+(node:60770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 1365x900 fits the whole room beside a readable adjacent rail (4.6s)
+  ✓   2 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 1920x1080 fits the whole room beside a readable adjacent rail (6.1s)
+  ✓   3 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 3440x1440 fits the whole room beside a readable adjacent rail (7.9s)
+  ✓   4 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:117:5 › desktop panels stay in the rail and retain unsent writing and every saved journey (9.6s)
+  ✓   5 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:137:5 › interface size enlarges the HUD independently of world zoom and persists outside the saves (7.1s)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:155:5 › 200 percent text keeps room context, View options and writing reachable (5.2s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:177:5 › active voice and a synthetic reply keep the room, stop control and goal visible (7.2s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey (40.6s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:260:5 › a short desktop with Large text keeps writing and Back reachable after a long outcome (4.7s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-desktop-room.spec.ts:287:5 › leaving the writing panel keeps Stop available while an idea is still pending (3.8s)
+
+  10 passed (1.6m)

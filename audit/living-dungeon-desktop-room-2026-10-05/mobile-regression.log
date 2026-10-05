@@ -1,0 +1,28 @@
+
+Running 21 tests using 1 worker
+
+(node:60227) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:36:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (2.4s)
+  ✓   2 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:36:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (1.5s)
+  ✓   3 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:49:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (1.6s)
+  ✓   4 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:49:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (1.6s)
+  ✓   5 [small-iphone-webkit] › tests/e2e/journey-fullscreen.spec.ts:62:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (1.6s)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 667x375 uses the available room area and keeps actions visible (2.5s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x390 uses the available room area and keeps actions visible (3.1s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 844x320 uses the available room area and keeps actions visible (4.2s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › browser landscape 1280x591 uses the available room area and keeps actions visible (4.8s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 667x375 uses the available room area and keeps actions visible (2.4s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x390 uses the available room area and keeps actions visible (2.4s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 844x320 uses the available room area and keeps actions visible (2.8s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:53:7 › installed landscape 1280x591 uses the available room area and keeps actions visible (4.0s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:140:5 › rotating the room and its panels retains the unsent idea and every saved world (3.1s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:169:5 › short landscape keeps introduction navigation and enlarged-text panels reachable (3.7s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:203:5 › a short landscape action leaves playback controls and its result reachable (3.1s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:230:5 › a simulated mobile keyboard keeps the writing panel inside the visual viewport without losing the draft (2.2s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-mobile-landscape.spec.ts:265:5 › landscape View options yield to writing and inspection, close with Escape, and keep fullscreen help usable (3.5s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:35:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (3.4s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:54:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (3.8s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:79:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (4.2s)
+
+  21 passed (1.1m)

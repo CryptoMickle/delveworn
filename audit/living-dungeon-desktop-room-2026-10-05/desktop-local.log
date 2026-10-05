@@ -1,0 +1,25 @@
+
+Running 18 tests using 1 worker
+
+(node:60468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 1365x900 fits the whole room beside a readable adjacent rail (2.2s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 1920x1080 fits the whole room beside a readable adjacent rail (2.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:65:7 › desktop 3440x1440 fits the whole room beside a readable adjacent rail (3.4s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:117:5 › desktop panels stay in the rail and retain unsent writing and every saved journey (3.9s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:137:5 › interface size enlarges the HUD independently of world zoom and persists outside the saves (2.3s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:155:5 › 200 percent text keeps room context, View options and writing reachable (2.0s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:177:5 › active voice and a synthetic reply keep the room, stop control and goal visible (2.8s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:235:5 › the Old Lift shows its real routes beside the room without changing the journey (19.0s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:260:5 › a short desktop with Large text keeps writing and Back reachable after a long outcome (2.2s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-desktop-room.spec.ts:287:5 › leaving the writing panel keeps Stop available while an idea is still pending (2.3s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:36:57 › standard fullscreen reflects browser entry and exit without leaving the room or changing a save (1.3s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:36:57 › webkit fullscreen reflects browser entry and exit without leaving the room or changing a save (1.2s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:49:58 › missing fullscreen offers an honest Home Screen route and keeps the current game intact (1.3s)
+  ✓  14 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:49:58 › rejected fullscreen offers an honest Home Screen route and keeps the current game intact (1.4s)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-fullscreen.spec.ts:62:5 › Home Screen display avoids a misleading fullscreen toggle and Living Dungeon installs its own entry (985ms)
+  ✓  16 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:35:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.8s)
+  ✓  17 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:54:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (3.4s)
+  ✓  18 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:79:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (3.9s)
+
+  18 passed (1.0m)
