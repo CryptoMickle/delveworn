@@ -1,0 +1,23 @@
+
+Running 6 tests using 1 worker
+
+(node:4839) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (5.7s)
+(node:4855) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (5.5s)
+(node:4864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (5.4s)
+(node:4887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (5.8s)
+(node:4950) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (5.1s)
+(node:4964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (5.2s)
+
+  6 passed (37.3s)

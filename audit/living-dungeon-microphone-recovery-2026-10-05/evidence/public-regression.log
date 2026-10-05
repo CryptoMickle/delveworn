@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:5690) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:195:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (3.1s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (7.6s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:280:5 › button travel and helper actions keep the current voice session (17.5s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:342:5 › hiding the page closes voice input and rejects delayed words without automatically restarting (1.7s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:35:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.2s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:54:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (3.0s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-room-mode.spec.ts:79:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (4.7s)
+(node:5828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:195:5 › the real shipped AudioWorklet captures local PCM without feeding sound to its output (1.9s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:226:5 › camera zoom keeps walk retargeting and spoken Stop at the visible feet (8.1s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:280:5 › button travel and helper actions keep the current voice session (17.6s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:342:5 › hiding the page closes voice input and rejects delayed words without automatically restarting (3.2s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:35:5 › new-player explanation can be skipped, reopened and completed without changing any saved world (2.4s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:54:5 › room view retains drafts and world state through panels, camera, enlarged text and reduced motion (3.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-room-mode.spec.ts:79:5 › continuing a journey skips forced onboarding and keeps refusal and partial outcome readable in the room (4.4s)
+
+  14 passed (1.4m)

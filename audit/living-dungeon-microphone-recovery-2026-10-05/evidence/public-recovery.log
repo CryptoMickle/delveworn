@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:5628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-voice-recovery.spec.ts:100:5 › denied voice input stays compact and offers reachable help while historical saves stay discoverable (7.6s)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-voice-recovery.spec.ts:135:5 › a fresh retry clears denial only after microphone permission is granted and delivers live listening (2.9s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-voice-recovery.spec.ts:151:5 › writing after denial retains the existing draft and never restarts voice capture (2.0s)
+(node:5714) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-voice-recovery.spec.ts:100:5 › denied voice input stays compact and offers reachable help while historical saves stay discoverable (7.8s)
+  ✓  5 [small-iphone-webkit] › tests/e2e/journey-voice-recovery.spec.ts:135:5 › a fresh retry clears denial only after microphone permission is granted and delivers live listening (3.8s)
+  ✓  6 [small-iphone-webkit] › tests/e2e/journey-voice-recovery.spec.ts:151:5 › writing after denial retains the existing draft and never restarts voice capture (4.3s)
+
+  6 passed (33.5s)

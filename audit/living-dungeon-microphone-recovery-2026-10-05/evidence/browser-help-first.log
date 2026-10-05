@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:3578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-voice-recovery.spec.ts:100:5 › denied voice input stays compact and offers reachable help while historical saves stay discoverable (8.5s)
+(node:3598) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-voice-recovery.spec.ts:100:5 › denied voice input stays compact and offers reachable help while historical saves stay discoverable (5.7s)
+
+  2 passed (16.6s)

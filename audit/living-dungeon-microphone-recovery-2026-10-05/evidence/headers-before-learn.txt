@@ -1,0 +1,4 @@
+HTTP/2 200
+date: Mon, 05 Oct 2026 11:58:17 GMT
+permissions-policy: camera=(), microphone=(self), geolocation=()
+x-matched-path: /living-dungeon/learn

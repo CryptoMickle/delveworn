@@ -1,5 +1,13 @@
 # Arbeidsplan for en spennende og gripende Living Dungeon
 
+## Ny mikrofonretting 5. oktober: kort feil og hjelp for Chrome
+
+Brukeren melder at mikrofonens tillatelsesboks uteblir i Chrome. Koden kunne tidligere kalle lydoppstartsfeil et mikrofonavslag, også før en mikrofonforespørsel. Feiltrinnene skilles nå. Rommet får en kort melding med Try again, Microphone help og Write instead. Hjelpen åpner relevante tillatelsesinstruksjoner først; full taleveiledning og meldingen om historiske lagringer ligger i Help. Skriveutkast, alle lagringsplasser og eksisterende retry-/avbruddsgrenser bevares.
+
+**Publisert spillkode `f3bf5cb`:** delveworn.app er bekreftet READY/production til `delveworn-1hzjytlcf-crypto-mickle.vercel.app`, `dpl_6qJopV6pz4WDoJfQwcLYyc6AB1Vr`. Typekontroll, lint og produksjonsbygg består. 41/41 relevante enhetsprøver og 44 unike lokale nettlesertilfeller er kontrollert; den brede gruppen ga først 37/38 og én kort kameratest er stabilisert med uendrede krav etter spor som viste fullført gange før testens pause. Seks gjentakelser består. Offentlig etterkontroll består 20/20 (overlappende lokal dekning). [Endringer, kontrollbevis og Chrome-instruksjoner](audit/living-dungeon-microphone-recovery-2026-10-05/RESULTAT.md).
+
+**Neste avgrensede kontroll:** tillat Microphone for delveworn.app i Chrome og, ved behov, gi Chrome mikrofontilgang i systemets personverninnstillinger; last siden på nytt og velg Start voice play. Spillet kan ikke endre den faktiske tillatelsen eller garantere en ny dialog. Brukerens konkrete årsak er ikke fastslått; simulert Listening er ikke en fysisk mikrofontest. Fysisk Chrome-/mikrofonkontroll, iPhone, hørbar lyd, VoiceOver og førstegangsspillere gjenstår i den ene hovedreisen. Ingen betalte API-kall eller brukerlagringer er brukt. Modeller, Marin, kvoter og spillregler er uendret; automasjonen forblir PAUSED.
+
 ## Ny samhandlingspakke 5. oktober: personer og ting i bevegelse
 
 Brukerens nye bestilling er mer animasjon, særlig ved samhandling og gjenstandsbruk. Dette videreutvikler den ene hovedreisen. Den nye presentasjonen følger bekreftede handlinger: taler og lytter vender seg mot hverandre, giver og mottaker har forskjellige bevegelser, og faktiske malte gjenstander følger hender og arbeidssted. Garys nøkkelbruk, vann fra kannen, stoff som dekker en flamme, Milos støtte og spillerens reparasjon vises hver for seg. Reparasjonen kommer før den ferdige porten åpner.
