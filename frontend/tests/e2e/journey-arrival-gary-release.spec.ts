@@ -103,6 +103,15 @@ test('Gary walks to Milo and unlocks the actual chain while the player stays put
   await expect(actionView).toHaveAttribute('data-room-event', 'free');
   await expect(actionView).toContainText('Gary unlocks Milo');
   await expect(locked(page)).toHaveCount(0);
+  // The visible caption belongs beside the animation, where it cannot cover the rescue.
+  await expect(controls(page).getByText(/Gary unlocks Milo/)).toBeVisible();
+  const caption = actionView.locator(':scope > div').filter({ hasText: 'Gary unlocks Milo' });
+  const captionBounds = await caption.boundingBox();
+  const miloBounds = await scene(page).locator('[data-person-id="milo"]').boundingBox();
+  expect(captionBounds).not.toBeNull(); expect(miloBounds).not.toBeNull();
+  const overlapWidth = Math.max(0, Math.min(captionBounds!.x + captionBounds!.width, miloBounds!.x + miloBounds!.width) - Math.max(captionBounds!.x, miloBounds!.x));
+  const overlapHeight = Math.max(0, Math.min(captionBounds!.y + captionBounds!.height, miloBounds!.y + miloBounds!.height) - Math.max(captionBounds!.y, miloBounds!.y));
+  expect(overlapWidth * overlapHeight).toBeLessThanOrEqual(1);
   await page.screenshot({ path: info.outputPath('gary-unlocks-milo.png') });
   const afterRaw = await saved(page), after = restoreSave(JSON.parse(afterRaw!) as Save)!, layout = roomLayout(after);
   expect(after.turn).toBe(before.turn + 1);
