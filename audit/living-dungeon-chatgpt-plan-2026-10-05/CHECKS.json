@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-10-05T18:29:35.292905+00:00",
-  "status": "foundation_published_pending_partner_access",
+  "status": "foundation_published_partner_request_submitted_pending_access",
   "unit": {
     "passed": 159,
     "failed": 0,
@@ -26,7 +26,7 @@
     "publicEmulatedSmallIphone": true
   },
   "paidProviderCalls": 0,
-  "partnerRequestSubmitted": false,
+  "partnerRequestSubmitted": true,
   "partnerApprovalVerified": false,
   "oauthSessionImplementationComplete": false,
   "playerChatgptSignInActive": false,
@@ -69,11 +69,9 @@
   },
   "partnerRequestAuthorized": true,
   "partnerRequestFormPrepared": true,
-  "partnerRequestMissingFields": [
-    "work email",
-    "first name",
-    "last name",
-    "company name"
-  ],
-  "partnerRequestPreparationCheckedAt": "2026-10-05T18:36:20.773735+00:00"
+  "partnerRequestMissingFields": [],
+  "partnerRequestPreparationCheckedAt": "2026-10-05T18:36:20.773735+00:00",
+  "partnerRequestContactDetailsConfirmed": true,
+  "partnerRequestConfirmationEvidence": "SUBMISSION.json",
+  "partnerRequestSubmissionConfirmedAt": "2026-10-05T18:44:26.640513+00:00"
 }

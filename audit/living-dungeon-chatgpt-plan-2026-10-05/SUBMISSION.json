@@ -1,0 +1,16 @@
+{
+  "confirmedAt": "2026-10-05T18:44:26.640513+00:00",
+  "destination": "https://openai.com/form/sign-in-with-chatgpt-interest/",
+  "applicantName": "Mikkel Raaholt",
+  "companyOrProjectName": "Delveworn",
+  "contactAddressConfirmedByUser": true,
+  "contactAddressOmittedFromRepository": true,
+  "proAccountAddressIsSeparate": true,
+  "proAccountAddressOmittedFromRepository": true,
+  "capability": "Sign in and ChatGPT plan use for AI requests",
+  "submissionConfirmed": true,
+  "visibleConfirmation": "We’ve received your submission.",
+  "partnerApprovalVerified": false,
+  "evidenceScreenshot": "openai-submission-confirmed.png",
+  "noPaymentOrSubscriptionCreated": true
+}
