@@ -406,7 +406,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       const reply = await response.json() as Reply;
       if (request.current.generation !== generation || !current.current || actionBinding(current.current) !== snapshot) return;
       if (reply.runId !== save.runId || reply.revision !== world.turn || reply.requestId !== requestId) throw new Error("stale reply");
-      if (reply.source === "ai" && reply.proposal) {
+      if ((reply.source === "ai" || reply.source === "rules") && reply.proposal) {
         if(reply.queuedActions?.length){
           if(continuation){keepIdea("Tilly tried to change the waiting plan. Your current idea is kept; nothing happened.");return;}
           const adopted=queue.adopt(reply.queuedActions,queueTicket);
