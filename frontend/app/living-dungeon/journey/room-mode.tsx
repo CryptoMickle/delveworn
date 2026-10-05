@@ -6,11 +6,13 @@ import { enterFullscreen, exitFullscreen, fullscreenElement, standaloneDisplay }
 import fullscreenStyles from './fullscreen.module.css';
 import { ROOK_PORTRAIT } from '../mind/art';
 import type { MobilePanel } from './mobile-sheet';
+import type { MicrophoneStartupIssue } from './microphone-error';
 import styles from './room-mode.module.css';
 const titles: Record<MobilePanel, string> = { rook: 'Your idea', inspect: 'Look closer', things: 'People & things', journal: 'Your journal', travel: 'Your journey', menu: 'Help & options' };
-export function RoomMode({ camera, onCamera, scene, children, panel, panelContent, onPanel, onLeave, onVoice, onStopVoice, onInterrupt, onRetry, retryIn, voiceActive, voiceState, voiceError, heard, caption, outcome, notice, health, warning, introduction, goal, routes, actionActive, soundControls }: {
+export function RoomMode({ camera, onCamera, scene, children, panel, panelContent, onPanel, onLeave, onVoice, onStopVoice, onInterrupt, onRetry, retryIn, voiceActive, voiceState, voiceError, microphoneIssue, onMicrophoneHelp, heard, caption, outcome, notice, health, warning, introduction, goal, routes, actionActive, soundControls }: {
   camera:{zoom:number;x:number;y:number};onCamera:(value:{zoom:number;x:number;y:number})=>void;scene: ReactNode; children?: ReactNode; panel: MobilePanel | null; panelContent: ReactNode; onPanel: (panel: MobilePanel | null) => void; onLeave: () => void;
   onVoice: () => void; onStopVoice: () => void; onInterrupt: () => void; onRetry?: () => void; retryIn: number; voiceActive: boolean; voiceState: string; voiceError: string; heard: string; caption: string; outcome: string; notice: string;
+  microphoneIssue?: MicrophoneStartupIssue; onMicrophoneHelp?: () => void;
   health: string; warning: string; introduction: ReactNode; soundControls?: ReactNode; goal: string; routes: string[]; actionActive: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null), details = useRef<HTMLDivElement>(null), toolbar = useRef<HTMLElement>(null), controls = useRef<HTMLDivElement>(null);
@@ -140,7 +142,14 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
     <div className={styles.stage} tabIndex={0} aria-label="Room view and camera">{scene}</div>
     <section className={styles.readout} aria-label="What matters now">
       {warning && <p className={styles.warning}>{warning}</p>}
-      {voiceError && <p role="alert">{voiceError}</p>}{onRetry && <button onClick={onRetry} disabled={retryIn>0}>{retryIn>0?`Retry in ${retryIn}s`:'Retry kept request'}</button>}
+      {voiceError && (microphoneIssue ? <div className={styles.voiceProblem} role="group" aria-label="Voice input problem" data-microphone-issue={microphoneIssue}>
+        <p role="alert">{voiceError}</p>
+        <div className={styles.voiceProblemActions}>
+          {microphoneIssue !== 'unsupported' && <button onClick={onVoice} aria-label="Try microphone again">Try again</button>}
+          {onMicrophoneHelp && <button onClick={onMicrophoneHelp}>Microphone help</button>}
+          <button onClick={()=>{onStopVoice();onPanel('rook');}}>Write instead</button>
+        </div>
+      </div> : <p role="alert">{voiceError}</p>)}{onRetry && <button onClick={onRetry} disabled={retryIn>0}>{retryIn>0?`Retry in ${retryIn}s`:'Retry kept request'}</button>}
       {notice && <p role="status">{notice}</p>}
       <div className={styles.objective} aria-label="Current situation"><small>IN THIS ROOM</small><p>{goal}</p>{routes.length > 0 && <button onClick={() => onPanel('travel')} className={styles.routeSummary}><span>Ways onward</span><span>{routes.join(' · ')}</span><small>Review routes and consequences →</small></button>}</div>
       {heard && <p className={styles.heard}>Heard: “{heard}”</p>}
@@ -148,7 +157,7 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
       {voiceActive && voiceState === 'Speaking' && caption && <div className={styles.spokenReply} aria-label="Tilly’s spoken reply"><small>TILLY</small><p>{caption}</p></div>}
     </section>
     <div ref={controls} className={styles.controls}>
-      <button className={styles.voice} onClick={voiceActive ? onStopVoice : onVoice} aria-label={voiceActive ? 'End voice mode' : 'Start voice play'} data-voice-state={voiceState}><Image src={ROOK_PORTRAIT} alt="" width={44} height={44}/><span>{voiceActive ? voiceState : 'Start voice play'}<small>{voiceActive ? 'End voice mode' : 'Speak with Tilly'}</small></span></button>
+      <button className={styles.voice} onClick={voiceActive ? onStopVoice : onVoice} aria-label={voiceActive ? 'End voice mode' : 'Start voice play'} data-voice-state={voiceState}><Image src={ROOK_PORTRAIT} alt="" width={44} height={44}/><span>{voiceActive ? voiceState : 'Start voice play'}<small>{voiceActive ? 'End voice mode' : 'Pause to send · AI voice'}</small></span></button>
       <button onClick={() => onPanel('rook')}>Write</button><button onClick={() => onPanel('things')}>Things</button><button onClick={() => onPanel('journal')}>Journal</button><button onClick={() => onPanel('travel')}>Journey</button>
     </div>
     {introduction}

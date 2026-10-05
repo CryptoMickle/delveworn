@@ -236,13 +236,20 @@ test('camera zoom keeps walk retargeting and spoken Stop at the visible feet', a
     const style = getComputedStyle(el), parent = el.parentElement!;
     return { left:parseFloat(style.left)/parent.clientWidth*100, top:parseFloat(style.top)/parent.clientHeight*100, width:parseFloat(style.width)/parent.clientWidth*100 };
   });
-  // Pause at keyup in the page, before automation latency can complete a short
-  // six-percent walk. This controls only visual progress, not game state.
-  await page.evaluate(() => document.addEventListener('keyup', event => {
-    if (!event.key.startsWith('Arrow')) return;
-    const motion = document.querySelector('[data-scene-target="player"]')?.getAnimations()[0];
-    if (motion) { motion.pause(); motion.currentTime = Number(motion.effect!.getTiming().duration)*.35; }
-  }));
+  // Pause the actual player route as soon as it is created. WebKit can delay
+  // keyup beyond this short walk; automation timing must not finish the route
+  // before we measure its visible feet. This changes only the visual clock.
+  await page.evaluate(() => {
+    const nativeAnimate = Element.prototype.animate;
+    Element.prototype.animate = function(keyframes, options) {
+      const motion = nativeAnimate.call(this, keyframes, options);
+      if (this.matches('[data-scene-target="player"]') && Array.isArray(keyframes)
+        && keyframes.length > 1 && keyframes.every(frame => typeof frame.left === 'string' && typeof frame.top === 'string')) {
+        motion.pause(); motion.currentTime = Number(motion.effect!.getTiming().duration) * .35;
+      }
+      return motion;
+    };
+  });
   const before = await feet();
   const beforeWalkingEffects = (await metrics(page)).effectStarts;
   await floor.focus(); await page.keyboard.press('ArrowRight');

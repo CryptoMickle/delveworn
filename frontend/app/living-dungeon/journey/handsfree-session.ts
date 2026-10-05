@@ -1,7 +1,8 @@
 import { resemblesVoiceEcho, VoiceActivity, voiceWav } from "./voice-activity";
+import { MicrophoneStartupError, microphoneStartupError, microphoneStartupFailure, type MicrophoneStartupIssue, type MicrophoneStartupStage } from "./microphone-error";
 export type HandsFreeStatus = "off" | "permission" | "listening" | "hearing" | "transcribing" | "paused" | "error";
 export type HandsFreeEndReason = "user" | "hidden" | "unmount" | "error";
-export type HandsFreeSnapshot = { status: HandsFreeStatus; error: string; canRetry: boolean; retryIn: number; bargeIn: boolean };
+export type HandsFreeSnapshot = { status: HandsFreeStatus; error: string; canRetry: boolean; retryIn: number; bargeIn: boolean; issue?: MicrophoneStartupIssue };
 export type VoiceCapture = { sampleRate: number; echoCancellation: boolean; close(): void };
 export type VoiceCaptureFactory = (receive: (pcm: Float32Array) => void, lost: () => void) => Promise<VoiceCapture>;
 type Callbacks = {
@@ -31,7 +32,7 @@ export class HandsFreeSession {
     const session = this.current; this.current = null; this.generation++;
     if (session) { session.abort?.abort(); this.closeCapture(session); }
     clearInterval(this.retryTimer); this.pending = null; this.retryAt = 0;
-    this.change({ status: "off", error: "", canRetry: false, retryIn: 0, bargeIn: false });
+    this.change({ status: "off", error: "", canRetry: false, retryIn: 0, bargeIn: false, issue: undefined });
     if (session) this.callbacks.onEnd(reason);
   }
   /** Discard one unfinished utterance while retaining the already-authorized capture. */
@@ -49,11 +50,11 @@ export class HandsFreeSession {
     this.change({ status: this.snapshot.status === "permission" || this.snapshot.status === "paused" ? this.snapshot.status : "listening", error: "", canRetry: false, retryIn: 0 });
     return true;
   }
-  private fail(session: ActiveSession, message: string, pending?: Blob, retryAfter = 0) {
+  private fail(session: ActiveSession, message: string, pending?: Blob, retryAfter = 0, issue?: MicrophoneStartupIssue) {
     if (this.current !== session) return;
     this.current = null; session.abort?.abort(); this.closeCapture(session); this.generation++;
     this.pending = pending ?? null; this.retryAt = Date.now() + retryAfter * 1000;
-    this.change({ status: "error", error: message, canRetry: !!pending, retryIn: retryAfter, bargeIn: false });
+    this.change({ status: "error", error: message, canRetry: !!pending, retryIn: retryAfter, bargeIn: false, issue });
     clearInterval(this.retryTimer);
     if (retryAfter) this.retryTimer = setInterval(() => {
       const retryIn = Math.max(0, Math.ceil((this.retryAt - Date.now()) / 1000)); this.change({ retryIn });
@@ -65,7 +66,7 @@ export class HandsFreeSession {
     if (this.current) return;
     clearInterval(this.retryTimer); this.pending = null; this.retryAt = 0;
     const session: ActiveSession = { generation: ++this.generation, utterance: 0, echoText: "", echoGuard: false, lastOutputAt: -Infinity, lastOutputText: "", lastFrame: Date.now() };
-    this.current = session; this.change({ status: "permission", error: "", canRetry: false, retryIn: 0, bargeIn: false });
+    this.current = session; this.change({ status: "permission", error: "", canRetry: false, retryIn: 0, bargeIn: false, issue: undefined });
     try {
       const capture = await this.capture(pcm => this.receive(session, pcm), () => this.fail(session, "The microphone stopped. Start voice play again, or write your idea."));
       if (this.current !== session) { capture.close(); return; }
@@ -78,10 +79,8 @@ export class HandsFreeSession {
       // Listening is shown only once the audio processor actually delivers samples.
     } catch (error) {
       if (this.current !== session) return;
-      const message = error instanceof Error && error.name === "NotAllowedError"
-        ? "Microphone access was not allowed. Enable it in browser settings, or write your idea."
-        : "This browser could not start hands-free audio. You can still use the microphone button or write your idea.";
-      this.fail(session, message);
+      const failure = microphoneStartupFailure(error);
+      this.fail(session, failure.message, undefined, 0, failure.issue);
     }
   }
   private receive(session: ActiveSession, pcm: Float32Array) {
@@ -159,8 +158,10 @@ export class HandsFreeSession {
 
 /** Called directly from the Start voice play gesture, before awaiting permission. */
 export const captureHandsFreeMicrophone: VoiceCaptureFactory = async (receive, lost) => {
-  if (!navigator.mediaDevices?.getUserMedia || typeof AudioContext === "undefined" || typeof AudioWorkletNode === "undefined") throw new Error("unsupported");
-  const context = new AudioContext({ latencyHint: "interactive" });
+  if (!navigator.mediaDevices?.getUserMedia || typeof AudioContext === "undefined" || typeof AudioWorkletNode === "undefined") throw new MicrophoneStartupError("unsupported");
+  let context: AudioContext;
+  try { context = new AudioContext({ latencyHint: "interactive" }); }
+  catch (error) { throw microphoneStartupError(error, "audio"); }
   let stream: MediaStream | undefined, source: MediaStreamAudioSourceNode | undefined, node: AudioWorkletNode | undefined, closing = false;
   const close = () => {
     if (closing) return; closing = true;
@@ -168,11 +169,14 @@ export const captureHandsFreeMicrophone: VoiceCaptureFactory = async (receive, l
     source?.disconnect(); stream?.getTracks().forEach(track => track.stop());
     void context.close().catch(() => undefined);
   };
+  let stage: MicrophoneStartupStage = "audio";
   try {
     // Unlock the audio context in the initiating gesture. Both requests start immediately.
     const resumed = context.resume();
     void resumed.catch(() => undefined);
+    stage = "microphone";
     stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    stage = "audio";
     await resumed;
     await context.audioWorklet.addModule("/living-dungeon/voice-capture.js");
     source = context.createMediaStreamSource(stream);
@@ -183,5 +187,5 @@ export const captureHandsFreeMicrophone: VoiceCaptureFactory = async (receive, l
     track.addEventListener("ended", () => { if (!closing) lost(); });
     source.connect(node); node.connect(context.destination); // Processor leaves its output silent.
     return { sampleRate: context.sampleRate, echoCancellation: track.getSettings().echoCancellation === true, close };
-  } catch (error) { close(); throw error; }
+  } catch (error) { close(); throw microphoneStartupError(error, stage); }
 };

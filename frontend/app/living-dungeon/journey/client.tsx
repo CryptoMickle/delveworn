@@ -7,6 +7,7 @@ import { swordCustodyDescription, swordCustodyItem, swordHeldByPlayer } from './
 import { equippedSwordAvailable } from './unshackle';
 import { rampDecision, type RampDecision } from './ramp-decision';
 import { RoomMode } from './room-mode';
+import { VoicePlayHelp } from './voice-play-help';
 import { standaloneDisplay } from './fullscreen';
 import { Introduction, useIntroduction } from './introduction-view';
 import { INTRODUCTION_STEPS, introductionCopy } from './introduction';
@@ -106,6 +107,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const [rampPrototype,setRampPrototype]=useState(false),[rampChoice,setRampChoice]=useState<RampDecision|null>(null);
   const seenRampChoices=useRef<string[]>([]);
   const [voiceHeard, setVoiceHeard] = useState(''), [voiceNotice, setVoiceNotice] = useState('');
+  const [voiceHelpOpen, setVoiceHelpOpen] = useState(false);
   const reading = useRef({ pages: [] as string[], page: 0 });
   const voiceChoice = useRef<{kind:'inspect'|'walk'; ids:string[]}|null>(null);
   const pendingIdea = useRef<{text: string; context: ConversationContext} | null>(null);
@@ -497,7 +499,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }
   function startHandsFree() {
     queue.pause('Queue paused while you speak with Tilly.'); conversationMic.cancel(); dictation.cancel(); voice.stop(); voice.unlock();
-    voiceMode.current=true; setSpokenEnabled(true); setVoiceOpen(false); setVoiceNotice('Voice play: speech is transcribed and sent after a pause. Tilly uses an AI voice. Recordings are not saved in your journey. While Listening is shown, say Stop to interrupt or End voice mode to turn off the microphone. If listening pauses during a reply, use the stop control.'); void handsFree.start();
+    voiceMode.current=true; setSpokenEnabled(true); setVoiceOpen(false); setVoiceNotice(''); if (immersive) setActivePanel(null); void handsFree.start();
   }
   const cancelConversation = conversationMic.cancel, stopVoice = voice.stop, stopHandsFree=handsFree.stop;
   useEffect(() => { cancelConversationRef.current = cancelConversation; }, [cancelConversation]);
@@ -671,7 +673,9 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
           {(reminderReports.length > 0 || owedKey) && <button className={styles.consequenceBadge} onClick={() => navigate("journal")}>{reminderReports.length > 0 && `Report: ${reportStatus(world,reminderReports[0])}`}{reminderReports.length > 0 && owedKey && " · "}{owedKey && "Gary’s key is still owed"}</button>}
           {result.length === 0 && (learning && !sidePractice ? <button className={styles.practiceHint} aria-label="Practice help" onClick={() => { setGuideOpen(true); navigate("menu"); }}>{practiceHint(world, Boolean(selected), Boolean(review))}<small>How it works →</small></button> : <p className={styles.roomHint}>Tap someone or something to look closer.</p>)}
         </>;
-  const menu = <><SoundControls sound={sound} />
+  const menu = <><VoicePlayHelp open={voiceHelpOpen} onOpenChange={setVoiceHelpOpen} issue={handsFree.issue} onStart={startHandsFree} />
+    <SoundControls sound={sound} />
+    {earlierSaveNotice && <p aria-label="Earlier saved progress">Your earlier progress is safe in <Link href="/living-dungeon/journeys">Saved games</Link>. Open it to continue or see recovery options.</p>}
     <label><input type="checkbox" checked={rampPrototype} onChange={e=>{setRampPrototype(e.target.checked);if(!e.target.checked)setRampChoice(null);try{seenRampChoices.current=JSON.parse(localStorage.getItem("delveworn-ramp-prototype-seen-v1")||"[]");}catch{seenRampChoices.current=[];}}}/> Try the optional Kevin transition experiment</label><p className={styles.small}>Shows one reminder after a real ramp repair and outstanding tool loan. It changes no rules or save history.</p>
     {conflict && <button onClick={()=>window.location.reload()}>Reload this journey</button>}
     {world.swordCustody && <p>{swordCustodyDescription(world)}</p>}
@@ -690,8 +694,9 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     onRetry={handsFree.canRetry ? ()=>{voiceMode.current=true;void handsFree.retry();} : failedIdea ? ()=>retryIdea(true) : undefined} retryIn={handsFree.canRetry?handsFree.retryIn:ideaRetryIn}
     onPanel={navigate} onLeave={()=>{closeVoice();setRoomMode(false);}} onVoice={startHandsFree} onStopVoice={closeVoice} onInterrupt={stopCurrentAction}
     voiceActive={handsFree.active} voiceState={handsFree.status==='permission'?'Allow microphone':handsFree.status==='hearing'?'Hearing you':handsFree.status==='transcribing'?'Understanding words':busy?'Thinking':voice.status==='speaking'?'Speaking':voice.status==='loading'?'Preparing reply':handsFree.status==='paused'?'Listening paused':handsFree.active?'Listening':'Microphone off'}
+    microphoneIssue={handsFree.issue} onMicrophoneHelp={()=>{setVoiceHelpOpen(true);navigate('menu');}}
     voiceError={handsFree.error||voice.error||(handsFree.status==='paused'?'Listening resumes after playback.':'')} heard={voiceHeard} caption={spokenCaption}
-    outcome={outcomeReceipt || campaignRoomGoal(world) || currentGoal(world)} notice={[earlierSaveNotice,rampChoice ? `${rampChoice.title} ${rampChoice.lines.join(' ')}${rampChoice.statedGoal?` Your stated goal: ${rampChoice.statedGoal}`:''}`:'',storageNotice,continuationNotice,conflict?'This journey changed in another tab. Reload before acting.':'',voiceNotice,review ? `${review.proposal.understanding} ${review.proposal.reason}`:'',failedIdea?.message??'',message].filter(Boolean).join(' ')}
+    outcome={outcomeReceipt || campaignRoomGoal(world) || currentGoal(world)} notice={[rampChoice ? `${rampChoice.title} ${rampChoice.lines.join(' ')}${rampChoice.statedGoal?` Your stated goal: ${rampChoice.statedGoal}`:''}`:'',storageNotice,continuationNotice,conflict?'This journey changed in another tab. Reload before acting.':'',voiceNotice,review ? `${review.proposal.understanding} ${review.proposal.reason}`:'',failedIdea?.message??'',message].filter(Boolean).join(' ')}
     actionActive={playbackPending || busy} goal={campaignRoomGoal(world) || currentGoal(world)} routes={!world.won && !journeyLost(world) ? connections.filter(c => !c.feedback.blocked).map(c => destinationName(c.destination)) : []}
     health={`${roomConditions(world).dark?"Dark":"Lit"}${roomConditions(world).smoke?" · Smoke":""} · Health ${vitality(world,'player').health}/${vitality(world,'player').max}${!swordHeldByPlayer(world)?' · Unarmed':''}`} warning={pendingOpeningWarning??''} introduction={introView}
   >{rampChoice&&<button className={styles.dismissExperiment} onClick={()=>setRampChoice(null)}>Dismiss transition reminder</button>}</RoomMode></main>;

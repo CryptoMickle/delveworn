@@ -179,3 +179,8 @@
 @media(min-width:1024px) and (min-height:600px){.roomMode .stage :global([data-arrival-speaker]){font-size:.85em}}
 
 @media(max-width:1023px) and (orientation:portrait){.soundOptions{display:none}}
+
+/* Startup failures offer a short recovery path; reference instructions live in Help. */
+.voiceProblem{border-left:2px solid #bf9c63;padding-left:10px;margin-bottom:10px}
+.voiceProblemActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.roomMode .voiceProblemActions button{font-size:.8em;min-height:40px;padding:6px 8px;white-space:normal}

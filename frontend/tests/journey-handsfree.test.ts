@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { parseVoiceCommand } from "../app/living-dungeon/journey/voice-commands";
 import { VoiceActivity, voiceWav, resemblesVoiceEcho } from "../app/living-dungeon/journey/voice-activity";
 import { HandsFreeSession, type HandsFreeSnapshot, type VoiceCapture, type VoiceCaptureFactory, type HandsFreeEndReason } from "../app/living-dungeon/journey/handsfree-session";
+import { MicrophoneStartupError } from "../app/living-dungeon/journey/microphone-error";
 const frames = (ms: number, volume = 0) => Array.from({ length: ms / 20 }, () => Float32Array.from({ length: 20 }, (_, i) => (i % 2 ? volume : -volume)));
 const push = (activity: VoiceActivity, ms: number, volume = 0, output = false) => frames(ms, volume).flatMap(frame => activity.push(frame, output));
 const settle = () => new Promise<void>(resolve => setTimeout(resolve, 0));
@@ -255,4 +256,40 @@ test("malformed or unclassified transcription replies still end the microphone s
       assert.deepEqual(h.state.ended, ["error"]); assert.deepEqual(h.state.texts, []);
     } finally { h.session.stop(); }
   }
+});
+
+
+test("microphone denial ends without sending anything; only explicit retry acquires another capture", async () => {
+  let attempts = 0;
+  const h = harness({ capture: async () => {
+    attempts++;
+    if (attempts === 1) throw new DOMException("Permission denied", "NotAllowedError");
+    return { sampleRate: 1000, echoCancellation: true, close() { h.state.closed++; } };
+  } });
+  try {
+    await h.session.start();
+    assert.equal(h.state.snapshots.at(-1)?.status, "error");
+    assert.equal(h.state.snapshots.at(-1)?.issue, "permission");
+    assert.match(h.state.snapshots.at(-1)?.error ?? "", /Microphone access was not allowed/);
+    assert.equal(h.state.snapshots.at(-1)?.canRetry, false, "there is no recording to resend");
+    assert.deepEqual(h.state.ended, ["error"]);
+    await settle(); h.session.retry(); await settle();
+    assert.equal(attempts, 1); assert.equal(h.state.requests.length, 0);
+    await h.session.start();
+    assert.equal(attempts, 2); assert.equal(h.state.snapshots.at(-1)?.status, "permission");
+    assert.equal(h.state.snapshots.at(-1)?.issue, undefined);
+    assert.equal(h.state.snapshots.at(-1)?.error, "");
+  } finally { h.session.stop(); }
+  assert.equal(h.state.closed, 1);
+});
+
+test("capture-stage audio restriction is not reported as denied microphone permission", async () => {
+  const h = harness({ capture: async () => { throw new MicrophoneStartupError("audio"); } });
+  await h.session.start();
+  assert.equal(h.state.snapshots.at(-1)?.issue, "audio");
+  assert.match(h.state.snapshots.at(-1)?.error ?? "", /Audio could not start/);
+  assert.doesNotMatch(h.state.snapshots.at(-1)?.error ?? "", /Microphone access was not allowed/);
+  assert.equal(h.state.requests.length, 0); assert.equal(h.state.snapshots.at(-1)?.canRetry, false);
+  h.session.stop();
+  assert.equal(h.state.snapshots.at(-1)?.issue, undefined);
 });
