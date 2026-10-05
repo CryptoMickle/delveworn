@@ -23,6 +23,7 @@ async function inViewport(page:Page,locator:Locator){
  await expect(locator).toBeVisible();const rect=await locator.boundingBox(),vp=page.viewportSize()!;expect(rect).not.toBeNull();
  expect(rect!.x).toBeGreaterThanOrEqual(-1);expect(rect!.y).toBeGreaterThanOrEqual(-1);expect(rect!.x+rect!.width).toBeLessThanOrEqual(vp.width+1);expect(rect!.y+rect!.height).toBeLessThanOrEqual(vp.height+1);
 }
+async function openView(page:Page){const toggle=page.getByRole('button',{name:'View controls',exact:true});if(await toggle.isVisible()&&await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();}
 async function close(page:Page){const back=page.getByRole('button',{name:'Back to the room',exact:true});if(await back.count())await back.click();}
 async function write(page:Page,text:string){
  await page.getByRole('button',{name:'Write',exact:true}).click();const another=page.getByRole('button',{name:'Try another idea',exact:true});if(await another.isVisible())await another.click();
@@ -56,12 +57,14 @@ test('room view retains drafts and world state through panels, camera, enlarged 
  await page.getByRole('button',{name:'Write',exact:true}).click();await field(page).fill('Could I make a quiet screen from the cloak?');await close(page);
  for(const name of ['Things','Journal','Journey']){await page.getByRole('button',{name,exact:true}).click();await inViewport(page,page.getByRole('button',{name:'Back to the room',exact:true}));await close(page);}
  await page.getByRole('button',{name:'Write',exact:true}).click();await expect(field(page)).toHaveValue('Could I make a quiet screen from the cloak?');await close(page);
- await page.getByRole('button',{name:'Page view',exact:true}).click();await expect(mode(page)).toHaveCount(0);if(!(await page.getByRole('button',{name:'Enter room view',exact:true}).isVisible()))await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'Enter room view',exact:true}).click();await expect(mode(page)).toBeVisible();
+ await openView(page);await page.getByRole('button',{name:'Page view',exact:true}).click();await expect(mode(page)).toHaveCount(0);if(!(await page.getByRole('button',{name:'Enter room view',exact:true}).isVisible()))await page.getByRole('button',{name:'Help and options',exact:true}).click();await page.getByRole('button',{name:'Enter room view',exact:true}).click();await expect(mode(page)).toBeVisible();
  await page.getByRole('button',{name:'Write',exact:true}).click();await expect(field(page)).toHaveValue('Could I make a quiet screen from the cloak?');await close(page);
- for(const name of ['Start voice play','Write','Things','Journal','Journey','Show the whole room'])await inViewport(page,page.getByRole('button',{name,exact:true}));
+ for(const name of ['Start voice play','Write','Things','Journal','Journey'])await inViewport(page,page.getByRole('button',{name,exact:true}));
+ await openView(page);await inViewport(page,page.getByRole('button',{name:'Show the whole room',exact:true}));
  await page.getByRole('button',{name:'Zoom in',exact:true}).click();await expect(mode(page)).toHaveCSS('--room-zoom','1.25');
  await page.screenshot({path:info.outputPath('room-zoomed.png')});
  await page.getByRole('button',{name:'Show the whole room',exact:true}).click();await expect(mode(page)).toHaveCSS('--room-zoom','1');
+ if(await page.getByRole('button',{name:'View controls',exact:true}).isVisible())await page.keyboard.press('Escape');
  const painting=page.locator('[data-room-painting]');await inViewport(page,painting);expect((await painting.boundingBox())!.height).toBeGreaterThan(150);
  await page.screenshot({path:info.outputPath('room-fitted.png')});
  await page.addStyleTag({content:'html { font-size: 200% !important; }'});

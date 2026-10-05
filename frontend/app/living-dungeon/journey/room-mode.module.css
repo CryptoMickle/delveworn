@@ -107,3 +107,69 @@
  .roomMode .introduction h2{font-size:1.15rem}
  .roomMode .introductionActions button{min-height:44px;font-size:.8rem}
 }
+
+/* Desktop keeps one continuous scene, with all reading and input alongside it.
+   Font sizes are independent from camera zoom and never change world geometry. */
+.interfaceSize,.objective,.spokenReply,.panelSituation,.desktopStop{display:none}
+@media (min-width:1100px) and (min-height:601px){
+ .roomMode{
+  --room-ui-font:clamp(1rem,.85rem + .2vw,1.25rem);
+  --room-rail-width:clamp(20rem,25vw,26rem);
+  --room-edge:16px;
+  --room-gap:16px;
+  --desktop-room-width:min(calc((var(--room-visible-height,100dvh) - var(--room-scene-header-height,40px) - 2px - var(--room-edge)*2 - var(--room-safe-top) - var(--room-safe-bottom))*1.5),calc(100vw - var(--room-safe-left) - var(--room-safe-right) - var(--room-edge)*2 - var(--room-rail-width) - var(--room-gap)));
+  display:grid;grid-template-columns:minmax(0,var(--desktop-room-width)) var(--room-rail-width);grid-template-rows:auto minmax(0,1fr) minmax(0,auto) auto;
+  justify-content:center;column-gap:var(--room-gap);padding:calc(var(--room-edge) + var(--room-safe-top)) calc(var(--room-edge) + var(--room-safe-right)) calc(var(--room-edge) + var(--room-safe-bottom)) calc(var(--room-edge) + var(--room-safe-left));
+  font-size:var(--room-ui-font);background:radial-gradient(ellipse at 45% 45%,#17271c,#08110c 75%);overflow:hidden;
+ }
+ .roomMode[data-ui-size=large]{--room-ui-font:clamp(1.2rem,1rem + .25vw,1.5rem);--room-rail-width:clamp(24rem,28vw,31rem)}
+ .roomMode .toolbar{grid-column:2;grid-row:1;position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px;padding:12px;min-height:56px;border:1px solid #506348;border-radius:10px 10px 0 0;font-size:var(--room-ui-font)}
+ .roomMode .toolbar b,.roomMode .fullHealth{display:none}.roomMode .compactHealth{display:inline}
+ .roomMode .toolbar .health{flex:1;min-width:5em}.roomMode .toolbar span{font-size:.95em}
+ .roomMode .toolbar button{font-size:.85em;min-height:44px;padding:8px 12px}
+ .roomMode .toolbar .viewToggle,.roomMode .toolbar .desktopStop{display:inline-flex}
+ .roomMode .viewTools{display:none;position:absolute;top:100%;right:0;width:100%;max-height:calc(var(--room-visible-height,100dvh) - var(--room-toolbar-height,56px) - 48px);overflow:auto;padding:12px;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#142a1f;border:1px solid #879b69;border-radius:0 0 8px 8px;box-shadow:0 8px 25px #0009}
+ .roomMode .viewTools[data-open=true]{display:flex}
+ .roomMode .viewTools button{white-space:normal}
+ .roomMode .viewTools .camera{position:static;display:flex;gap:8px;justify-content:center;width:100%}
+ .roomMode .viewTools .camera button{font-size:1em;min-width:48px;min-height:44px}
+ .roomMode .interfaceSize{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font-size:.95em}
+ .interfaceSize select{font:inherit;color:inherit;background:#0e1e17;border:1px solid #879b69;border-radius:4px;padding:8px;min-height:44px;min-width:0}
+ .roomMode .stage,.roomMode .stage :global(#journey-room){display:contents;container-type:normal}
+ .roomMode .stage :global([data-room-canvas]){grid-column:1;grid-row:1/5;align-self:center;justify-self:center;width:100%;max-width:100%;min-width:0;margin:0;overflow:hidden;border:1px solid #756d48;border-radius:4px;box-shadow:0 10px 45px #0006}
+ .roomMode .stage :global([data-room-canvas])>div:first-child{font-size:.9em;padding:10px 14px;gap:6px 16px;flex-wrap:wrap;overflow-wrap:normal;background:#14251b}
+ .roomMode .stage :global([data-room-information]){grid-column:2;grid-row:2;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scroll-padding:12px;background:#112319;border-inline:1px solid #506348;font-size:.9em;padding:8px 0}
+ .roomMode .stage :global([data-room-information] [class*=walkStatus]),.roomMode .stage :global([aria-label="Room conditions"]),.roomMode .stage :global([data-room-information] [class*=companyStatus]){font-size:inherit}
+ .roomMode .stage :global([data-room-information] small),.roomMode .stage :global([aria-label="Room conditions"] span){font-size:.85em}
+ .roomMode .stage :global([data-room-information]) p{font-size:inherit;line-height:1.5;padding-inline:12px}
+ .roomMode .stage :global([data-room-information]) button,.roomMode .stage :global([data-room-information]) summary{font-size:inherit;min-height:44px}
+ .roomMode .stage :global([data-room-information])>div:has(>details){flex-direction:column;align-items:stretch;gap:4px}
+ .roomMode .stage :global([data-room-information] details){min-width:0;max-width:100%;margin:4px 12px;font-size:inherit}
+ .roomMode .stage :global([aria-label="More materials in this room"]){position:static;width:100%;max-height:none;overflow:visible;box-shadow:none}
+ .roomMode .stage :global([data-room-information] [class*=momentControls]){flex-wrap:wrap;font-size:inherit;gap:8px}
+ .roomMode .stage :global([data-room-information] [class*=momentControls])>span{flex-basis:100%}
+ .roomMode .readout{grid-column:2;grid-row:3;min-height:0;max-height:38dvh;overflow:auto;overscroll-behavior:contain;padding:16px;border-inline:1px solid #506348;font-size:1em;scroll-padding:12px}
+ .roomMode .readout .heard,.roomMode .readout .warning{font-size:.9em}
+ .roomMode .readout p{line-height:1.5;margin:6px 0}
+ .roomMode .objective{display:block}.objective>small,.spokenReply>small{font-size:.7em;letter-spacing:.12em;color:#becda5}
+ .roomMode .objective>p{font-size:1.05em;color:#f0e8cf}
+ .roomMode .routeSummary{display:block;width:100%;min-height:44px;padding:10px;margin:12px 0;font-size:.85em;background:#1d3325;border-color:#637b52;white-space:normal}
+ .routeSummary span,.routeSummary small{display:block}.routeSummary span:first-child{font-weight:700;margin-bottom:4px}.routeSummary small{font-size:.85em;color:#bed1af;margin-top:6px}
+ .roomMode .repeatedGoal{display:none}
+ .roomMode .spokenReply{display:block;margin-top:12px;padding-top:12px;border-top:1px solid #667657;color:#edf3db}
+ .roomMode .controls{grid-column:2;grid-row:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:1px solid #506348;border-top:0;border-radius:0 0 10px 10px;background:#112319}
+ .roomMode .controls button{font-size:.95em;min-height:46px;min-width:0;white-space:normal;padding:10px;overflow-wrap:normal;text-align:center}
+ .roomMode .controls .voice{grid-column:1/-1;min-width:0;justify-content:flex-start;gap:14px;padding:10px 14px;border-radius:14px;background:#253c29;border-color:#8ca675;font-size:1.05em}
+ .roomMode .voice img{width:60px;height:60px;flex-shrink:0}.roomMode .voice small{font-size:.75em}
+ .roomMode .details,.roomMode>.introduction{position:relative;grid-column:2;grid-row:2/4;align-self:stretch;inset:auto;margin:0;width:100%;height:100%;min-height:0;max-height:none;border:1px solid #809563;border-radius:0;box-shadow:none;background:#14291d;z-index:2;overflow:hidden;font-size:1em}
+ .roomMode .details>header{padding:12px;gap:8px;flex-wrap:wrap}.roomMode .details h2{font-size:1.15em}.roomMode .details>header button{font-size:.8em;min-height:44px}
+ .roomMode .panelSituation{display:block;flex-basis:100%;font-size:.85em;line-height:1.4;color:#d5dfc5;margin:2px 0}
+ .roomMode .detailsBody{padding:14px}.roomMode .detailsBody :global(p),.roomMode .detailsBody :global(label),.roomMode .detailsBody :global(li){font-size:1em;line-height:1.5}
+ .roomMode .detailsBody :global(button),.roomMode .detailsBody :global(textarea),.roomMode .detailsBody :global(input){font-size:1em}
+ .roomMode .detailsBody :global(small){font-size:.85em}.roomMode .detailsBody :global(h2){font-size:1.35em}.roomMode .detailsBody :global(h3){font-size:1.1em}
+ .roomMode>.introduction{z-index:3;padding:16px}.roomMode .introduction p{font-size:1em;line-height:1.5}.roomMode .introduction h2{font-size:1.35em}.roomMode .introduction button{font-size:.9em;min-height:44px}
+ .roomMode .stage :global([data-label-for]){font-size:.9em}.roomMode .stage :global([data-label-for] small){font-size:.8em}
+ .roomMode .stage :global([data-object-label]),.roomMode .stage :global([data-room-landmark]){font-size:.8em;max-width:10em}
+ .roomMode .stage :global([class*=sceneSpeech]),.roomMode .stage :global([class*=momentLabel]){font-size:1em;max-width:min(420px,55%)}
+ .roomMode[data-panel-open=true] .stage :global([data-room-information]),.roomMode:has(>.introduction) .stage :global([data-room-information]),.roomMode[data-panel-open=true] .readout,.roomMode:has(>.introduction) .readout{visibility:hidden}
+}

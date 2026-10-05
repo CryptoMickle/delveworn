@@ -8,16 +8,28 @@ import { ROOK_PORTRAIT } from '../mind/art';
 import type { MobilePanel } from './mobile-sheet';
 import styles from './room-mode.module.css';
 const titles: Record<MobilePanel, string> = { rook: 'Your idea', inspect: 'Look closer', things: 'People & things', journal: 'Your journal', travel: 'Your journey', menu: 'Help & options' };
-export function RoomMode({ camera, onCamera, scene, children, panel, panelContent, onPanel, onLeave, onVoice, onStopVoice, onInterrupt, onRetry, retryIn, voiceActive, voiceState, voiceError, heard, caption, outcome, notice, health, warning, introduction }: {
+export function RoomMode({ camera, onCamera, scene, children, panel, panelContent, onPanel, onLeave, onVoice, onStopVoice, onInterrupt, onRetry, retryIn, voiceActive, voiceState, voiceError, heard, caption, outcome, notice, health, warning, introduction, goal, routes, actionActive }: {
   camera:{zoom:number;x:number;y:number};onCamera:(value:{zoom:number;x:number;y:number})=>void;scene: ReactNode; children?: ReactNode; panel: MobilePanel | null; panelContent: ReactNode; onPanel: (panel: MobilePanel | null) => void; onLeave: () => void;
   onVoice: () => void; onStopVoice: () => void; onInterrupt: () => void; onRetry?: () => void; retryIn: number; voiceActive: boolean; voiceState: string; voiceError: string; heard: string; caption: string; outcome: string; notice: string;
-  health: string; warning: string; introduction: ReactNode;
+  health: string; warning: string; introduction: ReactNode; goal: string; routes: string[]; actionActive: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null), details = useRef<HTMLDivElement>(null), toolbar = useRef<HTMLElement>(null), controls = useRef<HTMLDivElement>(null);
   const fullscreenHelp = useRef<HTMLDialogElement>(null), fullscreenTrigger = useRef<HTMLButtonElement>(null);
   const viewToolsId = useId();
   const viewTrigger = useRef<HTMLButtonElement>(null), viewTools = useRef<HTMLDivElement>(null);
   const [viewToolsOpen, setViewToolsOpen] = useState(false);
+  const [interfaceSize, setInterfaceSize] = useState<'standard' | 'large'>('standard');
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      try { setInterfaceSize(localStorage.getItem('delveworn-desktop-ui-size-v1') === 'large' ? 'large' : 'standard'); } catch { /* Device preferences are optional. */ }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  function changeInterfaceSize(value: string) {
+    const size = value === 'large' ? 'large' : 'standard';
+    setInterfaceSize(size);
+    try { localStorage.setItem('delveworn-desktop-ui-size-v1', size); } catch { /* Keep the choice for this visit. */ }
+  }
   const [fullscreenError, setFullscreenError] = useState('');
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
   const [standalone, setStandalone] = useState(false);
@@ -107,7 +119,7 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
     if (fullscreenElement() === root.current) void exitFullscreen().catch(() => undefined);
     onLeave();
   }
-  return <div ref={root} className={styles.roomMode} style={{"--room-zoom":camera.zoom,"--room-x":`${camera.x}%`,"--room-y":`${camera.y}%`} as CSSProperties} data-room-mode="immersive" data-display-mode={nativeFullscreen ? 'fullscreen' : standalone ? 'standalone' : 'browser'}>
+  return <div ref={root} className={styles.roomMode} style={{"--room-zoom":camera.zoom,"--room-x":`${camera.x}%`,"--room-y":`${camera.y}%`} as CSSProperties} data-room-mode="immersive" data-ui-size={interfaceSize} data-voice-active={voiceActive} data-panel-open={Boolean(panel)} data-display-mode={nativeFullscreen ? 'fullscreen' : standalone ? 'standalone' : 'browser'}>
     <header ref={toolbar} className={styles.toolbar}>
       <b>The Living Dungeon</b>
       <span className={styles.health}><span className={styles.fullHealth}>{health}</span><span className={styles.compactHealth} aria-label={health}>{health.replace('Health ', '')}</span></span>
@@ -116,19 +128,24 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
       <div ref={viewTools} id={viewToolsId} className={styles.viewTools} data-open={viewToolsOpen} role="group" aria-label="Room display options">
         {(!standalone || nativeFullscreen) && <button ref={fullscreenTrigger} onClick={fullscreen} disabled={fullscreenPending}>{nativeFullscreen ? 'Exit fullscreen' : 'Fullscreen'}</button>}
         <button onClick={leaveRoomView}>Page view</button>
+        <label className={styles.interfaceSize}>Interface size<select value={interfaceSize} onChange={event => changeInterfaceSize(event.target.value)}><option value="standard">Standard</option><option value="large">Large</option></select></label>
         <div className={styles.camera}>
           <button onClick={()=>onCamera({...camera,zoom:Math.min(2,camera.zoom+.25)})} aria-label="Zoom in">+</button>
           <button onClick={()=>onCamera({zoom:1,x:50,y:50})} aria-label="Show the whole room">Fit</button>
           <button onClick={()=>onCamera({...camera,zoom:Math.max(1,camera.zoom-.25)})} aria-label="Zoom out">−</button>
         </div>
       </div>
-      {voiceActive && <button onClick={onInterrupt} aria-label="Stop current action">Stop</button>}
+      {(voiceActive || actionActive) && <button className={voiceActive ? undefined : styles.desktopStop} onClick={onInterrupt} aria-label="Stop current action">Stop</button>}
     </header>
     <div className={styles.stage} tabIndex={0} aria-label="Room view and camera">{scene}</div>
     <section className={styles.readout} aria-label="What matters now">
-      {warning && <p className={styles.warning}>{warning}</p>}{heard && <p className={styles.heard}>Heard: “{heard}”</p>}
-      <p role="status">{notice || outcome || caption || 'Look around, then tell Tilly what you want to try.'}</p>
+      {warning && <p className={styles.warning}>{warning}</p>}
       {voiceError && <p role="alert">{voiceError}</p>}{onRetry && <button onClick={onRetry} disabled={retryIn>0}>{retryIn>0?`Retry in ${retryIn}s`:'Retry kept request'}</button>}
+      {notice && <p role="status">{notice}</p>}
+      <div className={styles.objective} aria-label="Current situation"><small>IN THIS ROOM</small><p>{goal}</p>{routes.length > 0 && <button onClick={() => onPanel('travel')} className={styles.routeSummary}><span>Ways onward</span><span>{routes.join(' · ')}</span><small>Review routes and consequences →</small></button>}</div>
+      {heard && <p className={styles.heard}>Heard: “{heard}”</p>}
+      {!notice && <p role="status" className={outcome !== goal ? undefined : styles.repeatedGoal}>{outcome || caption || 'Look around, then tell Tilly what you want to try.'}</p>}
+      {voiceActive && voiceState === 'Speaking' && caption && <div className={styles.spokenReply} aria-label="Tilly’s spoken reply"><small>TILLY</small><p>{caption}</p></div>}
     </section>
     <div ref={controls} className={styles.controls}>
       <button className={styles.voice} onClick={voiceActive ? onStopVoice : onVoice} aria-label={voiceActive ? 'End voice mode' : 'Start voice play'} data-voice-state={voiceState}><Image src={ROOK_PORTRAIT} alt="" width={44} height={44}/><span>{voiceActive ? voiceState : 'Start voice play'}<small>{voiceActive ? 'End voice mode' : 'Speak with Tilly'}</small></span></button>
@@ -136,7 +153,7 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
     </div>
     {introduction}
     {panel && <section className={styles.details} aria-label={titles[panel]}>
-      <header><h2>{titles[panel]}</h2><button onClick={() => onPanel(null)}>Back to the room</button></header>
+      <header><h2>{titles[panel]}</h2><button onClick={() => onPanel(null)}>Back to the room</button><p className={styles.panelSituation}>{warning || goal}</p></header>
       <div ref={details} className={styles.detailsBody} tabIndex={-1} data-room-details>{panelContent}</div>
     </section>}
     <dialog ref={fullscreenHelp} className={fullscreenStyles.help} aria-labelledby="fullscreen-help-title" onClose={() => fullscreenTrigger.current?.focus({ preventScroll: true })}>

@@ -25,16 +25,22 @@ async function setup(page: Page, kind: 'standard' | 'webkit' | 'missing' | 'reje
   await page.goto('/living-dungeon/learn'); await expect(room(page)).toBeVisible();
   return page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY);
 }
+async function openView(page: Page) {
+  const toggle = page.getByRole('button', { name: 'View controls', exact: true });
+  if (await toggle.isVisible() && await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
+}
 async function unchanged(page: Page, original: string | null) {
   expect(await page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY)).toBe(original);
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe('fullscreen-original-preserved');
 }
 for (const kind of ['standard', 'webkit'] as const) test(`${kind} fullscreen reflects browser entry and exit without leaving the room or changing a save`, async ({ page }) => {
   const original = await setup(page, kind);
+  await openView(page);
   await page.getByRole('button', { name: 'Fullscreen', exact: true }).click();
   await expect(room(page)).toHaveAttribute('data-display-mode', 'fullscreen');
   await page.getByRole('button', { name: 'Exit fullscreen', exact: true }).click();
   await expect(room(page)).toHaveAttribute('data-display-mode', 'browser');
+  await openView(page);
   await page.getByRole('button', { name: 'Fullscreen', exact: true }).click();
   await page.evaluate(kind => kind === 'webkit' ? (document as Document & { webkitExitFullscreen(): void }).webkitExitFullscreen() : document.exitFullscreen(), kind);
   await expect(page.getByRole('button', { name: 'Fullscreen', exact: true })).toBeVisible();
@@ -42,6 +48,7 @@ for (const kind of ['standard', 'webkit'] as const) test(`${kind} fullscreen ref
 });
 for (const kind of ['missing', 'rejected'] as const) test(`${kind} fullscreen offers an honest Home Screen route and keeps the current game intact`, async ({ page }, info) => {
   const original = await setup(page, kind);
+  await openView(page);
   await page.getByRole('button', { name: 'Fullscreen', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Play without browser bars' });
   await expect(dialog).toBeVisible(); await expect(dialog).toContainText('separate progress');
