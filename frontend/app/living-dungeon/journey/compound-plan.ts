@@ -48,10 +48,17 @@ export function compoundPlanSourceIssue(text: string, plan: CompoundPlan | undef
   const allIntents = normalizeSource([plan.firstAction, ...plan.queuedActions].join(" "));
   const conditionCount = (value: string) => [...value.matchAll(/\b(?:if|unless|provided that|on condition that)\b/g)].length;
   if (conditionCount(original) > conditionCount(allIntents)) return "compound-plan:condition-omitted";
+  // Explicit negative restrictions must survive in retained request metadata.
+  // This lexical guard detects omissions, not equivalent meanings or scope.
+  const negativeCount = (value: string) => [...value.matchAll(/\b(?:do not|don't|never|without)\b/g)].length;
+  if (negativeCount(original) > negativeCount(allIntents)) return "compound-plan:negation-omitted";
   const before = original.slice(0, start), after = original.slice(start + first.length);
   if (!condition.test(first) && (condition.test(before)
     || /^\s+(?:(?:only|but only)\s+)?(?:if|unless|provided that|on condition that)\b/.test(after)))
     return "compound-plan:first-condition-omitted";
+  if (!/\bwithout\b/.test(first) && (/^\s+without\b/.test(after)
+    || /^without\b[^,;.!?]+,\s*$/.test(before)))
+    return "compound-plan:first-negation-omitted";
   return "";
 }
 

@@ -1,0 +1,72 @@
+{
+  "evidence": "Observed isolated live provider replies, 2026-10-07. Proposals were not executed; source evidence is preserved in audit/living-dungeon-ai-performance-2026-10-07.",
+  "text": "Take Gary's key, unlock Milo with it, and leave this room with Milo. Do not attack anyone.",
+  "candidate": {
+    "revision": 0,
+    "runId": "perf-candidate-1-synthetic",
+    "requestId": "perf-candidate-1-synthetic",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You try to take Gary's Iron key without attacking him.",
+      "assumption": "Gary is alert and holding the key, so this is a bold theft attempt.",
+      "reason": "If it works, you will have the key; Gary may resist either way.",
+      "risk": "bold",
+      "agreements": [],
+      "effects": [
+        {
+          "target": "key",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "",
+          "kind": "move"
+        }
+      ]
+    },
+    "queuedActions": [
+      "unlock Milo with it",
+      "leave this room with Milo"
+    ],
+    "firstAction": "Take Gary's key",
+    "message": ""
+  },
+  "baseline": {
+    "revision": 0,
+    "runId": "perf-baseline-1-synthetic",
+    "requestId": "perf-baseline-1-synthetic",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You reach for Gary’s Iron key without attacking him.",
+      "assumption": "",
+      "reason": "Gary is guarding it, so taking it by force is a bold attempt.",
+      "risk": "bold",
+      "agreements": [],
+      "effects": [
+        {
+          "target": "key",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "",
+          "kind": "move"
+        }
+      ]
+    },
+    "queuedActions": [
+      "unlock Milo with it",
+      "leave this room with Milo. Do not attack anyone."
+    ],
+    "firstAction": "Take Gary's key",
+    "message": ""
+  }
+}

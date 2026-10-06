@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import captured from '../fixtures/social-correction-live.json';
-import {restoreSave,type Save} from '../../app/living-dungeon/journey/engine';
+import {restoreSave,upgradeLivingSave,type Save} from '../../app/living-dungeon/journey/engine';
 import {readJourney,groundedContext} from '../../app/living-dungeon/journey/journal-memory';
 import {newHeartSave} from '../../app/living-dungeon/journey/side-trip';
 import {OPENING_SAVE_KEY,SAVE_KEY,GUIDE_SAVE_KEY,EXPEDITION_SAVE_KEY,DEEPER_SAVE_KEY,HEART_SAVE_KEY,SIDE_SAVE_KEY} from '../../app/living-dungeon/journey/save-keys';
@@ -12,6 +12,11 @@ const saved=(page:Page)=>page.evaluate(key=>localStorage.getItem(key),OPENING_SA
 const scene=(page:Page)=>page.getByLabel('The room as it is now');
 const playerAdmission=captured[0].reply.proposal.effects.find(e=>e.target==='player')!.text;
 const followupReply=captured[1].reply.proposal.effects.find(e=>e.target==='gary')!.text;
+
+// Continuing the historical captured run explicitly enables future repair
+// support rules. Compare the full current world after that existing migration;
+// do not drop marker fields or weaken ownership, dialogue or save assertions.
+const expectedWorld=(save:Save)=>restoreSave(upgradeLivingSave(save));
 
 function noDeal(save:Save) {
  const world=restoreSave(save)!;
@@ -43,7 +48,7 @@ test('captured admission stays visible through reload and reaches the next reque
   const record=captured[requests++];expect(record).toBeTruthy();
   const body=route.request().postDataJSON(),world=restoreSave(body.save)!;
   expect(body.text).toBe(record.request.text);
-  expect(world).toEqual(restoreSave(record.request.save));
+  expect(world).toEqual(expectedWorld(record.request.save as Save));
   if(requests===2){
    const read=readJourney(body.save)!;
    const context=groundedContext(read.world,read.memory,body.text);
@@ -57,7 +62,7 @@ test('captured admission stays visible through reload and reaches the next reque
  await compose(page,captured[0].request.text);await finishAction(page);
  expect(captured[0].reply.proposal.garyDecision).toBe('counteroffer');
  const firstRaw=(await saved(page))!;noDeal(JSON.parse(firstRaw));
- expect(restoreSave(JSON.parse(firstRaw))).toEqual(restoreSave(captured[0].after));
+ expect(restoreSave(JSON.parse(firstRaw))).toEqual(expectedWorld(captured[0].after as Save));
  await closePanel(page);
  const receipt=page.getByLabel('Room outcome',{exact:true});
  if(onPhone(page))await receipt.click();else await receipt.getByRole('button',{name:'Full details',exact:true}).click();
@@ -83,7 +88,7 @@ test('captured admission stays visible through reload and reaches the next reque
  await expect(response).toContainText('Gary said');
  await page.screenshot({path:info.outputPath('gary-remembers-the-admission.png')});
  const finalRaw=(await saved(page))!;noDeal(JSON.parse(finalRaw));
- expect(restoreSave(JSON.parse(finalRaw))).toEqual(restoreSave(captured[1].after));
+ expect(restoreSave(JSON.parse(finalRaw))).toEqual(expectedWorld(captured[1].after as Save));
  await page.reload();await expect(scene(page)).toBeVisible();expect(await saved(page)).toBe(finalRaw);
  expect(requests).toBe(2);
  expect(await page.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),protectedKeys)).toEqual(protectedKeys.map(()=>protectedSave));
