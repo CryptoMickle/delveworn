@@ -60,12 +60,20 @@ for(const [index,record] of cases.entries())test(`${record.name} measures actual
  const at=(stage:string)=>clock.events.find(e=>e.stage===stage)!.ms;
  expect(at('save')).toBeGreaterThanOrEqual(at('response-parsed'));expect(at('first-room-frame')).toBeGreaterThanOrEqual(at('save'));
  const playbackMs=at('playback-finished')-at('first-room-frame');
+ const calculatedPlaybackMs=moment.beats.reduce((sum,beat)=>sum+beatDuration(beat),0);
+ // The recorded support swap must finish on the shortened browser timeline,
+ // not merely compute shorter waits while an older built client still lingers.
+ if(index===1){
+  expect(calculatedPlaybackMs).toBeLessThanOrEqual(9815.29605327143*.7);
+  expect(playbackMs).toBeLessThanOrEqual(calculatedPlaybackMs+750);
+ }
+ await page.screenshot({path:info.outputPath('playback-finished.png')});
  const raw=await page.evaluate(key=>localStorage.getItem(key),record.key),after=restoreSave(JSON.parse(raw!) as Save)!;
  expect(after.turn).toBe(outcome.world.turn);expect(after.things).toEqual(outcome.world.things);expect(after.agreements).toEqual(outcome.world.agreements);
  const beforeReplay=raw;await page.getByRole('button',{name:'Replay room action',exact:true}).click();await page.getByRole('button',{name:'Done',exact:true}).click();
  expect(await page.evaluate(key=>localStorage.getItem(key),record.key)).toBe(beforeReplay);
  expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe('timing-other-preserved');expect(errors).toEqual([]);
- await writeFile(info.outputPath('timing.json'),JSON.stringify({record:index+1,reference:record.name,project:info.project.name,phase:process.env.LIVING_PLAYBACK_PHASE??'current',source:'Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.',historicalRequestMs:record.historical?.ms??null,historicalServerTiming:record.historical?.timing??null,calculatedPlaybackMs:moment.beats.reduce((sum,beat)=>sum+beatDuration(beat),0),measuredPlaybackMs:playbackMs,events:clock.events,observedBeats:clock.beats,worldHash:createHash('sha256').update(JSON.stringify(after)).digest('hex')},null,2));
+ await writeFile(info.outputPath('timing.json'),JSON.stringify({record:index+1,reference:record.name,project:info.project.name,phase:process.env.LIVING_PLAYBACK_PHASE??'current',source:'Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.',historicalRequestMs:record.historical?.ms??null,historicalServerTiming:record.historical?.timing??null,calculatedPlaybackMs,measuredPlaybackMs:playbackMs,events:clock.events,observedBeats:clock.beats,worldHash:createHash('sha256').update(JSON.stringify(after)).digest('hex')},null,2));
 });
 
 test('preparation keeps physical routes, pause, speed, skip and reduced-motion replay',async({page},info)=>{

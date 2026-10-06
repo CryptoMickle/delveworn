@@ -246,6 +246,11 @@ export function beatDuration(beat: RoomBeat): number {
   if (beat.kind === "speech" || beat.kind === "interrupted") return Math.min(9000, Math.max(3500, beat.text.length * 38));
   if (beat.kind === "strike") return 360;
   if (beat.preparation) return 500;
+  // A committed material-use receipt finishes with its tool gesture. Separate
+  // consequences (closure, injury, refusal, reports) keep their own dwell.
+  if (beat.kind === "notice" && beat.interaction?.kind === "tool"
+    && ["brace", "connect", "detach"].includes(beat.interaction.gesture ?? "")
+    && beat.interaction.materials?.length) return 1000;
   if (["transfer", "open", "closed"].includes(beat.kind)) return 1200;
   return 1800;
 }

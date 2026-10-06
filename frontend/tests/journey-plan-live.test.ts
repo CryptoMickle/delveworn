@@ -31,9 +31,18 @@ for(const [index,row] of rows.entries())test(`captured c65c93a ${row.id} execute
  if(row.id==='milo-repair'){
   const support=stage.beats.findIndex(beat=>beat.target==='milo'&&beat.text.startsWith('Milo steadies'));
   const repaired=stage.beats.findIndex(beat=>beat.target==='stores-door'&&beat.condition?.tag==='broken'&&beat.condition.enabled===false);
-  assert.equal(support,row.verified.miloSupportBeat);assert.equal(repaired,row.verified.repairCompleteBeat);assert.ok(support>=0&&repaired>support);
+  const opened=stage.beats.findIndex(beat=>beat.kind==='open'&&beat.target==='stores-door');
+  assert.equal(support,row.verified.miloSupportBeat);
+  // Keep the captured response and save immutable. The historical completion
+  // index preceded the fix that stages the fitted part before an opening;
+  // verify that physical sequence rather than restoring its obsolete index.
+  assert.ok(support>=0&&repaired>support&&opened>repaired,'Milo supports the repair before the finished ramp opens');
   for(const actor of ['player','milo'])assert.ok(stage.beats.slice(0,support).some(beat=>beat.kind==='approach'&&beat.target===actor));
   assert.ok(stage.beats[support].frame!.things.find(t=>t.id==='stores-door')!.tags.includes('broken'));
+  const repairTags=stage.beats[repaired].frame!.things.find(t=>t.id==='stores-door')!.tags;
+  assert.equal(repairTags.includes('broken'),false);assert.equal(repairTags.includes('open'),false);
+  const openedTags=stage.beats[opened].frame!.things.find(t=>t.id==='stores-door')!.tags;
+  assert.equal(openedTags.includes('broken'),false);assert.equal(openedTags.includes('open'),true);
   assert.equal(after.things.find(t=>t.id==='stores-door')!.tags.includes('broken'),false);
   assert.equal(after.attachments.filter(link=>link.material==='stores-boards').length,1);
   assert.equal(after.things.filter(t=>t.id==='stores-boards').length,1);

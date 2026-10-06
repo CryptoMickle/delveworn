@@ -3,22 +3,25 @@ import {test,expect,type Page} from "@playwright/test";
 import {SAVE_KEY,GUIDE_SAVE_KEY,restoreSave} from "../../app/living-dungeon/journey/engine";
 import {effect,proposal} from "../fixtures/journey";
 import {compose,finishAction} from "./journey-navigation";
+import {VOICE_SAMPLE_RATE} from "../../app/living-dungeon/journey/voice-audio";
 type Started = {when:number;now:number;duration:number;length:number;first:number;last:number;ended:boolean;stopped:boolean};
 type Probe = {texts:string[]; starts:Started[]; streams:ReadableStreamDefaultController<Uint8Array>[]; emit:(index:number,samples:number,end?:boolean)=>void};
 const bubble=(page:Page)=>page.getByRole("complementary",{name:"Speak with Tilly"});
 const metrics=(page:Page)=>page.evaluate(()=>{const p=(window as unknown as {playoutProbe:Probe}).playoutProbe;return {texts:p.texts,starts:p.starts};});
 const emit=(page:Page,index:number,samples:number,end=false)=>page.evaluate(({index,samples,end})=>(window as unknown as {playoutProbe:Probe}).playoutProbe.emit(index,samples,end),{index,samples,end});
 async function setup(page:Page,realSpeech=false){
- await page.addInitScript(({main,realSpeech})=>{
+ await page.addInitScript(({main,realSpeech,speechSampleRate})=>{
   localStorage.setItem(main,"voice-order-main-preserved");
   const probe:Probe={texts:[],starts:[],streams:[],emit(index,samples,end=false){const pcm=new Uint8Array(samples*2),view=new DataView(pcm.buffer);for(let i=0;i<samples;i++)view.setInt16(i*2,6000+index*2000,true);try{if(samples)probe.streams[index].enqueue(pcm);if(end)probe.streams[index].close();}catch{}}};
   Object.assign(window,{playoutProbe:probe});
-  const start=AudioBufferSourceNode.prototype.start,stop=AudioBufferSourceNode.prototype.stop,records=new WeakMap<AudioBufferSourceNode,Started>();
-  AudioBufferSourceNode.prototype.start=function(...args){if((this.buffer?.length??0)>1){const data=this.buffer!.getChannelData(0),record={when:args[0]??this.context.currentTime,now:this.context.currentTime,duration:data.length/this.buffer!.sampleRate/this.playbackRate.value,length:data.length,first:data[0],last:data.at(-1)!,ended:false,stopped:false};probe.starts.push(record);records.set(this,record);this.addEventListener("ended",()=>{record.ended=true;});}return start.apply(this,args);};
+  const start=AudioBufferSourceNode.prototype.start,stop=AudioBufferSourceNode.prototype.stop,records=new WeakMap<AudioBufferSourceNode,Started>(),voiceContexts=new WeakSet<BaseAudioContext>();
+  // Tilly unlocks her own context with one silent 24kHz sample. Game ambience
+  // and effects use another context; keep them running outside the voice probe.
+  AudioBufferSourceNode.prototype.start=function(...args){if(this.buffer?.length===1&&this.buffer.numberOfChannels===1&&this.buffer.sampleRate===speechSampleRate)voiceContexts.add(this.context);if(voiceContexts.has(this.context)&&(this.buffer?.length??0)>1){const data=this.buffer!.getChannelData(0),record={when:args[0]??this.context.currentTime,now:this.context.currentTime,duration:data.length/this.buffer!.sampleRate/this.playbackRate.value,length:data.length,first:data[0],last:data.at(-1)!,ended:false,stopped:false};probe.starts.push(record);records.set(this,record);this.addEventListener("ended",()=>{record.ended=true;});}return start.apply(this,args);};
   AudioBufferSourceNode.prototype.stop=function(...args){const record=records.get(this);if(record)record.stopped=true;return stop.apply(this,args);};
   const original=window.fetch.bind(window);
   window.fetch=async(url,init)=>{if(String(url)!=="/api/living-dungeon/speak")return original(url,init);probe.texts.push(JSON.parse(String(init?.body)).text);if(realSpeech)return original(url,init);return new Response(new ReadableStream<Uint8Array>({start(c){probe.streams.push(c);}}),{headers:{"content-type":"audio/pcm"}});};
- },{main:SAVE_KEY,realSpeech});
+ },{main:SAVE_KEY,realSpeech,speechSampleRate:VOICE_SAMPLE_RATE});
  await page.route("**/api/living-dungeon/journey",route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;return route.fulfill({json:{source:"ai",proposal:proposal([effect({target:"player",text:"Gary, are you hungry?"}),effect({target:"gary",text:"Yes. Very hungry."}),effect({target:"player",text:"Would cheese help?"}),effect({target:"gary",text:"Cheese would help."})]),requestId:b.requestId,runId:w.runId,revision:w.turn}});});
  await page.goto("/living-dungeon/learn");await compose(page,"Ask Gary about his hunger, then offer him cheese.");await finishAction(page);await page.getByRole("button",{name:"Speak with Tilly",exact:true}).click();await bubble(page).getByRole("button",{name:"Listen",exact:true}).click();await expect.poll(async()=>(await metrics(page)).texts.length).toBe(1);
  expect((await metrics(page)).texts[0]).not.toMatch(/(?:^|\s)(?:You|Gary):/);
