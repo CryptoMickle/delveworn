@@ -1,0 +1,72 @@
+
+Running 26 tests using 1 worker
+
+(node:46021) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:175:5 › continuous voice play overlaps two pickups with 5000ms PCM preparation and keeps the same microphone (15.7s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-handsfree-flow.spec.ts:263:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (9.2s)
+  ✘   3 [desktop-chromium] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › pause and speed changes preserve the walking pose, leg phase and actor route (15.0s)
+(node:46090) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 0ms PCM preparation (6.1s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation (10.4s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:141:5 › room pause and replay never duplicate narration; explicit voice stop preserves the committed pickups (2.1s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:158:5 › stopping pending pickup speech prevents late audio and leaves the resolved room replayable (9.8s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:172:5 › unavailable pickup speech lets the room finish without another action or hidden audio request (5.5s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:179:5 › pickup speech startup has a bounded deadline and cannot start after its fallback collection (15.2s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:193:5 › manual room pause survives pickup voice preparation and resumes only when the player chooses Play (11.4s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:29:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (4.9s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:35:5 › small delayed packets buffer before the first word, then play in one continuous timeline (5.2s)
+  ✓  13 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:46:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.0s)
+(node:46231) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:175:5 › continuous voice play overlaps two pickups with 5000ms PCM preparation and keeps the same microphone (19.4s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-handsfree-flow.spec.ts:263:5 › speech onset stops playing audio promptly; repeat and Stop never repeat a committed action (10.5s)
+{"project":"small-iphone-webkit","before":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"immediate":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"later":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"poseBefore":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":179.2,"duration":560},{"state":"paused","time":179.2,"duration":560}]},"poseImmediate":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":89.6,"duration":280},{"state":"paused","time":89.6,"duration":280}]},"poseLater":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":89.6,"duration":280},{"state":"paused","time":89.6,"duration":280}]},"uiStillPaused":true,"movedWhilePaused":false,"saveUnchanged":true}
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › pause and speed changes preserve the walking pose, leg phase and actor route (7.0s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 0ms PCM preparation (5.4s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation (11.4s)
+  ✓  19 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:141:5 › room pause and replay never duplicate narration; explicit voice stop preserves the committed pickups (4.8s)
+  ✓  20 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:158:5 › stopping pending pickup speech prevents late audio and leaves the resolved room replayable (10.8s)
+  ✓  21 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:172:5 › unavailable pickup speech lets the room finish without another action or hidden audio request (5.7s)
+  ✓  22 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:179:5 › pickup speech startup has a bounded deadline and cannot start after its fallback collection (15.8s)
+  ✓  23 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:193:5 › manual room pause survives pickup voice preparation and resumes only when the player chooses Play (11.5s)
+  ✓  24 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:29:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (2.4s)
+  ✓  25 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:35:5 › small delayed packets buffer before the first word, then play in one continuous timeline (6.7s)
+  ✓  26 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:46:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.7s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › pause and speed changes preserve the walking pose, leg phase and actor route 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-person-id="player"]').locator('[data-character-motion]')
+    Expected: "walking"
+    Received: "idle"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-person-id="player"]').locator('[data-character-motion]') with timeout 10000ms
+      - waiting for locator('[data-person-id="player"]').locator('[data-character-motion]')
+        24 × locator resolved to <span aria-hidden="true" data-acting="speaking" data-reaction="speech" data-character="player" data-action-motion="full" data-motion-paused="true" data-character-motion="idle" data-character-facing="right" class="character-motion-module__UJxHKa__actor">…</span>
+           - unexpected value "idle"
+
+
+      22 |   });
+      23 |   await controls.getByRole('button',{name:'Pause',exact:true}).click();
+    > 24 |   await expect(walkingBody).toHaveAttribute('data-character-motion','walking');
+         |                             ^
+      25 |   await expect(player.locator('.dungeon-avatar-art.is-walking')).toHaveCount(1);
+      26 |   await expect.poll(()=>walkingBody.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.playState==='paused'))).toBe(true);
+      27 |   // Put the already paused browser animation halfway through its route so the
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-playback-continuity.spec.ts:24:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/error-context.md
+
+  1 failed
+    [desktop-chromium] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › pause and speed changes preserve the walking pose, leg phase and actor route 
+  25 passed (3.9m)

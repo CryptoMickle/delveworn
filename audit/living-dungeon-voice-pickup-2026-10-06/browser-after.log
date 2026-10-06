@@ -1,0 +1,23 @@
+
+Running 14 tests using 1 worker
+
+(node:44077) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 0ms PCM preparation (6.6s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation (10.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:134:5 › room pause and replay never duplicate narration; explicit voice stop preserves the committed pickups (6.5s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:151:5 › stopping pending pickup speech prevents late audio and leaves the resolved room replayable (10.7s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:165:5 › unavailable pickup speech lets the room finish without another action or hidden audio request (5.3s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:172:5 › pickup speech startup has a bounded deadline and cannot start after its fallback collection (15.5s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:186:5 › manual room pause survives pickup voice preparation and resumes only when the player chooses Play (11.9s)
+(node:44291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 0ms PCM preparation (7.1s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation (12.7s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:134:5 › room pause and replay never duplicate narration; explicit voice stop preserves the committed pickups (3.8s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:151:5 › stopping pending pickup speech prevents late audio and leaves the resolved room replayable (12.8s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:165:5 › unavailable pickup speech lets the room finish without another action or hidden audio request (8.5s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:172:5 › pickup speech startup has a bounded deadline and cannot start after its fallback collection (16.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:186:5 › manual room pause survives pickup voice preparation and resumes only when the player chooses Play (17.2s)
+
+  14 passed (2.5m)

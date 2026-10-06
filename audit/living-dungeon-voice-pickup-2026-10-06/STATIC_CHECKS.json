@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "0de74ba9917d68b74e64d36d2db73381bc99ddea",
+  "localProductionBuildId": "yjJI7tfeUMAvNoyuE3Eqe",
+  "checks": [
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0,
+      "log": "types-release.log"
+    },
+    {
+      "command": "eslint five production files and three test files",
+      "exitCode": 0,
+      "log": "lint-final.log"
+    },
+    {
+      "command": "eslint screenshot-updated overlap spec",
+      "exitCode": 0,
+      "log": "lint-spec-phase-captures.log"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": "build-final.log"
+    },
+    {
+      "command": "TypeScript --noEmit after controlled continuity probe",
+      "exitCode": 0,
+      "log": "types-continuity.log"
+    },
+    {
+      "command": "eslint corrected continuity spec",
+      "exitCode": 0,
+      "log": "lint-continuity.log"
+    }
+  ],
+  "finalBuildContainsOrdinaryFollowingMiloEligibility": true,
+  "laterSourceChanges": "Only visual evidence screenshot assertions in the new browser spec; no later production change.",
+  "review": "REVIEW.md",
+  "engineSaveProviderOrVoiceConfigurationFilesChanged": false
+}

@@ -1,0 +1,102 @@
+{
+  "scope": "Narration overlaps actual multi-item collection; browser scheduling only, no paid providers.",
+  "sourceCommit": "0de74ba9917d68b74e64d36d2db73381bc99ddea",
+  "profiles": [
+    "desktop-chromium",
+    "small-iphone-webkit"
+  ],
+  "unitGroups": [
+    {
+      "name": "existing targeted voice/room/pacing",
+      "passed": 43,
+      "total": 43,
+      "log": "unit.log",
+      "version": "before final following-Milo predicate expansion; unchanged mechanisms covered"
+    },
+    {
+      "name": "actual pickup predicate and replay preservation",
+      "passed": 15,
+      "total": 15,
+      "log": "predicate-regression-final.log",
+      "version": "final production predicate"
+    }
+  ],
+  "distinctUnitCases": 58,
+  "baselineBrowser": {
+    "passed": 8,
+    "total": 10,
+    "expectedReproductionFailures": 2,
+    "log": "browser-before.log"
+  },
+  "localBrowserGroups": [
+    {
+      "name": "pickup overlap, preparation pause, cancel and fallback",
+      "passed": 14,
+      "total": 14,
+      "log": "browser-after.log",
+      "version": "before final following-Milo predicate expansion; synthetic chained-Milo fixture"
+    },
+    {
+      "name": "final following-Milo continuous Voice play and existing onset cancellation",
+      "passed": 4,
+      "total": 4,
+      "log": "HANDSFREE_FINAL_BUILD.log",
+      "version": "final production build"
+    },
+    {
+      "name": "final dialogue order, delayed packets, cancellation and walking pause/speed",
+      "passed": 8,
+      "total": 8,
+      "log": "browser-regression.log",
+      "version": "final production build"
+    }
+  ],
+  "distinctLocalBrowserCoverage": 26,
+  "localCoverageIsUnionNotSingleFinalBuildRun": true,
+  "candidateAndPublicCases": 26,
+  "repeatsCountedAsAdditionalCoverage": false,
+  "newBrowserCases": 16,
+  "existingBrowserRegressions": 10,
+  "newPredicateCases": 15,
+  "newScreenshotCaptureAssertions": "Added after local14; exercised on candidate/public full26; phase screenshot overhead is retained in their clocks.",
+  "manualNotPerformed": [
+    "physical iPhone",
+    "real microphone",
+    "acoustic Marin listening",
+    "VoiceOver",
+    "human engagement"
+  ],
+  "paidRequests": {
+    "planner": 0,
+    "transcription": 0,
+    "speech": 0
+  },
+  "candidateInitial": {
+    "passed": 25,
+    "total": 26,
+    "log": "browser-candidate.log",
+    "failure": "desktop walking-pause prerequisite missed: Pause reached the following speech beat; retained and investigated"
+  },
+  "oldPublicWalkingComparison": {
+    "passed": 1,
+    "total": 1,
+    "log": "browser-walking-baseline.log",
+    "deployment": "dpl_fXEzDcvsTMfVDAuPtMugmMkWixsk",
+    "note": "single old-public case passed; no claim of reproduced baseline failure"
+  },
+  "candidateCorrectedWalking": {
+    "passed": 2,
+    "total": 2,
+    "log": "browser-candidate-walking-corrected.log",
+    "productionSourceChanged": false
+  },
+  "candidateFinalDistinctCoverage": 26,
+  "candidateCoverageIsUnionNotSingleFullPassingRun": true,
+  "publicFinal": {
+    "passed": 26,
+    "total": 26,
+    "log": "browser-public.log",
+    "singleFinalRun": true
+  },
+  "walkingTestCorrectionCommit": "16762657163bcee6e7feb5f11142a1ace17fcefd"
+}

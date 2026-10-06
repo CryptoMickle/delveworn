@@ -1,0 +1,117 @@
+✔ actual three-item collection can start with its spoken receipt (236.553292ms)
+ℹ {"classified":true,"expected":true,"stagedSha256":"726766228699ec096a0d2dda6fba3f88378951c182b616b46efc935532ffec05","saveSha256":"ab0a16d1ef863e03b005b843b4769446a4073221926fbb06d4cdb8b1ab70b9de","restoredSha256":"e8dad53792abbb4d9f888b0fbb91e7b122ce0636d55efe73a4bf025e7448a7f9","beats":[{"kind":"approach","target":"player"},{"kind":"transfer","target":"water-jug","gesture":"pickup"},{"kind":"transfer","target":"bell","gesture":"pickup"},{"kind":"approach","target":"player"},{"kind":"transfer","target":"rope","gesture":"pickup"}]}
+✔ one actual pickup retains the immediate timeline (120.889833ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"ccad3f20123f51e5d6770b7660036aa1533984d90adba2f15c61566ba479d420","saveSha256":"386e4ec61c78c2f06ccf2a35a152beb822c9c0fd326bd263cdcf45b7fc76cfed","restoredSha256":"2195e136d03a9c4329ded3d947443352a222b66dba898548588e5039c1800df7","beats":[{"kind":"approach","target":"player"},{"kind":"transfer","target":"bell","gesture":"pickup"}]}
+✖ ordinary following by rescued Milo does not exclude a pure collection (1166.023333ms)
+ℹ {"classified":true,"expected":true,"stagedSha256":"6934d495c885a46a0b042a4d5182793201f8eea75cc98f8e1819cab10925f398","saveSha256":"e7dfa45f88fa442fa4ac8a47967d0e49c93934854dcb9cdfd86208c188a6148d","restoredSha256":"eeb83f3868bea8b752fad3d8636aec1fd4e86ebba7e004ac5b9eb973d2208d03","beats":[{"kind":"approach","target":"player"},{"kind":"transfer","target":"water-jug","gesture":"pickup"},{"kind":"transfer","target":"bell","gesture":"pickup"},{"kind":"approach","target":"player"},{"kind":"transfer","target":"rope","gesture":"pickup"}]}
+✔ an actual NPC gift mixed with loose pickups keeps its own presentation (273.553333ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"70f748a5b821cf158bf990e7fbceda3ba166d13182bae2d4c394eb9002e9f6e1","saveSha256":"b541ad7f6ad8df38e33c93a7f9811aaced1a919514091ae16edecf563c9308d6","restoredSha256":"567cd3287446f9e514ec05cf6a6bcaa1d235edcd7762f94cb0e15a3bdbd39761","beats":[{"kind":"approach","target":"player"},{"kind":"notice","target":"gary"},{"kind":"transfer","target":"key","gesture":"give"},{"kind":"approach","target":"player"},{"kind":"transfer","target":"bell","gesture":"pickup"},{"kind":"approach","target":"player"},{"kind":"transfer","target":"water-jug","gesture":"pickup"}]}
+✔ taking an NPC-held key is not treated as an ordinary batch pickup (233.942416ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"dbf15ed47d69ab6d792310d7b583ecdb6e47ca522b9f688cb164c1ecae5c051e","saveSha256":"47734dbc3c6565b241a17c9fa3dbc219213c3a557b9334b7a29690c55c291b91","restoredSha256":"83e9f1172c10458ecb0afdaf9469d17c69443a1b920d8d4537b3aa8ec3c29e02","beats":[{"kind":"approach","target":"player"},{"kind":"transfer","target":"key","gesture":"give"},{"kind":"approach","target":"player"},{"kind":"transfer","target":"bell","gesture":"pickup"},{"kind":"approach","target":"player"},{"kind":"transfer","target":"water-jug","gesture":"pickup"}]}
+✔ material gathering and a constructed screen preserve preparation order (6525.080375ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"9e6ce248b23f935b1322b41961482c7b65e756fc20369afa596805f14ffd7859","saveSha256":"fb6995a19054bd32890430600de56ce7fafe8ce77b998b473bdece5d341cf9ba","restoredSha256":"e3473332c61f60c73c725d26b628d131e5abc8b78cba494a2a3d7ef3989775fd","beats":[{"kind":"approach","target":"player"},{"kind":"transfer","target":"planks","gesture":"pickup","preparation":true},{"kind":"approach","target":"player"},{"kind":"transfer","target":"cloth","gesture":"pickup","preparation":true},{"kind":"craft","target":"made-6-0","gesture":"craft"},{"kind":"approach","target":"player"},{"kind":"transfer","target":"made-6-0","gesture":"place"}]}
+✔ dialogue following two actual pickups is not delayed by a collection latch (271.773333ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"269d3ea6b342dd5de8b15c96de89bee73d375730370dc518ed544d91bd0bc09d","saveSha256":"5f37682ff3ac517152bf50f80586410bd9740e0ffd7434083292a7f5ff30cd6d","restoredSha256":"780d45b0c21ad7779e39a0b9dbc92097d4bf2a8e7e4d92217db8f02b6acd9e28","beats":[{"kind":"approach","target":"player"},{"kind":"transfer","target":"water-jug","gesture":"pickup"},{"kind":"transfer","target":"bell","gesture":"pickup"},{"kind":"approach","target":"player"},{"kind":"speech","target":"gary","gesture":"talk"}]}
+✖ a real repair with gathered tools retains its consequence timeline (1622.569ms)
+✔ actual courier delivery cannot wait behind pickup narration (9659.338084ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"00c08b4183d9a69518303850c3efda18f69ab3dd3bc42a92fa8105ee353ad088","saveSha256":"5493ac99675699f56137fdbca71a9496af560c089d10712d09366c972e663328","restoredSha256":"602d4e7903bf816f5e4af759042bde5fadfe90b55f876fe78694ebc8ebe1a10c","beats":[{"kind":"notice","target":"player"},{"kind":"report","target":"conduit"}]}
+✖ a fight and its actual injury keep immediate consequences (312.646583ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"0efbbe1b105adfdd29b3d3e0d5bc142376bf9e665f122f817d5294e956476488","saveSha256":"91476d38154cd9c22b18ef64957a5b9e284fbb12d7f9bb5650f52ee51af7e85e","restoredSha256":"e2496687961a7922468c8df70dc8cbe95b808280ffbea6ea7950621a4f1eed25","beats":[{"kind":"approach","target":"player"},{"kind":"strike","target":"gary"},{"kind":"damage","target":"gary"},{"kind":"damage","target":"player"}]}
+✖ a real room departure cannot use a pickup narration latch (1925.7365ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"0bc166988d20afe496c26377395ecef2c2a0b46d60dedc7e326fc3b4b1759012","saveSha256":"47b864cfe2a13e23933b26763aac79c2b19e28ed1537b7cf59287de735b1f729","restoredSha256":"053a73fbd3bd0141e46d1de70a4802bc3a9c878e592426211f1dc9840ed47a00","beats":[{"kind":"approach","target":"player"},{"kind":"approach","target":"milo"},{"kind":"notice","target":"player"}]}
+✔ completed pickups before an interrupted gate attempt remain immediate (378.586875ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"daeb371f9814af0d6258eb408829461db50324eef845992b2647cd21e4bf4a7f","saveSha256":"5d44ddb5839509d50b9915e0d72b718b001e8b72be5dbbcf5b6e2419077912e0","restoredSha256":"39024a7c8a160e59d1c824c7314f716299e2169c465e2e4d4c4069c532e6fe58","beats":[{"kind":"approach","target":"player"},{"kind":"transfer","target":"water-jug","gesture":"pickup"},{"kind":"transfer","target":"bell","gesture":"pickup"},{"kind":"approach","target":"player"},{"kind":"miss","target":"door"},{"kind":"notice","target":"gary"}]}
+✔ Milo performing a requested material task is distinct from ordinary following (4038.886ms)
+ℹ {"classified":false,"expected":false,"stagedSha256":"90ca0b801822d523812721359cddac1c7c4904e03365a03692c84ddca87f030f","saveSha256":"203011b7ae61a42544f174d97abb696cb376754529b0e9df6712e9ba21e81c07","restoredSha256":"414e49e46efced08c482e2b48b0f8a67657fabe2759ee130c0f4dceeda6a7e2d","beats":[{"kind":"notice","target":"milo"},{"kind":"approach","target":"milo"},{"kind":"transfer","target":"archive-boards","gesture":"pickup"}]}
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27162.027958
+
+✖ failing tests:
+
+test at tests/journey-pickup-narration.test.ts:2:4640
+✖ ordinary following by rescued Milo does not exclude a pure collection (1166.023333ms)
+  AssertionError [ERR_ASSERTION]: the real companion walks with this collection
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-pickup-narration.test.ts:59:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/journey-pickup-narration.test.ts:2:7220
+✖ a real repair with gathered tools retains its consequence timeline (1622.569ms)
+  AssertionError [ERR_ASSERTION]: Repair the ramp with wooden boards and a metal tool you carry. Kevin has a spare hammer.
+  
+  false !== true
+  
+      at receipt (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-pickup-narration.test.ts:25:10)
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-pickup-narration.test.ts:94:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/journey-pickup-narration.test.ts:2:8106
+✖ a fight and its actual injury keep immediate consequences (312.646583ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(moment.beats.some(b => b.kind === "injury"))
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-pickup-narration.test.ts:109:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/journey-pickup-narration.test.ts:2:8440
+✖ a real room departure cannot use a pickup narration latch (1925.7365ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(moment.beats.some(b => b.kind === "travel"))
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-pickup-narration.test.ts:116:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

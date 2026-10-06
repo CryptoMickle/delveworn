@@ -1,0 +1,75 @@
+{
+  "measurement": "Synthetic recording, mocked planner and PCM; actual browser room and scheduled non-silent audio clocks, not physical or acoustic testing.",
+  "project": "desktop-chromium",
+  "started": 1438.6000000014901,
+  "events": [
+    {
+      "kind": "send",
+      "ms": 0.10000000149011612
+    },
+    {
+      "kind": "planner:start",
+      "ms": 22.5
+    },
+    {
+      "kind": "save",
+      "ms": 190
+    },
+    {
+      "kind": "speech:request",
+      "ms": 191.39999999850988
+    },
+    {
+      "kind": "speech:pcm",
+      "ms": 194.5
+    },
+    {
+      "kind": "audio:scheduled",
+      "ms": 210.89999999850988
+    },
+    {
+      "kind": "room:approach",
+      "ms": 275.5,
+      "text": "You move within reach."
+    },
+    {
+      "kind": "audio:first-sound",
+      "ms": 281.20000000298023
+    },
+    {
+      "kind": "room:transfer",
+      "ms": 882,
+      "text": "Water jug · Your satchel"
+    },
+    {
+      "kind": "room:transfer",
+      "ms": 2086.39999999851,
+      "text": "Brass bell · Your satchel"
+    },
+    {
+      "kind": "room:finished",
+      "ms": 3292.39999999851
+    }
+  ],
+  "texts": [
+    "Water jug is now in your satchel. Brass bell is now in your satchel."
+  ],
+  "sounds": [
+    {
+      "scheduledMs": 265.5666666651765,
+      "ended": false,
+      "stopped": false,
+      "audioState": "running",
+      "startedMs": 281.20000000298023,
+      "roomActive": true
+    }
+  ],
+  "commits": 1,
+  "speechRequests": 1,
+  "plannerRequests": 1,
+  "speechAborts": 0,
+  "lastFrame": "transfer:Brass bell · Your satchel",
+  "frameCount": 3,
+  "firstFrameMs": 275.5,
+  "finishMs": 3292.39999999851
+}

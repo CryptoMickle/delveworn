@@ -1,0 +1,53 @@
+{
+  "measurement": "Mocked 5000 ms PCM preparation; native browser audio scheduling. Screenshot captures add overhead. Not provider latency or acoustic listening.",
+  "clocks": [
+    {
+      "phase": "browser-candidate",
+      "profile": "desktop-chromium",
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-clock.json",
+      "sha256": "b92915fc916f18c75971afd3bb6beda0d8435db3b971134cee7d47fdacdcafed",
+      "firstSoundMs": 5277.39999999851,
+      "roomFinishedMs": 8242.5,
+      "roomActiveAtSoundStart": true,
+      "speechRequests": 1,
+      "plannerRequests": 1,
+      "saveCommits": 1
+    },
+    {
+      "phase": "browser-candidate",
+      "profile": "small-iphone-webkit",
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-clock.json",
+      "sha256": "b265e72b3a4c2f5b757211cec8467523196365a24be1f59815742b3dc80b2397",
+      "firstSoundMs": 5264,
+      "roomFinishedMs": 8258,
+      "roomActiveAtSoundStart": true,
+      "speechRequests": 1,
+      "plannerRequests": 1,
+      "saveCommits": 1
+    },
+    {
+      "phase": "browser-public",
+      "profile": "desktop-chromium",
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-clock.json",
+      "sha256": "7b8663142e26818812e85f3b16743fa7f2b8fb939bb2a5fe0ae63aa844fdd9a8",
+      "firstSoundMs": 5252,
+      "roomFinishedMs": 8214.89999999851,
+      "roomActiveAtSoundStart": true,
+      "speechRequests": 1,
+      "plannerRequests": 1,
+      "saveCommits": 1
+    },
+    {
+      "phase": "browser-public",
+      "profile": "small-iphone-webkit",
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-clock.json",
+      "sha256": "1394b2c0b258b0d615f11f39f5bd27712bdb33e7635f299ccaebf9ad615d8608",
+      "firstSoundMs": 5264,
+      "roomFinishedMs": 8298,
+      "roomActiveAtSoundStart": true,
+      "speechRequests": 1,
+      "plannerRequests": 1,
+      "saveCommits": 1
+    }
+  ]
+}

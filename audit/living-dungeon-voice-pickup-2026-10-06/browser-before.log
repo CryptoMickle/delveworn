@@ -1,0 +1,87 @@
+
+Running 10 tests using 1 worker
+
+(node:42686) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 0ms PCM preparation (9.7s)
+  ✘   2 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation (11.2s)
+(node:42727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:134:5 › room pause and replay never duplicate narration; explicit voice stop preserves the committed pickups (2.5s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:151:5 › stopping pending pickup speech prevents late audio and leaves the resolved room replayable (12.4s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:165:5 › unavailable pickup speech lets the room finish without another action or hidden audio request (5.8s)
+(node:42814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 0ms PCM preparation (7.7s)
+  ✘   7 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation (11.7s)
+(node:42895) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:134:5 › room pause and replay never duplicate narration; explicit voice stop preserves the committed pickups (3.2s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:151:5 › stopping pending pickup speech prevents late audio and leaves the resolved room replayable (14.1s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:165:5 › unavailable pickup speech lets the room finish without another action or hidden audio request (9.5s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 3307.2000000029802
+    Received:   5308.80000000447
+
+      127 |   expect(measured.plannerRequests).toBe(1); expect(measured.speechRequests).toBe(1); expect(measured.commits).toBe(1);
+      128 |   expect(sound.audioState).toBe('running');
+    > 129 |   expect(sound.startedMs!).toBeLessThan(measured.finishMs!);
+          |                            ^
+      130 |   expect(sound.roomActive).toBe(true);
+      131 |   expect(measured.finishMs! - measured.firstFrameMs!).toBeGreaterThanOrEqual(calculatedMs - 150);
+      132 |   await committed(page, outcome);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-pickup-overlap.spec.ts:129:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 3398
+    Received:   5367
+
+      127 |   expect(measured.plannerRequests).toBe(1); expect(measured.speechRequests).toBe(1); expect(measured.commits).toBe(1);
+      128 |   expect(sound.audioState).toBe('running');
+    > 129 |   expect(sound.startedMs!).toBeLessThan(measured.finishMs!);
+          |                            ^
+      130 |   expect(sound.roomActive).toBe(true);
+      131 |   expect(measured.finishMs! - measured.firstFrameMs!).toBeGreaterThanOrEqual(calculatedMs - 150);
+      132 |   await committed(page, outcome);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-pickup-overlap.spec.ts:129:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop-chromium] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation 
+    [small-iphone-webkit] › tests/e2e/journey-voice-pickup-overlap.spec.ts:120:38 › automatic multi-pickup narration overlaps collection with 5000ms PCM preparation 
+  8 passed (1.6m)

@@ -1,0 +1,58 @@
+{
+  "measurement": "Synthetic recording, mocked planner and PCM; actual browser room and scheduled non-silent audio clocks, not physical or acoustic testing.",
+  "project": "small-iphone-webkit",
+  "started": 939,
+  "events": [
+    {
+      "kind": "send",
+      "ms": 0
+    },
+    {
+      "kind": "planner:start",
+      "ms": 14
+    },
+    {
+      "kind": "save",
+      "ms": 171
+    },
+    {
+      "kind": "speech:request",
+      "ms": 173
+    },
+    {
+      "kind": "room:approach",
+      "ms": 242,
+      "text": "You move within reach."
+    },
+    {
+      "kind": "speech:aborted",
+      "ms": 10175
+    },
+    {
+      "kind": "room:transfer",
+      "ms": 10803,
+      "text": "Water jug · Your satchel"
+    },
+    {
+      "kind": "room:transfer",
+      "ms": 12017,
+      "text": "Brass bell · Your satchel"
+    },
+    {
+      "kind": "room:finished",
+      "ms": 13230
+    }
+  ],
+  "texts": [
+    "Water jug is now in your satchel. Brass bell is now in your satchel."
+  ],
+  "sounds": [],
+  "commits": 1,
+  "speechRequests": 1,
+  "plannerRequests": 1,
+  "speechAborts": 1,
+  "lastFrame": "transfer:Brass bell · Your satchel",
+  "frameCount": 3,
+  "firstFrameMs": 242,
+  "finishMs": 13230
+}

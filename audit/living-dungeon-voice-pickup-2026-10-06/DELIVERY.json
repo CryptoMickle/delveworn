@@ -1,0 +1,46 @@
+{
+  "public": {
+    "id": "dpl_BqT8N7ERDBqVYAN8GYVj6S21kRDF",
+    "url": "delveworn-5wmowoa9n-crypto-mickle.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "createdAt": 1791309889186,
+    "customDomain": "delveworn.app",
+    "verifiedAt": "2026-10-06T18:19:27.749154+00:00",
+    "sourceCommit": "0de74ba9917d68b74e64d36d2db73381bc99ddea",
+    "testCorrectionCommit": "16762657163bcee6e7feb5f11142a1ace17fcefd",
+    "productionSourceIdenticalAfterTestCorrection": true
+  },
+  "unitCases": 58,
+  "localDistinctBrowserCoverageUnion": 26,
+  "candidateDistinctBrowserCoverageUnion": 26,
+  "publicSingleRun": {
+    "passed": 26,
+    "total": 26
+  },
+  "baselinePickup": {
+    "passed": 8,
+    "total": 10
+  },
+  "candidateInitial": {
+    "passed": 25,
+    "total": 26
+  },
+  "candidateCorrectedWalking": {
+    "passed": 2,
+    "total": 2
+  },
+  "productionFilesChanged": 5,
+  "newTestFiles": 2,
+  "existingTestFilesChanged": 2,
+  "engineSaveProviderConfigurationChanged": false,
+  "paidCalls": 0,
+  "userSavesUsed": 0,
+  "manualNotPerformed": [
+    "physical iPhone",
+    "real microphone",
+    "acoustic Marin listening",
+    "VoiceOver",
+    "human engagement"
+  ]
+}

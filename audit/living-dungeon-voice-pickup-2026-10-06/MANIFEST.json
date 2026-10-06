@@ -1,0 +1,985 @@
+{
+  "files": [
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/BASELINE.json",
+      "bytes": 339,
+      "sha256": "8b9bcec02d2c409bb0e6f453f3d858588c4b81c889e73286238f5d56bf8b0074"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/BROWSER_AFTER.md",
+      "bytes": 4622,
+      "sha256": "0dae941d8f607781b176e57546556ba606271b6111d0acdc7bc51ec650dd7ce8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/BROWSER_BASELINE.md",
+      "bytes": 3551,
+      "sha256": "e96bf70d4fdca3115fc9c4b446310ed8b9209c1c802a841ff9f8d1c28338b6e3"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/CANDIDATE.json",
+      "bytes": 322,
+      "sha256": "900dac07c9191933f38f9d43103e5e2fa55ffe1d0069936a0de65b42ddcbcfa9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/CHECK_GROUPS.json",
+      "bytes": 3182,
+      "sha256": "f12afcf26db4d20b447419dc919f8343d39da8f3dca5fcdece3958e6fc92e737"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/CONTINUITY_PROBE_REVIEW.md",
+      "bytes": 3444,
+      "sha256": "414339c0e79f90f028fa8fc5ff2fef89cc7e79f6c26f3e3a041f527d9674110f"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/DELIVERY.json",
+      "bytes": 1187,
+      "sha256": "167e79d2706b07931b6bf74ced84dcbfb708b7fed59d746fd9f69b5c89e33ea9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/HANDSFREE_FINAL_BUILD.log",
+      "bytes": 1134,
+      "sha256": "b079403e0f4904a713b246b880df8174f2db58ca06490acbfe75a3a93a29799b"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/HANDSFREE_FINAL_BUILD.md",
+      "bytes": 2125,
+      "sha256": "a93437ac1534d90ba748df2516fb3ce0bd38fe452e2b5c0a165be6b46b114f86"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/PUBLISHED.json",
+      "bytes": 460,
+      "sha256": "c157d51cac38570663f52be32993d79aa58acc0cba6af1a8444db0e741eec9e3"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/RESULTAT.md",
+      "bytes": 4366,
+      "sha256": "346c3a77115e0f54400fd36b161688290f0780b5d844be9cebf25a06e5716925"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/REVIEW.md",
+      "bytes": 3692,
+      "sha256": "e0d581b699500fac0c28f499b6ee388af2ba0a09cb5321677f412ba15ecb3cab"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/ROOT_VISUAL.md",
+      "bytes": 1092,
+      "sha256": "b498b4268c799e7925758c9c36f8de2e39e0b196891321cdadbc3b9e77afefa1"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/SCOPE.md",
+      "bytes": 2155,
+      "sha256": "3959583e994028ab8283b93f34f42ede9c2730e3054d688a28c9b8be0d9ea69a"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/STATIC_CHECKS.json",
+      "bytes": 1178,
+      "sha256": "1dbe29de5e397e903c0062e4f4b1425ba67a1658e4ea45f4c231587c4907f219"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/TIMING_LOCAL.json",
+      "bytes": 13748,
+      "sha256": "4ce51ac481f1b41a7941a47dfa09f2ae7305d7d7ce60da24305f61431f08a5eb"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/TIMING_RELEASE.json",
+      "bytes": 2314,
+      "sha256": "6e08d393b5cea4ed47c99256d03d770a2ee15f0f605d8e11c6e5928e0f6e8dc9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/VISUAL_PHASES.md",
+      "bytes": 4168,
+      "sha256": "e5258ab1d71a344627d2db17852a5a8f3a6234f8873abbef519919308b70b7a7"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-09651-ter-its-fallback-collection-desktop-chromium/startup-deadline-clock.json",
+      "bytes": 1299,
+      "sha256": "7396c22d104a4879c1b19305d9a269a8ff422e434d7840d505dc004549477a36"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-09651-ter-its-fallback-collection-desktop-chromium/startup-deadline.png",
+      "bytes": 1206864,
+      "sha256": "810e096293932ef68364bac3c8341c55295bb488d33661d146d538dbf03ff460"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-09651-ter-its-fallback-collection-small-iphone-webkit/startup-deadline-clock.json",
+      "bytes": 1199,
+      "sha256": "fce990ab69627e25930adee3f917473dd9c37da062c3642a886134f832548413"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-09651-ter-its-fallback-collection-small-iphone-webkit/startup-deadline.png",
+      "bytes": 606264,
+      "sha256": "a5024c2b8693b49b474c33127d81318a1651777d034928940242deb3c2f45369"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-desktop-chromium/stop-before-first-sound-clock.json",
+      "bytes": 1475,
+      "sha256": "b1f3ec0dc68166cbeff2a6c943fc46374a372d927d5fa97b8acbe2b37720f89b"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-desktop-chromium/stop-before-first-sound.png",
+      "bytes": 1078525,
+      "sha256": "7fea76c70e970503b2e489892fce8a370ab6b629095ee3eb5812ee47b1742265"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-small-iphone-webkit/stop-before-first-sound-clock.json",
+      "bytes": 1290,
+      "sha256": "238c9f9d86ccb1c4a68190172c7fd5a2c7ef8c3d165e61cd42e7d70f21d68f17"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-small-iphone-webkit/stop-before-first-sound.png",
+      "bytes": 750078,
+      "sha256": "46ec4e36d540196e394ac0e700ff05aba04de4ef6728b74e48031a96d940a2d7"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-desktop-chromium/voice-unavailable-clock.json",
+      "bytes": 1335,
+      "sha256": "59d04f9bdd50e78c586b368edcfb8dfea300fcb068b249a0dbab12830ba659ba"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-desktop-chromium/voice-unavailable.png",
+      "bytes": 1087799,
+      "sha256": "aa4d6488a75f55f016f941deb600df27d8fa59c4773652dec39cef63522c7871"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-small-iphone-webkit/voice-unavailable-clock.json",
+      "bytes": 1193,
+      "sha256": "4d53038473887a1d2ae778225eeab911f00623c658cc091500c1aedcec72b4fa"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-small-iphone-webkit/voice-unavailable.png",
+      "bytes": 750758,
+      "sha256": "c9f991cf41f4cb0db9af089adbac9e4dcd88397ccba00f569e95c9ce786128b2"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-desktop-chromium/pause-stop-replay-clock.json",
+      "bytes": 1652,
+      "sha256": "07b8d2fc56c822f0a5c0d5fc8e7e2f445e393dff9ed2475307cdf1a577d69ab1"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-desktop-chromium/pause-stop-replay.png",
+      "bytes": 1078539,
+      "sha256": "1defdc389e0728ce15c759d17b80871cf9d22266031bc265b67493d0ed647d59"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-small-iphone-webkit/pause-stop-replay-clock.json",
+      "bytes": 1449,
+      "sha256": "434baae86f5b2979f747797389c4c0ed524ca723746e220387e052ea60ca3c0c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-small-iphone-webkit/pause-stop-replay.png",
+      "bytes": 748137,
+      "sha256": "4a3d9bc1921fb8f75240fd9ecd0b1aa6a14c35a8b2c1269df3879681c8d46f47"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-clock.json",
+      "bytes": 1671,
+      "sha256": "234eea3f32fac0bac3edeea12bf86bce254f7c14f9860c1183c95fe43bce5b3c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000.png",
+      "bytes": 1080955,
+      "sha256": "a764782a7e3ed50dbe65eaeec09ee338ccc34aa24027597d0a9c83cc698d250d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-clock.json",
+      "bytes": 1500,
+      "sha256": "d859f8801bd38bbdd436f8278a798f8d0dc619b1a2b5c30f3221691a8f448af8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000.png",
+      "bytes": 751656,
+      "sha256": "eed9459a40f6d867360079216f8d8f7b2e8aff8b4718e146ae5b888fea7867c0"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-desktop-chromium/pause-during-preparation-clock.json",
+      "bytes": 1767,
+      "sha256": "164eda168bc1b9516cdeec52cbafba4f10d755dc277bf00b98bbcf17142652ca"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-desktop-chromium/pause-during-preparation.png",
+      "bytes": 1080858,
+      "sha256": "b5de4bf3049820c2a9a1711c1df581f2a3de92cba62c144ffd40e960df7d6f56"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-small-iphone-webkit/pause-during-preparation-clock.json",
+      "bytes": 1765,
+      "sha256": "1004e635208b131df8f1c055814da71509db37c4d6c3013f5cbd1d04afa04b7d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-small-iphone-webkit/pause-during-preparation.png",
+      "bytes": 749787,
+      "sha256": "5aba67df378b1c4ed345625fddf478e3d8d47ca2e94cbc6e2cea48053de1ab23"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0-clock.json",
+      "bytes": 1655,
+      "sha256": "158879c26c77e417afbd223bf5acf42f979cfc5cbfa5f4789e1696e92171ece3"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0.png",
+      "bytes": 1081099,
+      "sha256": "fbf3a5012baa3dd4aaf0093a28225b331e380738a2c092592b05b2558ec0ff3d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0-clock.json",
+      "bytes": 1497,
+      "sha256": "a97821d0a040c1312bd8ef6797f4e6165391cba00fcc447a986fb3bd5a4ffa14"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0.png",
+      "bytes": 751696,
+      "sha256": "68a0708425386e167d08b9fcff0247cf17f00c69e6895fb0fba4efd0e15177b4"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after.log",
+      "bytes": 3043,
+      "sha256": "4701d1a123108cf2ab803d6d340992ae80a11fadeb688b1b211dd2cc5d4f3ae9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-desktop-chromium/stop-before-first-sound-clock.json",
+      "bytes": 1545,
+      "sha256": "c872cc292fe2732b58e8cefaa905c5a7fa2a343ed2de432e173b694dc288ce13"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-desktop-chromium/stop-before-first-sound.png",
+      "bytes": 1079825,
+      "sha256": "c29a29f26da88997527a899bd382f91d0001675f2ebcfee0899f77f0e3a44b34"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-small-iphone-webkit/stop-before-first-sound-clock.json",
+      "bytes": 1291,
+      "sha256": "17da77f886c73fdfe015ed180672b32379e4fa4338510b962ddd42226b8b94c1"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-small-iphone-webkit/stop-before-first-sound.png",
+      "bytes": 747981,
+      "sha256": "92ece40460f09e3fedd1609ce17372537acab3e110636d87ebad65df150ded38"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-desktop-chromium/voice-unavailable-clock.json",
+      "bytes": 1300,
+      "sha256": "2b6a495747d0dc3e77acf5c9d0a7b9a4c76bb9d1720218f457f1950db9768bc8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-desktop-chromium/voice-unavailable.png",
+      "bytes": 1088029,
+      "sha256": "19b1b4fd0583732eaf0a628a9e1feb5ef91616836de071d0a80a3a4ebe1eab76"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-small-iphone-webkit/voice-unavailable-clock.json",
+      "bytes": 1192,
+      "sha256": "144a9cdcfedaa42a00f74d2da8f56d2598e7fdf8cc7ffbb59e6c92f1c44418e9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-small-iphone-webkit/voice-unavailable.png",
+      "bytes": 750938,
+      "sha256": "37a9b2035ef1a10cda2b51da717c201eb38f810f122c924b8abd635d8b4a82e5"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-desktop-chromium/pause-stop-replay-clock.json",
+      "bytes": 1650,
+      "sha256": "07d1da4e86ecb6deb9070a5af3052fb455e43332a5b0542d2bae3839481734ad"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-desktop-chromium/pause-stop-replay.png",
+      "bytes": 1078585,
+      "sha256": "bf4ad195085138f176b56e7d4d120559e7d591d535ec6b414dd19a755c405ba8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-small-iphone-webkit/pause-stop-replay-clock.json",
+      "bytes": 1446,
+      "sha256": "d251110e475fbe1218e7e98da6f4c750a5886382f3986cf4b8ab77b21d5eb71b"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-small-iphone-webkit/pause-stop-replay.png",
+      "bytes": 748034,
+      "sha256": "577a2e000dfc5e8e781a7cd40041ff4034cd01c3f06d4c096857df4e38cb94bc"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/error-context.md",
+      "bytes": 25748,
+      "sha256": "480e2e38d5149c81c18d312232c6b6ce618c154d0f077f1ee36d80b674ecf4a7"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-clock.json",
+      "bytes": 1708,
+      "sha256": "4efa974b82a5a5650a519c6de894815acde820934aebb370bfed86f372f9caa5"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000.png",
+      "bytes": 1081151,
+      "sha256": "ac9337fa5596f7284a7e3f140227873c011df9780485affa5234472d4af48fff"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/test-failed-1.png",
+      "bytes": 1080756,
+      "sha256": "6f07f0b0ff18ec5c6ea35ff894395a88e03d53010d5f1b95a64238cbdd0e4413"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/error-context.md",
+      "bytes": 16836,
+      "sha256": "8235549a031554c6be6a398e33f8b5b01bfd56882dbd2854d89c90a4be626735"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-clock.json",
+      "bytes": 1487,
+      "sha256": "f0714c9cd2b6d4696ededaf131e07c48ba9ef1182543337b58472c50be7f4d65"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000.png",
+      "bytes": 750738,
+      "sha256": "1c1302d41c69f21718109b118158b56b890ffadf9941e234f0a863a599ede3af"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/test-failed-1.png",
+      "bytes": 751302,
+      "sha256": "7ca6cbaef57565188a39ee18534fee2988e4a8ff30c9d5d13be45994ea84820a"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0-clock.json",
+      "bytes": 1628,
+      "sha256": "354046d8e744c3fb23e382d388f39c584f79d33a4d2ac9882487d5b96bb8a99a"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0.png",
+      "bytes": 1080924,
+      "sha256": "6bbc845d0ecee4e96eeb34dbd10114747fb70e988eeb925878040ae0f6cc54a8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0-clock.json",
+      "bytes": 1495,
+      "sha256": "19adacac2979cf273abbca1ef131564d36f14f7693a47ceed278a4aacd9513f0"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0.png",
+      "bytes": 751472,
+      "sha256": "8fc9e94454c4e87fd42123936dd49aa96344be0bb0766e5d12a6f9d11af9a1a9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before.log",
+      "bytes": 8290,
+      "sha256": "b5bd47bc8ab28f13239257117b1977c18c71bd496f5ec2a835956d0c96ef7bc2"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-desktop-chromium/continuous-voice-pickup-clock.json",
+      "bytes": 1245,
+      "sha256": "8f0ef2587ba72b546e27ca6c9ac0bdf42af71e2fe1baa8f7859c48588e9064f6"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-desktop-chromium/continuous-voice-pickup-finished.png",
+      "bytes": 1386052,
+      "sha256": "d1310047d1a4bd2422821623f0e9f6d9c30386dbbd35bf83d0ce9c5714115088"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-small-iphone-webkit/continuous-voice-pickup-clock.json",
+      "bytes": 1136,
+      "sha256": "557d8163ac78b8de83d62b227b924e0523fb6eeed2b04df7276617f7d86c3018"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-small-iphone-webkit/continuous-voice-pickup-finished.png",
+      "bytes": 597714,
+      "sha256": "e8bbf047df04a30049ffd3fb112eb8ebfabe8be78a418894aad14fedd0818831"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/error-context.md",
+      "bytes": 22174,
+      "sha256": "c0c1f12e7570a987065dc528efe365c82b37d014cf002d274aab948927669f6d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/test-failed-1.png",
+      "bytes": 1059725,
+      "sha256": "7fb54af76c27f748ff5668c2e38b1c45d1ea9297c8448f9e69b6e33e2a3befd5"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-after-speed.png",
+      "bytes": 725025,
+      "sha256": "f8e23daee66570ab9c7c6bcbf2d072d21774d61b4bfe9c7d5396490cd4a854e4"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-before-speed.png",
+      "bytes": 724730,
+      "sha256": "b2f1241954af31d3b504b05325af5d40c7cade15697ef9e500041d9df65a8b36"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-09651-ter-its-fallback-collection-desktop-chromium/startup-deadline-clock.json",
+      "bytes": 1324,
+      "sha256": "b2faafd2993215286883dd556018bf62fc2e6d1b9f7e839177420afd765f5aca"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-09651-ter-its-fallback-collection-desktop-chromium/startup-deadline.png",
+      "bytes": 1206995,
+      "sha256": "a4dbd060d49af5fe3b263a5d712839c9268f8fc71e0054c67c43fe4c07b39fc7"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-09651-ter-its-fallback-collection-small-iphone-webkit/startup-deadline-clock.json",
+      "bytes": 1198,
+      "sha256": "33a9d5bb8ebf477133a3ad6635f09385c69e7824660855f5cc1374891200e568"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-09651-ter-its-fallback-collection-small-iphone-webkit/startup-deadline.png",
+      "bytes": 606155,
+      "sha256": "8cf36e200eeee61cd31bfb1d741c4bd47efa4c2ebff1673b2f3bed6072b772b0"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-desktop-chromium/stop-before-first-sound-clock.json",
+      "bytes": 1425,
+      "sha256": "f37c2ad6c935f430fde1f95d8e493fcb2ef61779d4d4bc2304e99a92091a8f13"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-desktop-chromium/stop-before-first-sound.png",
+      "bytes": 1078516,
+      "sha256": "680625dc08c8f0379d76fe855e1be616ebb93365112d8d32181713b40db2a62c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-small-iphone-webkit/stop-before-first-sound-clock.json",
+      "bytes": 1290,
+      "sha256": "6c09ba8729e9943efa4b242b884bafde52f7d819a732e3e30e3f814304fbd41c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-small-iphone-webkit/stop-before-first-sound.png",
+      "bytes": 747900,
+      "sha256": "031c7c7bb8ecca107d586774506609b4ed1c4a6b63e82438c374c5dfd342251e"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-desktop-chromium/voice-unavailable-clock.json",
+      "bytes": 1323,
+      "sha256": "f97b777282d0020222ceb50ddd5a35fb25becd51c35c216b75ea6344a72c1a3a"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-desktop-chromium/voice-unavailable.png",
+      "bytes": 1087848,
+      "sha256": "445210d2e5d9f78043f4c3445c70fb577bbb0215304925e97b4eef392f9f4058"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-small-iphone-webkit/voice-unavailable-clock.json",
+      "bytes": 1192,
+      "sha256": "a0fcd80df4526e22772252afb0dfbd6f751870f0aa4eca5ee45c3d867d370fd8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-small-iphone-webkit/voice-unavailable.png",
+      "bytes": 751029,
+      "sha256": "b9109f216262662ff0ae4d4402f56aab6cb0f9f58eac185c6bd71e7d6923ebed"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-desktop-chromium/pause-stop-replay-clock.json",
+      "bytes": 1641,
+      "sha256": "1e3da2f6ad7a998525ffc8ca5c65c331d7fe5bb3eeafe28b82f04dd4eb0cb39c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-desktop-chromium/pause-stop-replay.png",
+      "bytes": 1078562,
+      "sha256": "9e503feb69ec1d5cad8713c0e222e8bf6651ff8eecdab3bb20646eccbc4fca07"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-small-iphone-webkit/pause-stop-replay-clock.json",
+      "bytes": 1463,
+      "sha256": "c97bb19f0ff5df0670a3e0bd636616c68968bb87283fde612bc599d4860662df"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-small-iphone-webkit/pause-stop-replay.png",
+      "bytes": 751000,
+      "sha256": "1d6672c329536372b083f26f2767f92f79e8ac0423a9347f824f2f7192e9d8a1"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-clock.json",
+      "bytes": 1620,
+      "sha256": "b92915fc916f18c75971afd3bb6beda0d8435db3b971134cee7d47fdacdcafed"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-preparing.png",
+      "bytes": 1083814,
+      "sha256": "223458cd013932c0827059c62739c04062edb51893962757b2ce0fc0d6737126"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-speaking.png",
+      "bytes": 1083061,
+      "sha256": "78d3146d5ac26bb0eed81b95615e1367728a6cc0794e603f13e2b63bc6b1d4fc"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000.png",
+      "bytes": 1080975,
+      "sha256": "c69c48377edc8268dda73c3f4f65672a435b3d61fd04b5a2a63fff4ff4337801"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-clock.json",
+      "bytes": 1487,
+      "sha256": "b265e72b3a4c2f5b757211cec8467523196365a24be1f59815742b3dc80b2397"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-preparing.png",
+      "bytes": 802461,
+      "sha256": "c237dcd169d4de183b0f9dd46b0cc22df2d7e0745601c6077f6e9cca784d93c4"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-speaking.png",
+      "bytes": 752735,
+      "sha256": "788955462a16bc867cca658115bd9671d7b4f1d47caff9a8f582cb39ac846077"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000.png",
+      "bytes": 751235,
+      "sha256": "c756a09a6fea1bb2ac9c49d20410bc730dcab0e16d1352e8da1b15e79f4acb43"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-desktop-chromium/pause-during-preparation-clock.json",
+      "bytes": 1774,
+      "sha256": "e2d8229ca3a7e0a16ed32ee9963b29bdcbdb878a4396b5d000479e0ccf2a4d3f"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-desktop-chromium/pause-during-preparation.png",
+      "bytes": 1079761,
+      "sha256": "8e5fb58396f6c604301f83acd4cb1ce56ffbeeecde5c82dd7c30f4299bb9ebd1"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-small-iphone-webkit/pause-during-preparation-clock.json",
+      "bytes": 1584,
+      "sha256": "dcbeffb67da72e2c5b086128a8d79098fbf80456e2a0f5846b5fa356f7b9216d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-small-iphone-webkit/pause-during-preparation.png",
+      "bytes": 749426,
+      "sha256": "2189e6484402ee1aebb841a4565701ce9a57cc63d6a630a7258ee7daaf4a909e"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0-clock.json",
+      "bytes": 1685,
+      "sha256": "bafe4869addd81de7a0d7c7a0e01d978e7bb958e34ad57c9c776c06e044ebcde"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0.png",
+      "bytes": 1080995,
+      "sha256": "b4cd2b727c9928bfbb3e1ce78b87ff253addb765412288f1b64e38227537f58c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0-clock.json",
+      "bytes": 1497,
+      "sha256": "e0fef044fc0b75fa01f75b771538516ede460fe252cd66ae0210f47efe3e1c06"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0.png",
+      "bytes": 751815,
+      "sha256": "c8a66c3eaf170f430ed807536b0345767fa46fa6d6bf4698c375b2f2d39780bb"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate-walking-corrected/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-after-speed.png",
+      "bytes": 1075862,
+      "sha256": "4071e3885d8025e32782ef6e029052f5b700754c79459a64969bd210f5dc6903"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate-walking-corrected/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-before-speed.png",
+      "bytes": 1075481,
+      "sha256": "bcc24bf9b9143f7f2cad02df04e680a633eeb5102d7a9c3fa08140374a906b0d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate-walking-corrected/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-after-speed.png",
+      "bytes": 724893,
+      "sha256": "aac3d138235c1c0d5c691735ad3cd501beacb7b8d2f609764bfeb6714bfdcd9f"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate-walking-corrected/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-before-speed.png",
+      "bytes": 724206,
+      "sha256": "07b0abe08ae26640eaf0a27c70b5ed67f8b01967e7c590aa6bacd6b73cfd66d2"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate-walking-corrected.log",
+      "bytes": 4512,
+      "sha256": "f0d4c5377d11eb87c1203cc05d1636be1a26d7a0d830ea1ab16687542b712d8a"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-candidate.log",
+      "bytes": 9565,
+      "sha256": "1d8866513023b6837c0608e61d069bca123b06bbffad1a1d2630e939dbbee939"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-final-build-handsfree/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-desktop-chromium/continuous-voice-pickup-clock.json",
+      "bytes": 1245,
+      "sha256": "88320e7a02648d4ef7ea35737f9300e6e204513b09ea3a61090a9ff6b577fdba"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-final-build-handsfree/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-desktop-chromium/continuous-voice-pickup-finished.png",
+      "bytes": 1385589,
+      "sha256": "2fb08a6172378d9d2a72fb6f78d94ea462d46da308c36ed50511cf55fd6888f3"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-final-build-handsfree/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-small-iphone-webkit/continuous-voice-pickup-clock.json",
+      "bytes": 1135,
+      "sha256": "389c5e2e36e901f76ad68e2506bdef1b5ab2805e97b035f2394a0bfded271e20"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-final-build-handsfree/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-small-iphone-webkit/continuous-voice-pickup-finished.png",
+      "bytes": 597807,
+      "sha256": "18f98cbf0b05e37efd3555c966c87ca51d54d433aae5127650a6ccbda35468f4"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-desktop-chromium/continuous-voice-pickup-clock.json",
+      "bytes": 1210,
+      "sha256": "f9397d824189c5f9907d099bb8e154612817b12616422c9dd786a24980f58680"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-desktop-chromium/continuous-voice-pickup-finished.png",
+      "bytes": 1385740,
+      "sha256": "34c52660f3ec9a3bf5cfe72ae4578b79af575ff6a7d7b3b3f804559fe4f3cfa5"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-small-iphone-webkit/continuous-voice-pickup-clock.json",
+      "bytes": 1135,
+      "sha256": "70967a13f29f5f993216382ab1598c0cd282e6216e14e58bdbab56666a59e31f"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-small-iphone-webkit/continuous-voice-pickup-finished.png",
+      "bytes": 598980,
+      "sha256": "913c941e362ee97de4a236a0f453525a5653d11330255e417c9b1abd2c46404c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-after-speed.png",
+      "bytes": 1075828,
+      "sha256": "1d71420d0d592e78f493d0f9bf872ef04a84d18539caf493904e2c78506f87dd"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-before-speed.png",
+      "bytes": 1075567,
+      "sha256": "4c433f88ec7eb9a11a4ac1ac89c7e74d653505dd00cdeea4026924ee32eecc8c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-after-speed.png",
+      "bytes": 724948,
+      "sha256": "ab1d9b47e23e5befc116a2d33dc3aa579ee6c58e7b97ae738de30fad34fba222"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-before-speed.png",
+      "bytes": 724300,
+      "sha256": "c3df7d887f14d1febe77ff1617c20d281aa9c50c4a7ead1d060c05e09e8e3495"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-09651-ter-its-fallback-collection-desktop-chromium/startup-deadline-clock.json",
+      "bytes": 1318,
+      "sha256": "dc77e59b730d82733dcc331294ca848ec556819cf3b43305c6a7289d60a48f1b"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-09651-ter-its-fallback-collection-desktop-chromium/startup-deadline.png",
+      "bytes": 1206510,
+      "sha256": "a36923e570b247fe04b111da4f3a8fb1e880a6b0f88d63a00f4d261c87a9c8a7"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-09651-ter-its-fallback-collection-small-iphone-webkit/startup-deadline-clock.json",
+      "bytes": 1199,
+      "sha256": "510c4bffc6333ff56191915eab771dba5a24a3b85da2a73aacad2b1b57343159"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-09651-ter-its-fallback-collection-small-iphone-webkit/startup-deadline.png",
+      "bytes": 606305,
+      "sha256": "4995b3bf1651a76823cb0bf2c424a91f96fca2fa351bc647c6d543aa47d155ac"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-desktop-chromium/stop-before-first-sound-clock.json",
+      "bytes": 1570,
+      "sha256": "b7b59f90ee465e7ec9ffb12856a484e5fa23df16ccd88d24f89d54cfb544f2b4"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-desktop-chromium/stop-before-first-sound.png",
+      "bytes": 1079935,
+      "sha256": "ca6a4bd05e8cc80024895eeb1d8709dfc3839a1586433d17f3f7a2964bcd8e59"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-small-iphone-webkit/stop-before-first-sound-clock.json",
+      "bytes": 1290,
+      "sha256": "4e73d3af5cdcb449c990cb5bc2a8ac83af82e540092d5f8629edbe78794eeb67"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-13efc-he-resolved-room-replayable-small-iphone-webkit/stop-before-first-sound.png",
+      "bytes": 747259,
+      "sha256": "ead119d1bfdbf7bb1ba68bb5932f30acaa822242dcb53db52fa2697fb2faad6d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-desktop-chromium/voice-unavailable-clock.json",
+      "bytes": 1349,
+      "sha256": "804d0a714d7a9aae4fb2a10a749faade91770affb60bb3705cc87dd85f01e536"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-desktop-chromium/voice-unavailable.png",
+      "bytes": 1087451,
+      "sha256": "8b3cc5f6517b9bd1877514e1f5f007e53228fc781158f80ef22ece14e68ddab1"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-small-iphone-webkit/voice-unavailable-clock.json",
+      "bytes": 1192,
+      "sha256": "81cdf40daf6cd8169d44b6a79dedac3354cabf9a58d9456b6a8190e4fcb37e9b"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-16a2a-ion-or-hidden-audio-request-small-iphone-webkit/voice-unavailable.png",
+      "bytes": 750861,
+      "sha256": "b14dde5c8b83c650d951f07f09e3ca448a895348d327a130b34a376768b87580"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-desktop-chromium/pause-stop-replay-clock.json",
+      "bytes": 1639,
+      "sha256": "fd29a0ecf2f3329c4254850f23e9fedd41c192bf00f37020a257f106f53f4201"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-desktop-chromium/pause-stop-replay.png",
+      "bytes": 1078558,
+      "sha256": "a2b6bfa22e13cb4565c2554a7879cb475d5d629e4ecb3a9608776f153eb4aec3"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-small-iphone-webkit/pause-stop-replay-clock.json",
+      "bytes": 1464,
+      "sha256": "417d22d6b48865c802810311aea74c72c26d83b27eac410db40979f1384394cb"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-271f7-erves-the-committed-pickups-small-iphone-webkit/pause-stop-replay.png",
+      "bytes": 748003,
+      "sha256": "b0b45827d5c920ede5bd1500752afd565d9af064f0caabd9d0923e99797e30f3"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-clock.json",
+      "bytes": 1639,
+      "sha256": "7b8663142e26818812e85f3b16743fa7f2b8fb939bb2a5fe0ae63aa844fdd9a8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-preparing.png",
+      "bytes": 1083836,
+      "sha256": "3f7cba84d518bbefaec5e25f65320767259851ac6da6125315c6eb2790b2efb0"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-speaking.png",
+      "bytes": 1083414,
+      "sha256": "ddda2358a4db88d419aa695c3692d81acc8636ee24f0c629caf08bae1772aab9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000.png",
+      "bytes": 1080904,
+      "sha256": "a9b17dcd7f38a3642b45c9ac2d38ed8d2c13c214ca659f1d19744b00a2bcfda8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-clock.json",
+      "bytes": 1500,
+      "sha256": "1394b2c0b258b0d615f11f39f5bd27712bdb33e7635f299ccaebf9ad615d8608"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-preparing.png",
+      "bytes": 756039,
+      "sha256": "6aaf0a02408891f501e5245780fcc849472ac2168ecfde79a1194f102c16fcaa"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-speaking.png",
+      "bytes": 755257,
+      "sha256": "bc6dd898d66dc7d4d7f1086005f21c2c3ab6857c95339ed21063d836b9cac53b"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000.png",
+      "bytes": 751857,
+      "sha256": "f0b17f0f61afec244cd239478c70f937baffc88f9ceadea5bcaf1dc38a5df329"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-desktop-chromium/pause-during-preparation-clock.json",
+      "bytes": 1785,
+      "sha256": "be68dbf8010b57f62e2fc86f40571fc5d4fbea310ee5d4550ae554551e3e6fc5"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-desktop-chromium/pause-during-preparation.png",
+      "bytes": 1079771,
+      "sha256": "0545f716096b9ea84bcb1af982abd9d1895919c3792fe1a49732159ead9ae78a"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-small-iphone-webkit/pause-during-preparation-clock.json",
+      "bytes": 1598,
+      "sha256": "f491ecab5d615796617358322eca4ebade4c546501231a7fcea59b21c33871f6"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-caa0f-hen-the-player-chooses-Play-small-iphone-webkit/pause-during-preparation.png",
+      "bytes": 749257,
+      "sha256": "ea046a91999b9968020e1b710ec4f7ebeb0cf2b727b89036c033d653aa23fd25"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0-clock.json",
+      "bytes": 1683,
+      "sha256": "f1f121fc134ffe78240ca89f2313ee401043048d5db43af027b824f0122d8814"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0.png",
+      "bytes": 1080999,
+      "sha256": "7d5ff113669e6c2b9c22de10c8cfb27abfec9ccfff1e34aa87c7ab1d0a9af9ac"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0-clock.json",
+      "bytes": 1497,
+      "sha256": "65914cf64a77617dea0451e503c6fa2aae278ecbb37b33ee569bc32faabdfe3c"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0.png",
+      "bytes": 751809,
+      "sha256": "5a038660523207570f4d9b6fa867c8de18ddc961ebb2bbd1221ca8c4ba4a7d0e"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-public.log",
+      "bytes": 8956,
+      "sha256": "e5d87774352a90eb87bc944a7b138f82876747446bf655d2a22474afa7475d15"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-regression/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-after-speed.png",
+      "bytes": 1075736,
+      "sha256": "87a61578e7e61f8ee87263ee5b84c172f69a8df2f6d168bfd0a9a41499456eef"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-regression/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-before-speed.png",
+      "bytes": 1075641,
+      "sha256": "2c41fe8fbee17be008229f97b461860b0616dd18f997e56cb39ff50ff6813ecd"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-regression/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-after-speed.png",
+      "bytes": 724971,
+      "sha256": "13265bfbdcca2acab91377b084e8d44174f101fab5e541653c8fccdfd467fae9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-regression/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-before-speed.png",
+      "bytes": 724708,
+      "sha256": "6046da1dcc72fc9cc88d79f9ca3240feb8bcd7244ae4975c49984cc5693462f0"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-regression.log",
+      "bytes": 4959,
+      "sha256": "ac1553fb4787c8e330cec42ba4eed88f3ba6f1e30e9f094fc21f13436f452545"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-walking-baseline/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-after-speed.png",
+      "bytes": 1075771,
+      "sha256": "51a08b4dd172e075a71095b02751ef9dc1c2ac6f5a3a02454aa3e25410334e17"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-walking-baseline/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-before-speed.png",
+      "bytes": 1075730,
+      "sha256": "bae997934527d79cfc1eff440e05c0a36a6318dab43645f83c497f26336046b6"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-walking-baseline.log",
+      "bytes": 2064,
+      "sha256": "0af96ee8b7d920d7c082560a39e45697c93e7c5ca064f9f72d6180d57f1d0d85"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/build-final.log",
+      "bytes": 1971,
+      "sha256": "258ae70b999d39dd6390f4673c377a722ae1cd8a8881c1ca940c3ff6d05552c3"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/build.log",
+      "bytes": 2029,
+      "sha256": "f77392d94717f07949ce73069c9222ec0303ad1a3f5c2d3574e8a0f396ce1a3a"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/candidate-deploy.log",
+      "bytes": 4724,
+      "sha256": "8abca4eaa27577546866ccb092378059b854c5fa95da3e2397a6100428cbd509"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/lint-continuity.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/lint-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/lint-spec-after.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/lint-spec-before.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/lint-spec-phase-captures.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/predicate-evidence.json",
+      "bytes": 13166,
+      "sha256": "5402793514e649fbcb879f56bdc0dd6b9f26c7c6c5f880db183131f8a6eef623"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/predicate-regression-final.log",
+      "bytes": 9145,
+      "sha256": "9a8fad3f0624403f97ed4713353b4bbb86a1c5c30b0c1220c117f0166eaf60b6"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/predicate-regression-initial.log",
+      "bytes": 11433,
+      "sha256": "eb15f757f4ba67f435f27adcc717a5bc0c4a18db260aa8dba797c6e99ac83c9d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/promote.log",
+      "bytes": 448,
+      "sha256": "4131c84e4c4dd91899160c7641f22e014b6e6b31c63e515a6d4e5d063e4d063d"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/types-continuity.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/types-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/types-release.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/types-spec-before.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/unit.log",
+      "bytes": 4284,
+      "sha256": "428e618057c6db6829cae32749fd9904099d84c2b40568e92884f882cd160891"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/visual/public-desktop-chromium-finished.png",
+      "bytes": 1080904,
+      "sha256": "a9b17dcd7f38a3642b45c9ac2d38ed8d2c13c214ca659f1d19744b00a2bcfda8"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/visual/public-desktop-chromium-preparing.png",
+      "bytes": 1083836,
+      "sha256": "3f7cba84d518bbefaec5e25f65320767259851ac6da6125315c6eb2790b2efb0"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/visual/public-desktop-chromium-speaking.png",
+      "bytes": 1083414,
+      "sha256": "ddda2358a4db88d419aa695c3692d81acc8636ee24f0c629caf08bae1772aab9"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/visual/public-small-iphone-webkit-finished.png",
+      "bytes": 751857,
+      "sha256": "f0b17f0f61afec244cd239478c70f937baffc88f9ceadea5bcaf1dc38a5df329"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/visual/public-small-iphone-webkit-preparing.png",
+      "bytes": 756039,
+      "sha256": "6aaf0a02408891f501e5245780fcc849472ac2168ecfde79a1194f102c16fcaa"
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/visual/public-small-iphone-webkit-speaking.png",
+      "bytes": 755257,
+      "sha256": "bc6dd898d66dc7d4d7f1086005f21c2c3ab6857c95339ed21063d836b9cac53b"
+    }
+  ],
+  "note": "Original raw local frames and failures retained; selected logs, clock JSON, notes, failure screenshots and six curated public images are committed. Manifest also records uncommitted local frames. Authentication cookies, TLS keys and raw deployment inspect responses are excluded."
+}

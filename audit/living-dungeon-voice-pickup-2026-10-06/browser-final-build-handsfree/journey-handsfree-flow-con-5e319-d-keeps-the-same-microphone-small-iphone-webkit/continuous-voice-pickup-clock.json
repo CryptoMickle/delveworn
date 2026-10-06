@@ -1,0 +1,54 @@
+{
+  "measurement": "Synthetic microphone and mocked planner/PCM, native scheduled non-silent speech; no physical or acoustic test.",
+  "project": "small-iphone-webkit",
+  "started": 3497,
+  "commits": 1,
+  "plannerRequests": 1,
+  "sounds": [
+    {
+      "scheduledMs": 5793.529973806049,
+      "audioState": "running",
+      "stopped": false,
+      "ended": true,
+      "startedMs": 5794,
+      "roomActive": true,
+      "completedPickupsAtStart": 0
+    }
+  ],
+  "frames": [
+    {
+      "kind": "approach",
+      "text": "You move within reach.",
+      "ms": 896
+    },
+    {
+      "kind": "transfer",
+      "text": "Water jug · Your satchel",
+      "ms": 6631
+    },
+    {
+      "kind": "approach",
+      "text": "Milo follows and stops beside you.",
+      "ms": 7849
+    },
+    {
+      "kind": "transfer",
+      "text": "Brass bell · Your satchel",
+      "ms": 8553
+    }
+  ],
+  "completedPickups": [
+    {
+      "target": "water-jug",
+      "ms": 7849
+    },
+    {
+      "target": "bell",
+      "ms": 9764
+    }
+  ],
+  "texts": [
+    "Water jug is now in your satchel. Brass bell is now in your satchel."
+  ],
+  "finishMs": 9764
+}

@@ -1,0 +1,77 @@
+{
+  "measurement": "Synthetic recording, mocked planner and PCM; actual browser room and scheduled non-silent audio clocks, not physical or acoustic testing.",
+  "project": "small-iphone-webkit",
+  "started": 1283,
+  "events": [
+    {
+      "kind": "send",
+      "ms": 1
+    },
+    {
+      "kind": "planner:start",
+      "ms": 34
+    },
+    {
+      "kind": "save",
+      "ms": 274
+    },
+    {
+      "kind": "speech:request",
+      "ms": 276
+    },
+    {
+      "kind": "speech:pcm",
+      "ms": 280
+    },
+    {
+      "kind": "audio:scheduled",
+      "ms": 301
+    },
+    {
+      "kind": "room:approach",
+      "ms": 367,
+      "text": "You move within reach."
+    },
+    {
+      "kind": "audio:first-sound",
+      "ms": 381
+    },
+    {
+      "kind": "speech:aborted",
+      "ms": 1095
+    },
+    {
+      "kind": "audio:stopped",
+      "ms": 1095
+    },
+    {
+      "kind": "audio:ended",
+      "ms": 1104
+    },
+    {
+      "kind": "room:finished",
+      "ms": 1214
+    }
+  ],
+  "texts": [
+    "Water jug is now in your satchel. Brass bell is now in your satchel."
+  ],
+  "sounds": [
+    {
+      "scheduledMs": 361,
+      "ended": true,
+      "stopped": true,
+      "audioState": "running",
+      "startedMs": 381,
+      "roomActive": true
+    }
+  ],
+  "commits": 1,
+  "speechRequests": 1,
+  "plannerRequests": 1,
+  "speechAborts": 1,
+  "lastFrame": "approach:You move within reach.",
+  "frameCount": 1,
+  "firstFrameMs": 367,
+  "finishMs": 1214
+}

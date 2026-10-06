@@ -1,0 +1,282 @@
+{
+  "measurement": "Local synthetic recording/microphone, mocked planner and PCM; browser room events and scheduled non-silent audio clocks. These are not live provider latency, acoustic listening, physical iPhone or microphone/VoiceOver tests.",
+  "interpretation": "With a 5000 ms synthetic voice preparation delay, both browsers previously completed collection about 2 seconds before speech started. Both now retain active room playback when speech starts, about 3 seconds before room completion. Immediate audio already overlapped before and still overlaps after. Delaying collection presentation improves synchronization; these measurements do not show a faster AI or speech provider.",
+  "comparisons": [
+    {
+      "pcmPreparationDelayMs": 0,
+      "project": "desktop-chromium",
+      "before": {
+        "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0-clock.json",
+        "sha256": "354046d8e744c3fb23e382d388f39c584f79d33a4d2ac9882487d5b96bb8a99a",
+        "project": "desktop-chromium",
+        "timeOrigin": "milliseconds since clicking Send to Tilly in the speech popup, before transcription and planning",
+        "firstNonSilentAudioScheduledMs": 265.5666666651765,
+        "firstNonSilentAudioStartedMs": 281.20000000298023,
+        "firstTransferPresentedMs": 882,
+        "roomFinishedMs": 3292.39999999851,
+        "audioStartBeforeFinishMs": 3011.1999999955297,
+        "roomActiveAtAudioStart": true,
+        "audioContextState": "running",
+        "plannerRequests": 1,
+        "saveCommits": 1,
+        "spokenText": [
+          "Water jug is now in your satchel. Brass bell is now in your satchel."
+        ],
+        "speechRequests": 1
+      },
+      "after": {
+        "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-desktop-chromium/overlap-0-clock.json",
+        "sha256": "158879c26c77e417afbd223bf5acf42f979cfc5cbfa5f4789e1696e92171ece3",
+        "project": "desktop-chromium",
+        "timeOrigin": "milliseconds since clicking Send to Tilly in the speech popup, before transcription and planning",
+        "firstNonSilentAudioScheduledMs": 274.5,
+        "firstNonSilentAudioStartedMs": 280.79999999701977,
+        "firstTransferPresentedMs": 884.2999999970198,
+        "roomFinishedMs": 3294.5,
+        "audioStartBeforeFinishMs": 3013.7000000029802,
+        "roomActiveAtAudioStart": true,
+        "audioContextState": "running",
+        "plannerRequests": 1,
+        "saveCommits": 1,
+        "spokenText": [
+          "Water jug is now in your satchel. Brass bell is now in your satchel."
+        ],
+        "speechRequests": 1
+      },
+      "changedFromAudioAfterCompletionToOverlap": false,
+      "firstAudioStartDeltaMs": -0.4000000059604645,
+      "roomFinishDeltaMs": 2.100000001490116
+    },
+    {
+      "pcmPreparationDelayMs": 0,
+      "project": "small-iphone-webkit",
+      "before": {
+        "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0-clock.json",
+        "sha256": "19adacac2979cf273abbca1ef131564d36f14f7693a47ceed278a4aacd9513f0",
+        "project": "small-iphone-webkit",
+        "timeOrigin": "milliseconds since clicking Send to Tilly in the speech popup, before transcription and planning",
+        "firstNonSilentAudioScheduledMs": 319.3333333333333,
+        "firstNonSilentAudioStartedMs": 339,
+        "firstTransferPresentedMs": 943,
+        "roomFinishedMs": 3372,
+        "audioStartBeforeFinishMs": 3033,
+        "roomActiveAtAudioStart": true,
+        "audioContextState": "running",
+        "plannerRequests": 1,
+        "saveCommits": 1,
+        "spokenText": [
+          "Water jug is now in your satchel. Brass bell is now in your satchel."
+        ],
+        "speechRequests": 1
+      },
+      "after": {
+        "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-ddb32-on-with-0ms-PCM-preparation-small-iphone-webkit/overlap-0-clock.json",
+        "sha256": "a97821d0a040c1312bd8ef6797f4e6165391cba00fcc447a986fb3bd5a4ffa14",
+        "project": "small-iphone-webkit",
+        "timeOrigin": "milliseconds since clicking Send to Tilly in the speech popup, before transcription and planning",
+        "firstNonSilentAudioScheduledMs": 407.33333333333337,
+        "firstNonSilentAudioStartedMs": 428,
+        "firstTransferPresentedMs": 1037,
+        "roomFinishedMs": 3463,
+        "audioStartBeforeFinishMs": 3035,
+        "roomActiveAtAudioStart": true,
+        "audioContextState": "running",
+        "plannerRequests": 1,
+        "saveCommits": 1,
+        "spokenText": [
+          "Water jug is now in your satchel. Brass bell is now in your satchel."
+        ],
+        "speechRequests": 1
+      },
+      "changedFromAudioAfterCompletionToOverlap": false,
+      "firstAudioStartDeltaMs": 89,
+      "roomFinishDeltaMs": 91
+    },
+    {
+      "pcmPreparationDelayMs": 5000,
+      "project": "desktop-chromium",
+      "before": {
+        "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-clock.json",
+        "sha256": "4efa974b82a5a5650a519c6de894815acde820934aebb370bfed86f372f9caa5",
+        "project": "desktop-chromium",
+        "timeOrigin": "milliseconds since clicking Send to Tilly in the speech popup, before transcription and planning",
+        "firstNonSilentAudioScheduledMs": 5308.70000000298,
+        "firstNonSilentAudioStartedMs": 5308.80000000447,
+        "firstTransferPresentedMs": 895.6000000014901,
+        "roomFinishedMs": 3307.2000000029802,
+        "audioStartBeforeFinishMs": -2001.6000000014901,
+        "roomActiveAtAudioStart": false,
+        "audioContextState": "running",
+        "plannerRequests": 1,
+        "saveCommits": 1,
+        "spokenText": [
+          "Water jug is now in your satchel. Brass bell is now in your satchel."
+        ],
+        "speechRequests": 1
+      },
+      "after": {
+        "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-desktop-chromium/overlap-5000-clock.json",
+        "sha256": "234eea3f32fac0bac3edeea12bf86bce254f7c14f9860c1183c95fe43bce5b3c",
+        "project": "desktop-chromium",
+        "timeOrigin": "milliseconds since clicking Send to Tilly in the speech popup, before transcription and planning",
+        "firstNonSilentAudioScheduledMs": 5256.89999999851,
+        "firstNonSilentAudioStartedMs": 5256.79999999702,
+        "firstTransferPresentedMs": 5809,
+        "roomFinishedMs": 8216.19999999553,
+        "audioStartBeforeFinishMs": 2959.39999999851,
+        "roomActiveAtAudioStart": true,
+        "audioContextState": "running",
+        "plannerRequests": 1,
+        "saveCommits": 1,
+        "spokenText": [
+          "Water jug is now in your satchel. Brass bell is now in your satchel."
+        ],
+        "speechRequests": 1
+      },
+      "changedFromAudioAfterCompletionToOverlap": true,
+      "firstAudioStartDeltaMs": -52.00000000745058,
+      "roomFinishDeltaMs": 4908.999999992549
+    },
+    {
+      "pcmPreparationDelayMs": 5000,
+      "project": "small-iphone-webkit",
+      "before": {
+        "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-clock.json",
+        "sha256": "f0714c9cd2b6d4696ededaf131e07c48ba9ef1182543337b58472c50be7f4d65",
+        "project": "small-iphone-webkit",
+        "timeOrigin": "milliseconds since clicking Send to Tilly in the speech popup, before transcription and planning",
+        "firstNonSilentAudioScheduledMs": 5367,
+        "firstNonSilentAudioStartedMs": 5367,
+        "firstTransferPresentedMs": 969,
+        "roomFinishedMs": 3398,
+        "audioStartBeforeFinishMs": -1969,
+        "roomActiveAtAudioStart": false,
+        "audioContextState": "running",
+        "plannerRequests": 1,
+        "saveCommits": 1,
+        "spokenText": [
+          "Water jug is now in your satchel. Brass bell is now in your satchel."
+        ],
+        "speechRequests": 1
+      },
+      "after": {
+        "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after/journey-voice-pickup-overl-a816d-with-5000ms-PCM-preparation-small-iphone-webkit/overlap-5000-clock.json",
+        "sha256": "d859f8801bd38bbdd436f8278a798f8d0dc619b1a2b5c30f3221691a8f448af8",
+        "project": "small-iphone-webkit",
+        "timeOrigin": "milliseconds since clicking Send to Tilly in the speech popup, before transcription and planning",
+        "firstNonSilentAudioScheduledMs": 5262.333333333333,
+        "firstNonSilentAudioStartedMs": 5263,
+        "firstTransferPresentedMs": 5832,
+        "roomFinishedMs": 8287,
+        "audioStartBeforeFinishMs": 3024,
+        "roomActiveAtAudioStart": true,
+        "audioContextState": "running",
+        "plannerRequests": 1,
+        "saveCommits": 1,
+        "spokenText": [
+          "Water jug is now in your satchel. Brass bell is now in your satchel."
+        ],
+        "speechRequests": 1
+      },
+      "changedFromAudioAfterCompletionToOverlap": true,
+      "firstAudioStartDeltaMs": -104,
+      "roomFinishDeltaMs": 4889
+    }
+  ],
+  "finalBuildExplicitFollowingMiloHandsfree": [
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-final-build-handsfree/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-desktop-chromium/continuous-voice-pickup-clock.json",
+      "sha256": "88320e7a02648d4ef7ea35737f9300e6e204513b09ea3a61090a9ff6b577fdba",
+      "project": "desktop-chromium",
+      "timeOrigin": "milliseconds since the first /api/living-dungeon/journey planner fetch begins after continuous microphone transcription",
+      "firstNonSilentAudioScheduledMs": 5897.896640475697,
+      "firstNonSilentAudioStartedMs": 5898.4000000059605,
+      "firstTransferPresentedMs": 6730.70000000298,
+      "roomFinishedMs": 9828.60000000149,
+      "audioStartBeforeFinishMs": 3930.1999999955297,
+      "roomActiveAtAudioStart": true,
+      "audioContextState": "running",
+      "plannerRequests": 1,
+      "saveCommits": 1,
+      "spokenText": [
+        "Water jug is now in your satchel. Brass bell is now in your satchel."
+      ],
+      "completedPickupsAtAudioStart": 0,
+      "completedPickups": [
+        {
+          "target": "water-jug",
+          "ms": 7934.80000000447
+        },
+        {
+          "target": "bell",
+          "ms": 9828.60000000149
+        }
+      ],
+      "containsActualMiloFollowingApproach": true
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-final-build-handsfree/journey-handsfree-flow-con-5e319-d-keeps-the-same-microphone-small-iphone-webkit/continuous-voice-pickup-clock.json",
+      "sha256": "389c5e2e36e901f76ad68e2506bdef1b5ab2805e97b035f2394a0bfded271e20",
+      "project": "small-iphone-webkit",
+      "timeOrigin": "milliseconds since the first /api/living-dungeon/journey planner fetch begins after continuous microphone transcription",
+      "firstNonSilentAudioScheduledMs": 5793.529973806049,
+      "firstNonSilentAudioStartedMs": 5794,
+      "firstTransferPresentedMs": 6631,
+      "roomFinishedMs": 9764,
+      "audioStartBeforeFinishMs": 3970,
+      "roomActiveAtAudioStart": true,
+      "audioContextState": "running",
+      "plannerRequests": 1,
+      "saveCommits": 1,
+      "spokenText": [
+        "Water jug is now in your satchel. Brass bell is now in your satchel."
+      ],
+      "completedPickupsAtAudioStart": 0,
+      "completedPickups": [
+        {
+          "target": "water-jug",
+          "ms": 7849
+        },
+        {
+          "target": "bell",
+          "ms": 9764
+        }
+      ],
+      "containsActualMiloFollowingApproach": true
+    }
+  ],
+  "recordedRuns": [
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-before.log",
+      "sha256": "b5bd47bc8ab28f13239257117b1977c18c71bd496f5ec2a835956d0c96ef7bc2",
+      "cases": 10,
+      "passed": 8,
+      "failed": 2
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/browser-after.log",
+      "sha256": "4701d1a123108cf2ab803d6d340992ae80a11fadeb688b1b211dd2cc5d4f3ae9",
+      "cases": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "file": "audit/living-dungeon-voice-pickup-2026-10-06/HANDSFREE_FINAL_BUILD.log",
+      "sha256": "b079403e0f4904a713b246b880df8174f2db58ca06490acbfe75a3a93a29799b",
+      "cases": 4,
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "distinctLocalBrowserCoverageUnion": {
+    "pickupTimingAndControls": 14,
+    "continuousVoiceAndExistingSpeechOnset": 4,
+    "additionalRootOwnedExistingRegressionCases": 8,
+    "total": 26,
+    "additionalEightEvidenceOwner": "root CHECK_GROUPS; not inferred from these timing clocks",
+    "counting": "Unique local cases across the final groups only; before/after or intermediate repeats are never summed."
+  },
+  "beforeFailures": "Only the two 5000 ms delayed-PCM overlap cases failed in browser-before. The 8 other baseline cases passed. Browser-after adds startup-deadline and manual-pause cases and passes 14/14. Final-build handsfree passes 4/4: two new continuous pickup cases plus two existing speech-onset cases.",
+  "rawEvidencePreserved": true,
+  "clockOriginWarning": "Popup before/after clocks begin at Send to Tilly; final continuous-voice clocks begin at planner fetch. Compare within each recorded flow. Do not interpret differences between the popup and handsfree absolute start times as provider latency changes."
+}
