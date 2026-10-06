@@ -10,17 +10,45 @@ test('pause and speed changes preserve the walking pose, leg phase and actor rou
   await page.route('**/api/living-dungeon/**',route=>route.abort('blockedbyclient'));
   await page.route('**/api/living-dungeon/journey',route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;return route.fulfill({json:{source:'ai',proposal:plan,revision:w.turn,runId:w.runId,requestId:b.requestId}});});
   await page.goto('/living-dungeon/learn',{waitUntil:'networkidle'});
+  // Capture and pause the actual first running route in the browser task. Four
+  // protocol readbacks before a pointer click can outlast this ~789 ms walk and
+  // pause the following speech instead. Pointer Pause is covered separately;
+  // this controlled probe tests retained phase through the real Pause handler.
+  await page.evaluate(()=>{
+    let frame=0,stopped=false;
+    const inspect=()=>{
+      frame=0;if(stopped)return;
+      const player=document.querySelector<HTMLElement>('[data-person-id="player"]');
+      const body=player?.querySelector<HTMLElement>('[data-character-motion]');
+      const controls=document.querySelector('[aria-label="Room playback"]');
+      const pause=Array.from(controls?.querySelectorAll('button')??[]).find(button=>button.textContent==='Pause');
+      if(!player||!body||!pause||player.dataset.walking!=='true'||body.dataset.characterMotion!=='walking'||!document.querySelector('[data-room-event="approach"]'))return;
+      const route=player.getAnimations(),legs=body.getAnimations({subtree:true});
+      const running=(animation:Animation)=>animation.playState==='running'&&!animation.pending&&animation.currentTime!==null;
+      if(!route.some(animation=>running(animation)&&Number(animation.currentTime)<Number(animation.effect!.getTiming().duration))||!legs.length||!legs.every(running)){schedule();return;}
+      const observed=player as HTMLElement & {walkingAnimations?:Animation[];walkingPauseProbe?:{beat:string;controlText:string;route:{state:string;time:number;duration:number}[];legs:{state:string;time:number;duration:number}[]}};
+      observed.walkingAnimations=legs;
+      const clock=(animation:Animation)=>({state:animation.playState,time:Number(animation.currentTime),duration:Number(animation.effect!.getTiming().duration)});
+      observed.walkingPauseProbe={beat:'approach',controlText:controls!.textContent!,route:route.map(clock),legs:legs.map(clock)};
+      stopped=true;observer.disconnect();cancelAnimationFrame(frame);
+      pause.click();
+    };
+    const schedule=()=>{if(!frame&&!stopped)frame=requestAnimationFrame(inspect);};
+    const observer=new MutationObserver(schedule);
+    observer.observe(document,{subtree:true,childList:true,attributes:true});schedule();
+  });
   await compose(page,'Speak with Gary.');await actionStarted(page);
   const player=page.locator('[data-person-id="player"]'), controls=page.getByLabel('Room playback');
+  await expect(controls.getByRole('button',{name:'Play',exact:true})).toBeVisible();
+  const controlledPause=await player.evaluate(el=>(el as HTMLElement & {walkingPauseProbe?:{beat:string;controlText:string;route:{state:string;time:number;duration:number}[];legs:{state:string;time:number;duration:number}[]}}).walkingPauseProbe);
+  expect(controlledPause?.beat).toBe('approach');
+  expect(controlledPause!.route.some(animation=>animation.state==='running'&&animation.time<animation.duration)).toBe(true);
+  expect(controlledPause!.legs.length).toBeGreaterThan(0);
+  expect(controlledPause!.legs.every(animation=>animation.state==='running')).toBe(true);
   await expect(player).toHaveAttribute('data-walking','true');
   const walkingBody=player.locator('[data-character-motion]');
   await expect(walkingBody).toHaveAttribute('data-character-motion','walking');
   await expect.poll(()=>walkingBody.evaluate(el=>el.getAnimations({subtree:true}).length)).toBeGreaterThan(0);
-  await player.evaluate(el=>{
-    const body=el.querySelector('[data-character-motion]')!;
-    (el as HTMLElement & {walkingAnimations?:Animation[]}).walkingAnimations=body.getAnimations({subtree:true});
-  });
-  await controls.getByRole('button',{name:'Pause',exact:true}).click();
   await expect(walkingBody).toHaveAttribute('data-character-motion','walking');
   await expect(player.locator('.dungeon-avatar-art.is-walking')).toHaveCount(1);
   await expect.poll(()=>walkingBody.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.playState==='paused'))).toBe(true);
@@ -50,7 +78,7 @@ test('pause and speed changes preserve the walking pose, leg phase and actor rou
   await expect(controls.getByRole('button',{name:'Play',exact:true})).toBeVisible();
   const immediate=await read(),poseImmediate=await readPose();await page.waitForTimeout(450);const later=await read(),poseLater=await readPose();
   await page.screenshot({path:info.outputPath('paused-after-speed.png')});
-  const finding={before,immediate,later,poseBefore,poseImmediate,poseLater,uiStillPaused:await controls.getByRole('button',{name:'Play',exact:true}).isVisible(),movedWhilePaused:Math.hypot(later.left-before.left,later.top-before.top)>.1,saveUnchanged:journalBefore===await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)};
+  const finding={controlledPause,before,immediate,later,poseBefore,poseImmediate,poseLater,uiStillPaused:await controls.getByRole('button',{name:'Play',exact:true}).isVisible(),movedWhilePaused:Math.hypot(later.left-before.left,later.top-before.top)>.1,saveUnchanged:journalBefore===await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY)};
   await info.attach('playback-observation',{body:JSON.stringify(finding,null,2),contentType:'application/json'});
   console.log(JSON.stringify({project:info.project.name,...finding}));
   const labelAfter=(await label.boundingBox())!;expect(Math.abs(labelAfter.x-labelBefore!.x)).toBeLessThan(1);expect(Math.abs(labelAfter.y-labelBefore!.y)).toBeLessThan(1);
