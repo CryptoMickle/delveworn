@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import captured from "./fixtures/journey-compound-negation-live.json";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
-import { compoundPlanSourceIssue, readCompoundPlan } from "../app/living-dungeon/journey/compound-plan";
+import { compoundPlanInstructions, compoundPlanSourceIssue, readCompoundPlan } from "../app/living-dungeon/journey/compound-plan";
 import { newCampaignSave } from "../app/living-dungeon/journey/side-trip";
 import { restoreSave, resolve, validProposal, type Proposal, type Save } from "../app/living-dungeon/journey/engine";
 import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
@@ -16,6 +16,24 @@ const request = (save: Save, text = captured.text, sequenceContinuation = false)
   body: JSON.stringify({ save, text, requestId: "compound-negation-test", sequenceContinuation }),
 });
 const provider = (value: unknown) => Response.json({ status: "completed", output_text: JSON.stringify(value) });
+
+test("initial planning teaches the observed global restriction without adding an action or rewriting firstAction", () => {
+  const instructions = compoundPlanInstructions(false);
+  assert.ok(instructions.includes(captured.text), "the actual failing request is the initial planning example");
+  assert.match(instructions, /global restriction is a constraint, not another action/);
+  assert.match(instructions, /Preserve it verbatim in each applicable dormant intent and obey it in the current proposal/);
+  assert.match(instructions, /Only firstAction is interpreted into status, effects, agreements and risk NOW/);
+  const example = /firstAction="([^"]+)"; queuedActions=(\[[^\n]+\])\./.exec(instructions);
+  assert.ok(example);
+  const plan = { firstAction: example[1], queuedActions: JSON.parse(example[2]) as string[] };
+  assert.equal(plan.firstAction, "Take Gary's key");
+  assert.ok(captured.text.includes(plan.firstAction), "the current span is verbatim, with no appended restriction");
+  assert.deepEqual(plan.queuedActions, ["Unlock Milo with Gary's key. Do not attack anyone.", "Leave this room with Milo. Do not attack anyone."]);
+  assert.equal(compoundPlanSourceIssue(captured.text, plan), "");
+  const continuation = compoundPlanInstructions(true);
+  assert.ok(!continuation.includes(captured.text), "continuations must not rebuild this initial plan");
+  assert.match(continuation, /copying this entire current intent verbatim and queuedActions: \[\]/);
+});
 
 test("the observed dropped restriction is rejected while the preserved baseline metadata is accepted", () => {
   assert.equal(compoundPlanSourceIssue(captured.text, readCompoundPlan(dropped).plan), "compound-plan:negation-omitted");

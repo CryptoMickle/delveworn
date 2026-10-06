@@ -10,8 +10,8 @@ import {effect,proposal} from '../fixtures/journey';
 async function main(){
 const audit=pathResolve('../audit/living-dungeon-ai-performance-2026-10-07');
 const variant=process.env.LD_VARIANT,base=process.env.LD_BASE;
-const budgetPath=join(audit,variant==='release'?'RELEASE_VALIDATION_BUDGET.json':'BUDGET.json');
-if(process.env.LD_ALLOW_PAID!=='true'||!variant||!['baseline','candidate','small','release'].includes(variant)||!base)throw new Error('Explicit paid variant/base required.');
+const budgetPath=join(audit,variant==='final'?'FINAL_PROMPT_VALIDATION_BUDGET.json':variant==='release'?'RELEASE_VALIDATION_BUDGET.json':'BUDGET.json');
+if(process.env.LD_ALLOW_PAID!=='true'||!variant||!['baseline','candidate','small','release','final'].includes(variant)||!base)throw new Error('Explicit paid variant/base required.');
 const url=new URL(base);if(url.protocol!=='https:'||url.origin!==base||!(url.hostname==='delveworn.app'||/^delveworn-[a-z0-9]+-crypto-mickle\.vercel\.app$/.test(url.hostname)))throw new Error('Unapproved host');
 const cli=process.env.LD_VERCEL_CLI;
 const ledger=()=>JSON.parse(readFileSync(budgetPath,'utf8'));
@@ -24,7 +24,7 @@ const cases=[
  {name:'creative-new-save-cache',text:'Wrap the old cloak around the brass bell to quiet its ring. Keep the bell intact.',conversation:{selected:null,turns:[]}},
 ];
 for(const [index,item] of cases.entries()){
- if(variant==='release'&&item.name!=='queue-negation')continue;
+ if((variant==='release'||variant==='final')&&item.name!=='queue-negation')continue;
  const b=ledger();if(b.status!=='reserved'||b.unknownAttempts||b.requests.length>=b.primaryRequestsLimit||b.requests.reduce((n:number,r:{reservedProviderAttempts:number})=>n+r.reservedProviderAttempts,0)+2>b.providerAttemptsLimit)throw new Error('Budget closed/exhausted/unknown');
  if(b.requests.some((r:{variant:string;name:string})=>r.variant===variant&&r.name===item.name))throw new Error('No manual repeated cell');
  const save:Save={...newCampaignSave(),runId:`perf-${variant}-${index}-synthetic`};
