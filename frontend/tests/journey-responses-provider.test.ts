@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { requestResponses, readResponses, ResponsesProviderError, isResponsesProviderError } from "../app/living-dungeon/journey/responses-provider.server";
+import { requestResponses, readResponses, ResponsesProviderError, isResponsesProviderError, reusableResponsesPrefix } from "../app/living-dungeon/journey/responses-provider.server";
 
 const freshSignal = () => new AbortController().signal;
 const envelope = { id: "resp_fixture", object: "response", status: "completed", output: [{ type: "message", status: "completed", content: [{ type: "output_text", text: '{"intent":"Ask Gary for the key."}' }] }], usage: { input_tokens: 12, output_tokens: 8 } };
@@ -184,4 +184,71 @@ test("malformed API-key JSON retains safe bounded failure handling", async () =>
   await assert.rejects(readResponses(new Response('{"SECRET":'), "api-key", freshSignal()), safeFailure("malformed_response", 200));
   assert.equal(isResponsesProviderError(new Error("not a provider error")), false);
   assert.equal(new ResponsesProviderError("incomplete_response").status, null);
+});
+
+
+test("modern API-key requests cache only verbatim instructions before changing user/world data", async () => {
+  const instructions = "Interpret the player's creative intent under the checked game rules. ".repeat(100);
+  const base = { model: "gpt-5.6-terra", store: false, instructions,
+    reasoning: { effort: "low" }, text: { verbosity: "low", format: { type: "json_schema", strict: true, schema: { type: "object" } } }, max_output_tokens: 2200 };
+  const captures: Record<string, unknown>[] = [];
+  const worlds = [{ room: 0, turn: 3, key: "gary", milo: "chained" }, { room: 0, turn: 4, key: "player", milo: "chained" }];
+  for (const [index, world] of worlds.entries()) {
+    const input = [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ playerAttempt: index ? "Free Milo with my key." : "Take the key from Gary.", world }) }] }];
+    const body = { ...base, input }, before = structuredClone(body);
+    const response = await requestResponses({ credential: { kind: "api-key", token: "sensitive-token" }, body, signal: freshSignal(), fetchImpl: async (_url, options) => {
+      const sent = JSON.parse(String(options?.body)); captures.push(sent);
+      assert.equal(sent.instructions, undefined);
+      assert.deepEqual(sent.prompt_cache_options, { mode: "explicit" });
+      assert.deepEqual(sent.input[0], { role: "developer", content: [{ type: "input_text", text: instructions, prompt_cache_breakpoint: { mode: "explicit" } }] });
+      assert.deepEqual(sent.input.slice(1), input);
+      assert.equal(sent.input[1].content[0].prompt_cache_breakpoint, undefined);
+      assert.deepEqual(sent.text, body.text); assert.deepEqual(sent.reasoning, body.reasoning);
+      assert.equal(sent.store, false); assert.equal(sent.max_output_tokens, 2200);
+      assert.equal(sent.prewarm, undefined); assert.equal(sent.prompt_cache_options.prewarm, undefined);
+      assert.doesNotMatch(JSON.stringify(sent), /sensitive-token/);
+      return Response.json({ ...envelope, output_text: index ? "new current interpretation" : "first current interpretation" });
+    } });
+    assert.equal((await readResponses(response, "api-key", freshSignal()) as { output_text: string }).output_text, index ? "new current interpretation" : "first current interpretation");
+    assert.deepEqual(body, before);
+  }
+  assert.deepEqual((captures[0].input as unknown[])[0], (captures[1].input as unknown[])[0]);
+  assert.notDeepEqual((captures[0].input as unknown[])[1], (captures[1].input as unknown[])[1]);
+  assert.equal(captures.length, 2, "one provider request per new intent; no prewarming or cached proposal reuse");
+});
+
+test("explicit prefix support is limited to known model families and dated snapshots", () => {
+  const original = { store: false, instructions: "Game rules", input: [{ role: "user", content: [{ type: "input_text", text: "My idea" }] }] };
+  for (const model of ["gpt-5.6", "gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-sol", "gpt-6-luna", "gpt-6-astra", "gpt-6.1-sol", "gpt-5.6-terra-2026-09-01", "gpt-6.1-sol-2026-10-01"]) {
+    const body = { ...original, model }, prepared = reusableResponsesPrefix(body);
+    assert.notEqual(prepared, body); assert.deepEqual(prepared.prompt_cache_options, { mode: "explicit" });
+  }
+  for (const model of ["gpt-4.1", "gpt-5.5", "gpt-5.6-custom", "gpt-6-sol-custom", "gpt-6.1-sol-realtime", "ft:gpt-5.6-terra:custom", "synthetic-model", "gpt-7"] ) {
+    const body = { ...original, model }; assert.equal(reusableResponsesPrefix(body), body, model);
+  }
+});
+
+test("caller-owned cache policies, continuation and unsupported input shapes remain unchanged", () => {
+  const original = { model: "gpt-5.6-terra", store: false, instructions: "Game rules", input: [{ role: "user", content: [{ type: "input_text", text: "My idea" }] }] };
+  for (const override of [{ prompt_cache_options: { mode: "implicit" } }, { prompt_cache_retention: "24h" }, { previous_response_id: "resp_existing" }, { conversation: "existing" }, { prompt: { id: "saved-prompt" } }, { input: "plain text" }, { instructions: "" }, { store: true }]) {
+    const body = { ...original, ...override }; assert.equal(reusableResponsesPrefix(body), body);
+  }
+});
+
+test("plan funding retains instructions/input even for a modern cache-capable model", async () => {
+  const input = [{ role: "user", content: [{ type: "input_text", text: "Help Milo" }] }];
+  const body = { model: "gpt-5.6-terra", store: false, instructions: "Existing game rules", input };
+  await requestResponses({ credential: { kind: "chatgpt-plan", token: "sensitive-token" }, body, signal: freshSignal(), fetchImpl: async (_url, options) => {
+    const sent = JSON.parse(String(options?.body));
+    assert.deepEqual(sent, { ...body, stream: true });
+    return streamResponse(event("response.completed", { response: envelope }));
+  } });
+});
+
+test("a cache-policy admission failure never creates a second paid request", async () => {
+  let calls = 0;
+  const response = await requestResponses({ credential: { kind: "api-key", token: "sensitive-token" }, body: { model: "gpt-5.6-terra", store: false, instructions: "Existing game rules", input: [{ role: "user", content: [{ type: "input_text", text: "Help Milo" }] }] }, signal: freshSignal(), fetchImpl: async () => {
+    calls++; return Response.json({ error: { code: "invalid_request_error", message: "SECRET_private-provider" } }, { status: 400 });
+  } });
+  assert.equal(response.status, 400); assert.equal(calls, 1);
 });

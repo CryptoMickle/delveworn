@@ -1,3 +1,4 @@
+import { providerInputText } from "./helpers/provider-request";
 import {newOpeningSave} from '../app/living-dungeon/journey/side-trip';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,7 +27,7 @@ test('the API sends the earlier referent and current selection separately to the
  const conversation={selected:'milo',turns:[{...turn,selected:'gary'}]};
  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'What are you waiting for?',requestId:'reference-test-123',conversation})}),{
   env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed',fetchImpl:async(_u,init)=>{
-   calls++;const request=JSON.parse(String(init!.body)),input=JSON.parse(request.input[0].content[0].text);
+   calls++;const request=JSON.parse(String(init!.body)),input=JSON.parse(providerInputText(request));
    assert.equal(input.conversation.selected,'milo');assert.equal(input.conversation.turns[0].selected,'gary');
    return Response.json({status:'completed',output_text:JSON.stringify(proposal([effect({kind:'say',target:'gary',text:'I am guarding this room.'})]))});
   }

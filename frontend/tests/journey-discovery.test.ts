@@ -1,3 +1,4 @@
+import { providerInputText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -467,7 +468,7 @@ test('compact AI transport preserves a real password instead of dropping its mea
   }), {
     env: { LIVING_DUNGEON_AI_ENABLED: 'true', OPENAI_API_KEY: 'test-only' }, authorize: async () => 'allowed',
     fetchImpl: async (_url, init) => {
-      calls++; const body = JSON.parse(String(init?.body)), input = JSON.parse(body.input[0].content[0].text);
+      calls++; const body = JSON.parse(String(init?.body)), input = JSON.parse(providerInputText(body));
       assert.ok(input.world.discoveryRules, 'The actual provider must receive discovery rules and current known facts.');
       return Response.json({ status: 'completed', output_text: JSON.stringify(compact) });
     },

@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import captured from './fixtures/player-fixes-live.json';
@@ -80,21 +81,21 @@ test('final campaign instructions supersede the key-loan template after opening 
     for (const instruction of [OPENING_RELEASE_INSTRUCTIONS, CAMPAIGN_CONSTRUCTION_INSTRUCTIONS, CAMPAIGN_CONVERSATION_INSTRUCTIONS]) {
       assert.equal(typeof instruction, 'string');
       assert.ok(instruction.trim().length > 0);
-      assert.ok(body.instructions.includes(instruction), 'the final provider instructions must contain every ordered block');
+      assert.ok(providerInstructionsText(body).includes(instruction), 'the final provider instructions must contain every ordered block');
     }
-    const finalPosition = body.instructions.indexOf(CAMPAIGN_CONVERSATION_INSTRUCTIONS);
-    const releasePosition = body.instructions.lastIndexOf(OPENING_RELEASE_INSTRUCTIONS);
-    const constructionPosition = body.instructions.lastIndexOf(CAMPAIGN_CONSTRUCTION_INSTRUCTIONS);
+    const finalPosition = providerInstructionsText(body).indexOf(CAMPAIGN_CONVERSATION_INSTRUCTIONS);
+    const releasePosition = providerInstructionsText(body).lastIndexOf(OPENING_RELEASE_INSTRUCTIONS);
+    const constructionPosition = providerInstructionsText(body).lastIndexOf(CAMPAIGN_CONSTRUCTION_INSTRUCTIONS);
     assert.ok(releasePosition >= 0 && constructionPosition >= 0 && finalPosition >= 0);
     assert.ok(finalPosition > releasePosition);
     assert.ok(finalPosition > constructionPosition);
-    assert.equal(body.instructions.lastIndexOf(CAMPAIGN_CONVERSATION_INSTRUCTIONS), finalPosition);
-    assert.doesNotMatch(body.instructions, /GOOD possible Gary line when no deal exists/);
-    assert.match(body.instructions, /When the player explicitly tells Gary to retain his key, there is no loan/);
-    assert.match(body.instructions, /Arbitrary testimony cannot create or transmit a report to Echo/);
-    assert.match(body.instructions, /An operate action alone opens a gate once and does not grant ongoing cooperation/);
-    assert.match(body.instructions, /Only a sent report supports saying Echo received it/);
-    const context = JSON.parse(body.input[0].content[0].text);
+    assert.equal(providerInstructionsText(body).lastIndexOf(CAMPAIGN_CONVERSATION_INSTRUCTIONS), finalPosition);
+    assert.doesNotMatch(providerInstructionsText(body), /GOOD possible Gary line when no deal exists/);
+    assert.match(providerInstructionsText(body), /When the player explicitly tells Gary to retain his key, there is no loan/);
+    assert.match(providerInstructionsText(body), /Arbitrary testimony cannot create or transmit a report to Echo/);
+    assert.match(providerInstructionsText(body), /An operate action alone opens a gate once and does not grant ongoing cooperation/);
+    assert.match(providerInstructionsText(body), /Only a sent report supports saying Echo received it/);
+    const context = JSON.parse(providerInputText(body));
     assert.match(context.world.campaignRules.conversations.gary.releaseCapability, /Gary can personally unlock Milo/);
     return provider(honest);
   }) as typeof fetch })).json();
@@ -107,9 +108,9 @@ test('bounded NPC-only rewrite can replace the captured promise without changing
   const fetchImpl = (async (_url: unknown, init: RequestInit) => {
     calls++; const body = JSON.parse(String(init.body));
     if (calls === 2) {
-      assert.match(body.instructions, /REWRITE ONLY/);
-      assert.match(body.instructions, /do not claim his personally unlocking Milo without the corresponding operate/);
-      assert.deepEqual(JSON.parse(body.input[0].content[0].text).draft, bad);
+      assert.match(providerInstructionsText(body), /REWRITE ONLY/);
+      assert.match(providerInstructionsText(body), /do not claim his personally unlocking Milo without the corresponding operate/);
+      assert.deepEqual(JSON.parse(providerInputText(body)).draft, bad);
     }
     return provider(calls === 1 ? bad : honest);
   }) as typeof fetch;

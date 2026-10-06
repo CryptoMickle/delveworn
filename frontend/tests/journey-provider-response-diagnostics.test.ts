@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
@@ -18,32 +19,35 @@ function request(save: ReturnType<typeof newCampaignSave>): Request {
   return new Request("https://delveworn.app/api/living-dungeon/journey", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify({ save, text, requestId: "synthetic-response-wrapper", sequenceContinuation: false }) });
 }
 
-for (const kind of ["api-key", "chatgpt-plan"] as const) test(`${kind} accepts a completed envelope echoing the real instructions/schema above the former 128 KB bound`, async t => {
+for (const kind of ["api-key", "chatgpt-plan"] as const) test(`${kind} accepts a completed historical-size envelope above the former 128 KB bound after prompt compaction`, async t => {
   journeyAiInternals.clearCache(); let calls = 0, envelopeBytes = 0;
   const save = newCampaignSave(), before = JSON.stringify(save);
   const response = await handleJourney(request(save), { env, funding: funding(kind), authorize: async () => "allowed", fetchImpl: async (_url, init) => {
     calls++; const sent = JSON.parse(String(init?.body));
     const envelope = { id: "resp_synthetic", object: "response", status: "completed", error: null, incomplete_details: null,
-      instructions: sent.instructions, text: sent.text, model: sent.model, reasoning: sent.reasoning,
+      instructions: providerInstructionsText(sent), text: sent.text, model: sent.model, reasoning: sent.reasoning,
+      // Keep the historical transport-bound regression when current prompts
+      // shrink. This is synthetic echoed metadata, never current input size.
+      legacyReferencePadding: "Legacy reference material in a completed provider envelope. ".repeat(2200),
       output: [{ id: "rs_synthetic", type: "reasoning", summary: [{ type: "summary_text", text: "The guard's answer must reflect only the actual key, consent and ownership. ".repeat(75) }] },
         { id: "msg_synthetic", type: "message", status: "completed", role: "assistant", content: [{ type: "output_text", annotations: [], logprobs: [], text: JSON.stringify(compact) }] }],
       usage: { input_tokens: 100, output_tokens: 1600, total_tokens: 1700 }, tools: [], metadata: {}, store: false };
     const json = JSON.stringify(envelope, null, 2);
     envelopeBytes = new TextEncoder().encode(json).byteLength;
-    assert.ok(envelopeBytes > 128_000, `Actual echoed envelope: ${envelopeBytes} bytes`);
+    assert.ok(envelopeBytes > 128_000, `Synthetic historical-size envelope: ${envelopeBytes} bytes`);
     assert.ok(envelopeBytes < 512_000);
     const eventJson = JSON.stringify({ type: "response.completed", response: envelope }, null, 2);
     const delivered = kind === "api-key" ? json : `event: response.completed\n${eventJson.split("\n").map(line => `data: ${line}`).join("\n")}\n\n`;
     const deliveredBytes = new TextEncoder().encode(delivered).byteLength;
     assert.ok(deliveredBytes > 128_000 && deliveredBytes < 512_000);
-    t.diagnostic(`Echoed envelope ${envelopeBytes} bytes; delivered ${deliveredBytes} bytes.`);
+    t.diagnostic(`Synthetic historical-size envelope ${envelopeBytes} bytes; delivered ${deliveredBytes} bytes.`);
     return new Response(delivered, { headers: { "content-type": kind === "api-key" ? "application/json" : "text/event-stream" } });
   } });
   const reply = await response.json();
   assert.equal(reply.source, "ai", JSON.stringify(reply)); assert.deepEqual(reply.proposal, proposal);
   assert.equal(calls, 1); assert.equal(response.headers.get("X-Journey-Provider-Attempts"), "1");
   assert.equal(JSON.stringify(save), before); assert.equal(reply.providerResponseCode, undefined);
-  assert.doesNotMatch(JSON.stringify(reply), /synthetic-(?:developer|plan)-secret|synthetic-account|summary_text/);
+  assert.doesNotMatch(JSON.stringify(reply), /synthetic-(?:developer|plan)-secret|synthetic-account|summary_text|Legacy reference material/);
 });
 
 for (const kind of ["api-key", "chatgpt-plan"] as const) for (const code of ["malformed_response", "response_too_large"] as const) test(`${kind} exposes only ${code} without retries, save changes or upstream text`, async () => {

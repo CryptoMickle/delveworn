@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { aiContext, checkProposal, resolve, restoreSave, travelProposal, type Save, type World } from "../app/living-dungeon/journey/engine";
@@ -133,11 +134,11 @@ for (const mode of ["exact action", "generic explicit tool", "missing method"] a
     body: JSON.stringify({ save, text: "Force Thud's clasp open with the loose iron pry bar.", requestId: `thud-${mode.replaceAll(" ", "-")}` })
   }), { env: { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test" }, authorize: async () => "allowed", fetchImpl: async (_url, init) => {
     calls++; const body = JSON.parse(String(init?.body));
-    assert.match(body.instructions, /unshackle\(target:thud/);
-    const input = JSON.parse(body.input[0].content[0].text);
+    assert.match(providerInstructionsText(body), /unshackle\(target:thud/);
+    const input = JSON.parse(providerInputText(body));
     assert.equal(input.world.thudRelease.restraint, "iron clasp");
     assert.ok(input.world.thudRelease.tools.some((tool: { id: string }) => tool.id === "pens-bar"));
-    if (calls === 2) assert.match(body.instructions, /Thud.*exact metal tool|Thud.*specific metal tool/);
+    if (calls === 2) assert.match(providerInstructionsText(body), /Thud.*exact metal tool|Thud.*specific metal tool/);
     const proposal = mode === "missing method" && calls === 1 ? generic() : mode === "generic explicit tool" ? generic("pens-bar") : release();
     return Response.json({ status: "completed", output_text: JSON.stringify(proposal) });
   } });

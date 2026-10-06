@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { newLivingSave, restoreSave, type Save } from "../app/living-dungeon/journey/engine";
@@ -27,10 +28,10 @@ test("saved advice survives walking, note edits, compaction and reload without c
   assert.equal(recentConversation(save).length, 1);
   journeyAiInternals.clearCache();
   const response = await handleJourney(request(save), { env, authorize: async () => "allowed", fetchImpl: async (_url, init) => {
-    const payload = JSON.parse(String(init!.body)), input = JSON.parse(payload.input[0].content[0].text);
+    const payload = JSON.parse(String(init!.body)), input = JSON.parse(providerInputText(payload));
     assert.equal(input.conversation.recent[0].reply, advice.effects[0].text);
     assert.equal(input.world.turn, 0); assert.equal(input.world.things.find((t: { id: string }) => t.id === "rope").place, "table");
-    assert.match(payload.instructions, /advice entries/);
+    assert.match(providerInstructionsText(payload), /advice entries/);
     return Response.json({ status: "completed", output_text: JSON.stringify(proposal([effect({ kind: "connect", target: "bell", materials: ["rope"] })])) });
   } });
   assert.equal((await response.json()).source, "ai");

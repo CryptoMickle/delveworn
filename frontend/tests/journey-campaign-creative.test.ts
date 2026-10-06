@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import captured from './fixtures/campaign-opening-live.json';
@@ -101,8 +102,8 @@ test('a free mocked interpretation preserves the captured design with the campai
     env: { LIVING_DUNGEON_AI_ENABLED: 'true', OPENAI_API_KEY: 'test' }, authorize: async () => 'allowed',
     fetchImpl: async (_url, init) => {
       calls++; const body = JSON.parse(String(init?.body));
-      assert.match(body.instructions, /Campaign construction extension/);
-      assert.ok(body.instructions.lastIndexOf('Campaign construction extension') > body.instructions.indexOf('Opening v16 adds physical chain tools'));
+      assert.match(providerInstructionsText(body), /Campaign construction extension/);
+      assert.ok(providerInstructionsText(body).lastIndexOf('Campaign construction extension') > providerInstructionsText(body).indexOf('Opening v16 adds physical chain tools'));
       return Response.json({ status: 'completed', output_text: JSON.stringify(candidate) });
     },
   });

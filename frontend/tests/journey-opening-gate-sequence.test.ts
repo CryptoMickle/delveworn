@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -150,8 +151,8 @@ test("the captured omitted final gate request receives one interpretation repair
     env: { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test" }, authorize: async () => "allowed",
     fetchImpl: (async (_url, init) => {
       calls++; const request = JSON.parse(String(init?.body));
-      assert.match(request.instructions, /Keep every requested step; do not require a separate gate request/);
-      if (calls === 2) assert.match(request.instructions, /explicitly asks Gary to open the gate after the earlier actions/);
+      assert.match(providerInstructionsText(request), /Keep every requested step; do not require a separate gate request/);
+      if (calls === 2) assert.match(providerInstructionsText(request), /explicitly asks Gary to open the gate after the earlier actions/);
       return Response.json({ status: "completed", output_text: JSON.stringify(calls === 1 ? original : complete) });
     }) as typeof fetch,
   });

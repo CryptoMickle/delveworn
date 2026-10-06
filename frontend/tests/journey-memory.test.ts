@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -137,8 +138,8 @@ test("AI receives separated replay evidence once; client cannot supply invented 
   journeyAiInternals.clearCache();const save=rememberedRescue();let called=false;
   const request=new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save,text:"How did we free Milo?",requestId:"memory-test-case"})});
   const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test-only"},authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
-    called=true;const payload=JSON.parse(String(init!.body)),input=JSON.parse(payload.input[0].content[0].text),ctx=input.world;
-    assert.ok(ctx.history.events.some((e:{kind:string})=>e.kind==="rescue"));assert.equal(ctx.living,undefined);assert.equal(ctx.memories,undefined);assert.equal(ctx.livingRules.facts,undefined);assert.match(payload.instructions,/statement prove only/);
+    called=true;const payload=JSON.parse(String(init!.body)),input=JSON.parse(providerInputText(payload)),ctx=input.world;
+    assert.ok(ctx.history.events.some((e:{kind:string})=>e.kind==="rescue"));assert.equal(ctx.living,undefined);assert.equal(ctx.memories,undefined);assert.equal(ctx.livingRules.facts,undefined);assert.match(providerInstructionsText(payload),/statement prove only/);
     return Response.json({status:"completed",output_text:JSON.stringify(p([e({kind:"reflect",target:"player",text:"We borrowed Gary's key, opened Milo's chain, then returned the key."})]))});
   }});
   assert.ok(called);assert.equal((await response.json()).source,"ai");

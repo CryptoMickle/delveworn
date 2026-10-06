@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {checkProposal,resolve,restoreSave,type World,validProposal} from "../app/living-dungeon/journey/engine";
@@ -105,7 +106,7 @@ test("fresh AI repair asks for explicit roles and cannot use cheese as a tool th
   const save=chosenRepairSave();journeyAiInternals.clearCache();let calls=0;
   const request=new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save,text:"Repair the ramp with the boards and cheese as my tool. Do not use the hammer.",requestId:"repair-chosen-material"})});
   const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
-    calls++;const body=JSON.parse(String(init?.body));assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes("fit-repair"));assert.match(body.instructions,/Preserve the player's chosen tool/);
+    calls++;const body=JSON.parse(String(init?.body));assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes("fit-repair"));assert.match(providerInstructionsText(body),/Preserve the player's chosen tool/);
     return Response.json({status:"completed",output_text:JSON.stringify(p([e({kind:"repair",target:"stores-door",materials:["stores-boards","cheese"]})]))});
   }});
   const reply=await response.json();assert.equal(calls,2);assert.equal(reply.proposal.status,"clarify");assert.deepEqual(reply.proposal.effects,[]);assert.match(reply.proposal.reason,/Wrapped cheese cannot fit/);

@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {restoreSave,resolve,checkProposal,travelProposal,walkingSave,type World,type Save} from '../app/living-dungeon/journey/engine';
@@ -102,10 +103,10 @@ for(const invalidFirst of [false,true])test(`AI accepts a grounded construction 
  const {handleJourney,journeyAiInternals}=await import('../app/living-dungeon/journey/ai.server');journeyAiInternals.clearCache();
  const save=base(),raw=JSON.stringify(save),plan=buildScreen();let calls=0;
  const fetchImpl=(async(_url:unknown,init:RequestInit)=>{
-  const body=JSON.parse(String(init.body));calls++;assert.match(body.instructions,/\$craft:1/);assert.match(body.instructions,/never guess/i);
-  const world=JSON.parse(body.input[0].content[0].text).world;assert.equal(world.things.some((t:{id:string})=>t.id.startsWith('made-')),false);
+  const body=JSON.parse(String(init.body));calls++;assert.match(providerInstructionsText(body),/\$craft:1/);assert.match(providerInstructionsText(body),/never guess/i);
+  const world=JSON.parse(providerInputText(body)).world;assert.equal(world.things.some((t:{id:string})=>t.id.startsWith('made-')),false);
   const reply=structuredClone(plan);if(invalidFirst&&calls===1)reply.effects[1].target='$craft:2';
-  if(calls===2)assert.match(body.instructions,/REPAIR/);
+  if(calls===2)assert.match(providerInstructionsText(body),/REPAIR/);
   return Response.json({status:'completed',output_text:JSON.stringify(reply)});
  }) as typeof fetch;
  const request=new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Build a screen and set it between me and Gary.',requestId:'creative-sequence-test'})});

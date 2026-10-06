@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -133,8 +134,8 @@ async function fakeAttempt(index:number,repeatOmission=false){
  const request=new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify(row.request)});
  const reply=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",timeoutMs:30000,fetchImpl:async(_url,init)=>{
   const body=JSON.parse(String(init?.body));assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes("assist-repair"));
-  assert.match(body.instructions,/repair help is optional and physical/);calls++;
-  if(calls===2)assert.match(body.instructions,/REPAIR the interpretation once:[\s\S]*explicitly asked Milo/);
+  assert.match(providerInstructionsText(body),/repair help is optional and physical/);calls++;
+  if(calls===2)assert.match(providerInstructionsText(body),/REPAIR the interpretation once:[\s\S]*explicitly asked Milo/);
   return Response.json({status:"completed",output_text:JSON.stringify(calls===1||repeatOmission?row.proposal:action(index))});
  }});return {reply:await reply.json(),calls};
 }

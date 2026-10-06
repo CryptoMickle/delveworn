@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -66,10 +67,10 @@ async function interpret(sequence:Proposal[]) {
   env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',
   fetchImpl:async(_url,init)=>{
    const body=JSON.parse(String(init!.body));calls++;
-   assert.deepEqual(JSON.parse(body.input[0].content[0].text).spokenCorrection,correction);
-   assert.match(body.instructions,/answer the correction substantively/);
-   assert.match(body.instructions,/Never create friendship, consent, permission/);
-   if(calls===2)assert.match(body.instructions,/explicit spoken correction.*omitted/);
+   assert.deepEqual(JSON.parse(providerInputText(body)).spokenCorrection,correction);
+   assert.match(providerInstructionsText(body),/answer the correction substantively/);
+   assert.match(providerInstructionsText(body),/Never create friendship, consent, permission/);
+   if(calls===2)assert.match(providerInstructionsText(body),/explicit spoken correction.*omitted/);
    return Response.json({status:'completed',output_text:JSON.stringify(sequence[Math.min(calls-1,sequence.length-1)])});
   },
  });

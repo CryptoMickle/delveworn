@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -125,10 +126,10 @@ for (const [id, text] of actualRequests) test(`the recorded ${id} request receiv
   const response = await handleJourney(new Request("https://delveworn.app/api/living-dungeon/journey", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify({ save, text, requestId: `opening-${id}` }) }), {
     env: { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test" }, authorize: async () => "allowed",
     fetchImpl: async (_url, init) => {
-      calls++; const body = JSON.parse(String(init?.body)), context = JSON.parse(body.input[0].content[0].text).world;
-      assert.match(body.instructions, /CAN be used as a lever/);
-      assert.match(body.instructions, /No mandatory bell-and-plank recipe/);
-      assert.match(body.instructions, /Preserve the requested sword or boards even if a key is available/);
+      calls++; const body = JSON.parse(String(init?.body)), context = JSON.parse(providerInputText(body)).world;
+      assert.match(providerInstructionsText(body), /CAN be used as a lever/);
+      assert.match(providerInstructionsText(body), /No mandatory bell-and-plank recipe/);
+      assert.match(providerInstructionsText(body), /Preserve the requested sword or boards even if a key is available/);
       assert.equal(context.chainRelease.equippedSword.id, EQUIPPED_SWORD);
       assert.equal(context.chainRelease.equippedSword.available, true);
       assert.equal(context.chainRelease.equippedSword.inventoryObject, false);

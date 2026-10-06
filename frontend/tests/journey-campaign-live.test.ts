@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import captured from './fixtures/campaign-followup-live.json';
@@ -54,10 +55,10 @@ test('a free provider-boundary check keeps source attribution and chronology gap
   const response = await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey', { method: 'POST', headers: { origin: 'https://delveworn.app', 'content-type': 'application/json' }, body: JSON.stringify({ ...record.request, requestId: 'campaign-source-attribution-free-check' }) }), {
     env: { LIVING_DUNGEON_AI_ENABLED: 'true', OPENAI_API_KEY: 'test' }, authorize: async () => 'allowed',
     fetchImpl: async (_url, init) => {
-      calls++; const body = JSON.parse(String(init?.body)), input = JSON.parse(body.input[0].content[0].text);
-      assert.match(body.instructions, /must attribute details learned from a document to that document/);
-      assert.match(body.instructions, /Do not add temporal order, causal links or observed conditions/);
-      assert.match(body.instructions, /including implied earlier states/);
+      calls++; const body = JSON.parse(String(init?.body)), input = JSON.parse(providerInputText(body));
+      assert.match(providerInstructionsText(body), /must attribute details learned from a document to that document/);
+      assert.match(providerInstructionsText(body), /Do not add temporal order, causal links or observed conditions/);
+      assert.match(providerInstructionsText(body), /including implied earlier states/);
       assert.equal(input.world.campaignRules.known.length, 2);
       assert.ok(input.world.campaignRules.known.some((fact: { source: string }) => fact.source === 'milo'));
       assert.ok(input.world.campaignRules.known.some((fact: { source: string }) => fact.source === 'archive-thud-record'));

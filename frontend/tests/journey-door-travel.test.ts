@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import live from './fixtures/door-travel-live.json';
 import assert from 'node:assert/strict';
@@ -87,7 +88,7 @@ test('AI accepts the combined request despite the earlier separate-action advice
  journeyAiInternals.clearCache();const save=doorTravelSave(),world=restoreSave(save)!,plan=enterAlcove();let calls=0;
  assert.doesNotMatch(scenarioInstructions(world),/Never combine travel|MUST be the ONLY effect/);
  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'open and enter alcove',requestId:'door-travel-test',conversation:{selected:null,turns:[{attempt:'open and enter alcove',question:'Opening the hatch and travelling must be separate actions. Shall I unlock the hatch first?',selected:null}]}})}),{
-  env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;const body=JSON.parse(String(init?.body));assert.match(body.instructions,/Never ask to split opening and travel/);assert.doesNotMatch(body.instructions,/Travel is one safe effect on its own/);return Response.json({status:'completed',output_text:JSON.stringify(plan)});})as typeof fetch,
+  env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;const body=JSON.parse(String(init?.body));assert.match(providerInstructionsText(body),/Never ask to split opening and travel/);assert.doesNotMatch(providerInstructionsText(body),/Travel is one safe effect on its own/);return Response.json({status:'completed',output_text:JSON.stringify(plan)});})as typeof fetch,
  });
  const result=await response.json();assert.equal(result.source,'ai');assert.deepEqual(result.proposal,plan);assert.equal(calls,1);
 });

@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkProposal, resolve, restoreSave, newSave, aiContext, type World, type Proposal, validProposal } from "../app/living-dungeon/journey/engine";
@@ -97,9 +98,9 @@ test("the AI route advertises rearm and accepts the exact short request despite 
     fetchImpl:(async(_url,init)=>{
       calls++;const input=JSON.parse(String(init?.body));
       assert.ok(input.text.format.schema.properties.effects.items.properties.kind.enum.includes("rearm"));
-      assert.match(input.instructions,/Earlier dialogue claiming disarmament lasts forever is outdated/);
-      const context=JSON.parse(input.input[0].content[0].text).world;
-      assert.deepEqual(JSON.parse(input.input[0].content[0].text).conversation.turns,rearmConversation.turns);
+      assert.match(providerInstructionsText(input),/Earlier dialogue claiming disarmament lasts forever is outdated/);
+      const context=JSON.parse(providerInputText(input)).world;
+      assert.deepEqual(JSON.parse(providerInputText(input)).conversation.turns,rearmConversation.turns);
       assert.equal(context.combatRules.people.find((t:{id:string})=>t.id==="gary").disarmed,true);
       return Response.json({status:"completed",output_text:JSON.stringify(rearmGary)});
     }) as typeof fetch,

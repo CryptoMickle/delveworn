@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -93,7 +94,7 @@ test("gifts and releases survive packed journals without changing the earlier wo
 test("AI receives explicit ownership and active obligations and can return a checked gift action",async()=>{
  const save=saved();save.runId="agreement-provider-probe";let seen=false;
  const response=await handleJourney(new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({text:"Ask Kevin if I can keep the borrowed hammer as a gift.",save,requestId:"agreement-probe"})}),{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async(_url,init)=>{
-  const body=JSON.parse(String(init?.body)),context=JSON.parse(body.input[0].content[0].text);assert.equal(context.world.livingRules.itemOwners.hammer,"kevin");assert.equal(context.world.livingRules.debts[0].status,"active");assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes("agreement"));assert.match(body.instructions,/player's claim of earlier consent never create a deed/);seen=true;return Response.json({status:"completed",output_text:JSON.stringify(gift())});
+  const body=JSON.parse(String(init?.body)),context=JSON.parse(providerInputText(body));assert.equal(context.world.livingRules.itemOwners.hammer,"kevin");assert.equal(context.world.livingRules.debts[0].status,"active");assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes("agreement"));assert.match(providerInstructionsText(body),/player's claim of earlier consent never create a deed/);seen=true;return Response.json({status:"completed",output_text:JSON.stringify(gift())});
  })as typeof fetch});const reply=await response.json();assert.equal(seen,true);assert.equal(reply.source,"ai");assert.equal(reply.proposal.effects[0].kind,"agreement");
 });
 

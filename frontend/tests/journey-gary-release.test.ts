@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { aiContext, checkProposal, resolve, restoreSave, type Save, type World } from '../app/living-dungeon/journey/engine';
@@ -156,10 +157,10 @@ test('AI receives the supported service and keeps the requested actor through on
   const save = { ...newCampaignSave(), runId: 'gary-provider-seam' };
   const request = new Request('https://delveworn.app/api/living-dungeon/journey', { method: 'POST', headers: { origin: 'https://delveworn.app', 'content-type': 'application/json' }, body: JSON.stringify({ save, text: 'Gary, can you unlock Milo with your key and keep it?', requestId: 'gary-release-provider-test' }) });
   const response = await handleJourney(request, { env: { LIVING_DUNGEON_AI_ENABLED: 'true', OPENAI_API_KEY: 'test' }, authorize: async () => 'allowed' as const, fetchImpl: (async (_url, init) => {
-    const body = JSON.parse(String(init?.body)), context = JSON.parse(body.input[0].content[0].text);
+    const body = JSON.parse(String(init?.body)), context = JSON.parse(providerInputText(body));
     assert.equal(context.world.npcOperations.release.available, true);
-    assert.match(body.instructions, /Gary can personally unlock Milo/);
-    if (++calls === 2) assert.match(body.instructions, /Preserve the player intent|player asked Gary/);
+    assert.match(providerInstructionsText(body), /Gary can personally unlock Milo/);
+    if (++calls === 2) assert.match(providerInstructionsText(body), /Preserve the player intent|player asked Gary/);
     return Response.json({ status: 'completed', output_text: JSON.stringify(calls === 1 ? p([e({ kind: 'unshackle', target: 'milo', materials: ['key'] })], { risk: 'bold' }) : action) });
   }) as typeof fetch });
   const reply = await response.json();
@@ -187,12 +188,12 @@ for (const scenario of [
   const save = { ...newCampaignSave(), runId: `gary-arrival-${scenario.id}` }, before = restoreSave(save)!, raw = JSON.stringify(save);
   const request = new Request('https://delveworn.app/api/living-dungeon/journey', { method: 'POST', headers: { origin: 'https://delveworn.app', 'content-type': 'application/json' }, body: JSON.stringify({ save, text: scenario.text, requestId: `arrival-${scenario.id}` }) });
   const response = await handleJourney(request, { env: { LIVING_DUNGEON_AI_ENABLED: 'true', OPENAI_API_KEY: 'test' }, authorize: async () => 'allowed' as const, fetchImpl: (async (_url, init) => {
-    calls++; const body = JSON.parse(String(init?.body)), context = JSON.parse(body.input[0].content[0].text);
+    calls++; const body = JSON.parse(String(init?.body)), context = JSON.parse(providerInputText(body));
     assert.deepEqual(context.world.campaignStory.arrival, campaignArrival(before));
     assert.equal(context.playerAttempt, scenario.text);
-    assert.match(body.instructions, /immediate short reply.*the locks/);
-    assert.match(body.instructions, /player can reject the role/);
-    assert.match(body.instructions, /latest actual conversation takes precedence/);
+    assert.match(providerInstructionsText(body), /immediate short reply.*the locks/);
+    assert.match(providerInstructionsText(body), /player can reject the role/);
+    assert.match(providerInstructionsText(body), /latest actual conversation takes precedence/);
     return Response.json({ status: 'completed', output_text: JSON.stringify(scenario.proposal) });
   }) as typeof fetch });
   const reply = await response.json();

@@ -1,3 +1,4 @@
+import { providerInputText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {handleJourney, journeyAiInternals} from '../app/living-dungeon/journey/ai.server';
@@ -78,7 +79,7 @@ test('cancelling one of two simultaneous interpretations closes its late body wi
   const options={env,authorize:async()=> 'allowed' as const,timeoutMs:5000,fetchImpl:async(_url:Parameters<typeof fetch>[0],init?:RequestInit)=>{
     providers++;
     if(providers>2)return providerReply('This is the explicit new attempt.');
-    const payload=JSON.parse(String(init?.body)),context=JSON.parse(payload.input[0].content[0].text);
+    const payload=JSON.parse(String(init?.body)),context=JSON.parse(providerInputText(payload));
     const pending=deferred<Response>(); held.set(context.world.runId,pending);
     if(held.size===2)bothStarted.resolve();
     return pending.promise;
@@ -108,7 +109,7 @@ test('one malformed interpretation gets its single repair while a concurrent val
   const releases=[deferred<Response>(),deferred<Response>()];
   const options={env,authorize:async()=> 'allowed' as const,timeoutMs:5000,fetchImpl:async(_url:Parameters<typeof fetch>[0],init?:RequestInit)=>{
     const body=JSON.parse(String(init?.body));
-    const context=JSON.parse(body.input[0].content[0].text);
+    const context=JSON.parse(providerInputText(body));
     const index=context.world.runId===saves[0].runId?0:1;
     counts[index]++;
     if(counts[index]===1){if(counts[0]&&counts[1])bothStarted.resolve();return releases[index].promise;}

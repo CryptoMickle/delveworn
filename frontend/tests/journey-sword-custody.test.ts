@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { restoreSave, newSave, resolve, checkProposal, validProposal, travelProposal, returnFromSurfaceProposal, type World, type Save, type Proposal } from '../app/living-dungeon/journey/engine';
@@ -106,7 +107,7 @@ test('new custody survives reload, journal compaction and branching without rewr
 });
 test('actual interpreter schema can return explicit custody without a paid call or unsupported model swap',async()=>{
  journeyAiInternals.clearCache();let calls=0;
- const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({...captured.request,text:'Hold my sword as security while I go below; return it when I come back. Keep my hammer with me.',requestId:'sword-custody-test'})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:async(_url,init)=>{calls++;const body=JSON.parse(String(init?.body));assert.match(body.instructions,/pledge-thud/);assert.match(body.instructions,/standing agreement/);return Response.json({status:'completed',output_text:JSON.stringify(sword('pledge'))});}});
+ const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({...captured.request,text:'Hold my sword as security while I go below; return it when I come back. Keep my hammer with me.',requestId:'sword-custody-test'})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:async(_url,init)=>{calls++;const body=JSON.parse(String(init?.body));assert.match(providerInstructionsText(body),/pledge-thud/);assert.match(providerInstructionsText(body),/standing agreement/);return Response.json({status:'completed',output_text:JSON.stringify(sword('pledge'))});}});
  const reply=await response.json();assert.equal(calls,1);assert.equal(reply.source,'ai');assert.equal(reply.proposal.effects[0].name,'pledge');
 });
 

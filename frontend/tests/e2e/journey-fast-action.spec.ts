@@ -20,6 +20,9 @@ async function prepare(page: Page) {
   const save = { ...newCampaignSave(), runId: "fast-action-browser-synthetic" }, unexpected: string[] = [], errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+  // The local production server has no Vercel analytics asset. Mock only that
+  // platform script; all application runtime and console errors still fail.
+  await page.route("**/_vercel/insights/script.js", route => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
   await page.route("**/api/living-dungeon/**", route => { unexpected.push(route.request().url()); return route.abort("blockedbyclient"); });
   await page.addInitScript(({ save, key, keys, intro }) => {
     if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(save));
@@ -140,4 +143,25 @@ test("a rules clarification for an already drawn sword costs no turn and creates
   await expect(page.getByLabel("Room playback")).toHaveCount(0);
   await page.screenshot({ path: info.outputPath("rules-invalid-no-turn.png"), fullPage: !onPhone(page) });
   await verifyIsolation(page, state);
+});
+
+test("exact loose pickup uses the ordinary room animation and survives reload once", async ({ page }, info) => {
+  const state = await prepare(page), requests: Body[] = [];
+  await page.route("**/api/living-dungeon/journey", async route => { requests.push(route.request().postDataJSON()); await rulesReply(route); });
+  await enter(page);
+  const before = await saved(page);
+  await compose(page, "Pick up the brass bell.");
+  await finishAction(page); await closePanel(page);
+  await expect.poll(async () => (await current(page)).turn).toBe(1);
+  expect(requests).toHaveLength(1); expect(requests[0].save.entries).toHaveLength(0);
+  const after = await current(page);
+  expect(after.things.find(t => t.id === "bell")!.place).toBe("player");
+  expect(after.things.find(t => t.id === "key")!.place).toBe("gary");
+  expect(after.things.find(t => t.id === "milo")!.tags).toContain("bound");
+  expect(after.garyPermission).toBe(false);
+  expect(await saved(page)).not.toBe(before);
+  await page.screenshot({ path: info.outputPath("fast-loose-pickup.png"), fullPage: !onPhone(page) });
+  await page.reload(); await expect(scene(page)).toBeVisible();
+  expect((await current(page)).turn).toBe(1); expect((await current(page)).things.find(t=>t.id==="bell")!.place).toBe("player");
+  expect(requests).toHaveLength(1); await verifyIsolation(page, state);
 });

@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {newLivingSave,newSave,restoreSave,resolve,checkProposal,roomConditions,counterPenalty, type Save, type Proposal, type World} from '../app/living-dungeon/journey/engine';
@@ -64,7 +65,7 @@ test('old mounted fire and ordinary sword outcomes acquire no new fields or dama
 });
 test('AI schema and context permit the exact torch request with no extra pickup step',async()=>{
  const save=newLivingSave();journeyAiInternals.clearCache();let calls=0;
- const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Grab the wall torch and throw it at Gary to set him ablaze.',requestId:'projectile-test'})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed',fetchImpl:(async(_url,init)=>{calls++;const input=JSON.parse(String(init?.body));assert.ok(input.text.format.schema.properties.effects.items.properties.kind.enum.includes('throw'));assert.match(input.instructions,/throw\(target present person/);return Response.json({status:'completed',output_text:JSON.stringify(thrown())});}) as typeof fetch});const reply=await response.json();assert.equal(reply.source,'ai');assert.equal(reply.proposal.effects[0].kind,'throw');assert.equal(calls,1);
+ const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Grab the wall torch and throw it at Gary to set him ablaze.',requestId:'projectile-test'})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed',fetchImpl:(async(_url,init)=>{calls++;const input=JSON.parse(String(init?.body));assert.ok(input.text.format.schema.properties.effects.items.properties.kind.enum.includes('throw'));assert.match(providerInstructionsText(input),/throw\(target present person/);return Response.json({status:'completed',output_text:JSON.stringify(thrown())});}) as typeof fetch});const reply=await response.json();assert.equal(reply.source,'ai');assert.equal(reply.proposal.effects[0].kind,'throw');assert.equal(calls,1);
 });
 
 test('journal records a missed torch on the floor and a real ignition followed by water',()=>{

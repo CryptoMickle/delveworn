@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkProposal, resolve, restoreSave, travelProposal, aiContext, upgradeLivingSave, type Proposal, type Save, type World } from '../app/living-dungeon/journey/engine';
@@ -19,7 +20,9 @@ function storesSave() {
 }
 const stores = () => restoreSave(storesSave())!;
 test('historical unmarked opening is explicit v16, keeps the Heart world and cannot import or contaminate old saves',()=>{
- const save=newOpeningSave();delete save.echoReserveVersion;const w=restoreSave(save)!; assert.equal(save.version,16);assert.equal(upgradeLivingSave(save),save);assert.deepEqual(w.opening,{gary:{state:'idle'},kevin:{state:'idle'}});assert.equal(w.echoReserve,undefined);
+ const save=newOpeningSave();delete save.echoReserveVersion;const original=JSON.stringify(save),w=restoreSave(save)!; assert.equal(save.version,16);
+ const continued=upgradeLivingSave(save);assert.deepEqual(continued,{...save,repairSupportEntries:save.entries.length});assert.equal(JSON.stringify(save),original);assert.equal(upgradeLivingSave(continued),continued);
+ assert.deepEqual(w.opening,{gary:{state:'idle'},kevin:{state:'idle'}});assert.equal(w.echoReserve,undefined);
  const old=newHeartSave();old.runId=save.runId;const oldWorld=restoreSave(old)!;const {opening,...common}=w;assert.ok(opening);assert.deepEqual(common,oldWorld);
  assert.equal(restoreSave({...save,origin:newHeartSave()}),null);assert.equal(restoreSave({...save,origin:undefined}),null);
  for(const version of [11,12,13,14,15]){const historical={...newHeartSave(),version} as Save;if(version===11)delete historical.scenario;else historical.scenario=version===12?'stores-alcove-v1':version===13?'journey-alcove-v1':version===14?'journey-deeper-v1':'journey-heart-v1';const restored=restoreSave(historical);assert.ok(restored);assert.equal(restored.opening,undefined);}
@@ -80,7 +83,7 @@ test('AI receives the v16 passage override and accepts a specific peaceful gate 
  assert.match(scenarioInstructions(restoreSave(newHeartSave())!),/distracted\/friendly\/bound watcher permits key-taking/);
  assert.equal(passageFacts(w).willing,false);
  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({text:'Gary, please let us through the gate.',save,requestId:'opening-specific-gate'})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{
-  calls++;const body=JSON.parse(String(init?.body));assert.doesNotMatch(body.instructions,/When the player asks to be let through, propose the actual cooperative state/);assert.match(body.instructions,/specific uncertain\/bold operate request/);assert.ok(JSON.parse(body.input[0].content[0].text).world.openingRules);
+  calls++;const body=JSON.parse(String(init?.body));assert.doesNotMatch(providerInstructionsText(body),/When the player asks to be let through, propose the actual cooperative state/);assert.match(providerInstructionsText(body),/specific uncertain\/bold operate request/);assert.ok(JSON.parse(providerInputText(body)).world.openingRules);
   return Response.json({status:'completed',output_text:JSON.stringify(action)});
  }) as typeof fetch});
  const reply=await response.json();assert.equal(calls,1);assert.equal(reply.source,'ai');assert.equal(reply.proposal.effects[0].kind,'operate');

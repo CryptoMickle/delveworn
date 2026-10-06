@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {newLivingSave,restoreSave,checkProposal,resolve,validProposal,type World} from "../app/living-dungeon/journey/engine";
@@ -71,10 +72,10 @@ test("a fresh AI release is grounded without a paid repair and its context descr
   const save=ropeBoundSave();journeyAiInternals.clearCache();let calls=0;
   const request=new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save,text:"Untie Milo and keep the rope.",requestId:"actual-rope-release"})});
   const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
-    calls++;const body=JSON.parse(String(init?.body)),context=JSON.parse(body.input[0].content[0].text).world;
-    assert.match(body.instructions,/use detach with the MATERIAL id/);
-    assert.match(body.instructions,/An actual rope restraint instead uses detach/);
-    assert.ok(!body.instructions.includes("Releasing Milo without the key requires"));
+    calls++;const body=JSON.parse(String(init?.body)),context=JSON.parse(providerInputText(body)).world;
+    assert.match(providerInstructionsText(body),/use detach with the MATERIAL id/);
+    assert.match(providerInstructionsText(body),/An actual rope restraint instead uses detach/);
+    assert.ok(!providerInstructionsText(body).includes("Releasing Milo without the key requires"));
     assert.match(context.things.find((t:{id:string})=>t.id==="milo").description,/does not need the Iron key/);
     return Response.json({status:"completed",output_text:JSON.stringify(freePerson())});
   }});

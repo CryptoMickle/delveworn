@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
@@ -56,8 +57,8 @@ test("streamed plan repairs only the present action and keeps future intentions 
   const response = await handleJourney(request(save), { env, funding: funding(), authorize: async () => "allowed", fetchImpl: async (_url, init) => {
     calls++; const body = planRequest(init);
     if (calls === 2) {
-      assert.match(body.instructions, /executes a dormant queued action/);
-      const input = JSON.parse(body.input[0].content[0].text);
+      assert.match(providerInstructionsText(body), /executes a dormant queued action/);
+      const input = JSON.parse(providerInputText(body));
       assert.deepEqual(input.compoundPlan, { firstAction, queuedActions });
       assert.ok(input.world.things.find((thing: { id: string; tags: string[] }) => thing.id === "milo").tags.includes("bound"));
     }
@@ -94,7 +95,7 @@ test("an impossible creative cloth-as-key action stays an uncached clarification
   for (let attempt = 0; attempt < 2; attempt++) {
     const reply = await (await handleJourney(request(save, text), { env, funding: funding(), authorize: async () => "allowed", fetchImpl: async (_url, init) => {
       calls++; const body = planRequest(init);
-      if (calls % 2 === 0) assert.match(body.instructions, /REPAIR the interpretation once/);
+      if (calls % 2 === 0) assert.match(providerInstructionsText(body), /REPAIR the interpretation once/);
       return streamed(planned(impossible, text, []));
     } })).json();
     assert.equal(reply.source, "ai", JSON.stringify(reply)); assert.equal(reply.proposal.status, "clarify");

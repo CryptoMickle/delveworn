@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {aiContext,restoreSave} from '../app/living-dungeon/journey/engine';
@@ -26,11 +27,11 @@ test('Tilly receives the authoritative lower-dungeon routes instead of the four-
   const request=new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Tilly, what routes might we find below Echo? Explain only.',requestId:'deeper-prompt-check'})});
   const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed' as const,fetchImpl:(async(_url,init)=>{
     calls++;const body=JSON.parse(String(init?.body));
-    assert.match(body.instructions,/Flooded Works/);
-    assert.match(body.instructions,/works-sluice/);
-    assert.match(body.instructions,/Taking it boldly changes possession, not ownership/);
-    assert.doesNotMatch(body.instructions,/Destination 4 remains escape ONLY from room 3/);
-    const input=JSON.parse(body.input[0].content[0].text);
+    assert.match(providerInstructionsText(body),/Flooded Works/);
+    assert.match(providerInstructionsText(body),/works-sluice/);
+    assert.match(providerInstructionsText(body),/Taking it boldly changes possession, not ownership/);
+    assert.doesNotMatch(providerInstructionsText(body),/Destination 4 remains escape ONLY from room 3/);
+    const input=JSON.parse(providerInputText(body));
     assert.deepEqual(input.world.connections.routes.map((r:{destination:number})=>r.destination),[1]);
     return Response.json({status:'completed',output_text:JSON.stringify(proposal([effect({kind:'reflect',text:'Echo opens a choice: daylight, the flooded works or the beast pens.'})]))});
   }) as typeof fetch});

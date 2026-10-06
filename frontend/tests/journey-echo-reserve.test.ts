@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -124,7 +125,7 @@ test('saved source, preparation and consumption survive reload/compaction with n
 test('AI sees no unseen jug and receives no contradictory legacy immunity instructions',async()=>{
  for(const save of [newOpeningSave(),echoReserveSave(),prepared()]){
   journeyAiInternals.clearCache();let calls=0;const w=restoreSave(save)!;
-  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Tilly, describe what I can observe here.',requestId:`reserve-context-${w.room}`})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;const request=JSON.parse(String(init?.body));assert.doesNotMatch(request.instructions,/Echo with a SENT fire report avoids ignition|Echo ignores smoke bonus after a SENT fire report/);if(w.room===3)assert.match(request.instructions,/echo-water/);else {assert.doesNotMatch(request.instructions,/echo-water|one-measure echo-water/);assert.doesNotMatch(request.input[0].content[0].text,/echo-water|reserve water jug/);}return Response.json({status:'completed',output_text:JSON.stringify(note)});})as typeof fetch});
+  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Tilly, describe what I can observe here.',requestId:`reserve-context-${w.room}`})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;const request=JSON.parse(String(init?.body));assert.doesNotMatch(providerInstructionsText(request),/Echo with a SENT fire report avoids ignition|Echo ignores smoke bonus after a SENT fire report/);if(w.room===3)assert.match(providerInstructionsText(request),/echo-water/);else {assert.doesNotMatch(providerInstructionsText(request),/echo-water|one-measure echo-water/);assert.doesNotMatch(providerInputText(request),/echo-water|reserve water jug/);}return Response.json({status:'completed',output_text:JSON.stringify(note)});})as typeof fetch});
   assert.equal((await response.json()).source,'ai');assert.equal(calls,1);
  }
  assert.match(scenarioInstructions(restoreSave(captured[1].request.save)!),/Echo ignores smoke bonus after a SENT fire report/);

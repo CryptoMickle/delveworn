@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import {hasReversedKeyPromise} from '../app/living-dungeon/journey/dialogue';
 import assert from 'node:assert/strict';
@@ -44,7 +45,7 @@ const corrected={...reversed,effects:[...reversed.effects.slice(0,2),e({target:'
 test('Gary cannot speak the player’s key promise; one rewrite changes only his words',async()=>{
  journeyAiInternals.clearCache();let calls=0;const save=newExpandedSave(),before=JSON.stringify(save);
  const b=await(await handleJourney(request(save,'I accept those terms. Lend me the key so I can free Milo.'),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
-  calls++;if(calls===2)assert.match(JSON.parse(String(init!.body)).instructions,/promise spoken by the wrong person/);
+  calls++;if(calls===2)assert.match(providerInstructionsText(JSON.parse(String(init!.body))),/promise spoken by the wrong person/);
   return Response.json({status:'completed',output_text:JSON.stringify(calls===1?reversed:corrected)});
  }})).json();
  assert.equal(calls,2);assert.deepEqual(b.proposal,corrected);assert.equal(JSON.stringify(save),before);
@@ -74,7 +75,7 @@ test('borrowing a key for a later rescue repairs the loan without performing tha
  for(const text of ['I accept those terms. Lend me the key so I can free Milo.','Gary, could you lend me your key?','Borrow the key so we can rescue Milo.']){
   journeyAiInternals.clearCache();let calls=0;const save=newExpandedSave(),before=JSON.stringify(save);
   const b=await(await handleJourney(request(save,text),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
-   calls++;assert.match(JSON.parse(String(init!.body)).instructions,/This request asks only to borrow the key/);
+   calls++;assert.match(providerInstructionsText(JSON.parse(String(init!.body))),/This request asks only to borrow the key/);
    return Response.json({status:'completed',output_text:JSON.stringify(calls===1?overextended:corrected)});
   }})).json();
   assert.equal(calls,2);assert.deepEqual(b.proposal,corrected);assert.equal(JSON.stringify(save),before);

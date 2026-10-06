@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import live from './fixtures/milo-home-live.json';
 import assert from 'node:assert/strict';
@@ -78,7 +79,7 @@ test('powered lift and actual emergency passages support independent departure; 
 });
 test('AI receives the new departure rule and accepts the old rejected request without extra confirmation',async()=>{
  journeyAiInternals.clearCache();const save=miloHomeSave();let calls=0;
- const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'tell milo to go home and return to witness',requestId:'milo-home-test',conversation:{selected:null,turns:[{attempt:'tell milo to go home and return to witness',question:'Milo cannot travel home alone. Should you both return to the Witness?',selected:null}]}})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;assert.match(JSON.parse(String(init?.body)).instructions,/Milo can leave independently/);return Response.json({status:'completed',output_text:JSON.stringify(homeThenWitness)});})as typeof fetch});
+ const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'tell milo to go home and return to witness',requestId:'milo-home-test',conversation:{selected:null,turns:[{attempt:'tell milo to go home and return to witness',question:'Milo cannot travel home alone. Should you both return to the Witness?',selected:null}]}})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;assert.match(providerInstructionsText(JSON.parse(String(init?.body))),/Milo can leave independently/);return Response.json({status:'completed',output_text:JSON.stringify(homeThenWitness)});})as typeof fetch});
  const result=await response.json();assert.equal(result.source,'ai');assert.deepEqual(result.proposal,homeThenWitness);assert.equal(calls,1);
 });
 

@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {restoreSave,checkProposal,resolve,travelProposal,type Save} from '../app/living-dungeon/journey/engine';
@@ -68,7 +69,7 @@ test('speech cannot create permission; real handover, questions and conditional 
 for(const repaired of [true,false])test(`AI ${repaired?'repairs':'truthfully rejects'} the screenshot move without invented permission`,async()=>{
  const save=structuredClone(original);save.runId=`handover-test-${repaired}`;let calls=0;
  const res=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({text:'take seal from overseer',save,requestId:`handover-${repaired}`,conversation:{selected:'office-register',turns:[]}})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{
-  const body=JSON.parse(String(init?.body));assert.match(body.instructions,/name handover/);assert.match(body.instructions,/no extra move/i);const context=JSON.parse(body.input[0].content[0].text);assert.equal(context.conversation.selected,'office-register');calls++;if(calls===2)assert.match(body.instructions,/REPAIR the interpretation once/);
+  const body=JSON.parse(String(init?.body));assert.match(providerInstructionsText(body),/name handover/);assert.match(providerInstructionsText(body),/no extra move/i);const context=JSON.parse(providerInputText(body));assert.equal(context.conversation.selected,'office-register');calls++;if(calls===2)assert.match(providerInstructionsText(body),/REPAIR the interpretation once/);
   return Response.json({status:'completed',output_text:JSON.stringify(repaired&&calls===2?handover():{...take(),understanding:'You take the seal with permission.'})});
  })as typeof fetch});
  const reply=await res.json();assert.equal(calls,2);assert.equal(reply.proposal.status,repaired?'ready':'clarify');

@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { checkProposal, initialWorld, resolve, newSave, restoreSave, walkingSave, travelProposal, aiContext, counterPenalty, type Save, type Proposal } from "../app/living-dungeon/journey/engine";
@@ -99,8 +100,8 @@ test("pre-combat saves retain their original structure, and AI sees accurate com
   const save = newSave(), before = JSON.stringify(save); journeyAiInternals.clearCache();
   const request = new Request("https://delveworn.app/api/living-dungeon/journey", { method: "POST", headers: { origin: "https://delveworn.app", "content-type": "application/json" }, body: JSON.stringify({ save, text: "Fight Gary", requestId: "combat-regression" }) });
   const response = await handleJourney(request, { env: { LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test" }, authorize: async () => "allowed", fetchImpl: (async (_url: unknown, init: RequestInit) => {
-    const input = JSON.parse(String(init.body)); assert.match(input.instructions, /Combat is supported/); assert.doesNotMatch(input.instructions, /No general combat\/damage/);
-    const context = JSON.parse(input.input[0].content[0].text).world;
+    const input = JSON.parse(String(init.body)); assert.match(providerInstructionsText(input), /Combat is supported/); assert.doesNotMatch(providerInstructionsText(input), /No general combat\/damage/);
+    const context = JSON.parse(providerInputText(input)).world;
     assert.equal(context.combatRules.people.find((p: { id: string }) => p.id === "gary").health, 12);
     for (const kind of ["strike", "disarm", "defend", "retreat"]) assert.ok(input.text.format.schema.properties.effects.items.properties.kind.enum.includes(kind));
     return Response.json({ status: "completed", output_text: JSON.stringify(attack) });

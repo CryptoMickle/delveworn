@@ -35,7 +35,7 @@ const ENDPOINT = "https://api.openai.com/v1/responses";
 // Bound that transport wrapper independently of the proposal validation limits.
 const MAX_ENVELOPE_BYTES = 512_000;
 const MAX_STREAM_BYTES = 512_000;
-// Official HTTP preview exclusions; keep ordinary API-key request bodies unchanged.
+// Official HTTP preview exclusions; plan funding retains its independent contract.
 const PLAN_UNSUPPORTED_FIELDS = [
   "background", "conversation", "max_output_tokens", "max_tool_calls", "metadata", "moderation",
   "multi_agent", "prompt", "prompt_cache_retention", "safety_identifier", "temperature",
@@ -62,13 +62,38 @@ function abortable<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
   });
 }
 
+/** Explicit breakpoints are supported by these documented GPT-5.6+ families.
+ * Do not infer capabilities from arbitrary/custom model names. Dated snapshots
+ * of a known family retain the same request contract. */
+const EXPLICIT_CACHE_MODEL = /^(?:gpt-5\.6(?:-(?:sol|terra|luna))?|gpt-6-(?:sol|luna|astra)|gpt-6\.1-sol)(?:-\d{4}-\d{2}-\d{2})?$/;
+
+/** Cache only the developer prefix of a stateless API-key game request. Keep
+ * every instruction verbatim and every current-world/user field after the
+ * breakpoint. This reuses provider computation, never an earlier proposal.
+ * Legacy/custom models, plan funding and caller-owned cache policies retain
+ * their original transport contract. No prewarm or automatic paid retry. */
+export function reusableResponsesPrefix(body: Record<string, unknown>): Record<string, unknown> {
+  if (typeof body.model !== "string" || !EXPLICIT_CACHE_MODEL.test(body.model)
+    || typeof body.instructions !== "string" || !body.instructions.trim()
+    || !Array.isArray(body.input) || body.store !== false
+    || ["prompt_cache_options", "prompt_cache_retention", "previous_response_id", "conversation", "prompt"].some(key => Object.hasOwn(body, key))) return body;
+  const prepared = {
+    ...body,
+    input: [{ role: "developer", content: [{ type: "input_text", text: body.instructions,
+      prompt_cache_breakpoint: { mode: "explicit" } }] }, ...body.input],
+    prompt_cache_options: { mode: "explicit" },
+  };
+  delete (prepared as Record<string, unknown>).instructions;
+  return prepared;
+}
+
 export async function requestResponses(options: {
   credential: ResponsesCredential; body: Record<string, unknown>; fetchImpl?: typeof fetch; signal: AbortSignal;
 }): Promise<Response> {
   const { credential, body, signal } = options;
   check(signal);
   if (!credential.token.trim()) throw new ResponsesProviderError("provider_unavailable", 401);
-  let requestBody = body;
+  let requestBody = credential.kind === "api-key" ? reusableResponsesPrefix(body) : body;
   if (credential.kind === "chatgpt-plan") {
     if (!Array.isArray(body.input)) throw new ResponsesProviderError("subscription_sharing_unsupported_capability", 400);
     requestBody = { ...body, store: false, stream: true };

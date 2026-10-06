@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -111,7 +112,7 @@ for (const record of [loan,pledge]) test(`captured request ${record.index} is no
     env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async () => 'allowed',fetchImpl:(async (_url,init) => {
       calls++;
       const body=JSON.parse(String(init?.body));
-      assert.match(body.instructions,/Acquiring tools for a purpose does not perform that purpose/);
+      assert.match(providerInstructionsText(body),/Acquiring tools for a purpose does not perform that purpose/);
       return Response.json({status:'completed',output_text:JSON.stringify(record.proposal)});
     }) as typeof fetch,
   });
@@ -175,7 +176,7 @@ test('captured trade-and-loan request reaches the supported composed plan throug
   const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({text:barter.text,save,requestId:'composed-trade-loan'})}),{
     env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{
       calls++;const body=JSON.parse(String(init?.body));
-      assert.match(body.instructions,/limit for ONE trade effect, not the whole request/);
+      assert.match(providerInstructionsText(body),/limit for ONE trade effect, not the whole request/);
       return Response.json({status:'completed',output_text:JSON.stringify(barterPlan())});
     }) as typeof fetch,
   });

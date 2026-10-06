@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {restoreSave,resolve,checkProposal,travelProposal,type World} from '../app/living-dungeon/journey/engine';
@@ -106,7 +107,7 @@ test('normal gift requests remain possible before any favour; questions and offe
 test('AI receives the factual offer and can return its checked safe acceptance',async()=>{
   const save=kevinSave();let seen=false;
   const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({text:'I accept Kevin’s thank-you hammer.',save,requestId:'motives-probe'})}),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{
-    const body=JSON.parse(String(init?.body)),context=JSON.parse(body.input[0].content[0].text);assert.equal(context.world.npcMotives.kevin.offer,'thanks-gift');assert.equal(context.world.npcMotives.gary,undefined);assert.match(body.instructions,/A question about the offer is not acceptance/);seen=true;return Response.json({status:'completed',output_text:JSON.stringify(accept())});
+    const body=JSON.parse(String(init?.body)),context=JSON.parse(providerInputText(body));assert.equal(context.world.npcMotives.kevin.offer,'thanks-gift');assert.equal(context.world.npcMotives.gary,undefined);assert.match(providerInstructionsText(body),/A question about the offer is not acceptance/);seen=true;return Response.json({status:'completed',output_text:JSON.stringify(accept())});
   })as typeof fetch});
   const reply=await response.json();assert.equal(seen,true);assert.equal(reply.source,'ai');assert.equal(reply.proposal.risk,'safe');assert.equal(reply.proposal.effects[0].name,'thanks-gift');
   assert.equal(groundedContext(ready(),readJourney(save)!.memory,'What does Kevin want?').npcMotives.kevin.offer,'thanks-gift');

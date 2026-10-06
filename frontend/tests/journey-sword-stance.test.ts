@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import captured from "./fixtures/sword-stance-live.json";
@@ -85,7 +86,7 @@ test("actual captured omitted stance gets one bounded free repair and preserves 
  const request=new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify(row.request)});
  const reply=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",timeoutMs:30000,fetchImpl:async(_url,init)=>{
   const body=JSON.parse(String(init?.body));assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes("sword"));calls++;
-  if(calls===2)assert.match(body.instructions,/REPAIR the interpretation once:[\s\S]*explicitly asked to sheathe/);
+  if(calls===2)assert.match(providerInstructionsText(body),/REPAIR the interpretation once:[\s\S]*explicitly asked to sheathe/);
   return Response.json({status:"completed",output_text:JSON.stringify(calls===1?row.proposal:corrected())});
  }});
  const json=await reply.json();assert.equal(calls,2);assert.equal(json.source,"ai");assert.deepEqual(json.proposal,corrected());

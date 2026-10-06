@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
@@ -25,7 +26,7 @@ test("current HTTP expands compact dialogue before guards and returns the same c
     assert.ok(Array.isArray(items.anyOf));assert.equal(items.properties,undefined);
     assert.ok(items.anyOf.some((item:{properties:{kind:{enum:string[]}}})=>item.properties.kind.enum.includes("say")));
     assert.ok(!items.anyOf.some((item:{properties:{kind:{enum:string[]}}})=>item.properties.kind.enum.includes("reflect")));
-    assert.ok(body.text.format.schema.$defs.effect_materials);assert.match(body.instructions,/ONLY the fields required/);assert.match(body.instructions,/Leave assumption empty/);
+    assert.ok(body.text.format.schema.$defs.effect_materials);assert.match(providerInstructionsText(body),/ONLY the fields required/);assert.match(providerInstructionsText(body),/Leave assumption empty/);
     return provider(compactAnswer);
   }});
   const reply=await response.json();assert.equal(reply.source,"ai",JSON.stringify(reply));assert.deepEqual(reply.proposal,answer);assert.equal(validProposal(reply.proposal),true);assert.equal(calls,1);assert.equal(JSON.stringify(save),before);
@@ -38,7 +39,7 @@ test("legacy HTTP keeps its full field schema and filler prompt and never accept
     const response=await handleJourney(request(question,newCampaignSave(),false),{env,authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
       calls++;const body=JSON.parse(String(init?.body)),items=body.text.format.schema.properties.effects.items;
       assert.equal(items.anyOf,undefined);assert.equal(body.text.format.schema.$defs,undefined);assert.equal(items.required.length,9);assert.ok(items.properties.kind.enum.includes("say"));
-      assert.match(body.instructions,/Fill irrelevant fields target=/);assert.doesNotMatch(body.instructions,/Provider output format/);
+      assert.match(providerInstructionsText(body),/Fill irrelevant fields target=/);assert.doesNotMatch(providerInstructionsText(body),/Provider output format/);
       return provider(compact?{...answer,effects:compactAnswer.effects}:answer);
     }});
     const reply=await response.json();assert.equal(reply.source,compact?"unavailable":"ai");assert.equal(calls,compact?2:1);
@@ -50,7 +51,7 @@ test("current prompts remove exactly four duplicated rule blocks without omittin
   const captures:string[]=[];
   for(const capable of [false,true]) {
     journeyAiInternals.clearCache();await handleJourney(request(question,newCampaignSave(),capable),{env,authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
-      captures.push(JSON.parse(String(init?.body)).instructions);return provider(capable?compactAnswer:answer);
+      captures.push(providerInstructionsText(JSON.parse(String(init?.body))));return provider(capable?compactAnswer:answer);
     }});
   }
   const count=(text:string,part:string)=>text.split(part).length-1;
@@ -68,7 +69,7 @@ test("compact mechanical repairs remain bounded and preserve future queue intent
   const response=await handleJourney(request(text,newOpeningSave()),{env,authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
     calls++;const body=JSON.parse(String(init?.body));
     if(calls===1)return provider({...wire,effects:[{...wire.effects[0],enabled:true}]});
-    assert.match(body.instructions,/Invalid structure/);return provider(wire);
+    assert.match(providerInstructionsText(body),/Invalid structure/);return provider(wire);
   }});
   const reply=await response.json();assert.equal(reply.source,"ai",JSON.stringify(reply));assert.equal(calls,2);assert.deepEqual(reply.proposal,first);assert.deepEqual(reply.queuedActions,wire.queuedActions);
 });
@@ -79,8 +80,8 @@ test("genuinely compact effects reach the compound guard before repair without e
   const wire={...first,effects:[{kind:"move",target:"key",place:"player"}],firstAction:"Take Gary’s key",queuedActions:["Free Milo with Gary’s key"]};
   const response=await handleJourney(request(text,save),{env,authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
     calls++;if(calls===1)return provider({...wire,effects:[...wire.effects,{kind:"unshackle",target:"milo",materials:["key"]}]});
-    const body=JSON.parse(String(init?.body)),input=JSON.parse(body.input[0].content[0].text);
-    assert.match(body.instructions,/executes a dormant queued action/);assert.equal(input.draft.effects[1].kind,"unshackle");assert.equal(input.draft.effects[1].enabled,false);assert.deepEqual(input.draft.effects[1].materials,["key"]);assert.deepEqual(input.compoundPlan.queuedActions,wire.queuedActions);
+    const body=JSON.parse(String(init?.body)),input=JSON.parse(providerInputText(body));
+    assert.match(providerInstructionsText(body),/executes a dormant queued action/);assert.equal(input.draft.effects[1].kind,"unshackle");assert.equal(input.draft.effects[1].enabled,false);assert.deepEqual(input.draft.effects[1].materials,["key"]);assert.deepEqual(input.compoundPlan.queuedActions,wire.queuedActions);
     return provider(wire);
   }});
   const reply=await response.json();assert.equal(reply.source,"ai",JSON.stringify(reply));assert.equal(calls,2);assert.deepEqual(reply.proposal,first);assert.deepEqual(reply.queuedActions,wire.queuedActions);assert.equal(JSON.stringify(save),before);
@@ -91,7 +92,7 @@ test("compact dialogue-only repair cannot change mechanics or reverse the speake
   journeyAiInternals.clearCache();let calls=0;
   const bad={...compactAnswer,effects:[compactAnswer.effects[0],{kind:"say",target:"gary",text:"State his terms for Milo’s release."}]};
   const response=await handleJourney(request(question),{env,authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
-    calls++;if(calls===2){const body=JSON.parse(String(init?.body));assert.match(body.instructions,/REWRITE ONLY/);assert.equal(JSON.parse(body.input[0].content[0].text).draft.effects[1].materials.length,0);}
+    calls++;if(calls===2){const body=JSON.parse(String(init?.body));assert.match(providerInstructionsText(body),/REWRITE ONLY/);assert.equal(JSON.parse(providerInputText(body)).draft.effects[1].materials.length,0);}
     return provider(calls===1?bad:compactAnswer);
   }});
   const reply=await response.json();assert.equal(reply.source,"ai",JSON.stringify(reply));assert.equal(calls,2);assert.deepEqual(reply.proposal,answer);

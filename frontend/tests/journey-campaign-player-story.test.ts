@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkProposal, resolve, restoreSave, type Proposal, type Save } from '../app/living-dungeon/journey/engine';
@@ -97,11 +98,11 @@ test('AI boundary receives specific campaign motives, inspector handling and pre
     const response = await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey', { method: 'POST', headers: { origin: 'https://delveworn.app', 'content-type': 'application/json' }, body: JSON.stringify({ save, text: checkpoint === 'opening' ? 'As the inspector, ask Gary to keep his key and unlock the chain so I can inspect Milo’s ankle.' : 'Miss Morgue, why does giving Milo food not settle passage?', requestId: 'player-story-' + checkpoint }) }), {
       env: { LIVING_DUNGEON_AI_ENABLED: 'true', OPENAI_API_KEY: 'test' }, authorize: async () => 'allowed',
       fetchImpl: (async (_url, init) => {
-        calls++; const body = JSON.parse(String(init?.body)), input = JSON.parse(body.input[0].content[0].text);
-        assert.match(body.instructions, /ordinary refusal is allowed/);
-        assert.match(body.instructions, /nor a request to borrow the key/);
-        assert.match(body.instructions, /do not silently replace it with a key loan/);
-        assert.match(body.instructions, /Successful delivery of food does not establish that persuasion succeeded/);
+        calls++; const body = JSON.parse(String(init?.body)), input = JSON.parse(providerInputText(body));
+        assert.match(providerInstructionsText(body), /ordinary refusal is allowed/);
+        assert.match(providerInstructionsText(body), /nor a request to borrow the key/);
+        assert.match(providerInstructionsText(body), /do not silently replace it with a key loan/);
+        assert.match(providerInstructionsText(body), /Successful delivery of food does not establish that persuasion succeeded/);
         assert.ok(input.world.campaignRules.conversations[checkpoint === 'opening' ? 'gary' : 'witness']);
         if (checkpoint === 'archive') assert.equal(input.world.campaignRules.sources.find((s: { id: string }) => s.id === CAMPAIGN_RECORD).readName, CAMPAIGN_CUSTODY_NOTE);
         return Response.json({ status: 'completed', output_text: JSON.stringify(expected) });

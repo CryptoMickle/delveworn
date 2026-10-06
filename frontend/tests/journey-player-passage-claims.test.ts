@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import captured from './fixtures/player-fixes-live.json';
@@ -66,7 +67,7 @@ test('the bounded repair sees the closed post-action gate and can change only th
  journeyAiInternals.clearCache();let calls=0;
  const response=await handleJourney(request(),{...options,fetchImpl:(async(_url:unknown,init:RequestInit)=>{
   calls++;const body=JSON.parse(String(init.body));
-  if(calls===2){const context=JSON.parse(body.input[0].content[0].text);assert.match(body.instructions,/REWRITE ONLY/);assert.equal(context.passageOnSuccess.open,false);assert.deepEqual(context.draft,bad);}
+  if(calls===2){const context=JSON.parse(providerInputText(body));assert.match(providerInstructionsText(body),/REWRITE ONLY/);assert.equal(context.passageOnSuccess.open,false);assert.deepEqual(context.draft,bad);}
   return provider(calls===1?bad:honest);
  }) as typeof fetch});
  const reply=await response.json();

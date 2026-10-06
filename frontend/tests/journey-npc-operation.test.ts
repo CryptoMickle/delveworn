@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {checkProposal,resolve,restoreSave,newSave,aiContext,type World,type Proposal} from "../app/living-dungeon/journey/engine";
@@ -131,8 +132,8 @@ test("AI repairs a player action into Gary's action, instead of merely rewriting
  fetchImpl:(async(_url,init)=>{
   const request=JSON.parse(String(init?.body));calls++;
   assert.ok(request.text.format.schema.properties.effects.items.properties.kind.enum.includes("operate"));
-  assert.equal(JSON.parse(request.input[0].content[0].text).world.npcOperations.gate,"door");
-  if(calls===2)assert.match(request.instructions,/Use operate with that NPC as name/);
+  assert.equal(JSON.parse(providerInputText(request)).world.npcOperations.gate,"door");
+  if(calls===2)assert.match(providerInstructionsText(request),/Use operate with that NPC as name/);
   return Response.json({status:"completed",output_text:JSON.stringify(calls===1?wrong:garyOpensGate)});
  }) as typeof fetch});
  const body=await response.json();assert.equal(body.source,"ai");assert.deepEqual(body.proposal,garyOpensGate);assert.equal(calls,2);assert.equal(JSON.stringify(save),raw);

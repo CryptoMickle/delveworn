@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
@@ -43,8 +44,8 @@ test("one bounded AI rewrite turns the reported bug into speech before preview, 
     const body = JSON.parse(String(init.body)); calls++;
     assert.equal(body.store, false);
     if (calls === 2) {
-      assert.match(body.instructions, /REWRITE ONLY/);
-      assert.deepEqual(JSON.parse(body.input[0].content[0].text).draft, bad);
+      assert.match(providerInstructionsText(body), /REWRITE ONLY/);
+      assert.deepEqual(JSON.parse(providerInputText(body)).draft, bad);
     }
     return provider(calls === 1 ? bad : good);
   }) as typeof fetch;
@@ -76,7 +77,7 @@ test("the AI endpoint accepts a walking journal and sees the actual floor positi
   const save = walkingSave(newSave(), { left: 75, top: 84 }), original = JSON.stringify(save);
   const fetchImpl = (async (_url: unknown, init: RequestInit) => {
     const body = JSON.parse(String(init.body));
-    const context = JSON.parse(body.input[0].content[0].text).world;
+    const context = JSON.parse(providerInputText(body)).world;
     assert.equal(context.turn, 0);
     assert.deepEqual(context.navigation.point, { left: 75, top: 84 });
     assert.equal(context.things.find((t: { id: string }) => t.id === "player").place, "gate");

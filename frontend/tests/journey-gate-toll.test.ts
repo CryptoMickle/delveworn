@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {restoreSave,resolve,checkProposal,chance,validProposal,type World,type Proposal,type Save} from '../app/living-dungeon/journey/engine';
@@ -100,6 +101,6 @@ test('hypothetical, negated, quoted and unconditional offers are never canonical
 test('the fresh interpreter grounds the captured reply locally with no additional provider call',async()=>{
  journeyAiInternals.clearCache();let calls=0;
  const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({...captured.request,requestId:'gate-toll-grounding'})}),{
-  env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;assert.match(JSON.parse(String(init?.body)).instructions,/gate-toll/);return Response.json({status:'completed',output_text:JSON.stringify(original)});}) as typeof fetch});
+  env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=>'allowed',fetchImpl:(async(_url,init)=>{calls++;assert.match(providerInstructionsText(JSON.parse(String(init?.body))),/gate-toll/);return Response.json({status:'completed',output_text:JSON.stringify(original)});}) as typeof fetch});
  const body=await response.json();assert.equal(calls,1);assert.equal(body.source,'ai');assert.deepEqual(body.proposal,grounded());
 });

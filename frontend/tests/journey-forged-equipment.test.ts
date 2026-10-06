@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {checkProposal,resolve,restoreSave,travelProposal,validProposal,type World} from '../app/living-dungeon/journey/engine';
@@ -88,8 +89,8 @@ test('the AI contract permits explicit forging while retaining the player design
   calls++;const body=JSON.parse(String(init?.body));
   assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes('forge-guard'));
   assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes('forge-pry'));
-  assert.match(body.instructions,/Keep the player's own requested name and physical design/);
-  assert.match(body.instructions,/forge-guard and forge-pry count as constructions/);
+  assert.match(providerInstructionsText(body),/Keep the player's own requested name and physical design/);
+  assert.match(providerInstructionsText(body),/forge-guard and forge-pry count as constructions/);
   return Response.json({status:'completed',output_text:JSON.stringify(plan)});
  }});
  const reply=await response.json();assert.equal(reply.source,'ai');assert.equal(calls,1);assert.deepEqual(reply.proposal,plan);

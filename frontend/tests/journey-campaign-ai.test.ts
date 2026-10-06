@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {handleJourney,journeyAiInternals} from '../app/living-dungeon/journey/ai.server';
@@ -16,10 +17,10 @@ test('provider boundary exposes read only for campaign and passes attributed loc
   const response=await handleJourney(new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:campaign?'Read that dated custody sheet.':'What can I inspect?',requestId:`campaign-schema-${campaign}`})}),{
    env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed' as const,
    fetchImpl:(async(_url,init)=>{
-    calls++;const body=JSON.parse(String(init?.body)),input=JSON.parse(body.input[0].content[0].text);
+    calls++;const body=JSON.parse(String(init?.body)),input=JSON.parse(providerInputText(body));
     assert.equal(body.text.format.schema.properties.effects.items.properties.kind.enum.includes('read'),campaign);
     assert.equal(!!input.world.campaignStory,campaign);
-    if(campaign){assert.match(body.instructions,/promise belongs to Milo/);assert.ok(input.world.campaignRules.known.some((k:{fact:string})=>k.fact==='milo-promise'));assert.doesNotMatch(JSON.stringify(input.world),/dated shift 18/);}
+    if(campaign){assert.match(providerInstructionsText(body),/promise belongs to Milo/);assert.ok(input.world.campaignRules.known.some((k:{fact:string})=>k.fact==='milo-promise'));assert.doesNotMatch(JSON.stringify(input.world),/dated shift 18/);}
     return Response.json({status:'completed',output_text:JSON.stringify(expected)});
    }) as typeof fetch,
   });

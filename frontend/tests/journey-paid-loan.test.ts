@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 /** Provider-seam regressions: no paid model calls. These prove prompt delivery,
  * consent, ownership and replay, not the model's natural-language performance. */
 import test from 'node:test';
@@ -27,13 +28,13 @@ async function interpret(save:Save,text:string,result:Proposal,conversation?:Con
     method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},
     body:JSON.stringify({save,text,requestId:'paid-loan-regression',...(conversation?{conversation}:{})}),
   }),{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test-only'},authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
-    calls++;const body=JSON.parse(String(init!.body)),input=JSON.parse(body.input[0].content[0].text);
+    calls++;const body=JSON.parse(String(init!.body)),input=JSON.parse(providerInputText(body));
     assert.equal(input.playerAttempt,text);
-    assert.match(body.instructions,/Payment for use does not mean buying the borrowed item/);
-    assert.match(body.instructions,/Do not ask loan-versus-purchase when the player already specified borrowing and returning/);
-    assert.match(body.instructions,/A question asking whether Gary would accept cheese.*ready\/safe say/);
-    assert.match(body.instructions,/Yes accepts one clear NPC offer in the latest relevant exchange/);
-    assert.doesNotMatch(body.instructions,/This replaces separate food-giving and key-taking for cheese-for-key barter\./);
+    assert.match(providerInstructionsText(body),/Payment for use does not mean buying the borrowed item/);
+    assert.match(providerInstructionsText(body),/Do not ask loan-versus-purchase when the player already specified borrowing and returning/);
+    assert.match(providerInstructionsText(body),/A question asking whether Gary would accept cheese.*ready\/safe say/);
+    assert.match(providerInstructionsText(body),/Yes accepts one clear NPC offer in the latest relevant exchange/);
+    assert.doesNotMatch(providerInstructionsText(body),/This replaces separate food-giving and key-taking for cheese-for-key barter\./);
     if(conversation) assert.deepEqual(input.conversation.turns,conversation.turns);
     return Response.json({status:'completed',output_text:JSON.stringify(result)});
   }});

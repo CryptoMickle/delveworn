@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {handleJourney,journeyAiInternals} from '../app/living-dungeon/journey/ai.server';
@@ -13,7 +14,7 @@ test('a doomed split exchange is repaired before the player gives anything away'
  journeyAiInternals.clearCache();let calls=0;
  const response=await handleJourney(request(),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
   const payload=JSON.parse(String(init!.body));calls++;
-  if(calls===2){assert.match(payload.instructions,/REPAIR the interpretation once/);assert.match(payload.instructions,/Taking from an unwilling/);}
+  if(calls===2){assert.match(providerInstructionsText(payload),/REPAIR the interpretation once/);assert.match(providerInstructionsText(payload),/Taking from an unwilling/);}
   assert.match(payload.text.format.schema.properties.status.description,/free advice/);
   return reply(calls===1?split:trade);
  }});
@@ -44,10 +45,10 @@ function followupRequest(text:string){
 for(const text of ['Ask Gary why he is guarding Milo.','Please ask Gary whether he is guarding Milo.'])test(`a repeated addressed question stays a fresh NPC conversation: ${text}`,async()=>{
  journeyAiInternals.clearCache();let calls=0;
  const r=await handleJourney(followupRequest(text),{env,authorize:async()=> 'allowed',fetchImpl:async(_url,init)=>{
-  const body=JSON.parse(String(init!.body)),context=JSON.parse(body.input[0].content[0].text);calls++;
+  const body=JSON.parse(String(init!.body)),context=JSON.parse(providerInputText(body));calls++;
   assert.equal(context.world.turn,1);
   assert.ok(!body.text.format.schema.properties.effects.items.properties.kind.enum.includes('reflect'));
-  if(calls===2)assert.match(body.instructions,/REPAIR the interpretation once: You asked to speak to Gary/);
+  if(calls===2)assert.match(providerInstructionsText(body),/REPAIR the interpretation once: You asked to speak to Gary/);
   return reply(calls===1?recalled:npcReply);
  }});
  const b=await r.json();assert.equal(calls,2);assert.deepEqual(b.proposal,npcReply);

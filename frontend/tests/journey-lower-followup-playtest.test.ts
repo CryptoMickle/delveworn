@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -381,11 +382,11 @@ test('injected AI transport: the real safekeeping request preserves return-held 
     authorize: async () => 'allowed',
     fetchImpl: async (_url, init) => {
       calls++;
-      const body = JSON.parse(String(init?.body)), input = JSON.parse(body.input[0].content[0].text);
+      const body = JSON.parse(String(init?.body)), input = JSON.parse(providerInputText(body));
       assert.equal(input.playerAttempt, text);
       assert.equal(input.world.livingRules.itemOwners['control-seal'], 'player');
       assert.equal(input.world.things.find((thing: {id: string}) => thing.id === 'control-seal').place, 'overseer');
-      assert.match(body.instructions, /name return-held/);
+      assert.match(providerInstructionsText(body), /name return-held/);
       return Response.json({ status: 'completed', output_text: JSON.stringify(compact) });
     },
   });

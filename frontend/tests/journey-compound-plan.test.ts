@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
@@ -22,12 +23,12 @@ test("planning returns the exact ordered future intents without executing or sav
   let calls = 0;
   const options = { env, authorize: async () => "allowed" as const, fetchImpl: (async (_url, init) => {
     calls++;
-    const body = JSON.parse(String(init?.body)), input = JSON.parse(body.input[0].content[0].text);
+    const body = JSON.parse(String(init?.body)), input = JSON.parse(providerInputText(body));
     assert.equal(body.text.format.strict, true);
     assert.equal(body.text.format.schema.properties.queuedActions.maxItems, 4);
     assert.ok(body.text.format.schema.required.includes("firstAction"));
-    assert.match(body.instructions, /Only firstAction is interpreted/);
-    assert.match(body.instructions, /Punctuation and 'and' alone do not define/);
+    assert.match(providerInstructionsText(body), /Only firstAction is interpreted/);
+    assert.match(providerInstructionsText(body), /Punctuation and 'and' alone do not define/);
     assert.equal(input.world.things.find((thing: { id: string }) => thing.id === "key").place, "gary");
     assert.ok(input.world.things.find((thing: { id: string }) => thing.id === "milo").tags.includes("bound"));
     return provider(planned());
@@ -87,7 +88,7 @@ test("early queued release and travel effects must be repaired before the first 
     const save = newOpeningSave(), before = JSON.stringify(save);
     const reply = await (await handleJourney(request(save), { env, authorize: async () => "allowed", fetchImpl: async (_url, init) => {
       calls++;
-      if (calls === 2) assert.match(JSON.parse(String(init?.body)).instructions, /executes a dormant queued action/);
+      if (calls === 2) assert.match(providerInstructionsText(JSON.parse(String(init?.body))), /executes a dormant queued action/);
       return provider(planned(calls === 2 && repaired ? first : early));
     } })).json();
     assert.equal(calls, 2);
@@ -134,7 +135,7 @@ test("a queued continuation uses actual current state, cannot create another que
   const options = { env, authorize: async () => "allowed" as const, fetchImpl: (async (_url, init) => {
     calls++;
     const body = JSON.parse(String(init?.body));
-    if (calls === 2) { assert.equal(body.text.format.schema.properties.queuedActions.maxItems, 0); assert.match(body.instructions, /one queued action/); }
+    if (calls === 2) { assert.equal(body.text.format.schema.properties.queuedActions.maxItems, 0); assert.match(providerInstructionsText(body), /one queued action/); }
     return provider(planned(first, "Take Gary’s key", calls === 1 ? ["Free Milo with Gary’s key"] : []));
   }) as typeof fetch };
   await handleJourney(request(save, "Take Gary’s key, then free Milo with Gary’s key."), options);
@@ -207,11 +208,11 @@ test("HTTP capability gating preserves complete legacy proposals and separates t
     const capable = "queuedActions" in body.text.format.schema.properties;
     if (capable) {
       assert.ok(body.text.format.schema.required.includes("firstAction"));
-      assert.match(body.instructions, /Only firstAction is interpreted/);
+      assert.match(providerInstructionsText(body), /Only firstAction is interpreted/);
       return provider(planned(first, "Take Gary’s key", ["Free Milo with Gary’s key", "Open the gate"]));
     }
     assert.equal(body.text.format.schema.required.includes("firstAction"), false);
-    assert.doesNotMatch(body.instructions, /Only firstAction is interpreted|compoundPlan/);
+    assert.doesNotMatch(providerInstructionsText(body), /Only firstAction is interpreted|compoundPlan/);
     return provider(legacy);
   }) as typeof fetch };
   const modern = await (await handleJourney(request(save, text), options)).json();

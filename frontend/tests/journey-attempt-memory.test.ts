@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {restoreSave,travelProposal,type Save} from '../app/living-dungeon/journey/engine';
@@ -63,9 +64,9 @@ for(const invalid of [false,true])test(`API ${invalid?'rejects client-invented c
  const plan=p([e({kind:'place',target:id,name:'near',materials:['door']}),e({kind:'trigger',target:id})],{risk:'uncertain'});
  const req=new Request('https://delveworn.app/api/living-dungeon/journey',{method:'POST',headers:{origin:'https://delveworn.app','content-type':'application/json'},body:JSON.stringify({save,text:'Continue.',requestId:'attempt-memory-test',...(invalid?{continuation:{completed:[],remaining:['travel']}}:{})})});
  const res=await handleJourney(req,{env:{LIVING_DUNGEON_AI_ENABLED:'true',OPENAI_API_KEY:'test'},authorize:async()=> 'allowed' as const,fetchImpl:async(_url,init)=>{
-  calls++;const payload=JSON.parse(String(init!.body)),input=JSON.parse(payload.input[0].content[0].text);
+  calls++;const payload=JSON.parse(String(init!.body)),input=JSON.parse(providerInputText(payload));
   const a=input.world.history.recentAttempts.at(-1);assert.deepEqual(a.steps.map((s:{status:string})=>s.status),['completed','failed','not-attempted']);assert.equal(a.steps[2].actions[0].target,id);
-  assert.match(payload.instructions,/not interpret that as travel/);assert.match(payload.instructions,/REPLACES/);
+  assert.match(providerInstructionsText(payload),/not interpret that as travel/);assert.match(providerInstructionsText(payload),/REPLACES/);
   return Response.json({status:'completed',output_text:JSON.stringify(plan)});
  }});
  if(invalid){assert.equal(res.status,400);assert.equal(calls,0);}else{assert.equal(res.status,200);assert.deepEqual((await res.json()).proposal,plan);assert.equal(calls,1);}

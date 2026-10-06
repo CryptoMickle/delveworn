@@ -1,3 +1,4 @@
+import { providerInstructionsText } from "./helpers/provider-request";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkProposal, resolve, restoreSave, newLivingSave, validProposal, type World } from "../app/living-dungeon/journey/engine";
@@ -101,8 +102,8 @@ test("the AI schema requests an explicit method and repairs a missing tool witho
   const response=await handleJourney(request,{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:async(_url,init)=>{
     calls++;const body=JSON.parse(String(init?.body));
     assert.ok(body.text.format.schema.properties.effects.items.properties.kind.enum.includes("unshackle"));
-    assert.match(body.instructions,/requires bold risk even when a key/);
-    if(calls===2)assert.match(body.instructions,/Keep the requested method instead/);
+    assert.match(providerInstructionsText(body),/requires bold risk even when a key/);
+    if(calls===2)assert.match(providerInstructionsText(body),/Keep the requested method instead/);
     return Response.json({status:"completed",output_text:JSON.stringify(calls===1?legacy():releaseWith(tool.id))});
   }});
   const reply=await response.json();assert.equal(reply.source,"ai");assert.equal(reply.proposal.status,"ready");

@@ -1,3 +1,4 @@
+import { providerInputText, providerInstructionsText } from "./helpers/provider-request";
 import { roomLayout } from "../app/living-dungeon/journey/scene-layout";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -109,7 +110,7 @@ test("walking does not change the pending action binding; another real action do
 });
 test("the API grounds a short follow-up in its unresolved conversation and selection",async()=>{
  journeyAiInternals.clearCache();const save=newLivingSave();let calls=0;
- const res=await handleJourney(new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save,text:"The rope.",requestId:"follow-up-123",conversation:{selected:"bell",turns:[{attempt:"Tie something to the bell",question:"What cord should I use?"}]}})}),{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async(_u,init)=>{calls++;const input=JSON.parse(JSON.parse(String(init!.body)).input[0].content[0].text);assert.equal(input.conversation.selected,"bell");assert.equal(input.conversation.turns[0].question,"What cord should I use?");return Response.json({status:"completed",output_text:JSON.stringify(proposal([effect({kind:"connect",target:"bell",materials:["rope"]})]))});}) as typeof fetch});
+ const res=await handleJourney(new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save,text:"The rope.",requestId:"follow-up-123",conversation:{selected:"bell",turns:[{attempt:"Tie something to the bell",question:"What cord should I use?"}]}})}),{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async(_u,init)=>{calls++;const input=JSON.parse(providerInputText(JSON.parse(String(init!.body))));assert.equal(input.conversation.selected,"bell");assert.equal(input.conversation.turns[0].question,"What cord should I use?");return Response.json({status:"completed",output_text:JSON.stringify(proposal([effect({kind:"connect",target:"bell",materials:["rope"]})]))});}) as typeof fetch});
  assert.equal((await res.json()).source,"ai");assert.equal(calls,1);
 });
 
@@ -149,7 +150,7 @@ test("unsupported gift narration is caught without inventing a transfer",async()
 });
 test("one bounded mechanical repair retains intent instead of returning the first invalid plan",async()=>{
  journeyAiInternals.clearCache();let calls=0;
- const res=await handleJourney(new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save:newLivingSave(),text:"Tie the rope to the bell.",requestId:"repair-example-001"})}),{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async(_u,init)=>{calls++;const body=JSON.parse(String(init!.body));if(calls===2)assert.match(body.instructions,/REPAIR the interpretation once/);return Response.json({status:"completed",output_text:JSON.stringify(calls===1?proposal([effect({kind:"connect",target:"bell",materials:["cheese"]})]):proposal([effect({kind:"connect",target:"bell",materials:["rope"]})]))});}) as typeof fetch});
+ const res=await handleJourney(new Request("https://delveworn.app/api/living-dungeon/journey",{method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json"},body:JSON.stringify({save:newLivingSave(),text:"Tie the rope to the bell.",requestId:"repair-example-001"})}),{env:{LIVING_DUNGEON_AI_ENABLED:"true",OPENAI_API_KEY:"test"},authorize:async()=>"allowed",fetchImpl:(async(_u,init)=>{calls++;const body=JSON.parse(String(init!.body));if(calls===2)assert.match(providerInstructionsText(body),/REPAIR the interpretation once/);return Response.json({status:"completed",output_text:JSON.stringify(calls===1?proposal([effect({kind:"connect",target:"bell",materials:["cheese"]})]):proposal([effect({kind:"connect",target:"bell",materials:["rope"]})]))});}) as typeof fetch});
  assert.equal(calls,2);assert.equal((await res.json()).proposal.effects[0].materials[0],"rope");assert.match(res.headers.get("server-timing")!,/journey;dur=/);
 });
 
