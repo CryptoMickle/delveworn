@@ -49,7 +49,7 @@ export function discoveryPersonPosition(world: World, thing: Thing): Point | nul
   const fixed: Record<string, Point> = {
     "rune-keeper": { left: 55, top: 49 },
     "safari-crocodile": { left: 53, top: 56 },
-    "safari-wildebeest": { left: 82, top: 35 },
+    "safari-wildebeest": world.discovery?.wildebeestPoint ?? { left: 82, top: 35 },
     "court-king": { left: 36, top: 55 },
     "court-queen": { left: 78, top: 60 },
   };

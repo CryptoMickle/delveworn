@@ -53,11 +53,30 @@ export function discoveryActionProposal(w: World, target: string, action: string
   const riskyReturn = action === 'return' && target === 'safari-river' && !securedCrossing && !crocodilesSafe(w);
   const reuseCrossing = action === 'cross' && !materials.length && securedCrossing;
   const risk = reuseCrossing ? 'safe' : ['break', 'force', 'descend', 'drop', 'climb'].includes(action) || target === 'court-crown' && action === 'take' || action === 'cross' && materials.some(id => local(w,id)?.tags.includes('flexible')) ? 'bold' : ['pledge', 'distract', 'settle', 'cross'].includes(action) || riskyReturn || target === 'discovery-face' && action === 'open' ? 'uncertain' : 'safe';
-  return { status: 'ready', garyDecision: 'none', agreements: [], risk, understanding: `${action[0]?.toUpperCase()}${action.slice(1)} ${local(w, target)?.name ?? target}${text ? `: ${text}` : ''}.`, assumption: 'Use the actual local route, consent and materials.', reason: 'This is a real action; it can change the room only when its prerequisites hold.', effects: [{ ...baseEffect(target), name: action, text, materials }] };
+  return markNewDiscoverySceneProposal(w, { status: 'ready', garyDecision: 'none', agreements: [], risk, understanding: `${action[0]?.toUpperCase()}${action.slice(1)} ${local(w, target)?.name ?? target}${text ? `: ${text}` : ''}.`, assumption: 'Use the actual local route, consent and materials.', reason: 'This is a real action; it can change the room only when its prerequisites hold.', effects: [{ ...baseEffect(target), name: action, text, materials }] });
 }
 /** This discriminator marks only new explicit Journey return compositions.
  * It uses an existing validated effect string; old proposals keep their risk. */
 const JOURNEY_RETURN = 'journey-return-upstairs:v1';
+const JOURNEY_RETURN_SCENE = 'journey-return-upstairs:v2';
+const ANIMAL_POSITION = 'discovery-animal-position:v1';
+/** Mark freshly interpreted actions only. Replaying a saved proposal never
+ * calls this helper, so earlier animal resets and step risks remain exact. */
+export function markNewDiscoverySceneProposal(w: World, p: Proposal): Proposal {
+  if (!w.discovery || w.room !== SAFARI_ROOM) return p;
+  let changed = false;
+  const effects = p.effects.map(e => {
+    if (e.kind !== 'operate' || !(e.target === 'safari-wildebeest' && ['ride', 'dismount'].includes(e.name) || e.target === 'safari-river' && e.name === 'return')) return e;
+    const text = e.text === JOURNEY_RETURN || e.text === JOURNEY_RETURN_SCENE ? JOURNEY_RETURN_SCENE : ANIMAL_POSITION;
+    if (e.text === text) return e;
+    changed = true; return { ...e, text };
+  });
+  return changed ? { ...p, effects } : p;
+}
+function rememberAnimalPoint(w: World, e: Effect) {
+  if (!w.discovery || ![ANIMAL_POSITION, JOURNEY_RETURN_SCENE].includes(e.text) || !local(w, 'safari-wildebeest')) return;
+  w.discovery.wildebeestPoint = { ...roomLayout(w).pointFor('safari-wildebeest') };
+}
 /** A return may first cross from the actual bank, then reopen a lost wall line.
  * These are preparations only: the caller appends a distinct final travel. */
 export function discoveryReturnProposal(w: World): Proposal | null {
@@ -65,7 +84,7 @@ export function discoveryReturnProposal(w: World): Proposal | null {
   const bank = w.discovery.riverSide === 'bank', climb = w.discovery.wallNeedsLine && !wallSupported(w);
   if (!bank && !climb) return null;
   const crossing = bank ? discoveryActionProposal(w, 'safari-river', 'return') : null;
-  if (crossing) crossing.effects[0].text = JOURNEY_RETURN;
+  if (crossing) crossing.effects[0].text = JOURNEY_RETURN_SCENE;
   const scramble = climb ? discoveryActionProposal(w, 'safari-return', 'climb') : null;
   const risk = scramble ? 'bold' : crossing!.risk;
   const label = !bank ? 'Risk the climb and return upstairs'
@@ -82,7 +101,7 @@ export function discoveryJourneyReturnStepRisk(w: World, p: Proposal, e: Effect)
   if (w.repairSupportRules !== 1 || !w.discovery || w.room !== SAFARI_ROOM) return undefined;
   const steps = p.effects.filter(step => step.kind !== 'travel');
   const first = steps[0], last = steps[1];
-  if (steps.length < 1 || steps.length > 2 || first.kind !== 'operate' || first.target !== 'safari-river' || first.name !== 'return' || first.text !== JOURNEY_RETURN || first.materials.length
+  if (steps.length < 1 || steps.length > 2 || first.kind !== 'operate' || first.target !== 'safari-river' || first.name !== 'return' || ![JOURNEY_RETURN, JOURNEY_RETURN_SCENE].includes(first.text) || first.materials.length
     || last && (last.kind !== 'operate' || last.target !== 'safari-return' || last.name !== 'climb' || last.materials.length)) return undefined;
   if (e.kind === 'operate' && e.target === 'safari-river' && e.name === 'return') return riverSupport(w) || crocodilesSafe(w) ? 'safe' : 'uncertain';
   if (e.kind === 'operate' && e.target === 'safari-return' && e.name === 'climb') return 'bold';
@@ -202,7 +221,7 @@ export function applyDiscoveryEffect(w: World, e: Effect, p: Proposal, changes: 
     if (e.name === 'return') {
       if (state.riverSide !== 'bank' || materials.length) throw new Error('You are not on the dry bank, or named an unnecessary material.');
       if (!riverSupport(w) && !crocodilesSafe(w)) minRisk(p, 'uncertain');
-      state.riding = false; moveRiverParty(w, 'ledge', motions); changes.push('You return across the same crossing to the landing ledge. The wildebeest stays on its bank.'); return true;
+      rememberAnimalPoint(w, e); state.riding = false; moveRiverParty(w, 'ledge', motions); changes.push('You return across the same crossing to the landing ledge. The wildebeest stays on its bank.'); return true;
     }
     if (state.riverSide !== 'ledge' || materials.length > 1) throw new Error('Choose one real crossing support from the ledge; you are already on the bank if it has been reached.');
     const support = materials[0], secured = !support ? riverSupport(w) : undefined;
@@ -234,9 +253,10 @@ export function applyDiscoveryEffect(w: World, e: Effect, p: Proposal, changes: 
       for (const actor of [animal.id,'player']) motions.push({actor,route:route.map(point=>({...point})),focus:end});
       w.actors={...w.actors,[animal.id]:end,player:end};
       if(w.navigation)w.navigation.point=end;
+      rememberAnimalPoint(w, e);
       changes.push('The settled wildebeest lets you mount and carries you along the dry bank. You remain on its back beside the river.');
     } else {
-      state.riding=false;
+      rememberAnimalPoint(w, e); state.riding=false;
       const start=roomLayout(w).pointFor('player'), options:Point[]=[{left:72,top:start.top},{left:92,top:start.top},{left:73,top:Math.min(89,start.top+8)}];
       const route=options.map(point=>walkRoute(w,point,start)).find(route=>route && route.every(point=>point.left>=69));
       if(!route)throw new Error('There is no clear dry spot to dismount. Clear the actual bank first.');

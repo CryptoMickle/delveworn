@@ -1,4 +1,5 @@
 import type { Thing, World } from './engine';
+import type { Point } from './navigation';
 
 export const UNDERCROFT_ROOM = 12;
 export const SAFARI_ROOM = 13;
@@ -11,7 +12,7 @@ export const DISCOVERY_ROOMS = {
   [HIDDEN_COURT_ROOM]: { name: 'The Hidden Court', art: '/living-dungeon/discovery/hidden-court-v1.webp', watcher: null, door: 'court-return', torch: 'court-torch', goal: 'Meet the rulers. Choose cooperation, a claim to the crown, or a way back.', story: 'King Aldren and Queen Iona receive travellers beyond the hidden door. A crown rests beneath their charter. They watch to see what kind of leader has found their court.', example: 'Ask the rulers what becoming a queen here would mean, and offer my own reason for trusting me.' },
 } as const;
 
-export type DiscoveryState = { wallNeedsLine: boolean; mouthNeedsLine: boolean; version: 1; known: string[]; riverSide: 'ledge' | 'bank'; crocodilesDistracted: boolean; distractionUntil: number | null; wildebeestSettled: boolean; riding: boolean; royalConsent: boolean; crown: null | 'king' | 'queen'; chestLootReleased: boolean };
+export type DiscoveryState = { wildebeestPoint?: Point; wallNeedsLine: boolean; mouthNeedsLine: boolean; version: 1; known: string[]; riverSide: 'ledge' | 'bank'; crocodilesDistracted: boolean; distractionUntil: number | null; wildebeestSettled: boolean; riding: boolean; royalConsent: boolean; crown: null | 'king' | 'queen'; chestLootReleased: boolean };
 const object = (id: string, name: string, room: number, place: Thing['place'], tags: Thing['tags'], description: string): Thing => ({ id, name, room, place, tags, description, kind: 'object' });
 const person = (id: string, name: string, room: number, place: Thing['place'], description: string): Thing => ({ id, name, room, place, tags: [], description, kind: 'person' });
 

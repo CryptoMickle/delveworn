@@ -1,4 +1,4 @@
-import { DISCOVERY_INSTRUCTIONS } from "./discovery-rules";
+import { DISCOVERY_INSTRUCTIONS, markNewDiscoverySceneProposal } from "./discovery-rules";
 import { requestResponses, readResponses, ResponsesProviderError, type ResponsesFailureCode } from "./responses-provider.server";
 import { selectAiFunding, chatgptPlanFailureMessage, type AiFunding } from "./ai-funding.server";
 import { compactEffectSchema, compactEffectDefinitions, expandProviderProposal, COMPACT_OUTPUT_INSTRUCTIONS, providerUsage, type ProviderUsage } from "./provider-wire";
@@ -284,6 +284,9 @@ export async function interpret(text: string, save: Save, world: World, requestI
         // Hearing terms is information, not a chance to win consent. Normalize
         // only new speech-only counteroffers; saved history keeps its old risk.
         if (p.status === "ready" && p.garyDecision === "counteroffer" && isConversation(p)) p = { ...p, risk: "safe" };
+        // Stamp only newly interpreted scene operations. Recorded proposals keep
+        // their original behaviour when old journals are restored.
+        p = markNewDiscoverySceneProposal(world, p);
         if (p.status === "ready") {
           const issue = freshProposalIssue(world,p,interpretationText);
           if (issue) {

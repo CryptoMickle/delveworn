@@ -26,7 +26,7 @@ import { npcMotives } from "./npc-motives";
 import { hasCraftReferences, validateCraftReferences, bindCraftEffect } from "./craft-results";
 import { preparePlacement, applyPlacement, clearHeldPositions, respondToPlacedSound } from "./object-placement";
 import { activeCompany, following, applyCompany, interruptCompany, companyRoute, applyCompanyPosition, advanceCompany, checkCompanyTravel, type MiloCompany, type CompanyPosition } from "./milo-company";
-import { applyItemAgreement, agreementDescription, itemOwner } from "./item-agreements";
+import { applyItemAgreement, agreementDescription, itemOwner, isCustodyReceipt } from "./item-agreements";
 import { applyHelper, advanceHelper, interruptHelper, activeHelper, activeHold, holdingGate, maintainHold, helperStatus, type MiloTask } from "./milo-help";
 import { reportRules, soundResponseRules, prepareCourier, advanceReports, courierCanCloseGate, reportDescription, reportIntroduction, type ReportCourier } from "./report-delivery";
 import type { RoomBeat } from "./room-events";
@@ -358,7 +358,7 @@ function applyEffects(world: World, proposal: Proposal, requestedPlayer?: Point)
     if (applyChosenRepair(next, repairEffect(e), proposal, changes)) { afterLivingEffect(prior, next, e, changes); continue; }
     if (applyUnshackle(next, e, changes)) { afterLivingEffect(prior, next, e, changes); continue; }
     if (applyItemAgreement(next, e, proposal, changes)) {
-      if (e.name === "handover") {
+      if (isCustodyReceipt(e)) {
         // Custody changes still honour existing loan terms. Unlike a gift,
         // this agreement does not forgive or replace a return obligation.
         const transfer: Effect = {...e, kind: "move", target: e.materials[0], place: "player"};

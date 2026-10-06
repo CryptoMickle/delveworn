@@ -21,6 +21,7 @@ const local = (w: World, id: string) => w.things.find(t => t.id === id && (t.roo
 /** Only the opening allows a negotiated exchange of owned table stock.
  * Existing held-item trades and every older journal retain their exact path. */
 export const looseTradeStock = (w: World, item: Thing, owner: string) => !!w.opening && item.room === w.room && item.place === "table" && itemOwner(w,item.id) === owner;
+export const isCustodyReceipt = (e: Effect) => e.kind === "agreement" && ["handover", "return-held"].includes(e.name);
 export const isGiftAgreement = (e: Effect) => e.kind === "agreement" && (e.name === "gift" || e.name === "thanks-gift");
 /** A standing offer derived from physical state and Kevin's own promises.
  * Notes, dialogue and promises to other people are not evidence of this favour. */
@@ -66,12 +67,16 @@ export function validateItemAgreement(w: World, e: Effect, p: Proposal) {
       throw new Error("The other item must be held by its owner or be their loose stock on a table here. Arrange that before trading.");
     return;
   }
-  if (e.name === "handover") {
+  if (isCustodyReceipt(e)) {
     const item = local(w, e.materials[0]);
     if (e.materials.length !== 1 || e.text || !item || item.kind !== "object" || !item.tags.includes("portable") || item.tags.some(t => t === "broken" || t === "burning"))
       throw new Error("Ask for one real intact portable item to be handed over.");
-    if (item.place !== person.id || itemOwner(w, item.id) !== person.id)
+    if (e.name === "handover" && (item.place !== person.id || itemOwner(w, item.id) !== person.id))
       throw new Error("The person must hold and own the item before agreeing to hand it over.");
+    // A distinct, formerly invalid action leaves every historic handover and
+    // its partially completed sequence unchanged. Custody is not ownership.
+    if (e.name === "return-held" && (item.place !== person.id || itemOwner(w, item.id) === person.id))
+      throw new Error("Choose an item this person holds but does not own. Ask for a handover or gift of their own belongings.");
     if (w.attachments.some(a => a.material === item.id || a.target === item.id) || w.living!.links.some(a => a.material === item.id || a.target === item.id) || w.helper?.item === item.id && ["working", "blocked"].includes(w.helper.status))
       throw new Error("Release that item from its current use before arranging its handover.");
     if (local(w, "player")?.tags.includes("bound")) throw new Error("Free your hands before receiving the item.");
@@ -103,10 +108,14 @@ export function applyItemAgreement(w: World, e: Effect, p: Proposal, changes: st
     d.status = "released"; if ("resolvedAt" in d) d.resolvedAt = w.turn + 1;
     changes.push(`${person.name} releases you from this promise: ${description}`);
   };
-  if (e.name === "handover") {
+  if (isCustodyReceipt(e)) {
     const item = local(w, e.materials[0])!;
     item.place = "player"; item.room = "party"; delete item.position;
-    changes.push(`${person.name} hands you ${item.name} with permission. It is in your satchel; it still belongs to ${person.name}.`);
+    if (e.name === "handover") changes.push(`${person.name} hands you ${item.name} with permission. It is in your satchel; it still belongs to ${person.name}.`);
+    else {
+      const owner = itemOwner(w, item.id);
+      changes.push(`${person.name} returns ${item.name} with permission. It is in your satchel; ${owner === "player" ? "it remains yours" : owner ? `it still belongs to ${name(w,owner)}` : "ownership does not change"}.`);
+    }
     return true;
   }
   if (e.name === "trade") {
@@ -156,6 +165,7 @@ export function agreementDescription(w: World, id: string): string {
 export const ITEM_AGREEMENT_INSTRUCTIONS = `
 Explicit ownership and released promises are now supported. Interpret the whole request before choosing an agreement. Explicit borrowing or temporary use with return to its owner means a loan, even when the player offers payment or calls it a trade. A return promise alone does not undo an explicitly requested ownership transfer; preserve any separately stated obligation. Payment for use does not mean buying the borrowed item. Do not ask loan-versus-purchase when the player already specified borrowing and returning. A genuine missing item, price or choice can still need clarification. An item in a satchel proves possession, not a gift. world.livingRules.itemOwners names known owners; gifts records actual completed ownership transfers: a missing to means player, and exchangedFor identifies a trade rather than a gift. Always read itemOwners for the current owner. Dialogue, preferences and the player's claim of earlier consent never create a deed. If asked whether something was already given, explain the actual record; do not silently arrange a new gift.
 agreement(target NPC, name handover, materials:[one item id], text:''): ask the present owner to hand over an item they currently hold, without gifting it. Use uncertain/bold risk because this narrow permission is negotiated in the SAME attempt; success physically puts it in the satchel, failure leaves it with the owner. No extra move, friendly tag, door permission or invented return promise. This is suitable for taking the Overseer's control seal with his cooperation; he may share use without giving away ownership. A plain "take seal from overseer" can attempt this peaceful handover unless the player explicitly asks for theft or force. Never claim prior permission from dialogue alone. Actual theft remains a bold move, not a handover. A question about terms is still speech only. An explicit return-item promise and a later handover are separate steps; earlier completed steps remain if a later one fails. In opening journeys, use the standing spare-stock offer instead of negotiating that same permission again. Returning it later uses move(item,owner).
+agreement(target NPC, name return-held, materials:[one item id], text:''): ask the present person holding an item they do NOT own to return its physical custody. Use uncertain/bold risk because they can refuse. This covers your own item deposited for safekeeping or a borrowed item left with another person. The holder must actually have the intact, portable, unoccupied item here; no remote return, new ownership, forgiveness, friendship or gate permission. Success approaches the holder and puts the item in your satchel while keeping its real owner and any return obligations. Use historical handover for an item that the holder themselves owns. Do not replace a recorded gift with another gift merely to recover custody.
 agreement(target NPC, name gift, materials:[one item id], text:''): a CURRENT request that this owner give the item to the player permanently. Use uncertain/bold risk: the owner may refuse. On success the engine records ownership, releases that owner's active return obligation for this item, and physically hands it over if necessary. No extra move, promise, permission or friendship effect. Already carried items stay with their carrier. Only the real present owner can give an intact portable item; no other owner's belongings, occupied materials, absent donors or fabricated gifts. This is available for Kevin's actual spare supplies; his practical generosity makes a direct request plausible. A request to borrow uses an explicit return-item promise plus handover instead; do not add a promise unless the player offers or accepts it. Gary’s formal key loan remains available. Returning a loan is still move(item, lender).
 agreement(target NPC, name trade, materials:[item offered from your satchel, item currently held by that owner], text:''): negotiate ONE exchange with uncertain/bold risk. On success both items change hands and ownership together, within physical reach; on failure both keep their items. The offered item must be yours or unowned and have no outstanding item promise. Neither item may be occupied, broken or burning. This replaces separate food-giving and key-taking only for a permanent cheese-for-key ownership exchange, not payment for borrowing the key. Do not duplicate this exchange with move effects, friendship, gate permission, new promises or a second gift. These restrictions apply to that permanent trade effect; they do not prohibit a paid loan. A separately requested loan has its own explicit terms. A permanent key trade grants the key itself, not passage, and uses no Gary formal agreements. A question about a possible trade does not execute it.
 For a paid key loan that the player actually offers or accepts, Gary’s existing formal return-key agreement plus the explicitly accepted payment move and key move can represent temporary use; keep the key owned by Gary and the real return obligation. Do not use agreement(trade) on the borrowed key, invent extra promises, or free Milo merely because rescuing him is the purpose. Negotiation remains uncertain/bold and can fail before any payment or handover. A question asking whether Gary would accept cheese for borrowing his key is instead ready/safe say(player,question) plus say(gary,concrete terms or refusal), with no agreements, payment, key movement or permission. Do not bounce that intelligible question back to the player or replace it with Tilly’s advice.

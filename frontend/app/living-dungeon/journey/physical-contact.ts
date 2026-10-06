@@ -1,6 +1,6 @@
 /** Rule version 6: contact is checked before an effect, using the same floor
  * footprints as walking. Renderers receive these routes; they do not approve them. */
-import { validateItemAgreement, isGiftAgreement, looseTradeStock } from "./item-agreements";
+import { validateItemAgreement, isGiftAgreement, isCustodyReceipt, looseTradeStock } from "./item-agreements";
 import type { Effect, Proposal, World } from "./engine";
 import { characterCapabilities } from "./world-rules";
 import { floorDistance, floorObstacles, validPoint, walkRoute, type Point } from "./navigation";
@@ -96,7 +96,7 @@ export function prepareContact(w: World, e: Effect, p: Proposal, motions: Contac
       if (wanted && looseTradeStock(w,wanted,e.target)) approach(e.target,wanted.id,"object");
       approach("player",e.target,"contact");
     }
-    else if ((isGiftAgreement(e) || e.name === "handover") && item && !["player", "milo"].includes(item.place)) prepareContact(w, {...e,kind:"move",target:item.id,place:"player"},p,motions);
+    else if ((isGiftAgreement(e) || isCustodyReceipt(e)) && item && !["player", "milo"].includes(item.place)) prepareContact(w, {...e,kind:"move",target:item.id,place:"player"},p,motions);
     else approach("player",e.target,"conversation",true);
     return;
   }
