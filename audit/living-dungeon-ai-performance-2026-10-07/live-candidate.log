@@ -1,0 +1,4 @@
+{"variant":"candidate","name":"creative","status":200,"totalMs":5221,"attempts":1,"input":"26211","cached":"0","source":"ai","ready":"ready","valid":true}
+{"variant":"candidate","name":"queue-negation","status":200,"totalMs":4420,"attempts":1,"input":"26215","cached":"21084","source":"ai","ready":"ready","valid":true}
+{"variant":"candidate","name":"grounded-yes","status":200,"totalMs":5070,"attempts":1,"input":"26440","cached":"21084","source":"ai","ready":"ready","valid":true}
+{"variant":"candidate","name":"creative-new-save-cache","status":200,"totalMs":4296,"attempts":1,"input":"26211","cached":"21084","source":"ai","ready":"ready","valid":true}

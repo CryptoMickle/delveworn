@@ -1,0 +1,64 @@
+{
+  "variant": "candidate",
+  "name": "creative",
+  "status": 200,
+  "totalMs": 5221,
+  "commandWallMs": 9428,
+  "headers": {
+    "content-type": "application/json",
+    "server-timing": "journey;dur=4627, replay;dur=2, authorization;dur=61, rules;dur=0, context;dur=110, provider_started;dur=0, provider_1;dur=3680",
+    "x-journey-cached-input-tokens": "0",
+    "x-journey-input-tokens": "26211",
+    "x-journey-output-tokens": "132",
+    "x-journey-provider-attempts": "1",
+    "x-journey-total-tokens": "26343"
+  },
+  "reply": {
+    "revision": 0,
+    "runId": "perf-candidate-0-synthetic",
+    "requestId": "perf-candidate-0-synthetic",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Wrap the old cloak around the brass bell to silence it without damaging it.",
+      "assumption": "",
+      "reason": "",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "target": "bell",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "cloth"
+          ],
+          "name": "",
+          "traits": [],
+          "text": "",
+          "kind": "muffle"
+        }
+      ]
+    },
+    "queuedActions": [],
+    "message": ""
+  },
+  "engineValidation": {
+    "ok": true,
+    "reason": "",
+    "changes": [
+      "You collect Old cloak to use in this attempt.",
+      "Old cloak muffles Brass bell. It can be moved quietly but will not create a ringing distraction."
+    ],
+    "failureChanges": [
+      "You collect Old cloak to use in this attempt.",
+      "Old cloak muffles Brass bell. It can be moved quietly but will not create a ringing distraction."
+    ],
+    "chance": 100
+  },
+  "saveUnchanged": true,
+  "saveHash": "5984723582da2c1171e9baeb3df5fefb25169c7a7382ea17a388d563c2df5cf5",
+  "meaning": "One isolated descriptive probe, not p95. CLI totalMs is HTTP transport only. Proposal not executed. Semantic acceptance requires separate review."
+}

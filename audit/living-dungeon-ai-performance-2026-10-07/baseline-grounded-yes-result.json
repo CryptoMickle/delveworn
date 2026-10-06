@@ -1,0 +1,77 @@
+{
+  "variant": "baseline",
+  "name": "grounded-yes",
+  "status": 200,
+  "totalMs": 3810,
+  "commandWallMs": 3821,
+  "headers": {
+    "content-type": "application/json",
+    "server-timing": "journey;dur=3607, replay;dur=131, authorization;dur=23, rules;dur=0, context;dur=48, provider_started;dur=0, provider_1;dur=3300",
+    "x-journey-cached-input-tokens": "22796",
+    "x-journey-input-tokens": "28152",
+    "x-journey-output-tokens": "186",
+    "x-journey-provider-attempts": "1",
+    "x-journey-total-tokens": "28338"
+  },
+  "reply": {
+    "revision": 1,
+    "runId": "perf-baseline-2-synthetic",
+    "requestId": "perf-baseline-2-synthetic",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "accepts-deal",
+      "status": "ready",
+      "understanding": "Accept Gary’s key-loan terms.",
+      "assumption": "",
+      "reason": "Gary’s key must be returned before you leave this room.",
+      "risk": "uncertain",
+      "agreements": [
+        "return-key"
+      ],
+      "effects": [
+        {
+          "target": "player",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "I promise to return your key before leaving this room.",
+          "kind": "say"
+        },
+        {
+          "target": "gary",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "Then you may borrow it for Milo’s lock and use the gate.",
+          "kind": "say"
+        }
+      ]
+    },
+    "queuedActions": [],
+    "message": ""
+  },
+  "engineValidation": {
+    "ok": true,
+    "reason": "",
+    "changes": [
+      "You promise Gary: Return Gary’s key intact before leaving the Watch Room.",
+      "In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help.",
+      "You: “I promise to return your key before leaving this room.”",
+      "Gary: “Then you may borrow it for Milo’s lock and use the gate.”"
+    ],
+    "failureChanges": [
+      "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain.",
+      "Tilly spots a hesitation. Your next risky attempt here has a better opening."
+    ],
+    "chance": 80
+  },
+  "saveUnchanged": true,
+  "saveHash": "a37f1530d8d8d5a2918ddbe39be5d554a668bef9cd0999fb96e1f76025e4f019",
+  "meaning": "One isolated descriptive probe, not p95. CLI totalMs is HTTP transport only. Proposal not executed. Semantic acceptance requires separate review."
+}

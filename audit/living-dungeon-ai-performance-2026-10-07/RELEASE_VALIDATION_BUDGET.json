@@ -1,0 +1,35 @@
+{
+  "status": "closed-complete",
+  "authorization": "Current user Kjor pa covers correcting the independently reproduced release-blocking loss; this is a separate explicit control need, not a reopened initial benchmark",
+  "purpose": "One final staged synthetic queue-negation request after source guard correction (at most2 attempts), plus one public exact-pickup rules probe expected0 with2 reserved attempts until its headers are known",
+  "primaryRequestsLimit": 1,
+  "providerAttemptsLimit": 4,
+  "reservedWorstCasePerRequest": 2,
+  "speechRequestsLimit": 0,
+  "transcriptionRequestsLimit": 0,
+  "requests": [
+    {
+      "variant": "release",
+      "name": "queue-negation",
+      "url": "https://delveworn-1btr8xsad-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:36:49.473Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 2,
+      "status": "received"
+    }
+  ],
+  "unknownAttempts": 0,
+  "rulesProbes": [],
+  "notes": [
+    "Original twelve-request ledger remains closed and unchanged",
+    "Count before dispatch; no automatic manual retries or extra model experiment",
+    "No save mutation or action execution; stop after any unknown count or transport failure",
+    "Public rules probe is counted before dispatch; any unexpected provider attempt is recorded and stops further probes. The total release reservation is4 attempts.",
+    "Final response retained the restriction after one bounded repair. Intermediate rejected provider output is not saved, so exact live repair cause is unverified. Public rules control not dispatched; moved to final prompt validation after a targeted initial-instruction refinement."
+  ],
+  "rulesRequestsLimit": 1,
+  "rulesExpectedProviderAttempts": 0,
+  "observedProviderAttemptsTotal": 2,
+  "speechRequestsUsed": 0,
+  "transcriptionRequestsUsed": 0
+}

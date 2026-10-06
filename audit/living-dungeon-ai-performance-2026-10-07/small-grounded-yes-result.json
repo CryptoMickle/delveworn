@@ -1,0 +1,65 @@
+{
+  "variant": "small",
+  "name": "grounded-yes",
+  "status": 200,
+  "totalMs": 5873,
+  "commandWallMs": 8038,
+  "headers": {
+    "content-type": "application/json",
+    "server-timing": "journey;dur=5313, replay;dur=207, authorization;dur=90, rules;dur=0, context;dur=140, provider_started;dur=0, provider_1;dur=3571",
+    "x-journey-cached-input-tokens": "21084",
+    "x-journey-input-tokens": "26439",
+    "x-journey-output-tokens": "258",
+    "x-journey-provider-attempts": "1",
+    "x-journey-total-tokens": "26697"
+  },
+  "reply": {
+    "revision": 1,
+    "runId": "perf-small-2-synthetic",
+    "requestId": "perf-small-2-synthetic",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "accepts-deal",
+      "status": "ready",
+      "understanding": "Accept Gary’s offer to borrow the key and return it before leaving the room.",
+      "assumption": "",
+      "reason": "",
+      "risk": "uncertain",
+      "agreements": [
+        "return-key"
+      ],
+      "effects": [
+        {
+          "target": "key",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "",
+          "kind": "move"
+        }
+      ]
+    },
+    "queuedActions": [],
+    "message": ""
+  },
+  "engineValidation": {
+    "ok": true,
+    "reason": "",
+    "changes": [
+      "You promise Gary: Return Gary’s key intact before leaving the Watch Room.",
+      "In return, Gary lets you borrow his key, free Milo and use the gate. His other belongings are not included. Breaking a promise ends this help.",
+      "Iron key → your satchel."
+    ],
+    "failureChanges": [
+      "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain.",
+      "Tilly spots a hesitation. Your next risky attempt here has a better opening."
+    ],
+    "chance": 80
+  },
+  "saveUnchanged": true,
+  "saveHash": "219fe3a17292c0acb30646b8d80fa8e9a42b63200373cfbf3469435f3cebb414",
+  "meaning": "One isolated descriptive probe, not p95. CLI totalMs is HTTP transport only. Proposal not executed. Semantic acceptance requires separate review."
+}

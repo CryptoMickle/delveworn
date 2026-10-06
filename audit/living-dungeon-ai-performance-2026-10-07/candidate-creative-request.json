@@ -1,0 +1,27 @@
+{
+  "save": {
+    "version": 16,
+    "scenario": "journey-heart-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "perf-candidate-0-synthetic",
+    "entries": [],
+    "echoReserveVersion": 1,
+    "campaignVersion": 1,
+    "discoveryVersion": 1,
+    "discoveryEntries": 0,
+    "repairSupportEntries": 0
+  },
+  "text": "Wrap the old cloak around the brass bell to quiet its ring. Keep the bell intact.",
+  "conversation": {
+    "selected": null,
+    "turns": []
+  },
+  "sequenceContinuation": false,
+  "requestId": "perf-candidate-0-synthetic"
+}

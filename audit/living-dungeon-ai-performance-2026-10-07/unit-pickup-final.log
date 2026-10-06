@@ -1,0 +1,19 @@
+✔ explicit waiting advances exactly one turn with a standard saveable proposal and no new consent (100.816416ms)
+✔ each own-sword stance preserves real ownership, items and NPC permission (91.336334ms)
+✔ a recognized unavailable or already satisfied sword command changes no state and offers no substitute (9.765291ms)
+✔ normal ongoing fires and retaliation still happen on a fast waiting turn (275.8585ms)
+✔ a fast stance during combat grants no peace and still permits retaliation (233.524292ms)
+✔ standard fast proposals save and replay without transport metadata (11.216542ms)
+✔ a queued exact step is self-contained, but an unresolved contextual exchange remains with the interpreter (6.676792ms)
+✔ creative, compound, quoted, hypothetical, negated and social requests retain their full original interpretation (1.31425ms)
+✔ exact loose pickup produces one canonical move and replays the same world (911.337417ms)
+✔ social, risky, ambiguous, attached, reserved and absent items stay with AI (3.215875ms)
+✔ HTTP pickup skips provider only after authorization and binds an unchanged save (57.161125ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2047.507917

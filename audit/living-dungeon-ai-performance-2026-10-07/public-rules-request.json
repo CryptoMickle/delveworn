@@ -1,0 +1,27 @@
+{
+  "save": {
+    "version": 16,
+    "scenario": "journey-heart-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "perf-public-rules-synthetic",
+    "entries": [],
+    "echoReserveVersion": 1,
+    "campaignVersion": 1,
+    "discoveryVersion": 1,
+    "discoveryEntries": 0,
+    "repairSupportEntries": 0
+  },
+  "text": "Pick up the brass bell.",
+  "conversation": {
+    "selected": null,
+    "turns": []
+  },
+  "sequenceContinuation": false,
+  "requestId": "perf-public-rules-synthetic"
+}

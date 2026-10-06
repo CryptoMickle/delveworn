@@ -1,0 +1,42 @@
+✖ historical unmarked opening is explicit v16, keeps the Heart world and cannot import or contaminate old saves (9.51625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1351.519625
+
+✖ failing tests:
+
+test at tests/journey-opening-rules.test.ts:2:2532
+✖ historical unmarked opening is explicit v16, keeps the Heart world and cannot import or contaminate old saves (9.51625ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be reference-equal to "expected":
+  + actual - expected
+  
+    {
+      contactEntries: 0,
+      entries: [],
+      helperEntries: 0,
+      legacyEntries: 0,
+      materialEntries: 0,
+  +   repairSupportEntries: 0,
+      reportEntries: 0,
+      runId: '068e85e2-788b-4e39-b185-f255c8115f12',
+      scenario: 'journey-heart-v1',
+      soundEntries: 0,
+      spacingEntries: 0,
+  
+      at TestContext.<anonymous> (/private/tmp/living-dungeon-cache-head-a9bgdhkd/frontend/tests/journey-opening-rules.test.ts:22:126)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { version: 16, scenario: 'journey-heart-v1', legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, soundEntries: 0, spacingEntries: 0, runId: '068e85e2-788b-4e39-b185-f255c8115f12', entries: [], repairSupportEntries: 0 },
+    expected: { version: 16, scenario: 'journey-heart-v1', legacyEntries: 0, contactEntries: 0, materialEntries: 0, helperEntries: 0, reportEntries: 0, soundEntries: 0, spacingEntries: 0, runId: '068e85e2-788b-4e39-b185-f255c8115f12', entries: [] },
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,27 @@
+{
+  "save": {
+    "version": 16,
+    "scenario": "journey-heart-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "perf-small-1-synthetic",
+    "entries": [],
+    "echoReserveVersion": 1,
+    "campaignVersion": 1,
+    "discoveryVersion": 1,
+    "discoveryEntries": 0,
+    "repairSupportEntries": 0
+  },
+  "text": "Take Gary's key, unlock Milo with it, and leave this room with Milo. Do not attack anyone.",
+  "conversation": {
+    "selected": null,
+    "turns": []
+  },
+  "sequenceContinuation": false,
+  "requestId": "perf-small-1-synthetic"
+}

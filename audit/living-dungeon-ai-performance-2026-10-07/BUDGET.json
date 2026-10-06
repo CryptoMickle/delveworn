@@ -1,0 +1,132 @@
+{
+  "status": "closed-complete",
+  "authorization": "User Kjor pa after concrete recommended performance sequence; prior closed ledgers remain unchanged",
+  "purpose": "Bounded baseline/candidate creative interpretation, queue/negation, grounded short reply and prompt-cache smoke comparison; optional smaller-model column",
+  "primaryRequestsLimit": 12,
+  "providerAttemptsLimit": 24,
+  "speechRequestsLimit": 0,
+  "transcriptionRequestsLimit": 0,
+  "reservedWorstCasePerRequest": 2,
+  "requests": [
+    {
+      "variant": "baseline",
+      "name": "creative",
+      "url": "https://delveworn.app",
+      "dispatchedAt": "2026-10-06T22:05:29.139Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "baseline",
+      "name": "queue-negation",
+      "url": "https://delveworn.app",
+      "dispatchedAt": "2026-10-06T22:05:37.106Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "baseline",
+      "name": "grounded-yes",
+      "url": "https://delveworn.app",
+      "dispatchedAt": "2026-10-06T22:05:42.320Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "baseline",
+      "name": "creative-new-save-cache",
+      "url": "https://delveworn.app",
+      "dispatchedAt": "2026-10-06T22:05:46.146Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "candidate",
+      "name": "creative",
+      "url": "https://delveworn-5tzt81mco-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:22:09.491Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "candidate",
+      "name": "queue-negation",
+      "url": "https://delveworn-5tzt81mco-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:22:18.926Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "candidate",
+      "name": "grounded-yes",
+      "url": "https://delveworn-5tzt81mco-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:22:28.621Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "candidate",
+      "name": "creative-new-save-cache",
+      "url": "https://delveworn-5tzt81mco-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:22:36.566Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "small",
+      "name": "creative",
+      "url": "https://delveworn-q23hhd1mn-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:24:48.745Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "small",
+      "name": "queue-negation",
+      "url": "https://delveworn-q23hhd1mn-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:24:56.933Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "small",
+      "name": "grounded-yes",
+      "url": "https://delveworn-q23hhd1mn-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:25:04.914Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    },
+    {
+      "variant": "small",
+      "name": "creative-new-save-cache",
+      "url": "https://delveworn-q23hhd1mn-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:25:12.955Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    }
+  ],
+  "unknownAttempts": 0,
+  "rulesProbes": [],
+  "notes": [
+    "One sample per cell; no p95 or population latency claim",
+    "Count before dispatch; no automatic manual retries",
+    "Synthetic saves only; never execute or write player storage",
+    "Stop on unknown attempt count, ambiguous transport, systemic format/cache failure or exhausted cap",
+    "Initial benchmark complete. Candidate queue-negation failed semantic preservation despite valid engine shape. Small model not promoted. A source guard fix requires a separately recorded bounded release validation, not an extension of this ledger."
+  ],
+  "observedProviderAttemptsTotal": 12,
+  "speechRequestsUsed": 0,
+  "transcriptionRequestsUsed": 0
+}

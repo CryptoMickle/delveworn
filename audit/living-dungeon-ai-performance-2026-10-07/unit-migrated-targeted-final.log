@@ -1,0 +1,49 @@
+✔ historical unmarked opening is explicit v16, keeps the Heart world and cannot import or contaminate old saves (6.82925ms)
+✔ fresh opening explicitly opts into the finite Echo reserve without upgrading historical v16 (1.135917ms)
+✔ friendship is neither the key nor gate permission; a specific negotiation stays possible (346.252625ms)
+✔ Kevin offers exact finite stock; neither Milo nor crafting can bypass other held items (1577.260875ms)
+✔ Kevin warning gives a whole request before withdrawing only uncollected stock access (1292.987375ms)
+✔ warning can be answered with real cooperation, prevention or leaving; notes and invalid requests spend no window (119.690583ms)
+✔ a bound owner creates physical opportunity, never a gift or new permission (48.135416ms)
+✔ AI receives the v16 passage override and accepts a specific peaceful gate request without inventing friendship (1106.767542ms)
+✔ failed force at the supply hatch preserves the hammer collected earlier in the request (1197.286042ms)
+✔ failed specific Gary negotiations are refusals, not theft or force (932.325417ms)
+✔ a failed ordinary hatch unlock with its actual borrowed key is not coercion (1158.648167ms)
+✔ api-key accepts a completed historical-size envelope above the former 128 KB bound after prompt compaction (1030.221875ms)
+ℹ Synthetic historical-size envelope 256824 bytes; delivered 256824 bytes.
+✔ chatgpt-plan accepts a completed historical-size envelope above the former 128 KB bound after prompt compaction (851.610625ms)
+ℹ Synthetic historical-size envelope 256826 bytes; delivered 262080 bytes.
+✔ api-key exposes only malformed_response without retries, save changes or upstream text (46.826708ms)
+✔ api-key exposes only response_too_large without retries, save changes or upstream text (56.781541ms)
+✔ chatgpt-plan exposes only malformed_response without retries, save changes or upstream text (54.6825ms)
+✔ chatgpt-plan exposes only response_too_large without retries, save changes or upstream text (64.971958ms)
+✔ API-key transport preserves the existing body and completed JSON envelope (41.270708ms)
+✔ plan transport uses only the public route, required HTTP fields and full explicit input (8.047542ms)
+✔ invalid plan input and missing credentials stop before any provider request (5.869791ms)
+✔ request cancellation prevents calls and closes a late response even when fetch ignores abort (16.691792ms)
+✔ network failures expose neither provider text nor the credential (0.743ms)
+✔ SSE split UTF-8, CRLF, multiline data and comments return only the completed envelope (26.409792ms)
+✔ partial text cannot resolve the request before completion, and successful completion closes the stream (3.524958ms)
+✔ error after partial output retains only the safe subscription failure (0.467917ms)
+✔ response.failed after partial output retains only the safe subscription failure (0.243042ms)
+✔ plan admission errors preserve HTTP status and allowlisted account/permission codes only (2.540417ms)
+✔ unknown streamed errors, malformed admission bodies and provider failures cannot leak upstream content (0.36575ms)
+✔ incomplete, truncated and internally unfinished envelopes never become an executed result (1.249167ms)
+✔ malformed SSE JSON, mismatched event names, invalid UTF-8 and non-SSE success bodies are rejected (0.614292ms)
+✔ oversized JSON envelopes, SSE events and cumulative SSE traffic are bounded and cancelled (305.823875ms)
+✔ abort closes stalled JSON, stalled SSE and stalled plan admission errors without accepting partial output (4.8475ms)
+✔ already cancelled reads close both funding paths immediately (0.775416ms)
+✔ malformed API-key JSON retains safe bounded failure handling (0.938625ms)
+✔ modern API-key requests cache only verbatim instructions before changing user/world data (2.290792ms)
+✔ explicit prefix support is limited to known model families and dated snapshots (0.224584ms)
+✔ caller-owned cache policies, continuation and unsupported input shapes remain unchanged (0.0945ms)
+✔ plan funding retains instructions/input even for a modern cache-capable model (0.201292ms)
+✔ a cache-policy admission failure never creates a second paid request (0.138541ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8447.557167

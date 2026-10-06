@@ -1,0 +1,37 @@
+✔ the observed dropped restriction is rejected while the preserved baseline metadata is accepted (4.769166ms)
+✔ explicit negative markers survive case, contractions and multiple restrictions (1.606708ms)
+✔ an immediately attached without method cannot be moved away from the current action (0.361458ms)
+✔ preserved advice, quoted speech, hypothetical requests and changed minds remain single intents (0.279833ms)
+✔ one bounded repair preserves the restriction and only the current key action can execute (2956.489458ms)
+✔ repeated omission fails closed after two attempts and cannot cache an executable partial reply (69.732417ms)
+✔ planning returns the exact ordered future intents without executing or saving them, including on cache hits (2521.143333ms)
+✔ a future explicit gate operation or sword stance is not required on the first key action (1154.291833ms)
+✔ clarification keeps future intents dormant without effects or state changes (19.58675ms)
+✔ legacy provider output remains byte-compatible and never fabricates a queue (426.257791ms)
+✔ early queued release and travel effects must be repaired before the first result can execute (758.377417ms)
+✔ a repair cannot silently reorder or discard the already interpreted future plan (228.904875ms)
+✔ a whole compound source cannot be labelled firstAction while its goals are queued again (16.645084ms)
+✔ malformed and overflowing queue metadata fails closed, remains uncached, and changes no state (110.337041ms)
+✔ a queued continuation uses actual current state, cannot create another queue, and has a distinct cache entry (820.695584ms)
+✔ HTTP accepts only a boolean continuation flag (0.397333ms)
+✔ one NPC conversation and one creative cloth-and-cord operation stay single actions (773.341542ms)
+✔ source fidelity blocks invented current consent and omitted conditional instructions (0.15325ms)
+✔ validated metadata is removed before Proposal validation while explicit repeated future intents remain ordered (0.55ms)
+✔ a key-loan purpose cannot become an unauthorized queued rescue (13.681166ms)
+✔ HTTP capability gating preserves complete legacy proposals and separates them from new planning caches (1127.322917ms)
+✔ unexpected planning metadata cannot be stripped into a partial executable reply for a legacy HTTP client (13.349458ms)
+✔ captured admission is a short explicit utterance, not its surrounding narration or bargain (169.12025ms)
+✔ negated, hypothetical, historical and third-party quotations stay with the interpreter (2441.93875ms)
+✔ one existing repair preserves actual correction and NPC reply without changing the bargain (401.614625ms)
+✔ a second omitted correction does not become an executable partial proposal (110.885583ms)
+✔ correction repair cannot add friendship, consent, ownership or a different bargain (85.912542ms)
+✔ a correction and substantive reply supplied on the first call need no extra call (81.042ms)
+✔ historical captured omission remains exact and is not retroactively rewritten (32.54675ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8855.595958

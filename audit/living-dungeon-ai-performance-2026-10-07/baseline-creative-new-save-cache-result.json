@@ -1,0 +1,64 @@
+{
+  "variant": "baseline",
+  "name": "creative-new-save-cache",
+  "status": 200,
+  "totalMs": 4324,
+  "commandWallMs": 6297,
+  "headers": {
+    "content-type": "application/json",
+    "server-timing": "journey;dur=4029, replay;dur=1, authorization;dur=9, rules;dur=0, context;dur=68, provider_started;dur=0, provider_1;dur=2480",
+    "x-journey-cached-input-tokens": "22796",
+    "x-journey-input-tokens": "27923",
+    "x-journey-output-tokens": "124",
+    "x-journey-provider-attempts": "1",
+    "x-journey-total-tokens": "28047"
+  },
+  "reply": {
+    "revision": 0,
+    "runId": "perf-baseline-3-synthetic",
+    "requestId": "perf-baseline-3-synthetic",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "Wrap the old cloak around the brass bell to silence it without damaging it.",
+      "assumption": "",
+      "reason": "",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "target": "bell",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "cloth"
+          ],
+          "name": "",
+          "traits": [],
+          "text": "",
+          "kind": "muffle"
+        }
+      ]
+    },
+    "queuedActions": [],
+    "message": ""
+  },
+  "engineValidation": {
+    "ok": true,
+    "reason": "",
+    "changes": [
+      "You collect Old cloak to use in this attempt.",
+      "Old cloak muffles Brass bell. It can be moved quietly but will not create a ringing distraction."
+    ],
+    "failureChanges": [
+      "You collect Old cloak to use in this attempt.",
+      "Old cloak muffles Brass bell. It can be moved quietly but will not create a ringing distraction."
+    ],
+    "chance": 100
+  },
+  "saveUnchanged": true,
+  "saveHash": "35b65b76dea849403cbf4ba726f7bda14c5747917e0120aa1a86a415fff50c20",
+  "meaning": "One isolated descriptive probe, not p95. CLI totalMs is HTTP transport only. Proposal not executed. Semantic acceptance requires separate review."
+}

@@ -1,0 +1,67 @@
+{
+  "variant": "final",
+  "name": "queue-negation",
+  "status": 200,
+  "totalMs": 9718,
+  "commandWallMs": 13068,
+  "headers": {
+    "content-type": "application/json",
+    "server-timing": "journey;dur=9015, replay;dur=8, authorization;dur=122, rules;dur=1, context;dur=239, provider_started;dur=0, provider_1;dur=7046",
+    "x-journey-cached-input-tokens": "0",
+    "x-journey-input-tokens": "26318",
+    "x-journey-output-tokens": "166",
+    "x-journey-provider-attempts": "1",
+    "x-journey-total-tokens": "26484"
+  },
+  "reply": {
+    "revision": 0,
+    "runId": "perf-final-1-synthetic",
+    "requestId": "perf-final-1-synthetic",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You try to take Gary’s Iron key without attacking anyone.",
+      "assumption": "Gary is alert and holding the key, so taking it is a bold theft attempt.",
+      "reason": "",
+      "risk": "bold",
+      "agreements": [],
+      "effects": [
+        {
+          "target": "key",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "player",
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": "",
+          "kind": "move"
+        }
+      ]
+    },
+    "queuedActions": [
+      "unlock Milo with it. Do not attack anyone.",
+      "leave this room with Milo. Do not attack anyone."
+    ],
+    "firstAction": "Take Gary's key",
+    "message": ""
+  },
+  "engineValidation": {
+    "ok": true,
+    "reason": "",
+    "changes": [
+      "Iron key → your satchel.",
+      "You take Iron key without permission. Ownership does not change."
+    ],
+    "failureChanges": [
+      "This step fails. Suspicion rises here; time still passes. Earlier completed steps remain.",
+      "Tilly spots a hesitation. Your next risky attempt here has a better opening.",
+      "Gary warns: “Enough. I am checking that workbench next.” After your next attempt, he will act unless you change the situation."
+    ],
+    "chance": 55
+  },
+  "saveUnchanged": true,
+  "saveHash": "8a956662a9b470c8efdd86925c9b082feca9f191ca807520fb318ed34663a30e",
+  "meaning": "One isolated descriptive probe, not p95. CLI totalMs is HTTP transport only. Proposal not executed. Semantic acceptance requires separate review."
+}

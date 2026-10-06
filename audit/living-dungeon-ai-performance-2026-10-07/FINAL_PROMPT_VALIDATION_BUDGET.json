@@ -1,0 +1,43 @@
+{
+  "status": "closed-complete",
+  "authorization": "Current performance implementation request; targeted refinement after captured negation loss and 13253ms two-attempt release control",
+  "purpose": "One final queue-negation interpretation with explicit initial restriction example, plus one public exact-pickup control expectedzero-provider",
+  "primaryRequestsLimit": 1,
+  "providerAttemptsLimit": 4,
+  "rulesRequestsLimit": 1,
+  "rulesExpectedProviderAttempts": 0,
+  "reservedWorstCasePerRequest": 2,
+  "speechRequestsLimit": 0,
+  "transcriptionRequestsLimit": 0,
+  "requests": [
+    {
+      "variant": "final",
+      "name": "queue-negation",
+      "url": "https://delveworn-f64nw3708-crypto-mickle.vercel.app",
+      "dispatchedAt": "2026-10-06T22:44:44.249Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 1,
+      "status": "received"
+    }
+  ],
+  "rulesProbes": [
+    {
+      "name": "public-exact-pickup",
+      "url": "https://delveworn.app",
+      "dispatchedAt": "2026-10-06T22:48:26.412Z",
+      "reservedProviderAttempts": 2,
+      "observedProviderAttempts": 0,
+      "status": "received"
+    }
+  ],
+  "unknownAttempts": 0,
+  "notes": [
+    "Separate ledger; neither original benchmark nor previous release control is reopened",
+    "At mostone existing repair per primary request; reserve2 before primary and rules dispatch",
+    "No action execution, storage writes, speech or transcription; stop unknowncounts/errors; no manual repeated cells",
+    "Single specific probe is not a generic speed claim"
+  ],
+  "observedProviderAttemptsTotal": 1,
+  "speechRequestsUsed": 0,
+  "transcriptionRequestsUsed": 0
+}

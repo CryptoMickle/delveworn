@@ -1,0 +1,25 @@
+{
+  "id": "dpl_EbiTNgsHSiRzDBQT7BgZWU38QJAv",
+  "url": "https://delveworn-f64nw3708-crypto-mickle.vercel.app",
+  "customDomain": "https://delveworn.app",
+  "readyState": "READY",
+  "target": "production",
+  "sourceCommit": "bc86940612ce78641213428ab001a7f3ffb4de9e",
+  "verifiedAt": "2026-10-06T22:51:34.590329+00:00",
+  "buildDuration": "45s (Vercel inspect)",
+  "model": "gpt-5.6-terra; existing project model retained; no small-model runtime override on this deployment",
+  "speechSettings": "Existing Marin and quotas unchanged",
+  "publicRules": {
+    "httpMs": 1016,
+    "providerAttempts": 0,
+    "saveUnchanged": true
+  },
+  "primaryAiRequestsUsed": 14,
+  "providerAttemptsObserved": 15,
+  "speechRequestsUsed": 0,
+  "transcriptionRequestsUsed": 0,
+  "unknownAttempts": 0,
+  "publicBrowserStatus": "30/30 passed, desktop Chromium15 + emulated small WebKit15",
+  "publicBrowserCheckedAt": "2026-10-06T22:53:08.223790+00:00",
+  "runtimeErrorScan": "One bounded 10-minute error-level scan returned no log entries; not a universal no-error guarantee"
+}

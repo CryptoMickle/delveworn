@@ -1,0 +1,43 @@
+✔ streamed plan repairs only the present action and keeps future intentions ordered and dormant (1815.78075ms)
+✔ streamed plan repair cannot reverse already interpreted future intentions (362.661ms)
+✔ an impossible creative cloth-as-key action stays an uncached clarification through plan transport (124.692083ms)
+✔ interrupted plan SSE never exposes complete-looking partial text as an executable outcome (29.502875ms)
+✔ plan capacity refusal during mechanical repair never switches to developer billing (393.0655ms)
+✔ browser Authorization never chooses or replaces the trusted server funding credentials (1351.923584ms)
+✔ initial planning teaches the observed global restriction without adding an action or rewriting firstAction (1.963459ms)
+✔ the observed dropped restriction is rejected while the preserved baseline metadata is accepted (1.096ms)
+✔ explicit negative markers survive case, contractions and multiple restrictions (0.270666ms)
+✔ an immediately attached without method cannot be moved away from the current action (0.125333ms)
+✔ preserved advice, quoted speech, hypothetical requests and changed minds remain single intents (0.110584ms)
+✔ one bounded repair preserves the restriction and only the current key action can execute (1330.331ms)
+✔ repeated omission fails closed after two attempts and cannot cache an executable partial reply (110.0825ms)
+✔ planning returns the exact ordered future intents without executing or saving them, including on cache hits (1166.3025ms)
+✔ a future explicit gate operation or sword stance is not required on the first key action (971.720334ms)
+✔ clarification keeps future intents dormant without effects or state changes (18.231333ms)
+✔ legacy provider output remains byte-compatible and never fabricates a queue (478.092167ms)
+✔ early queued release and travel effects must be repaired before the first result can execute (920.962042ms)
+✔ a repair cannot silently reorder or discard the already interpreted future plan (555.163ms)
+✔ a whole compound source cannot be labelled firstAction while its goals are queued again (15.217875ms)
+✔ malformed and overflowing queue metadata fails closed, remains uncached, and changes no state (71.483834ms)
+✔ a queued continuation uses actual current state, cannot create another queue, and has a distinct cache entry (1470.363292ms)
+✔ HTTP accepts only a boolean continuation flag (0.563167ms)
+✔ one NPC conversation and one creative cloth-and-cord operation stay single actions (734.608875ms)
+✔ source fidelity blocks invented current consent and omitted conditional instructions (0.178959ms)
+✔ validated metadata is removed before Proposal validation while explicit repeated future intents remain ordered (0.267917ms)
+✔ a key-loan purpose cannot become an unauthorized queued rescue (13.499166ms)
+✔ HTTP capability gating preserves complete legacy proposals and separates them from new planning caches (1114.302708ms)
+✔ unexpected planning metadata cannot be stripped into a partial executable reply for a legacy HTTP client (13.044833ms)
+Same campaign fixture instructions: 108283 -> 99714 UTF-8 bytes (7.91% smaller). Synthetic transport only, not provider latency.
+✔ same current campaign fixture stays below the measured pre-change instruction budget with identical dynamic input (215.411875ms)
+✔ compression retains complete specialized capabilities and their later precedence (48.501ms)
+✔ creative requests get the full instruction vocabulary without keyword-based pruning (97.908375ms)
+✔ old and expanded worlds keep their own travel and execution contracts in compact requests (86.438917ms)
+✔ short replies retain per-attempt selection and questions are not consent (32.648916ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9018.586209

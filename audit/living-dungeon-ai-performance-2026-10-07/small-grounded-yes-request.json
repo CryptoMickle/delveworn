@@ -1,0 +1,64 @@
+{
+  "save": {
+    "version": 16,
+    "scenario": "journey-heart-v1",
+    "legacyEntries": 0,
+    "contactEntries": 0,
+    "materialEntries": 0,
+    "helperEntries": 0,
+    "reportEntries": 0,
+    "soundEntries": 0,
+    "spacingEntries": 0,
+    "runId": "perf-small-2-synthetic",
+    "entries": [
+      {
+        "roll": 0,
+        "proposal": {
+          "garyDecision": "none",
+          "status": "ready",
+          "understanding": "Ask Gary for a key loan with a return promise.",
+          "assumption": "Use what we actually have.",
+          "reason": "A plausible attempt with consequences.",
+          "risk": "safe",
+          "effects": [
+            {
+              "kind": "say",
+              "target": "player",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "Gary, may I borrow your key and return it?"
+            },
+            {
+              "kind": "say",
+              "target": "gary",
+              "tag": "quiet",
+              "enabled": false,
+              "place": "table",
+              "materials": [],
+              "name": "",
+              "traits": [],
+              "text": "You may borrow my key if you promise to return it before leaving this room. Do you accept?"
+            }
+          ],
+          "agreements": []
+        }
+      }
+    ],
+    "echoReserveVersion": 1,
+    "campaignVersion": 1,
+    "discoveryVersion": 1,
+    "discoveryEntries": 0,
+    "repairSupportEntries": 0
+  },
+  "text": "Yes.",
+  "conversation": {
+    "selected": "gary",
+    "turns": []
+  },
+  "sequenceContinuation": false,
+  "requestId": "perf-small-2-synthetic"
+}

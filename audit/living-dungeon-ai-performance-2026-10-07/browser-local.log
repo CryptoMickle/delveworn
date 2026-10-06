@@ -1,0 +1,877 @@
+
+Running 30 tests using 1 worker
+
+(node:62866) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:108:5 › one compound request displays an ordered plan and sends each step with the newly changed room (5.0s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:158:5 › a failed first step keeps both remaining intentions paused and never tries to free or move Milo (1.8s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:173:5 › Gary giving terms pauses later steps even though his reply succeeds (1.4s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:188:5 › a compound plan that exceeds queue capacity preserves existing ideas and executes no first step (1.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:207:5 › a clarification holds the plan until the player answers and explicitly resumes it (8.1s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:242:5 › stopping a pending queued step rejects its late reply and pauses the remaining departure (2.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:258:5 › a new approach pauses the compound plan instead of automatically continuing its old rescue (2.4s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:272:5 › a compound reply arriving after cancellation cannot create ghost queue items or change the save (1.2s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-compound-queue.spec.ts:319:5 › one spoken compound utterance advances the same plan without more speech or clicks (8.4s)
+  ✘  10 [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:64:5 › rules replies execute waiting and sword stance exactly once and replay after reload (3.0s)
+(node:62965) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:91:5 › an AI compound plan continues with rules replies and each queued step receives the changed world (3.4s)
+(node:62981) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  12 [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:129:5 › a rules clarification for an already drawn sword costs no turn and creates no effects (2.6s)
+(node:63003) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  13 [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:145:5 › exact loose pickup uses the ordinary room animation and survives reload once (4.4s)
+(node:63013) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  14 [desktop-chromium] › tests/e2e/journey-social-correction.spec.ts:33:5 › captured admission stays visible through reload and reaches the next request without creating a loan (2.6s)
+(node:63046) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [desktop-chromium] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action (1.9s)
+(node:63053) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  16 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:108:5 › one compound request displays an ordered plan and sends each step with the newly changed room (14.8s)
+(node:63108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  17 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:158:5 › a failed first step keeps both remaining intentions paused and never tries to free or move Milo (14.9s)
+(node:63151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  18 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:173:5 › Gary giving terms pauses later steps even though his reply succeeds (11.2s)
+(node:63181) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  19 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:188:5 › a compound plan that exceeds queue capacity preserves existing ideas and executes no first step (11.5s)
+(node:63219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  20 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:207:5 › a clarification holds the plan until the player answers and explicitly resumes it (11.2s)
+(node:63276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  21 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:242:5 › stopping a pending queued step rejects its late reply and pauses the remaining departure (11.3s)
+(node:63297) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  22 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:258:5 › a new approach pauses the compound plan instead of automatically continuing its old rescue (18.0s)
+(node:63376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  23 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:272:5 › a compound reply arriving after cancellation cannot create ghost queue items or change the save (12.3s)
+(node:63464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  24 [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:319:5 › one spoken compound utterance advances the same plan without more speech or clicks (11.1s)
+(node:63527) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  25 [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:64:5 › rules replies execute waiting and sword stance exactly once and replay after reload (12.7s)
+(node:63551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  26 [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:91:5 › an AI compound plan continues with rules replies and each queued step receives the changed world (12.1s)
+(node:63596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  27 [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:129:5 › a rules clarification for an already drawn sword costs no turn and creates no effects (966ms)
+(node:63610) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  28 [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:145:5 › exact loose pickup uses the ordinary room animation and survives reload once (988ms)
+(node:63623) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  29 [small-iphone-webkit] › tests/e2e/journey-social-correction.spec.ts:33:5 › captured admission stays visible through reload and reaches the next request without creating a loan (11.8s)
+(node:63696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  30 [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action (45.2s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:64:5 › rules replies execute waiting and sword stance exactly once and replay after reload 
+
+    Error: No runtime or console errors
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    +   "Refused to execute script from 'http://127.0.0.1:3178/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    +   "Refused to execute script from 'http://127.0.0.1:3178/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    + ]
+
+      58 |   for (const key of protectedKeys) expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(`preserved:${key}`);
+      59 |   expect(state.unexpected, "No real model, speech or transcription request").toEqual([]);
+    > 60 |   expect(state.errors, "No runtime or console errors").toEqual([]);
+         |                                                        ^
+      61 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      62 | }
+      63 |
+        at verifyIsolation (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:60:56)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:88:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-rules--bebd9-nce-and-replay-after-reload-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-rules--bebd9-nce-and-replay-after-reload-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-rules--bebd9-nce-and-replay-after-reload-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-rules--bebd9-nce-and-replay-after-reload-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:91:5 › an AI compound plan continues with rules replies and each queued step receives the changed world 
+
+    Error: No runtime or console errors
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    +   "Refused to execute script from 'http://127.0.0.1:3178/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    + ]
+
+      58 |   for (const key of protectedKeys) expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(`preserved:${key}`);
+      59 |   expect(state.unexpected, "No real model, speech or transcription request").toEqual([]);
+    > 60 |   expect(state.errors, "No runtime or console errors").toEqual([]);
+         |                                                        ^
+      61 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      62 | }
+      63 |
+        at verifyIsolation (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:60:56)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:126:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-an-AI--5e082--receives-the-changed-world-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-an-AI--5e082--receives-the-changed-world-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-an-AI--5e082--receives-the-changed-world-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-an-AI--5e082--receives-the-changed-world-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:129:5 › a rules clarification for an already drawn sword costs no turn and creates no effects 
+
+    Error: No runtime or console errors
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    +   "Refused to execute script from 'http://127.0.0.1:3178/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    + ]
+
+      58 |   for (const key of protectedKeys) expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(`preserved:${key}`);
+      59 |   expect(state.unexpected, "No real model, speech or transcription request").toEqual([]);
+    > 60 |   expect(state.errors, "No runtime or console errors").toEqual([]);
+         |                                                        ^
+      61 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      62 | }
+      63 |
+        at verifyIsolation (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:60:56)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:142:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-a-rule-61a90-turn-and-creates-no-effects-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-a-rule-61a90-turn-and-creates-no-effects-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-a-rule-61a90-turn-and-creates-no-effects-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-a-rule-61a90-turn-and-creates-no-effects-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:145:5 › exact loose pickup uses the ordinary room animation and survives reload once 
+
+    Error: No runtime or console errors
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    +   "Refused to execute script from 'http://127.0.0.1:3178/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    +   "Refused to execute script from 'http://127.0.0.1:3178/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    + ]
+
+      58 |   for (const key of protectedKeys) expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(`preserved:${key}`);
+      59 |   expect(state.unexpected, "No real model, speech or transcription request").toEqual([]);
+    > 60 |   expect(state.errors, "No runtime or console errors").toEqual([]);
+         |                                                        ^
+      61 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      62 | }
+      63 |
+        at verifyIsolation (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:60:56)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:163:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-exact--a4eff-on-and-survives-reload-once-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-exact--a4eff-on-and-survives-reload-once-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-exact--a4eff-on-and-survives-reload-once-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-exact--a4eff-on-and-survives-reload-once-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [desktop-chromium] › tests/e2e/journey-social-correction.spec.ts:33:5 › captured admission stays visible through reload and reaches the next request without creating a loan 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+    @@ -55,10 +55,11 @@
+          },
+          "kevin": Object {
+            "state": "idle",
+          },
+        },
+    +   "repairSupportRules": 1,
+        "reports": Array [],
+        "room": 0,
+        "runId": "social-correction-70204a5e-fca1-47d5-904a-2c93b8274ae0",
+        "scenario": "journey-heart-v1",
+        "things": Array [
+
+      44 |   const body=route.request().postDataJSON(),world=restoreSave(body.save)!;
+      45 |   expect(body.text).toBe(record.request.text);
+    > 46 |   expect(world).toEqual(restoreSave(record.request.save));
+         |                 ^
+      47 |   if(requests===2){
+      48 |    const read=readJourney(body.save)!;
+      49 |    const context=groundedContext(read.world,read.memory,body.text);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-social-correction.spec.ts:46:17
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('Room playback')
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('Room playback') with timeout 10000ms
+      - waiting for getByLabel('Room playback')
+      - Test ended.
+
+
+       at journey-navigation.ts:27
+
+      25 |
+      26 | export async function actionStarted(page: Page) {
+    > 27 |   await expect(page.getByLabel("Room playback")).toBeVisible();
+         |                                                  ^
+      28 | }
+      29 | export async function finishAction(page: Page) {
+      30 |   await actionStarted(page);
+        at actionStarted (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-navigation.ts:27:50)
+        at finishAction (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-navigation.ts:30:9)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-social-correction.spec.ts:57:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-social-correction--7ff9c-est-without-creating-a-loan-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-social-correction--7ff9c-est-without-creating-a-loan-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-social-correction--7ff9c-est-without-creating-a-loan-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-social-correction--7ff9c-est-without-creating-a-loan-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:108:5 › one compound request displays an ordered plan and sends each step with the newly changed room 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:111:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-one-0a9f3-with-the-newly-changed-room-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-one-0a9f3-with-the-newly-changed-room-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-one-0a9f3-with-the-newly-changed-room-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-one-0a9f3-with-the-newly-changed-room-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:158:5 › a failed first step keeps both remaining intentions paused and never tries to free or move Milo 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:160:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-f-a694c--tries-to-free-or-move-Milo-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-f-a694c--tries-to-free-or-move-Milo-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-f-a694c--tries-to-free-or-move-Milo-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-f-a694c--tries-to-free-or-move-Milo-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:173:5 › Gary giving terms pauses later steps even though his reply succeeds 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:175:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-Gar-65d34-n-though-his-reply-succeeds-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-Gar-65d34-n-though-his-reply-succeeds-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-Gar-65d34-n-though-his-reply-succeeds-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-Gar-65d34-n-though-his-reply-succeeds-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:188:5 › a compound plan that exceeds queue capacity preserves existing ideas and executes no first step 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:190:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-7e86e--and-executes-no-first-step-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-7e86e--and-executes-no-first-step-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-7e86e--and-executes-no-first-step-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-7e86e--and-executes-no-first-step-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:207:5 › a clarification holds the plan until the player answers and explicitly resumes it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:210:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-d2af9-s-and-explicitly-resumes-it-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-d2af9-s-and-explicitly-resumes-it-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-d2af9-s-and-explicitly-resumes-it-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-d2af9-s-and-explicitly-resumes-it-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:242:5 › stopping a pending queued step rejects its late reply and pauses the remaining departure 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:244:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-sto-b5c53-ses-the-remaining-departure-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-sto-b5c53-ses-the-remaining-departure-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-sto-b5c53-ses-the-remaining-departure-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-sto-b5c53-ses-the-remaining-departure-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:258:5 › a new approach pauses the compound plan instead of automatically continuing its old rescue 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:260:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-n-2c450-y-continuing-its-old-rescue-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-n-2c450-y-continuing-its-old-rescue-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-n-2c450-y-continuing-its-old-rescue-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-n-2c450-y-continuing-its-old-rescue-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:272:5 › a compound reply arriving after cancellation cannot create ghost queue items or change the save 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:274:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-fd777-ue-items-or-change-the-save-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-fd777-ue-items-or-change-the-save-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-fd777-ue-items-or-change-the-save-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-a-c-fd777-ue-items-or-change-the-save-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:319:5 › one spoken compound utterance advances the same plan without more speech or clicks 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      66 | async function enter(page: Page) {
+      67 |   await page.goto('/living-dungeon/learn');
+    > 68 |   await expect(page.getByLabel('The room as it is now')).toBeVisible();
+         |                                                          ^
+      69 | }
+      70 | async function requestsFor(page: Page) {
+      71 |   const requests: RequestBody[] = [], pending: Route[] = [];
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:68:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-compound-queue.spec.ts:328:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-one-7858d-thout-more-speech-or-clicks-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-one-7858d-thout-more-speech-or-clicks-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-one-7858d-thout-more-speech-or-clicks-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-compound-queue-one-7858d-thout-more-speech-or-clicks-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:64:5 › rules replies execute waiting and sword stance exactly once and replay after reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      31 |     crypto.getRandomValues = ((array: Uint32Array) => { array.fill(0); return array; }) as typeof crypto.getRandomValues;
+      32 |   }, { save, key: CAMPAIGN_SAVE_KEY, keys: protectedKeys, intro: INTRODUCTION_KEY });
+    > 33 |   return { save, unexpected, errors };
+         |                                       ^
+      34 | }
+      35 | async function enter(page: Page) {
+      36 |   await page.goto("/living-dungeon"); await expect(scene(page)).toBeVisible();
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:33:65)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:68:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-rules--bebd9-nce-and-replay-after-reload-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-rules--bebd9-nce-and-replay-after-reload-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-rules--bebd9-nce-and-replay-after-reload-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-rules--bebd9-nce-and-replay-after-reload-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:91:5 › an AI compound plan continues with rules replies and each queued step receives the changed world 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      31 |     crypto.getRandomValues = ((array: Uint32Array) => { array.fill(0); return array; }) as typeof crypto.getRandomValues;
+      32 |   }, { save, key: CAMPAIGN_SAVE_KEY, keys: protectedKeys, intro: INTRODUCTION_KEY });
+    > 33 |   return { save, unexpected, errors };
+         |                                       ^
+      34 | }
+      35 | async function enter(page: Page) {
+      36 |   await page.goto("/living-dungeon"); await expect(scene(page)).toBeVisible();
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:33:65)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:97:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-an-AI--5e082--receives-the-changed-world-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-an-AI--5e082--receives-the-changed-world-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-an-AI--5e082--receives-the-changed-world-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-an-AI--5e082--receives-the-changed-world-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:129:5 › a rules clarification for an already drawn sword costs no turn and creates no effects 
+
+    Error: page.goto: Could not connect to the server.
+    Call log:
+      - navigating to "http://127.0.0.1:3178/living-dungeon", waiting until "load"
+
+
+      31 |     crypto.getRandomValues = ((array: Uint32Array) => { array.fill(0); return array; }) as typeof crypto.getRandomValues;
+      32 |   }, { save, key: CAMPAIGN_SAVE_KEY, keys: protectedKeys, intro: INTRODUCTION_KEY });
+    > 33 |   return { save, unexpected, errors };
+         |              ^
+      34 | }
+      35 | async function enter(page: Page) {
+      36 |   await page.goto("/living-dungeon"); await expect(scene(page)).toBeVisible();
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:33:14)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:132:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-a-rule-61a90-turn-and-creates-no-effects-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-a-rule-61a90-turn-and-creates-no-effects-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-a-rule-61a90-turn-and-creates-no-effects-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-a-rule-61a90-turn-and-creates-no-effects-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:145:5 › exact loose pickup uses the ordinary room animation and survives reload once 
+
+    Error: page.goto: Could not connect to the server.
+    Call log:
+      - navigating to "http://127.0.0.1:3178/living-dungeon", waiting until "load"
+
+
+      31 |     crypto.getRandomValues = ((array: Uint32Array) => { array.fill(0); return array; }) as typeof crypto.getRandomValues;
+      32 |   }, { save, key: CAMPAIGN_SAVE_KEY, keys: protectedKeys, intro: INTRODUCTION_KEY });
+    > 33 |   return { save, unexpected, errors };
+         |              ^
+      34 | }
+      35 | async function enter(page: Page) {
+      36 |   await page.goto("/living-dungeon"); await expect(scene(page)).toBeVisible();
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:33:14)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-fast-action.spec.ts:148:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-exact--a4eff-on-and-survives-reload-once-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-exact--a4eff-on-and-survives-reload-once-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-exact--a4eff-on-and-survives-reload-once-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-fast-action-exact--a4eff-on-and-survives-reload-once-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [small-iphone-webkit] › tests/e2e/journey-social-correction.spec.ts:33:5 › captured admission stays visible through reload and reaches the next request without creating a loan 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      54 |   await route.fulfill({json:{...record.reply,revision:world.turn,runId:world.runId,requestId:body.requestId}});
+      55 |  });
+    > 56 |  await page.goto('/living-dungeon/opening');await expect(scene(page)).toBeVisible();
+         |                                                                       ^
+      57 |  await compose(page,captured[0].request.text);await finishAction(page);
+      58 |  expect(captured[0].reply.proposal.garyDecision).toBe('counteroffer');
+      59 |  const firstRaw=(await saved(page))!;noDeal(JSON.parse(firstRaw));
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-social-correction.spec.ts:56:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-social-correction--7ff9c-est-without-creating-a-loan-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-social-correction--7ff9c-est-without-creating-a-loan-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-social-correction--7ff9c-est-without-creating-a-loan-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-social-correction--7ff9c-est-without-creating-a-loan-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Speak with Tilly', exact: true })
+
+
+      20 |   return()=>speechRequests;
+      21 | }
+    > 22 | async function send(page:Page){await page.goto('/living-dungeon/learn',{waitUntil:'networkidle'});await page.getByRole('button',{name:'Speak with Tilly',exact:true}).click();await bubble(page).getByRole('button',{name:'Start talking',exact:true}).click();await expect(bubble(page).getByText('Listening',{exact:true})).toBeVisible();await bubble(page).getByRole('button',{name:'Send to Tilly',exact:true}).click();}
+         |                                                                                                                                                                       ^
+      23 | for(const target of ['Things','Journal','Inspect Gary'])test(`a pending spoken action survives ${target} and executes exactly once`,async({page},info)=>{
+      24 |   const speech=await setup(page);let release!:()=>void;let requests=0;
+      25 |   await page.route('**/api/living-dungeon/journey',async route=>{requests++;const b=route.request().postDataJSON(),w=restoreSave(b.save)!;await new Promise<void>(r=>release=r);await route.fulfill({json:{source:'ai',proposal:bell,revision:w.turn,runId:w.runId,requestId:b.requestId}});});
+        at send (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-continuity.spec.ts:22:167)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-continuity.spec.ts:38:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-voice-continuity-f-2a4b1--does-not-repeat-the-action-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-voice-continuity-f-2a4b1--does-not-repeat-the-action-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-voice-continuity-f-2a4b1--does-not-repeat-the-action-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-ai-performance-2026-10-07/browser-local/journey-voice-continuity-f-2a4b1--does-not-repeat-the-action-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20 failed
+    [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:64:5 › rules replies execute waiting and sword stance exactly once and replay after reload 
+    [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:91:5 › an AI compound plan continues with rules replies and each queued step receives the changed world 
+    [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:129:5 › a rules clarification for an already drawn sword costs no turn and creates no effects 
+    [desktop-chromium] › tests/e2e/journey-fast-action.spec.ts:145:5 › exact loose pickup uses the ordinary room animation and survives reload once 
+    [desktop-chromium] › tests/e2e/journey-social-correction.spec.ts:33:5 › captured admission stays visible through reload and reaches the next request without creating a loan 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:108:5 › one compound request displays an ordered plan and sends each step with the newly changed room 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:158:5 › a failed first step keeps both remaining intentions paused and never tries to free or move Milo 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:173:5 › Gary giving terms pauses later steps even though his reply succeeds 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:188:5 › a compound plan that exceeds queue capacity preserves existing ideas and executes no first step 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:207:5 › a clarification holds the plan until the player answers and explicitly resumes it 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:242:5 › stopping a pending queued step rejects its late reply and pauses the remaining departure 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:258:5 › a new approach pauses the compound plan instead of automatically continuing its old rescue 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:272:5 › a compound reply arriving after cancellation cannot create ghost queue items or change the save 
+    [small-iphone-webkit] › tests/e2e/journey-compound-queue.spec.ts:319:5 › one spoken compound utterance advances the same plan without more speech or clicks 
+    [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:64:5 › rules replies execute waiting and sword stance exactly once and replay after reload 
+    [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:91:5 › an AI compound plan continues with rules replies and each queued step receives the changed world 
+    [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:129:5 › a rules clarification for an already drawn sword costs no turn and creates no effects 
+    [small-iphone-webkit] › tests/e2e/journey-fast-action.spec.ts:145:5 › exact loose pickup uses the ordinary room animation and survives reload once 
+    [small-iphone-webkit] › tests/e2e/journey-social-correction.spec.ts:33:5 › captured admission stays visible through reload and reaches the next request without creating a loan 
+    [small-iphone-webkit] › tests/e2e/journey-voice-continuity.spec.ts:35:5 › failed automatic readback is visible with the portrait closed and retry does not repeat the action 
+  10 passed (4.9m)

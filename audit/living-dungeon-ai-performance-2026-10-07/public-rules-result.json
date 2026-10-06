@@ -1,0 +1,54 @@
+{
+  "status": 200,
+  "totalMs": 1016,
+  "headers": {
+    "content-type": "application/json",
+    "server-timing": "journey;dur=389, replay;dur=1, authorization;dur=68, rules;dur=310",
+    "x-journey-provider-attempts": "0"
+  },
+  "reply": {
+    "revision": 0,
+    "runId": "perf-public-rules-synthetic",
+    "requestId": "perf-public-rules-synthetic",
+    "source": "rules",
+    "proposal": {
+      "status": "ready",
+      "garyDecision": "none",
+      "risk": "safe",
+      "agreements": [],
+      "understanding": "Pick up Brass bell.",
+      "assumption": "",
+      "reason": "",
+      "effects": [
+        {
+          "kind": "move",
+          "target": "bell",
+          "place": "player",
+          "tag": "quiet",
+          "enabled": false,
+          "materials": [],
+          "name": "",
+          "traits": [],
+          "text": ""
+        }
+      ]
+    },
+    "firstAction": "Pick up the brass bell.",
+    "queuedActions": [],
+    "message": ""
+  },
+  "engineValidation": {
+    "ok": true,
+    "reason": "",
+    "changes": [
+      "Brass bell → your satchel."
+    ],
+    "failureChanges": [
+      "Brass bell → your satchel."
+    ],
+    "chance": 100
+  },
+  "saveUnchanged": true,
+  "saveHash": "5f08b50901de1a98e01935cbf5495d05dd9e540757d97a1aeb3829f2acabb541",
+  "proposalExecuted": false
+}

@@ -1,0 +1,64 @@
+{
+  "variant": "small",
+  "name": "creative",
+  "status": 200,
+  "totalMs": 4863,
+  "commandWallMs": 8170,
+  "headers": {
+    "content-type": "application/json",
+    "server-timing": "journey;dur=4291, replay;dur=4, authorization;dur=91, rules;dur=1, context;dur=166, provider_started;dur=0, provider_1;dur=2483",
+    "x-journey-cached-input-tokens": "0",
+    "x-journey-input-tokens": "26210",
+    "x-journey-output-tokens": "174",
+    "x-journey-provider-attempts": "1",
+    "x-journey-total-tokens": "26384"
+  },
+  "reply": {
+    "revision": 0,
+    "runId": "perf-small-0-synthetic",
+    "requestId": "perf-small-0-synthetic",
+    "source": "ai",
+    "proposal": {
+      "garyDecision": "none",
+      "status": "ready",
+      "understanding": "You wrap the old cloak around the brass bell to muffle it, leaving the bell intact.",
+      "assumption": "",
+      "reason": "",
+      "risk": "safe",
+      "agreements": [],
+      "effects": [
+        {
+          "target": "bell",
+          "tag": "quiet",
+          "enabled": false,
+          "place": "table",
+          "materials": [
+            "cloth"
+          ],
+          "name": "",
+          "traits": [],
+          "text": "",
+          "kind": "muffle"
+        }
+      ]
+    },
+    "queuedActions": [],
+    "message": ""
+  },
+  "engineValidation": {
+    "ok": true,
+    "reason": "",
+    "changes": [
+      "You collect Old cloak to use in this attempt.",
+      "Old cloak muffles Brass bell. It can be moved quietly but will not create a ringing distraction."
+    ],
+    "failureChanges": [
+      "You collect Old cloak to use in this attempt.",
+      "Old cloak muffles Brass bell. It can be moved quietly but will not create a ringing distraction."
+    ],
+    "chance": 100
+  },
+  "saveUnchanged": true,
+  "saveHash": "c4c41b024fe19ae7d20b4f37caa1584debf956a59de6898d5f33eac7619556fa",
+  "meaning": "One isolated descriptive probe, not p95. CLI totalMs is HTTP transport only. Proposal not executed. Semantic acceptance requires separate review."
+}

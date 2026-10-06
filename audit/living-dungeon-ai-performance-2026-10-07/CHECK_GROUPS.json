@@ -1,0 +1,45 @@
+{
+  "relevantFinalRoot": {
+    "passed": 166,
+    "total": 166,
+    "log": "unit-release.log"
+  },
+  "lastInstructionRefinement": {
+    "passed": 34,
+    "total": 34,
+    "log": "compound-global-restriction.log",
+    "overlapsRoot": true,
+    "newContractTests": 1
+  },
+  "migratedInitialBroad": {
+    "passed": 593,
+    "total": 596,
+    "log": "unit-migrated-first.log",
+    "fullRerun": false
+  },
+  "migratedCorrectedTargeted": {
+    "passed": 39,
+    "total": 39,
+    "log": "unit-migrated-targeted-final.log",
+    "overlapsBroad": true
+  },
+  "frozenHeadOpeningFailure": {
+    "log": "unit-opening-frozen-head.log",
+    "productionEngineChanged": false
+  },
+  "localBrowser": {
+    "passed": 30,
+    "total": 30,
+    "log": "browser-local-final.log",
+    "realAiOrMedia": false
+  },
+  "publicBrowser": {
+    "passed": 30,
+    "total": 30,
+    "log": "browser-public.log",
+    "sameCasesAsLocal": true,
+    "realAiOrMedia": false
+  },
+  "physicalOrHumanChecks": "iPhone, microphone, audible Marin, VoiceOver, TV and first-time human-player observation unperformed",
+  "counting": "Overlapping groups are not summed into a unique total."
+}
