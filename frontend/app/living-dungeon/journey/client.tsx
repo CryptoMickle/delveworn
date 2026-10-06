@@ -71,6 +71,7 @@ import { useSavedJourneys } from "./use-saved-journeys";
 import { hasEarlierSavedGames } from "./saved-journeys";
 import {ActionQueue,useActionQueue} from "./action-queue";
 import { type RoomTurn } from "./room-events";
+import { narratedPickupBatch } from "./pickup-narration";
 import { stageRoomTurn } from "./interaction-staging";
 
 import { prepareSave, MAX_JOURNAL_EVENTS, JOURNAL_FULL } from "./save-commit";
@@ -162,6 +163,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     return () => clearInterval(timer);
   }, [failedIdea]);
   const [moment, setMoment] = useState<RoomTurn | null>(null);
+  const [narrationHold, setNarrationHold] = useState<string | null>(null);
   const showRoomResult=useEffectEvent(()=>{if(!queue.hasDraft())document.getElementById("journey-room")?.scrollIntoView({behavior:"instant",block:"start"});});
   useEffect(() => {
     if (!moment) return;
@@ -335,9 +337,17 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       setMoment({...staged,id:stagedId});
       if(!queue.hasDraft())setActivePanel(null); setVoiceOpen(false);
       voice.stop();
-      // Stream the resolved reply while the room shows it, rather than waiting
-      // for every movement and dialogue beat before requesting the audio.
-      if (voiceMode.current) { voice.unlock(); const caption = spokenOutcome(lines,outcome.world); setSpokenCaption(caption); setSpokenPhase("outcome"); void voice.say(caption); }
+      // Request the real receipt immediately. For a pure collection batch,
+      // align the first frame with scheduled audio, not the network request.
+      if (voiceMode.current) {
+        voice.unlock(); const caption = spokenOutcome(lines,outcome.world);
+        setSpokenCaption(caption); setSpokenPhase("outcome");
+        if (outcome.success && now.room === outcome.world.room && !outcome.world.won && !journeyLost(outcome.world) && narratedPickupBatch(staged)) {
+          setNarrationHold(stagedId);
+          const release = () => setNarrationHold(held => held === stagedId ? null : held);
+          void voice.say(caption, { onPlaybackStarted: release, onSettled: release, startupTimeoutMs: 10_000 });
+        } else void voice.say(caption);
+      }
       setReview(null); setWords(""); setMessage(""); setConversation(emptyConversation());
       return true;
     } catch (error) { const note = error instanceof Error ? error.message : "That attempt is no longer possible."; queue.pause("The attempt could not finish. Check the room before resuming."); if (memoryOnly) setMemoryNotice(note); else { setMessage(note); setReview(null); } return false; }
@@ -738,7 +748,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const roomThings = <div className={styles.thingList}>{available.map(t=><button key={t.id} onClick={()=>selectThing(t.id)}><b>{characterName(t)}</b><small>{sceneLocation(world,t)}{itemCondition(world,t)&&` · ${itemCondition(world,t)}`}</small></button>)}</div>;
   const queueStatus = queue.state.items.length>0?<aside className={styles.queueStatus} aria-label="Queue status"><span>{queue.state.items.length} {queue.state.items.length===1?'idea':'ideas'} waiting · {queue.state.paused?`Paused: ${queue.state.paused}`:queueBlocked?`Paused: ${queueBlocked}`:busy?'Waiting for Tilly’s reply':playbackPending||voice.active?'Waiting for the previous result to finish':'Ready to send'}</span><ol>{queue.state.items.map(item=><li key={item.id}>{item.text}</li>)}</ol><button onClick={()=>{setQueueExpanded(true);setActivePanel('rook');if(!mobile&&!immersive)panel.current?.scrollIntoView({block:'start'});}}>View queue</button><button disabled={!!queueBlocked||!!queue.state.editing} onClick={()=>queue.state.paused?queue.resume():queue.pause()}>{queue.state.paused?'Resume queue':'Pause queue'}</button><button onClick={queue.clear}>Clear queue</button></aside>:null;
   if (immersive) return <main className={styles.page} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}><RoomMode queueStatus={queueStatus} soundControls={<SoundControls sound={sound} />}
-    camera={camera} onCamera={setCamera} scene={<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
+    camera={camera} onCamera={setCamera} scene={<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} narrationHold={narrationHold} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
     panel={activePanel} panelContent={activePanel==='rook'?attempt:activePanel==='inspect'?inspection:activePanel==='things'?roomThings:activePanel==='journal'?journal:activePanel==='travel'?travel:menu}
     onRetry={handsFree.canRetry ? ()=>{voiceMode.current=true;void handsFree.retry();} : failedIdea ? ()=>retryIdea(true) : undefined} retryIn={handsFree.canRetry?handsFree.retryIn:ideaRetryIn}
     onPanel={navigate} onLeave={()=>{closeVoice();setRoomMode(false);}} onVoice={startHandsFree} onStopVoice={closeVoice} onInterrupt={stopCurrentAction}
@@ -767,7 +777,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     {opening && openingStatus(world).length > 0 && <section className={styles.openingWarning} aria-label="What may happen next" role="status">{openingStatus(world).map(line=><p key={line}>{line}</p>)}</section>}
     {campaign && resumingOpening && replay && <CampaignResume world={world} memory={replay.memory} onJournal={()=>{setFullHistoryRequest(n=>n+1);if(mobile)navigate("journal");}} />}{opening && !campaign && resumingOpening && replay && <OpeningResume world={world} memory={replay.memory} onJournal={()=>{setFullHistoryRequest(n=>n+1);if(mobile)navigate("journal");}} />}
     <div className={styles.layout}>
-      <section className={styles.world} aria-label="Room and belongings">{introView}<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
+      <section className={styles.world} aria-label="Room and belongings">{introView}<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} narrationHold={narrationHold} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
         {result.length > 0 && !mobile && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{outcomeReceipt}</p><button onClick={voiceDetails}>Full details</button></div>}
         {queueStatus}
         {!mobile && <>{health}{inspection}{belongings}</>}

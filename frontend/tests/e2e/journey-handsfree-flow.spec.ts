@@ -1,29 +1,59 @@
+import { writeFile } from "node:fs/promises";
 import { test, expect, type Page, type Route } from "@playwright/test";
-import { GUIDE_SAVE_KEY, SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, newLivingSave, restoreSave, travelProposal, type Proposal } from "../../app/living-dungeon/journey/engine";
+import { GUIDE_SAVE_KEY, SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, newLivingSave, restoreSave, resolve, travelProposal, type Proposal } from "../../app/living-dungeon/journey/engine";
+import { companyProposal } from "../../app/living-dungeon/journey/milo-company";
+import { stageRoomTurn } from "../../app/living-dungeon/journey/interaction-staging";
+import { beatDuration } from "../../app/living-dungeon/journey/room-events";
+import { EXPEDITION_SAVE_KEY, OPENING_SAVE_KEY, CAMPAIGN_SAVE_KEY } from "../../app/living-dungeon/journey/save-keys";
 import { SIDE_SAVE_KEY } from "../../app/living-dungeon/journey/side-trip";
 import { INTRODUCTION_KEY } from "../../app/living-dungeon/journey/introduction";
 import { append } from "../fixtures/journey-memory";
 import { effect, proposal, loan, rescue } from "../fixtures/journey";
 
-type VoiceHarness = { emit(ms: number, volume?: number): void; microphoneStarts: number; microphoneStops: number; audioStarts: number; audioStops: number; effectStarts: number; injectEffectPCM: boolean; injectedEffectPCM: boolean; speechRequests: number; clicks: number; captureRate: number };
+type PickupSound = { scheduledMs: number; startedMs?: number; audioState: string; roomActive?: boolean; completedPickupsAtStart?: number; stopped: boolean; ended: boolean };
+type PickupProbe = { started: number; commits: number; plannerRequests: number; sounds: PickupSound[]; frames: { kind: string; text: string; ms: number }[]; completedPickups: { target: string; ms: number }[]; finishMs?: number; texts: string[] };
+type VoiceHarness = { microphoneEnabled: boolean; pickup?: PickupProbe; emit(ms: number, volume?: number): void; microphoneStarts: number; microphoneStops: number; audioStarts: number; audioStops: number; effectStarts: number; injectEffectPCM: boolean; injectedEffectPCM: boolean; speechRequests: number; clicks: number; captureRate: number };
 const saved = (page: Page) => page.evaluate(key => localStorage.getItem(key), GUIDE_SAVE_KEY);
 const world = async (page: Page) => restoreSave(JSON.parse((await saved(page))!))!;
-const metrics = (page: Page) => page.evaluate(() => { const v = (window as unknown as { handsFreeTest: VoiceHarness }).handsFreeTest; return { microphoneStarts: v.microphoneStarts, microphoneStops: v.microphoneStops, audioStarts: v.audioStarts, audioStops: v.audioStops, effectStarts: v.effectStarts, injectedEffectPCM: v.injectedEffectPCM, speechRequests: v.speechRequests, clicks: v.clicks }; });
+const metrics = (page: Page) => page.evaluate(() => { const v = (window as unknown as { handsFreeTest: VoiceHarness }).handsFreeTest; return { microphoneStarts: v.microphoneStarts, microphoneStops: v.microphoneStops, microphoneEnabled: v.microphoneEnabled, audioStarts: v.audioStarts, audioStops: v.audioStops, effectStarts: v.effectStarts, injectedEffectPCM: v.injectedEffectPCM, speechRequests: v.speechRequests, clicks: v.clicks }; });
 const emit = (page: Page, ms: number, volume = 0) => page.evaluate(({ms, volume}) => (window as unknown as { handsFreeTest: VoiceHarness }).handsFreeTest.emit(ms, volume), { ms, volume });
 const listening = (page: Page) => expect(page.getByRole('button', {name:'End voice mode',exact:true})).toHaveAttribute('data-voice-state', 'Listening');
 
-async function install(page: Page) {
+async function install(page: Page, options: { delayMs?: number; followMilo?: boolean; probePickups?: boolean; extraPreservedKeys?: string[] } = {}) {
   const initial = newLivingSave(); append(initial, loan); append(initial, rescue);
-  await page.addInitScript(({raw, practiceKey, preserve, introKey}) => {
+  if (options.followMilo) append(initial, companyProposal('follow'));
+  await page.addInitScript(({raw, practiceKey, preserve, introKey, delayMs, probePickups}) => {
     localStorage.setItem(practiceKey, raw);
     for (const key of preserve) localStorage.setItem(key, `preserved:${key}`);
     localStorage.setItem(introKey, 'seen'); localStorage.setItem('delveworn-room-view-v1', 'room');
     crypto.getRandomValues = ((array: Uint32Array) => { array.fill(0); return array; }) as typeof crypto.getRandomValues;
-    const state: VoiceHarness = { emit() {}, microphoneStarts: 0, microphoneStops: 0, audioStarts: 0, audioStops: 0, effectStarts: 0, injectEffectPCM: false, injectedEffectPCM: false, speechRequests: 0, clicks: 0, captureRate: 48000 };
+    const state: VoiceHarness = { microphoneEnabled: false, emit() {}, microphoneStarts: 0, microphoneStops: 0, audioStarts: 0, audioStops: 0, effectStarts: 0, injectEffectPCM: false, injectedEffectPCM: false, speechRequests: 0, clicks: 0, captureRate: 48000 };
     Object.assign(window, { handsFreeTest: state }); document.addEventListener('click', () => state.clicks++);
     let input: ((event: {data: Float32Array}) => void) | null = null;
-    const track = { stop() { state.microphoneStops++; }, addEventListener() {}, getSettings() { return { echoCancellation: true }; } };
-    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: async () => { state.microphoneStarts++; return { getTracks: () => [track], getAudioTracks: () => [track] }; } } });
+    const probe: PickupProbe | undefined = probePickups ? { started: 0, commits: 0, plannerRequests: 0, sounds: [], frames: [], completedPickups: [], texts: [] } : undefined;
+    if (probe) {
+      state.pickup = probe;
+      const setItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key, value) { setItem.call(this, key, value); if (key === practiceKey && probe.started) probe.commits++; };
+      let lastFrame = '', lastPickup = '';
+      const observe = () => {
+        if (!probe.started) return;
+        const action = document.querySelector('[data-room-event]');
+        const identity = action ? `${action.getAttribute('data-room-event')}:${action.textContent}` : '';
+        if (identity === lastFrame) return;
+        const ms = performance.now() - probe.started;
+        if (lastPickup) probe.completedPickups.push({ target: lastPickup, ms });
+        lastFrame = identity; lastPickup = '';
+        if (action) {
+          const kind = action.getAttribute('data-room-event')!;
+          probe.frames.push({ kind, text: action.textContent ?? '', ms });
+          if (kind === 'transfer') lastPickup = action.querySelector('[data-interaction-source="player"][data-interaction-motion="handover"]')?.getAttribute('data-interaction-target') ?? '';
+        } else if (probe.frames.length && document.querySelector('[aria-label="Room playback"]')) probe.finishMs = ms;
+      };
+      new MutationObserver(observe).observe(document, { subtree: true, childList: true, attributes: true });
+    }
+    const track = { get enabled() { return state.microphoneEnabled; }, set enabled(value: boolean) { state.microphoneEnabled = value; }, stop() { state.microphoneStops++; state.microphoneEnabled = false; }, addEventListener() {}, getSettings() { return { echoCancellation: true }; } };
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: async () => { state.microphoneStarts++; state.microphoneEnabled = true; return { getTracks: () => [track], getAudioTracks: () => [track] }; } } });
     Object.defineProperty(AudioContext.prototype, 'audioWorklet', { configurable: true, get() { return { addModule: async () => {} }; } });
     AudioContext.prototype.createMediaStreamSource = (() => ({ connect() {}, disconnect() {} })) as unknown as typeof AudioContext.prototype.createMediaStreamSource;
     class Worklet {
@@ -38,7 +68,22 @@ async function install(page: Page) {
     };
     setInterval(() => state.emit(100), 100); // Realistic live silent frames keep the device watchdog meaningful.
     const nativeStart = AudioBufferSourceNode.prototype.start, nativeStop = AudioBufferSourceNode.prototype.stop;
+    const voiceContexts = new WeakSet<BaseAudioContext>(), soundRecords = new WeakMap<AudioBufferSourceNode, PickupSound>();
     AudioBufferSourceNode.prototype.start = function(...args) {
+      const buffer = this.buffer;
+      // Tilly's silent one-sample 24kHz unlock tags her context; ambient and
+      // action sound buffers are never counted as speech onset.
+      if (buffer?.length === 1 && buffer.numberOfChannels === 1 && buffer.sampleRate === 24000) voiceContexts.add(this.context);
+      if (probe?.started && voiceContexts.has(this.context) && buffer && buffer.length > 1) {
+        const first = buffer.getChannelData(0).findIndex(value => Math.abs(value) > .005);
+        if (first >= 0) {
+          const waitMs = Math.max(0, ((args[0] ?? this.context.currentTime) - this.context.currentTime) * 1000) + first / buffer.sampleRate / this.playbackRate.value * 1000;
+          const sound: PickupSound = { scheduledMs: performance.now() - probe.started + waitMs, audioState: this.context.state, stopped: false, ended: false };
+          probe.sounds.push(sound); soundRecords.set(this, sound);
+          setTimeout(() => { if (!sound.stopped) { sound.startedMs = performance.now() - probe.started; sound.roomActive = !!document.querySelector('[data-room-event]'); sound.completedPickupsAtStart = probe.completedPickups.length; } }, waitMs);
+          this.addEventListener('ended', () => { sound.ended = true; }, { once: true });
+        }
+      }
       if ((this.buffer?.length ?? 0) > 1) state.audioStarts++;
       const effect = !this.loop && !!this.buffer && this.buffer.length > 1 && this.buffer.duration < 2;
       const result = nativeStart.apply(this,args);
@@ -53,16 +98,23 @@ async function install(page: Page) {
       }
       return result;
     };
-    AudioBufferSourceNode.prototype.stop = function(...args) { state.audioStops++; return nativeStop.apply(this,args); };
+    AudioBufferSourceNode.prototype.stop = function(...args) { const sound = soundRecords.get(this); if (sound) sound.stopped = true; state.audioStops++; return nativeStop.apply(this,args); };
     const originalFetch = window.fetch.bind(window);
     window.fetch = async (url, init) => {
+      if (String(url) === '/api/living-dungeon/journey' && probe) { probe.started ||= performance.now(); probe.plannerRequests++; }
       if (String(url) !== '/api/living-dungeon/speak') return originalFetch(url, init);
       state.speechRequests++;
+      probe?.texts.push(JSON.parse(String(init?.body)).text);
+      if (delayMs) await new Promise<void>((done, reject) => {
+        const timer = setTimeout(done, delayMs);
+        init?.signal?.addEventListener('abort', () => { clearTimeout(timer); reject(new DOMException('aborted', 'AbortError')); }, { once: true });
+      });
+      if (delayMs && init?.signal?.aborted) throw new DOMException('aborted', 'AbortError');
       const pcm = new Uint8Array(24000 * 2 * 6), view = new DataView(pcm.buffer);
       for (let i = 0; i < pcm.length / 2; i++) view.setInt16(i * 2, Math.sin(i / 20) * 800, true);
       return new Response(pcm, { headers: { 'content-type': 'audio/pcm' } });
     };
-  }, { raw: JSON.stringify(initial), practiceKey: GUIDE_SAVE_KEY, preserve: [SAVE_KEY, SIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY], introKey: INTRODUCTION_KEY });
+  }, { raw: JSON.stringify(initial), practiceKey: GUIDE_SAVE_KEY, preserve: [SAVE_KEY, SIDE_SAVE_KEY, DEEPER_SAVE_KEY, HEART_SAVE_KEY, ...(options.extraPreservedKeys ?? [])], introKey: INTRODUCTION_KEY, delayMs: options.delayMs ?? 0, probePickups: options.probePickups ?? false });
   await page.route('**/api/living-dungeon/speak', route => route.abort('blockedbyclient')); // Never permit an accidental paid fallback.
   await page.goto('/living-dungeon/learn');
   await expect(page.locator('[data-room-mode="immersive"]')).toBeVisible();
@@ -118,6 +170,51 @@ test('twenty synthetic utterances across two rooms need no further clicks and pr
   expect(input.sent).toHaveLength(20); expect(requests).toHaveLength(3);
   expect((await metrics(page)).clicks).toBe(1); expect((await metrics(page)).microphoneStarts).toBe(1); expect((await metrics(page)).microphoneStops).toBe(1);
   await preserved(page);
+});
+
+test('continuous voice play overlaps two pickups with 5000ms PCM preparation and keeps the same microphone', async ({page}, info) => {
+  test.setTimeout(45_000);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const input = speechInput(page), requests: string[] = [], targets = ['water-jug', 'bell'];
+  const take = proposal(targets.map(target => effect({kind:'move',target,place:'player'})), { understanding:'Take the water jug and brass bell.' });
+  await page.route('**/api/living-dungeon/journey', async route => { requests.push(route.request().postDataJSON().text); await reply(route, take); });
+  const extraKeys = [EXPEDITION_SAVE_KEY, OPENING_SAVE_KEY, CAMPAIGN_SAVE_KEY];
+  const initial = await install(page, {delayMs:5000, followMilo:true, probePickups:true, extraPreservedKeys:extraKeys});
+  const before = restoreSave(initial)!, outcome = resolve(before, take, 0), staged = stageRoomTurn(before, take, outcome);
+  expect(outcome.success).toBe(true); expect(before.company?.status).toBe('following');
+  expect(staged.beats.some(beat => beat.kind === 'approach' && beat.target === 'milo')).toBe(true);
+  expect(staged.beats.reduce((ms, beat) => ms + beatDuration(beat), 0), 'both unheld pickups finish before delayed PCM arrives').toBeLessThan(5000);
+  const expected = {...initial, entries:[...initial.entries, {proposal:take, roll:0, scene:staged.positions!}]};
+  const probe = () => page.evaluate(() => (window as unknown as {handsFreeTest:VoiceHarness}).handsFreeTest.pickup!);
+  await input.say('Take the water jug and brass bell');
+  await expect.poll(async () => (await probe()).commits).toBe(1);
+  await expect(page.getByLabel('Room playback')).toContainText('Preparing Tilly’s voice…');
+  expect((await metrics(page)).microphoneEnabled).toBe(true);
+  await expect.poll(async () => (await probe()).sounds.some(sound => sound.startedMs !== undefined), {timeout:12_000}).toBe(true);
+  await expect.poll(async () => (await probe()).finishMs !== undefined, {timeout:12_000}).toBe(true);
+  await listening(page);
+  const measured = await probe(), sound = measured.sounds[0];
+  await writeFile(info.outputPath('continuous-voice-pickup-clock.json'), JSON.stringify({measurement:'Synthetic microphone and mocked planner/PCM, native scheduled non-silent speech; no physical or acoustic test.', project:info.project.name, ...measured}, null, 2));
+  await page.screenshot({path:info.outputPath('continuous-voice-pickup-finished.png')});
+  expect(measured.sounds).toHaveLength(1); expect(sound.audioState).toBe('running'); expect(sound.ended).toBe(true);
+  expect(sound.completedPickupsAtStart).toBeLessThan(2); expect(sound.roomActive).toBe(true);
+  expect(measured.completedPickups.map(pickup => pickup.target)).toEqual(targets);
+  expect(sound.startedMs!).toBeLessThan(measured.completedPickups[1].ms);
+  expect(measured.texts).toEqual(['Water jug is now in your satchel. Brass bell is now in your satchel.']);
+  expect(measured.plannerRequests).toBe(1); expect(measured.commits).toBe(1);
+  expect((await metrics(page)).speechRequests).toBe(1);
+  expect(JSON.parse((await saved(page))!)).toEqual(expected);
+  expect(await world(page)).toEqual(restoreSave(expected));
+  for (const target of targets) expect((await world(page)).things.find(thing=>thing.id===target)?.place).toBe('player');
+  expect((await world(page)).things.find(thing=>thing.id==='key')?.place).toBe('gary');
+  await input.say('Back to the room'); await listening(page);
+  expect(input.sent).toEqual(['Take the water jug and brass bell','Back to the room']);
+  expect(requests).toEqual(['Take the water jug and brass bell']);
+  expect((await metrics(page)).clicks).toBe(1); expect((await metrics(page)).microphoneStarts).toBe(1); expect((await metrics(page)).microphoneStops).toBe(0); expect((await metrics(page)).microphoneEnabled).toBe(true);
+  expect((await metrics(page)).speechRequests).toBe(1); expect((await probe()).commits).toBe(1); expect(JSON.parse((await saved(page))!)).toEqual(expected);
+  await preserved(page);
+  for (const key of extraKeys) expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(`preserved:${key}`);
+  await input.say('End voice mode');
 });
 
 test('a real action cue holds synthetic mic input before React updates, then the same mic accepts fresh speech', async ({page}) => {

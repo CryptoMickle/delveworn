@@ -8,24 +8,28 @@ import { InteractionArt } from "./interaction-art";
 import { useAnimationPhase } from "./use-animation-phase";
 import styles from "./journey.module.css";
 
-export function useRoomPlayback(moment: RoomTurn | null) {
+export function useRoomPlayback(moment: RoomTurn | null, holdStart = false) {
   const [speed,setSpeed]=useState(1);
   const [playback, setPlayback] = useState({ id: "", index: 0, paused: false, replay: 0 });
   const same = playback.id === moment?.id;
   const index = same ? playback.index : 0, paused = same && playback.paused, replay = same ? playback.replay : 0;
   const beat = moment?.beats[index] ?? null;
+  // Only this turn's initial presentation waits. Next/Done and Replay bypass
+  // the latch; releasing it never changes the player's explicit Pause.
+  const waiting = holdStart && index === 0 && replay === 0;
+  const held = paused || waiting;
   const key = `${moment?.id}:${index}:${replay}`;
   const clock = useRef({ key: "", elapsed: 0 });
   const update = (next: number, pause = paused) => { if (moment) setPlayback({ id: moment.id, index: next, paused: pause, replay }); };
   useEffect(() => {
     if (clock.current.key !== key) clock.current = { key, elapsed: 0 };
-    if (!moment || !beat || paused) return;
+    if (!moment || !beat || held) return;
     const duration = beat.route && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : beatDuration(beat);
     const started = performance.now();
     const timer = setTimeout(() => setPlayback({ id: moment.id, index: index + 1, paused: false, replay }), Math.max(0, duration-clock.current.elapsed)/speed);
     return () => { clearTimeout(timer); clock.current.elapsed += (performance.now()-started)*speed; };
-  }, [moment, beat, index, paused, replay, speed, key]);
-  return { beat, index, paused, speed, setSpeed, key, preparing: !!moment && preparationGroup(moment.beats, index), next: () => update(index + 1),
+  }, [moment, beat, index, held, replay, speed, key]);
+  return { beat, index, paused: held, manuallyPaused: paused, waiting, speed, setSpeed, key, preparing: !!moment && preparationGroup(moment.beats, index), next: () => update(index + 1),
     skip: () => update(moment?.beats.length ?? 0), pause: () => update(index, !paused),
     replay: () => { if (moment) setPlayback({ id: moment.id, index: 0, paused: false, replay: replay + 1 }); } };
 }
@@ -51,7 +55,7 @@ export function RoomMoment({ beat, world, speed = 1, paused = false, preparing =
 }
 export function RoomMomentControls({ moment, playback }: { moment: RoomTurn; playback: ReturnType<typeof useRoomPlayback> }) {
   return <div className={styles.momentControls} aria-label="Room playback" data-interrupted={!playback.beat && !!moment.interruption || undefined}>
-    <span role={!playback.beat ? "status" : undefined}>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${characterName({id:playback.beat.target,name:playback.beat.name})} speaks` : playback.beat.text}` : moment.interruption ? <><strong>Turn {moment.turn} · Plan stopped</strong>{moment.interruption}</> : `Turn ${moment.turn} · Finished`}</span>
-    <div><button aria-label="Playback speed" onClick={()=>playback.setSpeed(playback.speed===1?2:1)}>{playback.speed}×</button>{playback.beat ? <><button onClick={playback.pause}>{playback.paused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
+    <span role={!playback.beat ? "status" : undefined}>{playback.beat ? `${playback.index + 1}/${moment.beats.length} · ${playback.waiting ? "Preparing Tilly’s voice… · " : ""}${playback.beat.kind === "speech" ? playback.beat.name === "You" ? "You speak" : `${characterName({id:playback.beat.target,name:playback.beat.name})} speaks` : playback.beat.text}` : moment.interruption ? <><strong>Turn {moment.turn} · Plan stopped</strong>{moment.interruption}</> : `Turn ${moment.turn} · Finished`}</span>
+    <div><button aria-label="Playback speed" onClick={()=>playback.setSpeed(playback.speed===1?2:1)}>{playback.speed}×</button>{playback.beat ? <><button onClick={playback.pause}>{playback.manuallyPaused ? "Play" : "Pause"}</button><button onClick={playback.next}>Next</button><button onClick={playback.skip}>Done</button></> : <button onClick={playback.replay}>Replay room action</button>}</div>
   </div>;
 }
