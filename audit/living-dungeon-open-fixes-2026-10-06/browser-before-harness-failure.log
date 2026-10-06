@@ -1,0 +1,18 @@
+
+Running 2 tests using 1 worker
+
+node:internal/fs/promises:916
+  return await PromisePrototypeThen(
+         ^
+
+Error: ENOENT: no such file or directory, mkdir '/audit'
+    at Object.mkdir (node:internal/fs/promises:916:10)
+    at WorkerHost.start (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/node_modules/playwright/lib/runner/index.js:5472:5)
+    at Dispatcher._runJobInWorker (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/node_modules/playwright/lib/runner/index.js:5600:20) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'mkdir',
+  path: '/audit'
+}
+
+Node.js v24.19.0

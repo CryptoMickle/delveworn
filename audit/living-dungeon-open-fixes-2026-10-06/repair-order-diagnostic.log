@@ -1,0 +1,99 @@
+{
+  "captured": {
+    "miloSupportBeat": 3,
+    "repairCompleteBeat": 5
+  },
+  "beats": [
+    {
+      "index": 0,
+      "kind": "approach",
+      "target": "player",
+      "text": "You move within reach.",
+      "door": [
+        "wooden",
+        "broken"
+      ]
+    },
+    {
+      "index": 1,
+      "kind": "approach",
+      "target": "player",
+      "text": "You move within reach.",
+      "door": [
+        "wooden",
+        "broken"
+      ]
+    },
+    {
+      "index": 2,
+      "kind": "approach",
+      "target": "milo",
+      "text": "Milo Wrongturn moves within reach.",
+      "door": [
+        "wooden",
+        "broken"
+      ]
+    },
+    {
+      "index": 3,
+      "kind": "notice",
+      "target": "milo",
+      "text": "Milo steadies Spare ramp boards at the loading ramp while you work.",
+      "interaction": "tool",
+      "door": [
+        "wooden",
+        "broken"
+      ]
+    },
+    {
+      "index": 4,
+      "kind": "notice",
+      "target": "stores-door",
+      "text": "You fit Spare ramp boards to the loading ramp using Kevin’s spare hammer. You keep the tool in your satchel. The part stays fitted here.",
+      "condition": {
+        "tag": "broken",
+        "enabled": false
+      },
+      "interaction": "repair",
+      "door": [
+        "wooden"
+      ]
+    },
+    {
+      "index": 5,
+      "kind": "open",
+      "target": "stores-door",
+      "text": "Opened",
+      "condition": {
+        "tag": "open",
+        "enabled": true
+      },
+      "door": [
+        "wooden",
+        "open"
+      ]
+    },
+    {
+      "index": 6,
+      "kind": "transfer",
+      "target": "stores-boards",
+      "text": "Spare ramp boards picked up.",
+      "interaction": "handover",
+      "door": [
+        "wooden",
+        "open"
+      ]
+    },
+    {
+      "index": 7,
+      "kind": "transfer",
+      "target": "stores-boards",
+      "text": "Spare ramp boards · Attached to Onward door",
+      "interaction": "place",
+      "door": [
+        "wooden",
+        "open"
+      ]
+    }
+  ]
+}

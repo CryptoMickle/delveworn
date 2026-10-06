@@ -1,0 +1,37 @@
+✔ captured playback 1 preserves world and journal while routine waits shrink (7393.132042ms)
+✖ captured playback 2 preserves world and journal while routine waits shrink (1541.629333ms)
+✔ captured playback 3 preserves world and journal while routine waits shrink (2563.86675ms)
+✔ captured playback 4 preserves world and journal while routine waits shrink (1971.954584ms)
+✔ captured playback 5 preserves world and journal while routine waits shrink (1938.14325ms)
+✔ captured playback 6 preserves world and journal while routine waits shrink (3034.330708ms)
+✔ dialogue, injury, failure, report and interruption keep their reading time (0.908791ms)
+✔ a real handover still follows the actor and is never treated as ingredient gathering (594.233167ms)
+✔ preparation groups stop at consequential changes and never relabel another actor (490.518042ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21609.407209
+
+✖ failing tests:
+
+test at tests/journey-playback-pacing.test.ts:2:1685
+✖ captured playback 2 preserves world and journal while routine waits shrink (1541.629333ms)
+  AssertionError [ERR_ASSERTION]: 8275.29605327143 exceeds the 30% reduction goal
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-playback-pacing.test.ts:20:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

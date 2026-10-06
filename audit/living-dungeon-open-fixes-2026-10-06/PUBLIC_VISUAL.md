@@ -1,0 +1,28 @@
+# Public visual after-check, 6 October 2026
+
+Independently viewed the 14 actual public after-check screenshots below, produced by the existing synthetic browser cases against `https://delveworn.app`. They are public-version images, separately inspected after the candidate review. This reviewer made no new browser actions, API requests or source edits.
+
+Desktop Chromium and emulated small-iPhone WebKit both show Milo supporting the ramp boards at step 6/9 and the player repairing them with Kevin's hammer at step 7/9. Both actors are within reach, their labels remain distinguishable, and the ramp changes from broken to repaired while the gate stays closed. No opening screenshot is saved by this browser case: subsequent repair-before-opening order is evidenced by the semantic unit assertions, not a claimed visual observation.
+
+The paused preparation and final screenshots both fit the workspace, forge and nearby companion. The final forge label becomes cooled and ready. In both paused speed-change pairs the player, facing, objects, companions and step 1/3 caption remain unchanged when the button changes from 1× to 2×. Waterworks final images place the player beside the sluice and show water power and the drained passage with distinct labels. Playback controls are visible in both profiles.
+
+The small repair caption truncates the later tool-retention wording; the full final receipt is available below. Final receipts during earlier paused frames remain the existing committed-outcome behavior, not a newly introduced simulation or ordering defect. No new placement or control-readability failure was observed in these screenshots.
+
+This is public-version screenshot review with simulated planner/voice paths. It does not prove physical iPhone behavior, microphone permission or capture, real AI interpretation, audible speech/effect sounds, animation smoothness or VoiceOver. Existing test logs supply test outcomes and storage checks; static screenshots do not independently establish them.
+
+## Exact reviewed image paths
+
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-interaction-animat-b5602-pairs-using-the-kept-hammer-desktop-chromium/milo-steadying-boards.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-interaction-animat-b5602-pairs-using-the-kept-hammer-desktop-chromium/player-repairs-ramp.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-before-speed.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-desktop-chromium/paused-after-speed.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-desktop-chromium/preparing-paused.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-desktop-chromium/prepared-final.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-timing-ca-c81e3-playback-without-paid-calls-desktop-chromium/playback-finished.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-interaction-animat-b5602-pairs-using-the-kept-hammer-small-iphone-webkit/milo-steadying-boards.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-interaction-animat-b5602-pairs-using-the-kept-hammer-small-iphone-webkit/player-repairs-ramp.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-before-speed.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-after-speed.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-small-iphone-webkit/preparing-paused.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-small-iphone-webkit/prepared-final.png`
+- `/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/audit/living-dungeon-open-fixes-2026-10-06/browser-public/journey-playback-timing-ca-c81e3-playback-without-paid-calls-small-iphone-webkit/playback-finished.png`

@@ -1,0 +1,51 @@
+{
+  "record": 2,
+  "reference": "captured action 2",
+  "project": "small-iphone-webkit",
+  "phase": "public",
+  "source": "Existing captured or synthetic reference proposal with mocked network; actual browser clock, normal motion, 1x. No human thinking, provider or audible voice measured.",
+  "historicalRequestMs": 16263,
+  "historicalServerTiming": "journey;dur=14019, replay;dur=1757, authorization;dur=53, context;dur=35, provider_1;dur=4067, provider_2;dur=6168",
+  "calculatedPlaybackMs": 6675.29605327143,
+  "measuredPlaybackMs": 6828,
+  "events": [
+    {
+      "stage": "send",
+      "ms": 0
+    },
+    {
+      "stage": "response-headers",
+      "ms": 47
+    },
+    {
+      "stage": "response-parsed",
+      "ms": 47
+    },
+    {
+      "stage": "save",
+      "ms": 1624
+    },
+    {
+      "stage": "first-room-frame",
+      "ms": 2173
+    },
+    {
+      "stage": "first-consequence-frame",
+      "ms": 2173
+    },
+    {
+      "stage": "next-input-available",
+      "ms": 2173
+    },
+    {
+      "stage": "first-room-paint-opportunity",
+      "ms": 2186
+    },
+    {
+      "stage": "playback-finished",
+      "ms": 9001
+    }
+  ],
+  "observedBeats": 8,
+  "worldHash": "bf6d7bef7c1d23d910e44c5dbcbf535def127a4f643b4cf7021f6c97e9e61487"
+}

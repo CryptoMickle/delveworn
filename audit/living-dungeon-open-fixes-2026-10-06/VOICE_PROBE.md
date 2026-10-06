@@ -1,0 +1,13 @@
+# Voice test probe correction — 6 October 2026
+
+The initial local browser run is preserved in `browser-local.log`: 10/14 passed. Four failures were the delayed-packet and buffered-cancellation checks in desktop Chromium and small-iPhone WebKit.
+
+Those tests patched `AudioBufferSourceNode.start` globally and treated every buffer longer than one sample as speech. The new game ambience and sound effects use their own audio context. The failed snapshots included an eight-second ambient buffer (384000 samples) and a 0.28-second game cue (13441 samples), so the old probe's zero-start, exact-sample-count and single-fresh-reply expectations counted unrelated game audio.
+
+Only `frontend/tests/e2e/journey-voice-playout.spec.ts` changed. The probe now identifies a voice context through Tilly's existing explicit unlock: one mono silent sample at `VOICE_SAMPLE_RATE` (24000 Hz). The imported rate is passed as a serialized `addInitScript` argument; page JavaScript never closes over the import. A `WeakSet<BaseAudioContext>` then limits measurements to longer buffers on these marked voice contexts.
+
+This discriminator is supported directly by `use-tilly-voice.ts`: its unlock is the only one-sample `createBuffer(1, 1, ...)` in the application. `sound-engine.ts` resumes its separate context and renders ambience/effects at that context's sample rate, without this unlock marker. The probe does not filter on expected PCM amplitude and therefore still records all actual speech samples, including optional real Marin audio if explicitly authorized later. Game ambience and effects remain active and unmodified.
+
+All previous voice assertions remain: initial buffering before the first word, exact 24720-sample total, exact PCM endpoint values, less-than-2ms scheduled gaps, stale first-word exclusion after cancellation, dialogue order, label omission and unchanged saves. The optional real speech test and its audio-clock assertions remain intact; no paid call was made.
+
+The four affected cases now pass 4/4 in `voice-probe-after.log` (16.9s). The two question-order cases also pass 2/2 with this final probe in `voice-order-after.log` (9.1s); the four earlier passing cases were not repeated. Six final-probe speech cases are confirmed, separately from the eight unaffected pacing/repair/continuity cases in the first local run. This is a test instrumentation fix, not an audio production fix. Root's original 10/14 run remains separately available. A first invocation used an incorrect relative edit path and was interrupted before correction; its incomplete output is retained in `voice-probe-interrupted-setup.log` and is not counted as a completed check.

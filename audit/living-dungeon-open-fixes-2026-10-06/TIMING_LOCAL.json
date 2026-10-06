@@ -1,0 +1,33 @@
+{
+  "source": "Actual browser clock, normal motion, 1x; captured plan with simulated network. Not AI API or human latency.",
+  "samples": [
+    {
+      "phase": "browser-before",
+      "project": "desktop-chromium",
+      "calculatedMs": 8275.29605327143,
+      "measuredMs": 8378.20000000298,
+      "worldHash": "bf6d7bef7c1d23d910e44c5dbcbf535def127a4f643b4cf7021f6c97e9e61487"
+    },
+    {
+      "phase": "browser-before",
+      "project": "small-iphone-webkit",
+      "calculatedMs": 8275.29605327143,
+      "measuredMs": 8419,
+      "worldHash": "bf6d7bef7c1d23d910e44c5dbcbf535def127a4f643b4cf7021f6c97e9e61487"
+    },
+    {
+      "phase": "browser-local",
+      "project": "desktop-chromium",
+      "calculatedMs": 6675.29605327143,
+      "measuredMs": 6733.10000000149,
+      "worldHash": "bf6d7bef7c1d23d910e44c5dbcbf535def127a4f643b4cf7021f6c97e9e61487"
+    },
+    {
+      "phase": "browser-local",
+      "project": "small-iphone-webkit",
+      "calculatedMs": 6675.29605327143,
+      "measuredMs": 6816,
+      "worldHash": "bf6d7bef7c1d23d910e44c5dbcbf535def127a4f643b4cf7021f6c97e9e61487"
+    }
+  ]
+}

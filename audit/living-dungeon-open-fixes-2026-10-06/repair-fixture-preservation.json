@@ -1,0 +1,6 @@
+{
+  "fixturePath": "frontend/tests/fixtures/plan-closeout-live.json",
+  "currentSHA256": "41f5bcb714c1595678960df89b6d76e9c6ebff239abe32c496772ae95fbcc27a",
+  "HEADSHA256": "41f5bcb714c1595678960df89b6d76e9c6ebff239abe32c496772ae95fbcc27a",
+  "byteIdentical": true
+}

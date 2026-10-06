@@ -1,0 +1,159 @@
+
+Running 14 tests using 1 worker
+
+(node:37936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-interaction-animation.spec.ts:180:5 › Milo steadies the actual ramp part while the player repairs using the kept hammer (16.4s)
+{"project":"desktop-chromium","before":{"left":35.29842233009708,"top":73.022664468073,"animations":[{"state":"paused","time":394.29419358610403,"duration":788.5883871722081}]},"immediate":{"left":35.29842233009708,"top":73.022664468073,"animations":[{"state":"paused","time":394.29419358610403,"duration":788.5883871722081}]},"later":{"left":35.29842233009708,"top":73.022664468073,"animations":[{"state":"paused","time":394.29419358610403,"duration":788.5883871722081}]},"poseBefore":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.0319065, -0.0319065, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.0717402, 0.0717402, 0.997423, -2.34696, 1.81581)"}],"animations":[{"state":"paused","time":179.20000000000002,"duration":560},{"state":"paused","time":179.20000000000002,"duration":560}]},"poseImmediate":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.0319065, -0.0319065, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.0717402, 0.0717402, 0.997423, -2.34696, 1.81581)"}],"animations":[{"state":"paused","time":89.60000000000001,"duration":280},{"state":"paused","time":89.60000000000001,"duration":280}]},"poseLater":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.0319065, -0.0319065, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.0717402, 0.0717402, 0.997423, -2.34696, 1.81581)"}],"animations":[{"state":"paused","time":89.60000000000001,"duration":280},{"state":"paused","time":89.60000000000001,"duration":280}]},"uiStillPaused":true,"movedWhilePaused":false,"saveUnchanged":true}
+  ✓   2 [desktop-chromium] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › pause and speed changes preserve the walking pose, leg phase and actor route (6.5s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 2 measures actual browser playback without paid calls (17.2s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:79:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay (9.8s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (1.0s)
+  ✘   6 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (1.6s)
+(node:38049) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   7 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (5.4s)
+(node:38082) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-interaction-animation.spec.ts:180:5 › Milo steadies the actual ramp part while the player repairs using the kept hammer (13.2s)
+{"project":"small-iphone-webkit","before":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"immediate":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"later":{"left":35.29874213836478,"top":73.02195373508178,"animations":[{"state":"paused","time":394.294,"duration":788.588}]},"poseBefore":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":179.2,"duration":560},{"state":"paused","time":179.2,"duration":560}]},"poseImmediate":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":89.6,"duration":280},{"state":"paused","time":89.6,"duration":280}]},"poseLater":{"motion":"walking","body":"none","retained":true,"legs":[{"transform":"matrix(0.999491, 0.031907, -0.031907, 0.999491, 0.928329, -0.427703)"},{"transform":"matrix(0.997423, -0.07174, 0.07174, 0.997423, -2.346963, 1.815813)"}],"animations":[{"state":"paused","time":89.6,"duration":280},{"state":"paused","time":89.6,"duration":280}]},"uiStillPaused":true,"movedWhilePaused":false,"saveUnchanged":true}
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-playback-continuity.spec.ts:6:5 › pause and speed changes preserve the walking pose, leg phase and actor route (6.5s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 2 measures actual browser playback without paid calls (20.9s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:79:5 › preparation keeps physical routes, pause, speed, skip and reduced-motion replay (16.6s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:26:5 › spoken dialogue keeps question, answer and follow-up in the room's actual order (3.2s)
+  ✘  13 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (3.6s)
+(node:38230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  14 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.8s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 2
+    Received array:  [{"duration": 8, "ended": false, "first": -0.01794765330851078, "last": -0.015287499874830246, "length": 384000, "now": 0.005333333333333333, "stopped": false, "when": 0.005333333333333333}, {"duration": 0.28002083333333333, "ended": true, "first": -0, "last": -0, "length": 13441, "now": 0.010666666666666666, "stopped": true, "when": 0.010666666666666666}]
+
+      32 | test("small delayed packets buffer before the first word, then play in one continuous timeline",async({page},info)=>{
+      33 |  await setup(page);const saved=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);
+    > 34 |  await emit(page,0,2400);await page.waitForTimeout(180);expect((await metrics(page)).starts).toHaveLength(0);
+         |                                                                                              ^
+      35 |  await emit(page,0,12000);await expect.poll(async()=>(await metrics(page)).starts.length).toBe(1);
+      36 |  for(let i=0;i<4;i++){await page.waitForTimeout(65);await emit(page,0,2400);}
+      37 |  await emit(page,0,720,true);await expect.poll(async()=>(await metrics(page)).starts.every(s=>s.ended)).toBe(true);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-playout.spec.ts:34:94
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"duration": 8, "ended": false, "first": -0.01794765330851078, "last": -0.015287499874830246, "length": 384000, "now": 0, "stopped": false, "when": 0}, {"duration": 0.18877485380742062, "ended": false, "first": 0.244140625, "last": 0.244140625, "length": 4800, "now": 0.18666666666666668, "stopped": false, "when": 0.24666666666666667}]
+
+      45 |  await bubble(page).getByRole("button",{name:"Listen",exact:true}).click();await expect.poll(async()=>(await metrics(page)).texts.length).toBe(2);
+      46 |  await emit(page,0,24000,true);await emit(page,1,4800,true);await expect.poll(async()=>(await metrics(page)).starts.some(s=>s.ended)).toBe(true);
+    > 47 |  const fresh=(await metrics(page)).starts.filter(s=>!s.stopped);expect(fresh).toHaveLength(1);expect(fresh[0].first).toBe(8000/32768);
+         |                                                                               ^
+      48 | });
+      49 |
+      50 | test("real Marin speech keeps an uninterrupted audio clock from its buffered start",async({page},info)=>{
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-playout.spec.ts:47:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 2
+    Received array:  [{"duration": 8, "ended": false, "first": -0.01794765330851078, "last": -0.015287499874830246, "length": 384000, "now": 0, "stopped": false, "when": 0}, {"duration": 0.28002083333333333, "ended": true, "first": -0, "last": -0, "length": 13441, "now": 0.42133333333333334, "stopped": true, "when": 0.42133333333333334}]
+
+      32 | test("small delayed packets buffer before the first word, then play in one continuous timeline",async({page},info)=>{
+      33 |  await setup(page);const saved=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);
+    > 34 |  await emit(page,0,2400);await page.waitForTimeout(180);expect((await metrics(page)).starts).toHaveLength(0);
+         |                                                                                              ^
+      35 |  await emit(page,0,12000);await expect.poll(async()=>(await metrics(page)).starts.length).toBe(1);
+      36 |  for(let i=0;i<4;i++){await page.waitForTimeout(65);await emit(page,0,2400);}
+      37 |  await emit(page,0,720,true);await expect.poll(async()=>(await metrics(page)).starts.every(s=>s.ended)).toBe(true);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-playout.spec.ts:34:94
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"duration": 8, "ended": false, "first": -0.01794765330851078, "last": -0.015287499874830246, "length": 384000, "now": 0, "stopped": false, "when": 0}, {"duration": 0.18877485380742062, "ended": false, "first": 0.244140625, "last": 0.244140625, "length": 4800, "now": 0.128, "stopped": false, "when": 0.188}]
+
+      45 |  await bubble(page).getByRole("button",{name:"Listen",exact:true}).click();await expect.poll(async()=>(await metrics(page)).texts.length).toBe(2);
+      46 |  await emit(page,0,24000,true);await emit(page,1,4800,true);await expect.poll(async()=>(await metrics(page)).starts.some(s=>s.ended)).toBe(true);
+    > 47 |  const fresh=(await metrics(page)).starts.filter(s=>!s.stopped);expect(fresh).toHaveLength(1);expect(fresh[0].first).toBe(8000/32768);
+         |                                                                               ^
+      48 | });
+      49 |
+      50 | test("real Marin speech keeps an uninterrupted audio clock from its buffered start",async({page},info)=>{
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-playout.spec.ts:47:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-open-fixes-2026-10-06/browser-local/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline 
+    [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again 
+    [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline 
+    [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again 
+  10 passed (2.5m)

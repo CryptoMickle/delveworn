@@ -1,0 +1,41 @@
+{
+  "verifiedAt": "2026-10-06T17:31:26.648082+00:00",
+  "requestedDomain": "https://delveworn.app",
+  "domainEvidence": "Official CLI inspect of delveworn.app resolves to this deployment; unauthenticated public browser checks pass.",
+  "deploymentId": "dpl_fXEzDcvsTMfVDAuPtMugmMkWixsk",
+  "deploymentUrl": "https://delveworn-2p0lsq1j8-crypto-mickle.vercel.app",
+  "state": "READY",
+  "target": "production",
+  "project": "delveworn-app",
+  "scope": "crypto-mickle",
+  "sourceCommit": "c45b19c3db278e92023e131681be7641a6b502ba",
+  "sourceCommitEvidence": "Clean tracked checkout explicitly uploaded by CLI; no remote Git metadata assertion.",
+  "candidateCases": {
+    "passed": 14,
+    "total": 14
+  },
+  "publicCases": {
+    "passed": 14,
+    "total": 14
+  },
+  "paidProviderRequests": 0,
+  "playerStorage": "Only synthetic fresh browser profiles were used.",
+  "preserved": [
+    "engine",
+    "save schema",
+    "models",
+    "Marin",
+    "quotas",
+    "financing configuration",
+    "automation"
+  ],
+  "manualChecksNotPerformed": [
+    "physical iPhone",
+    "microphone",
+    "audible Marin and effects",
+    "VoiceOver",
+    "TV",
+    "human engagement"
+  ],
+  "privateAccessCleanup": "Candidate access cookie and temporary local TLS key/certificate deleted; own local server and proxy stopped."
+}

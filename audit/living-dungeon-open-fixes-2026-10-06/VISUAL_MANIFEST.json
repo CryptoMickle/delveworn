@@ -1,0 +1,26 @@
+[
+  {
+    "original": "browser-public/journey-interaction-animat-b5602-pairs-using-the-kept-hammer-small-iphone-webkit/player-repairs-ramp.png",
+    "curated": "visual/public-repair-mobile.png",
+    "sha256": "9a9f8e375da2e37ef39404f91c4bcaa59bca96c0e3808f34f2657efcbdba81f3",
+    "byteIdentical": true
+  },
+  {
+    "original": "browser-public/journey-playback-timing-pr-9b4bc-p-and-reduced-motion-replay-desktop-chromium/preparing-paused.png",
+    "curated": "visual/public-preparation-desktop.png",
+    "sha256": "1bd230787ae1376de7aae22d97fb4869817d65d6dbd27b74bd770e3582614c13",
+    "byteIdentical": true
+  },
+  {
+    "original": "browser-public/journey-playback-timing-ca-c81e3-playback-without-paid-calls-desktop-chromium/playback-finished.png",
+    "curated": "visual/public-finished-desktop.png",
+    "sha256": "58b8f88dee6eabe118dfc30190a3077f58abab9560d45cb6644151f5b4fbab52",
+    "byteIdentical": true
+  },
+  {
+    "original": "browser-public/journey-playback-continuit-0ad30-e-leg-phase-and-actor-route-small-iphone-webkit/paused-after-speed.png",
+    "curated": "visual/public-pause-mobile.png",
+    "sha256": "acaf0a4184099eab818ae57238bb4392e923c82cfb0a3bcd5c3692d047f432e4",
+    "byteIdentical": true
+  }
+]

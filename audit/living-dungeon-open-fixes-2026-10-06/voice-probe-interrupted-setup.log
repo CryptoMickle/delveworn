@@ -1,0 +1,116 @@
+
+Running 4 tests using 1 worker
+
+(node:38644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (5.3s)
+(node:38653) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (2.3s)
+(node:38670) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline (5.5s)
+(node:38701) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  4 [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again (1ms)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 2
+    Received array:  [{"duration": 8, "ended": false, "first": -0.01794765330851078, "last": -0.015287499874830246, "length": 384000, "now": 0, "stopped": false, "when": 0}, {"duration": 0.28002083333333333, "ended": true, "first": -0, "last": -0, "length": 13441, "now": 0.18666666666666668, "stopped": true, "when": 0.18666666666666668}]
+
+      32 | test("small delayed packets buffer before the first word, then play in one continuous timeline",async({page},info)=>{
+      33 |  await setup(page);const saved=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);
+    > 34 |  await emit(page,0,2400);await page.waitForTimeout(180);expect((await metrics(page)).starts).toHaveLength(0);
+         |                                                                                              ^
+      35 |  await emit(page,0,12000);await expect.poll(async()=>(await metrics(page)).starts.length).toBe(1);
+      36 |  for(let i=0;i<4;i++){await page.waitForTimeout(65);await emit(page,0,2400);}
+      37 |  await emit(page,0,720,true);await expect.poll(async()=>(await metrics(page)).starts.every(s=>s.ended)).toBe(true);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-playout.spec.ts:34:94
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"duration": 8, "ended": false, "first": -0.01794765330851078, "last": -0.015287499874830246, "length": 384000, "now": 0, "stopped": false, "when": 0}, {"duration": 0.18877485380742062, "ended": false, "first": 0.244140625, "last": 0.244140625, "length": 4800, "now": 0.14933333333333335, "stopped": false, "when": 0.20933333333333334}]
+
+      45 |  await bubble(page).getByRole("button",{name:"Listen",exact:true}).click();await expect.poll(async()=>(await metrics(page)).texts.length).toBe(2);
+      46 |  await emit(page,0,24000,true);await emit(page,1,4800,true);await expect.poll(async()=>(await metrics(page)).starts.some(s=>s.ended)).toBe(true);
+    > 47 |  const fresh=(await metrics(page)).starts.filter(s=>!s.stopped);expect(fresh).toHaveLength(1);expect(fresh[0].first).toBe(8000/32768);
+         |                                                                               ^
+      48 | });
+      49 |
+      50 | test("real Marin speech keeps an uninterrupted audio clock from its buffered start",async({page},info)=>{
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-playout.spec.ts:47:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-canc-35bd6-irst-word-into-Listen-again-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 2
+    Received array:  [{"duration": 8, "ended": false, "first": -0.01794765330851078, "last": -0.015287499874830246, "length": 384000, "now": 0, "stopped": false, "when": 0}, {"duration": 0.28002083333333333, "ended": true, "first": -0, "last": -0, "length": 13441, "now": 0.44266666666666665, "stopped": true, "when": 0.44266666666666665}]
+
+      32 | test("small delayed packets buffer before the first word, then play in one continuous timeline",async({page},info)=>{
+      33 |  await setup(page);const saved=await page.evaluate(k=>localStorage.getItem(k),GUIDE_SAVE_KEY);
+    > 34 |  await emit(page,0,2400);await page.waitForTimeout(180);expect((await metrics(page)).starts).toHaveLength(0);
+         |                                                                                              ^
+      35 |  await emit(page,0,12000);await expect.poll(async()=>(await metrics(page)).starts.length).toBe(1);
+      36 |  for(let i=0;i<4;i++){await page.waitForTimeout(65);await emit(page,0,2400);}
+      37 |  await emit(page,0,720,true);await expect.poll(async()=>(await metrics(page)).starts.every(s=>s.ended)).toBe(true);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-voice-playout.spec.ts:34:94
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-open-fixes-2026-10-06/browser-voice-probe/journey-voice-playout-smal-87dcc--in-one-continuous-timeline-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline 
+    [desktop-chromium] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again 
+    [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:32:5 › small delayed packets buffer before the first word, then play in one continuous timeline 
+  1 interrupted
+    [small-iphone-webkit] › tests/e2e/journey-voice-playout.spec.ts:43:5 › cancelling a buffered reply cannot leak its first word into Listen again 

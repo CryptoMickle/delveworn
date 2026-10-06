@@ -1,0 +1,82 @@
+{
+  "unit": {
+    "passed": 52,
+    "total": 52,
+    "log": "unit.log",
+    "files": [
+      "journey-playback-pacing.test.ts",
+      "journey-playback-routine-tools.test.ts",
+      "journey-plan-live.test.ts",
+      "journey-room-events.test.ts",
+      "journey-interaction-staging.test.ts",
+      "journey-interaction-animation.test.ts",
+      "journey-interaction-presentation.test.ts",
+      "journey-sound.test.ts"
+    ],
+    "newCases": 3
+  },
+  "localBrowser": {
+    "distinctFinalCases": 14,
+    "runs": [
+      {
+        "log": "browser-local.log",
+        "passed": 10,
+        "total": 14,
+        "note": "Four voice-probe failures preserved; two earlier voice-order passes repeated on final probe."
+      },
+      {
+        "log": "voice-probe-after.log",
+        "passed": 4,
+        "total": 4
+      },
+      {
+        "log": "voice-order-after.log",
+        "passed": 2,
+        "total": 2
+      }
+    ],
+    "finalUnion": "Eight unaffected playback/repair/continuity cases plus four corrected voice cases plus two final-probe order cases. Not a single 14/14 local run."
+  },
+  "candidateBrowser": {
+    "passed": 14,
+    "total": 14,
+    "log": "browser-candidate.log"
+  },
+  "publicBrowser": {
+    "passed": 14,
+    "total": 14,
+    "log": "browser-public.log"
+  },
+  "browserOverlap": "The same seven cases in two profiles are repeated locally, on the candidate and publicly; do not sum them as distinct coverage.",
+  "profiles": [
+    {
+      "name": "desktop-chromium",
+      "viewport": [
+        1365,
+        900
+      ]
+    },
+    {
+      "name": "small-iphone-webkit",
+      "viewport": [
+        320,
+        568
+      ]
+    }
+  ],
+  "tooling": {
+    "typecheck": "passed, including final voice probe",
+    "scopedLint": "passed for all five changed source/test files",
+    "productionBuild": "passed locally and on candidate"
+  },
+  "historicalBroadSuite": {
+    "lastHistoricalResult": "1365/1367",
+    "rerun": false,
+    "targetedPreviouslyFailingChecksNowPass": [
+      "routine playback pacing",
+      "captured repair semantic order"
+    ],
+    "note": "Historical evidence remains unchanged; no claim of a new 1367/1367 broad run."
+  },
+  "paidRequests": 0
+}

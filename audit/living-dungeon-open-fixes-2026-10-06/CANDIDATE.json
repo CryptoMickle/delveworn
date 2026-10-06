@@ -1,0 +1,16 @@
+{
+  "id": "dpl_fXEzDcvsTMfVDAuPtMugmMkWixsk",
+  "url": "https://delveworn-2p0lsq1j8-crypto-mickle.vercel.app",
+  "state": "READY",
+  "target": "production",
+  "project": "delveworn-app",
+  "scope": "crypto-mickle",
+  "sourceCommit": "c45b19c3db278e92023e131681be7641a6b502ba",
+  "sourceCommitEvidence": "Clean tracked checkout explicitly uploaded by CLI, not a remote Git metadata assertion.",
+  "browserCases": {
+    "passed": 14,
+    "total": 14,
+    "log": "browser-candidate.log"
+  },
+  "auth": "Temporary official CLI cookie held privately outside audit; browser traces disabled and cookie omitted from evidence."
+}

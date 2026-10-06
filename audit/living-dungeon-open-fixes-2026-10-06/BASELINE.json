@@ -1,0 +1,12 @@
+{
+  "requestedDomain": "https://delveworn.app",
+  "deploymentId": "dpl_86zJzCsyMZMzH1iJoeNJ2AovjnsP",
+  "deploymentUrl": "https://delveworn-o0ublgxtn-crypto-mickle.vercel.app",
+  "state": "READY",
+  "target": "production",
+  "project": "delveworn-app",
+  "scope": "crypto-mickle",
+  "gameplayCommit": "ca36491",
+  "trackedStartingCommit": "e7408b4",
+  "note": "Historical gameplay fixes already published before this package; not counted again. Raw deployment inspection is retained locally; only selected metadata is versioned."
+}

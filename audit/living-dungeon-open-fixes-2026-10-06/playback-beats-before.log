@@ -1,0 +1,191 @@
+{
+  "source": "e7408b4",
+  "fixtureRecord": 2,
+  "momentHash": "bc1afe165a9722549067887599b2b0dcb5e79e666627990c01702f178ef10fd6",
+  "beats": [
+    {
+      "index": 0,
+      "kind": "transfer",
+      "target": "spare-cord",
+      "text": "Coil of spare cord · Your satchel",
+      "interaction": {
+        "kind": "handover",
+        "actor": "player",
+        "target": "spare-cord",
+        "materials": [
+          {
+            "id": "spare-cord",
+            "name": "Coil of spare cord",
+            "kind": "object",
+            "place": "gate",
+            "room": 6,
+            "tags": [
+              "flexible",
+              "portable"
+            ],
+            "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+          }
+        ],
+        "gesture": "pickup",
+        "from": {
+          "left": 77,
+          "top": 47
+        },
+        "to": {
+          "left": 66.83732514237585,
+          "top": 53.311121073487236
+        }
+      },
+      "duration": 1200
+    },
+    {
+      "index": 1,
+      "kind": "closed",
+      "target": "works-sluice",
+      "text": "Closed",
+      "duration": 1200
+    },
+    {
+      "index": 2,
+      "kind": "notice",
+      "target": "spare-cord",
+      "text": "The material is released from its current use.",
+      "interaction": {
+        "kind": "tool",
+        "actor": "player",
+        "target": "works-sluice",
+        "materials": [
+          {
+            "id": "spare-cord",
+            "name": "Coil of spare cord",
+            "kind": "object",
+            "place": "gate",
+            "room": 6,
+            "tags": [
+              "flexible",
+              "portable"
+            ],
+            "description": "One strong cord left among the spares. Yours to take. It can bind, tie a remote trigger, or become part of a construction; one use at a time."
+          }
+        ],
+        "gesture": "detach",
+        "from": {
+          "left": 66.83732514237585,
+          "top": 53.311121073487236
+        },
+        "to": {
+          "left": 77,
+          "top": 47
+        }
+      },
+      "duration": 1800
+    },
+    {
+      "index": 3,
+      "kind": "open",
+      "target": "works-sluice",
+      "text": "Opened",
+      "interaction": {
+        "kind": "gate",
+        "actor": "player",
+        "target": "works-sluice",
+        "gesture": "open",
+        "from": {
+          "left": 66.83732514237585,
+          "top": 53.311121073487236
+        },
+        "to": {
+          "left": 77,
+          "top": 47
+        }
+      },
+      "duration": 1200
+    },
+    {
+      "index": 4,
+      "kind": "approach",
+      "target": "player",
+      "text": "You move within reach.",
+      "duration": 287.6480266357149
+    },
+    {
+      "index": 5,
+      "kind": "transfer",
+      "target": "works-spar",
+      "text": "Loose bracing spar collected for this attempt.",
+      "interaction": {
+        "kind": "handover",
+        "actor": "player",
+        "target": "works-spar",
+        "materials": [
+          {
+            "id": "works-spar",
+            "name": "Loose bracing spar",
+            "kind": "object",
+            "place": "table",
+            "room": 6,
+            "tags": [
+              "wooden",
+              "portable"
+            ],
+            "description": "One sturdy spar. Wedge the turned sluice with it, or take it for another purpose. It will not reappear."
+          }
+        ],
+        "gesture": "pickup",
+        "from": {
+          "left": 48,
+          "top": 68
+        },
+        "to": {
+          "left": 58.162674857624154,
+          "top": 61.68887892651275
+        }
+      },
+      "preparation": true,
+      "duration": 500
+    },
+    {
+      "index": 6,
+      "kind": "approach",
+      "target": "player",
+      "text": "You move within reach.",
+      "duration": 287.6480266357149
+    },
+    {
+      "index": 7,
+      "kind": "notice",
+      "target": "works-sluice",
+      "text": "Loose bracing spar supports Sluice wheel.",
+      "interaction": {
+        "kind": "tool",
+        "actor": "player",
+        "target": "works-sluice",
+        "materials": [
+          {
+            "id": "works-spar",
+            "name": "Loose bracing spar",
+            "kind": "object",
+            "place": "table",
+            "room": 6,
+            "tags": [
+              "wooden",
+              "portable"
+            ],
+            "description": "One sturdy spar. Wedge the turned sluice with it, or take it for another purpose. It will not reappear."
+          }
+        ],
+        "gesture": "brace",
+        "from": {
+          "left": 66.83732514237585,
+          "top": 53.311121073487236
+        },
+        "to": {
+          "left": 77,
+          "top": 47
+        }
+      },
+      "duration": 1800
+    }
+  ],
+  "totalMs": 8275.29605327143
+}

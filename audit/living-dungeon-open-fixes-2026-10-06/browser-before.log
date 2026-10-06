@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:37353) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 2 measures actual browser playback without paid calls (17.8s)
+(node:37399) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [small-iphone-webkit] › tests/e2e/journey-playback-timing.spec.ts:27:49 › captured action 2 measures actual browser playback without paid calls (24.1s)
+
+  2 passed (1.1m)

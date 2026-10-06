@@ -1,0 +1,11 @@
+✔ captured c65c93a milo-repair executes its real physical contribution and reloads exactly (1287.826625ms)
+✔ captured c65c93a sword-company executes its real physical contribution and reloads exactly (3734.691208ms)
+✔ captured c65c93a thud-home executes its real physical contribution and reloads exactly (10047.747458ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15582.197
