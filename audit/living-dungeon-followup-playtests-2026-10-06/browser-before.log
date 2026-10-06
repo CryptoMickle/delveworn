@@ -1,0 +1,227 @@
+
+Running 8 tests using 2 workers
+
+(node:7713) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7714) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:67:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (22.2s)
+(node:7781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:67:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (24.4s)
+(node:7786) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:99:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (9.8s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:99:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (11.7s)
+  ✘  5 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (5.5s)
+(node:7893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (5.1s)
+(node:7898) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  7 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (5.0s)
+  ✘  8 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (4.6s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:67:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('Queue status')
+    Expected substring: "Paused"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByLabel('Queue status') with timeout 10000ms
+      - waiting for getByLabel('Queue status')
+
+
+      81 |  const away=restoreSave(bodies[2].save)!;expect(away.miloWaiting?.room).toBe(1);expect(away.things.find(t=>t.id==='milo')?.room).toBe(1);
+      82 |  await answer(pending[2],p([],{status:'clarify',understanding:'You want Milo to follow you.',reason:'Milo is waiting in Kevin’s Stores. Return there to call him; he cannot hear you from here.'}));
+    > 83 |  await expect(page.getByLabel('Queue status')).toContainText('Paused');
+         |                                                ^
+      84 |  expect((await world(page)).turn).toBe(before.turn+2);expect((await world(page)).room).toBe(2);
+      85 |  await expect(page.getByLabel('The room as it is now').locator('[data-person-id="milo"]')).toHaveCount(0);
+      86 |  await travel(page,'Kevin’s Stores');
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:83:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-83799-thout-reviving-the-old-plan-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-83799-thout-reviving-the-old-plan-desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-83799-thout-reviving-the-old-plan-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-83799-thout-reviving-the-old-plan-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not true
+
+      123 |  run.take('safari-bait');run.act('safari-crocodile','distract','',['safari-bait']);run.act('safari-river','cross');
+      124 |  expect(run.world().discovery?.riverSide).toBe('bank');expect(run.world().discovery?.wallNeedsLine).toBe(true);
+    > 125 |  expect(run.world().discovery?.crocodilesDistracted).not.toBe(true);
+          |                                                          ^
+      126 |  return run.save();
+      127 | }
+      128 | for(const draw of [0,30])test(`a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw ${draw})`,async({page},info)=>{
+        at unsupportedBankSave (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:125:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:130:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-8d765--actual-failed-step-draw-0--desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-8d765--actual-failed-step-draw-0--desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-8d765--actual-failed-step-draw-0--desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-8d765--actual-failed-step-draw-0--desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not true
+
+      123 |  run.take('safari-bait');run.act('safari-crocodile','distract','',['safari-bait']);run.act('safari-river','cross');
+      124 |  expect(run.world().discovery?.riverSide).toBe('bank');expect(run.world().discovery?.wallNeedsLine).toBe(true);
+    > 125 |  expect(run.world().discovery?.crocodilesDistracted).not.toBe(true);
+          |                                                          ^
+      126 |  return run.save();
+      127 | }
+      128 | for(const draw of [0,30])test(`a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw ${draw})`,async({page},info)=>{
+        at unsupportedBankSave (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:125:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:130:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-15808-actual-failed-step-draw-30--desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-15808-actual-failed-step-draw-30--desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-15808-actual-failed-step-draw-30--desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-15808-actual-failed-step-draw-30--desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:67:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('Queue status')
+    Expected substring: "Paused"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByLabel('Queue status') with timeout 10000ms
+      - waiting for getByLabel('Queue status')
+
+
+      81 |  const away=restoreSave(bodies[2].save)!;expect(away.miloWaiting?.room).toBe(1);expect(away.things.find(t=>t.id==='milo')?.room).toBe(1);
+      82 |  await answer(pending[2],p([],{status:'clarify',understanding:'You want Milo to follow you.',reason:'Milo is waiting in Kevin’s Stores. Return there to call him; he cannot hear you from here.'}));
+    > 83 |  await expect(page.getByLabel('Queue status')).toContainText('Paused');
+         |                                                ^
+      84 |  expect((await world(page)).turn).toBe(before.turn+2);expect((await world(page)).room).toBe(2);
+      85 |  await expect(page.getByLabel('The room as it is now').locator('[data-person-id="milo"]')).toHaveCount(0);
+      86 |  await travel(page,'Kevin’s Stores');
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:83:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-83799-thout-reviving-the-old-plan-small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-83799-thout-reviving-the-old-plan-small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-83799-thout-reviving-the-old-plan-small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-83799-thout-reviving-the-old-plan-small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not true
+
+      123 |  run.take('safari-bait');run.act('safari-crocodile','distract','',['safari-bait']);run.act('safari-river','cross');
+      124 |  expect(run.world().discovery?.riverSide).toBe('bank');expect(run.world().discovery?.wallNeedsLine).toBe(true);
+    > 125 |  expect(run.world().discovery?.crocodilesDistracted).not.toBe(true);
+          |                                                          ^
+      126 |  return run.save();
+      127 | }
+      128 | for(const draw of [0,30])test(`a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw ${draw})`,async({page},info)=>{
+        at unsupportedBankSave (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:125:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:130:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not true
+
+      123 |  run.take('safari-bait');run.act('safari-crocodile','distract','',['safari-bait']);run.act('safari-river','cross');
+      124 |  expect(run.world().discovery?.riverSide).toBe('bank');expect(run.world().discovery?.wallNeedsLine).toBe(true);
+    > 125 |  expect(run.world().discovery?.crocodilesDistracted).not.toBe(true);
+          |                                                          ^
+      126 |  return run.save();
+      127 | }
+      128 | for(const draw of [0,30])test(`a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw ${draw})`,async({page},info)=>{
+        at unsupportedBankSave (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:125:58)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:130:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-before/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:67:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan 
+    [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) 
+    [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) 
+    [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:67:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan 
+    [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) 
+    [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) 
+  2 passed (49.0s)

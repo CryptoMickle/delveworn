@@ -1,0 +1,29 @@
+✔ one chest line can be reclaimed from the mouth, then support the wall without duplicating either anchor (4052.130042ms)
+✔ a genuinely constructed wooden lever opens the mouth and weak wall without borrowing the Keeper hammer (2418.023291ms)
+✔ a tool left with waiting Milo in the court stays unavailable upstairs and can be physically collected after returning (4753.919ms)
+✔ a guest crown can be left in the actual court, collected on a later visit, and cannot award a second role (3215.831791ms)
+✔ after a refused charter pledge, actual ordinary persuasion can earn cooperation without fabricating a second crown (3235.03725ms)
+✔ a stolen crown remains physical property through retreat and a later checked court agreement (3585.23425ms)
+✔ original cheese can distract the crocodiles while saved local fruit settles the actual bank animal (2339.067583ms)
+✔ food spent on an expired distraction does not permit a late unsupported crossing, but real boards provide a changed plan (5694.18525ms)
+✔ a failed non-local food distraction preserves its real food for a later different animal approach (6336.223792ms)
+✔ a waiting companion holding food on the opposite bank cannot transfer it through water, then can rejoin after a real crossing (7185.135834ms)
+✔ the actual borrowed Keeper hammer can be returned after exploring both hidden routes without becoming a gift (7111.664667ms)
+✔ a splintered constructed lever cannot open either hidden route, but the real stairs allow a changed tool plan (7143.215542ms)
+✔ the settled bank animal and its exact last ride position survive a solo upstairs visit and a second real ride (6370.19375ms)
+✔ old unmarked animal replay remains exact and v1 partial returns retain their earlier scene while v2 captures the actual moved endpoint (17941.815583ms)
+✔ a simulated provider ride is marked only when returned as a new request and keeps the actual bank position after return and revisit (4991.026959ms)
+✔ Journey safely reuses an actual intact secured crossing before distinct upstairs travel (1970.06325ms)
+✔ a carried raft is not invented secured support; failed crossing stops before travel and actual retry replays (3414.190708ms)
+✔ an actual crafted raft secured through a real crossing remains safely reusable for the Journey return (3083.490708ms)
+✔ a safe supported crossing completes before a failed bold wall climb, without moving waiting Milo or travelling (9266.417542ms)
+✔ when both supports are gone, an unsupported crossing can fail first or a later climb can fail after reaching the ledge (11575.046791ms)
+✔ existing marked and unmarked journals retain their original compound-return risk without the new exact discriminator (11724.796292ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86719.673166

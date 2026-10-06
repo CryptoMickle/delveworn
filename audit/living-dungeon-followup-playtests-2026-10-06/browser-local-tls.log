@@ -1,0 +1,21 @@
+
+Running 12 tests using 2 workers
+
+(node:11410) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11409) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:68:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (18.9s)
+  ✓   1 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:68:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (23.3s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:100:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (5.7s)
+  ✓   4 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:100:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (7.0s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (10.6s)
+  ✓   6 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (12.6s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (10.5s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (11.9s)
+  ✓   9 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:155:5 › a refused safekeeping return leaves the seal with its holder; a later negotiated return keeps player ownership (38.3s)
+  ✓  11 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:180:5 › the ridden wildebeest stays where it stopped after going upstairs and revisiting the river (7.2s)
+  ✓  10 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:155:5 › a refused safekeeping return leaves the seal with its holder; a later negotiated return keeps player ownership (42.7s)
+  ✓  12 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:180:5 › the ridden wildebeest stays where it stopped after going upstairs and revisiting the river (8.2s)
+
+  12 passed (1.8m)

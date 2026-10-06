@@ -1,0 +1,31 @@
+
+Running 18 tests using 2 workers
+
+(node:12833) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12834) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 0 (11.4s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:68:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (16.7s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:100:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (7.8s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 99 (13.6s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (9.2s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:92:5 › Safari ground output: inspect, pick up, reload and return upstairs with one simulated proposal (12.1s)
+(node:12887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:68:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (30.3s)
+  ✓   7 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (35.1s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:100:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (48.4s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:161:5 › a refused safekeeping return leaves the seal with its holder; a later negotiated return keeps player ownership (54.0s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:186:5 › the ridden wildebeest stays where it stopped after going upstairs and revisiting the river (6.5s)
+(node:12996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (13.4s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (10.3s)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 0 (13.8s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 99 (9.7s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:92:5 › Safari ground output: inspect, pick up, reload and return upstairs with one simulated proposal (14.4s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:161:5 › a refused safekeeping return leaves the seal with its holder; a later negotiated return keeps player ownership (37.2s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:186:5 › the ridden wildebeest stays where it stopped after going upstairs and revisiting the river (8.3s)
+
+  18 passed (3.1m)

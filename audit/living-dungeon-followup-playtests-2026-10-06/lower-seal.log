@@ -1,0 +1,27 @@
+✖ linked ownership regression: the Overseer can peacefully return the player’s gifted seal after safekeeping and a return visit (15027.498916ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15285.829583
+
+✖ failing tests:
+
+test at tests/journey-lower-followup-playtest.test.ts:2:19584
+✖ linked ownership regression: the Overseer can peacefully return the player’s gifted seal after safekeeping and a return visit (15027.498916ms)
+  AssertionError [ERR_ASSERTION]: A real current holder must be able to agree to return the player-owned seal: The person must hold and own the item before agreeing to hand it over.
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-lower-followup-playtest.test.ts:276:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "ca364912d4cfb6a2139d72e30e395fcc9b115f9c",
+  "newChecks": {
+    "early": 13,
+    "lower": 15,
+    "discovery": 15,
+    "totalUnique": 43
+  },
+  "regressions": {
+    "mainPassed": 219,
+    "mainFailed": 0,
+    "lateAddedInjectedCustodyProvider": {
+      "passed": 1,
+      "failed": 0
+    },
+    "note": "Do not add the new43, targeted reruns or browser profiles to the overlapping main219."
+  },
+  "browser": {
+    "localNew": {
+      "passed": 12,
+      "failed": 0
+    },
+    "baselinePublicCorrected": {
+      "passed": 6,
+      "failed": 2,
+      "failure": "Clipped return button in small WebKit before the fix"
+    },
+    "candidate": {
+      "passed": 18,
+      "failed": 0,
+      "new": 12,
+      "existing": 6
+    },
+    "public": {
+      "passed": 18,
+      "failed": 0,
+      "note": "Overlapping post-publication check of the same candidate cases; not additional unique coverage."
+    }
+  },
+  "livePaidAiCalls": 0,
+  "liveSpeechCalls": 0,
+  "realUserStoresAccessed": 0
+}

@@ -1,0 +1,87 @@
+
+Running 8 tests using 2 workers
+
+(node:8892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8891) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:67:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (28.8s)
+  ✓  1 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:67:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (29.3s)
+  ✓  3 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:99:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (8.9s)
+  ✓  4 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:99:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (11.7s)
+  ✓  5 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (9.2s)
+  ✘  6 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (7.0s)
+(node:9082) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  8 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (6.9s)
+  ✓  7 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (13.5s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) 
+
+    Error: The entire actual return control must be visible before any automatic click or panel scroll.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      140 |   return rect.top>=top-1&&rect.bottom<=bottom+1;
+      141 |  });
+    > 142 |  expect(fullyVisible,'The entire actual return control must be visible before any automatic click or panel scroll.').toBe(true);
+          |                                                                                                                      ^
+      143 |  await button.click();await expect.poll(async()=>(await world(page)).turn).toBeGreaterThan(before.turn);await finish(page);
+      144 |  const after=await world(page);
+      145 |  expect(after.room).toBe(draw===0?0:13);expect(after.turn-before.turn).toBe(draw===0?3:2);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:142:118
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-baseline-corrected/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-baseline-corrected/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-baseline-corrected/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-baseline-corrected/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) 
+
+    Error: The entire actual return control must be visible before any automatic click or panel scroll.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      140 |   return rect.top>=top-1&&rect.bottom<=bottom+1;
+      141 |  });
+    > 142 |  expect(fullyVisible,'The entire actual return control must be visible before any automatic click or panel scroll.').toBe(true);
+          |                                                                                                                      ^
+      143 |  await button.click();await expect.poll(async()=>(await world(page)).turn).toBeGreaterThan(before.turn);await finish(page);
+      144 |  const after=await world(page);
+      145 |  expect(after.room).toBe(draw===0?0:13);expect(after.turn-before.turn).toBe(draw===0?3:2);
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:142:118
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-baseline-corrected/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-baseline-corrected/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-baseline-corrected/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-baseline-corrected/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) 
+    [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:128:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) 
+  6 passed (1.0m)

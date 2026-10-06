@@ -1,0 +1,35 @@
+✖ the settled bank animal and its exact last ride position survive a solo upstairs visit and a second real ride (3868.878625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4116.024958
+
+✖ failing tests:
+
+test at tests/journey-discovery-followup-playtest.test.ts:2:17574
+✖ the settled bank animal and its exact last ride position survive a solo upstairs visit and a second real ride (3868.878625ms)
+  AssertionError [ERR_ASSERTION]: The animal must still be at the actual last ride endpoint, not its initial spawn.
+  + actual - expected
+  
+    {
+      left: 82,
+  +   top: 35
+  -   top: 72
+    }
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-discovery-followup-playtest.test.ts:211:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { left: 82, top: 35 },
+    expected: { left: 82, top: 72 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

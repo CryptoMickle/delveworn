@@ -1,0 +1,31 @@
+
+Running 18 tests using 2 workers
+
+(node:12367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 0 (14.8s)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:68:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (18.0s)
+  ✓   4 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:100:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (4.9s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 99 (10.0s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-room-escape.spec.ts:92:5 › Safari ground output: inspect, pick up, reload and return upstairs with one simulated proposal (28.8s)
+(node:12461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (55.0s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:68:5 › a queued absent-companion request pauses; returning and recalling Milo reunites him without reviving the old plan (35.6s)
+  ✓   8 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (33.7s)
+  ✓   9 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:100:5 › changing rooms while Tilly thinks cancels the old reply and preserves an unrelated queued intention (23.0s)
+  ✓  10 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:161:5 › a refused safekeeping return leaves the seal with its holder; a later negotiated return keeps player ownership (48.1s)
+  ✓  11 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (51.7s)
+  ✓  12 [desktop-chromium] › tests/e2e/journey-followup-player-ui.spec.ts:186:5 › the ridden wildebeest stays where it stopped after going upstairs and revisiting the river (7.2s)
+(node:12588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (33.3s)
+  ✓  14 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 0 (32.1s)
+  ✓  16 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:62:30 › stranded river UI: explicit recovery with controlled draw 99 (12.5s)
+  ✓  17 [small-iphone-webkit] › tests/e2e/journey-room-escape.spec.ts:92:5 › Safari ground output: inspect, pick up, reload and return upstairs with one simulated proposal (14.1s)
+  ✓  15 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:161:5 › a refused safekeeping return leaves the seal with its holder; a later negotiated return keeps player ownership (36.6s)
+  ✓  18 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:186:5 › the ridden wildebeest stays where it stopped after going upstairs and revisiting the river (19.2s)
+
+  18 passed (4.2m)

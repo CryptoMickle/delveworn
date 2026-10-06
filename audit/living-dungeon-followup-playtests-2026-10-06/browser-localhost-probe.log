@@ -1,0 +1,90 @@
+
+Running 2 tests using 1 worker
+
+(node:11224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) (15.3s)
+(node:11266) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) (15.2s)
+
+
+  1) [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      27 |  return {unexpected,errors};
+      28 | }
+    > 29 | async function enter(page:Page){await page.goto('/living-dungeon/campaign');await expect(page.getByLabel('The room as it is now')).toBeVisible();}
+         |                                                                                                                                    ^
+      30 | async function finish(page:Page){
+      31 |  const playback=page.getByLabel('Room playback'),done=playback.getByRole('button',{name:'Done',exact:true});
+      32 |  if(await done.isVisible())await done.click();
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:29:132)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:132:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-localhost-probe/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-localhost-probe/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-localhost-probe/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-localhost-probe/journey-followup-player-ui-8d765--actual-failed-step-draw-0--small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByLabel('The room as it is now')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByLabel('The room as it is now') with timeout 10000ms
+      - waiting for getByLabel('The room as it is now')
+
+
+      27 |  return {unexpected,errors};
+      28 | }
+    > 29 | async function enter(page:Page){await page.goto('/living-dungeon/campaign');await expect(page.getByLabel('The room as it is now')).toBeVisible();}
+         |                                                                                                                                    ^
+      30 | async function finish(page:Page){
+      31 |  const playback=page.getByLabel('Room playback'),done=playback.getByRole('button',{name:'Done',exact:true});
+      32 |  if(await done.isVisible())await done.click();
+        at enter (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:29:132)
+        at /Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-followup-player-ui.spec.ts:132:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-localhost-probe/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-followup-playtests-2026-10-06/browser-localhost-probe/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-followup-playtests-2026-10-06/browser-localhost-probe/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-followup-playtests-2026-10-06/browser-localhost-probe/journey-followup-player-ui-15808-actual-failed-step-draw-30--small-iphone-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 0) 
+    [small-iphone-webkit] › tests/e2e/journey-followup-player-ui.spec.ts:129:30 › a return with both supports missing is discoverable without panel scrolling and stops at the actual failed step (draw 30) 

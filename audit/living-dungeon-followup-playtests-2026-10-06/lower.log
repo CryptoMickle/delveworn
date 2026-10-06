@@ -1,0 +1,44 @@
+✔ linked rescue: Thud uses restored water power; the player returns for waiting Milo before their final exit (33510.26625ms)
+✔ linked custody: departing Thud sets down the borrowed seal; its owner and return promise survive collection and return (50614.538666ms)
+✔ linked loan: releasing a seal obligation leaves real wired authority; returning the seal does not undo actual Heart choices (26485.433042ms)
+✔ linked trade: exchanging the actual forged mitt for the seal transfers both owners without friendship or gate permission (24597.525042ms)
+✔ linked refusal: a promised seal loan can fail, then succeed and be returned without losing the earlier obligation (14609.239417ms)
+✔ linked company: a borrowed seal stays with waiting Milo; returning to him restores actual authority and a shared escape (17518.112666ms)
+✔ linked reuse: real fitted pump wood can become a chosen lever at the lift after detaching it, without duplicating the old part (13927.604792ms)
+✔ linked help: Milo releases a temporary sluice hold on travel; returning to fit the real support restores water-powered escape (17217.045667ms)
+✔ linked gate refusal: seal handover does not grant the Overseer’s door service; refusal can be retried without losing the seal (8639.110875ms)
+✔ linked foundry setback: a deliberately chosen loose metal tool replaces the destroyed fitted patch; the existing mitt remains usable (12421.055083ms)
+✔ linked ownership regression: the Overseer can peacefully return the player’s gifted seal after safekeeping and a return visit (13665.580042ms)
+✔ linked custody repair: Thud returns the harness he gave away so its owner can restore the manual lift (12346.790959ms)
+✔ linked third-party custody: Thud returning the Overseer’s borrowed seal preserves its actual owner and return promise (15436.855125ms)
+✔ historical compatibility: the actual promise-success and handover-refusal retain their complete pre-fix world, save and journal (5720.1295ms)
+✖ injected AI transport: the real safekeeping request preserves return-held meaning and resolves the owner-correct pickup (4988.399959ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 272008.686625
+
+✖ failing tests:
+
+test at tests/journey-lower-followup-playtest.test.ts:2:26337
+✖ injected AI transport: the real safekeeping request preserves return-held meaning and resolves the owner-correct pickup (4988.399959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Ask the Overseer to return my own control seal from safekeeping.'
+  
+      at TestContext.<anonymous> (/Users/mikkelraaholt/.codex/.chatgpt-projects/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/journey-lower-followup-playtest.test.ts:395:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Ask the Overseer to return my own control seal from safekeeping.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
