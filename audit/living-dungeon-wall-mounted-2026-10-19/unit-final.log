@@ -1,0 +1,24 @@
+✔ new exploration preserves the historical worktable and adds no paths to an unmarked save (3.189792ms)
+✔ the authored exploration fixtures remain inspectable without invisible worktables (3552.884167ms)
+✔ river sides are physical and free walking cannot perform an unchecked crossing (1978.670167ms)
+✔ the chest and claimed crown graphics follow resolved facts (2117.2505ms)
+✔ clue and opened chest facts appear in the frame that actually explains them (34.42425ms)
+✔ riding is presented only after contact and dismount restores actual free walking (1912.087958ms)
+✔ returning from a ride visibly dismounts before the checked crossing (1829.231041ms)
+✔ the cracked wall and mouth mount within the back masonry without moving saved approach points (0.650083ms)
+✔ a real tool operation meets the mounted mouth and leaves the saved simulation unchanged (405.21625ms)
+✔ Kevin hands the hammer from his body to the actual receiver, rather than from one floor icon to another (30.120875ms)
+✔ Gary unlocking Milo with his retained key poses Gary and the captive, without posing the distant player (47.786042ms)
+✔ consuming a carried item stays at the player’s hand and face after that item disappears from the world (2.291958ms)
+✔ Milo keeps working through the confirmed joint repair rather than falling back to his idle animation (345.299625ms)
+✔ collecting the actual loose bell reaches the receiving hand while its snapshot retains the table source (43.126666ms)
+✔ confirmed theft reaches from Gary without posing a willing gift, while a bold negotiated gift still has offering and receiving roles (266.863125ms)
+✔ a bound sword holder drops the actual sword without offering it, while voluntary placement remains deliberate (154.946875ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12103.48975

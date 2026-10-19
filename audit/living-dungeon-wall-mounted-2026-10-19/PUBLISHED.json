@@ -1,0 +1,16 @@
+{
+  "id": "dpl_ApWcXKMfo3XHhT5pp29b2EnZWqfL",
+  "url": "https://delveworn-bd0twp54c-crypto-mickle.vercel.app",
+  "customDomain": "https://delveworn.app",
+  "sourceCommit": "95128e9a5110cf4b98a875f2463bcc2d29c99faa",
+  "target": "production",
+  "readyState": "READY",
+  "framework": "Next.js 16.3.3",
+  "buildDuration": "1m 17s (Vercel inspect)",
+  "verifiedAt": "2026-10-19T13:47:44.809273+00:00",
+  "publicBrowser": "12/12 passed",
+  "runtimeErrorScan": "One bounded 10-minute error-level scan returned no logs; not a universal no-error guarantee",
+  "drains": "Not inspected or changed",
+  "monitoring": "Existing configuration unchanged; no continuous monitoring added",
+  "paidAiSpeechTranscriptionCalls": 0
+}

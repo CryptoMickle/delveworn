@@ -1,0 +1,23 @@
+
+Running 12 tests using 2 workers
+
+(node:11319) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in page view (intact) (10.5s)
+  ✓   1 [small-iphone-webkit] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in page view (intact) (11.6s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in page view (broken and opened) (11.2s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in room view (intact) (7.8s)
+  ✓   4 [small-iphone-webkit] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in page view (broken and opened) (18.6s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in room view (intact) (6.1s)
+  ✓   6 [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in room view (broken and opened) (19.3s)
+(node:11509) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [landscape-webkit] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in page view (intact) (7.2s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in room view (broken and opened) (24.5s)
+  ✓  10 [landscape-webkit] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in page view (broken and opened) (11.8s)
+  ✓  11 [landscape-webkit] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in room view (intact) (3.5s)
+  ✓  12 [landscape-webkit] › tests/e2e/journey-wall-mounted.spec.ts:95:7 › wall fixtures stay on the back wall in room view (broken and opened) (11.2s)
+
+  12 passed (1.4m)

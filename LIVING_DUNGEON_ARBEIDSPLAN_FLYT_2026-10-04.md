@@ -1,5 +1,14 @@
 # Arbeidsplan for bedre flyt og handlefrihet i Living Dungeon
 
+## Veggmontert murverk og ansikt, 19. oktober
+
+**Publisert og offentlig kontrollert — `95128e9`, `dpl_ApWcXKMfo3XHhT5pp29b2EnZWqfL`:** Den knusbare veggen og steinansiktet er visuelt festet i Watch Rooms bakvegg. Størrelse, dempet varm steinfarge og myke ytterkanter binder dem til murverket. De er faste trykkflater med synlige navn også under gange; verktøy og festede tau følger den synlige grafikken. Gamle tilnærmingspunkter, navigasjon, journaler og lagrede posisjoner er bevart.
+
+**Kontroll:** Relevant discovery-/lagringsgruppe 86/86 og endelig, overlappende scene-/samhandlingsgruppe 16/16 består. De samme 12/12 lokale og offentlige nettleserprøvene består i side-/romvisning på desktop Chromium, stående liten WebKit-mobil og liggende WebKit-mobil. Første 11/12-kjøring og testens gåtidsrace er bevart; kun testens native animasjonspause er rettet, ikke produksjonens gangtid. Typer, lint og produksjonsbygg består; root og separat reviewer har sett faktiske bilder. Ingen betalende AI-/tale-/transkripsjonskall eller brukerlagringer er brukt. [Rapport](audit/living-dungeon-wall-mounted-2026-10-19/RESULTAT.md), [kontroller](audit/living-dungeon-wall-mounted-2026-10-19/CHECKS.json), [publisert versjon](audit/living-dungeon-wall-mounted-2026-10-19/PUBLISHED.json).
+
+**Neste eksisterende kontroll:** Denne grafikkrettingen er ferdig. Malt påkledd forkledning og eksisterende klippet fakkeltekst står fortsatt separat. Fysisk iPhone, mikrofon, hørbar Marin, VoiceOver, TV og faktisk førstegangsspiller/innlevelse er uutført. Modeller, kvoter, lagringsformater og automasjonen er uendret. Ingen ny generell grafikkplan eller betalt prøveramme er åpnet.
+
+
 ## Mindre AI-arbeid og rask vanlig oppplukking, 7. oktober
 
 **Publisert og offentlig kontrollert — `bc86940`, `dpl_EbiTNgsHSiRzDBQT7BgZWU38QJAv`:** Den kompakte instruksen er 7,91 % kortere i bytes. Eksplisitt cachegrense gjenbruker uendrede regler, med dagens verdensdata etter grensen. Eksakt trygg oppplukking fra originalens kjente, uendrede gjenstandslager bruker vanlig motor/animert én-turshandling uten modellkall. Eierskap, risiko, reserverte/tilkoblede ting, spillerlagde navn, uklare ønsker og kreativitet beholder AI. Offentlig regelprøve svarte på 1016 ms med 0 providerforsøk.

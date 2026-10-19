@@ -1,0 +1,66 @@
+
+Running 12 tests using 2 workers
+
+(node:10291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10290) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in page view (intact) (3.2s)
+  ✓   2 [small-iphone-webkit] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in page view (intact) (4.5s)
+  ✓   3 [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in page view (broken and opened) (6.3s)
+  ✓   5 [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in room view (intact) (2.1s)
+  ✓   4 [small-iphone-webkit] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in page view (broken and opened) (9.3s)
+  ✓   7 [small-iphone-webkit] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in room view (intact) (3.9s)
+  ✓   8 [small-iphone-webkit] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in room view (broken and opened) (9.8s)
+(node:10452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   6 [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in room view (broken and opened) (17.3s)
+  ✓   9 [landscape-webkit] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in page view (intact) (3.6s)
+  ✓  10 [landscape-webkit] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in page view (broken and opened) (7.0s)
+  ✓  11 [landscape-webkit] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in room view (intact) (2.5s)
+  ✓  12 [landscape-webkit] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in room view (broken and opened) (7.0s)
+
+
+  1) [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in room view (broken and opened) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-room-painting]')
+    Expected: "true"
+    Received: ""
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-room-painting]') with timeout 10000ms
+      - waiting for locator('[data-room-painting]')
+        24 × locator resolved to <div role="group" tabindex="0" data-light="lit" data-room-painting="true" data-compact-labels="false" class="journey-module__3VJEeW__painting journey-module__3VJEeW__walkable  " aria-label="Room floor. Tap clear floor to walk. Use arrow keys or WASD when focused.">…</div>
+           - unexpected value "null"
+
+
+      58 |   const bounds = (await canvas.boundingBox())!;
+      59 |   await canvas.click({ position: { x: bounds.width * (index ? .1 : .9), y: bounds.height * .85 } });
+    > 60 |   await expect(canvas).toHaveAttribute('data-walking', 'true');
+         |                        ^
+      61 |   // Hold the actual native walk so small mobile layouts have time to exercise
+      62 |   // a pointer hit while the walking state (and its hit-area rules) is active.
+      63 |   await canvas.locator('[data-person-id="player"]').evaluate(node => {
+        at inspectDuringWalk (/Volumes/WD Green 2TB/Arbeid/Codex-prosjekter/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-wall-mounted.spec.ts:60:24)
+        at /Volumes/WD Green 2TB/Arbeid/Codex-prosjekter/g-p-6a85f47104bc8191b60556c0ba4ca086/delveworn/frontend/tests/e2e/journey-wall-mounted.spec.ts:100:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../audit/living-dungeon-wall-mounted-2026-10-19/local/journey-wall-mounted-wall--11db3-oom-view-broken-and-opened--desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../audit/living-dungeon-wall-mounted-2026-10-19/local/journey-wall-mounted-wall--11db3-oom-view-broken-and-opened--desktop-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../audit/living-dungeon-wall-mounted-2026-10-19/local/journey-wall-mounted-wall--11db3-oom-view-broken-and-opened--desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../audit/living-dungeon-wall-mounted-2026-10-19/local/journey-wall-mounted-wall--11db3-oom-view-broken-and-opened--desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/e2e/journey-wall-mounted.spec.ts:78:7 › wall fixtures stay on the back wall in room view (broken and opened) 
+  11 passed (51.7s)

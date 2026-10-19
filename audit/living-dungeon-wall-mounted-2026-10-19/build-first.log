@@ -1,0 +1,15 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.3.3 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 1015ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 15.5s
+  Running TypeScript ...
+tests/journey-discovery-scene.test.ts(100,45): error TS2322: Type 'string[]' is not assignable to type '("wooden" | "metal" | "cloth" | "flexible" | "portable" | "edible" | "burning" | "wet" | "broken" | "open" | "bound" | "distracted" | "friendly" | "disguised" | "quiet" | "tool" | "barrier")[]'.
+  Type 'string' is not assignable to type '"wooden" | "metal" | "cloth" | "flexible" | "portable" | "edible" | "burning" | "wet" | "broken" | "open" | "bound" | "distracted" | "friendly" | "disguised" | "quiet" | "tool" | "barrier"'.
+Failed to type check.
+

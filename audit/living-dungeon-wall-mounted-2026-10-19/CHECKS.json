@@ -1,0 +1,40 @@
+{
+  "initialDiscoveryRegression": {
+    "passed": 86,
+    "total": 86,
+    "source": "captured tool output; exit 0; before final presentation-anchor test"
+  },
+  "finalDiscoveryAndInteraction": {
+    "passed": 16,
+    "total": 16,
+    "log": "unit-final.log",
+    "overlapsInitial": true
+  },
+  "paidAiSpeechTranscriptionCalls": 0,
+  "physicalIPhone": "unperformed",
+  "productionSimulation": "unchanged; visual mounts only; old discoveryPositions retained",
+  "localBrowser": {
+    "passed": 12,
+    "total": 12,
+    "profiles": [
+      "desktop Chromium",
+      "small portrait WebKit",
+      "landscape WebKit"
+    ],
+    "log": "browser-local-final.log"
+  },
+  "initialBrowser": {
+    "passed": 11,
+    "total": 12,
+    "reason": "Walk finished before late assertion; native route paused at creation in final test, no production timing change",
+    "log": "browser-local.log"
+  },
+  "publicBrowser": {
+    "passed": 12,
+    "total": 12,
+    "sameCasesAsLocal": true,
+    "log": "browser-public.log",
+    "isolatedSyntheticSaves": true
+  },
+  "visualReview": "Root plus independent reviewer viewed local screenshots; root viewed fresh public desktop, portrait and landscape WebKit screenshots."
+}
