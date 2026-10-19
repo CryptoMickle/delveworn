@@ -4,9 +4,10 @@ import { newLivingSave, restoreSave, resolve } from "../app/living-dungeon/journ
 import { roomLayout } from "../app/living-dungeon/journey/scene-layout";
 import { roomMaterials } from "../app/living-dungeon/journey/scene-details";
 import { floorObstacles, walkRoute } from "../app/living-dungeon/journey/navigation";
-import { discoveryProp, discoveryRoom, hasWorkbench } from "../app/living-dungeon/journey/discovery-scene";
-import { discoverySceneSave, type DiscoveryCheckpoint } from "./fixtures/discovery";
+import { discoveryProp, discoveryRoom, discoveryWallMount, hasWorkbench } from "../app/living-dungeon/journey/discovery-scene";
+import { discoveryJourney, discoverySceneSave, type DiscoveryCheckpoint } from "./fixtures/discovery";
 import { discoveryActionProposal, discoveryReadProposal } from "../app/living-dungeon/journey/discovery-rules";
+import { interactionAnchors } from "../app/living-dungeon/journey/interaction-presentation";
 import { stageRoomTurn } from "../app/living-dungeon/journey/interaction-staging";
 
 test("new exploration preserves the historical worktable and adds no paths to an unmarked save", () => {
@@ -86,4 +87,45 @@ test("returning from a ride visibly dismounts before the checked crossing", () =
   assert.equal(staged.beats[dismount].frame?.discovery?.riding,false);
   assert.equal(staged.beats[walk].frame?.discovery?.riding,false);
   assert.equal(staged.beats.at(-1)?.frame?.discovery?.riverSide,"ledge");
+});
+
+
+test("the cracked wall and mouth mount within the back masonry without moving saved approach points", () => {
+  const world = restoreSave(discoverySceneSave("opening"))!;
+  const snapshot = JSON.stringify(world), layout = roomLayout(world);
+  for (const id of ["discovery-wall", "discovery-face"]) {
+    const thing = world.things.find(t => t.id === id)!;
+    const mount = discoveryWallMount(world, id)!;
+    for (const tags of [thing.tags, [...thing.tags, "broken", "open"] as typeof thing.tags]) {
+      const art = discoveryProp({ ...thing, tags }, world)!;
+      assert.ok(mount.top - art.height / 667 * 100 >= 0, `${id} art stays below the ceiling`);
+      assert.ok(mount.top <= 18, `${id} base meets the back wall, not the floor`);
+      assert.equal(mount.left, layout.pointFor(id).left, "The painting stays aligned with its floor approach");
+    }
+  }
+  assert.deepEqual(layout.pointFor("discovery-wall"), { left: 12, top: 27 });
+  assert.deepEqual(layout.pointFor("discovery-face"), { left: 57, top: 22 });
+  assert.equal(discoveryWallMount(world, "discovery-stairs"), null);
+  assert.equal(discoveryWallMount({ ...world, discovery: undefined }, "discovery-wall"), null);
+  assert.equal(discoveryWallMount({ ...world, room: 14 }, "discovery-face"), null);
+  assert.equal(JSON.stringify(world), snapshot, "Wall mounting is presentation only");
+});
+
+
+test("a real tool operation meets the mounted mouth and leaves the saved simulation unchanged", () => {
+  const run = discoveryJourney(discoverySceneSave("chest-open"));
+  run.take("undercroft-hammer"); run.go(0); run.read("discovery-face");
+  const prepared = run.world();
+  const tool = prepared.things.find(t => t.id === "undercroft-hammer")!;
+  const snapshot = JSON.stringify(prepared);
+  const plan = discoveryActionProposal(prepared, "discovery-face", "open", "", [tool.id]);
+  const resolved = resolve(prepared, plan, 0);
+  assert.equal(resolved.success, true);
+  const staged = stageRoomTurn(prepared, plan, resolved);
+  const beat = staged.beats.find(b => b.interaction?.target === "discovery-face")!;
+  assert.ok(beat, "The checked operation has a visible interaction");
+  const target = interactionAnchors(beat, beat.frame!).to;
+  assert.equal(target.left, 57);
+  assert.ok(target.top > 0 && target.top < 16.5, "The tool meets the wall art, not its old floor anchor");
+  assert.equal(JSON.stringify(prepared), snapshot);
 });

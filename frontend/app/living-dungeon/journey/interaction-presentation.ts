@@ -5,6 +5,7 @@ import { CHARACTER_ART_SCALE, PROP_SCALE, visibleActorHeight, type SceneCharacte
 import { floorScale, type Point } from './navigation';
 import { isMountedTorch } from './rooms';
 import { displayPropSize } from './prop-shape';
+import { discoveryProp, discoveryWallMount } from './discovery-scene';
 
 /** Presentation anchors use the same perspective as the painted actors. */
 export function interactionHand(feet: Point, actor: string, toward: Point): Point {
@@ -14,8 +15,10 @@ export function interactionHand(feet: Point, actor: string, toward: Point): Poin
   const direction = toward.left < feet.left ? -1 : 1;
   return { left: feet.left + direction * height * size.aspect * .16 * .667, top: feet.top - height * .43 };
 }
-export function interactionTarget(feet: Point, thing?: Thing): Point {
+export function interactionTarget(feet: Point, thing?: Thing, world?: World): Point {
   if (!thing || thing.kind === 'person') return feet;
+  const mount = world && discoveryWallMount(world, thing.id);
+  if (mount) return { left: mount.left, top: mount.top - discoveryProp(thing, world)!.height / 6.67 * .45 };
   const height = isMountedTorch(thing) ? 94 : /(?:door|gate|hatch|return)/.test(thing.id) ? 130 : 42;
   return { left: feet.left, top: feet.top - height / 6.67 * .45 };
 }
@@ -79,7 +82,7 @@ export function interactionAnchors(beat: RoomBeat, world: World) {
     return { from: hand, to: action.kind === 'consume' ? { ...hand, top: hand.top - 2 } : hand };
   }
   return {
-    from: action.gesture === 'pickup' ? interactionTarget(fromFeet, action.materials?.[0]) : fromPerson ? interactionHand(fromFeet, action.actor, toFeet) : interactionTarget(fromFeet, world.things.find(thing => thing.id === action.actor)),
-    to: action.kind === 'place' ? toFeet : toPerson ? interactionHand(toFeet, toPerson.id, fromFeet) : interactionTarget(toFeet, target),
+    from: action.gesture === 'pickup' ? interactionTarget(fromFeet, action.materials?.[0], world) : fromPerson ? interactionHand(fromFeet, action.actor, toFeet) : interactionTarget(fromFeet, world.things.find(thing => thing.id === action.actor), world),
+    to: action.kind === 'place' ? toFeet : toPerson ? interactionHand(toFeet, toPerson.id, fromFeet) : interactionTarget(toFeet, target, world),
   };
 }

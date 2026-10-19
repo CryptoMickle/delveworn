@@ -5,7 +5,7 @@ import { onWorkbench, WALL_TORCH_POSITION, WORKBENCH_WIDTH, WORKBENCH_ASPECT } f
 import type { Thing, World } from "./engine";
 import { roomDefinition, isMountedTorch } from "./rooms";
 import { loosePropSize } from "./prop-shape";
-import { discoveryPositions, discoveryPersonPosition, discoveryPersonPlacementAllowed, discoveryTorchPosition, hasWorkbench } from "./discovery-scene";
+import { discoveryPositions, discoveryPersonPosition, discoveryPersonPlacementAllowed, discoveryTorchPosition, discoveryWallMount, hasWorkbench } from "./discovery-scene";
 
 export type Point = { left: number; top: number };
 export const EXIT_POSITION = { left: 88, top: 39 };
@@ -113,7 +113,7 @@ export function sceneLocation(world: World, thing: Thing): string {
   if (attached) return `Attached to ${world.things.find(t => t.id === attached.target)?.name ?? "an object"}`;
   if (thing.id === "supply-hatch") return "Left passage · to the supply alcove";
   if (thing.id === "alcove-return") return "Return passage · to Kevin’s stores";
-  if (isMountedTorch(thing)) return "Back wall";
+  if (isMountedTorch(thing) || discoveryWallMount(world, thing.id)) return "Back wall";
   if (thing.position && zones.includes(thing.place)) { const p=thing.position; return `On the floor · ${p.top < 40 ? "back" : p.top > 72 ? "front" : "middle"} ${p.left < 33 ? "left" : p.left > 67 ? "right" : "centre"}`; }
   const actual = world.actors?.[thing.id] ?? (thing.id === "player" ? world.navigation?.point : undefined);
   if (thing.kind === "person" && actual) {

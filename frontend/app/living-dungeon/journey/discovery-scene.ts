@@ -44,6 +44,15 @@ export function discoveryPositions(world: World): Record<string, Point> {
   }
 }
 
+/** Wall paintings use a visual mount above the floor. Keep discoveryPositions
+ * unchanged: those approach points also validate historical saved actions. */
+export function discoveryWallMount(world: World, id: string): Point | null {
+  if (!world.discovery || world.room !== 0) return null;
+  if (id === "discovery-wall") return { left: 12, top: 16.5 };
+  if (id === "discovery-face") return { left: 57, top: 16.5 };
+  return null;
+}
+
 export function discoveryPersonPosition(world: World, thing: Thing): Point | null {
   if (!discoveryRoom(world)) return null;
   const fixed: Record<string, Point> = {
@@ -65,8 +74,8 @@ export function discoveryProp(thing: Thing, world?: World): { asset: string; hei
   const shared = "/living-dungeon/discovery/";
   const open = thing.tags.includes("open");
   switch (thing.id) {
-    case "discovery-wall": return { asset: `${shared}weak-wall-${open || thing.tags.includes("broken") ? "broken" : "intact"}-v1.webp`, height: 135, aspect: open || thing.tags.includes("broken") ? 1255/1178 : 1102/1398, label: open ? "WAY DOWN" : thing.tags.includes("broken") ? "LEDGE EXPOSED" : "CRACKED WALL" };
-    case "discovery-face": return { asset: `${shared}carved-mouth-v1.webp`, height: 132, aspect: 1227/1282, label: open ? "MOUTH OPEN" : "CARVED MOUTH" };
+    case "discovery-wall": return { asset: `${shared}weak-wall-${open || thing.tags.includes("broken") ? "broken" : "intact"}-v1.webp`, height: 104, aspect: open || thing.tags.includes("broken") ? 1255/1178 : 1102/1398, label: open ? "WAY DOWN" : thing.tags.includes("broken") ? "LEDGE EXPOSED" : "CRACKED WALL" };
+    case "discovery-face": return { asset: `${shared}carved-mouth-v1.webp`, height: 104, aspect: 1227/1282, label: open ? "MOUTH OPEN" : "CARVED MOUTH" };
     case "hidden-court-door": return !world.discovery.known.includes("face-inscription") ? { asset: `${shared}weak-wall-intact-v1.webp`, height: 132, aspect: 1102/1398, label: "WALL SEAM" } : null;
     case "password-chest": return { asset: `${shared}password-chest-${open ? "open" : "closed"}-v1.webp`, height: open ? 109 : 94, aspect: open ? 1263/1226 : 1348/1126, label: open ? "CHEST OPEN" : "PASSWORD CHEST" };
     case "password-plaque": case "face-inscription": return { asset: "/living-dungeon/items/custody-record-v1.webp", height: 62, aspect: 1.1 };

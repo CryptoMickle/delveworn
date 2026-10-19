@@ -531,3 +531,12 @@
 .travelRecovery>button>small{margin-top:6px;font-size:.8em;color:#cad5b9;line-height:1.35}
 .travelRecovery>details{font-size:.85rem;color:#bac4b0}
 .travelRecovery>details>summary{min-height:44px;padding-block:10px;cursor:pointer}
+
+/* These fixed discoveries are inset in the back masonry, above the floor.
+   They retain their labels and touch targets while people walk beneath them. */
+.page .roomProp[data-wall-mounted=true]{filter:none}
+.page .roomProp[data-wall-mounted=true]>small{display:block}
+
+/* Match the warm, recessed masonry and soften the cutout's outside seam.
+   Only fixed stonework is treated; flame, actors and carried items keep their light. */
+.page .roomProp[data-wall-mounted=true]>svg:first-child{filter:sepia(.18) saturate(.7) brightness(.82);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(0deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
