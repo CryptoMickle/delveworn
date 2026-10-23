@@ -42,7 +42,7 @@ export default async function OnchainLeaderboardPage({ searchParams }: PageProps
       <section className="onchain-leaderboard-intro" aria-labelledby="somnia-standings-heading">
         <p className="descent-kicker">LIVE TESTNET · CHAIN ID {activeDeployment.chain.id}</p>
         <h1 id="somnia-standings-heading">Deepest Descent</h1>
-        <p>Every placement comes from the active Delveworn contract. No score form, nickname or extra transaction is required.</p>
+        <p>Every placement comes from the active Delveworn contract. Display names are optional; the gameplay address and transaction proof stay visible.</p>
       </section>
 
       <nav className="onchain-leaderboard-page-nav" aria-label="Onchain leaderboard navigation">

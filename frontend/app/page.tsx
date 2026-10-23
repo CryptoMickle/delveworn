@@ -3,7 +3,10 @@ import DungeonHome from "./dungeon-home";
 import { isSomniaDeployment } from "./deployment";
 
 const onchainNetwork = isSomniaDeployment(process.env.NEXT_PUBLIC_DEPLOYMENT) ? "Somnia Shannon Testnet" : "RISE Testnet";
-const description = `Play Weekly Challenge: The First Descent, explore Endless Practice, or take your run onchain on ${onchainNetwork}. Fight monsters, collect relics and live with your choices.`;
+const showOnchain = !isSomniaDeployment(process.env.NEXT_PUBLIC_DEPLOYMENT);
+const description = showOnchain
+  ? `Play Weekly Challenge: The First Descent, explore Endless Practice, or take your run onchain on ${onchainNetwork}. Fight monsters, collect relics and live with your choices.`
+  : "Play Weekly Challenge: The First Descent, explore Endless Practice, or find your own solutions in The Living Dungeon. Fight monsters, collect relics and live with your choices.";
 
 export const metadata: Metadata = {
   title: "Delveworn · Weekly Challenge: The First Descent",
@@ -14,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <DungeonHome onchainNetwork={onchainNetwork} />;
+  return <DungeonHome onchainNetwork={onchainNetwork} showOnchain={showOnchain} />;
 }

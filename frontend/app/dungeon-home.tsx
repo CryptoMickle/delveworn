@@ -26,7 +26,7 @@ function ModeSigil({ mode }: { mode: DungeonMode }) {
   </svg>;
 }
 
-export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string }) {
+export default function DungeonHome({ onchainNetwork, showOnchain = true }: { onchainNetwork: string; showOnchain?: boolean }) {
   const [mode, setMode] = useState<DungeonMode>("weekly");
   const [weeklyResumable, setWeeklyResumable] = useState(false);
   const router = useRouter();
@@ -34,6 +34,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
   const livingEntry = journeyEntry(livingSaves);
   const audio = useGameAudio();
   const networkBrand = onchainNetwork.split(" ")[0];
+  const modes: DungeonMode[] = showOnchain ? ["weekly", "practice", "living-dungeon", "onchain"] : ["weekly", "practice", "living-dungeon"];
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const challengeId = weeklyDescentIdForDate();
@@ -106,8 +107,8 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
         </header>
         <div data-keyboard-actions>
           <p className={styles.chapter}><span>THE DUNGEON REGISTER</span><span>Choose your way down</span></p>
-          <div className={styles.modes} role="group" aria-label="Choose your dungeon">
-            {(["weekly", "practice", "living-dungeon", "onchain"] as const).map((value, index) => (
+          <div className={styles.modes} data-mode-count={modes.length} role="group" aria-label="Choose your dungeon">
+            {modes.map((value, index) => (
               <button key={value} type="button" className={styles.mode} aria-label={value === "weekly" ? "Weekly Challenge: The First Descent" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon · Experimental" : `${networkBrand} Onchain`} aria-pressed={mode === value} aria-controls="dungeon-details" data-keyboard-default={value === "weekly" ? "true" : undefined} onClick={() => setMode(value)}>
                 <span className={styles.sigil}><ModeSigil mode={value} /></span>
                 <span className={styles.modeNumber} aria-hidden="true">{["I", "II", "III", "IV"][index]}</span>
@@ -145,7 +146,7 @@ export default function DungeonHome({ onchainNetwork }: { onchainNetwork: string
           </section>
         </div>
         {(mode === "weekly" || mode === "practice") && <DungeonFieldGuide />}
-        <footer className={styles.footer}><span>DELVEWORN · WEEKLY · PRACTICE · LIVING DUNGEON · {onchainNetwork.toUpperCase()}</span><span>Dungeon management accepts no responsibility.</span></footer>
+        <footer className={styles.footer}><span>DELVEWORN · WEEKLY · PRACTICE · LIVING DUNGEON{showOnchain ? ` · ${onchainNetwork.toUpperCase()}` : ""}</span><span>Dungeon management accepts no responsibility.</span></footer>
       </div>
     </main>
   );

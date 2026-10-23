@@ -9,6 +9,7 @@ import { RunResultShare } from "./run-result-share";
 import { siteUrl } from "./site-origin";
 import { somniaTimingCopy } from "./deployment-copy";
 import { OnchainWalletControls } from "./onchain-wallet-controls";
+import { OnchainProfileEditor } from "./onchain-profile/editor";
 import { OnchainFaucet } from "./onchain-faucet";
 import { GameAutoScroll } from "./game-auto-scroll";
 import { createWalletViewGuard, type WalletView } from "./wallet-view-guard";
@@ -10348,6 +10349,34 @@ function DelvewornGame() {
         )
       : undefined;
 
+  const nameEditor = ACTIVE_ECOSYSTEM_NAME === "Somnia" && isMetaMask && wagmiAddress && connector
+    ? <OnchainProfileEditor
+        key={`${connectedAddress}:${wagmiAddress}`}
+        player={connectedAddress}
+        signer={wagmiAddress}
+        busy={walletControlsBusy}
+        signMessage={async message => {
+          const stillSelected = () => {
+            const current = getConnection(wagmiConfig);
+            return current.address?.toLowerCase() === wagmiAddress.toLowerCase()
+              && current.connector?.uid === connector.uid
+              && connectedAddressRef.current?.toLowerCase() === connectedAddress.toLowerCase();
+          };
+          if (!stillSelected()) throw new Error("Your wallet or play mode changed. Reopen the name panel and try again.");
+          const provider = asInjectedProvider(await connector.getProvider());
+          if (Number(await provider.request({ method: "eth_chainId" })) !== ACTIVE_CHAIN_ID) {
+            throw new Error("Switch MetaMask to Somnia Shannon Testnet before saving your name.");
+          }
+          if (!stillSelected()) throw new Error("Your wallet changed. Reopen the name panel and try again.");
+          const wallet = createWalletClient({ account: wagmiAddress, chain: ACTIVE_CHAIN, transport: custom(provider) });
+          // Only the owner signs a name change; the restricted gameplay key is never used.
+          const signature = await wallet.signMessage({ message });
+          if (!stillSelected()) throw new Error("Your wallet or play mode changed. The name was not saved.");
+          return signature;
+        }}
+      />
+    : undefined;
+
   const activeRoomMenu = (
     <div className="mt-4 space-y-3">
       <OnchainWalletControls
@@ -10355,6 +10384,7 @@ function DelvewornGame() {
         supportsSomniaSession={isMetaMask && supportsThirdwebSessionKeys()}
         busy={walletControlsBusy}
         leaderboardHref={`/onchain/leaderboard?player=${encodeURIComponent(connectedAddress)}`}
+        profileEditor={nameEditor}
         onEnableSomniaSession={() => void connectWallet("somnia-session")}
         onDisconnect={() => void resetWalletConnection()}
         onRevoke={() => void revokeSession()}
@@ -10537,6 +10567,7 @@ function DelvewornGame() {
             supportsSomniaSession={isMetaMask && supportsThirdwebSessionKeys()}
             busy={walletControlsBusy}
             leaderboardHref={`/onchain/leaderboard?player=${encodeURIComponent(connectedAddress)}`}
+            profileEditor={nameEditor}
             onEnableSomniaSession={() => void connectWallet("somnia-session")}
             onDisconnect={() => void resetWalletConnection()}
             onRevoke={() => void revokeSession()}

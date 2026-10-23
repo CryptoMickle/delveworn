@@ -14,6 +14,8 @@
 .onchain-leaderboard-heading button { min-height:44px; padding:9px 14px; border:1px solid #6e557b; border-radius:8px; background:#281d2f; color:#eadff0; font-size:11px; font-weight:800; }
 .onchain-leaderboard-heading button:hover:not(:disabled) { border-color:#c4b5fd; background:#392744; }
 .onchain-leaderboard-rule { margin:18px 0; color:#d7c8d7; font-size:13px; line-height:1.65; }
+.onchain-leaderboard-name-help { margin:-6px 0 18px; color:#b9acbd; font-size:12px; line-height:1.6; }
+.onchain-leaderboard tbody th > .onchain-leaderboard-name { display:block; max-width:240px; margin:0 0 5px; overflow-wrap:anywhere; white-space:normal; color:#f4e7cf; font-family:var(--font-geist-sans),sans-serif; font-size:14px; }
 .onchain-leaderboard-message { margin:16px 0; padding:12px 14px; border-left:3px solid #a78bfa; background:#211827; color:#dfd4e2; font-size:13px; line-height:1.55; }
 .onchain-leaderboard-proofbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 18px; margin:14px 0; color:#a99daf; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
 .onchain-leaderboard-table-wrap { overflow-x:auto; border:1px solid #433549; border-radius:10px; }

@@ -1,10 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 export type OnchainWalletControlsProps = {
   mode: "standard" | "somnia-session" | "rise-session";
   supportsSomniaSession: boolean;
   busy: boolean;
   leaderboardHref?: string;
+  profileEditor?: ReactNode;
   onEnableSomniaSession: () => void;
   onDisconnect: () => void;
   onRevoke: () => void;
@@ -15,6 +18,7 @@ export function OnchainWalletControls({
   supportsSomniaSession,
   busy,
   leaderboardHref,
+  profileEditor,
   onEnableSomniaSession,
   onDisconnect,
   onRevoke,
@@ -72,6 +76,7 @@ export function OnchainWalletControls({
           Waiting for the current action. Wallet controls unlock after confirmation.
         </p>
       )}
+      {profileEditor}
     </section>
   );
 }

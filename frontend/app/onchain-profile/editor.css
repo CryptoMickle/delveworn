@@ -1,0 +1,12 @@
+.onchain-name-editor { grid-column:1 / -1; min-width:0; margin-top:12px; border-top:1px solid #49384f; color:#dfd4e2; text-align:left; }
+.onchain-name-editor summary { display:list-item; min-height:44px; padding:12px 0; cursor:pointer; font-size:12px; font-weight:700; }
+.onchain-name-editor summary span { margin-left:6px; color:#b9acbd; font-size:10px; font-weight:400; }
+.onchain-name-editor form { margin:0 0 12px; }
+.onchain-name-editor label { display:block; margin-bottom:6px; color:#eadff0; font-size:12px; font-weight:700; }
+.onchain-name-fields { display:flex; flex-wrap:wrap; gap:8px; }
+.onchain-name-fields input { flex:1 1 160px; min-width:0; min-height:44px; padding:9px 11px; border:1px solid #8d719b; border-radius:7px; background:#100d14; color:#f4e7cf; font:inherit; font-size:14px; }
+.onchain-name-fields button { min-height:44px; padding:9px 14px; border:1px solid #b68b42; border-radius:7px; background:#f59e0b; color:#180e03; font-size:12px; font-weight:800; }
+.onchain-name-fields :disabled { opacity:.55; cursor:wait; }
+.onchain-name-editor form > p { max-width:620px; margin:9px 0 0; color:#b9acbd; font-size:11px; line-height:1.6; }
+.onchain-name-editor form > .onchain-name-message { color:#f6d992; }
+.onchain-name-editor input:focus-visible,.onchain-name-editor button:focus-visible,.onchain-name-editor summary:focus-visible { outline:2px solid #e9c678; outline-offset:3px; }

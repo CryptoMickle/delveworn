@@ -7,6 +7,7 @@ import { getRelicDefinition, type RelicDefinition } from "./relics";
 import { useGameAudio } from "./use-game-audio";
 import { GameLogo } from "./game-logo";
 import { DesktopNavigation, KeyboardHint } from "./desktop-navigation";
+import { isSomniaDeployment } from "./deployment";
 import {
   formatCombatRange,
   lethalRetaliationIsPossible,
@@ -455,7 +456,7 @@ export function GameHeader({
         <nav aria-label="Game modes" className="delveworn-modes">
           <Link href="/practice" aria-current={mode === "practice" ? "page" : undefined}>Practice</Link>
           <Link href="/challenge" aria-current={mode === "challenge" ? "page" : undefined}>Weekly</Link>
-          <Link href="/onchain" aria-current={mode === "onchain" ? "page" : undefined}>Onchain</Link>
+          {(mode === "onchain" || !isSomniaDeployment(process.env.NEXT_PUBLIC_DEPLOYMENT)) && <Link href="/onchain" aria-current={mode === "onchain" ? "page" : undefined}>Onchain</Link>}
           {mode === "onchain" && <Link href="/onchain/leaderboard">Standings</Link>}
         </nav>
         <GameLogo compact />
