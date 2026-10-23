@@ -359,8 +359,7 @@ html, body { background: #090909; color: #fafafa; color-scheme: dark; }
   .delveworn-navigation { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "home sound" "modes modes"; min-height: 96px; gap: 3px 8px; padding-bottom: 4px; margin-bottom: 4px; }
   .delveworn-navigation > .delveworn-home { grid-area: home; justify-self: start; }
   .delveworn-navigation > .delveworn-sound { grid-area: sound; justify-self: end; }
-  .delveworn-navigation > .delveworn-modes { grid-area: modes; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); justify-self: stretch; width: 100%; }
-  .delveworn-onchain-mode .delveworn-navigation > .delveworn-modes { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .delveworn-navigation > .delveworn-modes { grid-area: modes; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); justify-self: stretch; width: 100%; }
   .delveworn-navigation .delveworn-modes a { display: grid; min-height: 40px; padding: 0 5px; font-size: 10px; }
   .delveworn-sound { min-height: 44px; max-width: 88px; padding: 6px 8px; font-size: 10px; }
   .onchain-wallet-controls { grid-template-columns: minmax(0,1fr); gap: 5px; margin-bottom: 8px; padding-bottom: 8px; }
