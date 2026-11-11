@@ -56,6 +56,7 @@ export function WeeklyResultCard({ verified, incoming = false, onPlay, onchainNe
     </div>
     {notice && <p role="status">{notice}</p>}
     {fallback && <textarea className="weekly-share-link" aria-label="Verified result link" readOnly value={fallback} onFocus={event => event.currentTarget.select()} />}
+    {!incoming && <p className="weekly-community"><a href="https://discord.gg/eweKwsaBA" target="_blank" rel="noopener noreferrer">Share your run or suggest an improvement on Discord</a></p>}
     <details className="weekly-proof-details"><summary>Rules and result check</summary>
       <p>Rules v2 · {result.challengeId}. Every player starts with the same seed and kit. The result is rebuilt from {result.actionCount} legal actions, including loot collection and bypass.</p>
       <p>Rooms × 10,000; clearing all ten +5,000; HP × 20; gold × 5; potions × 100; equipment levels × 250; combat turns −10 each. Walking and reading take no points.</p>

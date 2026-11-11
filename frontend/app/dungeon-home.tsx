@@ -146,7 +146,13 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
           </section>
         </div>
         {(mode === "weekly" || mode === "practice") && <DungeonFieldGuide />}
-        <footer className={styles.footer}><span>DELVEWORN · WEEKLY · PRACTICE · LIVING DUNGEON{showOnchain ? ` · ${onchainNetwork.toUpperCase()}` : ""}</span><span>Dungeon management accepts no responsibility.</span></footer>
+        <footer className={styles.footer}>
+          <div className={styles.footerNotes}><span>DELVEWORN · WEEKLY · PRACTICE · LIVING DUNGEON{showOnchain ? ` · ${onchainNetwork.toUpperCase()}` : ""}</span><span>Dungeon management accepts no responsibility.</span></div>
+          <nav className={styles.communityLinks} aria-label="Delveworn community">
+            <a href="https://discord.gg/eweKwsaBA" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+            <a href="https://x.com/Delveworn" target="_blank" rel="noopener noreferrer">Follow on X</a>
+          </nav>
+        </footer>
       </div>
     </main>
   );

@@ -82,7 +82,12 @@
 .enterArrow { font-size: 24px; line-height: 1; transition: transform .2s; }
 .enter:hover .enterArrow { transform: translate(2px,-2px); }
 .note { margin: 15px 0 0; color: #938491; font-size: 9px; line-height: 1.5; }
-.footer { display: flex; justify-content: space-between; gap: 16px; padding: 20px 2px 0; color: #807181; font: 8px/1.6 var(--font-geist-mono),monospace; letter-spacing: .035em; }
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 20px 2px 0; color: #807181; font: 8px/1.6 var(--font-geist-mono),monospace; letter-spacing: .035em; }
+.footerNotes { display: grid; gap: 3px; }
+.communityLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+.communityLinks a { display: inline-flex; align-items: center; min-height: 44px; color: #d6b38d; font-size: 11px; text-decoration: underline; text-underline-offset: 4px; }
+.communityLinks a:hover { color: #ffe4b3; }
+.communityLinks a:focus-visible { outline: 2px solid #e5b679; outline-offset: 4px; }
 .home a,.home button { -webkit-tap-highlight-color: transparent; }
 @media(min-width: 801px) and (max-width: 1100px) { .mode { padding: 13px 10px; gap: 8px; } .modeLabel strong { font-size: 17px; } .sigil { width: 26px; } .sigil svg { width: 25px; } .header { gap: 22px; } .header h1 { font-size: 26px; } .header p { font-size: 10px; } .copy { padding-right: 28px; } }
 @media(max-width: 800px) {

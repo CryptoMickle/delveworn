@@ -2,6 +2,10 @@
 .weekly-result { min-width:0; }
 .weekly-result .weekly-copy-button { background:transparent; border-color:transparent; color:#d5b987; text-decoration:underline; font-size:12px; font-weight:500; }
 .weekly-result .weekly-verified { color:#a7f3d0; }
+.weekly-result .weekly-community { margin:12px 0 0; font-size:12px; }
+.weekly-community a { display:inline-flex; align-items:center; min-height:44px; color:#d5b987; text-decoration:underline; text-underline-offset:4px; }
+.weekly-community a:hover { color:#f2dcb5; }
+.weekly-community a:focus-visible { outline:2px solid #e0b574; outline-offset:4px; }
 .weekly-share-link { width:100%; min-height:95px; padding:10px; background:#17121e; color:#ead7bb; border:1px solid #816b51; overflow-wrap:anywhere; font-size:12px; }
 .weekly-proof-details { text-align:left; margin:16px 0; font-size:12px; }
 .weekly-proof-details summary { min-height:44px; padding:12px 0; cursor:pointer; color:#edd1a5; }
