@@ -17,15 +17,15 @@ export async function generateMetadata({ params, searchParams }: ChallengePagePr
   const [{ challengeId }, query] = await Promise.all([params, searchParams]);
   const route = parseChallengeRoute(query);
   if (!route) notFound();
-  if (route.version === 2) {
-    const weekly = getWeeklyDescentDefinition(challengeId);
+  if (route.version !== 1) {
+    const weekly = getWeeklyDescentDefinition(challengeId,route.version);
     if (!weekly) return { title: "Challenge not found · Delveworn" };
     const title = `${weekly.id} Weekly Challenge: The First Descent · Delveworn`;
     let previewScore: number | null = null;
     let previewRooms: number | null = null;
     if (route.resultProof) {
       try {
-        const verified = await verifyWeeklyDescentProof(weekly.id, route.resultProof);
+        const verified = await verifyWeeklyDescentProof(weekly.id, route.resultProof,weekly.rulesVersion);
         previewScore = verified.result.score;
         previewRooms = verified.result.roomsCleared;
       } catch {
@@ -36,7 +36,7 @@ export async function generateMetadata({ params, searchParams }: ChallengePagePr
     const description = score === null
       ? `Play Delveworn ${weekly.id}: a fixed 10-room First Descent with a result verified by deterministic replay.`
       : `Verified result: ${score} points and ${previewRooms}/10 rooms in Delveworn ${weekly.id}. Replay the same First Descent.`;
-    const url = `/challenge/${weekly.id}?v=2`;
+    const url = `/challenge/${weekly.id}?v=${weekly.rulesVersion}`;
     const previewTitle = score === null ? title : `${score} points · ${weekly.id} First Descent · Delveworn`;
     return {
       title,
@@ -86,12 +86,12 @@ export default async function ChallengePage({ params, searchParams }: ChallengeP
   if (!route) notFound();
   const onchainNetwork = isSomniaDeployment(process.env.NEXT_PUBLIC_DEPLOYMENT) ? "Somnia Shannon Testnet" : null;
 
-  if (route.version === 2) {
-    const definition = getWeeklyDescentDefinition(challengeId);
+  if (route.version !== 1) {
+    const definition = getWeeklyDescentDefinition(challengeId,route.version);
     if (!definition) notFound();
     return (
       <WeeklyDescentClient
-        key={JSON.stringify([definition.id, route.resultProof, route.referral])}
+        key={JSON.stringify([definition.id, definition.rulesVersion, route.resultProof, route.referral])}
         definition={definition}
         resultProof={route.resultProof}
         referral={route.referral}

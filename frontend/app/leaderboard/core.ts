@@ -1,6 +1,6 @@
-import type { WeeklyDescentResult } from "../descent/weekly";
+import { weeklyRulesVersion, type WeeklyRulesVersion, type WeeklyDescentResult } from "../descent/weekly";
+export { WEEKLY_DESCENT_RULES_VERSION as LEADERBOARD_RULES_VERSION } from "../descent/weekly";
 
-export const LEADERBOARD_RULES_VERSION = 2 as const;
 export const LEADERBOARD_TOP_SIZE = 10;
 export const LEADERBOARD_NEIGHBOR_RADIUS = 2;
 export const LEADERBOARD_MAX_ENTRIES = 10_000;
@@ -38,7 +38,7 @@ export type LeaderboardRow = {
 export type LeaderboardSnapshot = {
   status: "ready";
   challengeId: string;
-  rulesVersion: typeof LEADERBOARD_RULES_VERSION;
+  rulesVersion: WeeklyRulesVersion;
   archived: boolean;
   developmentOnly: boolean;
   totalEntries: number;
@@ -88,7 +88,7 @@ export function normalizeLeaderboardNickname(value: unknown): {
 }
 
 export function weeklyLeaderboardKey(challengeId: string): string {
-  return `weekly:${challengeId}:v${LEADERBOARD_RULES_VERSION}`;
+  return `weekly:${challengeId}:v${weeklyRulesVersion(challengeId)}`;
 }
 
 export function leaderboardMemberId(

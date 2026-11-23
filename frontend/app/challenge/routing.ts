@@ -1,4 +1,4 @@
-import { weeklyDescentIdForDate } from "../descent/weekly";
+import { weeklyRulesVersion, weeklyDescentIdForDate } from "../descent/weekly";
 
 export type ChallengeSearchParams = {
   v?: string | string[];
@@ -7,7 +7,7 @@ export type ChallengeSearchParams = {
 };
 
 export type ChallengeRoute = {
-  version: 1 | 2;
+  version: 1 | 2 | 3;
   resultProof: string | null;
   referral: string | null;
 };
@@ -23,17 +23,18 @@ export function parseChallengeRoute(query: ChallengeSearchParams): ChallengeRout
   const resultProof = optionalSingle(query.r);
   const referral = optionalSingle(query.ref);
   if (version === undefined || resultProof === undefined || referral === undefined) return null;
-  if (version !== null && version !== "2") return null;
+  if (version !== null && version !== "2" && version !== "3") return null;
   if (resultProof === "" || referral === "") return null;
   return {
-    version: version === "2" ? 2 : 1,
+    version: version === "3" ? 3 : version === "2" ? 2 : 1,
     resultProof,
     referral,
   };
 }
 
 export function currentWeeklyChallengeHref(date = new Date()): string {
-  return `/challenge/${weeklyDescentIdForDate(date)}?v=2`;
+  const id = weeklyDescentIdForDate(date);
+  return `/challenge/${id}?v=${weeklyRulesVersion(id)}`;
 }
 
 export function parsePlayRoute(legacy: string | string[] | undefined): "weekly" | "legacy" | null {

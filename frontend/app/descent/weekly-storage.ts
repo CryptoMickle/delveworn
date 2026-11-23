@@ -1,5 +1,6 @@
 import {
   WEEKLY_DESCENT_MAX_ACTIONS,
+  weeklyRulesVersion,
   getWeeklyDescentDefinition,
   replayWeeklyDescent,
   type WeeklyDescent,
@@ -21,8 +22,8 @@ export type WeeklyDescentLoadResult =
   | { status: "restored"; run: WeeklyDescent }
   | { status: "empty" | "invalid" | "unavailable" };
 
-export function weeklyDescentSaveKey(id: string): string {
-  return `${WEEKLY_DESCENT_SAVE_PREFIX}${id}`;
+export function weeklyDescentSaveKey(id: string, version = weeklyRulesVersion(id)): string {
+  return version === 2 ? WEEKLY_DESCENT_SAVE_PREFIX + id : `delveworn_weekly_descent_v${version}:${id}`;
 }
 
 function strictStoredRun(value: unknown): value is StoredWeeklyDescent {
@@ -42,12 +43,13 @@ function strictStoredRun(value: unknown): value is StoredWeeklyDescent {
 
 export function loadWeeklyDescent(
   source: StorageSource,
-  id: string
+  id: string,
+  version = weeklyRulesVersion(id)
 ): WeeklyDescentLoadResult {
-  const definition = getWeeklyDescentDefinition(id);
+  const definition = getWeeklyDescentDefinition(id,version);
   if (!definition) return { status: "invalid" };
   try {
-    const raw = source().getItem(weeklyDescentSaveKey(id));
+    const raw = source().getItem(weeklyDescentSaveKey(id,version));
     if (raw === null) return { status: "empty" };
     if (raw.length > MAX_STORED_WEEKLY_DESCENT_LENGTH) return { status: "invalid" };
     let value: unknown;
@@ -65,7 +67,7 @@ export function loadWeeklyDescent(
 }
 
 function canonicalRun(run: WeeklyDescent): WeeklyDescent | null {
-  const definition = getWeeklyDescentDefinition(run.weekly.challengeId);
+  const definition = getWeeklyDescentDefinition(run.weekly.challengeId,run.weekly.rulesVersion);
   if (!definition) return null;
   try {
     const replayed = replayWeeklyDescent(definition, run.runId, run.weekly.actions);
@@ -92,7 +94,7 @@ export function saveWeeklyDescent(
   const canonical = canonicalRun(next);
   if (!canonical) return "conflict";
   const id = canonical.weekly.challengeId;
-  const stored = loadWeeklyDescent(source, id);
+  const stored = loadWeeklyDescent(source, id, next.weekly.rulesVersion);
   if (stored.status === "unavailable") return "unavailable";
   if (!replace && (stored.status === "invalid"
     || (stored.status === "restored" && !sameStoredRun(stored.run, previous))
@@ -104,7 +106,7 @@ export function saveWeeklyDescent(
     actions: canonical.weekly.actions.join(""),
   };
   try {
-    source().setItem(weeklyDescentSaveKey(id), JSON.stringify(value));
+    source().setItem(weeklyDescentSaveKey(id,next.weekly.rulesVersion), JSON.stringify(value));
     return "saved";
   } catch {
     return "unavailable";

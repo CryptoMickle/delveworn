@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { trackChallenge } from "./challenge/analytics";
 import { loadWeeklyDescent } from "./descent/weekly-storage";
-import { weeklyDescentIdForDate } from "./descent/weekly";
+import { isWeeklyDescentComplete, weeklyDescentIdForDate, weeklyRulesVersion } from "./descent/weekly";
 import { DungeonFieldGuide } from "./dungeon/field-guide";
 import { DesktopNavigation } from "./desktop-navigation";
 import { GameLogo } from "./game-logo";
@@ -26,9 +26,15 @@ function ModeSigil({ mode }: { mode: DungeonMode }) {
   </svg>;
 }
 
+function weeklyEntryState(challengeId: string) {
+  const saved = loadWeeklyDescent(() => window.localStorage, challengeId);
+  if (saved.status !== "restored") return "new";
+  return isWeeklyDescentComplete(saved.run) ? "result" : "active";
+}
+
 export default function DungeonHome({ onchainNetwork, showOnchain = true }: { onchainNetwork: string; showOnchain?: boolean }) {
   const [mode, setMode] = useState<DungeonMode>("weekly");
-  const [weeklyResumable, setWeeklyResumable] = useState(false);
+  const [weeklyEntry, setWeeklyEntry] = useState<ReturnType<typeof weeklyEntryState>>("new");
   const router = useRouter();
   const livingSaves = useSavedJourneys();
   const livingEntry = journeyEntry(livingSaves);
@@ -38,7 +44,7 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const challengeId = weeklyDescentIdForDate();
-      setWeeklyResumable(loadWeeklyDescent(() => window.localStorage, challengeId).status === "restored");
+      setWeeklyEntry(weeklyEntryState(challengeId));
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
@@ -49,7 +55,7 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
     points: ["Defeat the Room 10 boss and choose your relic to finish the challenge.", "Keep going in Endless Practice: carry your kit and relic into Room 11."],
     facts: ["No wallet", "10 rooms", "Replay verified"],
     resume: "Your run for this week resumes on this browser when available.",
-    cta: weeklyResumable ? "RESUME WEEKLY RUN" : "PLAY FREE",
+    cta: weeklyEntry === "result" ? "VIEW WEEKLY RESULT" : weeklyEntry === "active" ? "RESUME WEEKLY RUN" : "PLAY FREE",
     note: "Local deterministic play. No transaction, token, NFT or onchain reward.",
   } : mode === "practice" ? {
     eyebrow: "ENDLESS PRACTICE · NO WALLET NEEDED",
@@ -83,9 +89,9 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
   const enterDungeon = () => {
     if (mode === "weekly") {
       const challengeId = weeklyDescentIdForDate();
-      const resumed = loadWeeklyDescent(() => window.localStorage, challengeId).status === "restored";
-      trackChallenge("challenge_home_started", challengeId, { rules_version: 2, resumed });
-      router.push(`/challenge/${challengeId}?v=2`);
+      const resumed = weeklyEntryState(challengeId) === "active";
+      trackChallenge("challenge_home_started", challengeId, { rules_version: weeklyRulesVersion(challengeId), resumed });
+      router.push(`/challenge/${challengeId}?v=${weeklyRulesVersion(challengeId)}`);
       return;
     }
     router.push(mode === "living-dungeon" ? journeyEntry(savedJourneys(() => window.localStorage)).href : `/${mode}`);

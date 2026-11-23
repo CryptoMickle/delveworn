@@ -1,3 +1,4 @@
+import { equipRelic } from "../practice/engine";
 import { challengeIdForDate, getChallengeDefinition } from "../challenge/core";
 import {
   createDescent,
@@ -7,14 +8,31 @@ import {
   type DescentAction,
 } from "./model";
 
-export const WEEKLY_DESCENT_RULES_VERSION = 2 as const;
+export const WEEKLY_DESCENT_RULES_VERSION = 3 as const;
+export type WeeklyRulesVersion = 2 | typeof WEEKLY_DESCENT_RULES_VERSION;
+
+// A live week's rules and board stay fixed through the Sunday close.
+export function weeklyRulesVersion(id: string): WeeklyRulesVersion {
+  return id >= "2026-W49" ? WEEKLY_DESCENT_RULES_VERSION : 2;
+}
+
+export type LoanAction = "borrow-edge" | "borrow-shell";
+export type WeeklyAction = DescentAction | LoanAction;
+export const WEEKLY_LOANS = [
+  { action: "borrow-edge", relic: 4 },
+  { action: "borrow-shell", relic: 2 },
+] as const;
+export function awaitingWeeklyLoan(run: WeeklyDescent) {
+  return run.weekly.rulesVersion === 3 && run.game.roomsCleared === 2
+    && phase(run) === "explore" && run.game.equippedRelic === 0;
+}
 export const WEEKLY_DESCENT_TARGET_ROOMS = 10 as const;
 export const WEEKLY_DESCENT_MAX_ACTIONS = 320;
 export const WEEKLY_DESCENT_MAX_PROOF_LENGTH = 2_048;
 
 export type WeeklyDescentDefinition = {
   id: string;
-  rulesVersion: typeof WEEKLY_DESCENT_RULES_VERSION;
+  rulesVersion: WeeklyRulesVersion;
   seed: number;
   startsAt: string;
   endsAt: string;
@@ -22,6 +40,8 @@ export type WeeklyDescentDefinition = {
 };
 
 export const WEEKLY_DESCENT_ACTIONS = {
+  F: "borrow-edge",
+  H: "borrow-shell",
   E: "engage",
   A: "attack",
   S: "storm",
@@ -37,21 +57,21 @@ export const WEEKLY_DESCENT_ACTIONS = {
   C: "camp-potion",
   W: "camp-weapon",
   O: "camp-armor",
-} as const satisfies Record<string, DescentAction>;
+} as const satisfies Record<string, WeeklyAction>;
 
 export type WeeklyDescentActionCode = keyof typeof WEEKLY_DESCENT_ACTIONS;
 
 export type WeeklyDescent = Descent & {
   weekly: {
     challengeId: string;
-    rulesVersion: typeof WEEKLY_DESCENT_RULES_VERSION;
+    rulesVersion: WeeklyRulesVersion;
     actions: WeeklyDescentActionCode[];
   };
 };
 
 export type WeeklyDescentResult = {
   challengeId: string;
-  rulesVersion: typeof WEEKLY_DESCENT_RULES_VERSION;
+  rulesVersion: WeeklyRulesVersion;
   seed: number;
   score: number;
   outcome: "cleared" | "defeated";
@@ -87,10 +107,10 @@ export class WeeklyDescentProofError extends Error {
 
 const ACTION_CODES = Object.fromEntries(
   Object.entries(WEEKLY_DESCENT_ACTIONS).map(([code, action]) => [action, code])
-) as Record<DescentAction, WeeklyDescentActionCode>;
+) as Record<WeeklyAction, WeeklyDescentActionCode>;
 
-function seedForWeeklyDescent(id: string): number {
-  const input = `delveworn:weekly:${WEEKLY_DESCENT_RULES_VERSION}:${id}`;
+function seedForWeeklyDescent(id: string, version: WeeklyRulesVersion): number {
+  const input = `delveworn:weekly:${version}:${id}`;
   let hash = 0x811c9dc5;
   for (let index = 0; index < input.length; index += 1) {
     hash ^= input.charCodeAt(index);
@@ -104,13 +124,13 @@ function seedForWeeklyDescent(id: string): number {
   return (hash >>> 0) || 0x6d2b79f5;
 }
 
-export function getWeeklyDescentDefinition(id: string): WeeklyDescentDefinition | null {
+export function getWeeklyDescentDefinition(id: string, version = weeklyRulesVersion(id)): WeeklyDescentDefinition | null {
   const calendar = getChallengeDefinition(id);
-  if (!calendar) return null;
+  if (!calendar || (version !== 2 && version !== 3)) return null;
   return {
     id: calendar.id,
-    rulesVersion: WEEKLY_DESCENT_RULES_VERSION,
-    seed: seedForWeeklyDescent(calendar.id),
+    rulesVersion: version,
+    seed: seedForWeeklyDescent(id,version),
     startsAt: calendar.startsAt,
     endsAt: calendar.endsAt,
     targetRooms: WEEKLY_DESCENT_TARGET_ROOMS,
@@ -122,7 +142,7 @@ export function weeklyDescentIdForDate(date = new Date()): string {
 }
 
 function requireDefinition(definition: WeeklyDescentDefinition): WeeklyDescentDefinition {
-  const canonical = getWeeklyDescentDefinition(definition.id);
+  const canonical = getWeeklyDescentDefinition(definition.id,definition.rulesVersion);
   if (!canonical
     || canonical.rulesVersion !== definition.rulesVersion
     || canonical.seed !== definition.seed
@@ -150,7 +170,7 @@ export function createWeeklyDescent(
     ...createDescent(canonical.seed, runId),
     weekly: {
       challengeId: canonical.id,
-      rulesVersion: WEEKLY_DESCENT_RULES_VERSION,
+      rulesVersion: canonical.rulesVersion,
       actions: [],
     },
   };
@@ -159,11 +179,25 @@ export function createWeeklyDescent(
 /** Rejected inputs preserve object identity and consume neither RNG nor trace space. */
 export function transitionWeeklyDescent(
   run: WeeklyDescent,
-  action: DescentAction
+  action: WeeklyAction
 ): WeeklyDescent {
   if (run.weekly.actions.length >= WEEKLY_DESCENT_MAX_ACTIONS) return run;
-  const next = transition(run, action);
-  if (next === run) return run;
+  let next: Descent;
+  if (action === "borrow-edge" || action === "borrow-shell") {
+    if (!awaitingWeeklyLoan(run)) return run;
+    const loan = WEEKLY_LOANS.find(item => item.action === action)!;
+    next = { ...run, revision: run.revision + 1, game: equipRelic(run.game,loan.relic,true) };
+  } else {
+    if (awaitingWeeklyLoan(run)) return run;
+    next = transition(run, action);
+    if (next === run) return run;
+    // Loans never enter the collection. Settle the loan before the permanent
+    // boss reward, including when the boss happens to offer the same relic.
+    if (run.weekly.rulesVersion === 3 && run.game.equippedRelic && run.game.roomsCleared < 10
+        && (next.game.roomsCleared === 10 || !next.game.active)) {
+      next = {...next, game:equipRelic(next.game,0,false)};
+    }
+  }
   return {
     ...next,
     weekly: {
@@ -186,7 +220,7 @@ export function replayWeeklyDescent(
     throw new WeeklyDescentProofError("too_many_actions", "The weekly descent action limit was exceeded.");
   }
   return actions.reduce((run, code) => {
-    const action = (WEEKLY_DESCENT_ACTIONS as Record<string, DescentAction | undefined>)[code];
+    const action = (WEEKLY_DESCENT_ACTIONS as Record<string, WeeklyAction | undefined>)[code];
     if (!action) invalidAction("The weekly descent contains an unknown action.");
     const next = transitionWeeklyDescent(run, action);
     if (next === run) invalidAction("The weekly descent contains an action that is illegal in this state.");
@@ -260,10 +294,10 @@ function base64UrlToBytes(value: string): Uint8Array {
   return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }
 
-async function digestFor(id: string, actions: string): Promise<string> {
+async function digestFor(id: string, actions: string, version: WeeklyRulesVersion): Promise<string> {
   const canonical = JSON.stringify([
     "delveworn-weekly-proof",
-    WEEKLY_DESCENT_RULES_VERSION,
+    version,
     id,
     actions,
   ]);
@@ -275,8 +309,8 @@ async function digestFor(id: string, actions: string): Promise<string> {
 }
 
 function canonicalRun(run: WeeklyDescent): WeeklyDescent {
-  const definition = getWeeklyDescentDefinition(run.weekly.challengeId);
-  if (!definition || run.weekly.rulesVersion !== WEEKLY_DESCENT_RULES_VERSION || run.seed !== definition.seed) {
+  const definition = getWeeklyDescentDefinition(run.weekly.challengeId,run.weekly.rulesVersion);
+  if (!definition || run.seed !== definition.seed) {
     throw new WeeklyDescentProofError("invalid_challenge", "The run does not belong to a valid weekly descent.");
   }
   const replayed = replayWeeklyDescent(definition, run.runId, run.weekly.actions);
@@ -290,16 +324,16 @@ export async function createWeeklyDescentProof(run: WeeklyDescent): Promise<Veri
   const checked = canonicalRun(run);
   weeklyDescentResult(checked);
   const actions = checked.weekly.actions.join("");
-  const digest = await digestFor(checked.weekly.challengeId, actions);
+  const digest = await digestFor(checked.weekly.challengeId, actions,checked.weekly.rulesVersion);
   const proof = bytesToBase64Url(new TextEncoder().encode(JSON.stringify([
-    WEEKLY_DESCENT_RULES_VERSION,
+    checked.weekly.rulesVersion,
     checked.weekly.challengeId,
     actions,
     digest,
   ])));
   const runId = digest.slice(0, 12);
   const canonical = replayWeeklyDescent(
-    requireDefinition(getWeeklyDescentDefinition(checked.weekly.challengeId)!),
+    requireDefinition(getWeeklyDescentDefinition(checked.weekly.challengeId,checked.weekly.rulesVersion)!),
     runId,
     checked.weekly.actions
   );
@@ -308,7 +342,8 @@ export async function createWeeklyDescentProof(run: WeeklyDescent): Promise<Veri
 
 export async function verifyWeeklyDescentProof(
   expectedChallengeId: string,
-  proof: string
+  proof: string,
+  version = weeklyRulesVersion(expectedChallengeId)
 ): Promise<VerifiedWeeklyDescent> {
   if (!proof || proof.length > WEEKLY_DESCENT_MAX_PROOF_LENGTH) {
     throw new WeeklyDescentProofError("proof_size", "The result proof is empty or too large.");
@@ -322,7 +357,7 @@ export async function verifyWeeklyDescentProof(
   }
   if (!Array.isArray(parsed)
     || parsed.length !== 4
-    || parsed[0] !== WEEKLY_DESCENT_RULES_VERSION
+    || parsed[0] !== version
     || typeof parsed[1] !== "string"
     || typeof parsed[2] !== "string"
     || typeof parsed[3] !== "string") {
@@ -332,7 +367,7 @@ export async function verifyWeeklyDescentProof(
   if (challengeId !== expectedChallengeId) {
     throw new WeeklyDescentProofError("challenge_mismatch", "This result belongs to a different weekly challenge.");
   }
-  const definition = getWeeklyDescentDefinition(challengeId);
+  const definition = getWeeklyDescentDefinition(challengeId,version);
   if (!definition) throw new WeeklyDescentProofError("invalid_challenge", "The weekly challenge ID is invalid.");
   if (actionString.length > WEEKLY_DESCENT_MAX_ACTIONS
     || ![...actionString].every((code) => code in WEEKLY_DESCENT_ACTIONS)) {
@@ -341,7 +376,7 @@ export async function verifyWeeklyDescentProof(
   if (!/^[0-9a-f]{64}$/.test(suppliedDigest)) {
     throw new WeeklyDescentProofError("invalid_digest", "The result integrity code is invalid.");
   }
-  const expectedDigest = await digestFor(challengeId, actionString);
+  const expectedDigest = await digestFor(challengeId, actionString,version);
   if (suppliedDigest !== expectedDigest) {
     throw new WeeklyDescentProofError("digest_mismatch", "The result payload was changed after it was created.");
   }
@@ -356,7 +391,7 @@ export function weeklyDescentShareUrl(
   verified: Pick<VerifiedWeeklyDescent, "proof" | "runId" | "result">
 ): string {
   const url = new URL(`/challenge/${verified.result.challengeId}`, origin);
-  url.searchParams.set("v", String(WEEKLY_DESCENT_RULES_VERSION));
+  url.searchParams.set("v", String(verified.result.rulesVersion));
   url.searchParams.set("r", verified.proof);
   url.searchParams.set("ref", verified.runId);
   return url.href;

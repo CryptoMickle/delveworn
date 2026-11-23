@@ -36,7 +36,7 @@
 .weekly-leaderboard-page-card { padding:22px; border:1px solid #89673e; background:linear-gradient(145deg,#19141a,#0b090d); }
 .weekly-leaderboard-page-card .weekly-leaderboard { margin-top:0; padding-top:0; border-top:0; }
 .weekly-leaderboard-page .descent-footer { width:min(760px,100%); margin:0 auto; }
-.weekly-result + .descent-result { margin-top:20px; padding:16px 0; border:0; border-top:1px solid #705534; background:none; }
+.weekly-result > .descent-result { margin-top:20px; padding:16px 0; border:0; border-top:1px solid #705534; background:none; }
 @media(max-width:760px) {
   .weekly-shared-page.descent-shell { height:auto; overflow:auto; min-height:100svh; padding:16px; }
   .weekly-shared-page .descent-header { display:flex; min-height:60px; gap:12px; }
@@ -48,3 +48,100 @@
   .weekly-leaderboard-page-card { padding:16px 12px; }
   .weekly-leaderboard-page-nav { margin-bottom:24px; }
 }
+
+.dungeon-floor-controls .weekly-pickup,
+.weekly-result .descent-result-actions button.weekly-primary,
+.weekly-result .descent-practice-continuation-link {
+  background:#e9bf79; border:1px solid #ffda98; color:#211709; font-weight:750;
+}
+.weekly-pickup small { display:block; font-weight:550; font-size:12px; }
+.weekly-result .descent-result-actions button:not(.weekly-primary,.weekly-copy-button) {
+  background:#241c26; color:#ead7bb; border-color:#816b51;
+}
+.weekly-result .weekly-fall { color:#f1d7b1; }
+.descent-merchant .shop-unavailable { display:block; color:#efc8ad; }
+@media(max-width:760px) {
+  [data-challenge-id] .dungeon-floor-controls:has(.weekly-pickup) button { min-width:0; padding:6px; line-height:1.2; }
+  [data-challenge-id] .descent-mobile-report p { font-size:11px; -webkit-line-clamp:2; }
+}
+
+/* Forged edges and brass studs repeat the fittings on Kevin's counter. */
+.descent-shell[data-challenge-id] :is(.dungeon-floor-controls button,.descent-start-card button,.descent-result-actions button,.descent-practice-continuation-link,.weekly-post-score,.descent-shop-actions button,.dungeon-shop-title button,.dungeon-inventory-potions,.practice-combat-actions button,.weekly-loan-option) {
+  --plate-top:#383035;
+  --plate-base:#17151a;
+  --plate-ink:#f7e4bf;
+  border:1px solid #af8955;
+  border-radius:5px 2px;
+  background:
+    radial-gradient(circle at 5px 5px,#e6c985 0 1px,#503b27 1.5px,transparent 2.5px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),#c6a363 0 1px,#503b27 1.5px,transparent 2.5px),
+    linear-gradient(155deg,var(--plate-top),var(--plate-base) 78%);
+  color:var(--plate-ink);
+  box-shadow:inset 0 0 0 2px #100e11,inset 0 0 0 3px #bda16c45,0 2px 4px #0009;
+  cursor:pointer;
+}
+.descent-shell[data-challenge-id] :is(.weekly-pickup,.dungeon-floor-controls .dungeon-enter-room,.descent-start-card button,.descent-result-actions button.weekly-primary,.descent-result-actions .descent-practice-continuation-link,.weekly-leaderboard-submit .weekly-post-score,.practice-combat-actions .practice-attack-action) {
+  --plate-top:#9e7947; --plate-base:#553818; --plate-ink:#fff4d6;
+}
+.descent-shell[data-challenge-id] .practice-combat-actions .practice-storm-action { --plate-top:#594669; --plate-base:#281e35; }
+.descent-shell[data-challenge-id] .practice-combat-actions .practice-potion-action { --plate-top:#395447; --plate-base:#18271f; }
+.descent-shell[data-challenge-id] .practice-combat-actions :is(.practice-action-warning,.practice-potion-description,.practice-potion-compact,.practice-potion-action div,.practice-action-description) { color:inherit; }
+.descent-shell[data-challenge-id] :is(button,a):focus-visible { outline:3px solid #f9d47c; outline-offset:2px; }
+.descent-shell[data-challenge-id] button:disabled { cursor:default; }
+@media(hover:hover) {
+  .descent-shell[data-challenge-id] :is(.dungeon-floor-controls,.weekly-loan-options,.practice-combat-actions,.descent-result-actions,.descent-shop-actions,.weekly-leaderboard-submit) button:enabled:hover { border-color:#f7daa1; filter:brightness(1.14); }
+}
+.weekly-armory {
+  background:linear-gradient(180deg,#110e11c7 0%,#100d10c9 50%,#0d090ce8),url('/dungeon/rooms/original/orc-1-thud.webp') center/cover;
+}
+.weekly-armory-desk { width:min(100% - 28px,650px); margin:clamp(26px,7vh,84px) auto; text-align:center; }
+.weekly-armory-desk h1 { margin:9px 0 0; color:#f4e4c4; font:clamp(38px,7vw,64px)/1.08 var(--font-parchment),Georgia,serif; }
+.weekly-armory-desk > p { color:#dfceb4; }
+.weekly-armory-desk .descent-kicker { color:#e6bf80; }
+.weekly-loan-note { font:italic 19px/1.5 var(--font-parchment),Georgia,serif; margin:12px 0; }
+.weekly-loan-note span { white-space:nowrap; }
+.weekly-loan-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:24px 0; }
+.weekly-loan-options .weekly-loan-option { min-width:0; display:grid; justify-items:center; grid-template-rows:90px auto auto 1fr auto; gap:7px; padding:18px 12px 12px; }
+.weekly-loan-option img { width:90px; height:90px; border-radius:50%; object-fit:cover; }
+.weekly-loan-option strong { font:26px/1.1 var(--font-parchment),Georgia,serif; color:#ffddaa; }
+.weekly-loan-option span,.weekly-loan-option small { line-height:1.35; font-size:14px; }
+.weekly-loan-option small { color:#eabf9e; }
+.weekly-loan-option .weekly-loan-sign { display:block; width:100%; margin-top:6px; padding-top:9px; border-top:1px solid #a78b5e70; color:#f8d38f; font-weight:700; }
+.weekly-loan-sign i { padding-left:3px; font-style:normal; }
+.weekly-result .weekly-score-entry { margin:10px 0 16px; padding:0 0 10px; border:0; border-bottom:1px solid #806544; }
+.weekly-score-entry .weekly-leaderboard-submit { margin:6px 0; gap:0; }
+.weekly-result .weekly-post-score { min-height:48px; font-size:16px; }
+.weekly-score-entry summary { color:#e2c9a0; padding:8px 3px; min-height:44px; cursor:pointer; font-size:13px; }
+.weekly-score-entry .weekly-rank { color:#eac991; }
+@media(max-width:760px) {
+  .descent-shell.weekly-armory[data-descent-phase] > .descent-header { display:flex; min-height:52px; padding:0 12px; }
+  .weekly-armory .descent-header .descent-edition { display:none; }
+  .weekly-armory .descent-header .delveworn-brand-logo { width:145px; }
+  .weekly-loan-options { gap:8px; }
+  .weekly-loan-options .weekly-loan-option { grid-template-rows:62px auto auto 1fr auto; padding:12px 8px 8px; }
+  .weekly-loan-option img { width:62px; height:62px; }
+  .weekly-loan-option strong { font-size:22px; }
+}
+
+.weekly-score-header { padding:4px 0 14px; text-align:center; }
+.weekly-score-header .descent-kicker { color:#d5b788; letter-spacing:.13em; }
+.weekly-score-header h2 { margin:7px 0 4px; color:#ffe6b3; font:clamp(36px,7vw,48px)/1.08 var(--font-parchment),Georgia,serif; font-variant-numeric:lining-nums tabular-nums; }
+.weekly-score-header h2 span { font:600 14px/1.2 var(--font-geist-sans),sans-serif; color:#dbc9ab; }
+.weekly-score-header .weekly-outcome { font-weight:650; font-size:16px; color:#f2e2c8; }
+.weekly-score-header .weekly-best { margin-top:4px; color:#d9bd90; }
+.weekly-result .weekly-score-entry { margin:0; padding:0; border:0; }
+.weekly-score-entry .weekly-leaderboard-submit { margin:0; }
+.weekly-placement { display:flex; align-items:center; gap:12px; padding:9px 12px; border-block:1px solid #715939; background:linear-gradient(100deg,#352917,#211a1e); }
+.weekly-placement .weekly-rank { color:#ffda93; font:30px/1.1 var(--font-parchment),Georgia,serif; font-variant-numeric:tabular-nums; }
+.weekly-placement b { font-size:13px; color:#f6e1b9; }
+.weekly-placement p { margin:0; overflow-wrap:anywhere; }
+.weekly-next { margin:12px 0; }
+.weekly-next-actions { grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr)); gap:8px; }
+.weekly-continuation { margin:0 0 8px; }
+.weekly-next .weekly-share-notice:empty { margin:0; }
+.weekly-result .weekly-board-details, .weekly-result .weekly-proof-details { border-top:1px solid #635037; margin:0; text-align:left; }
+.weekly-result :is(.weekly-board-details,.weekly-proof-details,.weekly-leaderboard-submit) summary { min-height:44px; padding:12px 2px; color:#e3cba5; cursor:pointer; font-size:13px; line-height:20px; }
+.weekly-board-details summary span { color:#c0ad97; font-weight:400; }
+.weekly-result summary:focus-visible { outline:2px solid #f9d47c; outline-offset:1px; }
+.weekly-result .weekly-run-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 14px; border:0; margin:0 0 8px; padding:0; }
+.weekly-run-stats div { gap:6px; }

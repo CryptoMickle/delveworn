@@ -42,7 +42,7 @@ export function DungeonFieldGuide() {
           </div>;
         })}</div>
         <p>Collect several during a run, equip one at a time, and switch between cleared rooms. Duplicate copies do not stack.</p>
-        <p className={styles.aside}>Your first relic arrives at the end of the Weekly Challenge. Continue in Practice to put it to use against the next tier.</p>
+        <p className={styles.aside}>The Room 10 boss awards a permanent relic. Continue in Practice to put it to use against the next tier.</p>
       </section>
     </div>
   </details>;

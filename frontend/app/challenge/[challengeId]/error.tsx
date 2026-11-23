@@ -12,7 +12,10 @@ export default function ChallengeError({ error, retry }: { error: Error & { dige
   return <DescentFailureBoundary
     error={error}
     retry={retry}
-    createReport={caught => weeklyDescentFailureReport(caught,() => window.localStorage,currentChallengeId())}
+    createReport={caught => {
+      const version = new URLSearchParams(window.location.search).get("v");
+      return weeklyDescentFailureReport(caught,() => window.localStorage,currentChallengeId(),version === "3" ? 3 : 2);
+    }}
     title="The weekly dungeon was interrupted."
   />;
 }

@@ -25,7 +25,7 @@ export type PracticeHandoff = Readonly<{
   sourceRevision: number;
   sourceWeekly?: Readonly<{
     challengeId: string;
-    rulesVersion: 2;
+    rulesVersion: 2 | 3;
   }>;
   game: PracticeGame;
 }>;
@@ -75,15 +75,15 @@ function weeklySource(value: unknown): PracticeHandoff["sourceWeekly"] {
   if (!record(value)) return undefined;
   const weekly = value.weekly;
   if (!record(weekly) || typeof weekly.challengeId !== "string"
-    || !/^\d{4}-W\d{2}$/.test(weekly.challengeId) || weekly.rulesVersion !== 2) return undefined;
-  return { challengeId: weekly.challengeId, rulesVersion: 2 };
+    || !/^\d{4}-W\d{2}$/.test(weekly.challengeId) || (weekly.rulesVersion !== 2 && weekly.rulesVersion !== 3)) return undefined;
+  return { challengeId: weekly.challengeId, rulesVersion: weekly.rulesVersion };
 }
 
 function validWeeklySource(value: unknown): boolean {
   if (value === undefined) return true;
   if (!record(value)) return false;
   return typeof value.challengeId === "string" && /^\d{4}-W\d{2}$/.test(value.challengeId)
-    && value.rulesVersion === 2;
+    && (value.rulesVersion === 2 || value.rulesVersion === 3);
 }
 
 function claimedFirstBoss(game: PracticeGame): boolean {

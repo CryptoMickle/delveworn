@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { Fragment, memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { getRelicDefinition } from "../relics";
 import type { LootType, MonsterType } from "../practice/engine";
 import { createRoomSteering, isRoomPoint, movementFacing, movementOrientation, roomLootPoint, roomMovementKey, startRoomWalk, type Facing, type Orientation, type Point } from "./movement";
@@ -193,7 +193,7 @@ export function measuredRoomCamera(width: number, height: number, portrait: bool
 }
 
 /** Mount with a confirmed run/room key. Recovery never trusts saved coordinates. */
-export function DungeonScene({ view, actions, allowPendingCombatMovement = false, onCueStart, children, topOverlay, footer, presentationOverlay, roomNotes }: { view: RoomView; actions: RoomActions; allowPendingCombatMovement?: boolean; onCueStart?: RoomCueStart; children?: ReactNode; topOverlay?: ReactNode; footer?: ReactNode; presentationOverlay?: ReactNode; roomNotes?: ReactNode }) {
+export function DungeonScene({ view, actions, weeklyActions = false, allowPendingCombatMovement = false, onCueStart, children, topOverlay, footer, presentationOverlay, roomNotes }: { view: RoomView; actions: RoomActions; weeklyActions?: boolean; allowPendingCombatMovement?: boolean; onCueStart?: RoomCueStart; children?: ReactNode; topOverlay?: ReactNode; footer?: ReactNode; presentationOverlay?: ReactNode; roomNotes?: ReactNode }) {
   const [position, setPosition] = useState<Point>(view.phase === "explore" ? ENTRY : STAGING);
   const [walking, setWalking] = useState(false);
   const [facing, setFacing] = useState<Facing>("right");
@@ -220,7 +220,8 @@ export function DungeonScene({ view, actions, allowPendingCombatMovement = false
   const merchantArrivalChanged=useCallback((arrived: boolean) => {
     if (merchantGate.merchantArrived(arrived)) openMerchant();
   },[merchantGate,openMerchant]);
-  useEffect(() => { latest.current = { view, actions, allowPendingCombatMovement }; }, [view, actions, allowPendingCombatMovement]);
+  // Movement must see the same pending state as the newly enabled floor button.
+  useLayoutEffect(() => { latest.current = { view, actions, allowPendingCombatMovement }; }, [view, actions, allowPendingCombatMovement]);
   useEffect(() => {
     // Effects run after the grid has committed its new animation. A re-render,
     // including walking or a refreshed callback, must never replay its sound.
@@ -410,13 +411,13 @@ export function DungeonScene({ view, actions, allowPendingCombatMovement = false
       }
       point.current=step; setPosition(step);
       if (current.view.pending) return;
-      if (destination !== "door" && current.view.phase === "loot" && current.view.loot && nearRoomLoot(step,currentLootPoint.current)) {
+      if (destination !== "door" && !(weeklyActions && destination === "merchant") && current.view.phase === "loot" && current.view.loot && nearRoomLoot(step,currentLootPoint.current)) {
         stopWalk.current=null; walkGoal.current=null; setWalking(false); current.actions.collect?.(); return false;
       }
       // Free floor clicks use the same automatic proximity rule as held WASD.
       // Without this, the avatar could visibly stand on Kevin while only the
       // dedicated Visit button was capable of completing the trade approach.
-      if (destination !== "door" && (current.view.phase === "loot" || current.view.phase === "recovery") && current.actions.merchant) {
+      if (destination !== "door" && !(weeklyActions && destination === "loot") && (current.view.phase === "loot" || current.view.phase === "recovery") && current.actions.merchant) {
         const bounds=currentCamera.current, merchant=roomMerchantPoint(bounds);
         if (nearRoomMerchant(step,merchant)) {
           setFacing(previous => movementFacing(step,merchant,previous));
@@ -492,6 +493,7 @@ export function DungeonScene({ view, actions, allowPendingCombatMovement = false
     <svg x={GUARD.x-spriteWidth/2} y={GUARD.y-spriteHeight} width={spriteWidth} height={spriteHeight} overflow="visible"><EnemySprite type={view.enemy} room={view.room} /></svg>
   </g></g> : null;
   const lootActor=loot ? <g data-room-depth-actor="loot" transform={`translate(${lootPoint.x} ${lootPoint.y}) scale(${camera.actorScale}) translate(${-GUARD.x} ${-GUARD.y})`} className="dungeon-loot" data-room-loot={loot.type} data-loot-position={`${lootPoint.x},${lootPoint.y}`} role="img" aria-label={`Loot on the floor: ${roomLootLabel(loot)}. Walk here to collect.`}>
+    {weeklyActions && <ellipse className="weekly-loot-ring" cx={GUARD.x} cy={GUARD.y+4} rx="58" ry="18" fill="none" stroke="#ffda87" strokeWidth="3" />}
     <ellipse cx={GUARD.x} cy={GUARD.y+4} rx="48" ry="14" fill="#c59742" opacity=".2" />
     {loot.type === 0 || loot.type === 2 ? <GoldLootSprite amount={loot.gold} x={GUARD.x} y={GUARD.y} /> : <image href={LOOT_ART[loot.type]} x={GUARD.x-34} y={GUARD.y-66} width="68" height="68" />}
     {loot.type !== 0 && loot.type !== 2 && loot.gold > 0 && <GoldLootSprite amount={loot.gold} x={GUARD.x+31} y={GUARD.y+4} scale={.45} />}
@@ -528,7 +530,7 @@ export function DungeonScene({ view, actions, allowPendingCombatMovement = false
     <svg ref={svg} viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" className="dungeon-scene" tabIndex={0} role="group" aria-label={`Room ${view.room} floor. Hold WASD to walk; E to ${cleared ? "use the door" : "approach the enemy"}. Arrow keys select buttons; Enter activates.`}
       onPointerDown={e => { pointer.current={x:e.clientX,y:e.clientY}; }} onPointerUp={floor} onPointerCancel={() => {pointer.current=null;}}>
       <image href={roomTheme.backgroundSrc} width="900" height="600" />
-      {cleared && <g className="dungeon-door-open"><path d={roomTheme.openDoorPath} fill="#030205" /><path d={roomTheme.doorLightPath} fill="#eac170" opacity=".12" /><text x="450" y="115" textAnchor="middle">{view.phase === "won" ? "VICTORY" : "NEXT ROOM ↑"}</text></g>}
+      {cleared && <g className="dungeon-door-open"><path d={roomTheme.openDoorPath} fill="#030205" /><path d={roomTheme.doorLightPath} fill="#eac170" opacity=".12" /><text x="450" y="115" textAnchor="middle">{view.phase === "won" ? "VICTORY" : weeklyActions && loot ? "LEAVE LOOT ↑" : "NEXT ROOM ↑"}</text></g>}
       <RoomMerchant destination={merchantPoint} actorScale={camera.actorScale} onArrivalChange={merchantArrivalChanged}>
         {renderDepthActors}
       </RoomMerchant>
@@ -548,6 +550,11 @@ export function DungeonScene({ view, actions, allowPendingCombatMovement = false
     {children && <div className="dungeon-scene-overlay">{children}</div>}
     <div className="dungeon-floor-controls" data-keyboard-actions>
       {view.phase === "explore" && <button data-keyboard-default="true" onClick={() => moveTo(STAGING,"enemy")} disabled={view.pending}>Approach {view.enemyName} <span>↗</span></button>}
+      {weeklyActions && loot && <>
+        <button className="weekly-pickup" data-keyboard-default="true" onClick={() => moveTo(lootPoint,"loot")} disabled={view.pending}>Pick up loot<small>{roomLootLabel(loot)}</small></button>
+        {merchantPoint && <button onClick={() => moveTo(roomMerchantApproach(merchantPoint,camera),"merchant")} disabled={view.pending}>Visit Kevin</button>}
+        <button onClick={() => moveTo(DOOR,"door")} disabled={view.pending}>{view.room === 10 ? "Leave loot & choose relic" : "Leave loot & continue"}</button>
+      </>}
       {view.phase === "recovery" && <><button className="dungeon-enter-room" data-keyboard-default="true" onClick={() => moveTo(DOOR,"door")} disabled={view.pending}>Enter room {view.room+1} <span>↑</span></button>{merchantPoint && <button onClick={() => moveTo(roomMerchantApproach(merchantPoint,camera),"merchant")} disabled={view.pending}>Visit Kevin</button>}</>}
       {view.phase === "combat" && !children && <span>Your turn · Arrow keys to choose · Enter to act</span>}
       {view.phase === "lost" && <span>The dungeon keeps its appointment.</span>}

@@ -18,7 +18,7 @@ test("challenge routes keep unversioned links on V1 and select V2 explicitly", (
 
 test("unsupported or repeated routing and proof values fail closed", () => {
   assert.equal(parseChallengeRoute({ v: "1" }), null);
-  assert.equal(parseChallengeRoute({ v: "3" }), null);
+  assert.equal(parseChallengeRoute({ v: "4" }), null);
   assert.equal(parseChallengeRoute({ v: ["2", "2"] }), null);
   assert.equal(parseChallengeRoute({ v: "2", r: "" }), null);
   assert.equal(parseChallengeRoute({ v: "2", r: ["first", "second"] }), null);

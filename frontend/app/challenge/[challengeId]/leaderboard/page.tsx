@@ -54,7 +54,7 @@ export default async function WeeklyLeaderboardPage({ params }: WeeklyLeaderboar
     <header className="descent-header">
       <DesktopNavigation />
       <GameLogo />
-      <span className="descent-edition weekly-edition">WEEKLY STANDINGS · V2</span>
+      <span className="descent-edition weekly-edition">WEEKLY STANDINGS · V{definition.rulesVersion}</span>
     </header>
 
     <div className="weekly-leaderboard-page-main">
@@ -65,7 +65,7 @@ export default async function WeeklyLeaderboardPage({ params }: WeeklyLeaderboar
       </section>
 
       <nav className="weekly-leaderboard-page-nav" aria-label="Weekly challenge navigation">
-        <Link href={`/challenge/${currentId}?v=2`}>Play this week</Link>
+        <Link href={`/challenge/${currentId}?v=${currentDefinition.rulesVersion}`}>Play this week</Link>
         <Link href={`/challenge/${previousId}/leaderboard`}>← Previous week</Link>
         {hasNewerArchive && <Link href={`/challenge/${nextId}/leaderboard`}>
           {nextId === currentId ? "Current standings →" : "Next week →"}
@@ -79,7 +79,7 @@ export default async function WeeklyLeaderboardPage({ params }: WeeklyLeaderboar
 
     <footer className="descent-footer">
       <span>Informal standings · one best verified score per guest</span>
-      <Link href={`/challenge/${currentId}?v=2`}>Return to Weekly Challenge</Link>
+      <Link href={`/challenge/${currentId}?v=${currentDefinition.rulesVersion}`}>Return to Weekly Challenge</Link>
     </footer>
   </main>;
 }

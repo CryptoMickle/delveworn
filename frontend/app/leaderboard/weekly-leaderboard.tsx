@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LeaderboardSnapshot } from "./core";
 
 export type WeeklyLeaderboardProps = {
   challengeId: string;
   proof?: string | null;
+  resultScore?: number;
   personalBest?: number | null;
   friendScore?: number | null;
+  children?: ReactNode;
 };
 
 type LeaderboardReply = LeaderboardSnapshot & {
@@ -28,7 +30,7 @@ function submissionErrorMessage(reply: LeaderboardErrorReply): string {
   if (reply.message) return reply.message;
   const messages: Record<string, string> = {
     origin: "This score request could not be confirmed as coming from Delveworn. Reload the page and try again.",
-    guest_cookie_required: "Your guest session was refreshed. Try posting your score once more.",
+    guest_cookie_required: "Allow the guest cookie for this site, then try posting again.",
     archive_read_only: "This week has ended, so its standings are read-only.",
     rate_limit: "Too many score attempts at once. Wait a minute and try again.",
     invalid_proof: "This run could not be verified. Your score was not posted.",
@@ -46,14 +48,19 @@ function submissionErrorMessage(reply: LeaderboardErrorReply): string {
 export function WeeklyLeaderboard({
   challengeId,
   proof = null,
+  resultScore,
   personalBest = null,
   friendScore = null,
+  children,
 }: WeeklyLeaderboardProps) {
   const [board, setBoard] = useState<LeaderboardReply | null>(null);
   const [nickname, setNickname] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+
+  const [attempt, setAttempt] = useState(0);
+  const submitLock = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -73,68 +80,46 @@ export function WeeklyLeaderboard({
       if (!cancelled) setLoading(false);
     });
     return () => { cancelled = true; };
-  }, [challengeId]);
+  }, [challengeId,attempt]);
 
   async function submit(): Promise<void> {
-    if (!proof || submitting) return;
+    if (!proof || !board || board.archived || submitLock.current) return;
+    submitLock.current = true;
+    setMessage(null);
     setSubmitting(true);
     try {
-      const response = await fetch(`/api/leaderboard/${encodeURIComponent(challengeId)}`, {
+      const post = () => fetch(`/api/leaderboard/${encodeURIComponent(challengeId)}`, {
         method: "POST",
         credentials: "same-origin",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ proof, ...(nickname.trim() ? { nickname } : {}) }),
       });
+      let response = await post();
+      // A refreshed guest cookie is available on the next same-origin request.
+      if (response.status === 428) response = await post();
       const reply = await response.json() as LeaderboardReply & LeaderboardErrorReply;
       if (!response.ok) throw new Error(submissionErrorMessage(reply));
       setBoard(reply);
-      setMessage(reply.submission?.status === "retained"
-        ? "Your earlier best score stays on the board."
-        : "Your verified score is on the board.");
+      setMessage(null);
     } catch (error) {
       setMessage(error instanceof Error && error.message !== "unavailable"
         ? error.message
         : "Leaderboard unavailable. Your run and share link still work.");
     } finally {
+      submitLock.current = false;
       setSubmitting(false);
     }
   }
 
-  return <section className="weekly-leaderboard" aria-labelledby="weekly-leaderboard-title">
-    <div className="weekly-leaderboard-heading">
-      <div>
-        <p className="descent-kicker">WEEKLY STANDINGS</p>
-        <h2 id="weekly-leaderboard-title">The First Descent leaderboard</h2>
-      </div>
-      {board?.archived && <span>Final standings</span>}
-      {board?.developmentOnly && <span>Local test board · development only</span>}
-    </div>
-
+  const ownRow = board?.rows.find(row => row.own);
+  const standingCoversRun = resultScore !== undefined && ownRow && ownRow.result.score >= resultScore;
+  const ranked = Boolean(proof && ownRow && (standingCoversRun || board?.submission));
+  const standings = <>
     {(personalBest !== null || friendScore !== null) && <dl className="weekly-leaderboard-comparison">
       {personalBest !== null && <div><dt>Personal best</dt><dd>{personalBest.toLocaleString()}</dd></div>}
       {friendScore !== null && <div><dt>Shared score</dt><dd>{friendScore.toLocaleString()}</dd></div>}
     </dl>}
 
-    {board?.archived && <p>This challenge has ended, so its standings are read-only. You can still share its verified result link.</p>}
-    {proof && board && !board.archived && <div className="weekly-leaderboard-submit" data-keyboard-actions>
-      <label>
-        Nickname <span>(optional)</span>
-        <input
-          value={nickname}
-          onChange={event => setNickname(event.target.value)}
-          maxLength={20}
-          autoComplete="nickname"
-          placeholder="Anonymous guest"
-        />
-      </label>
-      <button type="button" disabled={submitting} onClick={() => void submit()}>
-        {submitting ? "Verifying…" : "Post verified score"}
-      </button>
-    </div>}
-
-    {proof && board && <details className="weekly-proof-details"><summary>What is saved?</summary><p>Posting is optional. The server replays your actions and keeps your best result for this week and the action history needed to check it. Your optional nickname is saved, and a guest identity stays in a browser cookie. Clear the cookie and you may lose access to that guest profile. Scores and nicknames are public; past weeks remain readable.</p><p>Basic start, completion and share events help improve the game. They contain no action proof, nickname or wallet address. No wallet or account is needed.</p></details>}
-    {message && <p role="status">{message}</p>}
-    {loading && <p role="status">Loading standings…</p>}
     {!loading && board && board.rows.length === 0 && <p>{board.archived
       ? "No verified scores were posted for this challenge."
       : "No verified scores yet. The board is open."}</p>}
@@ -144,11 +129,38 @@ export function WeeklyLeaderboard({
         <tbody>{board.rows.map(row => <tr key={row.entryId} data-own={row.own || undefined}>
           <td>#{row.position}</td>
           <th scope="row">{row.nickname ?? (row.nicknameHidden ? "Name hidden" : "Guest")}{row.own ? " (you)" : ""}</th>
-          <td>{row.result.score.toLocaleString()}</td>
+          <td>{row.result.score.toLocaleString("en-US")}</td>
           <td>{row.result.roomsCleared}/10</td>
         </tr>)}</tbody>
       </table>
-      <p>{board.totalEntries.toLocaleString()} verified {board.totalEntries === 1 ? "run" : "runs"}</p>
+      {!proof && <p>{board.totalEntries.toLocaleString()} ranked {board.totalEntries === 1 ? "player" : "players"}</p>}
     </div>}
+  </>;
+  return <section className={proof ? "weekly-leaderboard weekly-score-entry" : "weekly-leaderboard"} aria-label="Weekly leaderboard">
+    {!proof && <h2>The First Descent leaderboard</h2>}
+    {board?.developmentOnly && <p className="descent-subtle">Local test board</p>}
+    {board?.archived && <p>Final standings · This week is closed.</p>}
+    {proof && board && !board.archived && !ranked && <form className="weekly-leaderboard-submit" data-keyboard-actions onSubmit={event => { event.preventDefault(); void submit(); }}>
+      <button type="submit" className="weekly-post-score" disabled={submitting}>{submitting ? "Posting score…" : "Post my score"}</button>
+      <details><summary>{nickname.trim() ? `Posting as ${nickname.trim()}` : "Post as guest · add a nickname"}</summary>
+        <label>Public nickname (optional)<input value={nickname} onChange={event => setNickname(event.target.value)} maxLength={20} autoComplete="nickname" placeholder="Guest" /></label>
+      </details>
+    </form>}
+    {ranked && ownRow && <div className="weekly-placement" role="status">
+      <strong className="weekly-rank">#{ownRow.position}</strong>
+      <div><b>{board?.archived ? "Final rank" : "Weekly rank"}</b>
+        <p>{resultScore !== undefined && ownRow.result.score > resultScore
+          ? `Earlier best · ${ownRow.result.score.toLocaleString("en-US")} points`
+          : `On the board as ${ownRow.nickname ?? (ownRow.nicknameHidden ? "Name hidden" : "Guest")}`}</p>
+      </div>
+    </div>}
+    {message && <p role="status">{message}</p>}
+    {loading && <p role="status">Loading standings…</p>}
+    {!loading && !board && <button type="button" onClick={() => { setLoading(true); setMessage(null); setAttempt(value => value + 1); }}>Retry leaderboard</button>}
+    {children}
+    {proof && board ? <details className="weekly-board-details">
+      <summary>Weekly standings <span>· {board.totalEntries} {board.totalEntries === 1 ? "player" : "players"}</span></summary>
+      {standings}
+    </details> : standings}
   </section>;
 }

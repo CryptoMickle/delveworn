@@ -194,7 +194,7 @@ test("floor reward labels distinguish actual loot and boss pickup from an equipp
   assert.equal(roomLootLabel({ type: 4, amount: 1, gold: 30, relicId: 2 }), "30 gold · Armor +1 · Boss relic");
 });
 
-test("loot rooms expose both physical exits and no action buttons", () => {
+test("classic loot rooms keep physical exits and floor pickup", () => {
   const base:RoomView={room:1,enemy:0,enemyName:"Grave Belle",enemyHp:0,hp:85,
     relic:0,weapon:0,armor:0,phase:"recovery",pending:false,cue:null,cueId:0,damage:0,incoming:0};
   const render=(overrides:Partial<RoomView>={})=>renderToStaticMarkup(createElement(DungeonScene,{
@@ -210,6 +210,25 @@ test("loot rooms expose both physical exits and no action buttons", () => {
   assert.match(loot,/data-loot-position=/);
   assert.doesNotMatch(loot,/<button[^>]*>(?:Pick up loot|Leave loot|Enter room|Continue)/);
   assert.match(loot,/E to use the door/);
+});
+
+test("weekly loot controls name the reward, the shop and the boss-door consequence", () => {
+  const view: RoomView = {
+    room:5, enemy:1, enemyName:"Gary", enemyHp:0, hp:70, relic:0, weapon:0, armor:0,
+    phase:"loot", loot:{type:1,amount:1,gold:12,relicId:0}, pending:false, cue:null,
+    cueId:1, damage:12, incoming:0,
+  };
+  const render = (room: number) => renderToStaticMarkup(createElement(DungeonScene,{
+    weeklyActions:true, view:{...view,room},
+    actions:{approach:()=>{},enter:()=>{},collect:()=>{},merchant:room === 5 ? ()=>{} : undefined},
+  }));
+  const shopRoom = render(5);
+  assert.match(shopRoom,/Pick up loot<small>12 gold · \+1 potion/);
+  assert.match(shopRoom,/>Visit Kevin</);
+  assert.match(shopRoom,/>Leave loot &amp; continue</);
+  const bossRoom = render(10);
+  assert.match(bossRoom,/>Leave loot &amp; choose relic</);
+  assert.doesNotMatch(bossRoom,/>Visit Kevin</);
 });
 
 test("a surviving monster visibly retaliates after attacks, storms and potions", () => {

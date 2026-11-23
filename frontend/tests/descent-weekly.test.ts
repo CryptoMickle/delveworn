@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { campPrices, supplyPrices } from "../app/practice/engine";
+import { informedPolicy } from "./helpers/descent-policy";
+import { createPracticeHandoff } from "../app/descent/practice-handoff";
 import { phase, type DescentAction } from "../app/descent/model";
 import { DESCENT_SAVE_KEY } from "../app/descent/storage";
 import { CHALLENGE_RUN_STORAGE_PREFIX } from "../app/challenge/storage";
 import {
+  awaitingWeeklyLoan,
   WEEKLY_DESCENT_ACTIONS,
   WEEKLY_DESCENT_MAX_ACTIONS,
   createWeeklyDescent,
@@ -138,8 +141,8 @@ test("accepted descent actions are compactly traced and rejected actions preserv
     weekly: { ...started.weekly, actions: Array(WEEKLY_DESCENT_MAX_ACTIONS).fill("E") },
   };
   assert.strictEqual(transitionWeeklyDescent(capped, "engage"), capped);
-  assert.deepEqual(new Set(Object.values(WEEKLY_DESCENT_ACTIONS)), new Set<DescentAction>([
-    "engage", "attack", "storm", "potion", "enter", "collect", "skip-loot",
+  assert.deepEqual(new Set(Object.values(WEEKLY_DESCENT_ACTIONS)), new Set([
+    "borrow-edge", "borrow-shell", "engage", "attack", "storm", "potion", "enter", "collect", "skip-loot",
     "claim", "claim-equip", "supply-bandage", "supply-potion", "camp-rest",
     "camp-potion", "camp-weapon", "camp-armor",
   ]));
@@ -259,4 +262,46 @@ test("weekly storage persists only replay inputs and rejects stale, malformed, o
   storage.values.set(key, JSON.stringify({ id, runId: "save-run", actions: "", score: 999999 }));
   assert.equal(loadWeeklyDescent(storage.source, id).status, "invalid");
   assert.equal(loadWeeklyDescent(() => { throw new Error("blocked"); }, id).status, "unavailable");
+});
+
+test("room 3 loans change combat, survive replay, and end before the permanent reward", async () => {
+  const definition = getWeeklyDescentDefinition("2026-W49")!;
+  const start = createWeeklyDescent(definition,"loan-test");
+  assert.equal(start.weekly.rulesVersion,3);
+  assert.equal(transitionWeeklyDescent(start,"borrow-edge"),start);
+  let armory = start;
+  for (let step=0;step<40 && !awaitingWeeklyLoan(armory);step++) armory = transitionWeeklyDescent(armory,informedPolicy(armory));
+  assert.ok(awaitingWeeklyLoan(armory));
+  assert.equal(transitionWeeklyDescent(armory,"engage"),armory);
+  for (const [action,relic,maxHp] of [["borrow-edge",4,80],["borrow-shell",2,120]] as const) {
+    let run = transitionWeeklyDescent(armory,action);
+    assert.equal(run.game.maxHp,maxHp);
+    assert.equal(run.game.equippedRelic,relic);
+    assert.deepEqual(run.game.ownedRelics,[]);
+    assert.equal(run.rngState,armory.rngState);
+    assert.equal(transitionWeeklyDescent(run,"borrow-edge"),run);
+    const store=memoryStorage();
+    assert.equal(saveWeeklyDescent(store.source,run,null),"saved");
+    assert.deepEqual(loadWeeklyDescent(store.source,definition.id),{status:"restored",run});
+    assert.equal(loadWeeklyDescent(store.source,definition.id,2).status,"empty");
+    for(let i=0;i<320&&!isWeeklyDescentComplete(run);i++) {
+      if(phase(run)==="reward") {
+        assert.equal(run.game.equippedRelic,0);
+        assert.equal(run.game.maxHp,100);
+      }
+      run=transitionWeeklyDescent(run,informedPolicy(run));
+    }
+    const verified=await createWeeklyDescentProof(run);
+    assert.deepEqual((await verifyWeeklyDescentProof(definition.id,verified.proof)).result,verified.result);
+    await assert.rejects(verifyWeeklyDescentProof(definition.id,verified.proof,2));
+    if(action==="borrow-edge"){
+      assert.equal(phase(run),"won");
+      const handoff=createPracticeHandoff(run);
+      assert.ok(handoff);
+      assert.deepEqual(handoff.sourceWeekly,{challengeId:definition.id,rulesVersion:3});
+      assert.equal(handoff.game.ownedRelics.length,1);
+      assert.deepEqual(handoff.game.ownedRelics,[run.game.ownedRelics[0]]);
+    }
+  }
+  assert.throws(()=>replayWeeklyDescent(getWeeklyDescentDefinition(definition.id,2)!,"old",["F"]));
 });

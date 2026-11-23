@@ -225,7 +225,7 @@ function rollRarityAfterTierFour(entropy: number): RelicRarityId {
   return 5;
 }
 
-function equipRelic(
+export function equipRelic(
   state: PracticeGame,
   relic: number,
   healPositiveModifier: boolean

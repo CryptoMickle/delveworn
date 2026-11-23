@@ -51,11 +51,13 @@ test("door bypass records the missed reward and enters the next room", async ({ 
     await expect(main).not.toHaveAttribute("data-descent-revision", before!);
   }
   await expect(main).toHaveAttribute("data-descent-phase", "loot");
-  const floor = page.getByRole("group", { name: /Room 1 floor/ });
-  await floor.getByText("NEXT ROOM ↑", { exact: true }).click();
+  await expect(page.getByRole("button", { name: /Pick up loot/ })).toBeVisible();
+  await page.getByRole("button", { name: "Leave loot & continue" }).click();
+  await expect(main).toHaveAttribute("data-descent-phase", "explore");
+  await page.reload();
   await expect(page.getByRole("group", { name: /Room 2 floor/ })).toBeVisible();
   const snapshot = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), weeklyDescentSaveKey(id));
-  expect(snapshot.actions).toContain("X");
+  expect(snapshot.actions.endsWith("N")).toBe(true);
   // The replayed result, not a guessed local gold value, proves forfeiture.
   expect(replayWeeklyDescent(getWeeklyDescentDefinition(id)!, snapshot.runId, [...snapshot.actions]).game.gold).toBe(0);
 });

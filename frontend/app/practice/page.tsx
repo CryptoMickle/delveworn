@@ -314,7 +314,7 @@ export default function PracticePage() {
           canSaveRef.current = true;
           setStorageNotice(null);
           if (result.status === "imported" && loaded.handoff.sourceWeekly) {
-            recordWeeklyPracticeContinuation(loaded.handoff.sourceWeekly.challengeId);
+            recordWeeklyPracticeContinuation(loaded.handoff.sourceWeekly.challengeId,loaded.handoff.sourceWeekly.rulesVersion);
           }
           setContinuationNotice(result.status === "imported"
             ? "First Descent continued into Room 11. This is now a local Practice run."
@@ -727,7 +727,7 @@ export default function PracticePage() {
         canSaveRef.current = true;
         setStorageNotice(null);
         if (result.status === "imported" && request.handoff.sourceWeekly) {
-          recordWeeklyPracticeContinuation(request.handoff.sourceWeekly.challengeId);
+          recordWeeklyPracticeContinuation(request.handoff.sourceWeekly.challengeId,request.handoff.sourceWeekly.rulesVersion);
         }
         setContinuationRequest(null);
         setContinuationNotice("First Descent continued into Room 11. The previous Practice save was replaced after your confirmation.");

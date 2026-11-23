@@ -6,6 +6,7 @@ import test from "node:test";
 import { campPrices, supplyPrices } from "../app/practice/engine";
 import { phase, type DescentAction } from "../app/descent/model";
 import {
+  awaitingWeeklyLoan,
   WEEKLY_DESCENT_MAX_ACTIONS,
   createWeeklyDescent,
   createWeeklyDescentProof,
@@ -441,4 +442,37 @@ test("the nonproduction file store persists replayed rows and atomically retains
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test("a guest can post a v3 loan run anonymously, see their rank, and keep one best", async () => {
+  const id = "2026-W49";
+  const backend = readyBackend();
+  const now = () => new Date("2026-12-01T12:00:00Z");
+  const url = "https://delveworn.app/api/leaderboard/"+id;
+  const board = await handleLeaderboardGet(new Request(url),id,backend,{now});
+  const cookie = board.headers.get("set-cookie")!.split(";")[0];
+  assert.equal((await board.json()).rulesVersion,3);
+  const play = async (version: 2 | 3) => {
+    let run = createWeeklyDescent(getWeeklyDescentDefinition(id,version)!,"guest");
+    for(let step=0;step<320 && !isWeeklyDescentComplete(run);step++) {
+      run = transitionWeeklyDescent(run,awaitingWeeklyLoan(run) ? "borrow-shell" : nextAction(run));
+    }
+    return (await createWeeklyDescentProof(run)).proof;
+  };
+  const post = (proof: string) => handleLeaderboardPost(new Request(url,{
+    method:"POST",headers:{origin:"https://delveworn.app","content-type":"application/json",cookie},
+    body:JSON.stringify({proof}),
+  }),id,backend,{now});
+  const proof = await play(3);
+  const reply = await post(proof);
+  assert.equal(reply.status,200);
+  const first = await reply.json();
+  assert.equal(first.submission.status,"inserted");
+  assert.equal(first.rows[0].position,1);
+  assert.equal(first.rows[0].nickname,null);
+  assert.equal(first.rows[0].own,true);
+  const again = await (await post(proof)).json();
+  assert.equal(again.submission.status,"retained");
+  assert.equal(again.totalEntries,1);
+  assert.equal((await post(await play(2))).status,400);
 });

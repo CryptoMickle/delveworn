@@ -5,7 +5,7 @@ import { useState, type MouseEvent } from "react";
 import type { Descent } from "./model";
 import { createPracticeHandoff, savePracticeHandoff } from "./practice-handoff";
 
-export function PracticeContinuation({ run }: { run: Descent }) {
+export function PracticeContinuation({ run, compact = false }: { run: Descent; compact?: boolean }) {
   const handoff = createPracticeHandoff(run);
   const [status, setStatus] = useState<"idle" | "saving" | "unavailable" | "conflict">("idle");
 
@@ -34,7 +34,8 @@ export function PracticeContinuation({ run }: { run: Descent }) {
   };
 
   return (
-    <section className="descent-result" aria-label="Continue in Endless Practice">
+    <section className={compact ? "weekly-continuation" : "descent-result"} aria-label="Continue in Endless Practice">
+      {!compact && <>
       <p className="descent-kicker">YOUR RELIC CONTINUES</p>
       <h2>Room 11 is waiting.</h2>
       <p>
@@ -42,6 +43,7 @@ export function PracticeContinuation({ run }: { run: Descent }) {
         Your completed First Descent stays here.
       </p>
       <p>The next tier brings new versions of every monster and the Senior Dungeon Lord at Room 20. Keep collecting relics, equip one at a time and switch between cleared rooms.</p>
+      </>}
       <div className="descent-result-actions" data-keyboard-actions>
         <Link
           href={href}
@@ -53,9 +55,9 @@ export function PracticeContinuation({ run }: { run: Descent }) {
           {status === "saving" ? "Preparing Practice…" : "Continue to Room 11 in Practice"}
         </Link>
       </div>
-      <p className="descent-subtle">
+      {!compact && <p className="descent-subtle">
         If you already have a Practice run, you can review it before choosing whether to replace it.
-      </p>
+      </p>}
       {status === "unavailable" && (
         <p role="alert">Browser storage is unavailable, so this continuation could not be saved. Your completed descent is unchanged.</p>
       )}

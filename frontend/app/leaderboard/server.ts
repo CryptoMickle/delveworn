@@ -4,6 +4,7 @@ import {
   getWeeklyDescentDefinition,
   verifyWeeklyDescentProof,
   weeklyDescentIdForDate,
+  weeklyRulesVersion,
 } from "../descent/weekly";
 import {
   LEADERBOARD_MAX_REQUEST_BYTES,
@@ -143,7 +144,7 @@ async function snapshot(
   return {
     status: "ready",
     challengeId,
-    rulesVersion: 2,
+    rulesVersion: weeklyRulesVersion(challengeId),
     archived,
     developmentOnly: backend.status.mode === "local",
     totalEntries: window.totalEntries,

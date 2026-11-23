@@ -19,7 +19,7 @@ export type ChallengeAnalyticsEvent =
 
 type StorageReaderWriter = Pick<Storage, "getItem" | "setItem">;
 
-export type ChallengeAnalyticsNamespace = "v1" | "v2";
+export type ChallengeAnalyticsNamespace = "v1" | "v2" | "v3";
 
 const MARKER_KEYS: Record<ChallengeAnalyticsNamespace, {
   lastChallenge: string;
@@ -30,6 +30,11 @@ const MARKER_KEYS: Record<ChallengeAnalyticsNamespace, {
     lastChallenge: "delveworn_weekly_last_challenge_v1",
     startedPrefix: "delveworn_weekly_started_v1:",
     completedPrefix: "delveworn_weekly_completed_v1:",
+  },
+  v3: {
+    lastChallenge: "delveworn_weekly_last_challenge_v3",
+    startedPrefix: "delveworn_weekly_started_v3:",
+    completedPrefix: "delveworn_weekly_completed_v3:",
   },
   v2: {
     lastChallenge: "delveworn_weekly_last_challenge_v2",

@@ -1,3 +1,4 @@
+import { weeklyRulesVersion } from "./weekly";
 import { phase, roomNumber } from "./model";
 import { loadDescent } from "./storage";
 import { loadWeeklyDescent } from "./weekly-storage";
@@ -31,9 +32,10 @@ export function descentFailureReport(error: DescentError, source: Parameters<typ
 export function weeklyDescentFailureReport(
   error: DescentError,
   source: Parameters<typeof loadWeeklyDescent>[0],
-  challengeId: string
+  challengeId: string,
+  version = weeklyRulesVersion(challengeId)
 ): string {
-  const saved = loadWeeklyDescent(source, challengeId);
+  const saved = loadWeeklyDescent(source, challengeId,version);
   const progress = saved.status === "restored"
     ? `Saved state: ${phase(saved.run)}, revision ${saved.run.revision}`
     : `Saved state: ${saved.status}`;
