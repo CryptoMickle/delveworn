@@ -54,7 +54,7 @@ test('giving food does not obscure refused passage, then the record reveals the 
  const after=restoreSave(JSON.parse(saved!))!;
  expect(after.things.find(thing=>thing.id==='cheese')!.place).toBe('milo');
  expect(after.things.find(thing=>thing.id==='archive-door')!.tags).not.toContain('open');
- await page.getByRole('button',{name:'Inspect Dated custody record',exact:true}).click();
+ await page.getByRole('button',{name:/^Inspect Dated custody record(?: |$)/}).click();
  await expect(page.getByRole('button',{name:'Ask Milo to hold the gate with this',exact:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Read and keep in journal · no turn',exact:true}).click();
  const knowledge=page.getByLabel('What you learned',{exact:true});

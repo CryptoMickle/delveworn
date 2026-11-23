@@ -117,7 +117,7 @@ test('Safari ground output: inspect, pick up, reload and return upstairs with on
   crypto.getRandomValues=((a:Uint32Array)=>{a.fill(0);return a;}) as typeof crypto.getRandomValues;
  },{save,key:CAMPAIGN_SAVE_KEY,keys:oldKeys,intro:INTRODUCTION_KEY});
  await page.goto('/living-dungeon/campaign');
- const room=page.getByLabel('The room as it is now'),raft=room.getByRole('button',{name:'Inspect Bank raft',exact:true});
+ const room=page.getByLabel('The room as it is now'),raft=room.getByRole('button',{name:/^Inspect Bank raft(?: |$)/});
  await expect(room).toBeVisible();await expect(raft).toBeVisible();
  await expect(raft).toHaveAttribute('style',new RegExp(`left: ${made.position!.left}%`));
  await expect(raft).toHaveAttribute('style',new RegExp(`top: ${made.position!.top}%`));

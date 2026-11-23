@@ -16,26 +16,26 @@ test('optional supplies come back with the party; the original journey and pract
  await page.route('**/api/living-dungeon/journey',route=>{const b=route.request().postDataJSON(),w=restoreSave(b.save)!;
  const action=b.text.includes('key')?p([e({kind:'move',target:'supply-key',place:'player'})]):b.text.includes('hatch')?p([e({kind:'tag',target:'supply-hatch',tag:'open',enabled:true})]):p([e({kind:'move',target:'spare-cord',place:'player'})]);
  return route.fulfill({json:{source:'ai',proposal:action,revision:w.turn,runId:w.runId,requestId:b.requestId}});});
- await setup(page);await expect(page.getByRole('button',{name:'Inspect Supply hatch',exact:true})).toBeVisible();
+ await setup(page);await expect(page.getByRole('button',{name:/^Inspect Supply hatch(?: |$)/})).toBeVisible();
  await page.getByLabel('The room as it is now').screenshot({path:info.outputPath('stores-side-hatch.png')});
  await compose(page,'Take the supply key.');await finishAction(page);await compose(page,'Open the supply hatch.');await finishAction(page);
  await travelTo(page,'Visit the supply alcove');await finishAction(page);expect((await world(page)).room).toBe(5);
- await expect(page.getByRole('button',{name:'Inspect Hatch to Kevin’s stores',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:/^Inspect Hatch to Kevin’s stores(?: |$)/})).toBeVisible();
  if(onPhone(page))await expect(page.getByRole('button',{name:/^Open journey/})).toHaveText('Detour');
  await page.getByLabel('The room as it is now').screenshot({path:info.outputPath('supply-alcove.png')});
  await compose(page,'Take the spare cord.');await finishAction(page);
  await openPanel(page,'travel');await expect(page.getByRole('button',{name:'Leave for the surface',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Go to The Listening Archive',exact:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Return to Kevin’s Stores',exact:true}).click();await finishAction(page);expect((await world(page)).room).toBe(1);expect((await world(page)).things.find(t=>t.id==='spare-cord')!.place).toBe('player');
  const saved=await raw(page);await page.reload();await expect(page.getByRole('group',{name:/^Room floor/})).toBeVisible();expect(await raw(page)).toBe(saved);
- await travelTo(page,'Visit the supply alcove');await finishAction(page);expect((await world(page)).things.filter(t=>t.id==='spare-cord')).toHaveLength(1);await expect(page.getByRole('button',{name:'Inspect Coil of spare cord',exact:true})).toHaveCount(0);
+ await travelTo(page,'Visit the supply alcove');await finishAction(page);expect((await world(page)).things.filter(t=>t.id==='spare-cord')).toHaveLength(1);await expect(page.getByRole('button',{name:/^Inspect Coil of spare cord(?: |$)/})).toHaveCount(0);
  await preserved(page);expect(errors).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test('the hatch and return route stay legible with large text and landscape',async({page},info)=>{
  await setup(page);await page.addStyleTag({content:'html{font-size:200%!important}'});
- await page.getByRole('button',{name:'Inspect Supply hatch',exact:true}).click();await expect(page.getByRole('heading',{name:'Supply hatch',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:/^Inspect Supply hatch(?: |$)/}).click();await expect(page.getByRole('heading',{name:'Supply hatch',exact:true})).toBeVisible();
  if(onPhone(page)){await page.getByRole('button',{name:'Where does this lead?',exact:true}).click();}else await openPanel(page,'travel');
  await page.getByRole('button',{name:'Visit the supply alcove',exact:true}).scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('side-trip-large-text.png'),fullPage:true});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
- await closePanel(page);await page.setViewportSize({width:812,height:375});await page.getByRole('button',{name:'Inspect Supply hatch',exact:true}).scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('side-trip-landscape.png'),fullPage:true});await preserved(page);
+ await closePanel(page);await page.setViewportSize({width:812,height:375});await page.getByRole('button',{name:/^Inspect Supply hatch(?: |$)/}).scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('side-trip-landscape.png'),fullPage:true});await preserved(page);
 });
 test('real Tilly reads the side connection, opens the hatch and remembers carried supplies on return',async({page},info)=>{
  test.skip(process.env.LIVING_DUNGEON_LIVE_AI!=='1'||info.project.name!=='small-iphone-webkit','Authorized live AI in separate practice only.');test.setTimeout(240_000);await setup(page);

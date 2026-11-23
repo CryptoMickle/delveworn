@@ -39,7 +39,7 @@ for(const size of [{width:390,height:844},{width:320,height:568},{width:740,heig
 test('a selected bench item keeps its label separate from the workspace in a narrow landscape room',async({page},info)=>{
  await page.setViewportSize({width:740,height:360});await start(page);
  const before=await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY);
- await page.getByRole('button',{name:'Inspect Brass bell',exact:true}).click();await closePanel(page);
+ await page.getByRole('button',{name:/^Inspect Brass bell(?: |$)/}).click();await closePanel(page);
  await expect(page.locator('[data-object-label="bell"]')).toBeVisible();
  await expect(page.locator('[data-room-landmark="workspace"]')).not.toBeVisible();
  await expect.poll(()=>collisions(page)).toEqual([]);

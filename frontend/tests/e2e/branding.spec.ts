@@ -4,7 +4,7 @@ import { PRACTICE_RUN_STORAGE_KEY } from "../../app/practice/storage";
 test("Onchain identifies the configured Somnia Shannon Testnet before wallet connection", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("WALLET · SOMNIA SHANNON TESTNET", { exact: true })).not.toBeVisible();
-  await page.getByRole("button", { name: "Somnia Onchain", exact: true }).click();
+  await page.getByRole("button", { name: /^Somnia Onchain\b/ }).click();
   await expect(page.getByText("WALLET · SOMNIA SHANNON TESTNET", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
   await page.getByRole("link", { name: "CONTINUE TO WALLET", exact: true }).click();
@@ -27,14 +27,14 @@ test("the illustrated logo returns home without replacing a saved local run", as
   await home.click();
   await expect(page.getByRole("heading", { name: "Your call. Your way in." })).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), PRACTICE_RUN_STORAGE_KEY)).toBe(saved);
-  const weekly = page.getByRole("button", { name: "Weekly Challenge: The First Descent", exact: true });
-  const practice = page.getByRole("button", { name: "Endless Practice", exact: true });
+  const weekly = page.getByRole("button", { name: /^Weekly Challenge\b/ });
+  const practice = page.getByRole("button", { name: /^Endless Practice\b/ });
   await practice.click();
   await expect(practice).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "Delveworn home" }).click();
   await expect(practice).toHaveAttribute("aria-pressed", "false");
   await expect(weekly).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: "Somnia Onchain", exact: true })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("button", { name: /^Somnia Onchain\b/ })).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByRole("link", { name: "PLAY FREE", exact: true })).toBeEnabled();
   expect(await page.evaluate(key => localStorage.getItem(key), PRACTICE_RUN_STORAGE_KEY)).toBe(saved);
   await practice.click();
@@ -59,7 +59,7 @@ test("the dark plum background stays consistent in light and dark system modes",
   expect(light.backdrop).toContain("rgb(41, 27, 50)");
   await page.emulateMedia({ colorScheme: "dark" });
   expect(await colors()).toEqual(light);
-  await page.getByRole("button", { name: "Endless Practice", exact: true }).click();
+  await page.getByRole("button", { name: /^Endless Practice\b/ }).click();
   await page.getByRole("link", { name: "PLAY / RESUME LOCAL", exact: true }).click();
   await page.getByRole("button", { name: /START LOCAL RUN/ }).click();
   await expect(page.getByRole("button", { name: /⚔️ ATTACK/ })).toBeEnabled();

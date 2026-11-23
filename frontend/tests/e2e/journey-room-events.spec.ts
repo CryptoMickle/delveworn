@@ -50,12 +50,12 @@ test("confirmed conversation, rescue and construction play in the room and repla
   await compose(page,"Build and place a cloaked screen at the entrance."); await actionStarted(page);
   await nextUntil(page,"craft");
   await page.getByLabel("Room playback").getByRole("button",{name:"Done",exact:true}).click();
-  await expect(scene(page).getByRole("button",{name:"Inspect Cloaked screen",exact:true}).locator('[data-prop-shape="screen"]')).toBeVisible();
-  await expect(scene(page).getByRole("button",{name:"Inspect Old cloak",exact:true})).toHaveCount(0);
+  await expect(scene(page).getByRole("button",{name:/^Inspect Cloaked screen(?: |$)/}).locator('[data-prop-shape="screen"]')).toBeVisible();
+  await expect(scene(page).getByRole("button",{name:/^Inspect Old cloak(?: |$)/})).toHaveCount(0);
   await page.screenshot({path:info.outputPath("built-screen.png")});
   expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe("untouched-expedition");
   await page.reload(); await expect(scene(page).getByLabel("Room action")).toHaveCount(0);
-  await expect(scene(page).getByRole("button",{name:"Inspect Cloaked screen",exact:true})).toBeVisible();
+  await expect(scene(page).getByRole("button",{name:/^Inspect Cloaked screen(?: |$)/})).toBeVisible();
 });
 test("a missed attack shows the counterattack and persistent health without fake success", async ({ page }, info) => {
   await page.addInitScript(()=>{crypto.getRandomValues=((a:Uint32Array)=>{a.fill(4294967295);return a;}) as typeof crypto.getRandomValues;});

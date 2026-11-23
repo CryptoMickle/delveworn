@@ -71,7 +71,7 @@ test('the Foundry reaches the Heart independently and the room shows both real o
 
 test('the Office independently supplies actual authority and a distinct character portrait',async({page},info)=>{
  test.setTimeout(240_000);await install(page,10);
- await page.getByRole('button',{name:'Inspect The Overseer',exact:true}).click();
+ await page.getByRole('button',{name:/^Inspect The Overseer(?: |$)/}).click();
  await expect(page.getByRole('img',{name:'Portrait of The Overseer'})).toBeVisible();
  await page.getByLabel('The room as it is now').screenshot({path:info.outputPath('office-before.png')});
  for(const words of ['Negotiate the seal as a gift.','Persuade the Overseer to cooperate.','Open the passage.']){await compose(page,words);await finishAction(page);}

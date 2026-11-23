@@ -20,7 +20,7 @@ async function ready(page:Page) {
 for(const archive of [false,true])test(`Milo visibly holds ${archive?"Witness's gate with boards":"Gary's gate with rope"} and lets go on request`,async({page},info)=>{
  const item=archive?"archive-boards":"rope",gate=archive?"archive-door":"door";
  await seed(page,archive,archive?[open(gate)]:[holdProposal(item,gate),open(gate)]);
- if(archive){await room(page).getByRole("button",{name:"Inspect Archive shelving boards",exact:true}).click();await page.getByRole("button",{name:"Ask Milo to hold the gate with this",exact:true}).click();}
+ if(archive){await room(page).getByRole("button",{name:/^Inspect Archive shelving boards(?: |$)/}).click();await page.getByRole("button",{name:"Ask Milo to hold the gate with this",exact:true}).click();}
  else await compose(page,"Milo, use the rope to hold the gate open for me.");
  await finishAction(page);await closePanel(page);expect(holdingGate(await world(page))).toBe(false);await ready(page);
  await expect(room(page).getByRole("img",{name:/Milo is ready at the gate with/})).toBeVisible();expect((await world(page)).things.find(t=>t.id===gate)!.tags).not.toContain("open");

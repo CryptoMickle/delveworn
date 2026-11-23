@@ -26,7 +26,7 @@ for(const room of [0,2])test(`precise screen placement is visible and survives r
 test('a floor-to-floor move carries the bell and leaves it at the same coordinates on phone and desktop',async({page},info)=>{
  const one=placePlan('bell',['door']),two=placePlan('bell',['milo']);await setup(page,0,[one,two]);
  for(const plan of [one,two]) {await compose(page,plan.understanding);await finishAction(page);await closePanel(page);}
- const w=await read(page),pos=roomLayout(w).pointFor('bell');const button=page.getByRole('button',{name:'Inspect Brass bell',exact:true});await expect(button).toBeVisible();expect(await button.getAttribute('style')).toContain(`left: ${pos.left}%`);
+ const w=await read(page),pos=roomLayout(w).pointFor('bell');const button=page.getByRole('button',{name:/^Inspect Brass bell(?: |$)/});await expect(button).toBeVisible();expect(await button.getAttribute('style')).toContain(`left: ${pos.left}%`);
  await page.screenshot({path:info.outputPath('bell-beside-milo.png'),fullPage:true});
 });
 

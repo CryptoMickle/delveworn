@@ -74,7 +74,7 @@ test('archive inspection offers reading without recommending the paper as gate s
  const requests:string[]=[];
  await page.route('**/api/living-dungeon/**',route=>{requests.push(route.request().url());return route.abort();});
  await page.goto('/living-dungeon/campaign');
- await page.getByRole('button',{name:'Inspect Dated custody record',exact:true}).click();
+ await page.getByRole('button',{name:/^Inspect Dated custody record(?: |$)/}).click();
  await expect(page.getByRole('button',{name:'Read and keep in journal · no turn',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'Ask Milo to hold the gate with this',exact:true})).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Ask Milo to hold the sluice with this',exact:true})).toHaveCount(0);

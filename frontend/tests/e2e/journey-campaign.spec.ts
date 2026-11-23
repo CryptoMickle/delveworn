@@ -35,7 +35,7 @@ async function rejectApis(page: Page) {
 }
 async function inspectRecord(page: Page) {
   await closePanel(page);
-  await page.getByRole('button', { name: 'Inspect Dated custody record', exact: true }).click();
+  await page.getByRole('button', { name: /^Inspect Dated custody record(?: |$)/ }).click();
 }
 async function containedHorizontally(page: Page, locator: Locator) {
   await locator.scrollIntoViewIfNeeded();

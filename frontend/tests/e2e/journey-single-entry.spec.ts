@@ -27,7 +27,7 @@ async function setup(page: Page, entries: Record<string, string> = {}) {
 }
 async function home(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'The Living Dungeon · Experimental', exact: true }).click();
+  await page.getByRole('button', { name: /^The Living Dungeon\b/ }).click();
 }
 
 async function artwork(page: Page) {

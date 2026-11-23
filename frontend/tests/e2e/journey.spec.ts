@@ -66,7 +66,7 @@ test("stopping a queued report and extinguishing a flame are reflected in the ro
   proposal([effect({kind:"tag",target:"conduit",tag:"open",enabled:false}),effect({kind:"pour",target:"archive-torch",materials:["water-jug"]})]),
  ]);
  await page.goto("/living-dungeon/archive/original");
- const torch=page.getByRole("button",{name:"Inspect Wall torch",exact:true});
+ const torch=page.getByRole("button",{name:/^Inspect Wall torch(?: |$)/});
  await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-lit-v1.webp");
  await closePanel(page);await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","lit");
  await closePanel(page);await page.getByLabel("The room as it is now").screenshot({path:info.outputPath("lit-archive-room.png")});
@@ -74,7 +74,7 @@ test("stopping a queued report and extinguishing a flame are reflected in the ro
  await checkJournal(page,"Pending · 2 turns");
  await ask(page,"Close the conduit and pour water on the torch.");await act(page);
  await checkJournal(page,"Stopped");
- await expect(page.getByRole("button",{name:"Inspect Report conduit",exact:true})).toContainText("STOPPED");
+ await expect(page.getByRole("button",{name:/^Inspect Report conduit(?: |$)/})).toContainText("STOPPED");
  await expect(torch).toContainText("UNLIT");await expect(torch.locator("image")).toHaveAttribute("href","/living-dungeon/items/wall-torch-unlit-v1.webp");
  await closePanel(page);await torch.click();await expect(page.getByRole("img",{name:"Wall torch",exact:true})).toHaveAttribute("data-torch-state","unlit");
  await expect(page.getByText("Now: Back wall · wooden, wet",{exact:true})).toBeVisible();

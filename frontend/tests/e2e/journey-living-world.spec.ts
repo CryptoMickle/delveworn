@@ -28,7 +28,7 @@ test("a new journey uses the repaired ramp, keeps a preference and visibly compl
 test("selection and unresolved questions follow a short answer, with no turn until it is clear",async({page})=>{
  const clarification=proposal([],{status:"clarify",reason:"Which cord should I tie to the bell?"});await mock(page,[clarification,proposal([effect({kind:"connect",target:"bell",materials:["rope"]})])]);
  const bodies:Record<string,unknown>[]=[];page.on("request",r=>{if(r.url().endsWith("/api/living-dungeon/journey"))bodies.push(r.postDataJSON());});
- await page.goto("/living-dungeon/learn");await page.getByRole("button",{name:"Inspect Brass bell",exact:true}).click();await compose(page,"Tie something to this.");await expect(page.getByRole("heading",{name:"One thing to work out."})).toBeVisible();expect((await world(page)).turn).toBe(0);
+ await page.goto("/living-dungeon/learn");await page.getByRole("button",{name:/^Inspect Brass bell(?: |$)/}).click();await compose(page,"Tie something to this.");await expect(page.getByRole("heading",{name:"One thing to work out."})).toBeVisible();expect((await world(page)).turn).toBe(0);
  await compose(page,"The rope.");await finishAction(page);expect(bodies[1].conversation).toMatchObject({selected:"bell",turns:[{attempt:"Tie something to this.",question:"Which cord should I tie to the bell?"}]});expect((await world(page)).living!.links).toContainEqual({target:"bell",material:"rope",kind:"tether"});
  await openPanel(page,"rook");await expect(page.getByLabel("Describe your action and what you hope it will do.")).toBeVisible();
 });

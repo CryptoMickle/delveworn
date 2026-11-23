@@ -27,7 +27,7 @@ for(const room of [0,2])test(`one request visibly builds then places a screen in
  await until(page,'craft');await scene(page).screenshot({path:info.outputPath('screen-built.png')});
  await until(page,'transfer','Cloth screen');await scene(page).screenshot({path:info.outputPath('screen-placed.png')});await finishAction(page);await closePanel(page);
  const world=await read(page),item=world.things.find(t=>t.name==='Cloth screen')!;expect(screened(world)).toBe(true);expect(world.turn).toBe(restoreSave(save)!.turn+2);
- await expect(scene(page).getByRole('button',{name:'Inspect Cloth screen',exact:true})).toBeVisible();
+ await expect(scene(page).getByRole('button',{name:/^Inspect Cloth screen(?: |$)/})).toBeVisible();
  const stored=await raw(page);await page.getByRole('button',{name:'Replay room action',exact:true}).click();await finishAction(page);expect(await raw(page)).toBe(stored);
  await page.reload();await expect(scene(page)).toBeVisible();expect((await read(page)).things.find(t=>t.id===item.id)!.position).toEqual(item.position);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe('craft-main-preserved');

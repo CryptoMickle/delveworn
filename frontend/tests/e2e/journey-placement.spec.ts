@@ -67,7 +67,7 @@ test("moved belongings, constructions, attached support and sound stay with thei
       expect((item.x+item.width/2-bounds.x)/bounds.width).toBeLessThan(.41);
     }
   }
-  const door=page.getByRole("button",{name:"Inspect Onward door",exact:true});
+  const door=page.getByRole("button",{name:/^Inspect Onward door(?: |$)/});
   await expect(door.getByRole("img",{name:"The gate is held open by a support"})).toBeVisible();
   await expect(page.getByRole("button",{name:`Inspect ${screen.name}`,exact:true})).toHaveCount(0);
   if(onPhone(page)) { await openPanel(page,"things");await expect(page.getByRole("dialog").getByRole("button",{name:/^Cloaked screen/})).toContainText("Attached to Onward door");await page.getByRole("dialog").getByRole("button",{name:/^Cloaked screen/}).click(); } else await page.getByLabel("Find a person or object").selectOption(screen.id);
@@ -89,7 +89,7 @@ test("sound stays where it happened and carried fire follows its holder",async({
   await seed(page,save);
   const painting=page.getByLabel("The room as it is now").locator("[data-light]");
   const bounds=(await painting.boundingBox())!;
-  const bell=(await painting.getByRole("button",{name:"Inspect Brass bell",exact:true}).boundingBox())!;
+  const bell=(await painting.getByRole("button",{name:/^Inspect Brass bell(?: |$)/}).boundingBox())!;
   const sound=(await page.getByRole("img",{name:"Last sound: Brass bell"}).boundingBox())!;
   expect(bell.x+bell.width/2).toBeLessThan(bounds.x+bounds.width*.41);
   expect(sound.x+sound.width/2).toBeGreaterThan(bounds.x+bounds.width*.75);

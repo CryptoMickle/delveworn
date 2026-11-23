@@ -6,7 +6,7 @@ import {endingSave,type EndingPath} from "../fixtures/ending";
 import {openPanel,finishAction,travelTo,onPhone,closePanel} from "./journey-navigation";
 const keys={main:SAVE_KEY,expanded:EXPEDITION_SAVE_KEY,practice:GUIDE_SAVE_KEY,side:SIDE_SAVE_KEY,campaign:CAMPAIGN_SAVE_KEY};
 async function seed(page:Page,values:Record<string,string>){await page.addInitScript(({values})=>{if(!sessionStorage.getItem("ending-seeded")){for(const [key,value] of Object.entries(values))localStorage.setItem(key,value);sessionStorage.setItem("ending-seeded","yes");}},{values});}
-async function home(page:Page){await page.goto("/");await page.getByRole("button",{name:"The Living Dungeon · Experimental",exact:true}).click();}
+async function home(page:Page){await page.goto("/");await page.getByRole("button",{name:/^The Living Dungeon\b/}).click();}
 const storage=(page:Page)=>page.evaluate(keys=>Object.fromEntries(Object.values(keys).map(k=>[k,localStorage.getItem(k)])),keys);
 for(const slot of ["new","earlier","expanded","both"] as const)test(`home opens the current game with ${slot} historical saves and preserves every slot`,async({page},info)=>{
  const values:Record<string,string>={[keys.practice]:"practice-protected",[keys.side]:"side-protected"};

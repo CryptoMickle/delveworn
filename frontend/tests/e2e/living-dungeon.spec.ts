@@ -278,7 +278,7 @@ for (const help of ["supplies", "silence"] as const) test(`Kevin's ${help} favou
 
 test("home and other mode links remain available", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "The Living Dungeon · Experimental", exact: true }).click();
+  await page.getByRole("button", { name: /^The Living Dungeon\b/ }).click();
   await expect(page.getByRole("heading", { name: "Your idea. A dungeon that answers.", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "ENTER THE LIVING DUNGEON", exact: true }).click();
   await expect(page.getByRole("heading", { name: "The Living Dungeon", exact: true })).toBeVisible();

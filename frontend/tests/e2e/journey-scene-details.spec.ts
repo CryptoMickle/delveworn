@@ -40,12 +40,12 @@ test("a connected cord is drawn at its target, both ends inspect and it survives
   const room = page.getByLabel("The room as it is now"), line = room.locator('[data-link-material="rope"]');
   await expect(line).toHaveAttribute("data-link-target", "bell");
   await expect(line).toHaveAttribute("d", /^M[\d.]+ [\d.]+ Q/);
-  await expect(room.getByRole("button", { name: "Inspect Coil of rope", exact: true })).toHaveCount(1);
-  await room.getByRole("button", { name: "Inspect Coil of rope", exact: true }).click();
+  await expect(room.getByRole("button", { name: /^Inspect Coil of rope(?: |$)/ })).toHaveCount(1);
+  await room.getByRole("button", { name: /^Inspect Coil of rope(?: |$)/ }).click();
   await expect(page.getByRole("heading", { name: "Coil of rope", exact: true })).toBeVisible();
-  await page.getByLabel("Connected materials and objects").getByRole("button", { name: "Inspect Brass bell", exact: true }).click();
+  await page.getByLabel("Connected materials and objects").getByRole("button", { name: /^Inspect Brass bell(?: |$)/ }).click();
   await expect(page.getByRole("heading", { name: "Brass bell", exact: true })).toBeVisible();
-  await page.getByLabel("Connected materials and objects").getByRole("button", { name: "Inspect Coil of rope", exact: true }).click();
+  await page.getByLabel("Connected materials and objects").getByRole("button", { name: /^Inspect Coil of rope(?: |$)/ }).click();
   await closePanel(page);
   const original = await saved(page), curve = await line.getAttribute("d");
   await room.screenshot({ path: info.outputPath("connected-bell.png") });
@@ -69,7 +69,7 @@ test("the loading ramp itself can be inspected and its supporting material found
   await page.getByRole("button", { name: "Examine loading ramp", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Onward door", exact: true })).toBeVisible();
   await expect(page.getByRole("img", { name: "Loading ramp repaired with boards", exact: true })).toBeVisible();
-  await page.getByLabel("Connected materials and objects").getByRole("button", { name: "Inspect Spare ramp boards", exact: true }).click();
+  await page.getByLabel("Connected materials and objects").getByRole("button", { name: /^Inspect Spare ramp boards(?: |$)/ }).click();
   await expect(page.getByRole("heading", { name: "Spare ramp boards", exact: true })).toBeVisible();
   await closePanel(page); await page.getByLabel("The room as it is now").screenshot({ path: info.outputPath("repaired-ramp.png") });
   expect(await saved(page)).toBe(before);

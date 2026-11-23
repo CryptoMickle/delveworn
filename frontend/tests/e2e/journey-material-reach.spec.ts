@@ -61,7 +61,7 @@ test("building at the workspace continues through placement and the next person 
   await start(page, save, [plan]); await compose(page, "Build a cloth screen by the entrance, then shake Gary's hand."); await actionStarted(page);
   await until(page, "craft"); await scene(page).screenshot({ path: info.outputPath("workspace-construction.png") });
   await until(page, "transfer", "Cloth screen");
-  await expect(scene(page).getByRole("button", { name: "Inspect Cloth screen", exact: true })).toBeVisible();
+  await expect(scene(page).getByRole("button", { name: /^Inspect Cloth screen(?: |$)/ })).toBeVisible();
   await scene(page).screenshot({ path: info.outputPath("screen-placed.png") });
   await until(page, "notice", "shake hands"); await finishAction(page);
   const world = restoreSave(JSON.parse((await saved(page))!))!;

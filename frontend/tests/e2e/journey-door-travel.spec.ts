@@ -19,12 +19,12 @@ test('one request opens and enters; navigation opens the return latch without an
  await setup(page,save);await compose(page,'open and enter alcove');
  const controls=page.getByLabel('Room playback'),room=page.getByRole('group',{name:/^Room floor/});
  await controls.getByRole('button',{name:'Pause',exact:true}).click();await closePanel(page);
- await expect(page.getByRole('button',{name:'Inspect Supply hatch',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:/^Inspect Supply hatch(?: |$)/})).toBeVisible();
  await controls.getByRole('button',{name:'Next',exact:true}).click();await expect(room).toContainText('Opened');
- await expect(page.getByRole('button',{name:'Inspect Supply hatch',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:/^Inspect Supply hatch(?: |$)/})).toBeVisible();
  await room.screenshot({path:info.outputPath('hatch-opens-before-leaving.png')});
  await controls.getByRole('button',{name:'Next',exact:true}).click();await expect(room).toContainText('Milo Wrongturn approaches Supply hatch.');
- await finishAction(page);await expect(page.getByRole('button',{name:'Inspect Hatch to Kevin’s stores',exact:true})).toBeVisible();
+ await finishAction(page);await expect(page.getByRole('button',{name:/^Inspect Hatch to Kevin’s stores(?: |$)/})).toBeVisible();
  expect((await read(page)).room).toBe(5);expect((await read(page)).turn).toBe(before.turn+2);expect(calls).toBe(1);
  await room.evaluate(async node=>{
   const background=getComputedStyle(node).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];

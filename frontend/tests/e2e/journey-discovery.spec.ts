@@ -134,10 +134,10 @@ test('an existing campaign adds the new paths explicitly and keeps its exact ear
   await page.route('**/api/living-dungeon/journey', route => { calls.push(route.request().url()); return route.abort(); });
   await page.goto('/living-dungeon/campaign'); await expect(scene(page)).toBeVisible();
   const original = await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY);
-  await expect(page.getByRole('button', { name: 'Inspect Stairs to the Undercroft', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Inspect Stairs to the Undercroft(?: |$)/ })).toHaveCount(0);
   await openPanel(page, 'travel');
   await page.getByRole('region', { name: 'Add new paths', exact: true }).getByRole('button', { name: 'Explore new paths', exact: true }).click();
-  await closePanel(page); await expect(page.getByRole('button', { name: 'Inspect Stairs to the Undercroft', exact: true })).toBeVisible();
+  await closePanel(page); await expect(page.getByRole('button', { name: /^Inspect Stairs to the Undercroft(?: |$)/ })).toBeVisible();
   const added = await current(page), backupKey = beforePathsKey(CAMPAIGN_SAVE_KEY, save);
   expect(added.discovery).toBeTruthy(); expect(added.turn).toBe(before.turn); expect(added.room).toBe(before.room);
   expect(added.things.filter(thing => before.things.some(old => old.id === thing.id))).toEqual(before.things);

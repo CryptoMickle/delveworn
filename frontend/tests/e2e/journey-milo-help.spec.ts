@@ -47,7 +47,7 @@ test("stopping an unfinished pickup survives reload without moving or delivering
 test("an old v7 journey can ask through object inspection without overwriting its history",async({page})=>{
  const save=historical.find(f=>f.name==="v7-rescued")!.save as unknown as Save;await seed(page,save);
  expect(await raw(page)).toBe(JSON.stringify(save));
- await room(page).getByRole("button",{name:"Inspect Brass bell",exact:true}).click();
+ await room(page).getByRole("button",{name:/^Inspect Brass bell(?: |$)/}).click();
  await page.getByRole("button",{name:"Ask Milo to bring this",exact:true}).click();await finishAction(page);
  const next=JSON.parse((await raw(page))!)as Save;expect(next.version).toBe(11);expect(next.helperEntries).toBe(save.entries.length);expect(next.materialEntries).toBe(save.materialEntries);expect(next.entries.slice(0,save.entries.length)).toEqual(save.entries);
  await closePanel(page);await finishErrand(page);expect((await world(page)).things.find(t=>t.id==="bell")!.place).toBe("player");

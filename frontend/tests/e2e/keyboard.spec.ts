@@ -43,8 +43,8 @@ async function seed(page: Page, overrides: Partial<PracticeGame> = {}) {
 
 test("arrows and Enter reach Practice from Home and start the local run", async ({ page }) => {
   await page.goto("/");
-  const weekly = page.getByRole("button", { name: "Weekly Challenge: The First Descent", exact: true });
-  const practice = page.getByRole("button", { name: "Endless Practice", exact: true });
+  const weekly = page.getByRole("button", { name: /^Weekly Challenge\b/ });
+  const practice = page.getByRole("button", { name: /^Endless Practice\b/ });
   await page.keyboard.press("ArrowRight");
   await expect(weekly).toBeFocused();
   await page.keyboard.press("ArrowRight");
@@ -56,7 +56,7 @@ test("arrows and Enter reach Practice from Home and start the local run", async 
   await expect(enter).toBeEnabled();
   await page.keyboard.press("ArrowDown");
   if (page.viewportSize()!.width <= 800) {
-    await expect(page.getByRole("button", { name: "Somnia Onchain", exact: true })).toBeFocused();
+    await expect(page.getByRole("button", { name: /^Somnia Onchain\b/ })).toBeFocused();
     await page.keyboard.press("ArrowDown");
   }
   await expect(enter).toBeFocused();

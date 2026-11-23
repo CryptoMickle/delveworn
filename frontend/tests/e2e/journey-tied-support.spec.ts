@@ -56,7 +56,7 @@ test('a tied sluice visibly drains the works and loses water power when the play
  await expect(page.locator('[data-link-material="spare-cord"][data-link-target="works-sluice"]')).toHaveAttribute('d',/^M/);
  await expect(page.getByText('Water power reaches the Old Lift',{exact:false})).toBeVisible();
  await snapshot(page,info.outputPath('sluice-tied-room.png'));
- const button=page.getByRole('button',{name:'Inspect Coil of spare cord',exact:true});await expect(button).toBeVisible();
+ const button=page.getByRole('button',{name:/^Inspect Coil of spare cord(?: |$)/});await expect(button).toBeVisible();
  await button.click();await expect(page.getByRole('heading',{name:'Coil of spare cord',exact:true})).toBeVisible();
  await snapshot(page,info.outputPath('sluice-tied.png'));await preserved(page,DEEPER_SAVE_KEY);
  await act(page,undo);await expect(page.locator('[data-link-material="spare-cord"]')).toHaveCount(0);

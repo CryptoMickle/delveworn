@@ -26,7 +26,7 @@ test('continue places and rings the already-built lure after archive packing and
  await mock(page,[p([e({kind:'place',target:item.id,name:'near',materials:['door']}),e({kind:'trigger',target:item.id})],{risk:'uncertain'})]);
  await page.reload();await compose(page,'Continue.');await finishAction(page);await closePanel(page);
  const w=await read(page);expect(w.turn).toBe(before.turn+2);expect(w.room).toBe(0);expect(w.lastSound?.source).toBe(item.id);expect(w.things.filter(t=>t.name==='Bell lure')).toHaveLength(1);
- await expect(scene(page).getByRole('button',{name:'Inspect Bell lure',exact:true})).toBeVisible();await scene(page).screenshot({path:info.outputPath('continued-lure.png')});
+ await expect(scene(page).getByRole('button',{name:/^Inspect Bell lure(?: |$)/})).toBeVisible();await scene(page).screenshot({path:info.outputPath('continued-lure.png')});
  const stored=await raw(page);await page.getByRole('button',{name:'Replay room action',exact:true}).click();await finishAction(page);expect(await raw(page)).toBe(stored);await checkSave(page);
 });
 test('a correction places only; a later short request triggers only the same item',async({page},info)=>{

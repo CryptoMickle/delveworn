@@ -14,9 +14,9 @@ for(const checkpoint of CAMPAIGN_SCENE_CHECKPOINTS)test(`campaign room gallery: 
  await page.route('**/api/living-dungeon/**',route=>route.abort());
  await page.goto('/living-dungeon/campaign');const room=page.getByLabel('The room as it is now');await expect(room).toBeVisible();
  await expect(room.getByText(`Turn ${restoreSave(save)!.turn} · Suspicion`,{exact:false})).toBeVisible();
- if(checkpoint.startsWith('archive')) await expect(room.getByRole('button',{name:'Inspect Dated custody record',exact:true})).toBeVisible();
+ if(checkpoint.startsWith('archive')) await expect(room.getByRole('button',{name:/^Inspect Dated custody record(?: |$)/})).toBeVisible();
  if(checkpoint.startsWith('lift')) {
-  const plan=room.getByRole('button',{name:'Inspect Emergency route plan',exact:true});
+  const plan=room.getByRole('button',{name:/^Inspect Emergency route plan(?: |$)/});
   await expect(plan).toBeVisible(); await plan.click({trial:true});
   await expect(plan.locator('small')).toBeVisible();
  }

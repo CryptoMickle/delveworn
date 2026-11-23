@@ -112,10 +112,10 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
           <p className={styles.chapter}><span>THE DUNGEON REGISTER</span><span>Choose your way down</span></p>
           <div className={styles.modes} data-mode-count={modes.length} role="group" aria-label="Choose your dungeon">
             {modes.map((value, index) => (
-              <button key={value} type="button" className={styles.mode} aria-label={value === "weekly" ? "Weekly Challenge: The First Descent" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon · Experimental" : `${networkBrand} Onchain`} aria-pressed={mode === value} aria-describedby={`home-mode-${value}`} aria-controls="dungeon-details" data-keyboard-default={value === "weekly" ? "true" : undefined} onClick={() => setMode(value)}>
+              <button key={value} type="button" className={styles.mode} aria-pressed={mode === value} aria-controls="dungeon-details" data-keyboard-default={value === "weekly" ? "true" : undefined} onClick={() => setMode(value)}>
                 <span className={styles.sigil}><ModeSigil mode={value} /></span>
                 <span className={styles.modeNumber} aria-hidden="true">{["I", "II", "III", "IV"][index]}</span>
-                <span className={styles.modeLabel}><strong>{value === "weekly" ? "Weekly Challenge" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon" : `${networkBrand} Onchain`}</strong><small id={`home-mode-${value}`} aria-hidden="true">{value === "weekly" ? "10 rooms · start here" : value === "practice" ? "Keep going · collect relics" : value === "living-dungeon" ? "Experimental" : "Wallet · testnet"}</small></span>
+                <span className={styles.modeLabel}><strong>{value === "weekly" ? "Weekly Challenge" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon" : `${networkBrand} Onchain`}</strong><small>{value === "weekly" ? "10 rooms · start here" : value === "practice" ? "Keep going · collect relics" : value === "living-dungeon" ? "Experimental" : "Wallet · testnet"}</small></span>
               </button>
             ))}
           </div>

@@ -62,9 +62,9 @@ test("home leads with the weekly First Descent and keeps every mode selectable",
   await expect(page.getByRole("heading", { name: "Your call. Your way in.", level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "The First Descent starts here.", level: 2 })).toBeVisible();
   const modes = page.getByRole("group", { name: "Choose your dungeon" });
-  const practice = modes.getByRole("button", { name: "Endless Practice", exact: true });
-  const challenge = modes.getByRole("button", { name: "Weekly Challenge: The First Descent", exact: true });
-  const onchain = modes.getByRole("button", { name: "Somnia Onchain", exact: true });
+  const practice = modes.getByRole("button", { name: /^Endless Practice\b/ });
+  const challenge = modes.getByRole("button", { name: /^Weekly Challenge\b/ });
+  const onchain = modes.getByRole("button", { name: /^Somnia Onchain\b/ });
   await expect(practice).toHaveAttribute("aria-pressed", "false");
   await expect(challenge).toHaveAttribute("aria-pressed", "true");
   await expect(onchain).toHaveAttribute("aria-pressed", "false");

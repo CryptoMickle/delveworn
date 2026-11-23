@@ -49,7 +49,7 @@ test("untie Milo, remember how, then reuse his actual rope without a key",async(
   expect(reused.living!.links).toContainEqual({material:"rope",target:"bell",kind:"tether"});
   expect(reused.things.filter(t=>t.id==="rope")).toHaveLength(1);
   expect(reused.things.find(t=>t.id==="key")!.place).toBe("gary");
-  await expect(room.getByRole("button",{name:"Inspect Coil of rope",exact:true})).toBeVisible();
+  await expect(room.getByRole("button",{name:/^Inspect Coil of rope(?: |$)/})).toBeVisible();
   await room.evaluate(async room=>{
     const background=getComputedStyle(room).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
     const sources=[background,...Array.from(room.querySelectorAll<SVGImageElement>("image"),i=>i.href.baseVal)].filter((s):s is string=>!!s);

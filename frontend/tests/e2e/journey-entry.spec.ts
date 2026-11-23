@@ -6,7 +6,7 @@ test("the home page explains direct attempts and opens the current game", async 
   await page.addInitScript(key => localStorage.setItem(key, "untouched-main-expedition"), SAVE_KEY);
   await page.route("**/api/living-dungeon/**", route => route.abort("blockedbyclient"));
   await page.goto("/");
-  await page.getByRole("button", { name: "The Living Dungeon · Experimental", exact: true }).click();
+  await page.getByRole("button", { name: /^The Living Dungeon\b/ }).click();
   await expect(page.getByText(/Sending starts the action; Tilly asks if she needs a detail/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Saved games →", exact: true })).toHaveAttribute("href", "/living-dungeon/journeys");
   await page.screenshot({ path: info.outputPath("home-entry.png"), fullPage: true });
