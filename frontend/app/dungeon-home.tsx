@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { trackChallenge } from "./challenge/analytics";
 import { loadWeeklyDescent } from "./descent/weekly-storage";
 import { isWeeklyDescentComplete, weeklyDescentIdForDate, weeklyRulesVersion } from "./descent/weekly";
@@ -12,7 +11,7 @@ import { DesktopNavigation } from "./desktop-navigation";
 import { GameLogo } from "./game-logo";
 import { useGameAudio } from "./use-game-audio";
 import { useSavedJourneys } from "./living-dungeon/journey/use-saved-journeys";
-import { journeyEntry, savedJourneys } from "./living-dungeon/journey/saved-journeys";
+import { journeyEntry } from "./living-dungeon/journey/saved-journeys";
 import styles from "./home.module.css";
 
 type DungeonMode = "weekly" | "practice" | "living-dungeon" | "onchain";
@@ -35,7 +34,6 @@ function weeklyEntryState(challengeId: string) {
 export default function DungeonHome({ onchainNetwork, showOnchain = true }: { onchainNetwork: string; showOnchain?: boolean }) {
   const [mode, setMode] = useState<DungeonMode>("weekly");
   const [weeklyEntry, setWeeklyEntry] = useState<ReturnType<typeof weeklyEntryState>>("new");
-  const router = useRouter();
   const livingSaves = useSavedJourneys();
   const livingEntry = journeyEntry(livingSaves);
   const audio = useGameAudio();
@@ -86,24 +84,23 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
     note: "Testnet play. Actions require wallet authorization and network confirmation.",
   };
   const soundLabel = !audio.available ? "Sound unavailable" : audio.enabled && audio.paused ? "Resume sound" : audio.enabled ? "Mute sound" : "Enable sound";
-  const enterDungeon = () => {
-    if (mode === "weekly") {
-      const challengeId = weeklyDescentIdForDate();
-      const resumed = weeklyEntryState(challengeId) === "active";
-      trackChallenge("challenge_home_started", challengeId, { rules_version: weeklyRulesVersion(challengeId), resumed });
-      router.push(`/challenge/${challengeId}?v=${weeklyRulesVersion(challengeId)}`);
-      return;
-    }
-    router.push(mode === "living-dungeon" ? journeyEntry(savedJourneys(() => window.localStorage)).href : `/${mode}`);
+  const entryHref = mode === "weekly" ? "/challenge" : mode === "living-dungeon" ? livingEntry.href : `/${mode}`;
+  const trackWeeklyEntry = () => {
+    if (mode !== "weekly") return;
+    const challengeId = weeklyDescentIdForDate();
+    trackChallenge("challenge_home_started", challengeId, {
+      rules_version: weeklyRulesVersion(challengeId),
+      resumed: weeklyEntryState(challengeId) === "active",
+    });
   };
 
   return (
     <main className={styles.home} data-home-mode={mode}>
       <div className={styles.atmosphere} aria-hidden="true" />
       <DesktopNavigation />
-      <button type="button" className={styles.sound} onClick={audio.toggleSound} aria-label={soundLabel} aria-pressed={audio.enabled} disabled={!audio.available} data-keyboard-exclude>
+      <button type="button" className={styles.sound} onClick={audio.toggleSound} disabled={!audio.available} data-keyboard-exclude>
         <span aria-hidden="true">{audio.enabled ? "🔊" : "🔇"}</span>
-        {!audio.available ? "UNAVAILABLE" : audio.enabled && audio.paused ? "RESUME" : audio.enabled ? "SOUND ON" : "SOUND OFF"}
+        {soundLabel}
       </button>
       <div className={styles.frame}>
         <header className={styles.header} data-keyboard-exclude>
@@ -115,16 +112,16 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
           <p className={styles.chapter}><span>THE DUNGEON REGISTER</span><span>Choose your way down</span></p>
           <div className={styles.modes} data-mode-count={modes.length} role="group" aria-label="Choose your dungeon">
             {modes.map((value, index) => (
-              <button key={value} type="button" className={styles.mode} aria-label={value === "weekly" ? "Weekly Challenge: The First Descent" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon · Experimental" : `${networkBrand} Onchain`} aria-pressed={mode === value} aria-controls="dungeon-details" data-keyboard-default={value === "weekly" ? "true" : undefined} onClick={() => setMode(value)}>
+              <button key={value} type="button" className={styles.mode} aria-label={value === "weekly" ? "Weekly Challenge: The First Descent" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon · Experimental" : `${networkBrand} Onchain`} aria-pressed={mode === value} aria-describedby={`home-mode-${value}`} aria-controls="dungeon-details" data-keyboard-default={value === "weekly" ? "true" : undefined} onClick={() => setMode(value)}>
                 <span className={styles.sigil}><ModeSigil mode={value} /></span>
                 <span className={styles.modeNumber} aria-hidden="true">{["I", "II", "III", "IV"][index]}</span>
-                <span className={styles.modeLabel}><strong>{value === "weekly" ? "Weekly Challenge" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon" : `${networkBrand} Onchain`}</strong><small>{value === "weekly" ? "10 rooms · start here" : value === "practice" ? "Keep going · collect relics" : value === "living-dungeon" ? "Experimental" : "Wallet · testnet"}</small></span>
+                <span className={styles.modeLabel}><strong>{value === "weekly" ? "Weekly Challenge" : value === "practice" ? "Endless Practice" : value === "living-dungeon" ? "The Living Dungeon" : `${networkBrand} Onchain`}</strong><small id={`home-mode-${value}`} aria-hidden="true">{value === "weekly" ? "10 rooms · start here" : value === "practice" ? "Keep going · collect relics" : value === "living-dungeon" ? "Experimental" : "Wallet · testnet"}</small></span>
               </button>
             ))}
           </div>
           <section id="dungeon-details" className={styles.details} aria-label="Selected dungeon">
             <div className={styles.art} data-home-art>
-              <Image src="/assets/delveworn-tier2-party-hero.webp" alt="Grave Belle, Gary and Meatwall waiting in the dungeon" fill priority unoptimized sizes="(max-width: 800px) 100vw, 1180px" />
+              <Image src="/assets/delveworn-tier2-party-hero.webp" alt="Grave Belle, Gary and Meatwall waiting in the dungeon" fill loading="eager" fetchPriority="high" sizes="(max-width: 800px) calc(100vw - 24px), (max-width: 1280px) 76vw, 928px" />
               <div className={styles.embers} aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
               <div className={styles.artCaption}><span>WELCOME TO DELVEWORN</span><strong>The dungeon has opinions.<br />Now you get one too.</strong></div>
             </div>
@@ -140,9 +137,9 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
               </div>
               <div className={styles.entry}>
                 <p className={styles.resume}>{content.resume}</p>
-                <button type="button" className={styles.enter} onClick={enterDungeon} disabled={mode === "living-dungeon" && !livingSaves}>
+                <Link href={entryHref} className={styles.enter} prefetch={false} onNavigate={trackWeeklyEntry}>
                   <span className={styles.enterLabel}><span className={styles.enterIcon} aria-hidden="true">◆</span>{content.cta}</span><span className={styles.enterArrow} aria-hidden="true">↗</span>
-                </button>
+                </Link>
                 <p className={styles.note}>{content.note}</p>
                 {mode === "living-dungeon" && <div className={styles.journeyLinks}>
                   <Link className={styles.practiceLink} href="/living-dungeon/journeys">Saved games →</Link>
@@ -152,6 +149,13 @@ export default function DungeonHome({ onchainNetwork, showOnchain = true }: { on
           </section>
         </div>
         {(mode === "weekly" || mode === "practice") && <DungeonFieldGuide />}
+        <noscript>
+          <nav className={styles.communityLinks} aria-label="Game modes">
+            <a href="/practice">Endless Practice</a>
+            <a href="/living-dungeon">The Living Dungeon</a>
+            {showOnchain && <a href="/onchain">{networkBrand} Onchain</a>}
+          </nav>
+        </noscript>
         <footer className={styles.footer}>
           <div className={styles.footerNotes}><span>DELVEWORN · WEEKLY · PRACTICE · LIVING DUNGEON{showOnchain ? ` · ${onchainNetwork.toUpperCase()}` : ""}</span><span>Dungeon management accepts no responsibility.</span></div>
           <nav className={styles.communityLinks} aria-label="Delveworn community">

@@ -21,7 +21,7 @@ test('optional supplies come back with the party; the original journey and pract
  await compose(page,'Take the supply key.');await finishAction(page);await compose(page,'Open the supply hatch.');await finishAction(page);
  await travelTo(page,'Visit the supply alcove');await finishAction(page);expect((await world(page)).room).toBe(5);
  await expect(page.getByRole('button',{name:'Inspect Hatch to Kevin’s stores',exact:true})).toBeVisible();
- if(onPhone(page))await expect(page.getByRole('button',{name:'Open journey',exact:true})).toHaveText('Detour');
+ if(onPhone(page))await expect(page.getByRole('button',{name:/^Open journey/})).toHaveText('Detour');
  await page.getByLabel('The room as it is now').screenshot({path:info.outputPath('supply-alcove.png')});
  await compose(page,'Take the spare cord.');await finishAction(page);
  await openPanel(page,'travel');await expect(page.getByRole('button',{name:'Leave for the surface',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Go to The Listening Archive',exact:true})).toHaveCount(0);

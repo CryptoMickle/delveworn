@@ -460,8 +460,8 @@ export function GameHeader({
           {mode === "onchain" && <Link href="/onchain/leaderboard">Standings</Link>}
         </nav>
         <GameLogo compact />
-        <button type="button" className="delveworn-sound" onClick={audio.toggleSound} aria-pressed={audio.enabled} aria-label={soundLabel} disabled={!audio.available}>
-          {!audio.available ? "Sound unavailable" : audio.enabled && audio.paused ? "Resume sound" : audio.enabled ? "Sound on" : "Sound off"}
+        <button type="button" className="delveworn-sound" onClick={audio.toggleSound} disabled={!audio.available}>
+          {soundLabel}
         </button>
       </div>
       <p className="practice-header-eyebrow mb-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-black tracking-[0.24em]">
@@ -518,10 +518,10 @@ export function DungeonEntry({
           src="/assets/delveworn-tier2-party-hero.webp"
           alt="Miss Morgue, Gribnob the Unqualified and Brutus assembled in the dungeon"
           fill
-          unoptimized
-          sizes="(min-width: 1024px) 700px, 100vw"
+          sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
           className="object-cover object-center"
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="practice-entry-hero-fade absolute inset-0" />
         <div className="practice-entry-mode-stamp absolute left-4 top-4 rounded-full border px-3 py-1.5 text-[9px] font-black tracking-[0.18em] backdrop-blur-md">

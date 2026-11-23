@@ -7,7 +7,7 @@ test("Onchain identifies the configured Somnia Shannon Testnet before wallet con
   await page.getByRole("button", { name: "Somnia Onchain", exact: true }).click();
   await expect(page.getByText("WALLET · SOMNIA SHANNON TESTNET", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
-  await page.getByRole("button", { name: "CONTINUE TO WALLET", exact: true }).click();
+  await page.getByRole("link", { name: "CONTINUE TO WALLET", exact: true }).click();
   await expect(page.getByRole("button", { name: /CONNECT WALLET TO ENTER/ })).toBeVisible({ timeout: 40_000 });
   await expect(page.locator(".practice-header")).toContainText("LIVE ON SOMNIA SHANNON TESTNET");
   await expect(page.locator(".practice-header")).toContainText("CHAIN ID 50312");
@@ -35,10 +35,10 @@ test("the illustrated logo returns home without replacing a saved local run", as
   await expect(practice).toHaveAttribute("aria-pressed", "false");
   await expect(weekly).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Somnia Onchain", exact: true })).toHaveAttribute("aria-pressed", "false");
-  await expect(page.getByRole("button", { name: "PLAY FREE", exact: true })).toBeEnabled();
+  await expect(page.getByRole("link", { name: "PLAY FREE", exact: true })).toBeEnabled();
   expect(await page.evaluate(key => localStorage.getItem(key), PRACTICE_RUN_STORAGE_KEY)).toBe(saved);
   await practice.click();
-  await page.getByRole("button", { name: "PLAY / RESUME LOCAL", exact: true }).click();
+  await page.getByRole("link", { name: "PLAY / RESUME LOCAL", exact: true }).click();
   await expect(page.getByText(/Local run restored/)).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), PRACTICE_RUN_STORAGE_KEY)).toBe(saved);
 });
@@ -60,7 +60,7 @@ test("the dark plum background stays consistent in light and dark system modes",
   await page.emulateMedia({ colorScheme: "dark" });
   expect(await colors()).toEqual(light);
   await page.getByRole("button", { name: "Endless Practice", exact: true }).click();
-  await page.getByRole("button", { name: "PLAY / RESUME LOCAL", exact: true }).click();
+  await page.getByRole("link", { name: "PLAY / RESUME LOCAL", exact: true }).click();
   await page.getByRole("button", { name: /START LOCAL RUN/ }).click();
   await expect(page.getByRole("button", { name: /⚔️ ATTACK/ })).toBeEnabled();
   expect(await page.locator("main").evaluate(main => getComputedStyle(main).backgroundImage)).toContain("rgb(38, 24, 43)");

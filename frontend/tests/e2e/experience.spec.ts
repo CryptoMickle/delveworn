@@ -68,13 +68,13 @@ test("home leads with the weekly First Descent and keeps every mode selectable",
   await expect(practice).toHaveAttribute("aria-pressed", "false");
   await expect(challenge).toHaveAttribute("aria-pressed", "true");
   await expect(onchain).toHaveAttribute("aria-pressed", "false");
-  await expect(page.getByRole("button", { name: "PLAY FREE", exact: true })).toBeEnabled();
+  await expect(page.getByRole("link", { name: "PLAY FREE", exact: true })).toBeEnabled();
   await noOverflow(page);
   await practice.click();
   await expect(page).toHaveURL(/\/$/);
   await expect(practice).toHaveAttribute("aria-pressed", "true");
   await expect(onchain).toHaveAttribute("aria-pressed", "false");
-  await page.getByRole("button", { name: "PLAY / RESUME LOCAL", exact: true }).click();
+  await page.getByRole("link", { name: "PLAY / RESUME LOCAL", exact: true }).click();
   await expect(page.getByRole("button", { name: /START LOCAL RUN/ })).toBeEnabled();
   await page.getByRole("link", { name: "Delveworn home" }).click();
   await expect(page).toHaveURL(/\/$/);
@@ -82,8 +82,8 @@ test("home leads with the weekly First Descent and keeps every mode selectable",
   await challenge.click();
   await expect(challenge).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("WEEKLY CHALLENGE · NO WALLET NEEDED", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "PLAY FREE", exact: true }).click();
-  await expect(page).toHaveURL(/\/challenge\/\d{4}-W\d{2}\?v=2$/);
+  await page.getByRole("link", { name: "PLAY FREE", exact: true }).click();
+  await expect(page).toHaveURL(/\/challenge\/\d{4}-W\d{2}\?v=[23]$/);
   await expect(page.getByRole("button", { name: /Start run/i })).toBeEnabled();
   await page.getByRole("link", { name: "Delveworn home" }).click();
   await expect(page).toHaveURL(/\/$/);
@@ -93,9 +93,23 @@ test("home leads with the weekly First Descent and keeps every mode selectable",
   await expect(practice).toHaveAttribute("aria-pressed", "false");
   await expect(onchain).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("WALLET · SOMNIA SHANNON TESTNET", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "CONTINUE TO WALLET", exact: true }).click();
+  await page.getByRole("link", { name: "CONTINUE TO WALLET", exact: true }).click();
   await expect(page.getByRole("button", { name: /CONNECT WALLET TO ENTER/ })).toBeVisible({ timeout: 40_000 });
   await noOverflow(page);
+});
+
+test("home links reach the games when JavaScript is unavailable", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Endless Practice", exact: true })).toHaveAttribute("href", "/practice");
+    await expect(page.getByRole("link", { name: "The Living Dungeon", exact: true })).toHaveAttribute("href", "/living-dungeon");
+    await page.getByRole("link", { name: "PLAY FREE", exact: true }).click();
+    await expect(page).toHaveURL(/\/challenge\/\d{4}-W\d{2}\?v=[23]$/);
+  } finally {
+    await context.close();
+  }
 });
 
 test("potion preserves combat layout, shows net HP and survives reload", async ({ page }) => {

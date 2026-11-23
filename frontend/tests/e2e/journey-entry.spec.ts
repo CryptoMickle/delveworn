@@ -10,7 +10,7 @@ test("the home page explains direct attempts and opens the current game", async 
   await expect(page.getByText(/Sending starts the action; Tilly asks if she needs a detail/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Saved games →", exact: true })).toHaveAttribute("href", "/living-dungeon/journeys");
   await page.screenshot({ path: info.outputPath("home-entry.png"), fullPage: true });
-  await page.getByRole("button", { name: "Start your journey", exact: true }).click();
+  await page.getByRole("link", { name: "Start your journey", exact: true }).click();
   await expect(page).toHaveURL(/\/living-dungeon$/);
   await expect(page.getByRole("group", { name: /^Room floor\./ })).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBe("untouched-main-expedition");

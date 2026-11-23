@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { weeklyRulesVersion, createWeeklyDescentProof, weeklyDescentShareUrl, type WeeklyDescent, type VerifiedWeeklyDescentResult } from "./weekly";
 import { loadWeeklyProgress, saveWeeklyBest, weeklyComparison } from "./weekly-progress";
 import { recordWeeklyCompletion } from "./weekly-analytics";
@@ -17,6 +17,7 @@ export function WeeklyResultCard({ verified, incoming = false, onPlay, onchainNe
   best?: number;
   target?: number;
 }) {
+  const scoreHeadingId = useId();
   const [notice, setNotice] = useState("");
   const [fallback, setFallback] = useState("");
   const [sharing, setSharing] = useState(false);
@@ -65,10 +66,10 @@ export function WeeklyResultCard({ verified, incoming = false, onPlay, onchainNe
     {fallback && <textarea className="weekly-share-link" aria-label="Verified result link" readOnly value={fallback} onFocus={event => event.currentTarget.select()} />}
   </div>;
 
-  return <div className="weekly-result" aria-label="Verified weekly result">
+  return <section className="weekly-result" aria-labelledby={scoreHeadingId}>
     <header className="weekly-score-header">
       <p className="descent-kicker">{incoming ? "FRIEND’S RESULT" : "WEEKLY RESULT"} · {result.challengeId}</p>
-      <h2>{result.score.toLocaleString("en-US")} <span>points</span></h2>
+      <h2 id={scoreHeadingId}>{result.score.toLocaleString("en-US")} <span>points</span></h2>
       <p className="weekly-outcome">{cleared ? "All 10 rooms cleared" : `Fell in Room ${Math.min(10, result.roomsCleared + 1)}`}</p>
       <p className="weekly-verified">✓ Verified by replay</p>
       {best !== undefined && <p className="weekly-best">{best === result.score ? "Your best this week" : `Your weekly best · ${best.toLocaleString("en-US")}`}</p>}
@@ -91,7 +92,7 @@ export function WeeklyResultCard({ verified, incoming = false, onPlay, onchainNe
     </details>
     {!incoming && <p className="weekly-community"><a href="https://discord.gg/eweKwsaBA" target="_blank" rel="noopener noreferrer">Share your run or suggest an improvement on Discord</a></p>}
     {!incoming && onchainNetwork && <Link href="/onchain">Play on {onchainNetwork} →</Link>}
-  </div>;
+  </section>;
 }
 
 export function WeeklyRunResult({ run, onPlay, onchainNetwork, referral }: {

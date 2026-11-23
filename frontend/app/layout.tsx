@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, IM_Fell_English } from "next/font/google";
 import { SITE_ORIGIN } from "./site-origin";
-import { onchainMetadataCopy } from "./deployment-copy";
 import { SafeAnalytics } from "./safe-analytics";
 import "./globals.css";
 import "./game-logo.css";
@@ -16,6 +15,7 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 const parchmentFont = IM_Fell_English({
@@ -27,25 +27,19 @@ const parchmentFont = IM_Fell_English({
   preload: false,
 });
 
-const { title, description } = onchainMetadataCopy(
-  process.env.NEXT_PUBLIC_DEPLOYMENT,
-  process.env.NEXT_PUBLIC_SOMNIA_SESSION_KEYS_ENABLED === "true",
-);
+const title = "Delveworn";
+const description = "A dungeon crawler with a weekly challenge, endless practice and a living dungeon shaped by your choices.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title,
   description,
   applicationName: "Delveworn",
-  alternates: {
-    canonical: "/onchain",
-  },
   keywords: [
     "Delveworn",
     "dungeon crawler",
-    "onchain game",
-    "verifiable randomness",
-    "testnet",
+    "weekly dungeon challenge",
+    "fantasy adventure",
     "roguelite",
   ],
   openGraph: {
@@ -53,7 +47,6 @@ export const metadata: Metadata = {
     description,
     type: "website",
     siteName: "Delveworn",
-    url: "/onchain",
   },
   twitter: {
     card: "summary_large_image",

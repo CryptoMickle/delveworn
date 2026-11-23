@@ -40,7 +40,7 @@ export function hasEarlierSavedGames(saved: SavedJourneys | null) {
 /** One main game. Existing historical slots are offered explicitly in Saved games. */
 export function journeyEntry(saved: SavedJourneys | null) {
   const href = "/living-dungeon";
-  if (!saved) return { href, label: "Finding your saved game…", note: "Checking this device for saved progress." };
+  if (!saved) return { href, label: "Open Living Dungeon", note: "Checking this device for saved progress." };
   if (saved.campaign) return { href, label: "Continue your journey", note: "Continue with Tilly, your belongings and your choices." };
   if (saved.unavailable) return { href, label: "Open Living Dungeon", note: "Saved progress could not be checked. Open the game to see its recovery options." };
   return { href, label: "Start your journey", note: hasEarlierSavedGames(saved) ? "Start the current game. Your earlier progress remains available in Saved games." : "Begin in the Watch Room. Make your own way through one connected dungeon." };

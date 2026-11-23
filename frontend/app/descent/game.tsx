@@ -213,7 +213,7 @@ export default function DescentGame({ weeklyDefinition, referral = null, onchain
 
   const soundLabel = !audio.available ? "Sound unavailable" : audio.paused && audio.enabled ? "Resume sound" : audio.enabled ? "Mute sound" : "Enable sound";
   if (runtimeError) throw runtimeError;
-  const header = <header className="descent-header"><DesktopNavigation /><GameLogo /><span className={`descent-edition ${weeklyId ? "weekly-edition" : ""}`}>{weeklyId ? "WEEKLY CHALLENGE: THE FIRST DESCENT" : "THE FIRST DESCENT"}</span><button onClick={audio.toggleSound} disabled={!audio.available} aria-label={soundLabel} aria-pressed={audio.enabled}>{audio.enabled ? "♫" : "♪"} <span>{audio.paused && audio.enabled ? "Resume" : audio.enabled ? "Sound on" : "Sound off"}</span></button></header>;
+  const header = <header className="descent-header"><DesktopNavigation /><GameLogo /><span className={`descent-edition ${weeklyId ? "weekly-edition" : ""}`}>{weeklyId ? "WEEKLY CHALLENGE: THE FIRST DESCENT" : "THE FIRST DESCENT"}</span><button onClick={audio.toggleSound} disabled={!audio.available}><span aria-hidden="true">{audio.enabled ? "♫" : "♪"}</span> <span>{soundLabel}</span></button></header>;
   if (!loaded) return <main className="descent-shell">{header}<p className="descent-loading" role="status">Opening the dungeon…</p></main>;
   if (!run || confirmRestart) return <main className="descent-shell" data-challenge-id={weeklyId}>{header}<section className="descent-entrance">
     <div className="descent-entrance-intro"><p className="descent-kicker">{weeklyId ? `${weeklyId} · WEEKLY CHALLENGE` : "TEN ROOMS · NO WALLET NEEDED"}</p><h1>Management<br />is expecting you.</h1><p>{weeklyId ? "Attack for steady damage or risk a Storm. In combat, drinking a potion draws a half-strength reply. Between fights, you can heal safely." : "Walk into the dungeon. Attack for a reliable hit, risk a Storm, or use a potion when you need it."}</p></div>
@@ -310,7 +310,7 @@ export default function DescentGame({ weeklyDefinition, referral = null, onchain
         <button onClick={restartFromMenu} disabled={busy}>Start again</button>{weeklyId && <Link href={`/challenge/${weeklyId}/leaderboard`}>Weekly leaderboard</Link>}<Link href="/practice">Endless Practice</Link><Link href="/">All modes</Link>
       </div></details>
       <div className="descent-mobile-room"><strong>Room {room} / 10</strong><span>{roomInfo.title} · {roomStatus}</span></div>
-      <button className="descent-mobile-sound" onClick={audio.toggleSound} disabled={!audio.available} aria-label={soundLabel} aria-pressed={audio.enabled}>{audio.enabled ? "♫" : "♪"}<span>{audio.paused && audio.enabled ? "Resume" : audio.enabled ? "On" : "Off"}</span></button>
+      <button className="descent-mobile-sound" onClick={audio.toggleSound} disabled={!audio.available}><span aria-hidden="true">{audio.enabled ? "♫" : "♪"}</span><span>{soundLabel}</span></button>
     </div>
     <div className="descent-mobile-progress" role="progressbar" aria-label={`Dungeon progress, room ${room} of 10`} aria-valuemin={1} aria-valuemax={10} aria-valuenow={room}><span style={{width:`${room*10}%`}} /></div>
     <div className="dungeon-original-hud">{actualGameHud}</div>

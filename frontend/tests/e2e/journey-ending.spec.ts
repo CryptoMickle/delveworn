@@ -13,7 +13,7 @@ for(const slot of ["new","earlier","expanded","both"] as const)test(`home opens 
  if(slot==="earlier"||slot==="both")values[keys.main]=JSON.stringify(newLivingSave());
  if(slot==="expanded"||slot==="both")values[keys.expanded]=JSON.stringify(newExpandedSave());
  await seed(page,values);await home(page);
- const entry=page.getByRole("button",{name:"Start your journey",exact:true});
+ const entry=page.getByRole("link",{name:"Start your journey",exact:true});
  await expect(entry).toBeVisible();const before=await storage(page);
  await expect(page.getByRole("link",{name:"Saved games →",exact:true})).toHaveAttribute("href","/living-dungeon/journeys");
  if(slot==="new"||slot==="both"){await entry.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath(`entry-${slot}.png`),fullPage:true});}
@@ -21,9 +21,9 @@ for(const slot of ["new","earlier","expanded","both"] as const)test(`home opens 
  await expect(page.getByLabel("The room as it is now")).toBeVisible();expect(await storage(page)).toEqual(before);
 });
 test("entry updates for another tab and preserves an unreadable current saved journey",async({page})=>{
- await home(page);await expect(page.getByRole("button",{name:"Start your journey",exact:true})).toBeVisible();
+ await home(page);await expect(page.getByRole("link",{name:"Start your journey",exact:true})).toBeVisible();
  await page.evaluate(k=>{localStorage.setItem(k,"cannot-parse-this-save");window.dispatchEvent(new StorageEvent("storage",{key:k}));},CAMPAIGN_SAVE_KEY);
- await page.getByRole("button",{name:"Continue your journey",exact:true}).click();await expect(page).toHaveURL(/\/living-dungeon$/);
+ await page.getByRole("link",{name:"Continue your journey",exact:true}).click();await expect(page).toHaveURL(/\/living-dungeon$/);
  await expect(page.getByText(/saved data could not be read/).first()).toBeVisible();expect((await storage(page))[CAMPAIGN_SAVE_KEY]).toBe("cannot-parse-this-save");
 });
 test("blocked storage opens current recovery without silently starting over",async({page})=>{

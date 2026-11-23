@@ -47,7 +47,7 @@ test("all saved versions remain available while campaign has the only primary Co
 });
 test("loading and unavailable storage do not claim a new game or route to a historical mode", () => {
   assert.equal(journeyEntry(null).href, "/living-dungeon");
-  assert.equal(journeyEntry(null).label, "Finding your saved game…");
+  assert.equal(journeyEntry(null).label, "Open Living Dungeon");
   assert.equal(hasEarlierSavedGames(null), false);
   const saved = savedJourneys(() => { throw Error("blocked"); });
   assert.equal(saved.unavailable, true);

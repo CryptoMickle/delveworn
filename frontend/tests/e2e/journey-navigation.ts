@@ -6,7 +6,7 @@ export async function closePanel(page: Page) {
 export async function openPanel(page: Page, panel: "rook" | "travel" | "things" | "journal") {
   if (!onPhone(page)) return;
   await closePanel(page);
-  if (panel === "travel") await page.getByRole("button", { name: "Open journey", exact: true }).click();
+  if (panel === "travel") await page.getByRole("button", { name: /^Open journey/ }).click();
   else await page.getByRole("navigation", { name: "Room actions" }).getByRole("button", { name: panel === "rook" ? /Write to Tilly|Fight or write|Clarify with Tilly|What happened|Tilly is thinking|Your ending/ : panel === "things" ? "Things" : "Journal" }).click();
 }
 export async function compose(page: Page, words: string) {

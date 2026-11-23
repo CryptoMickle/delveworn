@@ -52,7 +52,7 @@ test("arrows and Enter reach Practice from Home and start the local run", async 
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/$/);
   await expect(practice).toHaveAttribute("aria-pressed", "true");
-  const enter = page.getByRole("button", { name: "PLAY / RESUME LOCAL", exact: true });
+  const enter = page.getByRole("link", { name: "PLAY / RESUME LOCAL", exact: true });
   await expect(enter).toBeEnabled();
   await page.keyboard.press("ArrowDown");
   if (page.viewportSize()!.width <= 800) {

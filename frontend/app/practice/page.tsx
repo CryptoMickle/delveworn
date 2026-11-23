@@ -1248,11 +1248,11 @@ export default function PracticePage() {
 
         {!recoveryActive && !endedActive && <div className="practice-run-summary mt-4 grid grid-cols-2 gap-3 text-center">
           <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
-            <p className="text-[10px] text-zinc-500">ROOMS</p>
+            <p className="text-[10px] text-zinc-400">ROOMS</p>
             <p className="text-xl font-black">{game.roomsCleared}</p>
           </div>
           <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-3">
-            <p className="text-[10px] text-zinc-500">RELIC</p>
+            <p className="text-[10px] text-zinc-400">RELIC</p>
             <p className={"mt-1 text-sm font-black " + relic.accentClass}>{relic.name}</p>
           </div>
         </div>}

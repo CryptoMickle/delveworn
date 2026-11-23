@@ -128,7 +128,7 @@ export const RELIC_CATALOG: readonly RelicDefinition[] = [
     imageSrc: null,
     effect: "No relic equipped.",
     tradeoff: "",
-    accentClass: "text-zinc-500",
+    accentClass: "text-zinc-400",
     borderClass: "border-zinc-800",
     backgroundClass: "bg-zinc-950/40",
   },
