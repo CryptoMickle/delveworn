@@ -14,12 +14,12 @@ test('Milo leaves visibly before the player returns alone; reload keeps him safe
  const controls=page.getByLabel('Room playback');await controls.getByRole('button',{name:'Pause',exact:true}).click();await closePanel(page);
  await expect(milo).toBeVisible();await expect(room.locator('[data-room-event="approach"]')).toContainText('Milo');
  await controls.getByRole('button',{name:'Next',exact:true}).click();await expect(room).toContainText('Milo reaches the surface safely.');await expect(milo).toHaveCount(0);
- await expect(room.getByRole('button',{name:/^Inspect The Chairman Below (Echo)(?: |$)/})).toBeVisible();
+ await expect(room.getByRole('button',{name:"Inspect The Chairman Below (Echo)",exact:true})).toBeVisible();
  await room.evaluate(async node=>{const bg=getComputedStyle(node).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];await Promise.all([...new Set([...Array.from(node.querySelectorAll<SVGImageElement>('image'),i=>i.href.baseVal),...(bg?[bg]:[])])].map(async src=>{const image=new Image();image.src=src;await image.decode();}));await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));});
  await room.screenshot({path:info.outputPath('milo-home-player-stays.png')});
- await finishAction(page);await closePanel(page);await expect(room.getByRole('button',{name:/^Inspect Miss Morgue (Witness)(?: |$)/})).toBeVisible();await expect(milo).toHaveCount(0);
+ await finishAction(page);await closePanel(page);await expect(room.getByRole('button',{name:"Inspect Miss Morgue (Witness)",exact:true})).toBeVisible();await expect(milo).toHaveCount(0);
  const value=await page.evaluate(key=>localStorage.getItem(key),EXPEDITION_SAVE_KEY),after=restoreSave(JSON.parse(value!))!;expect(after.room).toBe(2);expect(after.turn).toBe(before.turn+2);expect(after.miloHome).toBeTruthy();expect(after.won).toBe(false);expect(calls).toBe(1);
- await page.reload();await expect(room.getByRole('button',{name:/^Inspect Miss Morgue (Witness)(?: |$)/})).toBeVisible();await expect(milo).toHaveCount(0);
+ await page.reload();await expect(room.getByRole('button',{name:"Inspect Miss Morgue (Witness)",exact:true})).toBeVisible();await expect(milo).toHaveCount(0);
  await expect(page.getByLabel('Room conditions')).toContainText('Milo is safe at home.');
  expect(await page.evaluate(key=>localStorage.getItem(key),EXPEDITION_SAVE_KEY)).toBe(value);expect(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY)).toBe('unrelated-journey-untouched');expect(errors).toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
