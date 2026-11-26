@@ -291,12 +291,12 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
           <CharacterMotion key={`${playback.beat ? playback.key : "idle"}:${t.id}`} thing={t} world={world} walking={walking} facing={direction.facing}
             reaction={reaction} acting={pose} paused={playback.paused} speed={playback.speed} duration={playback.beat ? beatDuration(playback.beat) : undefined}>
             {mounted ? <MountedAvatar facing={direction.facing} /> : t.id === "player" && (world.swordSheathed || !swordHeldByPlayer(world)) ? <SheathedAvatar unarmed={!swordHeldByPlayer(world)} orientation={direction.orientation} facing={direction.facing} walking={walking} />
-              : <CastSprite character={t.id as SceneCharacter} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} />}
+              : <CastSprite character={t.id as SceneCharacter} spriteSrc={t.id === "milo" ? "/characters/milo-wrongturn-scene-v1.webp" : undefined} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} />}
             <ConditionArt thing={t} world={world} />
           </CharacterMotion>
           {t.id === "witness" && <CarriedReport world={world} />}
           {vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${characterName(t)}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}
-          {t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} /></svg>}
+          {t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} src="/characters/rook-fairy-scene-v1.webp" /></svg>}
         </button>;
       })}
       <MiloHoldArt world={world} />

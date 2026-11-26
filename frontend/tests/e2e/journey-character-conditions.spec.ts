@@ -68,7 +68,7 @@ async function readable(page: Page, label: Locator) {
 async function paintedCast(page: Page) {
   await expect(actor(page, 'player').locator('image[href="/dungeon/adventurer.webp"],image[href="/dungeon/adventurer-south.webp"]')).not.toHaveCount(0);
   await expect(actor(page, 'gary').locator('image[href="/monsters/goblin-1-gary.webp"]')).toHaveCount(1);
-  await expect(actor(page, 'milo').locator('image[href="/characters/milo-wrongturn-v1.png"]')).toHaveCount(1);
+  await expect(actor(page, 'milo').locator('image[href="/characters/milo-wrongturn-scene-v1.webp"]')).toHaveCount(1);
   // Check only condition artwork, not the real avatar's articulated-leg paths.
   await expect(scene(page).locator('[data-person-id] [data-condition-art] path,[data-person-id] [data-condition-art] text')).toHaveCount(0);
   await expect(actor(page, 'milo').locator('[data-restraint-art="locked-chain"] image[href="/living-dungeon/items/locked-chain-v1.webp"]')).toHaveCount(1);

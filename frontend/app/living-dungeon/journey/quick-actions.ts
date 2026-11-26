@@ -258,7 +258,8 @@ export function quickActions(world: World): QuickAction[] {
     const proposal = departureProposal(world, destination);
     const checked = checkProposal(world, proposal);
     if (!checked.ok || checked.changes.some(line => line.startsWith("Promise broken: "))) return;
-    const label = destination === 4 ? "Leave for the surface" : `Go to ${destinationName(destination)}`;
+    const label = destination !== 4 ? `Go to ${destinationName(destination)}`
+      : world.miloWaiting ? "Leave for the surface alone" : "Leave for the surface";
     actions.push({ id: `travel-${destination}`, label, chance: checked.chance, proposal });
   }
   for (const destination of PRIMARY_ROUTES[world.room] ?? []) {

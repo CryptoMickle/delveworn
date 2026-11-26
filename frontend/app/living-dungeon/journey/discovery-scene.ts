@@ -74,9 +74,9 @@ export function discoveryProp(thing: Thing, world?: World): { asset: string; hei
   const shared = "/living-dungeon/discovery/";
   const open = thing.tags.includes("open");
   switch (thing.id) {
-    case "discovery-wall": return { asset: `${shared}weak-wall-${open || thing.tags.includes("broken") ? "broken" : "intact"}-v1.webp`, height: 104, aspect: open || thing.tags.includes("broken") ? 1255/1178 : 1102/1398, label: open ? "WAY DOWN" : thing.tags.includes("broken") ? "LEDGE EXPOSED" : "CRACKED WALL" };
-    case "discovery-face": return { asset: `${shared}carved-mouth-v1.webp`, height: 104, aspect: 1227/1282, label: open ? "MOUTH OPEN" : "CARVED MOUTH" };
-    case "hidden-court-door": return !world.discovery.known.includes("face-inscription") ? { asset: `${shared}weak-wall-intact-v1.webp`, height: 132, aspect: 1102/1398, label: "WALL SEAM" } : null;
+    case "discovery-wall": return { asset: `${shared}weak-wall-${open || thing.tags.includes("broken") ? "broken" : "intact"}-scene-v1.webp`, height: 104, aspect: open || thing.tags.includes("broken") ? 1255/1178 : 1102/1398, label: open ? "WAY DOWN" : thing.tags.includes("broken") ? "LEDGE EXPOSED" : "CRACKED WALL" };
+    case "discovery-face": return { asset: `${shared}carved-mouth-scene-v1.webp`, height: 104, aspect: 1227/1282, label: open ? "MOUTH OPEN" : "CARVED MOUTH" };
+    case "hidden-court-door": return !world.discovery.known.includes("face-inscription") ? { asset: `${shared}weak-wall-intact-scene-v1.webp`, height: 132, aspect: 1102/1398, label: "WALL SEAM" } : null;
     case "password-chest": return { asset: `${shared}password-chest-${open ? "open" : "closed"}-v1.webp`, height: open ? 109 : 94, aspect: open ? 1263/1226 : 1348/1126, label: open ? "CHEST OPEN" : "PASSWORD CHEST" };
     case "password-plaque": case "face-inscription": return { asset: "/living-dungeon/items/custody-record-v1.webp", height: 62, aspect: 1.1 };
     case "court-charter": return { asset: "/living-dungeon/items/custody-record-v1.webp", height: 65, aspect: 1.1 };
@@ -120,7 +120,7 @@ export function discoveryTorchPosition(world: World): Point | null {
 
 /** Native alpha bounds control framing only; the generated files stay intact. */
 export function discoveryImageGeometry(asset: string) {
-  const name=asset.split("/").at(-1);
+  const name = asset.split("/").at(-1)?.replace("-scene-v1.webp", "-v1.webp");
   const geometry: Record<string,{width:number;height:number;viewBox:string}>= {
     "password-chest-closed-v1.webp": {width:1374,height:1145,viewBox:"0 19 1348 1126"},
     "password-chest-open-v1.webp": {width:1283,height:1226,viewBox:"0 0 1263 1226"},

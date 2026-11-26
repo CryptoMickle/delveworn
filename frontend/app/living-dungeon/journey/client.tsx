@@ -362,17 +362,17 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     } catch (error) { const note = error instanceof Error ? error.message : "That attempt is no longer possible."; queue.pause("The attempt could not finish. Check the room before resuming."); if (memoryOnly) setMemoryNotice(note); else { setMessage(note); setReview(null); } return false; }
   }
   function takeQuickAction(action: QuickAction) {
-    if (!save || !world || request.current.controller || dictation.active || conflict || world.won || journeyLost(world)) return;
+    if (!save || !world || request.current.controller || dictation.active || conflict || world.won || journeyLost(world)) return false;
     if (world.turn >= turnLimit(world) || save.entries.length + (save.archive?.events.length ?? 0) >= MAX_JOURNAL_EVENTS) {
       setStorageNotice(JOURNAL_FULL);
-      return;
+      return false;
     }
     prepareManualAction();
     stop("");
     setDismissedArrival(world.runId);
     setMemoryNotice("");
     setActivePanel(null);
-    act({ proposal: action.proposal, snapshot: binding(save) }, action.memoryOnly, true);
+    return act({ proposal: action.proposal, snapshot: binding(save) }, action.memoryOnly, true);
   }
   function acceptThankYou() {
     if (!save || !world || busy || conflict || !kevinThankYouOffer(world)) return;

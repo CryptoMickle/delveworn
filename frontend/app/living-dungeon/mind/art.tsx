@@ -25,7 +25,7 @@ export const WITNESS_FACE = "635 50 280 280";
 export const LAST_WITNESS_SPRITE = "/characters/last-witness-v1.png";
 
 /** Tight silhouette windows keep padding in the source art out of world scale. */
-export function CastSprite({ character, orientation = "north", walking = false, facing = "right" }: { character: SceneCharacter; orientation?: "north" | "south"; walking?: boolean; facing?: "left" | "right" }) {
+export function CastSprite({ character, orientation = "north", walking = false, facing = "right", spriteSrc }: { character: SceneCharacter; orientation?: "north" | "south"; walking?: boolean; facing?: "left" | "right"; spriteSrc?: string }) {
   if (character === "rune-keeper") return <EnemySprite type={2} room={21} />;
   if (character === "court-king") return <EnemySprite type={3} room={31} />;
   if (character === "court-queen") return <EnemySprite type={0} room={31} />;
@@ -38,7 +38,7 @@ export function CastSprite({ character, orientation = "north", walking = false, 
   if (character === "kevin") return <MerchantSprite />;
   if (character === "player") return <svg viewBox={orientation === "north" ? "140 90 1060 1080" : "175 65 1030 1110"} style={{ transform: facing === "left" ? "scaleX(-1)" : undefined, transformOrigin: "50% 50%" }} data-avatar-facing={facing} aria-hidden="true"><svg width="1230" height="1278" style={{ width: 1230, height: 1278 }}><AvatarSprite orientation={orientation} walking={walking} /></svg></svg>;
   const source = { milo: [MILO_SPRITE, "190 20 850 1210"], nell: [NELL_SPRITE, "275 0 700 1245"], "last-witness": [LAST_WITNESS_SPRITE, "355 0 550 1240"] }[character];
-  return <svg viewBox={source[1]} aria-hidden="true"><image href={source[0]} width="1254" height="1254" data-character={character} /></svg>;
+  return <svg viewBox={source[1]} aria-hidden="true"><image href={spriteSrc ?? source[0]} width="1254" height="1254" data-character={character} /></svg>;
 }
 
 /** A mounted rider uses the same adventurer painting; lower legs sit behind
@@ -64,7 +64,7 @@ export function KevinPortrait() {
   return <FacePortrait src="/characters/merchant-quartermaster-kevin.webp" width={1672} height={941} viewBox="585 85 280 280" label={KEVIN_NAME} />;
 }
 
-export function RookSprite({ x = -26, y = -36, size = 52 }: { x?: number; y?: number; size?: number }) {
+export function RookSprite({ x = -26, y = -36, size = 52, src = ROOK_SPRITE }: { x?: number; y?: number; size?: number; src?: string }) {
   const id = useId();
   // Animate pieces of the same painting. Keep the face, hands and clothing steady
   // inside the hover; only the exposed wings fold around their roots.
@@ -78,12 +78,12 @@ export function RookSprite({ x = -26, y = -36, size = 52 }: { x?: number; y?: nu
     </defs>
     <g className={fairyMotion.hover}>
       <g transform="translate(540 430)"><g className={fairyMotion.leftWing}><g transform="translate(-540 -430)">
-        <image href={ROOK_SPRITE} width="1254" height="1254" clipPath={`url(#${id}-left)`} aria-hidden="true" />
+        <image href={src} width="1254" height="1254" clipPath={`url(#${id}-left)`} aria-hidden="true" />
       </g></g></g>
       <g transform="translate(790 455)"><g className={fairyMotion.rightWing}><g transform="translate(-790 -455)">
-        <image href={ROOK_SPRITE} width="1254" height="1254" clipPath={`url(#${id}-right)`} aria-hidden="true" />
+        <image href={src} width="1254" height="1254" clipPath={`url(#${id}-right)`} aria-hidden="true" />
       </g></g></g>
-      <image href={ROOK_SPRITE} width="1254" height="1254" clipPath={`url(#${id}-body)`} data-companion="rook" role="img" aria-label="Tilly, your fairy companion" />
+      <image href={src} width="1254" height="1254" clipPath={`url(#${id}-body)`} data-companion="rook" role="img" aria-label="Tilly, your fairy companion" />
     </g>
   </g>;
 }
