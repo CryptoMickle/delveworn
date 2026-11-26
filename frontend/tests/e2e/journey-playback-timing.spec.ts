@@ -90,8 +90,8 @@ test('preparation keeps physical routes, pause, speed, skip and reduced-motion r
  for(let i=0;i<12&&await action.getAttribute('data-room-event')!=='transfer';i++)await controls.getByRole('button',{name:'Next',exact:true}).click();
  await expect(action).toContainText('Preparing materials');
  const item=action.locator('[data-interaction-material]').first();expect(await item.evaluate(el=>getComputedStyle(el).animationPlayState)).toBe('paused');
- await controls.getByRole('button',{name:'Playback speed',exact:true}).click();
- await expect(controls.getByRole('button',{name:'Playback speed',exact:true})).toHaveText('2×');
+ await controls.getByRole('button',{name:/^Playback speed/}).click();
+ await expect(controls.getByRole('button',{name:/^Playback speed/})).toHaveText('2×');
  expect(await item.evaluate(el=>parseFloat(getComputedStyle(el).animationDuration))).toBeLessThanOrEqual(.25);
  await page.screenshot({path:info.outputPath('preparing-paused.png')});
  const committed=await page.evaluate(key=>localStorage.getItem(key),HEART_SAVE_KEY);

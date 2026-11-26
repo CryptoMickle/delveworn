@@ -1,0 +1,156 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 9px 14px;
+  border-bottom: 1px solid #cda97145;
+  background: linear-gradient(100deg, #1b231d, #111b19);
+  color: #e7dcc2;
+}
+
+.name {
+  margin: 0;
+  color: #f7e3b1;
+  font-family: var(--font-parchment), Georgia, serif;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  line-height: 1.13;
+  font-weight: 600;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  color: #d7cbb3;
+  font-size: 0.77rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.pips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.pips i {
+  width: 5px;
+  height: 7px;
+  border: 1px solid #ba9a6c;
+  border-radius: 1px;
+}
+
+.pips i[data-filled] {
+  border-color: #f6bd7c;
+  background: #f6bd7c;
+}
+
+.painting {
+  background-color: #101612;
+  background-image: none;
+}
+
+.painting .backdrop {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #080c0955, transparent 25%, transparent 67%, #080b0877),
+    radial-gradient(ellipse at 45% 52%, transparent 35%, #10171332 62%, #080b0a85 100%);
+  box-shadow: inset 0 0 0 1px #dcc28d23;
+  pointer-events: none;
+}
+
+.light[data-sunlight] {
+  background:
+    linear-gradient(180deg, #1c261b40, transparent 25%, transparent 67%, #10131160),
+    radial-gradient(ellipse at 55% 50%, transparent 40%, #26180f58 100%);
+}
+
+.painting [data-stage-target] {
+  cursor: pointer;
+  outline-offset: 4px;
+}
+
+.painting :is([data-stage-target="actor"], [data-stage-target^="exit"])::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -1px;
+  width: max(12px, 46%);
+  height: 5px;
+  border: 1px solid #e9c275b0;
+  border-radius: 50%;
+  background: #d2a55f2b;
+  box-shadow: 0 0 0 1px #0c120eae;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+.painting [data-stage-target="exit-open"]::after {
+  border-color: #c3e6aa;
+  background: #86c69570;
+}
+
+.painting [data-stage-target="player"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: max(12px, 53%);
+  height: 5px;
+  border: 1px solid #c9e6ba;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #d2f6c140, 0 0 0 1px #142117;
+  background: #6998673f;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+.painting [data-stage-target][aria-pressed="true"]::after {
+  border-color: #fff1bf;
+  background: #efc472a0;
+}
+
+.painting :is([data-stage-target], [data-scene-target]):focus-visible {
+  outline: 2px solid #ffeaa5;
+  outline-offset: 4px;
+}
+
+.painting :global([data-label-for]) {
+  padding: 2px 6px;
+  border: 1px solid #b7a48062;
+  border-radius: 3px;
+  background: #0d1815eb;
+  color: #f8ebc9;
+  text-shadow: none;
+}
+
+.painting :global([data-label-for][data-selected]) {
+  border-color: #f4ca87;
+  background: #30291a;
+}
+
+@media (hover: hover) {
+  .painting :is([data-stage-target="actor"], [data-stage-target^="exit"]):hover::after {
+    border-color: #fff1bf;
+    background: #efc472a0;
+  }
+}
+
+@media (max-width: 440px) {
+  .header { gap: 3px 10px; padding: 7px 9px; }
+  .status { gap: 4px 8px; font-size: 0.68rem; }
+  .pips { display: none; }
+}

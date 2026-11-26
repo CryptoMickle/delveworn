@@ -107,7 +107,7 @@ test("safe numeric usage totals aggregate both attempts without leaking private 
   assert.equal(response.headers.get("X-Journey-Provider-Attempts"),"2");assert.equal(response.headers.get("X-Journey-Input-Tokens"),"2000");assert.equal(response.headers.get("X-Journey-Output-Tokens"),"200");assert.equal(response.headers.get("X-Journey-Cached-Input-Tokens"),"700");assert.equal(response.headers.get("X-Journey-Total-Tokens"),"2200");assert.doesNotMatch(JSON.stringify([...response.headers]),/secret-account|synthetic-only|Ask Gary/);
 });
 
-for(const text of ["Wait one turn.","Sheathe my sword."])test(`exact ${text} skips provider after authorization and returns a bound canonical proposal`,async()=>{
+for(const text of ["Wait one turn.", "Wait.", "Sheathe my sword.", "Grab the rope.", "Ask Gary to free Milo."])test(`exact ${text} skips provider after authorization and returns a bound canonical proposal`,async()=>{
   journeyAiInternals.clearCache();let authorizations=0,calls=0;const save=newCampaignSave(),before=JSON.stringify(save);
   const response=await handleJourney(request(text,save),{env,authorize:async()=>{authorizations++;return"allowed";},fetchImpl:async()=>{calls++;throw new Error("must not call provider");}});
   const reply=await response.json();assert.equal(reply.source,"rules",JSON.stringify(reply));assert.equal(reply.revision,0);assert.equal(reply.runId,save.runId);assert.equal(reply.requestId,"latency-synthetic");assert.equal(reply.firstAction,text);assert.deepEqual(reply.queuedActions,[]);assert.equal(validProposal(reply.proposal),true);assert.equal(authorizations,1);assert.equal(calls,0);assert.equal(response.headers.get("X-Journey-Provider-Attempts"),"0");assert.equal(response.headers.get("X-Journey-Input-Tokens"),null);assert.equal(JSON.stringify(save),before);assert.equal(resolve(restoreSave(save)!,reply.proposal,0).world.turn,1);
@@ -139,6 +139,8 @@ test("legacy, contextual, negative and creative compound requests still reach th
     ["Wait one turn.",false,emptyConversation()],
     ["Sheathe my sword, then ask Gary for the key.",true,emptyConversation()],
     ["Do not sheathe my sword.",true,emptyConversation()],
+    ["Grab the rope and give it to Milo.",true,emptyConversation()],
+    ["Ask Gary to free Milo if I return the key.",true,emptyConversation()],
     ["Wait one turn.",true,{...emptyConversation(),turns:[{attempt:"Wait until he looks away.",question:"How long should I wait?"}]}],
   ] as const) {
     journeyAiInternals.clearCache();let calls=0;const clarify=p([],{status:"clarify",reason:"What should you do next?"});

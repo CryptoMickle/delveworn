@@ -1,11 +1,18 @@
 import { checkProposal, here, type Effect, type Proposal, type World } from "./engine";
 import { emptyConversation, type ConversationContext } from "./conversation";
 import { itemOwner } from "./item-agreements";
+import { garyQuickProposal } from "./quick-actions";
 import { startingThings } from "./rooms";
 
 // Only immutable authored names enter the fast path. Player-created names can
 // contain a whole instruction, so exact text matching alone is not enough.
 const authoredPickupNames = new Map(startingThings().filter(t => t.kind === "object" && t.tags.includes("portable")).map(t => [t.id, t.name.toLowerCase()]));
+const authoredPickupAliases = new Map([
+  ["rope", "rope"],
+  ["cloth", "cloak"],
+  ["planks", "planks"],
+  ["bell", "bell"],
+]);
 
 /** Only exact, self-contained commands bypass interpretation. This produces an
  * ordinary proposal, never a committed turn. The HTTP caller must still check
@@ -14,8 +21,13 @@ const authoredPickupNames = new Map(startingThings().filter(t => t.kind === "obj
 export function fastAction(world: World, text: string, conversation: ConversationContext = emptyConversation()): Proposal | null {
   if (conversation.turns.length) return null;
   const command = text.trim();
-  const wait = /^(?:please )?(?:wait(?: for)?|watch for) (?:one|1) turn[.!]?$/i.test(command);
-  const sword = command.match(/^(?:please )?(sheathe|put away|draw|unsheathe) my sword[.!]?$/i);
+  const gary = command.match(/^(?:please )?ask gary to (free milo|open the (?:exit )?gate)[.!]?$/i);
+  if (gary && world.campaign) {
+    const proposal = garyQuickProposal(world, gary[1].toLowerCase() === "free milo" ? "release" : "open");
+    return proposal && checkProposal(world, proposal).ok ? proposal : null;
+  }
+  const wait = /^(?:please )?(?:wait(?:(?: for)? (?:one|1) turn)?|watch for (?:one|1) turn)[.!]?$/i.test(command);
+  const sword = command.match(/^(?:please )?(sheathe|put away|draw|unsheathe) (?:(?:my|the) )?sword[.!]?$/i);
   if (!wait && !sword) return loosePickup(world, command);
   const name = sword ? /^(?:sheathe|put away)$/i.test(sword[1]) ? "sheathe" : "draw" : "";
   const effect: Effect = {
@@ -31,13 +43,13 @@ export function fastAction(world: World, text: string, conversation: Conversatio
   return checked.ok ? proposal : { ...proposal, status: "clarify", effects: [], reason: checked.reason.slice(0, 240) };
 }
 
-/** Exact full names only: no pronouns, fuzzy target matching, social consent or
- * compound parsing. Owned stock, NPC inventory and attached/risky objects stay
- * with the interpreter even when an ordinary move might be legal. */
+/** Exact authored names and short aliases only. Ambiguous targets, NPC
+ * inventory and attached or risky objects stay with the interpreter. */
 function loosePickup(world: World, command: string): Proposal | null {
-  const match = command.match(/^(?:please )?(?:pick up|take|collect) (?:the )?([^.!?\n]+)[.!]?$/i);
+  const match = command.match(/^(?:please )?(?:pick up|take|collect|grab) (?:the )?([^.!?\n]+)[.!]?$/i);
   if (!match || /[;,"“”]|\b(and|then|if|unless|before|after|but|instead|not)\b/i.test(match[1])) return null;
-  const named = here(world).filter(t => t.name.toLowerCase() === match[1].toLowerCase());
+  const requested = match[1].toLowerCase();
+  const named = here(world).filter(t => t.name.toLowerCase() === requested || authoredPickupAliases.get(t.id) === requested);
   if (named.length !== 1) return null;
   const item = named[0], owner = itemOwner(world, item.id);
   if (authoredPickupNames.get(item.id) !== item.name.toLowerCase() || item.kind !== "object" || item.room !== world.room || !["entry", "table", "gate"].includes(item.place)

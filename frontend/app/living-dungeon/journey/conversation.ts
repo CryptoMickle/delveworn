@@ -22,15 +22,22 @@ export function validConversation(value: unknown): value is ConversationContext 
 /** Recover advice from the validated journal, including after a reload. Advice
  * is deliberately separate from executed outcomes and editable preferences. */
 export function recentConversation(save: Save) {
-  return [...(save.archive ? expandArchive(save.archive) : []), ...save.entries]
-    .filter(e => "proposal" in e && !e.proposal.effects.every(x => x.kind === "remember" || x.kind === "forget"))
-    .slice(-6).flatMap(e => {
-      if (!("proposal" in e)) return [];
-      const advice = e.proposal.effects.filter(x => x.kind === "reflect");
-      return [{ kind: advice.length ? "advice" as const : "attempt" as const,
-        understoodIntent: e.proposal.understanding,
-        reply: advice.map(x => x.text).join(" ") }];
-    });
+  const recent: { kind: "advice" | "attempt"; understoodIntent: string; reply: string }[] = [];
+  const collect = (entries: Save["entries"]) => {
+    for (let index = entries.length - 1; index >= 0 && recent.length < 6; index--) {
+      const entry = entries[index];
+      if (!("proposal" in entry) || entry.proposal.effects.every(effect => effect.kind === "remember" || effect.kind === "forget")) continue;
+      const advice = entry.proposal.effects.filter(effect => effect.kind === "reflect");
+      recent.push({
+        kind: advice.length ? "advice" : "attempt",
+        understoodIntent: entry.proposal.understanding,
+        reply: advice.map(effect => effect.text).join(" "),
+      });
+    }
+  };
+  collect(save.entries);
+  if (recent.length < 6 && save.archive) collect(expandArchive(save.archive));
+  return recent.reverse();
 }
 export function conversationFor(world: World, c: ConversationContext, save?: Save) {
   const sword=swordCustodyItem(world);

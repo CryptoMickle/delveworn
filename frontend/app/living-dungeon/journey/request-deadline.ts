@@ -1,3 +1,7 @@
+export const CAMPAIGN_JOURNEY_SERVER_TIMEOUT_MS = 14_000;
+// Allow time for the server's fallback response to cross the network.
+export const CAMPAIGN_JOURNEY_CLIENT_TIMEOUT_MS = 16_000;
+
 /** One deadline covers authorization and provider work, including providers
  * that ignore abort. Callers must check the signal before starting a new step. */
 export function requestDeadline(parent: AbortSignal, milliseconds: number) {

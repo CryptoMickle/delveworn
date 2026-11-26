@@ -2,6 +2,10 @@
 import { SoundControls, useJourneySound } from "./use-journey-sound";
 import { campaignArrival } from "./campaign-arrival";
 import { CampaignArrivalView } from "./campaign-arrival-view";
+import { CampaignActions } from "./campaign-actions";
+import { quickActions, type QuickAction } from "./quick-actions";
+import { fastAction } from "./fast-action";
+import { CAMPAIGN_JOURNEY_CLIENT_TIMEOUT_MS } from "./request-deadline";
 import { travelSelection } from "./travel-selection";
 import { swordCustodyDescription, swordCustodyItem, swordHeldByPlayer } from './sword-custody';
 import { equippedSwordAvailable } from './unshackle';
@@ -144,12 +148,15 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const [continuation, setContinuation] = useState<{key:string;name:string}|null>(null);
   const [continuationNotice,setContinuationNotice]=useState("");
   const [showLastOutcome,setShowLastOutcome]=useState(false);
+  const [quickActionOutcome, setQuickActionOutcome] = useState(false);
   const [memoryDraft,setMemoryDraft]=useState("");
   const [memoryNotice,setMemoryNotice]=useState("");
   const [editingNote,setEditingNote]=useState<string|null>(null);
   const [conversation, setConversation] = useState<ConversationContext>(emptyConversation);
   const [guideOpen, setGuideOpen] = useState(learning);
-  const [save, setSave] = useState<Save | null>(null), [words, setWords] = useState("");
+  const [journey, setJourney] = useState<{ save: Save; replay?: ReturnType<typeof readJourney> } | null>(null);
+  const save = journey?.save ?? null;
+  const [words, setWords] = useState("");
   const [review, setReview] = useState<Reviewed | null>(null), [busy, setBusy] = useState(false), [message, setMessage] = useState("");
   const [failedIdea, setFailedIdea] = useState<FailedIdea | null>(null);
   const [ideaRetryIn, setIdeaRetryIn] = useState(0);
@@ -164,7 +171,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   }, [failedIdea]);
   const [moment, setMoment] = useState<RoomTurn | null>(null);
   const [narrationHold, setNarrationHold] = useState<string | null>(null);
-  const showRoomResult=useEffectEvent(()=>{if(!queue.hasDraft())document.getElementById("journey-room")?.scrollIntoView({behavior:"instant",block:"start"});});
+  const showRoomResult=useEffectEvent(()=>{if(!quickActionOutcome && !queue.hasDraft())document.getElementById("journey-room")?.scrollIntoView({behavior:"instant",block:"start"});});
   useEffect(() => {
     if (!moment) return;
     // Wait for the mobile sheet to close before bringing the committed action into view.
@@ -264,7 +271,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
         }
       }
     } catch { loaded = (campaign ? newCampaignSave() : opening ? newOpeningSave() : heart ? newHeartSave() : deeper ? newDeeperSave() : expanded ? newExpandedSave() : sidePractice ? newSideSave() : newLivingSave()); canSave.current = false; setUnreadableSavedData(raw); setStorageNotice("This room is running for this visit only: its saved data could not be read. Existing data has been left untouched."); }
-    current.current = loaded; setSave(loaded);
+    current.current = loaded; setJourney({ save: loaded });
     });
     const changed = (event: StorageEvent) => {
       if (event.key === saveKey || event.key === null) { externalSaveChanged(); }
@@ -272,18 +279,19 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     window.addEventListener("storage", changed);
     return () => { cancelAnimationFrame(initialize); pendingRequest.generation++; pendingRequest.controller?.abort(); window.removeEventListener("storage", changed); };
   }, [saveKey, sidePractice, expanded, deeper, heart, longer, opening, campaign]);
-  const replay = useMemo(() => save ? readJourney(save) : null, [save]);
+  const replay = useMemo(() => journey?.replay ?? (journey ? readJourney(journey.save) : null), [journey]);
   const world = replay?.world ?? null;
   const [dismissedArrival, setDismissedArrival] = useState<string | null>(null);
   const arrival = world && dismissedArrival !== world.runId ? campaignArrival(world) : null;
   const introduction = useIntroduction(Boolean(save), Boolean(!campaign && save && !save.entries.length && !save.origin && !save.archive));
-  const visibleThings = world ? [...here(world), ...[swordCustodyItem(world)].filter((t): t is NonNullable<typeof t> => !!t && (t.room === world.room || t.room === 'party'))] : [];
+  const visibleThings = useMemo(() => world ? [...here(world), ...[swordCustodyItem(world)].filter((t): t is NonNullable<typeof t> => !!t && (t.room === world.room || t.room === "party"))] : [], [world]);
+  const suggestedMoves = useMemo(() => world && campaign ? quickActions(world) : [], [world, campaign]);
   const inspected = visibleThings.find(t => t.id === selected);
   const fetchable = !!(world && !world.won && !journeyLost(world) && inspected && inspected.id!=="equipped-sword" && canMiloFetch(world,inspected));
   const holdable = !!(world && !world.won && !journeyLost(world) && inspected && suggestMiloHold(world,inspected));
   const sluiceHoldable = !!(world && world.room===6 && !world.won && !journeyLost(world) && inspected && suggestMiloHold(world,inspected,"works-sluice"));
   function persist(next: Save): boolean {
-    const prepared = prepareSave(next);
+    const prepared = prepareSave(next, readJourney);
     if (!prepared.ok) { setStorageNotice(prepared.message); return false; }
     next = prepared.save;
     if (canSave.current) {
@@ -292,7 +300,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
         localStorage.setItem(saveKey, prepared.raw); storedRaw.current = prepared.raw;
       } catch { canSave.current = false; setStorageNotice("Changes continue for this visit, but this browser could not save them. Reloading may lose this journey."); }
     }
-    current.current = next; setSave(next); if (canSave.current) setStorageNotice(""); return true;
+    current.current = next; setJourney({ save: next, replay: prepared.replay }); if (canSave.current) setStorageNotice(""); return true;
   }
   function downloadJourney() {
     if (!current.current) return;
@@ -307,11 +315,11 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   const walkingFeetRef = useRef<(() => {player:Point;milo:Point} | null) | null>(null);
-  function act(action: Reviewed, memoryOnly = false): boolean {
+  function act(action: Reviewed, memoryOnly = false, quick = false): boolean {
     // Consume the matching snapshot once, including for async AI replies. A late
     // reply, double tap or another tab cannot repeat an already committed turn.
     let latest = current.current;
-    let now = latest && restoreSave(latest);
+    let now = latest === save ? world : latest && restoreSave(latest);
     if (!latest || !now || conflict || action.snapshot !== binding(latest)) return false;
     if (!memoryOnly) { cancelConversationRef.current(); dictation.cancel(); }
     try {
@@ -332,6 +340,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       else if(action.proposal.garyDecision==='counteroffer')queue.pause("New terms were offered. Decide whether to accept them before resuming the queue.");
       else if(!outcome.success)queue.pause("The attempt did not finish as planned. Check the outcome before resuming.");
       if(opening){const reaction = campaignReaction(now,outcome); setOpeningRemark(campaign ? reaction ? `${reaction.speaker ? `${world?.things.find(t=>t.id===reaction.speaker)?.name ?? reaction.speaker}: ` : ""}${reaction.text}` : null : openingReaction(now,outcome));setResumingOpening(false);}
+      setQuickActionOutcome(quick);
       setResult(lines); reading.current={pages:readingPages(lines.join(" ")),page:0};
       const stagedId = `${staged.id}:${latest.entries.length}`;
       setMoment({...staged,id:stagedId});
@@ -342,7 +351,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       if (voiceMode.current) {
         voice.unlock(); const caption = spokenOutcome(lines,outcome.world);
         setSpokenCaption(caption); setSpokenPhase("outcome");
-        if (outcome.success && now.room === outcome.world.room && !outcome.world.won && !journeyLost(outcome.world) && narratedPickupBatch(staged)) {
+        if (!campaign && outcome.success && now.room === outcome.world.room && !outcome.world.won && !journeyLost(outcome.world) && narratedPickupBatch(staged)) {
           setNarrationHold(stagedId);
           const release = () => setNarrationHold(held => held === stagedId ? null : held);
           void voice.say(caption, { onPlaybackStarted: release, onSettled: release, startupTimeoutMs: 10_000 });
@@ -351,6 +360,19 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       setReview(null); setWords(""); setMessage(""); setConversation(emptyConversation());
       return true;
     } catch (error) { const note = error instanceof Error ? error.message : "That attempt is no longer possible."; queue.pause("The attempt could not finish. Check the room before resuming."); if (memoryOnly) setMemoryNotice(note); else { setMessage(note); setReview(null); } return false; }
+  }
+  function takeQuickAction(action: QuickAction) {
+    if (!save || !world || request.current.controller || dictation.active || conflict || world.won || journeyLost(world)) return;
+    if (world.turn >= turnLimit(world) || save.entries.length + (save.archive?.events.length ?? 0) >= MAX_JOURNAL_EVENTS) {
+      setStorageNotice(JOURNAL_FULL);
+      return;
+    }
+    prepareManualAction();
+    stop("");
+    setDismissedArrival(world.runId);
+    setMemoryNotice("");
+    setActivePanel(null);
+    act({ proposal: action.proposal, snapshot: binding(save) }, action.memoryOnly, true);
   }
   function acceptThankYou() {
     if (!save || !world || busy || conflict || !kevinThankYouOffer(world)) return;
@@ -408,14 +430,20 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       setIdeaRetryIn(seconds); setMessage("");
       if (spoken) setSpokenCaption("");
     };
-    const timeout = setTimeout(() => controller.abort(), 21000);
+    const timeout = setTimeout(() => controller.abort(), campaign ? CAMPAIGN_JOURNEY_CLIENT_TIMEOUT_MS : 21_000);
     try {
-      const response = await fetch("/api/living-dungeon/journey", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ text, save, requestId, conversation: context, sequenceContinuation: continuation }) });
-      if (!response.ok) {
-        keepIdea("Tilly’s reply was interrupted. Your idea is kept here; nothing happened in the room.", Number(response.headers.get("retry-after")));
-        return;
+      const localProposal = campaign ? fastAction(world, text, context) : null;
+      let reply: Reply;
+      if (localProposal) {
+        reply = { source: "rules", proposal: localProposal, revision: world.turn, runId: save.runId, requestId, firstAction: text, queuedActions: [], message: "" };
+      } else {
+        const response = await fetch("/api/living-dungeon/journey", { method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal, body: JSON.stringify({ text, save, requestId, conversation: context, sequenceContinuation: continuation }) });
+        if (!response.ok) {
+          keepIdea("Tilly’s reply was interrupted. Your idea is kept here; nothing happened in the room.", Number(response.headers.get("retry-after")));
+          return;
+        }
+        reply = await response.json() as Reply;
       }
-      const reply = await response.json() as Reply;
       if (request.current.generation !== generation || !current.current || actionBinding(current.current) !== snapshot) return;
       if (reply.runId !== save.runId || reply.revision !== world.turn || reply.requestId !== requestId) throw new Error("stale reply");
       if ((reply.source === "ai" || reply.source === "rules") && reply.proposal) {
@@ -429,7 +457,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
           setQueueExpanded(true);
         }
         const ready = { proposal: reply.proposal, snapshot: binding(current.current) };
-        if (checkProposal(restoreSave(current.current)!, reply.proposal).ok) { if(!act(ready))queue.pause("The room changed. Check your next idea before resuming."); }
+        if (checkProposal(current.current === save ? world : restoreSave(current.current)!, reply.proposal).ok) { if(!act(ready))queue.pause("The room changed. Check your next idea before resuming."); }
         else {
           queue.pause("Tilly needs a detail. Answer her question before resuming the queue.");
           setReview(ready); reading.current={pages:readingPages(spokenClarification(world,reply.proposal)),page:0};
@@ -584,7 +612,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if (busy || conflict || !canSave.current || !storedRaw.current) return;
     try {
       const expanded = commitDiscoveryAdoption(localStorage, saveKey, storedRaw.current);
-      storedRaw.current = expanded.raw; current.current = expanded.save; setSave(expanded.save);
+      storedRaw.current = expanded.raw; current.current = expanded.save; setJourney({ save: expanded.save });
       queue.clear(); closeVoice(); dictation.cancel(); stop(""); setReview(null); setResult([]); setMoment(null); setSelected(null); setWords(""); setConversation(emptyConversation());
       setContinuationNotice("The new paths are part of this same journey. Your exact earlier copy is kept in Saved games backups. Return to the Watch Room to explore its stairs, weak wall and stone mouth.");
       setActivePanel("travel");
@@ -594,7 +622,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if(conflict||!canSave.current||!storedRaw.current)return;
     try {
       const reopened=commitSurfaceReturn(localStorage,saveKey,storedRaw.current);
-      storedRaw.current=reopened.raw;current.current=reopened.save;setSave(reopened.save);
+      storedRaw.current=reopened.raw;current.current=reopened.save;setJourney({ save: reopened.save });
       queue.clear();closeVoice();dictation.cancel();stop("");setReview(null);setResult([]);setMoment(null);setSelected(null);setWords("");setConversation(emptyConversation());
       setContinuationNotice("You are back at your saved exit. Your completed ending is kept separately on this device; your earlier choices still stand.");
       setActivePanel("travel");
@@ -650,6 +678,23 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
 
         </div></>;
   const outcomeReceipt = result.length ? characterDialogue(visibleOutcome(world,result)) : "";
+  const ended = world.won || journeyLost(world);
+  const showWriting = () => {
+    if (immersive || mobile) navigate("rook");
+    else if (ended) panel.current?.focus();
+    else document.getElementById("journey-words")?.focus();
+  };
+  const moveCard = campaign && <CampaignActions
+    goal={ended ? (world.won ? "Your choices decide how this story closes." : "Your journal tells the story of this attempt.") : campaignGoal || currentGoal(world)}
+    actions={suggestedMoves}
+    onAction={takeQuickAction}
+    disabled={busy || dictation.active || conflict}
+    onWrite={showWriting}
+    onStop={() => stop()}
+    pending={busy}
+    receipt={memoryNotice || (!immersive && quickActionOutcome ? outcomeReceipt : undefined)}
+    onEnding={ended ? showWriting : undefined}
+  />;
   const attempt = <><div ref={panel} tabIndex={-1} className={`${styles.panel}${review ? ` ${styles.clarificationPanel}` : ""}`}>
           {pendingOpeningWarning && <p className={styles.openingInlineWarning}>{pendingOpeningWarning}</p>}
           {mobile && !review && !busy && battleActions && <section className={styles.combatPanel} aria-label="Combat moves"><b>You: {vitality(world, "player").health}/{vitality(world, "player").max} health · Fighting {opponents(world).map(t => characterName(t)).join(", ")}</b>{battleActions}<p className={styles.small}>Choose a move, or tell Tilly another idea. Enemies respond when you act.</p></section>}
@@ -750,8 +795,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const journeyLabel = discoveryPlace ? "Paths" : world.room === 5 ? "Detour"
     : longer ? `Ch ${world.room >= 9 ? 3 : world.room <= 3 ? 1 : 2}`
       : `${world.room + 1}/4`;
-  if (immersive) return <main className={styles.page} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}><RoomMode queueStatus={queueStatus} soundControls={<SoundControls sound={sound} />}
-    camera={camera} onCamera={setCamera} scene={<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} narrationHold={narrationHold} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
+  if (immersive) return <main className={styles.page} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}><RoomMode moves={moveCard} queueStatus={queueStatus} soundControls={<SoundControls sound={sound} />}
+    camera={camera} onCamera={setCamera} scene={<JourneyScene initialPlaybackSpeed={campaign ? 2 : undefined} arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} narrationHold={narrationHold} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
     panel={activePanel} panelContent={activePanel==='rook'?attempt:activePanel==='inspect'?inspection:activePanel==='things'?roomThings:activePanel==='journal'?journal:activePanel==='travel'?travel:menu}
     onRetry={handsFree.canRetry ? ()=>{voiceMode.current=true;void handsFree.retry();} : failedIdea ? ()=>retryIdea(true) : undefined} retryIn={handsFree.canRetry?handsFree.retryIn:ideaRetryIn}
     onPanel={navigate} onLeave={()=>{closeVoice();setRoomMode(false);}} onVoice={startHandsFree} onStopVoice={closeVoice} onInterrupt={stopCurrentAction}
@@ -762,10 +807,10 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     actionActive={playbackPending || busy} goal={campaignRoomGoal(world) || currentGoal(world)} routes={!world.won && !journeyLost(world) ? connections.filter(c => !c.feedback.blocked).map(c => destinationName(c.destination)) : []}
     health={`${roomConditions(world).dark?"Dark":"Lit"}${roomConditions(world).smoke?" · Smoke":""} · Health ${vitality(world,'player').health}/${vitality(world,'player').max}${!swordHeldByPlayer(world)?' · Unarmed':''}`} warning={pendingOpeningWarning??''} introduction={introView}
   >{rampChoice&&<button className={styles.dismissExperiment} onClick={()=>setRampChoice(null)}>Dismiss transition reminder</button>}</RoomMode></main>;
-  return <main className={`${styles.page} ${mobile ? styles.mobilePage : ""}`} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}>
+  return <main className={`${styles.page} ${mobile ? styles.mobilePage : ""}`} data-campaign={campaign || undefined} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}>
     {mobile ? <header className={styles.mobileHeader}><div><Link href={campaign ? "/" : "/living-dungeon/journeys"}>{campaign ? "← Delveworn" : "← Saved games"}</Link><h1>The Living Dungeon</h1>{!campaign && <small>Earlier saved game</small>}</div><button aria-label={`Open journey · ${journeyLabel}`} onClick={() => navigate("travel")}>{journeyLabel}</button><button aria-label="Help and options" onClick={() => navigate("menu")}>⋯</button></header> : <>    <nav className={styles.nav}><Link href="/">← Delveworn</Link><span>{campaign ? "THE LIVING DUNGEON" : "EARLIER SAVED GAME"}</span><Link href="/living-dungeon/journeys">Saved games</Link></nav>
     <header className={styles.header}><div><p className={styles.eyebrow}>YOUR IDEAS CHANGE THE JOURNEY</p><h1>{sidePractice ? "A detour worth trying." : learning ? "Try something of your own." : "The Living Dungeon"}</h1></div><Image src={ROOK_PORTRAIT} alt="Tilly, your fairy companion" width={92} height={92} /></header>
-    <p className={styles.intro}>Tell Tilly your idea. Watch what changes, then choose your next move.</p>
+    <p className={styles.intro}>{campaign ? "Choose a move or tell Tilly what you want to try." : "Tell Tilly your idea. Watch what changes, then choose your next move."}</p>
     <div className={styles.journeyTools}><button onClick={()=>setRoomMode(true)}>Enter room view</button><button onClick={introduction.open}>How to play</button><ol className={styles.roomTrail} aria-label="Your journey">{(longer ? world.visited : ROOMS.map((_,i)=>i)).map((i,index) => <li key={i} aria-current={world.room === i ? "step" : undefined}><span>{index + 1}</span>{roomDefinition(i).name}{world.visited.includes(i) && i !== world.room && <small>Visited</small>}</li>)}</ol>
     <div className={styles.guideToggle}><button onClick={() => setGuideOpen(!guideOpen)}>{guideOpen ? "Hide guidance" : "Show guidance"}</button>{learning && <span>Separate practice. Your expedition is unchanged.</span>}</div></div>
     {guideOpen && (campaign ? <CampaignGuidance world={world} /> : opening && world.room <= 1 ? <OpeningGuidance world={world} /> : <JourneyGuidance world={world} selected={Boolean(selected)} needsDetail={Boolean(review)} learning={learning} />)}
@@ -779,18 +824,19 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     <section data-discovery={discoveryPlace || undefined} data-finished={world.won||undefined} data-opening={opening||undefined} className={styles.arrival} aria-label={campaign ? "Your situation" : opening ? "Opening situation" : undefined} aria-live="polite">{!(mobile && discoveryPlace) && <b>{world.won ? "You found your way." : campaignGoal ?? currentGoal(world)}</b>}{world.won ? <p>{epilogue(world)[0]}</p> : mobile && discoveryPlace ? <details><summary>About this place</summary><p>{story}</p></details> : <p>{!campaign&&reportRules(world)&&world.room===2?reportIntroduction:story}</p>}{!opening && advice.map(line=><p key={line}>{line}</p>)}{opening && <OpeningMap world={world} />}{openingRemark && <p className={styles.openingRemark} aria-label={campaign ? "A reaction to your idea" : "Tilly notices"}>{campaign ? openingRemark : `Tilly: “${openingRemark}”`}</p>}</section>
     {opening && openingStatus(world).length > 0 && <section className={styles.openingWarning} aria-label="What may happen next" role="status">{openingStatus(world).map(line=><p key={line}>{line}</p>)}</section>}
     {campaign && resumingOpening && replay && <CampaignResume world={world} memory={replay.memory} onJournal={()=>{setFullHistoryRequest(n=>n+1);if(mobile)navigate("journal");}} />}{opening && !campaign && resumingOpening && replay && <OpeningResume world={world} memory={replay.memory} onJournal={()=>{setFullHistoryRequest(n=>n+1);if(mobile)navigate("journal");}} />}
+    {mobile && moveCard}
     <div className={styles.layout}>
-      <section className={styles.world} aria-label="Room and belongings">{introView}<JourneyScene arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} narrationHold={narrationHold} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
-        {result.length > 0 && !mobile && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{outcomeReceipt}</p><button onClick={voiceDetails}>Full details</button></div>}
+      <section className={styles.world} aria-label="Room and belongings">{introView}<JourneyScene initialPlaybackSpeed={campaign ? 2 : undefined} arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} narrationHold={narrationHold} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact={mobile}>{mobile && <>{health}{roomFeedback}</>}</JourneyScene>
+        {result.length > 0 && !mobile && (!quickActionOutcome || ended) && <div className={styles.roomOutcome} aria-label="Room outcome"><b>WHAT ACTUALLY HAPPENED</b><p>{outcomeReceipt}</p><button onClick={voiceDetails}>Full details</button></div>}
         {queueStatus}
         {!mobile && <>{health}{inspection}{belongings}</>}
       </section>
-      {!mobile && <section className={styles.decisions} aria-label="Your next attempt">{attempt}{travel}{journal}</section>}
+      {!mobile && <section className={styles.decisions} aria-label="Your next attempt">{moveCard}{attempt}{travel}{journal}</section>}
     </div>
     {mobile ? <>
       <MobileActionDock>
         {pendingOpeningWarning && <div className={styles.openingDockWarning} role="note" aria-label="Pending warning">{pendingOpeningWarning}</div>}
-        {result.length > 0 && <button className={`${styles.roomOutcome} ${styles.dockOutcome}`} aria-label="Room outcome" onClick={voiceDetails}><b>{result[0] === "Tilly replies." ? "TILLY’S REPLY" : "LATEST OUTCOME"} <small>Full details →</small></b><span role="status" aria-atomic="true">{outcomeReceipt}</span></button>}
+        {result.length > 0 && (!quickActionOutcome || ended) && <button className={`${styles.roomOutcome} ${styles.dockOutcome}`} aria-label="Room outcome" onClick={voiceDetails}><b>{result[0] === "Tilly replies." ? "TILLY’S REPLY" : "LATEST OUTCOME"} <small>Full details →</small></b><span role="status" aria-atomic="true">{outcomeReceipt}</span></button>}
         <button className={styles.rookAction} onClick={openWriting} disabled={conflict}><Image src={ROOK_PORTRAIT} alt="" width={36} height={36} /><span>{world.won ? "Your ending" : busy ? "Tilly is thinking…" : review ? "Clarify with Tilly" : opponents(world).length ? "Fight or write" : "Write to Tilly"}</span></button>
         <button onClick={() => navigate("things")}>Things</button><button onClick={() => navigate("journal")}>Journal</button>
       </MobileActionDock>

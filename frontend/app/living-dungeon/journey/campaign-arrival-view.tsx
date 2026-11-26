@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { World } from "./engine";
 import { roomLayout } from "./scene-layout";
 import type { CampaignArrival } from "./campaign-arrival";
@@ -7,11 +7,6 @@ import styles from "./campaign-arrival.module.css";
 /** A skippable first exchange; it spends no turn and makes no choice for you. */
 export function CampaignArrivalView({ arrival, world, onDismiss }: { arrival: CampaignArrival; world: World; onDismiss: () => void }) {
   const [line, setLine] = useState(0);
-  useEffect(() => {
-    if (line !== 0) return;
-    const timer = setTimeout(() => setLine(1), 4200);
-    return () => clearTimeout(timer);
-  }, [line]);
   const current = arrival.lines[line];
   const point = roomLayout(world).pointFor(current.speaker);
   const anchor = { "--arrival-x": `${point.left}%`, "--arrival-y": `${Math.max(5, Math.min(25, point.top - 54))}%` } as CSSProperties;

@@ -184,3 +184,12 @@
 .voiceProblem{border-left:2px solid #bf9c63;padding-left:10px;margin-bottom:10px}
 .voiceProblemActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .roomMode .voiceProblemActions button{font-size:.8em;min-height:40px;padding:6px 8px;white-space:normal}
+
+.roomMode[data-campaign-controls] .readout {
+  max-height: 42dvh;
+  overscroll-behavior: contain;
+}
+.roomMode[data-campaign-controls] .readout > section + p { margin-top: 8px; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .roomMode[data-campaign-controls] .readout { max-height: 37dvh; }
+}

@@ -9,11 +9,11 @@ import type { MobilePanel } from './mobile-sheet';
 import type { MicrophoneStartupIssue } from './microphone-error';
 import styles from './room-mode.module.css';
 const titles: Record<MobilePanel, string> = { rook: 'Your idea', inspect: 'Look closer', things: 'People & things', journal: 'Your journal', travel: 'Your journey', menu: 'Help & options' };
-export function RoomMode({ camera, onCamera, scene, children, panel, panelContent, onPanel, onLeave, onVoice, onStopVoice, onInterrupt, onRetry, retryIn, voiceActive, voiceState, voiceError, microphoneIssue, onMicrophoneHelp, heard, caption, outcome, notice, health, warning, introduction, goal, routes, actionActive, soundControls, queueStatus }: {
+export function RoomMode({ camera, onCamera, scene, children, panel, panelContent, onPanel, onLeave, onVoice, onStopVoice, onInterrupt, onRetry, retryIn, voiceActive, voiceState, voiceError, microphoneIssue, onMicrophoneHelp, heard, caption, outcome, notice, health, warning, introduction, goal, routes, actionActive, soundControls, queueStatus, moves }: {
   camera:{zoom:number;x:number;y:number};onCamera:(value:{zoom:number;x:number;y:number})=>void;scene: ReactNode; children?: ReactNode; panel: MobilePanel | null; panelContent: ReactNode; onPanel: (panel: MobilePanel | null) => void; onLeave: () => void;
   onVoice: () => void; onStopVoice: () => void; onInterrupt: () => void; onRetry?: () => void; retryIn: number; voiceActive: boolean; voiceState: string; voiceError: string; heard: string; caption: string; outcome: string; notice: string;
   microphoneIssue?: MicrophoneStartupIssue; onMicrophoneHelp?: () => void;
-  health: string; warning: string; introduction: ReactNode; soundControls?: ReactNode; queueStatus?: ReactNode; goal: string; routes: string[]; actionActive: boolean;
+  health: string; warning: string; introduction: ReactNode; soundControls?: ReactNode; queueStatus?: ReactNode; moves?: ReactNode; goal: string; routes: string[]; actionActive: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null), details = useRef<HTMLDivElement>(null), toolbar = useRef<HTMLElement>(null), controls = useRef<HTMLDivElement>(null);
   const fullscreenHelp = useRef<HTMLDialogElement>(null), fullscreenTrigger = useRef<HTMLButtonElement>(null);
@@ -121,7 +121,7 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
     if (fullscreenElement() === root.current) void exitFullscreen().catch(() => undefined);
     onLeave();
   }
-  return <div ref={root} className={styles.roomMode} style={{"--room-zoom":camera.zoom,"--room-x":`${camera.x}%`,"--room-y":`${camera.y}%`} as CSSProperties} data-room-mode="immersive" data-ui-size={interfaceSize} data-voice-active={voiceActive} data-panel-open={Boolean(panel)} data-display-mode={nativeFullscreen ? 'fullscreen' : standalone ? 'standalone' : 'browser'}>
+  return <div ref={root} className={styles.roomMode} style={{"--room-zoom":camera.zoom,"--room-x":`${camera.x}%`,"--room-y":`${camera.y}%`} as CSSProperties} data-room-mode="immersive" data-campaign-controls={moves ? true : undefined} data-ui-size={interfaceSize} data-voice-active={voiceActive} data-panel-open={Boolean(panel)} data-display-mode={nativeFullscreen ? 'fullscreen' : standalone ? 'standalone' : 'browser'}>
     <header ref={toolbar} className={styles.toolbar}>
       <b>The Living Dungeon</b>
       <span className={styles.health}><span className={styles.fullHealth}>{health}</span><span className={styles.compactHealth} aria-label={health}>{health.replace('Health ', '')}</span></span>
@@ -141,6 +141,7 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
     </header>
     <div className={styles.stage} tabIndex={0} aria-label="Room view and camera">{scene}</div>
     <section className={styles.readout} aria-label="What matters now">
+      {moves}
       {warning && <p className={styles.warning}>{warning}</p>}
       {voiceError && (microphoneIssue ? <div className={styles.voiceProblem} role="group" aria-label="Voice input problem" data-microphone-issue={microphoneIssue}>
         <p role="alert">{voiceError}</p>
@@ -151,10 +152,10 @@ export function RoomMode({ camera, onCamera, scene, children, panel, panelConten
         </div>
       </div> : <p role="alert">{voiceError}</p>)}{onRetry && <button onClick={onRetry} disabled={retryIn>0}>{retryIn>0?`Retry in ${retryIn}s`:'Retry kept request'}</button>}
       {notice && <p role="status">{notice}</p>}
-      <div className={styles.objective} aria-label="Current situation"><small>IN THIS ROOM</small><p>{goal}</p>{routes.length > 0 && <button onClick={() => onPanel('travel')} className={styles.routeSummary}><span>Ways onward</span><span>{routes.join(' · ')}</span><small>Review routes and consequences →</small></button>}</div>
+      {!moves && <div className={styles.objective} aria-label="Current situation"><small>IN THIS ROOM</small><p>{goal}</p>{routes.length > 0 && <button onClick={() => onPanel('travel')} className={styles.routeSummary}><span>Ways onward</span><span>{routes.join(' · ')}</span><small>Review routes and consequences →</small></button>}</div>}
       {queueStatus}
       {heard && <p className={styles.heard}>Heard: “{heard}”</p>}
-      {!notice && <p role="status" className={outcome !== goal ? undefined : styles.repeatedGoal}>{outcome || caption || 'Look around, then tell Tilly what you want to try.'}</p>}
+      {!notice && (!moves || outcome !== goal || caption) && <p role="status" className={outcome !== goal ? undefined : styles.repeatedGoal}>{outcome || caption || 'Look around, then tell Tilly what you want to try.'}</p>}
       {voiceActive && voiceState === 'Speaking' && caption && <div className={styles.spokenReply} aria-label="Tilly’s spoken reply"><small>TILLY</small><p>{caption}</p></div>}
     </section>
     <div ref={controls} className={styles.controls}>

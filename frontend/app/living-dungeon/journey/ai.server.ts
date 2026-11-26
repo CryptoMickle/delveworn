@@ -40,7 +40,7 @@ import { groundedContext, readJourney, MEMORY_INSTRUCTIONS, type JourneyMemory }
 import { currentRules, characterCapabilities } from "./world-rules";
 import { contactRules } from "./physical-contact";
 import { materialRules } from "./material-reach";
-import { requestDeadline } from "./request-deadline";
+import { CAMPAIGN_JOURNEY_SERVER_TIMEOUT_MS, requestDeadline } from "./request-deadline";
 import { livingKinds } from "./living-world";
 import { emptyConversation, validConversation, conversationFor, type ConversationContext } from "./conversation";
 import { COMBAT_INSTRUCTIONS } from "./combat-prompt";
@@ -414,7 +414,11 @@ export async function handleJourney(request: Request, options: Options = {}): Pr
       if (!replay) throw new Error("invalid save");
       return { text: b.text.trim(), save: b.save as Save, world: replay.world, memory: replay.memory, requestId: b.requestId, conversation: b.conversation as ConversationContext | undefined, sequenceContinuation: b.sequenceContinuation === true, compoundPlanning: typeof b.sequenceContinuation === "boolean" };
     },
-    execute: async b => interpret(b.text, b.save, b.world, b.requestId, request, { ...options, timing, usage, timeoutMs: Math.max(0, (options.timeoutMs ?? 18000) - (performance.now()-started)) }, b.conversation, b.memory, b.sequenceContinuation, b.compoundPlanning),
+    execute: async b => {
+      const budget = options.timeoutMs ?? (b.world.campaign ? CAMPAIGN_JOURNEY_SERVER_TIMEOUT_MS : 18_000);
+      const timeoutMs = Math.max(0, budget - (performance.now() - started));
+      return interpret(b.text, b.save, b.world, b.requestId, request, { ...options, timing, usage, timeoutMs }, b.conversation, b.memory, b.sequenceContinuation, b.compoundPlanning);
+    },
   });
   response.headers.set("X-Journey-Provider-Attempts",String(timings.filter(t=>t.name==="provider_started").length));
   const usageHeaders = { inputTokens: "X-Journey-Input-Tokens", outputTokens: "X-Journey-Output-Tokens", totalTokens: "X-Journey-Total-Tokens", cachedInputTokens: "X-Journey-Cached-Input-Tokens" } as const;

@@ -540,3 +540,22 @@
 /* Match the warm, recessed masonry and soften the cutout's outside seam.
    Only fixed stonework is treated; flame, actors and carried items keep their light. */
 .page .roomProp[data-wall-mounted=true]>svg:first-child{filter:sepia(.18) saturate(.7) brightness(.82);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(0deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+
+/* Keep the campaign scene and the next actionable choice together. */
+.page[data-campaign] [data-campaign-actions] { margin-bottom: 10px; }
+.page[data-campaign] .layout { gap: clamp(12px, 2vw, 24px); }
+.page[data-campaign] .panel textarea { min-height: 80px; }
+.page[data-campaign] .panel { padding: clamp(12px, 2vw, 18px); }
+.page[data-campaign] .header { margin-top: 16px; }
+.page[data-campaign] .header h1 { margin: 2px 0 6px; font-family: var(--font-parchment), Georgia, serif; }
+.page[data-campaign] .intro { padding-bottom: 0; }
+.page[data-campaign] .nav { padding-bottom: 8px; }
+.page[data-campaign] .decisions { min-width: 0; }
+@media (min-width: 830px) {
+  .page[data-campaign] .layout { grid-template-columns: minmax(0, 1fr) minmax(300px, 34%); }
+  .page[data-campaign] .world { display: block; min-width: 0; }
+  .page[data-campaign] .decisions { grid-row: auto; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .page[data-campaign] > [data-campaign-actions] { margin-top: 8px; }
+}

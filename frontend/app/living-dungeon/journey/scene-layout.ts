@@ -131,8 +131,8 @@ export function sceneLocation(world: World, thing: Thing): string {
 export function characterLabels(world: World, focus: string | null = null, visible?: Map<string, Point & { height: number }>, geometry?: {
   sizes: Map<string, {width:number; height:number}>; obstacles: Box[];
   objects?: Map<string, Point & {width:number; height:number}>;
-}) {
-  const layout = roomLayout(world), occupied: Box[] = layout.floor.filter(t=>t.position).map(t=>{
+}, layout = roomLayout(world)) {
+  const occupied: Box[] = layout.floor.filter(t=>t.position).map(t=>{
     const size=loosePropSize(t);return box(t.position!,Math.max(10,size.height*size.aspect/10),size.height/6.67,0,4);
   }), labels = new Map<string, Point>();
   if (geometry) occupied.push(...geometry.obstacles);

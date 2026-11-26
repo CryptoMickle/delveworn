@@ -99,6 +99,7 @@ async function frame(page: Page, path: string, overlay?: Locator, phase = .46) {
     }
   }, phase);
   await scene(page).locator('[data-room-painting]').evaluate(async element => {
+    await element.querySelector<HTMLImageElement>(':scope > img')?.decode();
     const background = getComputedStyle(element).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
     const sources = [background, ...Array.from(element.querySelectorAll<SVGImageElement>('image'), image => image.href.baseVal)].filter((src): src is string => !!src);
     await Promise.all([...new Set(sources)].map(async src => { const image = new Image(); image.src = src; await image.decode(); }));
@@ -115,7 +116,7 @@ test('Gary uses his key to unlock Milo; only Gary reaches, pause freezes acting,
   await expect(actor(page, 'player')).not.toHaveAttribute('data-interaction-role', 'reaching');
   await expect(actor(page, 'gary').locator('[data-character-motion]')).toHaveAttribute('data-motion-paused', 'true');
   await frozen(cue); await frozen(actor(page, 'gary').locator('[data-character-motion]'));
-  const speed = controls(page).getByRole('button', { name: 'Playback speed', exact: true });
+  const speed = controls(page).getByRole('button', { name: /^Playback speed/ });
   const material = cue.locator('[data-interaction-material]');
   const originalAnimation = await material.evaluateHandle(el => {
     const animation = el.getAnimations()[0]; animation.pause();
@@ -127,12 +128,13 @@ test('Gary uses his key to unlock Milo; only Gary reaches, pause freezes acting,
       left: parseFloat(style.left), top: parseFloat(style.top), matrix: [transform.a, transform.b, transform.c, transform.d, transform.e, transform.f] };
   });
   const first = await animationPose();
-  await speed.click(); await expect(speed).toHaveText('2×');
-  const faster = await animationPose();
-  expect(faster.duration).toBeCloseTo(first.duration / 2, 3);
-  expect(faster.time).toBeCloseTo(first.time / 2, 3);
-  expect(faster.left).toBeCloseTo(first.left, 2); expect(faster.top).toBeCloseTo(first.top, 2);
-  for (const [index, value] of first.matrix.entries()) expect(faster.matrix[index]).toBeCloseTo(value, 3);
+  await expect(speed).toHaveText('2×');
+  await speed.click(); await expect(speed).toHaveText('1×');
+  const slower = await animationPose();
+  expect(slower.duration).toBeCloseTo(first.duration * 2, 3);
+  expect(slower.time).toBeCloseTo(first.time * 2, 3);
+  expect(slower.left).toBeCloseTo(first.left, 2); expect(slower.top).toBeCloseTo(first.top, 2);
+  for (const [index, value] of first.matrix.entries()) expect(slower.matrix[index]).toBeCloseTo(value, 3);
   expect(await material.evaluate((el, original) => el.getAnimations()[0] === original, originalAnimation)).toBe(true);
   await originalAnimation.dispose(); await frozen(cue);
   await frame(page, info.outputPath('gary-key-unlock.png'), cue);

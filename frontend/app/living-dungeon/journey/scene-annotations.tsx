@@ -1,6 +1,6 @@
 "use client";
 import { characterIdentity } from "../character-identity";
-import { useLayoutEffect, useRef, type RefObject } from "react";
+import { useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import { combatStatus, vitality } from "./combat";
 import { here, type World } from "./engine";
 import { characterLabels, roomLayout, shortName, type Point, type Box } from "./scene-layout";
@@ -15,8 +15,8 @@ const CHARACTER_CONDITIONS = [["disguised", "Disguised"], ["wet", "Wet"], ["dist
 
 /** Read displayed feet, including paused/retargeted WAAPI motion. Updating these
  * decorative anchors never changes a route, a turn, or the persisted world. */
-export function SceneAnnotations({ world, painting, figures, moving, focus, selected, onSelect, descriptionPrefix }: {
-  world: World; painting: RefObject<HTMLDivElement | null>; figures: RefObject<Map<string, HTMLButtonElement>>;
+export function SceneAnnotations({ world, layout, painting, figures, moving, focus, selected, onSelect, descriptionPrefix }: {
+  world: World; layout: ReturnType<typeof roomLayout>; painting: RefObject<HTMLDivElement | null>; figures: RefObject<Map<string, HTMLButtonElement>>;
   moving: boolean; focus: string | null; selected: string | null; onSelect: (id: string) => void;
   descriptionPrefix: string;
 }) {
@@ -25,12 +25,16 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
   const lines = useRef(new Map<string, SVGPathElement>());
   const leaders = useRef(new Map<string, SVGPathElement>());
   const ends = useRef(new Map<string, HTMLButtonElement>());
-  const layout = roomLayout(world), initialLabels = characterLabels(world, focus);
-  const things = here(world);
+  const initialLabels = characterLabels(world, focus, undefined, undefined, layout);
+  const things = useMemo(() => here(world), [world]);
   const sword=swordCustodyItem(world), localSword=sword && (sword.room===world.room || sword.room==='party') ? sword : null;
-  const tethers = [...(world.living?.links ?? []).filter(l => l.kind === "tether"), ...tiedOpenSupports(world)].filter(l => things.some(t => t.id === l.target));
+  const tethers = useMemo(() => [
+    ...(world.living?.links ?? []).filter(link => link.kind === "tether"),
+    ...tiedOpenSupports(world),
+  ].filter(link => things.some(thing => thing.id === link.target)), [world, things]);
   useLayoutEffect(() => {
     let frame = 0;
+    let lastCaptionUpdate = -Infinity;
     const update = () => {
       const room = painting.current;
       if (!room) return;
@@ -67,7 +71,7 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
         visible.set(id, { left: (box.x + box.width / 2 - bounds.x) / bounds.width * 100,
           top: (box.bottom - bounds.y) / bounds.height * 100, height: box.height / bounds.height * 100 });
       }
-      const positions = characterLabels(world, focus, visible, {sizes, obstacles, objects});
+      const positions = characterLabels(world, focus, visible, {sizes, obstacles, objects}, layout);
       for (const [id,leader] of leaders.current) if(!positions.has(id))leader.setAttribute("d", "");
       for (const [id, point] of positions) {
         const label = labels.current.get(id), feet = visible.get(id), leader = leaders.current.get(id);
@@ -83,10 +87,10 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
         if(leader && feet && preferred)leader.setAttribute("d",Math.hypot(point.left-preferred.left,point.top-preferred.top)>5
           ? `M${point.left} ${point.top+2} L${feet.left} ${feet.top-feet.height*(object ? .5 : 1)+1}`:"");
       }
-      for (const link of [...(world.living?.links ?? []).filter(l => l.kind === "tether"), ...tiedOpenSupports(world)]) {
+      for (const link of tethers) {
         const target = world.things.find(t => t.id === link.target);
         const spot = visible.get(link.target) ?? visible.get(target?.place ?? "");
-        const feet = spot ?? roomLayout(world).pointFor(link.target);
+        const feet = spot ?? layout.pointFor(link.target);
         const anchor = { left: feet.left, top: feet.top - (spot?.height ?? 6) * .35 };
         const end = { left: Math.max(7, Math.min(93, anchor.left + (anchor.left > 55 ? -11 : 11))), top: Math.min(86, feet.top + 8) };
         const path = lines.current.get(link.material), button = ends.current.get(link.material);
@@ -94,7 +98,15 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
         if (button) { button.style.left = `${end.left}%`; button.style.top = `${end.top}%`; }
       }
     };
-    const tick = () => { update(); if (moving) frame = requestAnimationFrame(tick); };
+    const tick = (now: number) => {
+      // Captions and rope anchors follow the animation without re-running their
+      // collision solver at the display refresh rate.
+      if (now - lastCaptionUpdate >= 32) {
+        lastCaptionUpdate = now;
+        update();
+      }
+      if (moving) frame = requestAnimationFrame(tick);
+    };
     // Run after the actor's layout effect has installed its animation.
     frame = requestAnimationFrame(tick);
     const resize = new ResizeObserver(update);
@@ -104,7 +116,7 @@ export function SceneAnnotations({ world, painting, figures, moving, focus, sele
       for (const node of painting.current.querySelectorAll("[data-object-label], [data-room-landmark]")) resize.observe(node);
     }
     return () => { cancelAnimationFrame(frame); resize.disconnect(); };
-  }, [world, focus, selected, moving, painting, figures]);
+  }, [world, layout, tethers, focus, selected, moving, painting, figures]);
   return <>
     {localSword && <span id={`${descriptionPrefix}-${localSword.id}`} className={styles.sceneDescription}>{swordCustodyDescription(world)}</span>}
     <svg className={styles.labelLeaders} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

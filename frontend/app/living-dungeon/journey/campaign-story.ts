@@ -102,19 +102,35 @@ export function campaignRoomGoal(w: World): string | null {
   if (!playing(w)) return null;
   const own = openingSavedGoal(w);
   if (own) return own;
-  if (opponents(w).length) return 'Decide how to end this confrontation: fight, change the situation or break away.';
+  if (opponents(w).length) return 'Guard, strike or break away before moving on.';
+  const captive = local(w, 'milo');
+  const watchGoal = captive?.tags.includes('bound')
+    ? local(w, 'key')?.place === 'gary' ? 'Free Milo from the chain. Gary carries the Iron key.' : 'Free Milo from the chain with the Iron key or a suitable tool.'
+    : local(w, 'door')?.tags.includes('open') ? 'The gate is open. Head to Kevin’s stores when ready.' : 'Open the gate to continue to Kevin’s stores.';
   const goals: Record<number, string> = {
-    0: local(w, 'milo')?.tags.includes('bound') ? 'Get Milo free and find your way past Gary.' : 'Choose what to finish here before moving on.',
-    1: 'Find a way past the ramp—and decide what to leave behind.',
-    2: 'Get through with as much of your story still yours as you want.',
-    3: 'Get through on your own terms. The surface is close.',
-    5: 'Choose what your next idea needs.',
-    6: 'Find your way beyond the floodwater.',
-    7: w.thudHome ? 'Decide what, if anything, you still want to do in the pens.' : 'Decide what you came to the pens to do.',
-    8: liftReady(w) ? 'You have a working way home. Decide whether this is the time to use it.' : 'Turn the old lift into a way home.',
-    9: 'Make something worth carrying—or keep moving.',
-    10: 'Decide how much you need from the Overseer.',
-    11: 'Decide what the dungeon will be like when you leave.',
+    0: watchGoal,
+    1: loadingRampState(w) === 'broken'
+      ? 'Cross the collapsed ramp to reach the Archive. Repair it with boards and a tool, or secure a line.'
+      : 'The ramp is passable. Head to the Listening Archive or explore the stores.',
+    2: local(w, 'archive-door')?.tags.includes('open')
+      ? 'The gate is open. Leave for Echo’s Threshold or examine the record.'
+      : 'Get past Miss Morgue. Close the conduit if you want to stop pending reports from reaching Echo.',
+    3: local(w, 'echo-door')?.tags.includes('open')
+      ? 'The gate is open. Take the surface exit or explore the lower floors.'
+      : 'Get Echo to open the gate or find your own way through.',
+    5: 'Gather a spare if you need one. The inside latch leads back to Kevin.',
+    6: worksCrossing(w) || worksPassable(w)
+      ? 'Find a lasting crossing, then head to the Old Lift. Repair the pump if you want water power.'
+      : 'Turn the sluice or secure a safety line to get past the floodwater.',
+    7: w.thudHome ? 'Thud has reached the surface. Use the onward passage to reach the Old Lift.'
+      : local(w, 'thud')?.tags.includes('bound') ? 'Free Thud with a tool, or keep moving toward the Old Lift.'
+      : 'Ask Thud about his harness or head to the Old Lift.',
+    8: liftReady(w) ? 'The lift is a working way home. Ride to the surface or descend farther.'
+      : 'Power the lift from the Works or fix its hand winch.',
+    9: forgeReady(w) ? 'The forge works. Shape a tool for the Heart or take the onward passage.'
+      : 'Cool and repair the forge to make a tool, or continue without one.',
+    10: 'Ask the Overseer about the control seal, or take the onward passage to the Heart.',
+    11: 'Use the Heart’s controls if you can, or take the open route to the surface.',
   };
   return goals[w.room] ?? null;
 }

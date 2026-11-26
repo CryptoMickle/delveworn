@@ -212,9 +212,11 @@ test('a real ride plays both actors together, honours pause and speed, and reloa
   expect(frozen[0].frames.map(frame => frame.offset)).toEqual(frozen[1].frames.map(frame => frame.offset));
   await page.waitForTimeout(180); expect((await pose()).map(actor => actor.time)).toEqual(frozen.map(actor => actor.time));
   await assertRiderCaption();
-  await controls.getByRole('button', { name: 'Playback speed', exact: true }).click();
-  await expect(controls.getByRole('button', { name: 'Playback speed', exact: true })).toHaveText('2×');
-  await expect.poll(async () => (await pose()).map(actor => actor.rate)).toEqual([2, 2]);
+  const speed = controls.getByRole('button', { name: /^Playback speed/ });
+  await expect(speed).toHaveText('2×');
+  await speed.click();
+  await expect(speed).toHaveText('1×');
+  await expect.poll(async () => (await pose()).map(actor => actor.rate)).toEqual([1, 1]);
   expect((await pose()).map(actor => actor.time)).toEqual(frozen.map(actor => actor.time));
   await assertRiderCaption();
   await page.screenshot({ path: info.outputPath('coupled-ride-paused.png'), animations: 'allow' });

@@ -75,4 +75,4 @@ export function walkRoute(world: World, target: Point, from?: Point, actor = "pl
   return null;
 }
 
-export const walkDuration = (route: Point[]) => Math.min(1900, Math.max(180, route.slice(1).reduce((length, p, i) => length + distance(route[i], p), 0) * 24));
+export const walkDuration = (route: Point[]) => Math.min(1320, Math.max(160, route.slice(1).reduce((length, p, i) => length + distance(route[i], p), 0) * 17));

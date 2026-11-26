@@ -74,7 +74,7 @@ test('pause and speed changes preserve the walking pose, leg phase and actor rou
   const labelBefore=await label.boundingBox();
   const before=await read();await page.screenshot({path:info.outputPath('paused-before-speed.png')});
   const journalBefore=await page.evaluate(key=>localStorage.getItem(key),GUIDE_SAVE_KEY);
-  await controls.getByRole('button',{name:'Playback speed',exact:true}).click();
+  await controls.getByRole('button',{name:/^Playback speed/}).click();
   await expect(controls.getByRole('button',{name:'Play',exact:true})).toBeVisible();
   const immediate=await read(),poseImmediate=await readPose();await page.waitForTimeout(450);const later=await read(),poseLater=await readPose();
   await page.screenshot({path:info.outputPath('paused-after-speed.png')});

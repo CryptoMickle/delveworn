@@ -6,6 +6,7 @@ import { effect, proposal } from "./fixtures/journey";
 import { recentConversation } from "../app/living-dungeon/journey/conversation";
 import { compactSave } from "../app/living-dungeon/journey/save-archive";
 import { prepareSave, MAX_JOURNAL_EVENTS, JOURNAL_FULL } from "../app/living-dungeon/journey/save-commit";
+import { readJourney } from "../app/living-dungeon/journey/journal-memory";
 import { handleJourney, journeyAiInternals } from "../app/living-dungeon/journey/ai.server";
 import { transcribe } from "../app/living-dungeon/journey/transcription.server";
 
@@ -41,6 +42,30 @@ test("an intervening attempt is not represented as a successful outcome or more 
   const save = newLivingSave(); save.entries.push({ proposal: advice, roll: 0 }, { proposal: proposal([effect({ kind: "tag", target: "gary", tag: "friendly", enabled: true })], { risk: "uncertain" }), roll: 99 });
   assert.equal(recentConversation(save)[1].kind, "attempt"); assert.equal(recentConversation(save)[1].reply, "");
   assert.ok(!restoreSave(save)!.things.find(t => t.id === "gary")!.tags.includes("friendly"));
+});
+
+test("recent conversation still fills from archived actions and retains chronological order", () => {
+  const save = newLivingSave();
+  for (let step = 0; step < 9; step++) {
+    save.entries.push({ proposal: { ...advice, understanding: `Advice ${step}` }, roll: 0 });
+    for (let walk = 0; walk < 8; walk++) save.entries.push({ walk: { left: 20, top: 82 } });
+  }
+  const compacted = compactSave(save);
+  assert.ok(compacted.archive);
+  assert.deepEqual(recentConversation(compacted).map(entry => entry.understoodIntent), [3, 4, 5, 6, 7, 8].map(step => `Advice ${step}`));
+});
+
+test("validating a commit can return its journal view from one replay", () => {
+  const save = newLivingSave();
+  save.entries.push({ proposal: advice, roll: 0 });
+  let replayCount = 0;
+  const prepared = prepareSave(save, candidate => {
+    replayCount++;
+    return readJourney(candidate);
+  });
+  assert.equal(replayCount, 1);
+  assert.ok(prepared.ok);
+  assert.deepEqual(prepared.replay, readJourney(JSON.parse(prepared.raw)));
 });
 
 test("save commit accepts the exact journal boundary and rejects overflow without mutating it", () => {
