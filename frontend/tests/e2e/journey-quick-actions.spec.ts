@@ -15,8 +15,18 @@ async function committedTurns(page: Page): Promise<number> {
 
 const room = (page: Page) => page.getByRole("region", { name: "The room as it is now" });
 const move = (page: Page, id: string) => page.locator(`button[data-quick-action="${id}"]`);
+const conversation = (page: Page, who?: string) => page.getByRole("dialog", { name: who ? `Conversation with ${who}` : /^Conversation with / });
+
+async function closeConversation(page: Page) {
+  const dialog = conversation(page);
+  if (await dialog.isVisible()) {
+    await dialog.getByRole("button", { name: "Back to room", exact: true }).click();
+    await expect(dialog).toBeHidden();
+  }
+}
 
 async function inspect(page: Page, id: string) {
+  await closeConversation(page);
   await closePanel(page);
   const target = id === "stores-door"
     ? room(page).getByRole("button", { name: "Examine loading ramp", exact: true })
@@ -33,6 +43,7 @@ async function chooseMove(page: Page, id: string) {
   await expect(button).toBeEnabled();
   await button.click();
   await expect.poll(() => committedTurns(page)).toBe(turns + 1);
+  await closeConversation(page);
   const done = page.getByLabel("Room playback").getByRole("button", { name: "Done", exact: true });
   if (await done.isVisible()) await done.click();
   await expect(page.locator("[data-quick-action]:visible")).toHaveCount(0);
@@ -69,18 +80,14 @@ test("Living Dungeon lets players discover local actions by inspecting people an
   await expect(page.locator("[data-quick-action]:visible")).toHaveCount(0);
 
   await inspect(page, "milo");
-  await expect(page.getByRole("heading", { name: "Milo Wrongturn", level: 3 })).toBeVisible();
+  await expect(conversation(page, "Milo Wrongturn")).toBeVisible();
   await expect(move(page, "gary-release")).toBeHidden();
   await expect.poll(() => committedTurns(page)).toBe(0);
 
   await inspect(page, "gary");
-  await expect(page.getByRole("heading", { name: "Gary", level: 3, exact: true })).toBeVisible();
+  await expect(conversation(page, "Gary")).toBeVisible();
   await expect(page.getByText(/Promise to return it before you leave/)).toBeVisible();
-  await closePanel(page);
-  if (await move(page, "gary-release").isVisible()) {
-    // Desktop inspections stay in the page until the player selects another thing.
-    await inspect(page, "milo");
-  }
+  await closeConversation(page);
   await expect(move(page, "gary-release")).toBeHidden();
 
   await inspect(page, "gary");
@@ -130,6 +137,49 @@ test("Living Dungeon lets players discover local actions by inspecting people an
   await expect(page.locator("[data-quick-action]:visible")).toHaveCount(0);
   expect(await savedJourney(page)).toEqual(final);
   expect(await page.evaluate(key => localStorage.getItem(key), HEART_SAVE_KEY)).toBe(olderSave);
+  expect(networkActions).toEqual([]);
+});
+
+test("selecting Gary opens a close portrait conversation and keeps his reply in view", async ({ page, hasTouch }) => {
+  const networkActions: string[] = [];
+  await page.route("**/api/living-dungeon/**", route => {
+    networkActions.push(new URL(route.request().url()).pathname);
+    return route.abort();
+  });
+  await page.goto("/living-dungeon");
+  await expect(room(page)).toBeVisible();
+  const before = await savedJourney(page);
+  const gary = room(page).locator('[data-scene-target="gary"]');
+  const dialog = conversation(page, "Gary");
+  await expect(dialog).toBeHidden();
+
+  if (hasTouch) await gary.tap();
+  else await gary.press("Enter");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("img", { name: "Portrait of Gary", exact: true })).toBeVisible();
+  await expect.poll(() => dialog.evaluate(element => element.contains(document.activeElement))).toBe(true);
+  expect(await savedJourney(page)).toEqual(before);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(gary).toBeFocused();
+
+  await gary.press("Enter");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Back to room", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await expect(gary).toBeFocused();
+  expect(await savedJourney(page)).toEqual(before);
+  await expect(page.locator("[data-quick-action]:visible")).toHaveCount(0);
+
+  await gary.press("Enter");
+  await expect(dialog).toBeVisible();
+  await dialog.locator('button[data-quick-action="gary-release"]').click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("status")).toContainText(/keeps the key|you can keep the key/i);
+  await expect.poll(() => committedTurns(page)).toBe(1);
+  await closeConversation(page);
+  await expect(gary).toBeFocused();
   expect(networkActions).toEqual([]);
 });
 
