@@ -19,7 +19,7 @@ test("a fresh Living Dungeon can reach the surface with local actions and resume
   await page.addInitScript(({ key, olderSave }) => {
     if (localStorage.getItem(key) === null) localStorage.setItem(key, olderSave);
     const random = crypto.getRandomValues.bind(crypto);
-    crypto.getRandomValues = array => {
+    crypto.getRandomValues = <T extends ArrayBufferView | null>(array: T): T => {
       if (array instanceof Uint32Array) {
         array.fill(0);
         return array;
