@@ -92,6 +92,7 @@ import { commitSurfaceReturn } from "./return-journey";
 
 type Reviewed = { proposal: Proposal; snapshot: string };
 type FailedIdea = { text: string; context: ConversationContext; snapshot: string; message: string; retryAt: number; continuation: boolean };
+const discoveryAnimals = new Set(["safari-crocodile", "safari-wildebeest"]);
 const exampleWords = ["Fight Gary with my sword.", "Disarm Gary so his attacks are less dangerous.", "Soak the cloak with water, then use it to smother the torch. Leave Gary alone for now.", "Wrap the bell in the cloak so I can carry it quietly.", "Ask Gary why he is guarding Milo, and listen to his answer.", "Ask Gary to lend me his key. I promise to return it before we leave.", "Build a screen from the planks and cloak, so I can use it to hide what I do next."];
 const placeName = (place: string) => ({ player: "Your satchel", gary: "Gary carries", kevin: "Kevin carries", witness: "Miss Morgue carries", echo: "The Chairman Below carries", thud:"Thud carries", overseer:"Overseer carries", milo: "Milo carries", entry: "Entrance", table: "Worktable", gate: "Exit gate" }[place] ?? place);
 export default function JourneyClient({ learning = false, sidePractice = false, expanded = false, deeper = false, heart: heartMode = false, opening: openingMode = false, campaign = false }: { learning?: boolean; sidePractice?: boolean; expanded?: boolean; deeper?: boolean; heart?: boolean; opening?: boolean; campaign?: boolean }) {
@@ -242,7 +243,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     requestAnimationFrame(() => document.getElementById("journey-words")?.focus());
   }
   function canOpenPortrait(id: string) {
-    return campaign && id !== "player" && world && !world.won && !journeyLost(world) &&
+    return campaign && id !== "player" && !discoveryAnimals.has(id) && world && !world.won && !journeyLost(world) &&
       visibleThings.some(thing => thing.id === id && thing.kind === "person") &&
       !opponents(world).length && !subdued(world, id);
   }
@@ -722,7 +723,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
   const earlierSaveNotice = campaign && world.turn === 0 && savedGames && !savedGames.campaign && hasEarlierSavedGames(savedGames) ? "Your earlier progress is safe. Find it in Saved games in Help." : "";
   const room = roomDefinition(world.room);
   const campaignGoal = campaignRoomGoal(world);
-  const discoveryAnimal = inspected && ["safari-crocodile", "safari-wildebeest"].includes(inspected.id);
+  const discoveryAnimal = inspected && discoveryAnimals.has(inspected.id);
   const discoveryPlace = Boolean(world.discovery && world.room >= 12 && world.room <= 15);
   const readProposal = inspected ? discoveryReadProposal(world, inspected.id) ?? campaignReadProposal(world, inspected.id) : null;
   const story = campaignRoomStory(world) ?? openingRoomStory(world) ?? chapterRoomStory(world) ?? (deeperJourney(world) && world.room===3 ? DEEP_ECHO_STORY : room.story);
