@@ -1,6 +1,7 @@
 import type { Resolution, World } from './engine';
 import type { JourneyMemory } from './journal-memory';
 import { characterCapabilities, looseMaterial } from './world-rules';
+import { suggestMiloHold } from './milo-help';
 import { miloIsPresent } from './milo-wait';
 import { worksPowered } from './deep-rules';
 import { journeyLost, opponents } from './combat';
@@ -68,6 +69,12 @@ export function openingHelp(world: World): { observations: string[]; possibiliti
   }
   if (availableMilo(world) && characterCapabilities(world, 'milo').canMove && !opponents(world).length) possibilities.push('Milo can fetch an available loose item or help hold a gate with a suitable support. Inspect an item to see which help is possible; you can ask him to stop.');
   return { observations, possibilities };
+}
+
+export function miloGateOffer(world: World): string {
+  if (!world.campaign || world.room !== 0 || world.won || journeyLost(world) || !availableMilo(world)) return '';
+  const support = world.things.find(item => item.id === 'planks' && suggestMiloHold(world, item));
+  return support ? ' Give me those planks and I can hold the gate for you.' : '';
 }
 
 /** Only committed changes trigger a remark; a claim in dialogue is not evidence. */

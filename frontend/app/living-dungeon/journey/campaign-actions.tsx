@@ -1,46 +1,65 @@
-import { useEffect, useId, useRef } from "react";
-import type { QuickAction } from "./quick-actions";
+import { useId, useMemo, type ReactNode } from "react";
+import { actionsForThing, type QuickAction } from "./quick-actions";
+import type { World } from "./engine";
 import styles from "./campaign-actions.module.css";
 
-export function CampaignActions({
-  goal, actions, onAction, disabled, onWrite, onStop, pending, receipt, onEnding,
+export function CampaignStatus({
+  goal, onWrite, onStop, pending, receipt, onEnding, combat, reaction,
 }: {
   goal: string;
-  actions: QuickAction[];
-  onAction: (action: QuickAction) => boolean;
-  disabled: boolean;
   onWrite: () => void;
   onStop: () => void;
   pending: boolean;
   receipt?: string;
+  reaction?: string;
   onEnding?: () => void;
+  combat?: ReactNode;
 }) {
   const titleId = useId();
-  const primary = useRef<HTMLButtonElement>(null);
-  const focusNext = useRef(false);
-  useEffect(() => {
-    if (!focusNext.current) return;
-    focusNext.current = false;
-    primary.current?.focus();
-  }, [actions, onEnding]);
   return (
-    <section data-campaign-actions className={styles.moves} aria-labelledby={titleId}>
-      <h2 id={titleId}>{onEnding ? "The journey ends here" : "Your next move"}</h2>
+    <section className={styles.status} data-campaign-status aria-labelledby={titleId}>
+      <h2 id={titleId}>{onEnding ? "Your ending" : "In this room"}</h2>
       <p>{goal}</p>
-      {onEnding ? <button type="button" className={styles.lead} ref={primary} onClick={onEnding}>Read your ending</button>
-        : <div className={styles.choices}>
-          {actions.map((action, index) => (
-            <button key={action.id} type="button" ref={index === 0 ? primary : undefined} data-quick-action={action.id} className={index === 0 ? styles.lead : styles.choice} disabled={disabled} onClick={event => { focusNext.current = onAction(action) && event.detail === 0; }}>
-              <span>{action.label}</span>
-              {action.chance < 100 && <small>{action.chance}% success</small>}
-            </button>
-          ))}
-        </div>}
-      {receipt && <p className={styles.receipt} role="status">{receipt}</p>}
-      {!onEnding && <div className={styles.secondary}>
-        <button type="button" ref={!actions.length ? primary : undefined} onClick={onWrite}>{pending ? "View pending idea" : "Try your own idea"}</button>
-        {pending && <button type="button" onClick={onStop}>Stop waiting</button>}
+      {combat}
+      {(receipt || reaction) && <div className={styles.receipt} role="status">
+        {receipt && <p>{receipt}</p>}
+        {reaction && <p className={styles.reaction}>{reaction}</p>}
       </div>}
+      {onEnding && <button type="button" onClick={onEnding}>Read your ending</button>}
+      {pending && <div className={styles.pending}>
+        <button type="button" onClick={onWrite}>View pending idea</button>
+        <button type="button" onClick={onStop}>Stop waiting</button>
+      </div>}
+    </section>
+  );
+}
+
+export function InspectedActions({ world, thingId, onAction, disabled, title = "Interact", children }: {
+  world: World;
+  thingId: string;
+  title?: string;
+  children?: ReactNode;
+  onAction: (action: QuickAction) => void;
+  disabled: boolean;
+}) {
+  const titleId = useId();
+  const combat = title === "Combat moves";
+  const actions = useMemo(() => actionsForThing(world, thingId), [world, thingId]);
+  if (!actions.length) return null;
+
+  return (
+    <section className={styles.inspectedActions} data-combat-moves={combat || undefined} aria-labelledby={titleId}>
+      <h4 id={titleId}>{title}</h4>
+      {children}
+      <div className={styles.choices}>
+        {actions.map(action => (
+          <button key={action.id} type="button" data-quick-action={action.id} disabled={disabled} onClick={() => onAction(action)}>
+            <span>{action.label}</span>
+            {action.consequence && <small>{action.consequence}</small>}
+            {action.chance < 100 && <small className={styles.risk}>{action.chance}% chance of success</small>}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

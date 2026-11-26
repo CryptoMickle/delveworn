@@ -9,7 +9,7 @@ import { liftReady, worksCrossing, worksPassable, worksPowered } from './deep-ru
 import { escapeRoutesOpen, forgeReady, foundryCooled, heartStopped, sealAuthority } from './heart-rules';
 import { roomDefinition } from './rooms';
 import { miloIsPresent } from './milo-wait';
-import { openingPendingWarning, openingSavedGoal } from './opening-story';
+import { miloGateOffer, openingPendingWarning, openingSavedGoal } from './opening-story';
 import { loadingRampState } from './repair-description';
 import { itemOwner } from './item-agreements';
 import { hasLockedChain } from './restraint-description';
@@ -102,35 +102,24 @@ export function campaignRoomGoal(w: World): string | null {
   if (!playing(w)) return null;
   const own = openingSavedGoal(w);
   if (own) return own;
-  if (opponents(w).length) return 'Guard, strike or break away before moving on.';
+  if (opponents(w).length) return 'You are in a fight.';
   const captive = local(w, 'milo');
   const watchGoal = captive?.tags.includes('bound')
-    ? local(w, 'key')?.place === 'gary' ? 'Free Milo from the chain. Gary carries the Iron key.' : 'Free Milo from the chain with the Iron key or a suitable tool.'
-    : local(w, 'door')?.tags.includes('open') ? 'The gate is open. Head to Kevin’s stores when ready.' : 'Open the gate to continue to Kevin’s stores.';
+    ? 'Free Milo and find a way out of the Watch Room.'
+    : 'Milo is free. Find a way out of the Watch Room.';
   const goals: Record<number, string> = {
     0: watchGoal,
-    1: loadingRampState(w) === 'broken'
-      ? 'Cross the collapsed ramp to reach the Archive. Repair it with boards and a tool, or secure a line.'
-      : 'The ramp is passable. Head to the Listening Archive or explore the stores.',
-    2: local(w, 'archive-door')?.tags.includes('open')
-      ? 'The gate is open. Leave for Echo’s Threshold or examine the record.'
-      : 'Get past Miss Morgue. Close the conduit if you want to stop pending reports from reaching Echo.',
-    3: local(w, 'echo-door')?.tags.includes('open')
-      ? 'The gate is open. Take the surface exit or explore the lower floors.'
-      : 'Get Echo to open the gate or find your own way through.',
-    5: 'Gather a spare if you need one. The inside latch leads back to Kevin.',
-    6: worksCrossing(w) || worksPassable(w)
-      ? 'Find a lasting crossing, then head to the Old Lift. Repair the pump if you want water power.'
-      : 'Turn the sluice or secure a safety line to get past the floodwater.',
-    7: w.thudHome ? 'Thud has reached the surface. Use the onward passage to reach the Old Lift.'
-      : local(w, 'thud')?.tags.includes('bound') ? 'Free Thud with a tool, or keep moving toward the Old Lift.'
-      : 'Ask Thud about his harness or head to the Old Lift.',
-    8: liftReady(w) ? 'The lift is a working way home. Ride to the surface or descend farther.'
-      : 'Power the lift from the Works or fix its hand winch.',
-    9: forgeReady(w) ? 'The forge works. Shape a tool for the Heart or take the onward passage.'
-      : 'Cool and repair the forge to make a tool, or continue without one.',
-    10: 'Ask the Overseer about the control seal, or take the onward passage to the Heart.',
-    11: 'Use the Heart’s controls if you can, or take the open route to the surface.',
+    1: loadingRampState(w) === 'broken' ? 'Find a way across the collapsed ramp.' : 'The ramp is passable.',
+    2: 'Get through the archive. Decide what follows you to Echo.',
+    3: 'Find a way through Echo’s gate.',
+    5: 'Explore the supply alcove.',
+    6: 'Reach the Old Lift from the flooded works.',
+    7: 'Find a way onward from the pens.',
+    8: liftReady(w) ? 'The lift is a working way home. The lower floors are also in reach.'
+      : 'Find a way to get the lift working.',
+    9: 'Find a way through the Foundry.',
+    10: 'Cross the Office to reach the Heart.',
+    11: 'Decide what becomes of the Heart before you leave.',
   };
   return goals[w.room] ?? null;
 }
@@ -167,16 +156,18 @@ export function campaignEventText(id: string, before: World, after: World, propo
   switch (id) {
     case 'milo-freed': {
       const captive = thing(before, 'milo');
-      if (!captive?.tags.includes('bound') || thing(after, 'milo')?.tags.includes('bound')) return null;
+      if (!miloHere(after) || !captive?.tags.includes('bound') || thing(after, 'milo')?.tags.includes('bound')) return null;
       if (!hasLockedChain(before, captive)) return speak('milo', 'My wrists are free. I would like to keep them that way.');
       const release = proposal?.effects.find(e => e.target === 'milo' && (isNpcUnshackle(e) || e.kind === 'unshackle' || e.kind === 'tag' && e.tag === 'bound' && !e.enabled));
       const tool = release && (isNpcUnshackle(release) || release.kind === 'unshackle') ? release.materials[0] : undefined;
-      const text = tool === 'key' ? 'A lock. A key. I was making that much more complicated.'
+      const text = release && isNpcUnshackle(release) ? 'Gary, you can keep the key. I have had quite enough of that lock.'
+        : tool === 'key' && after.agreements.some(a => a.condition === 'return-key' && a.status === 'active') ? 'One open lock. One key we promised to give back.'
+        : tool === 'key' ? 'A lock. A key. I was making that much more complicated.'
         : tool === 'equipped-sword' ? 'I thought swords were for making prisoners. That is a much better use.'
         : tool === 'planks' ? 'Wood against iron. I am glad you did not ask my opinion first.'
         : tool ? 'I like that tool much better from this side of the chain.'
         : 'I had a plan for the chain. Yours worked first.';
-      return speak('milo', text);
+      return speak('milo', text + miloGateOffer(after));
     }
     case 'milo-promise': return after.room === 1 && miloHere(after) && !thing(after, 'milo')?.tags.includes('bound') && !opponents(after).length ? speak('milo', 'I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home.') : null;
     case 'kevin-repaired': return thing(before, 'stores-door')?.tags.includes('broken') && !thing(after, 'stores-door')?.tags.includes('broken') ? speak('kevin', 'A loading ramp again. I can use my stores now.') ?? { text: 'The loading ramp works again. The part you fitted stays with it.' } : null;

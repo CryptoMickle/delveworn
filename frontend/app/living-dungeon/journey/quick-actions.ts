@@ -1,15 +1,12 @@
-import { campaignReadProposal, CAMPAIGN_PLAN, CAMPAIGN_RECORD } from "./campaign-rules";
 import { combatProposal, journeyLost, opponents, vitality } from "./combat";
 import { liftReady, worksCrossing, worksPassable } from "./deep-rules";
-import { discoveryReadProposal } from "./discovery-rules";
-import { checkProposal, departureProposal, here, type Effect, type Proposal, type Thing, type World } from "./engine";
+import { checkProposal, here, type Effect, type Proposal, type Thing, type World } from "./engine";
 import { escapeRoutesOpen, foundryCooled, forgeReady, heatGuard, sealAuthority } from "./heart-rules";
-import { itemOwner } from "./item-agreements";
+import { itemOwner, kevinThankYouOffer } from "./item-agreements";
 import { garyReleaseAvailable } from "./npc-unshackle";
 import { repairSupplies, loadingRampState } from "./repair-description";
 import { hasIronClasp, hasLockedChain } from "./restraint-description";
 import { roomDefinition } from "./rooms";
-import { destinationName, roomConnections } from "./side-trip";
 import { equippedSwordAvailable } from "./unshackle";
 import { characterCapabilities, looseMaterial } from "./world-rules";
 
@@ -18,7 +15,7 @@ export type QuickAction = {
   label: string;
   chance: number;
   proposal: Proposal;
-  memoryOnly?: true;
+  consequence?: string;
 };
 
 const effect = (kind: Effect["kind"], target: string, fields: Partial<Effect> = {}): Effect => ({
@@ -47,228 +44,237 @@ export function garyQuickProposal(world: World, action: "release" | "open"): Pro
   return propose("Ask Gary to open the gate", effect("operate", gate.id, { name: "gary", tag: "open", enabled: true }), risk);
 }
 
-const PRIMARY_ROUTES: Record<number, number[]> = {
-  0: [1], 1: [2, 5], 2: [3], 3: [4, 6, 7], 5: [1], 6: [8, 4], 7: [8, 4],
-  8: [4, 9, 10], 9: [11, 4], 10: [11, 4], 11: [4],
-  12: [0], 13: [0], 14: [15, 0], 15: [14],
-};
+function carried(item: Thing) {
+  return item.room === "party" && item.place === "player";
+}
 
-/** Suggestions come from the current room and ordinary engine rules. Resolving
- * one still requires an explicit choice and uses the same roll/save as text. */
-export function quickActions(world: World): QuickAction[] {
+/** Ordinary actions attached to a person or object the player chose to inspect. */
+export function actionsForThing(world: World, thingId: string): QuickAction[] {
   if (!world.campaign || world.won || journeyLost(world)) return [];
-
-  const actions: QuickAction[] = [];
-  function add(id: string, label: string, proposal: Proposal, memoryOnly?: true) {
-    const checked = checkProposal(world, proposal);
-    if (!checked.ok) return false;
-    actions.push({ id, label, chance: checked.chance, proposal, ...(memoryOnly ? { memoryOnly } : {}) });
-    return true;
-  }
-
-  function offer(id: string, label: string, action: Effect, risk: Proposal["risk"] = "safe") {
-    return add(id, label, propose(label, action, risk));
-  }
-
-  const enemy = opponents(world)[0];
-  if (enemy) {
-    if (equippedSwordAvailable(world)) {
-      add("strike", `Strike ${enemy.name}`, combatProposal("strike", enemy.id));
-      add("guard", "Guard with your sword", combatProposal("defend"));
-    }
-    add("retreat", "Break off the fight", combatProposal("retreat"));
-    return actions;
-  }
 
   const local = here(world);
   const first = (id: string) => local.find(thing => thing.id === id);
-  function take(item: Thing | undefined) {
-    if (!item || item.room === "party") return false;
-    return offer(`take-${item.id}`, `Take ${item.name}`, effect("move", item.id, { place: "player" }));
+  const selected = first(thingId);
+  if (!selected) return [];
+
+  const actions: QuickAction[] = [];
+  function add(id: string, label: string, proposal: Proposal, consequence?: string) {
+    const checked = checkProposal(world, proposal);
+    if (!checked.ok) return false;
+    actions.push({
+      id, label, chance: checked.chance, proposal,
+      ...(consequence ? { consequence } : {}),
+    });
+    return true;
+  }
+  function offer(id: string, label: string, action: Effect, consequence?: string, risk: Proposal["risk"] = "safe") {
+    return add(id, label, propose(label, action, risk), consequence);
   }
 
-  function read(id: string, label: string) {
-    const proposal = campaignReadProposal(world, id) ?? discoveryReadProposal(world, id);
-    if (proposal) add(`read-${id}`, label, proposal, true);
+  const enemies = opponents(world);
+  if (enemies.length) {
+    const enemy = enemies.find(opponent => opponent.id === thingId);
+    if (!enemy) return actions;
+    if (equippedSwordAvailable(world)) {
+      add("strike", `Strike ${enemy.name}`, combatProposal("strike", enemy.id), "Deal 5 damage on a hit. Your opponent can strike back.");
+      add("guard", "Guard with your sword", combatProposal("defend"), "Reduce incoming blows by 4 this turn. Your next attack or disarm gains 20 percentage points.");
+      add("disarm", `Disarm ${enemy.name}`, combatProposal("disarm", enemy.id), "On success, their blows drop to 1 damage. They can still guard the gate.");
+    }
+    add("retreat", "Break off the fight", combatProposal("retreat"), "On success, break away to the room entrance. Injuries remain.");
+    return actions;
   }
 
   function gate(actor: string, label: string) {
-    if (!first(actor) || !characterCapabilities(world, actor).canSpeak) return;
+    if (!characterCapabilities(world, actor).canSpeak) return;
     const door = first(roomDefinition(world.room).door);
     if (!door || door.tags.some(tag => tag === "open" || tag === "broken" || tag === "burning")) return;
     const operation = effect("operate", door.id, { name: actor, tag: "open", enabled: true });
-    if (!offer(`open-${door.id}`, label, operation)) offer(`open-${door.id}`, label, operation, "uncertain");
+    if (!offer(`open-${door.id}`, label, operation)) {
+      offer(`open-${door.id}`, label, operation, "A refusal spends a turn and can raise suspicion.", "uncertain");
+    }
   }
 
-  function repair(id: string, subject: string, preferredPart: string) {
-    if (!first(id)?.tags.includes("broken")) return false;
-    const { parts, tools } = repairSupplies(world, id);
-    // Prioritize the part placed for this machine. An alternate still names
-    // the actual material consumed, and the ordinary repair keeps the tool.
-    const choices = [...parts].sort((a, b) => Number(b.id === preferredPart) - Number(a.id === preferredPart));
-    const orderedTools = [...tools].sort((a, b) => Number(b.room === "party") - Number(a.room === "party"));
-    for (const part of choices.slice(0, 4)) {
+  function repair(subject: string) {
+    if (!selected?.tags.includes("broken")) return;
+    const { parts, tools } = repairSupplies(world, thingId);
+    const carriedTools = tools.filter(carried);
+    for (const part of parts.filter(carried).slice(0, 4)) {
       const label = `Repair ${subject} with ${part.name}`;
-      if (id === "lift-winch" && part.tags.includes("flexible") &&
-          offer(`repair-${id}`, label, effect("fit-repair", id, { materials: [part.id] }))) return true;
-      for (const tool of orderedTools.slice(0, 3)) {
-        if (part.id === tool.id) continue;
-        if (offer(`repair-${id}`, `${label} and ${tool.name}`, effect("fit-repair", id, { materials: [part.id, tool.id] }))) return true;
+      const consequence = "The fitted part stays here.";
+      if (thingId === "lift-winch" && part.tags.includes("flexible")) {
+        offer(`repair-${thingId}-${part.id}`, label, effect("fit-repair", thingId, { materials: [part.id] }), consequence);
+        continue;
+      }
+      const tool = carriedTools.find(item => item.id !== part.id);
+      if (tool) {
+        offer(`repair-${thingId}-${part.id}`, `${label} and ${tool.name}`, effect("fit-repair", thingId, { materials: [part.id, tool.id] }), consequence + " You keep your tool.");
       }
     }
-    return false;
   }
 
-  let delayRoutes = false;
-  switch (world.room) {
-    case 0: {
+  // Take reachable items when they are loose and free to carry. Owned stock
+  // belongs in the owner's conversation, even when visible on the table.
+  if (selected.kind === "object" && selected.room === world.room && ["entry", "table", "gate"].includes(selected.place) &&
+      selected.tags.includes("portable") && looseMaterial(world, selected)) {
+    const owner = itemOwner(world, selected.id);
+    if (!owner || owner === "player" || selected.id === "stores-boards" && world.opening?.kevin.resolution !== "acted") {
+      const label = owner === "kevin" ? "Take the spare boards Kevin offered" : `Take ${selected.name}`;
+      offer(`take-${selected.id}`, label, effect("move", selected.id, { place: "player" }), "This goes in your satchel.");
+    }
+  }
+
+  switch (thingId) {
+    case "gary": {
       const milo = first("milo");
       const key = first("key");
-      if (milo?.tags.includes("bound")) {
-        delayRoutes = true;
-        if (garyReleaseAvailable(world)) {
-          const release = garyQuickProposal(world, "release");
-          if (release) add("gary-release", release.understanding, release);
-          if (!world.agreements.some(agreement => agreement.condition === "return-key" && agreement.status === "active")) {
-            const label = "Borrow Gary’s key and promise to return it";
-            add("borrow-key", label, {
-              ...propose(label, effect("move", "key", { place: "player" }), "uncertain"),
-              garyDecision: "accepts-deal", agreements: ["return-key"],
-            });
-          }
+      const heldPromise = world.agreements.some(agreement => agreement.condition === "return-key" && agreement.status === "active");
+      if (milo?.tags.includes("bound") && garyReleaseAvailable(world)) {
+        const release = garyQuickProposal(world, "release");
+        if (release) add("gary-release", release.understanding, release,
+          release.risk === "safe" ? "Gary already gave his word. He keeps the key." : "Gary keeps the key. A refusal spends a turn and can raise suspicion.");
+        if (!heldPromise) {
+          const label = "Borrow Gary’s key";
+          add("borrow-key", label, {
+            ...propose(label, effect("move", "key", { place: "player" }), "uncertain"),
+            garyDecision: "accepts-deal", agreements: ["return-key"],
+          }, "Promise to return it before you leave. Breaking your word costs Gary’s help.");
         }
-        if (key && ["player", "milo"].includes(key.place) && hasLockedChain(world, milo)) {
-          offer("unlock-milo", "Unlock Milo’s chain with the Iron key", effect("unshackle", "milo", { materials: ["key"] }));
-        }
-        if (hasLockedChain(world, milo) && equippedSwordAvailable(world)) {
-          offer("force-chain", "Pry open Milo’s chain with your sword", effect("unshackle", "milo", { materials: ["equipped-sword"] }), "bold");
-        }
-      } else {
-        if (key?.place === "player" && world.agreements.some(agreement => agreement.condition === "return-key" && agreement.status === "active")) {
-          offer("return-key", "Return Gary’s key", effect("move", "key", { place: "gary" }));
-        }
-        const opening = garyQuickProposal(world, "open");
-        if (opening) add("open-door", opening.understanding, opening);
+      }
+      if (key && carried(key) && heldPromise) {
+        offer("return-key", "Return Gary’s key", effect("move", "key", { place: "gary" }), "Keep your promise and give the key back.");
+      }
+      const opening = garyQuickProposal(world, "open");
+      if (opening) add("open-door", opening.understanding, opening,
+        milo?.tags.includes("bound") ? "Opening the gate does not release Milo." : undefined);
+      break;
+    }
+    case "milo": {
+      const key = first("key");
+      if (hasLockedChain(world, selected) && key?.room === "party") {
+        offer("unlock-milo", "Unlock Milo’s chain with the Iron key", effect("unshackle", "milo", { materials: ["key"] }));
+      }
+      if (hasLockedChain(world, selected) && equippedSwordAvailable(world)) {
+        offer("force-chain", "Pry open Milo’s chain with your sword", effect("unshackle", "milo", { materials: ["equipped-sword"] }),
+          "Force can fail and raise Gary’s suspicion.", "bold");
       }
       break;
     }
-    case 1: {
-      if (loadingRampState(world) === "broken") {
-        if (!repair("stores-door", "ramp", "stores-boards")) {
-          const hammer = first("hammer");
-          if (hammer?.place === "kevin" && !take(hammer)) {
-            offer("ask-for-hammer", "Ask Kevin to lend his spare hammer", effect("agreement", "kevin", { name: "handover", materials: [hammer.id] }), "uncertain");
-          }
-          const boards = first("stores-boards");
-          if (boards && itemOwner(world, boards.id) === "kevin" && boards.place !== "player" && world.opening?.kevin.resolution === "acted") {
-            offer("ask-for-boards", "Ask Kevin for the ramp boards", effect("agreement", "kevin", { name: "handover", materials: [boards.id] }), "uncertain");
-          }
+    case "kevin": {
+      const hammer = first("hammer");
+      const owesHammer = world.living?.debts.some(debt => debt.person === "kevin" &&
+        debt.condition === "return-item" && debt.item === "hammer" && debt.status === "active");
+      if (hammer?.place === "kevin" && itemOwner(world, hammer.id) === "kevin" && !kevinThankYouOffer(world)) {
+        const transfer = effect("move", "hammer", { place: "player" });
+        const borrowLabel = "Borrow Kevin’s hammer";
+        const promise = effect("promise", "kevin", { name: "return-item", materials: ["hammer"] });
+        const borrow = { ...propose(borrowLabel, promise, "uncertain"), effects: [promise, transfer] };
+        if (owesHammer || !add("borrow-hammer", borrowLabel, borrow, "Return it intact before you escape. It still belongs to Kevin.")) {
+          const label = "Ask Kevin to hand over his spare hammer";
+          offer("ask-for-hammer", label, effect("agreement", "kevin", { name: "handover", materials: ["hammer"] }),
+            "Kevin can refuse. If he agrees, the hammer still belongs to him.", "uncertain");
         }
-        const rope = first("rope");
-        if (rope?.room === "party" && looseMaterial(world, rope)) {
-          offer("ramp-rope", "Secure your rope and climb past the ramp", effect("climb", "stores-door", { materials: [rope.id] }), "bold");
-        }
+      } else if (hammer && carried(hammer) && owesHammer) {
+        offer("return-hammer", "Return Kevin’s hammer", effect("move", "hammer", { place: "kevin" }), "Keep your promise and give the tool back.");
+      }
+      const boards = first("stores-boards");
+      if (boards && itemOwner(world, boards.id) === "kevin" && !carried(boards) && world.opening?.kevin.resolution === "acted") {
+        offer("ask-for-boards", "Ask Kevin for the ramp boards", effect("agreement", "kevin", { name: "handover", materials: [boards.id] }), "Kevin can refuse while his stock is under guard.", "uncertain");
       }
       const player = vitality(world, "player");
       const milo = vitality(world, "milo");
-      if (player.health < player.max || milo.health < milo.max) offer("rest", "Rest in Kevin’s stores", effect("rest", "kevin"));
+      if (player.health < player.max || milo.health < milo.max) offer("rest", "Rest in Kevin’s stores", effect("rest", "kevin"), "Recover strength and let a turn pass.");
       break;
     }
-    case 2:
-      gate("witness", "Ask Miss Morgue to open the gate");
-      if (first("conduit")?.tags.includes("open")) offer("close-conduit", "Close the report conduit", effect("tag", "conduit", { tag: "open" }));
-      read(CAMPAIGN_RECORD, "Read the old intake record");
+    case "stores-door": {
+      if (loadingRampState(world) === "broken") {
+        repair("the ramp");
+        const rope = first("rope");
+        if (rope && carried(rope) && looseMaterial(world, rope)) {
+          offer("ramp-rope", "Secure your rope and climb past the ramp", effect("climb", "stores-door", { materials: [rope.id] }), "The rope stays fastened here on success.", "bold");
+        }
+      }
       break;
-    case 3:
+    }
+    case "witness":
+      gate("witness", "Ask Miss Morgue to open the gate");
+      break;
+    case "conduit":
+      if (selected.tags.includes("open")) {
+        offer("close-conduit", "Close the report conduit", effect("tag", "conduit", { tag: "open" }), "Stops pending reports. Anything Echo has already heard stays with him.");
+      }
+      break;
+    case "echo":
       gate("echo", "Ask Echo to open the gate");
       break;
-    case 5:
-      take(first("spare-slats"));
-      break;
-    case 6: {
-      const sluice = first("works-sluice");
+    case "works-sluice":
       if (!worksPassable(world) && !worksCrossing(world)) {
-        offer("turn-sluice", "Turn the sluice wheel", effect("tag", "works-sluice", { tag: "open", enabled: true }));
-      } else if (sluice?.tags.includes("open") && !world.attachments.some(part => part.target === sluice.id)) {
+        offer("turn-sluice", "Turn the sluice wheel", effect("tag", "works-sluice", { tag: "open", enabled: true }), "Let water out. The wheel can turn back if it is left unsupported.");
+      } else if (selected.tags.includes("open") && !world.attachments.some(part => part.target === thingId)) {
         const support = first("works-spar");
-        if (support) offer("brace-sluice", "Wedge the sluice with the loose spar", effect("brace", sluice.id, { materials: [support.id] }));
+        if (support && carried(support)) offer("brace-sluice", "Wedge the sluice with your spar", effect("brace", thingId, { materials: [support.id] }), "The spar stays in the wheel.");
       }
-      if (world.attachments.some(part => part.target === "works-sluice")) repair("works-pump", "pump", "works-timber");
+      break;
+    case "works-pump":
+      repair("the pump");
+      break;
+    case "thud": {
+      const bar = first("pens-bar");
+      if (hasIronClasp(world, selected) && bar && carried(bar)) {
+        offer("free-thud", "Pry open Thud’s clasp with the iron bar", effect("unshackle", "thud", { materials: [bar.id] }), "Force can fail and spend a turn.", "bold");
+      } else if (itemOwner(world, "pens-harness") === "thud" && first("pens-harness")?.place === "thud") {
+        offer("ask-for-harness", "Ask Thud to give you his lift harness", effect("agreement", "thud", { name: "gift", materials: ["pens-harness"] }), "The harness is Thud’s to give. He can refuse.", "uncertain");
+      }
+      if (!selected.tags.includes("bound")) gate("thud", "Ask Thud to open the gate");
       break;
     }
-    case 7: {
-      const thud = first("thud"), bar = first("pens-bar");
-      if (thud && hasIronClasp(world, thud)) {
-        if (bar?.room !== "party") take(bar);
-        else offer("free-thud", "Pry open Thud’s clasp with the iron bar", effect("unshackle", "thud", { materials: [bar.id] }), "bold");
-      } else if (thud && itemOwner(world, "pens-harness") === "thud" && first("pens-harness")?.place === "thud") {
-        offer("ask-for-harness", "Ask Thud to give you his lift harness", effect("agreement", "thud", { name: "gift", materials: ["pens-harness"] }), "uncertain");
+    case "lift-winch":
+      if (!liftReady(world)) repair("the winch");
+      break;
+    case "foundry-basin": {
+      const flask = first("foundry-water");
+      if (!foundryCooled(world) && flask && carried(flask) && (flask.water ?? 0) > 0) {
+        offer("cool-forge", "Pour the flask into the cooling basin", effect("pour", "foundry-basin", { materials: [flask.id] }), "Use one measure of water.");
       }
-      if (!thud?.tags.includes("bound")) gate("thud", "Ask Thud to open the gate");
       break;
     }
-    case 8:
-      if (!liftReady(world)) repair("lift-winch", "winch", "lift-salvage");
-      read(CAMPAIGN_PLAN, "Read the lift routing plan");
-      break;
-    case 9: {
-      if (!foundryCooled(world) && (first("foundry-water")?.water ?? 0) > 0) {
-        offer("cool-forge", "Cool the forge with the flask", effect("pour", "foundry-basin", { materials: ["foundry-water"] }));
-      } else if (forgeReady(world)) {
-        const metal = first("foundry-metal"), cloth = first("foundry-cloth");
-        if (metal && looseMaterial(world, metal)) {
-          if (cloth && looseMaterial(world, cloth)) offer("forge-guard", "Forge a heat guard from iron and cloth", effect("forge-guard", "foundry-forge", {
+    case "foundry-forge": {
+      if (!forgeReady(world)) {
+        repair("the forge");
+        break;
+      }
+      const metal = first("foundry-metal");
+      const cloth = first("foundry-cloth");
+      if (metal && carried(metal) && looseMaterial(world, metal)) {
+        if (cloth && carried(cloth) && looseMaterial(world, cloth)) {
+          offer("forge-guard", "Forge a heat guard from iron and cloth", effect("forge-guard", thingId, {
             materials: [metal.id, cloth.id], name: "Heat guard", text: "A padded iron guard for hot machinery.", place: "player", traits: ["metal", "cloth", "portable", "tool"],
-          }));
-          offer("forge-pry", "Forge a heavy pry bar from the iron blank", effect("forge-pry", "foundry-forge", {
-            materials: [metal.id], name: "Heavy pry bar", text: "A shaped iron bar for levering heavy mechanisms.", place: "player", traits: ["metal", "portable", "tool"],
-          }));
+          }), "Uses your iron blank and insulating cloth.");
         }
-      } else repair("foundry-forge", "forge", "foundry-patch");
+        offer("forge-pry", "Forge a heavy pry bar from the iron blank", effect("forge-pry", thingId, {
+          materials: [metal.id], name: "Heavy pry bar", text: "A shaped iron bar for levering heavy mechanisms.", place: "player", traits: ["metal", "portable", "tool"],
+        }), "Uses your iron blank.");
+      }
       break;
     }
-    case 10: {
-      const seal = first("control-seal");
-      if (seal?.place === "overseer") {
-        offer("request-seal", "Ask the Overseer for the control seal", effect("agreement", "overseer", { name: "gift", materials: [seal.id] }), "uncertain");
-      } else if (seal?.room === "party") {
-        offer("fit-seal", "Fit the control seal into the register", effect("brace", "office-register", { materials: [seal.id] }));
+    case "overseer":
+      if (first("control-seal")?.place === "overseer") {
+        offer("request-seal", "Ask the Overseer for the control seal", effect("agreement", thingId, { name: "gift", materials: ["control-seal"] }), "The Overseer can refuse.", "uncertain");
       }
       gate("overseer", "Ask the Overseer to open the gate");
       break;
+    case "office-register": {
+      const seal = first("control-seal");
+      if (seal && carried(seal)) offer("fit-seal", "Fit the control seal into the register", effect("brace", thingId, { materials: [seal.id] }), "The seal stays here and authorises the Heart’s controls.");
+      break;
     }
-    case 11:
-      if (!escapeRoutesOpen(world)) offer("manifold", "Open the emergency passages", effect("tag", "heart-manifold", { tag: "open", enabled: true }));
-      if ((sealAuthority(world) || heatGuard(world)) && first("heart-governor")?.tags.includes("open")) {
-        offer("stop-machinery", "Stop the Heart’s machinery", effect("tag", "heart-governor", { tag: "open" }));
+    case "heart-manifold":
+      if (!escapeRoutesOpen(world)) offer("manifold", "Open the emergency passages", effect("tag", thingId, { tag: "open", enabled: true }));
+      break;
+    case "heart-governor":
+      if ((sealAuthority(world) || heatGuard(world)) && selected.tags.includes("open")) {
+        offer("stop-machinery", "Stop the Heart’s machinery", effect("tag", thingId, { tag: "open" }));
       }
       break;
-    case 14:
-      read("face-inscription", "Read the passage inscription");
-      break;
-  }
-
-  if (delayRoutes) return actions;
-
-  const connections = roomConnections(world);
-  function travel(destination: number) {
-    if (!connections.some(route => route.destination === destination)) return;
-    // Reveal only destinations this save can use. Leave consequences and
-    // risky recovery routes to the full Journey panel.
-    const proposal = departureProposal(world, destination);
-    const checked = checkProposal(world, proposal);
-    if (!checked.ok || checked.changes.some(line => line.startsWith("Promise broken: "))) return;
-    const label = destination !== 4 ? `Go to ${destinationName(destination)}`
-      : world.miloWaiting ? "Leave for the surface alone" : "Leave for the surface";
-    actions.push({ id: `travel-${destination}`, label, chance: checked.chance, proposal });
-  }
-  for (const destination of PRIMARY_ROUTES[world.room] ?? []) {
-    if (actions.length >= 4) break;
-    travel(destination);
-  }
-  if (world.room !== 0 && actions.length === 0) {
-    const back = connections.find(route => route.door === null && world.visited.includes(route.destination));
-    if (back) travel(back.destination);
   }
   return actions;
 }
