@@ -93,11 +93,13 @@ test('Milo’s rescue reaction follows the chosen real tool, even while another 
     assert.equal(reaction.speaker, 'milo');
     assert.match(reaction.text, tool === 'key' ? /lock.*key/i : tool === 'planks' ? /Wood against iron/ : /swords/);
     if (tool === 'key') {
-      assert.match(reaction.text, /promised to give back/);
-      assert.match(reaction.text, /hold the gate/);
+      const liveReply = campaignReaction(before, result, action)!;
+      assert.match(liveReply.text, /promised to give back/);
+      assert.match(liveReply.text, /hold the gate/);
       const withoutPlanks = structuredClone(result.world);
       thing(withoutPlanks, 'planks').tags.push('broken');
-      assert.doesNotMatch(campaignEventText('milo-freed', before, withoutPlanks, action)!.text, /hold the gate/);
+      assert.doesNotMatch(campaignReaction(before, { ...result, world: withoutPlanks }, action)!.text, /hold the gate/);
+      assert.match(reaction.text, /A lock. A key/);
     }
     texts.add(reaction.text);
     save = finish(save, action);

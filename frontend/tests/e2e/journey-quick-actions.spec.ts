@@ -18,7 +18,9 @@ const move = (page: Page, id: string) => page.locator(`button[data-quick-action=
 
 async function inspect(page: Page, id: string) {
   await closePanel(page);
-  const target = room(page).locator(`[data-scene-target="${id}"]`);
+  const target = id === "stores-door"
+    ? room(page).getByRole("button", { name: "Examine loading ramp", exact: true })
+    : room(page).locator(`[data-scene-target="${id}"]`);
   await expect(target).toBeVisible();
   // Activate what the player chose, even when two small objects share the same
   // rendered footprint. Keyboard activation also exercises discoverable controls.
@@ -83,6 +85,7 @@ test("Living Dungeon lets players discover local actions by inspecting people an
 
   await inspect(page, "gary");
   await chooseMove(page, "gary-release");
+  await expect(page.locator("[data-campaign-status]").getByRole("status")).toContainText(/keeps the key|you can keep the key/i);
   await inspect(page, "gary");
   await chooseMove(page, "open-door");
   await openPanel(page, "travel");

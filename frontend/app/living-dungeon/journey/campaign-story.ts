@@ -156,18 +156,16 @@ export function campaignEventText(id: string, before: World, after: World, propo
   switch (id) {
     case 'milo-freed': {
       const captive = thing(before, 'milo');
-      if (!miloHere(after) || !captive?.tags.includes('bound') || thing(after, 'milo')?.tags.includes('bound')) return null;
+      if (!captive?.tags.includes('bound') || thing(after, 'milo')?.tags.includes('bound')) return null;
       if (!hasLockedChain(before, captive)) return speak('milo', 'My wrists are free. I would like to keep them that way.');
       const release = proposal?.effects.find(e => e.target === 'milo' && (isNpcUnshackle(e) || e.kind === 'unshackle' || e.kind === 'tag' && e.tag === 'bound' && !e.enabled));
       const tool = release && (isNpcUnshackle(release) || release.kind === 'unshackle') ? release.materials[0] : undefined;
-      const text = release && isNpcUnshackle(release) ? 'Gary, you can keep the key. I have had quite enough of that lock.'
-        : tool === 'key' && after.agreements.some(a => a.condition === 'return-key' && a.status === 'active') ? 'One open lock. One key we promised to give back.'
-        : tool === 'key' ? 'A lock. A key. I was making that much more complicated.'
+      const text = tool === 'key' ? 'A lock. A key. I was making that much more complicated.'
         : tool === 'equipped-sword' ? 'I thought swords were for making prisoners. That is a much better use.'
         : tool === 'planks' ? 'Wood against iron. I am glad you did not ask my opinion first.'
         : tool ? 'I like that tool much better from this side of the chain.'
         : 'I had a plan for the chain. Yours worked first.';
-      return speak('milo', text + miloGateOffer(after));
+      return speak('milo', text);
     }
     case 'milo-promise': return after.room === 1 && miloHere(after) && !thing(after, 'milo')?.tags.includes('bound') && !opponents(after).length ? speak('milo', 'I told Thud I would find a way out. They caught me checking exits. He was in the Beast Pens when I last saw him. Now I keep thinking about home.') : null;
     case 'kevin-repaired': return thing(before, 'stores-door')?.tags.includes('broken') && !thing(after, 'stores-door')?.tags.includes('broken') ? speak('kevin', 'A loading ramp again. I can use my stores now.') ?? { text: 'The loading ramp works again. The part you fitted stays with it.' } : null;
@@ -203,13 +201,27 @@ export function campaignEventText(id: string, before: World, after: World, propo
 
 const eventPriority: Record<string, number> = { 'surface-reached': 100, 'thud-home': 95, 'milo-home': 95, 'milo-promise': 90, 'thud-record-read': 90, 'thud-clasp-read': 91, 'lift-plan-read': 90, 'report-delivered': 85, 'manifold-opened': 80, 'hammer-gift': 75, 'forged-tool': 70, 'seal-authority': 70 };
 /** Select an already journalled new event; speech claims alone never qualify. */
-export function campaignReaction(before: World, result: Resolution): CampaignReaction | null {
+export function campaignReaction(before: World, result: Resolution, proposal?: Proposal): CampaignReaction | null {
   const after = result.world;
   if (!enabled(before) || !enabled(after) || journeyLost(after)) return null;
   const old = new Set(before.campaign!.events.map(e => e.id));
   const events = after.campaign!.events.filter(e => !old.has(e.id) && (!e.speaker || speakerHere(after, e.speaker)));
   const event = events.sort((a, b) => (eventPriority[b.id] ?? 50) - (eventPriority[a.id] ?? 50) || b.turn - a.turn)[0];
-  return event ? { id: event.id, text: event.text, ...(event.speaker ? { speaker: event.speaker } : {}) } : null;
+  if (!event) return null;
+  let text = event.text;
+  if (event.id === 'milo-freed' && proposal && event.speaker === 'milo') {
+    const release = proposal.effects.find(effect => effect.target === 'milo' && (isNpcUnshackle(effect) || effect.kind === 'unshackle'));
+    if (release && isNpcUnshackle(release)) {
+      text = 'Gary, you can keep the key. I have had quite enough of that lock.';
+    } else if (release?.materials[0] === 'key' && after.agreements.some(agreement => agreement.condition === 'return-key' && agreement.status === 'active')) {
+      text = 'One open lock. One key we promised to give back.';
+    }
+    text += miloGateOffer(after);
+  }
+  if (event.id === 'kevin-repaired' && proposal && loadingRampState(after) === 'rope') {
+    text = 'A rope gets you across. The ramp itself still needs work.';
+  }
+  return { id: event.id, text, ...(event.speaker ? { speaker: event.speaker } : {}) };
 }
 
 export function campaignResume(w: World, memory: JourneyMemory): { place: string; event: string; goal: string | null; warnings: string[]; agreements: string[] } | null {

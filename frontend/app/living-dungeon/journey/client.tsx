@@ -348,16 +348,25 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       const decision=rampDecision(now,action.proposal,outcome,{enabled:rampPrototype,seen:seenRampChoices.current});
       if(decision){seenRampChoices.current.push(decision.id);setRampChoice(decision);try{localStorage.setItem('delveworn-ramp-prototype-seen-v1',JSON.stringify(seenRampChoices.current.slice(-100)));}catch{}}
       if (memoryOnly) { const pause = campaignDecisionPause(now, outcome); if(pause)queue.pause(pause); setMemoryNotice(outcome.changes.join(" ")); return true; }
-      const lines = committedOutcomeLines(now, action.proposal, outcome);
+      const reaction = campaign ? campaignReaction(now, outcome, quick ? action.proposal : undefined) : null;
+      const journalLine = reaction && outcome.world.campaign?.events.find(event => event.id === reaction.id)?.text;
+      const restagedReply = journalLine && reaction && reaction.text !== journalLine ? reaction.text : null;
+      const committedLines = committedOutcomeLines(now, action.proposal, outcome);
+      const lines = restagedReply ? committedLines.filter(line => line !== journalLine) : committedLines;
       const warning = openingWarning(outcome) ?? campaignDecisionPause(now, outcome);
       if(warning)queue.pause(warning);
       else if(action.proposal.garyDecision==='counteroffer')queue.pause("New terms were offered. Decide whether to accept them before resuming the queue.");
       else if(!outcome.success)queue.pause("The attempt did not finish as planned. Check the outcome before resuming.");
-      if(opening){const reaction = campaignReaction(now,outcome); setOpeningRemark(campaign ? reaction ? `${reaction.speaker ? `${world?.things.find(t=>t.id===reaction.speaker)?.name ?? reaction.speaker}: ` : ""}${reaction.text}` : null : openingReaction(now,outcome));setResumingOpening(false);}
+      if (opening) {
+        const speaker = reaction && reaction.speaker && outcome.world.things.find(thing => thing.id === reaction.speaker)?.name;
+        setOpeningRemark(campaign ? reaction ? `${speaker ? `${speaker}: ` : ""}${reaction.text}` : null : openingReaction(now, outcome));
+        setResumingOpening(false);
+      }
       setQuickActionOutcome(quick);
       setResult(lines); reading.current={pages:readingPages(lines.join(" ")),page:0};
       const stagedId = `${staged.id}:${latest.entries.length}`;
-      setMoment({...staged,id:stagedId});
+      const beats = restagedReply ? staged.beats.map(beat => beat.text === journalLine ? { ...beat, text: restagedReply } : beat) : staged.beats;
+      setMoment({ ...staged, id: stagedId, beats });
       if(!queue.hasDraft())setActivePanel(null); setVoiceOpen(false);
       voice.stop();
       // Request the real receipt immediately. For a pure collection batch,
@@ -715,7 +724,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
         You · {vitality(world, "player").health}/{vitality(world, "player").max} HP</p>
     </InspectedActions>}
     receipt={memoryNotice || (!immersive && quickActionOutcome ? outcomeReceipt : undefined)}
-    reaction={result.length > 0 && quickActionOutcome ? openingRemark ?? undefined : undefined}
+    reaction={result.length > 0 && quickActionOutcome && openingRemark && !outcomeReceipt.includes(openingRemark.split(": ").at(-1) ?? "") ? openingRemark : undefined}
     onEnding={ended ? showWriting : undefined}
   />;
   const attempt = <><div ref={panel} tabIndex={-1} className={`${styles.panel}${review ? ` ${styles.clarificationPanel}` : ""}`}>
