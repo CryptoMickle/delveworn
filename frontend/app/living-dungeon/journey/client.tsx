@@ -246,10 +246,14 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       visibleThings.some(thing => thing.id === id && thing.kind === "person") &&
       !opponents(world).length && !subdued(world, id);
   }
-  function selectThing(id: string) {
-    setSelected(id);
+  function resetPortrait() {
+    if (portraitWriting && request.current.controller) stop("Conversation closed. Your draft is still available with Tilly.");
     setPortraitReply(null);
     setPortraitWriting(false);
+  }
+  function selectThing(id: string) {
+    resetPortrait();
+    setSelected(id);
     if (canOpenPortrait(id)) {
       queue.pause("Queue paused while you speak with a character.");
       navigate("inspect");
@@ -260,8 +264,8 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     }
   }
   function closePortrait() {
+    resetPortrait();
     setSelected(null);
-    setPortraitWriting(false);
     navigate(null);
   }
   function readSource(id: string) {
@@ -594,7 +598,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     if(command.kind==='pan'){setCamera(c=>({...c,x:Math.max(0,Math.min(100,c.x+(command.direction==='left'?-15:command.direction==='right'?15:0))),y:Math.max(0,Math.min(100,c.y+(command.direction==='up'?-15:command.direction==='down'?15:0)))}));return;}
     if (command.kind === 'stop') { voiceInterrupt(); setVoiceNotice('Stopped. Completed actions remain unchanged.'); return; }
     if (command.kind === 'end') { closeVoice(); setVoiceNotice('Microphone off. Use Start voice play when you want to return.'); return; }
-    if (command.kind === 'room') { setActivePanel(null); voiceChoice.current=null; setVoiceNotice('Back in the room.'); return; }
+    if (command.kind === 'room') { if (portraitPerson) closePortrait(); else setActivePanel(null); voiceChoice.current=null; setVoiceNotice('Back in the room.'); return; }
     if (command.kind === 'skip-intro') { introduction.close(); setVoiceNotice('Choose something in the room, or tell Tilly your own idea.'); return; }
     if (command.kind === 'intro') { introduction.open(); announce(introductionCopy('premise', true).text); return; }
     if (command.kind === 'next' || command.kind === 'back') {
@@ -624,7 +628,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       }
       voiceChoice.current=null;
       const target=matches[0]; setSelected(target.id);
-      if (command.kind === 'inspect') { setPortraitReply(null); setPortraitWriting(false); setActivePanel('inspect'); announce(`${characterName(target)}. ${restraintDescription(world,target) ?? target.description} ${itemCondition(world,target) ?? ''} ${world.swordCustody?.holder===target.id?swordCustodyDescription(world):''}`); }
+      if (command.kind === 'inspect') { resetPortrait(); setActivePanel('inspect'); announce(`${characterName(target)}. ${restraintDescription(world,target) ?? target.description} ${itemCondition(world,target) ?? ''} ${world.swordCustody?.holder===target.id?swordCustodyDescription(world):''}`); }
       else { const from=sceneControl.current?.position(); const to=from && voiceWalkTarget(world,target,from); if(to)sceneControl.current?.walkTo(to); else announce('There is no clear route closer from here.'); }
     }
   }
@@ -880,7 +884,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       : `${world.room + 1}/4`;
   if (immersive) return <main className={styles.page} onPointerDownCapture={sound.unlock} onKeyDownCapture={sound.unlock}><RoomMode moves={campaignStatus} queueStatus={queueStatus} soundControls={<SoundControls sound={sound} />}
     camera={camera} onCamera={setCamera} scene={<JourneyScene initialPlaybackSpeed={campaign ? 2 : undefined} arrivalHint={introduction.step === null ? arrival?.hint : undefined} arrival={introduction.step === null ? arrivalView : null} sound={sound.bridge} sceneControlRef={sceneControl} onPlaybackComplete={setFinishedMoment} narrationHold={narrationHold} walkingFeetRef={walkingFeetRef} onHelperAction={helperAction} onEmergencyEscape={() => prepareTravel(4)} helperDisabled={busy || conflict || dictation.active} moment={moment} world={world} selected={selected} onSelect={selectThing} onWalk={walk} walkingDisabled={conflict || world.won || journeyLost(world) || world.things.find(t => t.id === "player")?.tags.includes("bound")} compact />}
-    panel={portraitPerson ? null : activePanel} panelContent={activePanel==='rook'?attempt:activePanel==='inspect'?inspection:activePanel==='things'?roomThings:activePanel==='journal'?journal:activePanel==='travel'?travel:menu}
+    panel={portraitPerson ? null : activePanel} panelContent={portraitPerson ? null : activePanel==='rook'?attempt:activePanel==='inspect'?inspection:activePanel==='things'?roomThings:activePanel==='journal'?journal:activePanel==='travel'?travel:menu}
     onRetry={handsFree.canRetry ? ()=>{voiceMode.current=true;void handsFree.retry();} : failedIdea ? ()=>retryIdea(true) : undefined} retryIn={handsFree.canRetry?handsFree.retryIn:ideaRetryIn}
     onPanel={navigate} onLeave={()=>{closeVoice();setRoomMode(false);}} onVoice={startHandsFree} onStopVoice={closeVoice} onInterrupt={stopCurrentAction}
     voiceActive={handsFree.active} voiceState={handsFree.status==='permission'?'Allow microphone':handsFree.status==='hearing'?'Hearing you':handsFree.status==='transcribing'?'Understanding words':busy?'Thinking':voice.status==='speaking'?'Speaking':voice.status==='loading'?'Preparing reply':handsFree.status==='paused'?'Listening paused':handsFree.active?'Listening':'Microphone off'}
@@ -934,7 +938,7 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
       </MobileActionDock>
       <MobileSheet finished={world.won} step={`${world.turn}-${review ? "review" : busy ? "waiting" : result.length ? "result" : "draft"}`} active={portraitPerson ? null : activePanel} onClose={() => navigate(null)} onNavigate={navigate}>
         {conflict && <p role="alert" className={styles.notice}>Another tab changed this journey. Close this panel and reload the updated room.</p>}
-        {activePanel === "rook" ? attempt : activePanel === "inspect" ? inspection : activePanel === "things" ? <div className={styles.thingList}>{["Your satchel", "People", "In the room", "Carried by others"].map(group=><section key={group}><h3>{group}</h3>{available.filter(t=>group==="People"?t.kind==="person":t.kind==="object"&&(group==="Your satchel"?t.place==="player":group==="In the room"?["entry","table","gate"].includes(t.place):!["player","entry","table","gate"].includes(t.place))).map(t=><button key={t.id} onClick={()=>selectThing(t.id)}><b>{characterName(t)}</b><small>{sceneLocation(world,t)}{itemCondition(world,t)&&` · ${itemCondition(world,t)}`}</small>{world.living?.functions[t.id]&&<small>{world.living.functions[t.id].join(" · ")}</small>}</button>)}</section>)}</div> : activePanel === "journal" ? journal : activePanel === "travel" ? travel : activePanel === "menu" ? menu : null}
+        {portraitPerson ? null : activePanel === "rook" ? attempt : activePanel === "inspect" ? inspection : activePanel === "things" ? <div className={styles.thingList}>{["Your satchel", "People", "In the room", "Carried by others"].map(group=><section key={group}><h3>{group}</h3>{available.filter(t=>group==="People"?t.kind==="person":t.kind==="object"&&(group==="Your satchel"?t.place==="player":group==="In the room"?["entry","table","gate"].includes(t.place):!["player","entry","table","gate"].includes(t.place))).map(t=><button key={t.id} onClick={()=>selectThing(t.id)}><b>{characterName(t)}</b><small>{sceneLocation(world,t)}{itemCondition(world,t)&&` · ${itemCondition(world,t)}`}</small>{world.living?.functions[t.id]&&<small>{world.living.functions[t.id].join(" · ")}</small>}</button>)}</section>)}</div> : activePanel === "journal" ? journal : activePanel === "travel" ? travel : activePanel === "menu" ? menu : null}
       </MobileSheet>
     </> : <footer className={styles.footer}><div><b>{longer ? "A longer journey, shaped by what you do." : sidePractice || expanded ? "An optional detour. Your own way onward." : "Your own way through four rooms."}</b><p>Dialogue, combat, materials and consequences. Some ideas need abilities this world does not yet have. Sending your action starts the attempt. Tilly asks when something is unclear.</p><p><Link href="/living-dungeon/journeys">Saved games</Link></p></div><div>{confirmReset ? <><p>Replace only this {learning ? "learning practice" : "journey"}?</p><button onClick={restart} disabled={conflict}>Yes, start a fresh journey</button><button onClick={() => setConfirmReset(false)}>Keep this journey</button></> : <button onClick={() => setConfirmReset(true)}>Start another approach</button>}</div></footer>}
     {characterConversation}

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { restoreSave, type Save } from "../../app/living-dungeon/journey/engine";
+import { garyQuickProposal } from "../../app/living-dungeon/journey/quick-actions";
 import { CAMPAIGN_SAVE_KEY, HEART_SAVE_KEY } from "../../app/living-dungeon/journey/save-keys";
 import { newHeartSave } from "../../app/living-dungeon/journey/side-trip";
 import { closePanel, openPanel } from "./journey-navigation";
@@ -14,7 +15,7 @@ async function committedTurns(page: Page): Promise<number> {
 }
 
 const room = (page: Page) => page.getByRole("region", { name: "The room as it is now" });
-const move = (page: Page, id: string) => page.locator(`button[data-quick-action="${id}"]`);
+const move = (page: Page, id: string) => page.getByRole("button").and(page.locator(`[data-quick-action="${id}"]`));
 const conversation = (page: Page, who?: string) => page.getByRole("dialog", { name: who ? `Conversation with ${who}` : /^Conversation with / });
 
 async function closeConversation(page: Page) {
@@ -86,7 +87,7 @@ test("Living Dungeon lets players discover local actions by inspecting people an
 
   await inspect(page, "gary");
   await expect(conversation(page, "Gary")).toBeVisible();
-  await expect(page.getByText(/Promise to return it before you leave/)).toBeVisible();
+  await expect(conversation(page, "Gary").getByText(/Promise to return it before you leave/)).toBeVisible();
   await closeConversation(page);
   await expect(move(page, "gary-release")).toBeHidden();
 
@@ -181,6 +182,68 @@ test("selecting Gary opens a close portrait conversation and keeps his reply in 
   await closeConversation(page);
   await expect(gary).toBeFocused();
   expect(networkActions).toEqual([]);
+});
+
+test("closing a character conversation prevents a late reply and keeps the typed draft", async ({ page }) => {
+  let releaseReply = () => {};
+  const replyDelay = new Promise<void>(resolve => { releaseReply = resolve; });
+  let received = false;
+  let delivered = false;
+  let cancelled = false;
+  const errors: string[] = [];
+  const endpoint = "**/api/living-dungeon/journey";
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("requestfailed", request => {
+    if (request.url().endsWith("/api/living-dungeon/journey")) cancelled = true;
+  });
+  await page.route(endpoint, async route => {
+    const body = route.request().postDataJSON();
+    const world = restoreSave(body.save);
+    const proposal = world && garyQuickProposal(world, "release");
+    expect(proposal).not.toBeNull();
+    expect(body.conversation.selected).toBe("gary");
+    received = true;
+    await replyDelay;
+    try {
+      await route.fulfill({ json: {
+        source: "ai", proposal, runId: body.save.runId, revision: world!.turn,
+        requestId: body.requestId, firstAction: body.text, queuedActions: [],
+      } });
+    } catch (error) {
+      if (!cancelled) throw error;
+    } finally {
+      delivered = true;
+    }
+  });
+  try {
+    await page.goto("/living-dungeon");
+    await expect(room(page)).toBeVisible();
+    const before = await savedJourney(page);
+    await inspect(page, "gary");
+    const dialog = conversation(page, "Gary");
+    await dialog.getByRole("button", { name: "Say something else", exact: true }).click();
+    const draft = "Gary, will you leave your post long enough to undo Milo’s chain?";
+    await dialog.getByLabel("Describe your action and what you hope it will do.").fill(draft);
+    await dialog.getByRole("button", { name: "Try this", exact: true }).click();
+    await expect.poll(() => received).toBe(true);
+
+    await closeConversation(page);
+    await inspect(page, "milo");
+    const milo = conversation(page, "Milo Wrongturn");
+    await expect(milo).toBeVisible();
+    releaseReply();
+    await expect.poll(() => delivered).toBe(true);
+    await expect.poll(() => cancelled).toBe(true);
+    await expect(milo.getByRole("status")).toBeEmpty();
+    expect(await savedJourney(page)).toEqual(before);
+
+    await closeConversation(page);
+    await openPanel(page, "rook");
+    await expect(page.getByLabel("Describe your action and what you hope it will do.")).toHaveValue(draft);
+    expect(errors).toEqual([]);
+  } finally {
+    releaseReply();
+  }
 });
 
 test("an unavailable interpreter preserves the draft and leaves inspected actions playable", async ({ page }) => {
