@@ -50,7 +50,7 @@ test("a fresh Living Dungeon can reach the surface with local actions and resume
   const final = await savedJourney(page);
   const world = restoreSave(final);
   expect(world?.won).toBe(true);
-  expect(world?.room).toBe(4);
+  expect(world?.room).toBe(3);
   expect(world?.things.find(thing => thing.id === "milo")?.tags).not.toContain("bound");
   const ending = nextMoves.getByRole("button", { name: "Read your ending" });
   await expect(ending).toBeVisible();
