@@ -19,13 +19,15 @@ test("a fresh Living Dungeon can reach the surface with local actions and resume
   await page.addInitScript(({ key, olderSave }) => {
     if (localStorage.getItem(key) === null) localStorage.setItem(key, olderSave);
     const random = crypto.getRandomValues.bind(crypto);
-    crypto.getRandomValues = <T extends ArrayBufferView | null>(array: T): T => {
-      if (array instanceof Uint32Array) {
-        array.fill(0);
-        return array;
-      }
-      return random(array);
-    };
+    crypto.getRandomValues = new Proxy(random, {
+      apply(target, receiver, [array]) {
+        if (array instanceof Uint32Array) {
+          array.fill(0);
+          return array;
+        }
+        return Reflect.apply(target, receiver, [array]);
+      },
+    });
   }, { key: HEART_SAVE_KEY, olderSave });
   const networkActions: string[] = [];
   await page.route("**/api/living-dungeon/**", route => {
