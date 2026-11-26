@@ -50,7 +50,7 @@ import {SceneInspectionChoice} from './scene-inspection-choice';
 import { discoveryProp, discoveryWallMount, discoveryPortal, discoveryPropLabel, discoveryTerrain, discoveryRoom, hasWorkbench } from "./discovery-scene";
 import {tiedOpenMaterial} from './tied-support';
 export type SceneControl = { walkTo(point: Point): void; stop(): void; position(): Point };
-export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, initialPlaybackSpeed = 1, moment = null, narrationHold = null, onPlaybackComplete, children, onHelperAction, onEmergencyEscape, helperDisabled = false }: { arrivalHint?: string; arrival?: ReactNode; sound?: JourneySoundBridge; sceneControlRef?: RefObject<SceneControl | null>; onPlaybackComplete?: (id:string)=>void; walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; onEmergencyEscape?: () => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; narrationHold?: string | null; compact?: boolean; initialPlaybackSpeed?: 1 | 1.5 | 2; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
+export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, initialPlaybackSpeed = 1, moment = null, narrationHold = null, onPlaybackComplete, beforeRoomInfo, children, onHelperAction, onEmergencyEscape, helperDisabled = false }: { arrivalHint?: string; arrival?: ReactNode; sound?: JourneySoundBridge; sceneControlRef?: RefObject<SceneControl | null>; onPlaybackComplete?: (id:string)=>void; beforeRoomInfo?: ReactNode; walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; onEmergencyEscape?: () => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; narrationHold?: string | null; compact?: boolean; initialPlaybackSpeed?: 1 | 1.5 | 2; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
   const visibleMoment = moment?.room === resolvedWorld.room ? moment : null;
   const playback = useRoomPlayback(visibleMoment, !!visibleMoment && narrationHold === visibleMoment.id, initialPlaybackSpeed);
   useEffect(()=>{if(moment&&!playback.beat)onPlaybackComplete?.(moment.id);},[moment,playback.beat,onPlaybackComplete]);
@@ -315,6 +315,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
     </div>
     </div>
     <div className={styles.sceneInfo} data-room-information>
+    {beforeRoomInfo}
     {visibleMoment && <RoomMomentControls moment={visibleMoment} playback={playback} />}
     {kevinThankYouOffer(world) && kevinThankYouOffer(resolvedWorld) && <div className={styles.npcOffer} aria-label="Kevin’s thank-you offer"><span>Kevin has a thank-you for you.</span><button onClick={() => {
       onSelect("kevin");

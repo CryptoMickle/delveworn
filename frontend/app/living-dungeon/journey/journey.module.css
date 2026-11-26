@@ -559,3 +559,22 @@
 @media (max-width: 700px) and (orientation: portrait) {
   .page[data-campaign] > [data-campaign-actions] { margin-top: 8px; }
 }
+
+.page[data-campaign] .sceneInfo > [data-campaign-actions] { margin: 8px; }
+.page .roomNotes {
+  margin: 12px 0;
+  padding-inline: 12px;
+  background: #19251d;
+  border: 1px solid #66765066;
+  border-radius: 5px;
+}
+.roomNotes summary { min-height: 44px; padding-block: 9px; cursor: pointer; }
+.roomNotes p { font-size: .9rem; }
+.page .roomNotes [data-arrival-speaker] {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  margin-block: 8px;
+}
