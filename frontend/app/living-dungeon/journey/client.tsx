@@ -279,13 +279,22 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     window.addEventListener("storage", changed);
     return () => { cancelAnimationFrame(initialize); pendingRequest.generation++; pendingRequest.controller?.abort(); window.removeEventListener("storage", changed); };
   }, [saveKey, sidePractice, expanded, deeper, heart, longer, opening, campaign]);
-  const replay = useMemo(() => journey?.replay ?? (journey ? readJourney(journey.save) : null), [journey]);
+  const { replay, visibleThings, suggestedMoves } = useMemo(() => {
+    const replay = journey?.replay ?? (journey ? readJourney(journey.save) : null);
+    if (!replay) return { replay, visibleThings: [], suggestedMoves: [] };
+    const world = replay.world;
+    const custody = swordCustodyItem(world);
+    const visibleThings = here(world);
+    return {
+      replay,
+      visibleThings: custody && (custody.room === world.room || custody.room === "party") ? [...visibleThings, custody] : visibleThings,
+      suggestedMoves: campaign ? quickActions(world) : [],
+    };
+  }, [journey, campaign]);
   const world = replay?.world ?? null;
   const [dismissedArrival, setDismissedArrival] = useState<string | null>(null);
   const arrival = world && dismissedArrival !== world.runId ? campaignArrival(world) : null;
   const introduction = useIntroduction(Boolean(save), Boolean(!campaign && save && !save.entries.length && !save.origin && !save.archive));
-  const visibleThings = useMemo(() => world ? [...here(world), ...[swordCustodyItem(world)].filter((t): t is NonNullable<typeof t> => !!t && (t.room === world.room || t.room === "party"))] : [], [world]);
-  const suggestedMoves = useMemo(() => world && campaign ? quickActions(world) : [], [world, campaign]);
   const inspected = visibleThings.find(t => t.id === selected);
   const fetchable = !!(world && !world.won && !journeyLost(world) && inspected && inspected.id!=="equipped-sword" && canMiloFetch(world,inspected));
   const holdable = !!(world && !world.won && !journeyLost(world) && inspected && suggestMiloHold(world,inspected));
