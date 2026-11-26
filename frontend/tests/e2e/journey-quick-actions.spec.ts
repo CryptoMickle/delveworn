@@ -8,10 +8,13 @@ const shortJourney = [
   "travel-2", "open-archive-door", "travel-3", "open-echo-door", "travel-4",
 ];
 
-async function savedJourney(page: Page): Promise<Save> {
+async function savedJourney(page: Page): Promise<Save | null> {
   const text = await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY);
-  expect(text).not.toBeNull();
-  return JSON.parse(text!);
+  return text ? JSON.parse(text) : null;
+}
+
+async function committedTurns(page: Page): Promise<number> {
+  return (await savedJourney(page))?.entries.length ?? 0;
 }
 
 test("a fresh Living Dungeon can reach the surface with local actions and resumes its ending", async ({ page }) => {
@@ -40,17 +43,18 @@ test("a fresh Living Dungeon can reach the surface with local actions and resume
   await expect(nextMoves).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 
-  let sequenceSize = (await savedJourney(page)).entries.length;
+  let sequenceSize = await committedTurns(page);
   for (const action of shortJourney) {
     const move = nextMoves.locator(`button[data-quick-action="${action}"]`);
     await expect(move).toBeEnabled();
     await move.click();
     sequenceSize += 1;
-    await expect.poll(async () => (await savedJourney(page)).entries.length).toBe(sequenceSize);
+    await expect.poll(() => committedTurns(page)).toBe(sequenceSize);
   }
 
   const final = await savedJourney(page);
-  const world = restoreSave(final);
+  expect(final).not.toBeNull();
+  const world = final && restoreSave(final);
   expect(world?.won).toBe(true);
   expect(world?.room).toBe(3);
   expect(world?.things.find(thing => thing.id === "milo")?.tags).not.toContain("bound");
@@ -92,6 +96,6 @@ test("an unavailable interpreter keeps the typed idea and leaves local progress 
   const release = moves.locator('[data-quick-action="gary-release"]');
   await expect(release).toBeEnabled();
   await release.click();
-  await expect.poll(async () => (await savedJourney(page)).entries.length).toBe(initial.entries.length + 1);
+  await expect.poll(() => committedTurns(page)).toBe((initial?.entries.length ?? 0) + 1);
   expect(requests).toBe(1);
 });
