@@ -913,6 +913,10 @@ export default function JourneyClient({ learning = false, sidePractice = false, 
     <p className={styles.intro}>{campaign ? "Inspect people and objects or tell Tilly what you want to try." : "Tell Tilly your idea. Watch what changes, then choose your next move."}</p>
     <div className={styles.journeyTools}><button onClick={()=>setRoomMode(true)}>Enter room view</button><button onClick={introduction.open}>How to play</button><ol className={styles.roomTrail} aria-label="Your journey">{(longer ? world.visited : ROOMS.map((_,i)=>i)).map((i,index) => <li key={i} aria-current={world.room === i ? "step" : undefined}><span>{index + 1}</span>{roomDefinition(i).name}{world.visited.includes(i) && i !== world.room && <small>Visited</small>}</li>)}</ol>
     <div className={styles.guideToggle}><button onClick={() => setGuideOpen(!guideOpen)}>{guideOpen ? "Hide guidance" : "Show guidance"}</button>{learning && <span>Separate practice. Your expedition is unchanged.</span>}</div></div>
+    {campaign && <details className={styles.pageSound}>
+      <summary>Sound settings</summary>
+      <SoundControls sound={sound} />
+    </details>}
     {guideOpen && (campaign ? <CampaignGuidance world={world} /> : opening && world.room <= 1 ? <OpeningGuidance world={world} /> : <JourneyGuidance world={world} selected={Boolean(selected)} needsDetail={Boolean(review)} learning={learning} />)}
 </>}
     {earlierSaveNotice && <aside className={styles.notice} aria-label="Earlier saved progress"><p>Your earlier progress is safe in <Link href="/living-dungeon/journeys">Saved games</Link>. Open it to continue or see recovery options.</p></aside>}
