@@ -139,9 +139,9 @@ test('world audio waits for interaction, exposes independent levels, and mute su
   await settings(page);
   await expect.poll(async () => activeLoops(await probe(page)).length).toBeGreaterThan(0);
   const effectsVolume = page.getByRole('slider', { name: 'Effects volume', exact: true });
-  const ambienceVolume = page.getByRole('slider', { name: 'Room ambience', exact: true });
-  await effectsVolume.press('Home'); await ambienceVolume.press('Home'); await ambienceVolume.press('ArrowRight');
-  const levels = [await effectsVolume.inputValue(), await ambienceVolume.inputValue()];
+  const musicVolume = page.getByRole('slider', { name: 'Music volume', exact: true });
+  await effectsVolume.press('Home'); await musicVolume.press('Home'); await musicVolume.press('ArrowRight');
+  const levels = [await effectsVolume.inputValue(), await musicVolume.inputValue()];
   expect(levels[0]).not.toBe(levels[1]);
   await page.getByRole('button', { name: 'Sound on', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Sound off', exact: true })).toBeVisible();
@@ -149,7 +149,7 @@ test('world audio waits for interaction, exposes independent levels, and mute su
   expect(await saved(page)).toBe(original); await assertProtected(page);
   await page.reload(); await expect(scene(page)).toBeVisible(); expect((await probe(page)).sources).toHaveLength(0);
   await settings(page); await expect(page.getByRole('button', { name: 'Sound off', exact: true })).toBeVisible();
-  expect([await effectsVolume.inputValue(), await ambienceVolume.inputValue()]).toEqual(levels);
+  expect([await effectsVolume.inputValue(), await musicVolume.inputValue()]).toEqual(levels);
   expect((await probe(page)).sources).toHaveLength(0); expect(await saved(page)).toBe(original);
   await page.screenshot({ path: info.outputPath('world-sound-settings.png') }); await assertProtected(page);
 });
@@ -230,7 +230,7 @@ test('free-walk steps follow actual movement, redirect and Escape stop the previ
   await info.attach('native-footstep-clock', { body: JSON.stringify(await probe(page), null, 2), contentType: 'application/json' }); await assertProtected(page);
 });
 
-test('extinguishing a real torch changes its ambience at the displayed state and mute stops every loop', async ({ page }, info) => {
+test('extinguishing a torch keeps the room melody playing while mute stops every loop', async ({ page }, info) => {
   test.setTimeout(50_000);
   await setup(page);
   await settings(page); await expect.poll(async () => activeLoops(await probe(page)).length).toBeGreaterThan(0);
@@ -238,14 +238,14 @@ test('extinguishing a real torch changes its ambience at the displayed state and
   await page.route('**/api/living-dungeon/journey', route => reply(route, proposal([effect({ kind: 'pour', target: 'torch', materials: ['water-jug'] })])));
   await compose(page, 'Pour water over the wall torch to extinguish it.');
   await expect.poll(async () => cues(await probe(page), 'dark').length, { timeout: 20_000 }).toBeGreaterThan(0);
-  await expect.poll(async () => (await probe(page)).sources.filter(source => before.includes(source.id) && !source.scheduled).length).toBeGreaterThan(0);
+  expect(activeLoops(await probe(page)).map(source => source.id)).toEqual(before);
   const world = restoreSave(JSON.parse((await saved(page))!) as Save)!;
   expect(world.things.find(thing => thing.id === 'torch')!.tags).not.toContain('burning');
   await finish(page); const resolved = await saved(page);
   await settings(page); await page.getByRole('button', { name: 'Sound on', exact: true }).click();
   await expect.poll(async () => (await probe(page)).sources.filter(source => source.scheduled).length).toBe(0);
   expect(await saved(page)).toBe(resolved); await assertProtected(page);
-  await info.attach('native-extinguished-ambience', { body: JSON.stringify(await probe(page), null, 2), contentType: 'application/json' });
+  await info.attach('native-uninterrupted-music', { body: JSON.stringify(await probe(page), null, 2), contentType: 'application/json' });
 });
 
 

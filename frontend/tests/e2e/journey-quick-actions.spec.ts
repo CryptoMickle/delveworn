@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Route } from "@playwright/test";
 import { restoreSave, type Save } from "../../app/living-dungeon/journey/engine";
 import { garyQuickProposal } from "../../app/living-dungeon/journey/quick-actions";
 import { CAMPAIGN_SAVE_KEY, HEART_SAVE_KEY } from "../../app/living-dungeon/journey/save-keys";
@@ -17,6 +17,23 @@ async function committedTurns(page: Page): Promise<number> {
 const room = (page: Page) => page.getByRole("region", { name: "The room as it is now" });
 const move = (page: Page, id: string) => page.getByRole("button").and(page.locator(`[data-quick-action="${id}"]`));
 const conversation = (page: Page, who?: string) => page.getByRole("dialog", { name: who ? `Conversation with ${who}` : /^Conversation with / });
+const dialogueEndpoint = "/api/living-dungeon/dialogue";
+
+type DialogueRequest = {
+  npcId: string;
+  text: string;
+  save: Save;
+  history: { player: string; reply: string }[];
+  requestId: string;
+};
+
+async function replyAsNpc(route: Route, prompt: DialogueRequest, reply: string) {
+  const world = restoreSave(prompt.save);
+  if (!world) throw new Error("A requested NPC reply requires a readable campaign save.");
+  await route.fulfill({
+    json: { speakerId: prompt.npcId, reply, requestId: prompt.requestId, runId: prompt.save.runId, revision: world.turn },
+  });
+}
 
 async function closeConversation(page: Page) {
   const dialog = conversation(page);
@@ -184,7 +201,137 @@ test("selecting Gary opens a close portrait conversation and keeps his reply in 
   expect(networkActions).toEqual([]);
 });
 
-test("closing a character conversation prevents a late reply and keeps the typed draft", async ({ page }) => {
+test("portrait chat exchanges turns with the selected NPC and keeps their conversations separate", async ({ page }) => {
+  const firstLine = "Who checks your key at the end of the night?";
+  const firstReply = "The watch captain checks it at dawn.";
+  const secondLine = "What happens if the captain arrives late?";
+  const secondReply = "Then I stay right here until the next watch.";
+  const miloLine = "Milo, what does your map tell us about this room and the route ahead?";
+  const miloReply = "I was sketching the passage in my mapbook.";
+  const calls: DialogueRequest[] = [];
+  const unexpected: string[] = [];
+  let startReply = () => {};
+  const firstPending = new Promise<void>(resolve => { startReply = resolve; });
+  await page.route("**/api/living-dungeon/**", async route => {
+    const path = new URL(route.request().url()).pathname;
+    if (path !== dialogueEndpoint) {
+      unexpected.push(path);
+      await route.abort();
+      return;
+    }
+    const prompt: DialogueRequest = route.request().postDataJSON();
+    calls.push(prompt);
+    if (prompt.text === firstLine) await firstPending;
+    const reply = prompt.npcId === "milo" ? miloReply : prompt.text === firstLine ? firstReply : secondReply;
+    await replyAsNpc(route, prompt, reply);
+  });
+  try {
+    await page.goto("/living-dungeon");
+    await expect(room(page)).toBeVisible();
+    const before = await savedJourney(page);
+    await inspect(page, "gary");
+    const gary = conversation(page, "Gary");
+    const editor = gary.getByRole("textbox", { name: "Talk to Gary", exact: true });
+    const send = gary.getByRole("button", { name: "Send", exact: true });
+    const transcript = gary.getByRole("log", { name: "Conversation transcript" });
+    await expect(editor).toBeVisible();
+    await expect(send).toBeDisabled();
+    await editor.fill(firstLine);
+    await send.click();
+    await expect(gary.getByText("Gary is thinking…", { exact: true })).toBeVisible();
+    await expect(send).toBeDisabled();
+    await expect.poll(() => calls.length).toBe(1);
+    startReply();
+    await expect(transcript.locator("strong")).toHaveText(["You", "Gary"]);
+    await expect(transcript.locator("p > span")).toHaveText([firstLine, firstReply]);
+
+    await editor.fill(secondLine);
+    await send.click();
+    await expect(transcript.locator("strong")).toHaveText(["You", "Gary", "You", "Gary"]);
+    await expect(transcript.locator("p > span")).toHaveText([firstLine, firstReply, secondLine, secondReply]);
+    expect(calls[0]).toMatchObject({ npcId: "gary", text: firstLine, history: [] });
+    expect(calls[1]).toMatchObject({ npcId: "gary", text: secondLine, history: [{ player: firstLine, reply: firstReply }] });
+
+    await inspect(page, "milo");
+    const milo = conversation(page, "Milo Wrongturn");
+    await expect(milo.getByText(firstReply, { exact: true })).toBeHidden();
+    await expect(milo.getByRole("textbox", { name: "Talk to Milo Wrongturn", exact: true })).toHaveValue("");
+    expect(calls).toHaveLength(2);
+    await milo.getByRole("button", { name: "Ask Milo about the route", exact: true }).click();
+    const miloTranscript = milo.getByRole("log", { name: "Conversation transcript" });
+    await expect(miloTranscript.locator("strong")).toHaveText(["You", "Milo Wrongturn"]);
+    await expect(miloTranscript.locator("p > span")).toHaveText([miloLine, miloReply]);
+    expect(calls[2]).toMatchObject({ npcId: "milo", text: miloLine, history: [] });
+
+    await inspect(page, "gary");
+    await expect(transcript.getByText(secondReply, { exact: true })).toBeVisible();
+    await expect(transcript.getByText(miloReply, { exact: true })).toBeHidden();
+    expect(calls).toHaveLength(3);
+    expect(new Set(calls.map(call => call.requestId)).size).toBe(3);
+    expect(await savedJourney(page)).toEqual(before);
+    expect(unexpected).toEqual([]);
+  } finally {
+    startReply();
+  }
+});
+
+test("closing an NPC chat cancels its late reply and restores its own draft on reopen", async ({ page }) => {
+  const line = "Is anyone expecting you on the next watch?";
+  const lateReply = "The captain should be along in a minute.";
+  let releaseReply = () => {};
+  const pending = new Promise<void>(resolve => { releaseReply = resolve; });
+  let requested = false;
+  let delivered = false;
+  let cancelled = false;
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("requestfailed", request => {
+    if (new URL(request.url()).pathname === dialogueEndpoint) cancelled = true;
+  });
+  await page.route(`**${dialogueEndpoint}`, async route => {
+    const prompt: DialogueRequest = route.request().postDataJSON();
+    expect(prompt).toMatchObject({ npcId: "gary", text: line, history: [] });
+    requested = true;
+    await pending;
+    try {
+      await replyAsNpc(route, prompt, lateReply);
+    } catch (error) {
+      if (!cancelled) throw error;
+    } finally {
+      delivered = true;
+    }
+  });
+  try {
+    await page.goto("/living-dungeon");
+    await expect(room(page)).toBeVisible();
+    const before = await savedJourney(page);
+    await inspect(page, "gary");
+    const gary = conversation(page, "Gary");
+    const editor = gary.getByRole("textbox", { name: "Talk to Gary", exact: true });
+    await editor.fill(line);
+    await gary.getByRole("button", { name: "Send", exact: true }).click();
+    await expect.poll(() => requested).toBe(true);
+
+    await inspect(page, "milo");
+    const milo = conversation(page, "Milo Wrongturn");
+    await expect(milo.getByRole("textbox", { name: "Talk to Milo Wrongturn", exact: true })).toHaveValue("");
+    releaseReply();
+    await expect.poll(() => delivered).toBe(true);
+    await expect.poll(() => cancelled).toBe(true);
+    await expect(milo.getByText(lateReply, { exact: true })).toBeHidden();
+
+    await inspect(page, "gary");
+    await expect(editor).toHaveValue(line);
+    await expect(gary.getByRole("button", { name: "Send", exact: true })).toBeEnabled();
+    await expect(gary.getByText(lateReply, { exact: true })).toBeHidden();
+    expect(await savedJourney(page)).toEqual(before);
+    expect(errors).toEqual([]);
+  } finally {
+    releaseReply();
+  }
+});
+
+test("closing a character action prevents a late reply and keeps the typed action draft", async ({ page }) => {
   let releaseReply = () => {};
   const replyDelay = new Promise<void>(resolve => { releaseReply = resolve; });
   let received = false;
@@ -221,7 +368,7 @@ test("closing a character conversation prevents a late reply and keeps the typed
     const before = await savedJourney(page);
     await inspect(page, "gary");
     const dialog = conversation(page, "Gary");
-    await dialog.getByRole("button", { name: "Say something else", exact: true }).click();
+    await dialog.getByRole("button", { name: "Try a different action", exact: true }).click();
     const draft = "Gary, will you leave your post long enough to undo Milo’s chain?";
     await dialog.getByLabel("Describe your action and what you hope it will do.").fill(draft);
     await dialog.getByRole("button", { name: "Try this", exact: true }).click();

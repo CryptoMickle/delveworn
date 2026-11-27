@@ -1,22 +1,23 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type SyntheticEvent } from 'react';
-import { JourneySoundController, INITIAL_JOURNEY_SOUND_SNAPSHOT } from './sound-engine';
+import { JourneySoundController, INITIAL_JOURNEY_SOUND_SNAPSHOT, type JourneySoundMix } from './sound-engine';
 import type { JourneySoundCue } from './sound-palette';
 import type { World } from './engine';
 import type { RoomBeat } from './room-events';
 import { beatDuration } from './room-events';
-import { roomAmbience, soundForBeat } from './sound-scene';
+import { soundForBeat } from './sound-scene';
+import { scoreForRoom, type RoomScore } from "./room-score";
 import styles from './sound-controls.module.css';
 
 export function useJourneySound() {
   const controller = useRef<JourneySoundController | null>(null);
-  const requestedAmbience = useRef<ReturnType<typeof roomAmbience>>(null);
-  const requestedMix = useRef({ voiceActive: false, microphoneBusy: false, voiceListening: false });
+  const requestedScore = useRef<RoomScore | null>(null);
+  const requestedMix = useRef<JourneySoundMix>({ voiceActive: false, microphoneBusy: false, voiceListening: false });
   const walkSerial = useRef(0);
   const [snapshot, setSnapshot] = useState(INITIAL_JOURNEY_SOUND_SNAPSHOT);
   useEffect(() => {
     const audio = new JourneySoundController(); controller.current = audio;
-    audio.setAmbience(requestedAmbience.current); audio.setMix(requestedMix.current);
+    audio.setScore(requestedScore.current); audio.setMix(requestedMix.current);
     const unsubscribe = audio.subscribe(() => setSnapshot(audio.getSnapshot()));
     const frame = requestAnimationFrame(() => setSnapshot(audio.getSnapshot()));
     const hide = () => { if (document.hidden) audio.pause(); };
@@ -30,11 +31,14 @@ export function useJourneySound() {
     play: (cue: JourneySoundCue, pan = 0, id?: string) => controller.current?.play(cue, pan, id) ?? false,
     stopEffects: () => controller.current?.stopEffects(),
     isOutputActive: () => controller.current?.isOutputActive() ?? false,
-    setAmbience: (world: World) => { requestedAmbience.current = roomAmbience(world); controller.current?.setAmbience(requestedAmbience.current); },
-    setMix: (mix: { voiceActive: boolean; microphoneBusy: boolean; voiceListening?: boolean }) => { requestedMix.current = { ...mix, voiceListening: mix.voiceListening ?? false }; controller.current?.setMix(mix); },
+    setRoom: (world: World) => {
+      requestedScore.current = world.won ? null : scoreForRoom(world.room);
+      controller.current?.setScore(requestedScore.current);
+    },
+    setMix: (mix: JourneySoundMix) => { requestedMix.current = mix; controller.current?.setMix(mix); },
     setMuted: (value: boolean) => { controller.current?.setMuted(value); if (!value) void controller.current?.activate(); },
     setEffectsLevel: (value: number) => controller.current?.setEffectsLevel(value),
-    setAmbienceLevel: (value: number) => controller.current?.setAmbienceLevel(value),
+    setMusicLevel: (value: number) => controller.current?.setMusicLevel(value),
   }), []);
   return { ...snapshot, ...actions, bridge: actions };
 }
@@ -44,8 +48,8 @@ export function SoundControls({ sound }: { sound: ReturnType<typeof useJourneySo
     <legend>Room sound</legend>
     <button data-sound-toggle disabled={!sound.available} aria-pressed={!sound.muted} onClick={() => sound.paused && !sound.muted ? sound.unlock() : sound.setMuted(!sound.muted)}>{!sound.available ? 'Sound unavailable' : sound.muted ? 'Sound off' : sound.paused ? 'Resume sound' : 'Sound on'}</button>
     <label>Effects volume<input type="range" min="0" max="100" step="5" value={Math.round(sound.effectsLevel * 100)} onChange={e => sound.setEffectsLevel(Number(e.target.value) / 100)} /></label>
-    <label>Room ambience<input type="range" min="0" max="100" step="5" value={Math.round(sound.ambienceLevel * 100)} onChange={e => sound.setAmbienceLevel(Number(e.target.value) / 100)} /></label>
-    <small>Tilly’s voice has its own controls. Voice play keeps ambience and footsteps quiet. Brief action sounds pause listening.</small>
+    <label>Music volume<input type="range" min="0" max="100" step="5" value={Math.round(sound.musicLevel * 100)} onChange={e => sound.setMusicLevel(Number(e.target.value) / 100)} /></label>
+    <small>Tilly’s voice has its own controls. Voice play keeps music and footsteps quiet. Brief action sounds pause listening.</small>
   </fieldset>;
 }
 function cancelWhenAway(cancel: () => void) {
@@ -55,7 +59,7 @@ function cancelWhenAway(cancel: () => void) {
   return () => { document.removeEventListener('visibilitychange', hide); window.removeEventListener('pagehide', cancel); window.removeEventListener('blur', cancel); };
 }
 export function useSceneSound(sound: JourneySoundBridge | undefined, world: World, beat: RoomBeat | null, key: string, paused: boolean, speed: number, walking: { key: number; duration: number; pan: number } | null) {
-  useEffect(() => { sound?.setAmbience(world); }, [sound, world]);
+  useEffect(() => { sound?.setRoom(world); }, [sound, world]);
   const beatClock = useRef({key: '', elapsed: 0});
   useEffect(() => {
     if (beatClock.current.key !== key) beatClock.current = {key, elapsed: 0};

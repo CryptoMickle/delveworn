@@ -1,0 +1,53 @@
+.chat {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #9a7e556b;
+  border-radius: 6px;
+  background: #101b16;
+}
+.log {
+  max-block-size: clamp(92px, 31dvh, 265px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable;
+}
+.log:not(:empty) { margin-bottom: 12px; }
+.exchange { display: grid; gap: 5px; padding: 0 2px 6px 0; }
+.chat .exchange p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 6px 8px;
+  border-inline-start: 2px solid #a48b61;
+  background: #2c3022;
+  color: #eee1ca;
+  font-size: .9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.chat .exchange p:first-child { border-inline-color: #6b896f; background: #223129; }
+.exchange strong { color: #e4c993; font-size: .78rem; }
+.form { display: grid; gap: 7px; }
+.form label { color: #f4ddb0; font-size: .92rem; font-weight: 650; }
+.chat .form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 9px;
+  border: 1px solid #a9936c;
+  border-radius: 4px;
+  background: #1a251f;
+  color: #ffefcf;
+  font-size: 1rem;
+  line-height: 1.35;
+  resize: vertical;
+}
+.chat .form textarea::placeholder { color: #c1b79f; }
+.form textarea:focus-visible, .form button:focus-visible { outline: 2px solid #e6c28e; outline-offset: 2px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.chat .form button { min-height: 44px; min-width: 64px; padding: 6px 12px; }
+.chat .form .send { border: 1px solid #b9a072; background: #344435; color: #f3e7ca; font-weight: 650; }
+.chat .pending, .chat .error { margin: 0; color: #e5cfab; font-size: .86rem; line-height: 1.4; }
+.pending:empty { height: 0; margin-top: -7px; }
+.chat .error { color: #ffe1af; }

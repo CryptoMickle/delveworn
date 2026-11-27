@@ -1,21 +1,23 @@
-import { renderJourneyAmbience, renderJourneyCue, type JourneyAmbience, type JourneySoundCue } from "./sound-palette";
-export type { JourneyAmbience, JourneySoundCue } from "./sound-palette";
+import { renderJourneyCue, type JourneySoundCue } from "./sound-palette";
+import { scoreUrl, type RoomScore } from "./room-score";
+export type { JourneySoundCue } from "./sound-palette";
 
 /** Separate from journey saves and Tilly's voice preferences. */
 export const JOURNEY_SOUND_STORAGE_KEY = "delveworn_journey_sound_v1";
 export type JourneySoundSnapshot = Readonly<{
   muted: boolean;
   effectsLevel: number;
-  ambienceLevel: number;
+  musicLevel: number;
   available: boolean;
   unlocked: boolean;
   paused: boolean;
 }>;
 export const INITIAL_JOURNEY_SOUND_SNAPSHOT: JourneySoundSnapshot = Object.freeze({
-  muted: false, effectsLevel: .65, ambienceLevel: .24, available: true, unlocked: false, paused: true,
+  muted: false, effectsLevel: .65, musicLevel: .35, available: true, unlocked: false, paused: true,
 });
 export type JourneySoundEnvironment = {
   createContext: () => AudioContext | null;
+  loadScore: (context: AudioContext, score: RoomScore, signal: AbortSignal) => Promise<AudioBuffer>;
   isForeground: () => boolean;
   readPreference?: () => string | null;
   writePreference?: (value: string) => void;
@@ -24,9 +26,12 @@ export type JourneySoundEnvironment = {
 export type JourneySoundMix = {
   voiceActive: boolean;
   microphoneBusy: boolean;
-  /** An open handsfree session suppresses ambience, not individual effects. */
+  /** An open handsfree session suppresses music so the microphone can hear the player. */
   voiceListening?: boolean;
+  conversationActive?: boolean;
 };
+const CROSSFADE_SECONDS = .45;
+type MusicSource = { source: AudioBufferSourceNode; fade: GainNode; score: RoomScore; started: number; offset: number };
 type TrackedSource = { source: AudioBufferSourceNode; nodes: AudioNode[] };
 
 export function createJourneySoundEnvironment(): JourneySoundEnvironment {
@@ -35,6 +40,11 @@ export function createJourneySoundEnvironment(): JourneySoundEnvironment {
       if (typeof window === "undefined") return null;
       const Context = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       return Context ? new Context() : null;
+    },
+    loadScore: async (context, score, signal) => {
+      const response = await fetch(scoreUrl(score), { signal });
+      if (!response.ok) throw new Error("Music could not load");
+      return context.decodeAudioData(await response.arrayBuffer());
     },
     isForeground: () => typeof document !== "undefined" && document.visibilityState !== "hidden",
     readPreference: () => typeof window === "undefined" ? null : window.localStorage.getItem(JOURNEY_SOUND_STORAGE_KEY),
@@ -58,11 +68,15 @@ export class JourneySoundController {
   private readonly effects = new Set<TrackedSource>();
   private context: AudioContext | null = null;
   private effectsBus: GainNode | null = null;
-  private ambienceBus: GainNode | null = null;
+  private musicBus: GainNode | null = null;
   private output: DynamicsCompressorNode | null = null;
-  private ambience: TrackedSource | null = null;
-  private ambienceKind: JourneyAmbience | null = null;
-  private playingAmbience: JourneyAmbience | null = null;
+  private desiredScore: RoomScore | null = null;
+  private music: MusicSource | null = null;
+  private fadingMusic: MusicSource | null = null;
+  private pendingScore: { score: RoomScore; request: AbortController } | null = null;
+  private readonly scores = new Map<RoomScore, AudioBuffer>();
+  private retryMusicAfter = 0;
+  private resumeMusicAt = 0;
   private mix: JourneySoundMix = { voiceActive: false, microphoneBusy: false, voiceListening: false };
   private activation = 0;
   private sequence = 0;
@@ -79,7 +93,7 @@ export class JourneySoundController {
           ...this.snapshot,
           muted: typeof values.muted === "boolean" ? values.muted : this.snapshot.muted,
           effectsLevel: level(values.effectsLevel, this.snapshot.effectsLevel),
-          ambienceLevel: level(values.ambienceLevel, this.snapshot.ambienceLevel),
+          musicLevel: level(values.musicLevel ?? values.ambienceLevel, this.snapshot.musicLevel),
         };
       }
     } catch { /* Private browsing and damaged preferences must not break play. */ }
@@ -94,8 +108,8 @@ export class JourneySoundController {
     this.listeners.forEach(listener => listener());
   }
   private persist() {
-    const { muted, effectsLevel, ambienceLevel } = this.snapshot;
-    try { this.environment.writePreference?.(JSON.stringify({ muted, effectsLevel, ambienceLevel })); } catch { /* Audio remains usable without storage. */ }
+    const { muted, effectsLevel, musicLevel } = this.snapshot;
+    try { this.environment.writePreference?.(JSON.stringify({ muted, effectsLevel, musicLevel })); } catch { /* Audio remains usable without storage. */ }
   }
   private ensureContext(): AudioContext | null {
     if (this.context) return this.context;
@@ -104,11 +118,11 @@ export class JourneySoundController {
       context = this.environment.createContext();
       if (!context) { this.update({ available: false }); return null; }
       this.context = context;
-      this.effectsBus = context.createGain(); this.ambienceBus = context.createGain();
+      this.effectsBus = context.createGain(); this.musicBus = context.createGain();
       this.output = context.createDynamicsCompressor();
       this.output.threshold.value = -8; this.output.knee.value = 6; this.output.ratio.value = 8;
       this.output.attack.value = .003; this.output.release.value = .12;
-      this.effectsBus.connect(this.output); this.ambienceBus.connect(this.output); this.output.connect(context.destination);
+      this.effectsBus.connect(this.output); this.musicBus.connect(this.output); this.output.connect(context.destination);
       context.onstatechange = () => {
         if (!this.context || this.destroyed) return;
         if (this.context.state !== "running") {
@@ -130,8 +144,11 @@ export class JourneySoundController {
   async activate(): Promise<boolean> {
     if (this.destroyed || !this.environment.isForeground()) return false;
     // Pointer/key capture may call this for every gesture. An already running
-    // controller must not cancel fades, restart ambience or replay old cues.
-    if (this.context?.state === "running" && this.snapshot.unlocked && !this.snapshot.paused) return true;
+    // controller must not cancel fades, restart music or replay old cues.
+    if (this.context?.state === "running" && this.snapshot.unlocked && !this.snapshot.paused) {
+      if (this.retryMusicAfter && Date.now() >= this.retryMusicAfter) this.syncMusic();
+      return true;
+    }
     const context = this.ensureContext();
     if (!context || context.state === "closed") return false;
     const token = ++this.activation;
@@ -144,7 +161,7 @@ export class JourneySoundController {
       }
       if (context.state !== "running") { this.update({ paused: true }); return false; }
       this.update({ unlocked: true, paused: false });
-      this.applyMix(true); this.syncAmbience();
+      this.applyMix(true); this.syncMusic();
       return true;
     } catch { if (token === this.activation) { this.stopAll(); this.update({ paused: true }); } return false; }
   }
@@ -153,7 +170,7 @@ export class JourneySoundController {
     if (this.destroyed || muted === this.snapshot.muted) return;
     this.update({ muted }); this.persist();
     if (muted) this.stopAll();
-    this.applyMix(muted); this.syncAmbience();
+    this.applyMix(muted); this.syncMusic();
   }
   setEffectsLevel(value: number) {
     if (this.destroyed) return;
@@ -161,24 +178,25 @@ export class JourneySoundController {
     if (!this.snapshot.effectsLevel) this.stopEffects();
     this.applyMix(!this.snapshot.effectsLevel);
   }
-  setAmbienceLevel(value: number) {
+  setMusicLevel(value: number) {
     if (this.destroyed) return;
-    this.update({ ambienceLevel: level(value, this.snapshot.ambienceLevel) }); this.persist();
-    this.applyMix(!this.snapshot.ambienceLevel); this.syncAmbience();
+    this.update({ musicLevel: level(value, this.snapshot.musicLevel) }); this.persist();
+    this.applyMix(!this.snapshot.musicLevel); this.syncMusic();
   }
   setMix(mix: JourneySoundMix) {
     if (this.destroyed) return;
     this.mix = { ...mix, voiceListening: mix.voiceListening ?? false };
     if (mix.microphoneBusy) this.stopAll();
-    this.applyMix(mix.microphoneBusy); this.syncAmbience();
+    this.applyMix(mix.microphoneBusy); this.syncMusic();
   }
   private applyMix(immediate = false) {
     const context = this.context;
-    if (!context || !this.effectsBus || !this.ambienceBus) return;
+    if (!context || !this.effectsBus || !this.musicBus) return;
     const silent = this.snapshot.muted || this.mix.microphoneBusy || this.snapshot.paused;
     const effects = silent ? 0 : this.snapshot.effectsLevel * .5 * (this.mix.voiceActive ? .24 : 1);
-    const ambience = silent || this.mix.voiceListening ? 0 : this.snapshot.ambienceLevel * (this.mix.voiceActive ? .18 : 1);
-    for (const [bus, value] of [[this.effectsBus, effects], [this.ambienceBus, ambience]] as const) {
+    const musicMultiplier = this.mix.voiceActive ? .18 : this.mix.conversationActive ? .58 : 1;
+    const music = silent || this.mix.voiceListening ? 0 : this.snapshot.musicLevel * musicMultiplier;
+    for (const [bus, value] of [[this.effectsBus, effects], [this.musicBus, music]] as const) {
       bus.gain.cancelScheduledValues(context.currentTime);
       if (immediate) bus.gain.setValueAtTime(value, context.currentTime);
       else { bus.gain.setValueAtTime(bus.gain.value, context.currentTime); bus.gain.linearRampToValueAtTime(value, context.currentTime + .035); }
@@ -234,30 +252,84 @@ export class JourneySoundController {
     }
   }
 
-  /** Synchronous guard for the PCM detector. Ambience is deliberately excluded.
+  /** Synchronous guard for the PCM detector. Music is deliberately excluded.
    * While true, handsfree may briefly hold input to avoid hearing its own cue. */
   isOutputActive = (): boolean => !!this.context && this.context.state === "running"
     && (this.effects.size > 0 || this.context.currentTime < this.outputTailUntil);
 
-  setAmbience(kind: JourneyAmbience | null, active = true) {
-    if (this.destroyed) return;
-    this.ambienceKind = active ? kind : null; this.syncAmbience();
+  setScore(score: RoomScore | null) {
+    if (this.destroyed || this.desiredScore === score) return;
+    this.desiredScore = score;
+    this.resumeMusicAt = 0;
+    this.retryMusicAfter = 0;
+    this.syncMusic();
   }
-  private syncAmbience() {
-    const kind = this.ambienceKind;
-    const shouldPlay = kind !== null && this.canPlay() && !this.mix.voiceListening && this.snapshot.ambienceLevel > 0;
-    if (!shouldPlay || this.playingAmbience !== kind) this.stopAmbience();
-    if (!shouldPlay || this.ambience || !this.context || !this.ambienceBus || !kind) return;
-    const context = this.context;
+
+  private syncMusic() {
+    const score = this.desiredScore, context = this.context;
+    if (!score || !context || !this.canPlay() || this.mix.voiceListening || this.snapshot.musicLevel === 0) {
+      this.stopMusic();
+      return;
+    }
+    if (this.pendingScore && this.pendingScore.score !== score) {
+      this.pendingScore.request.abort();
+      this.pendingScore = null;
+    }
+    if (this.music?.score === score || this.pendingScore || Date.now() < this.retryMusicAfter) return;
+    this.retryMusicAfter = 0;
+    const cached = this.scores.get(score);
+    if (cached) {
+      this.startMusic(context, score, cached);
+      return;
+    }
+    const request = new AbortController();
+    this.pendingScore = { score, request };
+    void this.environment.loadScore(context, score, request.signal).then(buffer => {
+      if (this.pendingScore?.request !== request) return;
+      this.pendingScore = null;
+      // Keep only the two latest tracks decoded, including on long mobile runs.
+      if (this.scores.size >= 2) this.scores.delete(this.scores.keys().next().value!);
+      this.scores.set(score, buffer);
+      this.startMusic(context, score, buffer);
+    }).catch(() => {
+      if (this.pendingScore?.request !== request) return;
+      this.pendingScore = null;
+      this.retryMusicAfter = Date.now() + 3000;
+    });
+  }
+
+  private startMusic(context: AudioContext, score: RoomScore, buffer: AudioBuffer) {
+    const now = context.currentTime;
+    let incoming: MusicSource | null = null;
     try {
-      const buffer = this.buffer(`ambience:${kind}`, () => renderJourneyAmbience(kind, context.sampleRate));
       const source = context.createBufferSource(), fade = context.createGain();
-      this.ambience = { source, nodes: [fade] };
-      fade.gain.setValueAtTime(0, context.currentTime);
-      fade.gain.linearRampToValueAtTime(1, context.currentTime + .15);
-      source.buffer = buffer; source.loop = true; source.connect(fade); fade.connect(this.ambienceBus);
-      source.start(context.currentTime); this.playingAmbience = kind;
-    } catch { this.stopAmbience(); this.pause(); this.update({ available: false }); }
+      const offset = this.resumeMusicAt % buffer.duration;
+      incoming = { source, fade, score, started: now, offset };
+      source.buffer = buffer;
+      source.loop = true;
+      fade.gain.setValueAtTime(0, now);
+      fade.gain.linearRampToValueAtTime(1, now + CROSSFADE_SECONDS);
+      source.connect(fade); fade.connect(this.musicBus!);
+      source.start(now, offset);
+    } catch {
+      this.releaseMusic(incoming);
+      this.retryMusicAfter = Date.now() + 3000;
+      return;
+    }
+    this.releaseMusic(this.fadingMusic);
+    const outgoing = this.music;
+    this.music = incoming;
+    this.fadingMusic = outgoing;
+    if (!outgoing) return;
+    outgoing.fade.gain.cancelScheduledValues(now);
+    const audible = Math.min(1, Math.max(0, (now - outgoing.started) / CROSSFADE_SECONDS));
+    outgoing.fade.gain.setValueAtTime(audible, now);
+    outgoing.fade.gain.linearRampToValueAtTime(0, now + CROSSFADE_SECONDS);
+    outgoing.source.onended = () => {
+      this.releaseMusic(outgoing, false);
+      if (this.fadingMusic === outgoing) this.fadingMusic = null;
+    };
+    outgoing.source.stop(now + CROSSFADE_SECONDS);
   }
   private release(tracked: TrackedSource, stop = true) {
     tracked.source.onended = null;
@@ -270,11 +342,23 @@ export class JourneySoundController {
     if (this.effects.size && this.context) this.outputTailUntil = this.context.currentTime + .15;
     for (const tracked of this.effects) this.release(tracked);
   }
-  private stopAmbience() {
-    if (this.ambience) this.release(this.ambience);
-    this.ambience = null; this.playingAmbience = null;
+  private releaseMusic(track: MusicSource | null, stop = true) {
+    if (!track) return;
+    track.source.onended = null;
+    if (stop) { try { track.source.stop(); } catch {} }
+    track.source.disconnect(); track.fade.disconnect();
   }
-  private stopAll() { this.stopEffects(); this.stopAmbience(); }
+  private stopMusic() {
+    this.pendingScore?.request.abort();
+    this.pendingScore = null;
+    if (this.music && this.context && this.music.score === this.desiredScore) {
+      this.resumeMusicAt = this.music.offset + Math.max(0, this.context.currentTime - this.music.started);
+    }
+    this.releaseMusic(this.music);
+    this.releaseMusic(this.fadingMusic);
+    this.music = null; this.fadingMusic = null;
+  }
+  private stopAll() { this.stopEffects(); this.stopMusic(); }
   pause() {
     if (this.destroyed) return;
     this.activation++; this.update({ paused: true }); this.stopAll(); this.applyMix(true);
@@ -287,8 +371,8 @@ export class JourneySoundController {
       this.context.onstatechange = null;
       try { void this.context.close().catch(() => {}); } catch {}
     }
-    this.effectsBus?.disconnect(); this.ambienceBus?.disconnect(); this.output?.disconnect();
-    this.context = null; this.buffers.clear(); this.seen.clear(); this.listeners.clear();
+    this.effectsBus?.disconnect(); this.musicBus?.disconnect(); this.output?.disconnect();
+    this.context = null; this.buffers.clear(); this.scores.clear(); this.seen.clear(); this.listeners.clear();
   }
 }
 

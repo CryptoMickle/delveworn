@@ -91,6 +91,8 @@
 
 @media (min-width: 681px) and (min-height: 580px) {
   .conversation { inset: 0; margin: auto; }
+  .portrait { align-items: start; }
+  .portrait > svg { position: sticky; top: 6rem; }
 }
 @media (max-width: 680px) {
   .body { grid-template-columns: minmax(0, 1fr); }

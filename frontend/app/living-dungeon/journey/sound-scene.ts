@@ -1,8 +1,5 @@
-import type { World } from './engine';
 import type { RoomBeat } from './room-events';
 import type { JourneySoundCue } from './sound-palette';
-import { here } from './engine';
-import { worksPassable, worksPowered } from './deep-rules';
 
 /** Translate confirmed presentation beats, never a proposal or imagined outcome. */
 export function soundForBeat(beat: RoomBeat): JourneySoundCue[] {
@@ -26,15 +23,4 @@ export function soundForBeat(beat: RoomBeat): JourneySoundCue[] {
     case 'broken': return [item?.tags.includes('wooden') ? 'wood-break' : 'sword-impact'];
     default: return [];
   }
-}
-export function roomAmbience(world: World): 'room' | 'fire' | 'water' | 'machine' | null {
-  if (world.won) return null;
-  const things = here(world);
-  if (world.room === 11 && things.some(t => t.id === 'heart-governor' && t.tags.includes('open') && !t.tags.includes('broken'))) return 'machine';
-  if (world.room === 6) {
-    if (worksPowered(world)) return 'machine';
-    if (!worksPassable(world)) return 'water';
-  }
-  if (things.some(t => t.tags.includes('burning') && !t.tags.includes('wet'))) return 'fire';
-  return 'room';
 }

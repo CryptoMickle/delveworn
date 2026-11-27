@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { JourneySoundController, JOURNEY_SOUND_STORAGE_KEY, type JourneySoundEnvironment } from "../app/living-dungeon/journey/sound-engine";
-import { JOURNEY_SOUND_CUES, renderJourneyAmbience, renderJourneyCue, type JourneyAmbience } from "../app/living-dungeon/journey/sound-palette";
+import { JOURNEY_SOUND_CUES, renderJourneyCue } from "../app/living-dungeon/journey/sound-palette";
 
 class Parameter {
   value = 0;
@@ -23,9 +23,10 @@ class Source extends Node {
   buffer: { duration: number } | null = null;
   loop = false;
   starts: number[] = [];
+  offsets: number[] = [];
   stops: number[] = [];
   onended: (() => void) | null = null;
-  start(when = 0) { this.starts.push(when); }
+  start(when = 0, offset = 0) { this.starts.push(when); this.offsets.push(offset); }
   stop(when = 0) { this.stops.push(when); }
   finish() { this.onended?.(); }
 }
@@ -58,6 +59,7 @@ function fixture(overrides: Partial<JourneySoundEnvironment> = {}) {
   let foreground = true, creations = 0, removed = 0;
   let visibility: (() => void) | null = null;
   const controller = new JourneySoundController({
+    loadScore: async () => ({ duration: 36 } as AudioBuffer),
     createContext: () => { creations++; return context as unknown as AudioContext; },
     isForeground: () => foreground,
     readPreference: () => null,
@@ -75,10 +77,10 @@ const rms = (data: Float32Array) => Math.sqrt(data.reduce((sum, value) => sum + 
 test("audio needs an explicit gesture; locked and suppressed events are never replayed", async () => {
   const f = fixture();
   assert.equal(f.controller.play("bell", 0, "before-gesture"), false);
-  f.controller.setAmbience("room");
+  f.controller.setScore("lantern");
   assert.equal(f.creations(), 0);
   assert.equal(await f.controller.activate(), true);
-  assert.equal(f.context.sources.length, 1, "only current ambience begins at unlock");
+  assert.equal(f.context.sources.length, 1, "only current music begins at unlock");
   assert.equal(f.controller.play("bell", 0, "before-gesture"), false);
   assert.equal(f.controller.play("stone-step", 0, "fresh"), true);
   assert.equal(f.context.sources[1].starts[0], f.context.currentTime);
@@ -87,17 +89,18 @@ test("audio needs an explicit gesture; locked and suppressed events are never re
   f.controller.destroy();
 });
 
-test("mute and independent effects/ambience preferences persist outside journey saves", async () => {
+test("mute and independent effects/music preferences persist outside journey saves", async () => {
   const f = fixture({ readPreference: () => JSON.stringify({ muted: true, effectsLevel: .3, ambienceLevel: .12 }) });
   assert.equal(f.controller.getSnapshot().effectsLevel, .3);
+  assert.equal(f.controller.getSnapshot().musicLevel, .12, "existing volume preference applies to music");
   await f.controller.activate();
-  f.controller.setAmbience("fire");
+  f.controller.setScore("hearth");
   assert.equal(f.controller.play("bell", 0, "muted"), false);
-  f.controller.setMuted(false);
+  f.controller.setMuted(false); await Promise.resolve();
   assert.equal(f.context.sources.length, 1);
   assert.equal(f.controller.play("bell", 0, "muted"), false);
-  f.controller.setEffectsLevel(.9); f.controller.setAmbienceLevel(.07);
-  assert.deepEqual(JSON.parse(f.preferences.at(-1)!), { muted: false, effectsLevel: .9, ambienceLevel: .07 });
+  f.controller.setEffectsLevel(.9); f.controller.setMusicLevel(.07);
+  assert.deepEqual(JSON.parse(f.preferences.at(-1)!), { muted: false, effectsLevel: .9, musicLevel: .07 });
   assert.equal(JOURNEY_SOUND_STORAGE_KEY, "delveworn_journey_sound_v1");
   f.controller.setMuted(true);
   assert.ok(f.context.sources.every(source => source.disconnected));
@@ -107,7 +110,7 @@ test("mute and independent effects/ambience preferences persist outside journey 
 });
 
 test("repeated gesture activation preserves current sources, fades and microphone suppression", async () => {
-  const f = fixture(); await f.controller.activate(); f.controller.setAmbience("fire");
+  const f = fixture(); await f.controller.activate(); f.controller.setScore("hearth"); await Promise.resolve();
   f.controller.play("bell", 0, "gesture-bell");
   f.controller.setMix({ voiceActive: true, microphoneBusy: false });
   const count = f.context.sources.length, events = f.context.gains.slice(0, 2).map(bus => bus.gain.events.length);
@@ -130,7 +133,7 @@ test("invalid preferences and denied storage do not prevent playback", async () 
     const f = fixture({ readPreference: () => value, writePreference: () => { throw Error("Storage blocked"); } });
     assert.equal(f.controller.getSnapshot().muted, false);
     f.controller.setEffectsLevel(.6); f.controller.setEffectsLevel(Number.NaN);
-    f.controller.setAmbienceLevel(.2);
+    f.controller.setMusicLevel(.2);
     assert.equal(f.controller.getSnapshot().effectsLevel, .6);
     assert.equal(await f.controller.activate(), true);
     assert.equal(f.controller.play("handover"), true);
@@ -138,8 +141,8 @@ test("invalid preferences and denied storage do not prevent playback", async () 
   }
 });
 
-test("voice ducks output; actual microphone input kills current effects and ambience", async () => {
-  const f = fixture(); await f.controller.activate(); f.controller.setAmbience("fire");
+test("voice ducks output; actual microphone input kills current effects and music", async () => {
+  const f = fixture(); await f.controller.activate(); f.controller.setScore("hearth"); await Promise.resolve();
   f.controller.play("bell", 0, "first");
   const normal = f.context.gains.map(bus => bus.gain.value);
   f.controller.setMix({ voiceActive: true, microphoneBusy: false });
@@ -152,14 +155,14 @@ test("voice ducks output; actual microphone input kills current effects and ambi
   assert.equal(f.controller.play("chain-fall", 0, "during-input"), false);
   const before = f.context.sources.length;
   f.controller.setMix({ voiceActive: false, microphoneBusy: false });
-  assert.equal(f.context.sources.length, before + 1, "only current ambience returns");
+  assert.equal(f.context.sources.length, before + 1, "only current music returns");
   assert.equal(f.controller.play("chain-fall", 0, "during-input"), false);
   assert.equal(f.context.gains[0].gain.value, normal[0]);
   f.controller.destroy();
 });
 
-test("open handsfree suppresses ambience while short effects remain available with a synchronous input guard", async () => {
-  const f = fixture(); await f.controller.activate(); f.controller.setAmbience("water");
+test("open handsfree suppresses music while short effects remain available with a synchronous input guard", async () => {
+  const f = fixture(); await f.controller.activate(); f.controller.setScore("river"); await Promise.resolve();
   assert.equal(f.controller.isOutputActive(), false, "room texture is not a short effect hold");
   f.controller.setMix({ voiceActive: false, microphoneBusy: false, voiceListening: true });
   assert.equal(f.context.sources[0].disconnected, true);
@@ -179,13 +182,13 @@ test("open handsfree suppresses ambience while short effects remain available wi
 });
 
 test("stop, pause and hide cancel scheduled ends and loops without catching up on return", async () => {
-  const f = fixture(); await f.controller.activate(); f.controller.setAmbience("room");
+  const f = fixture(); await f.controller.activate(); f.controller.setScore("lantern"); await Promise.resolve();
   f.controller.play("bell", 0, "bell");
   const bell = f.context.sources.at(-1)!;
   f.controller.stopEffects();
   assert.equal(bell.stops.at(-1), 0, "stop overrides the scheduled end immediately");
   assert.equal(bell.disconnected, true);
-  assert.equal(f.context.sources[0].disconnected, false, "Next may stop effects without discarding current ambience");
+  assert.equal(f.context.sources[0].disconnected, false, "Next may stop effects without discarding current music");
   f.controller.play("door-open", 0, "door");
   f.visibility(false);
   assert.ok(f.context.sources.every(source => source.disconnected));
@@ -204,7 +207,7 @@ test("stop, pause and hide cancel scheduled ends and loops without catching up o
 
 test("operating-system interruption clears sources and requires explicit reactivation", async () => {
   const f = fixture(); await f.controller.activate();
-  f.controller.play("chain-fall"); f.controller.setAmbience("machine");
+  f.controller.play("chain-fall"); f.controller.setScore("iron"); await Promise.resolve();
   f.context.interrupt();
   assert.ok(f.context.sources.every(source => source.disconnected));
   assert.equal(f.controller.getSnapshot().paused, true);
@@ -213,13 +216,13 @@ test("operating-system interruption clears sources and requires explicit reactiv
   f.context.state = "running"; f.context.onstatechange?.();
   assert.equal(f.context.state, "suspended", "the OS cannot resume stale presentation audio");
   await f.controller.activate();
-  assert.equal(f.context.sources.length, count + 1, "only the current machine texture restarts");
+  assert.equal(f.context.sources.length, count + 1, "only the current score restarts");
   f.controller.destroy();
 });
 
 test("a pending resume cannot resurrect audio after pause or destroy", async () => {
   for (const destroy of [false, true]) {
-    const f = fixture(); f.context.deferResume = true; f.controller.setAmbience("fire");
+    const f = fixture(); f.context.deferResume = true; f.controller.setScore("hearth");
     const pending = f.controller.activate();
     if (destroy) f.controller.destroy(); else f.controller.pause();
     f.context.resumePending!();
@@ -246,18 +249,60 @@ test("unsupported audio, blocked resume and disappearing device fail without bre
   f.controller.destroy();
 });
 
-test("world source changes stop obsolete ambience and zero volume stops its loop", async () => {
+test("rooms sharing a score continue playing; a new score crossfades and zero volume stops both", async () => {
   const f = fixture(); await f.controller.activate();
-  f.controller.setAmbience("fire"); f.controller.setAmbience("fire");
-  assert.equal(f.context.sources.length, 1, "unchanged source does not layer loops");
-  f.controller.setAmbience("water");
-  assert.equal(f.context.sources[0].disconnected, true);
+  f.controller.setScore("lantern"); f.controller.setScore("lantern"); await Promise.resolve();
+  assert.equal(f.context.sources.length, 1);
+  f.context.currentTime += 2;
+  f.controller.setScore("river"); await Promise.resolve();
   assert.equal(f.context.sources.length, 2);
-  f.controller.setAmbienceLevel(0);
-  assert.equal(f.context.sources[1].disconnected, true);
-  f.controller.setAmbienceLevel(.2);
-  f.controller.setAmbience("water", false);
+  assert.equal(f.context.sources[0].stops.at(-1), f.context.currentTime + .45);
+  assert.equal(f.context.sources[1].starts[0], f.context.currentTime);
+  assert.equal(f.context.sources[1].loop, true);
+  f.context.currentTime += 3;
+  f.controller.setMusicLevel(0);
   assert.ok(f.context.sources.every(source => source.disconnected));
+  f.controller.setMusicLevel(.2);
+  assert.equal(f.context.sources.length, 3, "decoded score can resume from cache");
+  assert.equal(f.context.sources[2].offsets[0], 3, "restores the phrase where it was muted");
+  f.controller.setScore(null);
+  assert.ok(f.context.sources.every(source => source.disconnected));
+  f.controller.destroy();
+});
+
+test("a delayed or failed track load never starts in a different room or after leaving the page", async () => {
+  const requests: Array<{ signal: AbortSignal; resolve: (buffer: AudioBuffer) => void; reject: (error: Error) => void }> = [];
+  const f = fixture({ loadScore: (_context, _score, signal) => new Promise((resolve, reject) => requests.push({ signal, resolve, reject })) });
+  f.controller.setScore("lantern"); await f.controller.activate();
+  f.controller.setScore("river");
+  assert.equal(requests[0].signal.aborted, true);
+  requests[0].resolve({duration: 36} as AudioBuffer); await Promise.resolve();
+  assert.equal(f.context.sources.length, 0);
+  requests[1].reject(Error("Offline")); await Promise.resolve(); await Promise.resolve();
+  assert.equal(f.controller.getSnapshot().available, true);
+  assert.ok(f.controller.play("bell"));
+  f.controller.setScore("iron");
+  f.controller.pause();
+  assert.equal(requests[2].signal.aborted, true);
+  requests[2].resolve({duration: 36} as AudioBuffer); await Promise.resolve();
+  assert.equal(f.context.sources.filter(source => source.loop).length, 0);
+  await f.controller.activate(); f.controller.destroy();
+  assert.equal(requests[3].signal.aborted, true);
+  requests[3].resolve({duration: 36} as AudioBuffer); await Promise.resolve();
+  assert.equal(f.context.sources.filter(source => source.loop).length, 0);
+});
+
+test("opening a conversation ducks only the music, without restarting its phrase", async () => {
+  const f = fixture();
+  f.controller.setScore("hearth"); await f.controller.activate();
+  const [effects, music] = f.context.gains;
+  const effectsLevel = effects.gain.value, normal = music.gain.value;
+  f.controller.setMix({ voiceActive: false, microphoneBusy: false, conversationActive: true });
+  assert.equal(effects.gain.value, effectsLevel);
+  assert.ok(music.gain.value > 0 && music.gain.value < normal);
+  f.controller.setMix({ voiceActive: false, microphoneBusy: false });
+  assert.equal(music.gain.value, normal);
+  assert.equal(f.context.sources.length, 1);
   f.controller.destroy();
 });
 
@@ -300,20 +345,4 @@ test("foley is finite, bounded, distinct and deterministic without gameplay rand
     assert.ok(rms(bell.slice(2400, 6000)) > rms(bell.slice(-6000)) * 4, "bell resonance decays instead of sustaining a note");
     assert.throws(() => renderJourneyCue("bell", 0), RangeError);
   } finally { Math.random = original; }
-});
-
-test("room, fire, water and machine textures stay quiet with a continuous loop boundary", () => {
-  const hashes = new Set<string>();
-  for (const kind of ["room", "fire", "water", "machine"] as JourneyAmbience[]) {
-    const data = renderJourneyAmbience(kind, 24000);
-    assert.equal(data.length, 24000 * 8);
-    assert.ok(data.every(value => Number.isFinite(value) && Math.abs(value) < .3));
-    assert.ok(rms(data) > .002 && rms(data) < .055);
-    let differences = 0;
-    for (let i = 1; i < data.length; i++) differences += (data[i] - data[i - 1]) ** 2;
-    const typicalStep = Math.sqrt(differences / (data.length - 1));
-    assert.ok(Math.abs(data[0] - data.at(-1)!) < typicalStep * 4, "loop join stays within the texture's normal sample movement");
-    hashes.add(hash(data));
-  }
-  assert.equal(hashes.size, 4);
 });

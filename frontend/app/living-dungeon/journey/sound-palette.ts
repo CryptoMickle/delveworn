@@ -5,7 +5,6 @@ export const JOURNEY_SOUND_CUES = [
   "fire-ignite", "fire-extinguish", "machine-start", "machine-stop",
 ] as const;
 export type JourneySoundCue = typeof JOURNEY_SOUND_CUES[number];
-export type JourneyAmbience = "room" | "fire" | "water" | "machine";
 
 const durations: Record<JourneySoundCue, number> = {
   "stone-step": .28, bell: .82, "key-lock": .46, "chain-fall": .92,
@@ -117,37 +116,4 @@ export function renderJourneyCue(cue: JourneySoundCue, sampleRate: number, varia
   const gain = .7 / Math.max(.7, peak);
   for (let i = 0; i < data.length; i++) data[i] *= gain;
   return data;
-}
-
-/** A quiet eight-second seamless texture. No dramatic cue or hidden danger. */
-export function renderJourneyAmbience(kind: JourneyAmbience, sampleRate: number): Float32Array {
-  if (!Number.isFinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000) throw new RangeError("Unsupported sample rate");
-  const kinds: JourneyAmbience[] = ["room", "fire", "water", "machine"];
-  const index = kinds.indexOf(kind);
-  if (index < 0) throw new RangeError("Unknown journey ambience");
-  const rng = random(0x264caf + index * 113);
-  const length = Math.round(sampleRate * 8), overlap = Math.round(sampleRate * .35);
-  const raw = new Float32Array(length + overlap);
-  let low = 0, mid = 0, crackle = 0;
-  const bass = 1 - Math.exp(-2 * Math.PI * (kind === "water" ? 310 : 115) / sampleRate);
-  const treble = 1 - Math.exp(-2 * Math.PI * 2200 / sampleRate);
-  for (let i = 0; i < raw.length; i++) {
-    const white = rng() * 2 - 1, t = i / sampleRate;
-    low += bass * (white - low); mid += treble * (white - mid);
-    if (kind === "fire" && rng() < 3 / sampleRate) crackle = .04 + rng() * .09;
-    crackle *= Math.exp(-1 / (sampleRate * .009));
-    let value = low * .18;
-    if (kind === "fire") value += mid * .055 + white * crackle;
-    if (kind === "water") value = low * .3 + mid * .08 * (.7 + .3 * Math.sin(t * 1.8));
-    if (kind === "machine") value = low * .35 * (.7 + .3 * Math.sin(t * 27) ** 2) + mid * .015;
-    raw[i] = value;
-  }
-  const result = raw.slice(overlap);
-  // Replace the end with a crossfade into the prefix that precedes result[0].
-  for (let i = 0; i < overlap; i++) {
-    const mix = .5 - .5 * Math.cos(Math.PI * i / (overlap - 1));
-    const at = length - overlap + i;
-    result[at] = result[at] * (1 - mix) + raw[i] * mix;
-  }
-  return result;
 }
