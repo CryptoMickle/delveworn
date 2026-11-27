@@ -16,7 +16,7 @@ const upstream = (json: unknown) => Response.json({status:"completed", output:[{
 test("fresh provider response for every chat; only checked local requests and this speaker's conversation are sent", async () => {
   const body = {...fresh(), history: [{player:"Who are you?", reply:"I keep watch."}]};
   const world = restoreSave(body.save)!;
-  const contexts: {history: {player: string; reply: string}[]; facts: {openingWords?: string; availableRequests: {label: string}[]}}[] = [];
+  const contexts: {history: {player: string; reply: string}[]; facts: {description: string; roomObjects: string[]; openingWords?: string; availableRequests: {label: string}[]}}[] = [];
   const fetchImpl: typeof fetch = async (endpoint,init) => {
     assert.equal(endpoint,"https://api.openai.com/v1/responses");
     const posted = JSON.parse(String(init?.body));
@@ -34,6 +34,9 @@ test("fresh provider response for every chat; only checked local requests and th
   assert.equal(contexts.length,2);
   assert.deepEqual(contexts[0].history,body.history);
   assert.equal(contexts[0].facts.openingWords,"An inspection? What are you here to inspect?");
+  assert.match(contexts[0].facts.description, /goblin guard/i);
+  assert.ok(contexts[0].facts.roomObjects.includes("Coil of rope"));
+  assert.ok(!contexts[0].facts.roomObjects.includes("Iron key"));
   assert.ok(contexts[0].facts.availableRequests.some(action => action.label.includes("Borrow Gary")));
   assert.doesNotMatch(JSON.stringify(contexts[0]),/Beast Pens|kevin|archive-thud-record|queuedActions|"effects"/i);
   assert.deepEqual(restoreSave(body.save),world);

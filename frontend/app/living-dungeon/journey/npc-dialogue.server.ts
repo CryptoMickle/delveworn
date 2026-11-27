@@ -4,7 +4,7 @@ import { characterName } from "../character-identity";
 import { selectAiFunding, type AiFunding } from "./ai-funding.server";
 import { campaignArrival } from "./campaign-arrival";
 import { journeyLost, opponents, subdued } from "./combat";
-import { here, restoreSave, type World } from "./engine";
+import { here, restoreSave, roomConditions, type World } from "./engine";
 import { npcMotive } from "./npc-motives";
 import { openingInspection } from "./opening-story";
 import { actionsForThing } from "./quick-actions";
@@ -56,7 +56,10 @@ function speakerFacts(world: World, id: string) {
   const room = roomDefinition(world.room);
   const gate = local.find(item => item.id === room.door);
   return {
-    name: characterName(speaker), voice: voices[id], room: room.name, condition: speaker.tags,
+    name: characterName(speaker), voice: voices[id], description: speaker.description, room: room.name, condition: speaker.tags,
+    roomObjects: roomConditions(world).dark ? [] : local.filter(item =>
+      item.kind === "object" && item.room === world.room && ["entry", "table", "gate"].includes(item.place)
+    ).map(item => item.name),
     peopleHere: local.filter(item => item.kind === "person").map(person => ({
       name: characterName(person), restrained: person.tags.includes("bound"),
     })),
