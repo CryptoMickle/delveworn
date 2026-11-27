@@ -251,7 +251,7 @@
 
 .actorLabel{position:absolute;transform:translate(-50%,-50%);z-index:1090;pointer-events:none;white-space:nowrap;font-size:clamp(11px,1.1vw,14px);font-weight:700;line-height:1.3;padding:2px 5px;border-radius:4px;color:#f3ecd6;background:#101c16bc;text-shadow:0 1px 2px #000}
 .actorLabel[data-selected]{box-shadow:0 0 0 1px #d3dfae}
-.page .crossing{position:absolute;left:79%;top:38%;width:18%;height:18%;padding:0;border:0;background:transparent;z-index:2;filter:drop-shadow(0 2px 3px #000)}
+.page .crossing{position:absolute;left:42%;top:12%;width:18%;height:18%;padding:0;border:0;background:transparent;z-index:2;filter:drop-shadow(0 2px 3px #000)}
 .crossing svg{display:block;width:100%;height:100%;pointer-events:none}
 .labelLeaders,.materialLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none}
 .labelLeaders{z-index:1089;stroke:#c4caaeaa;stroke-width:1}
@@ -536,8 +536,6 @@
 .painting[data-discovery-room="13"] .zoneEntry{left:7%;bottom:5%}
 .painting[data-discovery-room="13"] .atmosphere{background:linear-gradient(110deg,#59795108,#acb77b0a)}
 
-.courtThrone{position:absolute;left:57%;top:40%;width:18%;aspect-ratio:1145/1374;transform:translate(-50%,-100%);z-index:200;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
-.courtThrone img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* Keep the checked return visible before its optional explanation on small screens. */
 .travelRecovery>button>span,.travelRecovery>button>small{display:block}
@@ -600,3 +598,17 @@
 
 /* Rider and mount share hooves but retain their own inspectable targets. */
 .page .figure[data-mounted] > .figureHealth { top: -5px; bottom: auto; }
+
+/* Buttons mark the actual painted opening. Its surround and shadows are part of the room. */
+.page .painting .roomProp[data-wall-opening]{transform:none;aspect-ratio:auto;filter:none;background:transparent;box-shadow:none}
+.page .painting .roomProp[data-wall-opening]::after{display:none}
+.page .painting .roomProp[data-wall-opening]>small{top:100%;bottom:auto;left:50%;transform:translate(-50%,1px);max-width:none}
+.page .painting .roomProp[data-wall-opening]::before{content:"";position:absolute;left:50%;top:50%;width:100%;height:100%;min-width:32px;min-height:32px;transform:translate(-50%,-50%)}
+.page .painting .roomProp[data-wall-opening]:is(:focus-visible,[aria-pressed=true]){outline:1px solid #dbbf835e;outline-offset:1px}
+.page .painting .workspace>svg{filter:none}
+.page .painting .workspace::before{content:none}
+.paintedThrone{position:absolute;z-index:270;pointer-events:none}
+.page .painting .workspace .zoneTable{opacity:0}
+.page .painting .workspace:focus-within .zoneTable{opacity:1}
+/* Room pixels, actors and target regions use one coordinate system in both views. */
+.page .painting[data-room-painting]{aspect-ratio:3/2}

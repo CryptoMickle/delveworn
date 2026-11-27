@@ -124,7 +124,7 @@ export function discoveryPersonPlacementAllowed(world: World, id: string, point:
 
 export function discoveryTorchPosition(world: World): Point | null {
   if (!discoveryRoom(world)) return null;
-  return world.room === 13 ? { left: 8, top: 27 } : world.room === 14 ? { left: 49, top: 22 } : { left: 8, top: 20 };
+  return world.room === 13 ? { left: 17, top: 20 } : world.room === 14 ? { left: 49, top: 22 } : { left: 8, top: 20 };
 }
 
 /** Native alpha bounds control framing only; the generated files stay intact. */

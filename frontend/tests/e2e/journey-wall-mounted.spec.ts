@@ -103,7 +103,7 @@ for (const view of ['page', 'room'] as const) for (const open of [false, true]) 
       await expect(target.locator(`[data-object-label="${fixture.id}"]`)).toBeVisible();
       const geometry = await target.evaluate(node => {
         const room = node.closest('[data-room-painting]')!.getBoundingClientRect();
-        const art = node.querySelector('svg')!.getBoundingClientRect();
+        const art = node.getBoundingClientRect();
         return { left: (art.left - room.left) / room.width, right: (art.right - room.left) / room.width,
           top: (art.top - room.top) / room.height, bottom: (art.bottom - room.top) / room.height };
       });
@@ -111,7 +111,8 @@ for (const view of ['page', 'room'] as const) for (const open of [false, true]) 
       expect(geometry.top).toBeGreaterThanOrEqual(-.002); expect(geometry.bottom).toBeLessThanOrEqual(.18);
     }
     const wall = floor(page).locator('[data-scene-target="discovery-wall"]');
-    await expect(wall.locator('image')).toHaveAttribute('href', `/living-dungeon/discovery/weak-wall-${open ? 'broken' : 'intact'}-v1.webp`);
+    await expect(wall.locator('image')).toHaveCount(0);
+    await expect(floor(page).locator('[data-wall-insert="discovery-wall"]')).toHaveAttribute('src', `/living-dungeon/architecture/discovery-wall-${open ? 'breach' : 'crack'}.webp`);
     expect(await raw(page)).toBe(initialRaw);
     await floor(page).screenshot({ path: info.outputPath(`wall-mounted-${view}-${open ? 'open' : 'intact'}.png`) });
     for (let index = 0; index < fixtures.length; index++) await inspectDuringWalk(page, index);

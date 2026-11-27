@@ -23,10 +23,11 @@ import {forgeReady,foundryCooled,escapeRoutesOpen,heartStopped,sealAuthority} fr
 import { deeperJourney } from "./side-trip";
 import { liftReady, worksCrossing, worksPassable, worksPowered } from "./deep-rules";
 import { CHARACTER_SCALE, CHARACTER_ART_SCALE, MOUNTED_ART_SCALE, visibleActorHeight, sceneSize, type SceneCharacter } from "../scene-scale";
-import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
-import {GateArtwork} from "./painted-props";
+import { WaterJugArtwork, WallTorchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
+import { WallChanges, FurnitureOcclusion } from "./architecture-art";
+import { openingState, paintedBox, roomPainting } from "./room-architecture";
 import {loadingRampState} from "./repair-description";
-import { CrossingArt, EchoPreparations, DiscoveryStatus, DiscoveryScenery, RiverSupportArt } from "./world-art";
+import { CrossingArt, EchoPreparations, DiscoveryStatus, RiverSupportArt } from "./world-art";
 import { roomLayout, sceneLocation, BENCH_POSITION } from "./scene-layout";
 import { roomMaterials } from "./scene-details";
 import { SceneAnnotations, RoomMaterials } from "./scene-annotations";
@@ -185,9 +186,11 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
     },
   }));
   const remaining = Math.min(...things.filter(t => conditions.fires.includes(t.id)).map(t => Math.max(0, (t.litAt ?? world.turn) + 2 - world.turn)));
+  const plate = roomPainting(world.room);
   const renderProp = (t: Thing, benchIndex?: number) => {
     const bench = benchIndex !== undefined, torch = isMountedTorch(t), door = t.id === room.door || t.id === "supply-hatch" || discoveryPortal(world, t.id);
     const wallMount = discoveryWallMount(world, t.id);
+    const opening = plate?.portals[t.id];
     const installedSupports = t.id === "safari-river" ? riverSupports(world) : [];
     const riverSpans = installedSupports.length > 0;
     const spot = riverSpans ? { left: 54, top: 78 } : wallMount ?? (bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : t.id === "equipped-sword" && t.position ? t.position : layout.pointFor(t.id));
@@ -199,8 +202,8 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
     const actionId = `${descriptionPrefix}-inspect-${t.id}`;
     const caption = discoveryLabel ?? (torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? t.id === "supply-hatch" ? <>ALCOVE<br/>{t.tags.includes("open")?"OPEN":"LOCKED"}</> : t.id === "alcove-return" ? <>TO KEVIN<br/>{t.tags.includes("open")?"OPEN":"LATCH CLOSED"}</> : t.id === "stores-door" && world.living ? <>{t.tags.includes("open")?"OPEN":"CLOSED"}<br/>{loadingRampState(world)==="rope"?"LINE SECURED":loadingRampState(world)==="broken"?"RAMP BROKEN":"RAMP REPAIRED"}</> : holdingGate(world) ? "MILO HOLDS" : conditions.braced ? tiedOpenMaterial(world,t.id) ? "TIED OPEN" : "BRACED OPEN" : t.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? <>CONDUIT<br />{t.tags.includes("open") && !t.tags.includes("broken") ? "OPEN" : "STOPPED"}</> : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : t.water !== undefined ? t.id === "echo-water" ? t.water > 0 ? `RESERVE ${t.water}` : "EMPTY RESERVE" : `WATER ${t.water}` : machine ? <>{propName}<br /><span data-machine-label={t.id}>{machine.label}</span></> : propName);
     const captionDescribesState = !riverSpans && (typeof caption !== "string" || caption.toLowerCase() !== propName.toLowerCase());
-    return <Fragment key={t.id}><button data-scene-target={t.id} data-stage-target={t.id === room.door ? t.tags.includes("open") ? "exit-open" : "exit-closed" : undefined} data-wall-mounted={wallMount ? true : undefined} data-discovery-terrain={terrain ? t.id : undefined} data-river-construction={discovery?.asset === RIVER_BRIDGE_ASSET || undefined} data-machine={machine ? true : undefined} data-source={t.id === "lift-route-plan" || undefined} data-in-transit={playback.beat?.kind === "transfer" && playback.beat.target === t.id && playback.beat.interaction?.kind === "place" || undefined} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...footprint, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: riverSpans ? 690 : bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-labelledby={riverSpans ? `${actionId} ${captionId}` : actionId} aria-describedby={captionDescribesState ? `${captionId} ${descriptionPrefix}-${t.id}` : `${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!wallMount && !torch && !door && t.id !== "conduit" && t.id !== "bell" && t.id !== "lift-route-plan" && t.id !== "archive-thud-record" && t.water === undefined || undefined}>
-      {riverSpans ? <RiverSupportArt supports={installedSupports} /> : terrain ? <span className={styles.terrainTarget} aria-hidden="true" /> : discovery ? <LoosePropArt thing={t} world={world} speed={playback.speed} /> : t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : door ? <GateArtwork thing={t}/> : t.id === "conduit" ? <AtlasSprite part="relay" /> : <LoosePropArt thing={t} world={world} speed={playback.speed} />}
+    return <Fragment key={t.id}><button data-scene-target={t.id} data-stage-target={t.id === room.door ? t.tags.includes("open") ? "exit-open" : "exit-closed" : undefined} data-wall-mounted={wallMount ? true : undefined} data-discovery-terrain={terrain ? t.id : undefined} data-river-construction={discovery?.asset === RIVER_BRIDGE_ASSET || undefined} data-wall-opening={opening ? openingState(world,t) : undefined} data-machine={machine ? true : undefined} data-source={t.id === "lift-route-plan" || undefined} data-in-transit={playback.beat?.kind === "transfer" && playback.beat.target === t.id && playback.beat.interaction?.kind === "place" || undefined} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...(opening ? paintedBox(opening.hit ?? opening.box) : { ...footprint, left: `${spot.left}%`, top: `${spot.top}%` }), zIndex: riverSpans ? 690 : bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-labelledby={riverSpans ? `${actionId} ${captionId}` : actionId} aria-describedby={captionDescribesState ? `${captionId} ${descriptionPrefix}-${t.id}` : `${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!wallMount && !torch && !door && t.id !== "conduit" && t.id !== "bell" && t.id !== "lift-route-plan" && t.id !== "archive-thud-record" && t.water === undefined || undefined}>
+      {opening ? null : riverSpans ? <RiverSupportArt supports={installedSupports} /> : terrain ? <span className={styles.terrainTarget} aria-hidden="true" /> : discovery ? <LoosePropArt thing={t} world={world} speed={playback.speed} /> : t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : t.id === "conduit" ? <AtlasSprite part="relay" /> : <LoosePropArt thing={t} world={world} speed={playback.speed} />}
 
       {(t.water !== undefined || torch || door || t.id === "conduit" || t.id === "bell") && <ConditionArt thing={t.id==="stores-door"?{...t,tags:t.tags.filter(tag=>tag!=="broken")}:t} covered={world.attachments.some(a => a.target === t.id && a.mode === "smother")} />}
       {door && t.id !== "stores-door" && t.id === room.door && conditions.braced && !holdingGate(world) && !tiedOpenMaterial(world,t.id) && <span className={styles.doorBrace} role="img" aria-label="The gate is held open by a support" />}
@@ -252,7 +255,8 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
       }}>
       <Image
         key={room.art}
-        src={room.art}
+        unoptimized
+        src={plate ? `/living-dungeon/${plate.background}` : room.art}
         alt=""
         fill
         loading="eager"
@@ -260,6 +264,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
         sizes="(max-width: 700px) 100vw, (max-width: 1180px) 80vw, 1020px"
         className={stage.backdrop}
       />
+      <WallChanges world={world} things={things} />
       <div className={stage.light} data-sunlight={world.room === 13 || undefined} aria-hidden="true" />
       <div className={styles.atmosphere} aria-hidden="true" />
       {deeperJourney(world) && world.room===6 && <svg className={styles.worksWater} viewBox="0 0 1000 667" role="img" aria-label={worksPassable(world)?"The water has drained from the passage":"Floodwater covers the passage to the old lift"} data-water-state={worksPassable(world)?"drained":"flooded"}>
@@ -267,10 +272,12 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
         <path d={worksPassable(world)?"M780 230Q900 210 1000 232V574Q865 562 735 550Z":"M680 209Q862 177 1000 210V591Q838 579 657 532Z"} fill="url(#works-water-fade)"/>
         <path d={worksPassable(world)?"M860 267Q930 258 1000 266":"M765 247Q882 235 1000 250"} fill="none" stroke="#b6d6d0" strokeWidth="3" opacity={worksPassable(world)?".25":".55"}/>
       </svg>}
-      <DiscoveryScenery world={world} />
+      {world.room === 15 && plate?.furniture && <span className={styles.paintedThrone} data-discovery-scenery="throne" aria-hidden="true" style={paintedBox(plate.furniture.box)}>
+        <FurnitureOcclusion background={plate.background} {...plate.furniture} />
+      </span>}
       <CrossingArt world={world} onSelect={onSelect} /><EchoPreparations world={world} />
       {hasWorkbench(world) && <div className={styles.workspace} style={{ left: `${BENCH_POSITION.left}%`, top: `${BENCH_POSITION.top}%`, width: `${WORKBENCH_WIDTH / 10}%`, aspectRatio: String(WORKBENCH_ASPECT), zIndex: Math.round(BENCH_POSITION.top * 10) }} role="group" aria-label="Worktable">
-        <WorkbenchArtwork />{layout.bench.map((t, i) => materials.bench.includes(t) ? renderProp(t, i) : null)}
+        {plate?.furniture && <FurnitureOcclusion background={plate.background} {...plate.furniture} />}{layout.bench.map((t, i) => materials.bench.includes(t) ? renderProp(t, i) : null)}
         <span data-room-landmark="workspace" className={styles.zoneTable}>WORKSPACE</span>
       </div>}
       {layout.people.map(t => {

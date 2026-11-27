@@ -50,8 +50,3 @@ export function DiscoveryStatus({world}:{world:World}) {
     : null;
   return text ? <p className={styles.deepStatus} role="status" data-discovery-status={world.room}>{text}</p> : null;
 }
-
-export function DiscoveryScenery({world}:{world:World}) {
-  if (!world.discovery || world.room !== 15) return null;
-  return <span className={styles.courtThrone} aria-hidden="true" data-discovery-scenery="throne"><Image src="/living-dungeon/discovery/throne-v1.webp" width={1145} height={1374} alt="" sizes="(max-width: 760px) 18vw, 180px" /></span>;
-}

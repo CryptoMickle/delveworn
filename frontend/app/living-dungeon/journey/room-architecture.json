@@ -1,0 +1,435 @@
+{
+  "0": {
+    "background": "architecture/0-room.webp",
+    "portals": {
+      "door": {
+        "box": [
+          629,
+          2,
+          74,
+          76
+        ],
+        "states": {
+          "open": "door-tunnel.webp"
+        }
+      },
+      "discovery-stairs": {
+        "box": [
+          40,
+          208,
+          86,
+          64
+        ],
+        "states": {
+          "closed": "discovery-stairs-wood.webp",
+          "open": "discovery-stairs-stairs.webp"
+        }
+      },
+      "discovery-wall": {
+        "box": [
+          66,
+          2,
+          66,
+          71
+        ],
+        "states": {
+          "closed": "discovery-wall-crack.webp",
+          "open": "discovery-wall-breach.webp",
+          "broken": "discovery-wall-breach.webp"
+        }
+      },
+      "discovery-face": {
+        "box": [
+          332,
+          0,
+          100,
+          77
+        ],
+        "states": {
+          "open": "discovery-face-mouth.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "1": {
+    "background": "architecture/1-room.webp",
+    "portals": {
+      "stores-door": {
+        "box": [
+          333,
+          0,
+          104,
+          68
+        ],
+        "states": {
+          "open": "stores-door-tunnel.webp"
+        }
+      },
+      "supply-hatch": {
+        "box": [
+          55,
+          3,
+          55,
+          65
+        ],
+        "states": {
+          "closed": "supply-hatch-iron.webp",
+          "open": "supply-hatch-stairs.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "2": {
+    "background": "architecture/2-room.webp",
+    "portals": {
+      "archive-door": {
+        "box": [
+          652,
+          0,
+          57,
+          91
+        ],
+        "states": {
+          "open": "archive-door-tunnel.webp"
+        }
+      },
+      "conduit": {
+        "box": [
+          76,
+          9,
+          41,
+          56
+        ],
+        "states": {
+          "closed": "conduit-wood.webp",
+          "open": "conduit-iron.webp",
+          "broken": "conduit-breach.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "3": {
+    "background": "architecture/3-room.webp",
+    "portals": {
+      "echo-door": {
+        "box": [
+          643,
+          1,
+          65,
+          77
+        ],
+        "states": {
+          "open": "echo-door-tunnel.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "5": {
+    "background": "architecture/5-room.webp",
+    "portals": {
+      "alcove-return": {
+        "box": [
+          650,
+          3,
+          64,
+          72
+        ],
+        "states": {
+          "open": "alcove-return-stairs.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "6": {
+    "background": "architecture/6-room.webp",
+    "portals": {
+      "works-exit": {
+        "box": [
+          690,
+          124,
+          63,
+          166
+        ],
+        "states": {
+          "closed": "works-exit-iron.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "7": {
+    "background": "architecture/7-room.webp",
+    "portals": {
+      "pens-exit": {
+        "box": [
+          565,
+          0,
+          125,
+          93
+        ],
+        "states": {
+          "open": "pens-exit-tunnel.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "8": {
+    "background": "architecture/8-room.webp",
+    "portals": {
+      "lift-exit": {
+        "box": [
+          326,
+          0,
+          114,
+          128
+        ],
+        "states": {
+          "closed": "lift-exit-iron.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "9": {
+    "background": "architecture/9-room.webp",
+    "portals": {
+      "foundry-exit": {
+        "box": [
+          690,
+          124,
+          63,
+          166
+        ],
+        "states": {
+          "closed": "foundry-exit-iron.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "10": {
+    "background": "architecture/10-room.webp",
+    "portals": {
+      "office-exit": {
+        "box": [
+          690,
+          124,
+          63,
+          166
+        ],
+        "states": {
+          "open": "office-exit-tunnel.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "11": {
+    "background": "architecture/11-room.webp",
+    "portals": {
+      "heart-exit": {
+        "box": [
+          690,
+          124,
+          63,
+          166
+        ],
+        "states": {
+          "closed": "heart-exit-iron.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        223,
+        180.5,
+        230,
+        96
+      ],
+      "mask": "items/workbench-v1.webp"
+    }
+  },
+  "12": {
+    "background": "discovery/undercroft-v1.webp",
+    "portals": {
+      "undercroft-return": {
+        "box": [
+          87,
+          0,
+          104,
+          150
+        ],
+        "states": {
+          "closed": "undercroft-return-iron.webp"
+        }
+      }
+    }
+  },
+  "13": {
+    "background": "discovery/safari-river-v1.webp",
+    "portals": {
+      "safari-return": {
+        "box": [
+          58,
+          15,
+          41,
+          78
+        ],
+        "hit": [
+          35,
+          0,
+          99,
+          117
+        ],
+        "states": {
+          "closed": "safari-return-wood.webp"
+        }
+      }
+    }
+  },
+  "14": {
+    "background": "discovery/face-passage-v1.webp",
+    "portals": {
+      "face-return": {
+        "box": [
+          131,
+          47,
+          73,
+          65
+        ],
+        "hit": [
+          113,
+          20,
+          111,
+          99
+        ],
+        "states": {
+          "closed": "face-return-iron.webp"
+        }
+      },
+      "hidden-court-door": {
+        "box": [
+          581,
+          0,
+          82,
+          91
+        ],
+        "states": {
+          "closed": "hidden-court-door-seam.webp",
+          "open": "hidden-court-door-tunnel.webp"
+        }
+      }
+    }
+  },
+  "15": {
+    "background": "architecture/15-room.webp",
+    "portals": {
+      "court-return": {
+        "box": [
+          21,
+          90,
+          59,
+          114
+        ],
+        "states": {
+          "open": "court-return-tunnel.webp"
+        }
+      }
+    },
+    "furniture": {
+      "box": [
+        330,
+        6,
+        108,
+        130
+      ],
+      "mask": "discovery/throne-v1.webp"
+    }
+  }
+}

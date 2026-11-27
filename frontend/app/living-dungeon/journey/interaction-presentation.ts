@@ -1,3 +1,4 @@
+import { paintedContact } from "./room-architecture";
 import type { CharacterActing } from './character-motion';
 import type { Thing, World } from './engine';
 import type { RoomBeat } from './room-events';
@@ -29,6 +30,8 @@ export function paintedPropSize(thing: Thing, world: World) {
 }
 export function interactionTarget(feet: Point, thing: Thing | undefined, world: World): Point {
   if (!thing || thing.kind === 'person') return feet;
+  const contact = paintedContact(world,thing.id);
+  if (contact) return contact;
   const anchor = discoveryWallMount(world, thing.id) ?? feet;
   return { left: anchor.left, top: anchor.top - paintedPropSize(thing, world).height / 6.67 * .45 };
 }
