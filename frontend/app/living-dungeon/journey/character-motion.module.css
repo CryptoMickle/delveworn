@@ -25,8 +25,10 @@
   .actor[data-character-motion=distracted] .body{animation:listen 4.2s ease-in-out infinite}
   .actor[data-character-motion=fighting] .body{animation:guard 2.4s ease-in-out infinite}
   .actor[data-character-motion=holding] .body{animation:holding 3.2s ease-in-out infinite}
-  .actor[data-character-motion=walking]:not([data-character=player]) .body{animation:step var(--character-step-duration) ease-in-out infinite}
+  .actor[data-character-motion=walking]:not([data-character=player],[data-character=milo]) .body{animation:step var(--character-step-duration) ease-in-out infinite}
   .actor[data-character=player] .facing :global(.dungeon-avatar-leg){animation-duration:var(--character-gait-duration)}
+
+  .actor[data-action-motion=full][data-acting=swinging] .body{animation:swing var(--character-action-duration) ease-out both}
 
   /* A speaker and listener share attention without sharing the same gesture. */
   .actor[data-action-motion=full][data-acting=speaking] .body{animation:speaking var(--character-action-duration) ease-in-out infinite}
@@ -40,9 +42,16 @@
   .actor[data-action-motion=full][data-acting=reading] .body{animation:read var(--character-action-duration) ease-in-out both}
   .actor[data-action-motion=full][data-acting=relief] .body{animation:relief var(--character-action-duration) ease-in-out both}
   .actor[data-action-motion=restrained] .body{animation:restrained var(--character-action-duration) ease-in-out infinite}
+  .actor[data-reaction=damage][data-character-motion=fighting] .body{animation:recoil var(--character-hit-duration) ease-out both}
   .actor[data-reaction=damage]:not([data-character-motion=defeated]) .facing>svg:first-child{animation:hit var(--character-hit-duration) ease-in-out 2}
 }
 
+@keyframes recoil{0%,100%{transform:var(--character-rest)}35%{transform:rotate(calc(-6deg * var(--character-direction))) scaleY(.96)}}
+@keyframes swing{
+  0%,100%{transform:var(--character-rest)}
+  22%{transform:rotate(calc(-10deg * var(--character-direction)))}
+  52%{transform:translateX(calc(9% * var(--character-direction))) rotate(calc(12deg * var(--character-direction)))}
+}
 @keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.02) rotate(.5deg)}}
 @keyframes holding{0%,100%{transform:scaleY(.97)}50%{transform:scaleY(.98)}}
 @keyframes guard{0%,100%{transform:rotate(-1deg)}25%{transform:rotate(2deg) scaleY(.97)}45%{transform:rotate(2deg)}65%{transform:rotate(-1.5deg) scaleY(.99)}80%{transform:rotate(-1.5deg)}}

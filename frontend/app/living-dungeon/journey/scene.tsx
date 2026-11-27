@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useSceneSound, type JourneySoundBridge } from "./use-journey-sound";
 import { swordCustodyItem, swordHeldByPlayer } from './sword-custody';
+import { MountedAvatar } from "./mounted-avatar";
 import { SheathedAvatar } from "./sheathed-avatar";
 import { miloIsPresent, waitingMessage } from "./milo-wait";
 import { characterName } from "../character-identity";
@@ -9,7 +10,7 @@ import { isMountedTorch, isWallTorch } from "./rooms";
 import { Fragment, useEffect, useImperativeHandle, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { getEnemyArt } from "../../dungeon/scene";
 import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
-import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_ART, WITNESS_FACE, RookSprite, MountedAvatar } from "../mind/art";
+import { AtlasSprite, CastSprite, MILO_PORTRAIT, WITNESS_ART, WITNESS_FACE, RookSprite } from "../mind/art";
 import { kevinThankYouOffer } from "./item-agreements";
 import { vitality } from "./combat";
 import { activeCompany, following } from "./milo-company";
@@ -21,11 +22,11 @@ import {heartJourney} from "./heart-rooms";
 import {forgeReady,foundryCooled,escapeRoutesOpen,heartStopped,sealAuthority} from "./heart-rules";
 import { deeperJourney } from "./side-trip";
 import { liftReady, worksCrossing, worksPassable, worksPowered } from "./deep-rules";
-import { CHARACTER_SCALE, CHARACTER_ART_SCALE, visibleActorHeight, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
+import { CHARACTER_SCALE, CHARACTER_ART_SCALE, MOUNTED_ART_SCALE, visibleActorHeight, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
 import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
 import {GateArtwork} from "./painted-props";
 import {loadingRampState} from "./repair-description";
-import { CrossingArt, EchoPreparations, DiscoveryStatus, DiscoveryScenery } from "./world-art";
+import { CrossingArt, EchoPreparations, DiscoveryStatus, DiscoveryScenery, RiverSupportArt } from "./world-art";
 import { roomLayout, sceneLocation, BENCH_POSITION } from "./scene-layout";
 import { roomMaterials } from "./scene-details";
 import { SceneAnnotations, RoomMaterials } from "./scene-annotations";
@@ -47,7 +48,8 @@ import { useRoomPlayback, RoomMoment, RoomMomentControls } from "./room-moments"
 import { useActorMotion } from "./use-actor-motion";
 import {sceneInspectionTargets} from './scene-inspection';
 import {SceneInspectionChoice} from './scene-inspection-choice';
-import { discoveryProp, discoveryWallMount, discoveryPortal, discoveryPropLabel, discoveryTerrain, discoveryRoom, hasWorkbench } from "./discovery-scene";
+import { discoveryProp, discoveryWallMount, discoveryPortal, discoveryPropLabel, discoveryTerrain, discoveryRoom, hasWorkbench, RIVER_BRIDGE_ASSET, RIVER_BRIDGE_IMAGE } from "./discovery-scene";
+import { riverSupports } from "./discovery-rules";
 import {tiedOpenMaterial} from './tied-support';
 export type SceneControl = { walkTo(point: Point): void; stop(): void; position(): Point };
 export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, world: resolvedWorld, walkingFeetRef, selected, onSelect, onWalk, walkingDisabled = false, compact = false, initialPlaybackSpeed = 1, moment = null, narrationHold = null, onPlaybackComplete, beforeRoomInfo, children, onHelperAction, onEmergencyEscape, helperDisabled = false }: { arrivalHint?: string; arrival?: ReactNode; sound?: JourneySoundBridge; sceneControlRef?: RefObject<SceneControl | null>; onPlaybackComplete?: (id:string)=>void; beforeRoomInfo?: ReactNode; walkingFeetRef?: RefObject<(() => {player:Point;milo:Point} | null) | null>; onHelperAction?: (action: "cancel" | "wait" | "follow" | "stay") => void; onEmergencyEscape?: () => void; helperDisabled?: boolean; children?: ReactNode; moment?: RoomTurn | null; narrationHold?: string | null; compact?: boolean; initialPlaybackSpeed?: 1 | 1.5 | 2; world: World; selected: string | null; onSelect: (id: string) => void; onWalk?: (point: Point, from?: Point, miloFrom?: Point) => WalkMotion | null; walkingDisabled?: boolean }) {
@@ -97,6 +99,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
   }, [world.room, world.turn, walkingDisabled, sound]);
   const conditions = roomConditions(world), room = roomDefinition(world.room), things = here(world);
   const swordView=swordCustodyItem(world);
+  const playerHasSword = swordHeldByPlayer(world);
   const selectable=swordView && (swordView.room===world.room||swordView.room==="party")?[...things,swordView]:things;
   const layout = useMemo(() => roomLayout(world), [world]);
   const materials = roomMaterials(world, layout);
@@ -186,15 +189,18 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
   const renderProp = (t: Thing, benchIndex?: number) => {
     const bench = benchIndex !== undefined, torch = isMountedTorch(t), door = t.id === room.door || t.id === "supply-hatch" || discoveryPortal(world, t.id);
     const wallMount = discoveryWallMount(world, t.id);
-    const spot = wallMount ?? (bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : t.id === "equipped-sword" && t.position ? t.position : layout.pointFor(t.id));
+    const installedSupports = t.id === "safari-river" ? riverSupports(world) : [];
+    const riverSpans = installedSupports.length > 0;
+    const spot = riverSpans ? { left: 54, top: 78 } : wallMount ?? (bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : t.id === "equipped-sword" && t.position ? t.position : layout.pointFor(t.id));
     const machine = machineArtState(t,world), discovery = discoveryProp(t, world), discoveryLabel = discoveryPropLabel(t, world), terrain = discoveryTerrain(world, t.id);
     const size = terrain ? { height: 130, aspect: t.id === "safari-river" ? 1.7 : 1.1 } : discovery ?? (t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.wallTorch : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : t.id === "bell" ? PROP_SCALE.bell : displayPropSize(t,world.living?.functions[t.id]));
+    const footprint = riverSpans ? { width: "40%", aspectRatio: `${RIVER_BRIDGE_IMAGE.width} / ${RIVER_BRIDGE_IMAGE.height}` } : sceneSize(size, bench ? WORKBENCH_WIDTH : 1000);
     const propName = characterName(t);
     const captionId = `${descriptionPrefix}-caption-${t.id}`;
     const actionId = `${descriptionPrefix}-inspect-${t.id}`;
     const caption = discoveryLabel ?? (torch ? t.tags.includes("burning") ? "WALL TORCH" : "UNLIT" : door ? t.id === "supply-hatch" ? <>ALCOVE<br/>{t.tags.includes("open")?"OPEN":"LOCKED"}</> : t.id === "alcove-return" ? <>TO KEVIN<br/>{t.tags.includes("open")?"OPEN":"LATCH CLOSED"}</> : t.id === "stores-door" && world.living ? <>{t.tags.includes("open")?"OPEN":"CLOSED"}<br/>{loadingRampState(world)==="rope"?"LINE SECURED":loadingRampState(world)==="broken"?"RAMP BROKEN":"RAMP REPAIRED"}</> : holdingGate(world) ? "MILO HOLDS" : conditions.braced ? tiedOpenMaterial(world,t.id) ? "TIED OPEN" : "BRACED OPEN" : t.tags.includes("open") ? "OPEN" : "CLOSED" : t.id === "conduit" ? <>CONDUIT<br />{t.tags.includes("open") && !t.tags.includes("broken") ? "OPEN" : "STOPPED"}</> : t.id === "bell" ? t.tags.includes("quiet") ? "MUFFLED" : "BELL" : t.water !== undefined ? t.id === "echo-water" ? t.water > 0 ? `RESERVE ${t.water}` : "EMPTY RESERVE" : `WATER ${t.water}` : machine ? <>{propName}<br /><span data-machine-label={t.id}>{machine.label}</span></> : propName);
-    return <Fragment key={t.id}><button data-scene-target={t.id} data-stage-target={t.id === room.door ? t.tags.includes("open") ? "exit-open" : "exit-closed" : undefined} data-wall-mounted={wallMount ? true : undefined} data-discovery-terrain={terrain ? t.id : undefined} data-machine={machine ? true : undefined} data-source={t.id === "lift-route-plan" || undefined} data-in-transit={playback.beat?.kind === "transfer" && playback.beat.target === t.id && playback.beat.interaction?.kind === "place" || undefined} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...sceneSize(size, bench ? WORKBENCH_WIDTH : 1000), left: `${spot.left}%`, top: `${spot.top}%`, zIndex: bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-labelledby={caption === propName ? actionId : `${actionId} ${captionId}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!wallMount && !torch && !door && t.id !== "conduit" && t.id !== "bell" && t.id !== "lift-route-plan" && t.id !== "archive-thud-record" && t.water === undefined || undefined}>
-      {terrain ? <span className={styles.terrainTarget} aria-hidden="true" /> : discovery ? <LoosePropArt thing={t} world={world} /> : t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : door ? <GateArtwork thing={t}/> : t.id === "conduit" ? <AtlasSprite part="relay" /> : <LoosePropArt thing={t} world={world} />}
+    return <Fragment key={t.id}><button data-scene-target={t.id} data-stage-target={t.id === room.door ? t.tags.includes("open") ? "exit-open" : "exit-closed" : undefined} data-wall-mounted={wallMount ? true : undefined} data-discovery-terrain={terrain ? t.id : undefined} data-river-construction={discovery?.asset === RIVER_BRIDGE_ASSET || undefined} data-machine={machine ? true : undefined} data-source={t.id === "lift-route-plan" || undefined} data-in-transit={playback.beat?.kind === "transfer" && playback.beat.target === t.id && playback.beat.interaction?.kind === "place" || undefined} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); }} className={`${styles.roomProp} ${door ? styles.exitProp : ""}`} style={{ ...footprint, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: riverSpans ? 690 : bench ? selected === t.id ? 2 : 1 : Math.round(spot.top * 10) }} onClick={() => onSelect(t.id)} aria-labelledby={caption === propName ? actionId : `${actionId} ${captionId}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={playback.beat?.target === t.id ? playback.beat.kind : playback.beat?.kind === "transfer" && (playback.beat.item?.place === t.id || t.id === "player") ? "handover" : undefined} data-object-condition={t.tags.join(" ")} data-loose-material={!wallMount && !torch && !door && t.id !== "conduit" && t.id !== "bell" && t.id !== "lift-route-plan" && t.id !== "archive-thud-record" && t.water === undefined || undefined}>
+      {riverSpans ? <RiverSupportArt supports={installedSupports} /> : terrain ? <span className={styles.terrainTarget} aria-hidden="true" /> : discovery ? <LoosePropArt thing={t} world={world} /> : t.water !== undefined ? <WaterJugArtwork /> : torch ? <WallTorchArtwork lit={t.tags.includes("burning")} /> : door ? <GateArtwork thing={t}/> : t.id === "conduit" ? <AtlasSprite part="relay" /> : <LoosePropArt thing={t} world={world} />}
 
       {(t.water !== undefined || torch || door || t.id === "conduit" || t.id === "bell") && <ConditionArt thing={t.id==="stores-door"?{...t,tags:t.tags.filter(tag=>tag!=="broken")}:t} covered={world.attachments.some(a => a.target === t.id && a.mode === "smother")} />}
       {door && t.id !== "stores-door" && t.id === room.door && conditions.braced && !holdingGate(world) && !tiedOpenMaterial(world,t.id) && <span className={styles.doorBrace} role="img" aria-label="The gate is held open by a support" />}
@@ -268,32 +274,38 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
         <span data-room-landmark="workspace" className={styles.zoneTable}>WORKSPACE</span>
       </div>}
       {layout.people.map(t => {
-        const mounted = t.id === "player" && world.room === 13 && !!world.discovery?.riding;
+        const riding = world.room === 13 && !!world.discovery?.riding;
+        const mounted = riding && t.id === "player";
+        const mountTarget = riding && t.id === "safari-wildebeest";
         const animal = layout.pointFor("safari-wildebeest");
-        const spot = mounted ? {left:animal.left+3,top:animal.top-13} : layout.pointFor(t.id), size = mounted ? {height:112,aspect:1060/650} : CHARACTER_ART_SCALE[t.id as SceneCharacter];
-        const walking = t.id === "player" && !!destination || acting.moving === t.id || companionMotion.moving === t.id;
+        const spot = mounted ? animal : layout.pointFor(t.id);
+        const size = mounted ? MOUNTED_ART_SCALE : CHARACTER_ART_SCALE[t.id as SceneCharacter];
+        const walking = mounted ? acting.moving === "safari-wildebeest" : t.id === "player" && !!destination || acting.moving === t.id || companionMotion.moving === t.id;
         const pose = characterInteraction(playback.beat, t.id);
         const reaction = interactionReaction(playback.beat, t.id);
+        const usesHands = pose && ["offering", "receiving", "reaching", "working", "pouring", "reading"].includes(pose);
         const action = playback.beat?.interaction;
+        const swordShownInAction = action?.materials?.some(material => material.id === "equipped-sword");
         let direction = t.id === "gary" && arrival && !playback.beat ? { facing: layout.pointFor("player").left < spot.left ? "left" as const : "right" as const, orientation: "north" as const }
           : t.id === "player" && (!visibleMoment || destination) ? heading
           : t.id === "milo" && companionBeat ? companionMotion.headingFor(t.id, spot) : acting.headingFor(t.id, spot);
-        if (pose && !walking && action?.from && action.to) {
+        if (mounted) direction = acting.headingFor("safari-wildebeest", animal);
+        else if (pose && !walking && action?.from && action.to) {
           const focus = action.gesture === "pickup" ? action.from : action.actor === t.id || action.kind === "repair" ? action.to : action.from;
           const from = { x: spot.left, y: spot.top }, to = { x: focus.left, y: focus.top };
           direction = { facing: movementFacing(from, to, direction.facing), orientation: movementOrientation(from, to, direction.orientation) };
         }
         return <button key={t.id} data-scene-target={t.id} data-stage-target={t.id === "player" ? "player" : "actor"} ref={node => { if (node) figures.current.set(t.id, node); else figures.current.delete(t.id); if (t.id === "player") player.current = node; }}
-          data-person-id={t.id} data-mounted={mounted || undefined} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined}
+          data-person-id={t.id} data-mount-target={mountTarget || undefined} data-mounted={mounted || undefined} data-walking={walking || undefined} data-defeated={vitality(world, t.id).health === 0 || undefined}
           data-back-wall={spot.top < 35 || undefined} data-interaction-role={pose} className={styles.figure}
-          style={{ ...sceneSize({ ...size, height: visibleActorHeight(size.height * floorScale(spot), spot.top) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: mounted ? Math.round(animal.top*10)+1 : Math.round(spot.top * 10) }}
+          style={{ ...sceneSize({ ...size, height: visibleActorHeight(size.height * floorScale(spot), spot.top) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) + (mountTarget ? 1 : 0) }}
           onClick={() => onSelect(t.id)} aria-label={`Inspect ${characterName(t)}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={reaction}>
-          <CharacterMotion key={`${playback.beat ? playback.key : "idle"}:${t.id}`} thing={t} world={world} walking={walking} facing={direction.facing}
+          {!mountTarget && <CharacterMotion key={`${playback.beat ? playback.key : "idle"}:${t.id}`} thing={t} world={world} walking={walking} facing={direction.facing}
             reaction={reaction} acting={pose} paused={playback.paused} speed={playback.speed} duration={playback.beat ? beatDuration(playback.beat) : undefined}>
-            {mounted ? <MountedAvatar facing={direction.facing} /> : t.id === "player" && (world.swordSheathed || !swordHeldByPlayer(world)) ? <SheathedAvatar unarmed={!swordHeldByPlayer(world)} orientation={direction.orientation} facing={direction.facing} walking={walking} />
+            {mounted ? <MountedAvatar facing={direction.facing} moving={walking} /> : t.id === "player" && (world.swordSheathed || !playerHasSword || usesHands) ? <SheathedAvatar unarmed={!playerHasSword || swordShownInAction} orientation={direction.orientation} facing={direction.facing} walking={walking} />
               : <CastSprite character={t.id as SceneCharacter} spriteSrc={t.id === "milo" ? "/characters/milo-wrongturn-scene-v1.webp" : undefined} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} />}
             <ConditionArt thing={t} world={world} />
-          </CharacterMotion>
+          </CharacterMotion>}
           {t.id === "witness" && <CarriedReport world={world} />}
           {vitality(world, t.id).health < vitality(world, t.id).max && <span className={styles.figureHealth} role="img" aria-label={`${characterName(t)}: ${vitality(world, t.id).health}/${vitality(world, t.id).max} health`}><i style={{ width: `${vitality(world, t.id).health / vitality(world, t.id).max * 100}%` }} /></span>}
           {t.id === "player" && <svg className={styles.companion} viewBox="0 0 1254 1254" aria-hidden="true"><RookSprite x={0} y={0} size={1254} src="/characters/rook-fairy-scene-v1.webp" /></svg>}

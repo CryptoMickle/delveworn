@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { movementFacing, movementOrientation, type Facing, type Orientation } from "../../dungeon/movement";
-import { CHARACTER_ART_SCALE, visibleActorHeight, sceneSize, type SceneCharacter } from "../scene-scale";
+import { CHARACTER_ART_SCALE, MOUNTED_ART_SCALE, visibleActorHeight, sceneSize, type SceneCharacter } from "../scene-scale";
 import { floorDistance, floorScale, walkDuration } from "./navigation";
 import type { Point } from "./scene-layout";
 import type { RoomBeat } from "./room-events";
@@ -20,17 +20,17 @@ export function useActorMotion(beat: RoomBeat | null, key: string, paused: boole
     if(!route || route.length<2 || !actor) return;
     const node=figures.current.get(actor);if(!node)return;
     const lengths=[0];route.slice(1).forEach((p,i)=>lengths.push(lengths[i]+floorDistance(route[i],p)));
-    let heading=headings.current[actor] ?? initial;
+    let heading=headings.current[actor] ?? (actor === "safari-wildebeest" ? { ...initial, facing: "left" as const } : initial);
     const directions=route.slice(1).map((p,i)=>(heading=towards(route[i],p,heading)));
     const offsets=lengths.map(n=>n/lengths.at(-1)!),size=CHARACTER_ART_SCALE[actor as SceneCharacter];
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const duration=reduced?1:walkDuration(route);
-    const animation=node.animate(route.map((p,i)=>({left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...size,height:visibleActorHeight(size.height*floorScale(p),p.top)}).width,zIndex:String(Math.round(p.top*10)),offset:offsets[i]})),{duration,fill:"forwards",easing:"linear"});
+    const animation=node.animate(route.map((p,i)=>({left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...size,height:visibleActorHeight(size.height*floorScale(p),p.top)}).width,zIndex:String(Math.round(p.top*10) + (rider ? 1 : 0)),offset:offsets[i]})),{duration,fill:"forwards",easing:"linear"});
     motion.current=animation;
     const riderNode=rider ? figures.current.get(rider) : undefined;
     const mounted=riderNode?.animate(route.map((p,i)=>{
-      const spot={left:p.left+3,top:p.top-13};
-      return {left:`${spot.left}%`,top:`${spot.top}%`,width:sceneSize({height:visibleActorHeight(112*floorScale(spot),spot.top),aspect:1060/650}).width,zIndex:String(Math.round(p.top*10)+1),offset:offsets[i]};
+      const height = visibleActorHeight(MOUNTED_ART_SCALE.height * floorScale(p), p.top);
+      return {left:`${p.left}%`,top:`${p.top}%`,width:sceneSize({...MOUNTED_ART_SCALE, height}).width,zIndex:String(Math.round(p.top*10)),offset:offsets[i]};
     }),{duration,fill:"forwards",easing:"linear"});
     riderMotion.current=mounted ?? null;
     let raf=0,segment=-1;
@@ -49,7 +49,7 @@ export function useActorMotion(beat: RoomBeat | null, key: string, paused: boole
   // freezes the existing pose instead of replacing it with a standing image.
   const moving=actor && !(step.key===key && step.done) ? actor : null;
   const headingFor=(id:string,point:Point): Heading => {
-    const previous=headings.current[id] ?? initial;
+    const previous=headings.current[id] ?? (id === "safari-wildebeest" ? { ...initial, facing: "left" as const } : initial);
     if((id===actor || id===rider) && route) return step.key===key ? step.heading : towards(route[0],route[1],previous);
     return beat?.face?.[id] ? towards(point,beat.face[id],previous) : previous;
   };

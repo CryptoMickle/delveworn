@@ -7,7 +7,7 @@ import { activeHold } from "./milo-help";
 import styles from "./character-motion.module.css";
 import { useAnimationPhase } from "./use-animation-phase";
 
-export type CharacterActing = "speaking" | "listening" | "offering" | "receiving" | "reaching" | "working" | "pouring" | "contact" | "reading";
+export type CharacterActing = "swinging" | "speaking" | "listening" | "offering" | "receiving" | "reaching" | "working" | "pouring" | "contact" | "reading";
 
 /** Acting stays inside the fixed, selectable world position. The scene owns
  * movement and playback timing; these poses never advance turns or saves. */
@@ -41,6 +41,6 @@ export function CharacterMotion({ thing, world, walking, reaction, acting, pause
     data-character-wet={thing.tags.includes("wet") || undefined} data-character-facing={facing} data-acting={pose} data-reaction={reaction} data-action-motion={actionMotion}
     data-motion-paused={paused ? "true" : undefined} aria-hidden="true">
     <span className={styles.shadow} />
-    <span className={styles.body}><span className={styles.facing} style={{transform:thing.id!=="player" && facing==="left" ? "scaleX(-1)" : undefined}}>{children}</span></span>
+    <span className={styles.body}><span className={styles.facing} style={{transform:(thing.id === "safari-wildebeest" ? facing === "right" : thing.id !== "player" && facing === "left") ? "scaleX(-1)" : undefined}}>{children}</span></span>
   </span>;
 }

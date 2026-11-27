@@ -526,6 +526,13 @@
 .terrainTarget{display:block;width:100%;height:100%;pointer-events:none}
 .page .roomProp[data-discovery-terrain]{filter:none}
 .roomProp[data-discovery-terrain]>small{background:#0a1e19cc;border-radius:4px;padding:3px 6px;color:#f1e6bc}
+.roomProp[data-river-construction]::before{min-width:44px;min-height:44px}
+.riverSupport{position:absolute;inset:0;display:block;pointer-events:none}
+.riverSupport img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 2px #271b1680)}
+.riverLine{position:absolute;inset:26% 1% 27%;border-bottom:clamp(2px,.38cqw,5px) solid #cbae70;border-radius:0 0 45% 38%;transform:rotate(-3deg);filter:drop-shadow(0 2px 1px #251a11)}
+.riverLine::before,.riverLine::after{position:absolute;bottom:0;width:clamp(4px,.7cqw,9px);height:85%;background:linear-gradient(90deg,#493519,#a27b49 48%,#553d22);border-radius:3px;content:""}
+.riverLine::before{left:0;transform:rotate(9deg)}
+.riverLine::after{right:0;transform:rotate(-8deg)}
 .painting[data-discovery-room="13"] .zoneEntry{left:7%;bottom:5%}
 .painting[data-discovery-room="13"] .atmosphere{background:linear-gradient(110deg,#59795108,#acb77b0a)}
 
@@ -590,3 +597,6 @@
   margin-inline: 8px;
 }
 .page .sceneInfo > [data-arrival-speaker]::after { display: none; }
+
+/* Rider and mount share hooves but retain their own inspectable targets. */
+.page .figure[data-mounted] > .figureHealth { top: -5px; bottom: auto; }

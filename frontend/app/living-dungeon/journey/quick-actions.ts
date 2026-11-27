@@ -1,5 +1,7 @@
 import { combatProposal, journeyLost, opponents, vitality } from "./combat";
 import { liftReady, worksCrossing, worksPassable } from "./deep-rules";
+import { discoveryActionProposal, isBridgeMaterial, riverSupports } from "./discovery-rules";
+import { SAFARI_ROOM } from "./discovery-rooms";
 import { checkProposal, here, type Effect, type Proposal, type Thing, type World } from "./engine";
 import { escapeRoutesOpen, foundryCooled, forgeReady, heatGuard, sealAuthority } from "./heart-rules";
 import { itemOwner, kevinThankYouOffer } from "./item-agreements";
@@ -120,6 +122,24 @@ export function actionsForThing(world: World, thingId: string): QuickAction[] {
     if (!owner || owner === "player" || selected.id === "stores-boards" && world.opening?.kevin.resolution !== "acted") {
       const label = owner === "kevin" ? "Take the spare boards Kevin offered" : `Take ${selected.name}`;
       offer(`take-${selected.id}`, label, effect("move", selected.id, { place: "player" }), "This goes in your satchel.");
+    }
+  }
+
+  if (world.discovery && world.room === SAFARI_ROOM) {
+    const river = "safari-river";
+    const inspectingRiver = thingId === river;
+    const supports = riverSupports(world);
+    if (inspectingRiver) {
+      const bank = world.discovery.riverSide === "bank";
+      add(bank ? "return-across-river" : "cross-river", bank ? "Cross back to the ledge" : "Cross to the dry bank",
+        discoveryActionProposal(world, river, bank ? "return" : "cross"),
+        supports.length ? "Use the support already secured here." : undefined);
+    }
+    const candidates = inspectingRiver ? local.filter(thing => thing.id.startsWith("made-") || thing.id === "safari-boards") : [selected];
+    for (const material of candidates) {
+      if (material.kind !== "object" || !isBridgeMaterial(material) || !material.tags.includes("portable") || !looseMaterial(world, material)) continue;
+      add(`lay-river-${material.id}`, `Lay ${material.name} across the river`,
+        discoveryActionProposal(world, river, "lay", "", [material.id]), "It stays secured here on success. You stay on this bank.");
     }
   }
 

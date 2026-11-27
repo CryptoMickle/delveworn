@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { echoKnowledge, type World } from "./engine";
+import { echoKnowledge, type Thing, type World } from "./engine";
+import { isBridgeMaterial } from "./discovery-rules";
+import { RIVER_BRIDGE_ASSET, RIVER_BRIDGE_IMAGE } from "./discovery-scene";
 import {echoReserveView} from "./echo-reserve";
 import {LoadingRampArtwork} from "./painted-props";
 import styles from "./journey.module.css";
@@ -7,6 +9,16 @@ import styles from "./journey.module.css";
 export function CrossingArt({ world, onSelect }: { world: World; onSelect?: (id: string) => void }) {
   if (!world.living || world.room !== 1) return null;
   return <button className={styles.crossing} data-scene-target="stores-door" onClick={() => onSelect?.("stores-door")} aria-label="Examine loading ramp"><LoadingRampArtwork world={world}/></button>;
+}
+
+export function RiverSupportArt({ supports }: { supports: Thing[] }) {
+  const deck = supports.some(isBridgeMaterial);
+  const names = supports.map(support => support.name).join(" and ");
+  return <span className={styles.riverSupport} data-river-support={deck ? "deck" : "line"}
+    role="img" aria-label={`${names} secured across the river`}>
+    {deck ? <Image src={RIVER_BRIDGE_ASSET} width={RIVER_BRIDGE_IMAGE.width} height={RIVER_BRIDGE_IMAGE.height}
+      alt="" sizes="(max-width: 700px) 40vw, 420px" /> : <span className={styles.riverLine} aria-hidden="true" />}
+  </span>;
 }
 const counters = {
   fire: ["Smoke-proof", "Smoke no longer conceals you from Echo."],

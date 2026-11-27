@@ -23,6 +23,8 @@ export const CHARACTER_ART_SCALE = {
   witness: { height: 180, aspect: 605 / 887 },
   echo: { height: 270, aspect: 1206 / 1245 },
 } as const;
+// One mounted silhouette, anchored at the animal's hooves both at rest and on a route.
+export const MOUNTED_ART_SCALE = { height: 160, aspect: 678 / 800 };
 export type SceneCharacter = keyof typeof CHARACTER_SCALE;
 export const PROP_SCALE = {
   jug: { height: 42, aspect: 965 / 1187 },

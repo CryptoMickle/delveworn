@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { initialWorld, resolve, restoreSave, walkingSave, travelProposal, type Save, type World, type Proposal } from "../app/living-dungeon/journey/engine";
+import { newLivingSave, initialWorld, resolve, restoreSave, walkingSave, travelProposal, type Save, type World, type Proposal } from "../app/living-dungeon/journey/engine";
 import { stageRoomTurn } from "../app/living-dungeon/journey/interaction-staging";
 import { roomLayout } from "../app/living-dungeon/journey/scene-layout";
 import { floorDistance } from "../app/living-dungeon/journey/navigation";
-import { combatProposal } from "../app/living-dungeon/journey/combat";
+import { characterInteraction } from "../app/living-dungeon/journey/interaction-presentation";
+import { combatProposal, vitality } from "../app/living-dungeon/journey/combat";
 import { fixture, effect, proposal, loan, rescue, wait } from "./fixtures/journey";
 const staged=(w:World,p:Proposal,roll=0)=>stageRoomTurn(w,p,resolve(w,p,roll));
 const gap=(w:World,a:string,b:string)=>floorDistance(roomLayout(w).pointFor(a),roomLayout(w).pointFor(b));
@@ -85,4 +86,42 @@ test("recorded positions preserve v1/v2 history, reload, and subsequent free wal
   assert.equal(restoreSave({...next,version:2}),null);
   assert.equal(restoreSave({...next,entries:[...old.entries,{proposal:p,roll:0,scene:{witness:{left:NaN,top:40}}}]}),null);
   assert.equal(restoreSave({...next,entries:[...old.entries,{proposal:p,roll:0,scene:{kevin:{left:20,top:40}}}]}),null);
+});
+
+test("swing and damage are separate and health changes on the struck actor's own beat", () => {
+  const w = restoreSave(newLivingSave())!;
+  for (const roll of [0, 99]) {
+    const turn = staged(w, combatProposal("strike","gary"), roll);
+    const swing = turn.beats.find(b => b.kind === "strike")!;
+    assert.equal(characterInteraction(swing,"player"), "swinging");
+    assert.equal(characterInteraction(swing,"gary"), undefined);
+    assert.deepEqual(swing.face?.player, swing.point);
+    assert.equal(vitality(swing.frame!,"gary").health,12);
+    const injury = turn.beats.find(b => b.kind === "damage" && b.target === "gary");
+    if (roll === 0) {
+      assert.equal(injury?.cause,"melee");
+      assert.equal(injury.weapon,"equipped-sword");
+      assert.equal(vitality(injury.frame!,"player").health,24);
+    } else assert.equal(injury, undefined);
+    const counter = turn.beats.find(b => b.kind === "damage" && b.target === "player")!;
+    assert.equal(counter.source,"gary");
+    assert.equal(characterInteraction(counter,"gary"),"swinging");
+    assert.ok(vitality(counter.frame!,"player").health < 24);
+  }
+});
+
+test("torch impact and a subsequent burn retain their distinct sources without a staged sword swing", () => {
+  const w = restoreSave(newLivingSave())!;
+  const throwTorch = proposal([effect({kind:"throw",target:"gary",materials:["torch"]})],{risk:"uncertain"});
+  const landed = resolve(w,throwTorch,0);
+  const thrown = stageRoomTurn(w,throwTorch,landed);
+  const impact = thrown.beats.find(b=>b.kind==="damage" && b.target==="gary")!;
+  assert.equal(impact.cause,"throw");
+  assert.equal(impact.weapon,"torch");
+  assert.ok(!thrown.beats.some(b=>characterInteraction(b,"player")==="swinging"));
+  const burning = staged(landed.world,wait);
+  const injury = burning.beats.find(b=>b.kind==="damage" && b.target==="gary")!;
+  assert.equal(injury.cause,"fire");
+  assert.equal(injury.source,undefined);
+  assert.ok(!burning.beats.some(b=>characterInteraction(b,"player")==="swinging"));
 });

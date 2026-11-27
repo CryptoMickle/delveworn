@@ -321,6 +321,12 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     if(release>0)ordered.unshift(...ordered.splice(release,1));
   }
   if (materialRules(before)) ordered.sort((a,b) => Number(a.kind === "damage" && a.target === "player") - Number(b.kind === "damage" && b.target === "player"));
+  const pendingInjuries = new Set(ordered.filter(beat => beat.kind === "damage").map(beat => beat.target));
+  const visibleCombat = (combat: NonNullable<World["combat"]>) => {
+    const visible = copy(combat);
+    for (const target of pendingInjuries) visible.health[target] = vitality(frame,target).health;
+    return visible;
+  };
   let responsesShown = false;
   const discoveryOperation=proposal.effects.find(e=>isDiscoveryOperation(before,e));
   for (const free of ordered.filter(b=>b.kind==="free")) {
@@ -374,10 +380,14 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     } else if (beat.kind==="strike") {
       approach(beat.source ?? "player",beat.target,"contact");
       beat.from=point(beat.source ?? "player");
+      face[beat.source ?? "player"] = point(beat.target);
+      if (beat.weapon === "equipped-sword") frame.swordSheathed = after.swordSheathed;
     } else if (beat.kind==="damage") {
-      const attacker=beat.target==="player" ? proposal.effects.find(e=>["strike","disarm"].includes(e.kind))?.target ?? roomDefinition(frame.room).watcher : "player";
-      if (attacker && beat.target!=="player") approach("player",beat.target,"contact");
-      else if(attacker) approach(attacker,"player","contact");
+      if (beat.cause === "melee" && beat.source) {
+        approach(beat.source,beat.target,"contact");
+        face[beat.source] = point(beat.target);
+        face[beat.target] = point(beat.source);
+      }
     } else if (beat.kind==="miss") {
       const attempt=proposal.effects.find(e=>e.kind!=="say" && e.target);
       if (attempt && !isGateToll(attempt) && !isSwordCustodyEffect(attempt) && find(attempt.target) && (!["wait","travel","defend","retreat","operate"].includes(attempt.kind) || isDiscoveryOperation(before, attempt))) {
@@ -407,7 +417,10 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
       if(tag && ["wet","open","burning","quiet"].includes(tag)) frame.attachments=copy(after.attachments);
       if(beat.kind==="friendly" && beat.target==="gary")frame.garyPermission=after.garyPermission;
       if(beat.kind==="wet") { old.water=next.water; for(const t of frame.things) if(t.water!==undefined) t.water=after.things.find(n=>n.id===t.id)?.water; }
-      if(beat.kind==="damage" || beat.kind==="notice" || beat.kind === "fire") frame.combat=copy(after.combat ?? frame.combat ?? undefined);
+      if (after.combat && (beat.kind === "damage" || beat.kind === "notice" || beat.kind === "fire")) {
+        if (beat.kind === "damage") pendingInjuries.delete(beat.target);
+        frame.combat = visibleCombat(after.combat);
+      }
     }
     if(beat.kind==="craft" && next) {
       const materials=proposal.effects.filter(e=>isConstruction(e)).flatMap(e=>e.materials);
@@ -443,9 +456,9 @@ function stageResolvedTurn(before: World, proposal: Proposal, outcome: Resolutio
     emit(beat);
     if(outcome.reserveQuench&&beat.kind==='damage'&&beat.target==='echo') {
       const q=outcome.reserveQuench;
-      frame.combat=copy(q.before.combat);
+      frame.combat=q.before.combat && visibleCombat(q.before.combat);
       emit({kind:'fire',target:'echo',name:'Echo',text:'The burning hit catches Echo alight. The impact injury remains.',point:point('echo')});
-      frame.combat=copy(q.after.combat);frame.echoReserve=copy(q.after.echoReserve);
+      frame.combat=q.after.combat && visibleCombat(q.after.combat);frame.echoReserve=copy(q.after.echoReserve);
       const reserve=find('echo-water'),used=q.after.things.find(t=>t.id==='echo-water');if(reserve&&used)reserve.water=used.water;
       emit({kind:'wet',target:'echo',name:'Echo',text:q.text,point:point('echo'),interaction:{kind:'pour',actor:'echo',target:'echo',materials:q.before.things.filter(t=>t.id==='echo-water').map(copy),gesture:'pour'}});
     }

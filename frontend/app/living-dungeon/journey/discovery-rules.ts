@@ -1,5 +1,5 @@
 import type { Effect, Proposal, Save, Thing, World } from './engine';
-import { restoreSave, saveEventCount } from './engine';
+import { checkProposal, restoreSave, saveEventCount } from './engine';
 import { UNDERCROFT_ROOM, SAFARI_ROOM, FACE_PASSAGE_ROOM, HIDDEN_COURT_ROOM } from './discovery-rooms';
 import { characterCapabilities, looseMaterial } from './world-rules';
 import { approachForEffect, type ContactMotion } from './physical-contact';
@@ -52,8 +52,11 @@ export function discoveryActionProposal(w: World, target: string, action: string
   const securedCrossing = target === 'safari-river' && !!riverSupport(w);
   const riskyReturn = action === 'return' && target === 'safari-river' && !securedCrossing && !crocodilesSafe(w);
   const reuseCrossing = action === 'cross' && !materials.length && securedCrossing;
-  const risk = reuseCrossing ? 'safe' : ['break', 'force', 'descend', 'drop', 'climb'].includes(action) || target === 'court-crown' && action === 'take' || action === 'cross' && materials.some(id => local(w,id)?.tags.includes('flexible')) ? 'bold' : ['pledge', 'distract', 'settle', 'cross'].includes(action) || riskyReturn || target === 'discovery-face' && action === 'open' ? 'uncertain' : 'safe';
-  return markNewDiscoverySceneProposal(w, { status: 'ready', garyDecision: 'none', agreements: [], risk, understanding: `${action[0]?.toUpperCase()}${action.slice(1)} ${local(w, target)?.name ?? target}${text ? `: ${text}` : ''}.`, assumption: 'Use the actual local route, consent and materials.', reason: 'This is a real action; it can change the room only when its prerequisites hold.', effects: [{ ...baseEffect(target), name: action, text, materials }] });
+  const risk = reuseCrossing ? 'safe' : ['break', 'force', 'descend', 'drop', 'climb'].includes(action) || target === 'court-crown' && action === 'take' || action === 'cross' && materials.some(id => local(w,id)?.tags.includes('flexible')) ? 'bold' : ['pledge', 'distract', 'settle', 'cross', 'lay'].includes(action) || riskyReturn || target === 'discovery-face' && action === 'open' ? 'uncertain' : 'safe';
+  const understanding = action === 'lay' && target === 'safari-river'
+    ? `Lay ${local(w, materials[0])?.name ?? 'the support'} across the river.`
+    : `${action[0]?.toUpperCase()}${action.slice(1)} ${local(w, target)?.name ?? target}${text ? `: ${text}` : ''}.`;
+  return markNewDiscoverySceneProposal(w, { status: 'ready', garyDecision: 'none', agreements: [], risk, understanding, assumption: 'Use the actual local route, consent and materials.', reason: 'This is a real action; it can change the room only when its prerequisites hold.', effects: [{ ...baseEffect(target), name: action, text, materials }] });
 }
 /** This discriminator marks only new explicit Journey return compositions.
  * It uses an existing validated effect string; old proposals keep their risk. */
@@ -108,7 +111,7 @@ export function discoveryJourneyReturnStepRisk(w: World, p: Proposal, e: Effect)
   return undefined;
 }
 const operations: Record<string, readonly string[]> = {
-  'password-chest': ['password', 'force'], 'discovery-wall': ['break', 'descend', 'drop'], 'discovery-face': ['open', 'climb'], 'hidden-court-door': ['open'], 'safari-return':['climb'], 'face-return':['climb'], 'safari-river': ['cross', 'return'], 'safari-crocodile': ['distract'], 'safari-wildebeest': ['settle', 'ride', 'dismount'], 'court-charter': ['pledge'], 'court-crown': ['claim', 'take'],
+  'password-chest': ['password', 'force'], 'discovery-wall': ['break', 'descend', 'drop'], 'discovery-face': ['open', 'climb'], 'hidden-court-door': ['open'], 'safari-return':['climb'], 'face-return':['climb'], 'safari-river': ['cross', 'return', 'lay'], 'safari-crocodile': ['distract'], 'safari-wildebeest': ['settle', 'ride', 'dismount'], 'court-charter': ['pledge'], 'court-crown': ['claim', 'take'],
 };
 export const isDiscoveryOperation = (w: World, e: Effect) => !!w.discovery && e.kind === 'operate' && !!operations[e.target]?.includes(e.name);
 const minRisk = (p: Proposal, risk: 'uncertain' | 'bold') => { if (p.risk === 'safe' || risk === 'bold' && p.risk !== 'bold') throw new Error(`This method needs ${risk} risk; it can fail.`); };
@@ -121,7 +124,22 @@ const animalAble = (w: World, id: string) => { const t = local(w, id); if (!t ||
 const securedRouteLine = (w:World,targets:string[]) => w.attachments.some(a=>targets.includes(a.target) && a.mode==='brace' && w.things.some(t=>t.id===a.material && t.room===w.things.find(anchor=>anchor.id===a.target)?.room && intact(t) && t.tags.includes('flexible')));
 const wallSupported = (w:World) => !w.discovery?.wallNeedsLine || securedRouteLine(w,['discovery-wall','safari-return']);
 const mouthSupported = (w:World) => !w.discovery?.mouthNeedsLine || securedRouteLine(w,['discovery-face','face-return']);
-const riverSupport = (w: World) => w.attachments.filter(a => a.target === 'safari-river' && a.mode === 'brace').map(a => w.things.find(t => t.id === a.material)).find(t => !!t && t.room === SAFARI_ROOM && intact(t) && t.tags.some(tag => tag === 'flexible' || tag === 'wooden' || tag === 'barrier'));
+export const isBridgeMaterial = (thing: Thing) => thing.tags.includes('wooden') || thing.tags.includes('barrier');
+
+export function riverSupports(w: World): Thing[] {
+  return w.attachments.filter(a => a.target === 'safari-river' && a.mode === 'brace')
+    .map(a => w.things.find(t => t.id === a.material))
+    .filter((t): t is Thing => !!t && t.room === SAFARI_ROOM && intact(t) && (t.tags.includes('flexible') || isBridgeMaterial(t)));
+}
+// Historical crossing receipts use the first secured support in attachment order.
+const riverSupport = (w: World) => riverSupports(w)[0];
+
+export function canLayRiverSupport(w: World, materialId: string): boolean {
+  if (!w.discovery || w.room !== SAFARI_ROOM) return false;
+  const material = local(w, materialId);
+  if (!material || !isBridgeMaterial(material) || !material.tags.includes('portable') || !looseMaterial(w, material)) return false;
+  return checkProposal(w, discoveryActionProposal(w, 'safari-river', 'lay', '', [materialId])).ok;
+}
 const crocodilesSafe = (w: World) => !!w.discovery?.crocodilesDistracted || subdued(w, 'safari-crocodile') || !!local(w, 'safari-crocodile')?.tags.some(t => t === 'bound' || t === 'distracted' || t === 'friendly');
 const reach = (w: World, e: Effect, motions: ContactMotion[], materials: Thing[] = []) => {
   const focus = e.target === 'safari-river' ? {left:w.discovery?.riverSide === 'bank' ? 73 : 36,top:74} : e.target === 'safari-crocodile' ? {left:36,top:61} : e.target;
@@ -218,6 +236,16 @@ export function applyDiscoveryEffect(w: World, e: Effect, p: Proposal, changes: 
     changes.push('You throw the actual food away from the crossing. It is used up. The crocodiles follow it through your next river action, then return.'); return true;
   }
   if (e.target === 'safari-river') {
+    if (e.name === 'lay') {
+      if (state.riding) throw new Error('Dismount before laying a crossing from this bank.');
+      const [support] = materials;
+      if (materials.length !== 1 || !isBridgeMaterial(support)) throw new Error('Choose one loose wooden support or constructed barrier to lay across the river.');
+      minRisk(p, 'uncertain');
+      reach(w, e, motions, materials);
+      attach(w, support, target);
+      changes.push(`${support.name} now spans the river, secured between the banks. You stay on this side.`);
+      return true;
+    }
     if (e.name === 'return') {
       if (state.riverSide !== 'bank' || materials.length) throw new Error('You are not on the dry bank, or named an unnecessary material.');
       if (!riverSupport(w) && !crocodilesSafe(w)) minRisk(p, 'uncertain');
@@ -343,7 +371,11 @@ export function discoveryConnections(w: World): { destination: number; door: str
 }
 export function discoveryContext(w: World) {
   if (!w.discovery) return undefined;
-  return { ...w.discovery, knowledge: Object.entries(sources).filter(([id])=>known(w,id)).map(([source,text])=>({source,text})), sources: Object.keys(sources).filter(id => !!local(w, id)).map(id => ({ id, readable: discoveryReadable(w, id), read: known(w, id) })), password: known(w, 'password-plaque') ? 'dawn' : undefined, operations: Object.fromEntries(Object.entries(operations).filter(([id]) => !!local(w, id))), boundary: DISCOVERY_INSTRUCTIONS };
+  return { ...w.discovery,
+    ...(w.room === SAFARI_ROOM ? {
+      bridgeBuilding: "To build a bridge across the river without crossing, use uncertain operate(safari-river,name:lay,materials:[one accessible loose wooden support or barrier]) from either bank. A craft alone produces a loose item; for a requested installed bridge, craft then lay using materials:[$craft:1]. The party stays on this side until it chooses to cross."
+    } : {}),
+    knowledge: Object.entries(sources).filter(([id])=>known(w,id)).map(([source,text])=>({source,text})), sources: Object.keys(sources).filter(id => !!local(w, id)).map(id => ({ id, readable: discoveryReadable(w, id), read: known(w, id) })), password: known(w, 'password-plaque') ? 'dawn' : undefined, operations: Object.fromEntries(Object.entries(operations).filter(([id]) => !!local(w, id))), boundary: DISCOVERY_INSTRUCTIONS };
 }
 export const DISCOVERY_INSTRUCTIONS = `
 These optional paths exist only when world.discoveryRules is present. The original rescue and escape remain connected. Rooms 12–15 are discoveries in this journey, not replacement journeys or an automatic win. Trust world.connections.routes. The stairs from room 0 reach room 12 and can be explored alone while still-chained Milo stays physically in room 0. Return for him; follow rejoins him only when he can actually move. Never transport him through Gary's closed gate or summon him remotely.

@@ -4,7 +4,8 @@ import { CAMPAIGN_SAVE_KEY, SAVE_KEY, SIDE_SAVE_KEY, EXPEDITION_SAVE_KEY, DEEPER
 import { INTRODUCTION_KEY } from '../../app/living-dungeon/journey/introduction';
 import { roomLayout } from '../../app/living-dungeon/journey/scene-layout';
 import { characterName } from '../../app/living-dungeon/character-identity';
-import { discoverySceneSave, type DiscoveryCheckpoint } from '../fixtures/discovery';
+import { discoveryJourney, discoverySceneSave, type DiscoveryCheckpoint } from '../fixtures/discovery';
+import { bankGroundCraftSave } from '../fixtures/room-escape';
 import { discoveryActionProposal, discoveryReadProposal } from '../../app/living-dungeon/journey/discovery-rules';
 import { beforePathsKey } from '../../app/living-dungeon/journey/discovery-adoption';
 import { handleJourney, journeyAiInternals } from '../../app/living-dungeon/journey/ai.server';
@@ -40,6 +41,109 @@ async function imagesReady(page: Page) {
     await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
   });
 }
+
+const bridgeName = 'Driftwood bridge';
+function bridgeOnBank() {
+  const save = bankGroundCraftSave(bridgeName);
+  const bridge = restoreSave(save)!.things.find(thing => thing.name === bridgeName)!;
+  return { save, bridge };
+}
+
+test('a ground-built river bridge can be laid from the dry bank and stays visible on reload', async ({ page, hasTouch }, info) => {
+  const { save, bridge } = bridgeOnBank();
+  const before = restoreSave(save)!;
+  const calls: string[] = [];
+  const errors = await setup(page, save);
+  await page.route('**/api/living-dungeon/**', route => { calls.push(route.request().url()); return route.abort(); });
+  await page.goto('/living-dungeon');
+  await expect(scene(page)).toBeVisible();
+  await expect(floor(page)).toHaveAttribute('data-river-side', 'bank');
+  const art = floor(page).locator('[data-river-support="deck"]');
+  await expect(art).toHaveCount(0);
+  await expect(floor(page).getByRole('button', { name: /^Inspect Driftwood bridge(?: |$)/ })).toHaveAttribute('data-river-construction', 'true');
+  await imagesReady(page);
+  await floor(page).screenshot({ path: info.outputPath('river-before-bridge.jpg'), quality: 88, type: 'jpeg' });
+
+  const river = floor(page).locator('[data-scene-target="safari-river"]');
+  const inspectRiver = async () => {
+    if (hasTouch) await river.tap();
+    else await river.click();
+    const chooser = floor(page).getByRole('group', { name: 'Choose what to inspect' });
+    if (await chooser.isVisible()) {
+      const pickRiver = chooser.getByRole('button', { name: 'Inspect River crossing', exact: true });
+      if (hasTouch) await pickRiver.tap();
+      else await pickRiver.click();
+    }
+  };
+  await inspectRiver();
+  const lay = page.getByRole('button', { name: /^Lay Driftwood bridge across the river/ });
+  await expect(lay).toBeEnabled();
+  if (hasTouch) await lay.tap();
+  else await lay.click();
+
+  const attached = { target: 'safari-river', material: bridge.id, mode: 'brace' };
+  await expect.poll(async () => (await current(page)).attachments).toContainEqual(attached);
+  const after = await current(page);
+  expect(after.turn).toBe(before.turn + 1);
+  expect(after.room).toBe(13);
+  expect(after.discovery?.riverSide).toBe('bank');
+  await closePanel(page);
+  await expect(art).toBeVisible();
+  await expect(art).toHaveAccessibleName(/Driftwood bridge/i);
+  await art.locator('img').evaluate(image => (image as HTMLImageElement).decode());
+  await floor(page).screenshot({ path: info.outputPath('river-with-bridge.jpg'), quality: 88, type: 'jpeg' });
+
+  const committed = await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY);
+  await page.reload();
+  await expect(art).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY)).toBe(committed);
+  expect(await current(page)).toEqual(after);
+
+  await inspectRiver();
+  const returnAcross = page.locator('button[data-quick-action="return-across-river"]');
+  await expect(returnAcross).toBeEnabled();
+  if (hasTouch) await returnAcross.tap();
+  else await returnAcross.click();
+  await expect.poll(async () => (await current(page)).discovery?.riverSide).toBe('ledge');
+  expect((await current(page)).attachments).toContainEqual(attached);
+  await expect(art).toBeVisible();
+  expect(calls).toEqual([]);
+  expect(errors).toEqual([]);
+  await protectedSaves(page);
+});
+
+test('a legacy river bridge installed while crossing renders on load and supports the checked return', async ({ page }) => {
+  const { save, bridge } = bridgeOnBank();
+  const run = discoveryJourney(save);
+  run.take(bridge.id);
+  run.act('safari-river', 'return');
+  run.act('safari-river', 'cross', '', [bridge.id]);
+  const installed = run.save();
+  const before = run.world();
+  const calls: string[] = [];
+  const errors = await setup(page, installed);
+  await page.route('**/api/living-dungeon/**', route => { calls.push(route.request().url()); return route.abort(); });
+  await page.goto('/living-dungeon');
+  const art = floor(page).locator('[data-river-support="deck"]');
+  await expect(art).toBeVisible();
+  await expect(art).toHaveAccessibleName(/Driftwood bridge/i);
+  const committed = await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY);
+  await page.reload();
+  await expect(art).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY)).toBe(committed);
+
+  await openPanel(page, 'travel');
+  const route = page.getByRole('group', { name: 'Travel to The Watch Room', exact: true });
+  await expect(route).toContainText('100% chance');
+  await route.getByRole('button', { name: /^Cross back and return upstairs/ }).click();
+  await expect.poll(async () => (await current(page)).room).toBe(0);
+  const returned = await current(page);
+  expect(returned.turn).toBe(before.turn + 2);
+  expect(returned.attachments).toContainEqual({ target: 'safari-river', material: bridge.id, mode: 'brace' });
+  expect(calls).toEqual([]);
+  expect(errors).toEqual([]);
+  await protectedSaves(page);
+});
 
 for (const checkpoint of ['undercroft', 'safari-ledge', 'safari-bank', 'safari-riding', 'face-passage', 'court', 'queen'] as DiscoveryCheckpoint[]) {
   test(`new place gallery: ${checkpoint} has visible art and accessible targets`, async ({ page }, info) => {
@@ -155,6 +259,7 @@ test('a real ride plays both actors together, honours pause and speed, and reloa
   test.setTimeout(90_000);
   const seed = discoverySceneSave('safari-settled'), before = restoreSave(seed)!;
   const errors = await setup(page, seed); let calls = 0;
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.route('**/api/living-dungeon/journey', async route => {
     calls++; const body = route.request().postDataJSON(), world = restoreSave(body.save)!;
     await route.fulfill({ json: { source: 'ai', proposal: discoveryActionProposal(world, 'safari-wildebeest', 'ride'), revision: world.turn, runId: world.runId, requestId: body.requestId } });
@@ -193,6 +298,13 @@ test('a real ride plays both actors together, honours pause and speed, and reloa
     await controls.getByRole('button', { name: 'Next', exact: true }).click();
   }
   await expect(animal).toHaveAttribute('data-reaction', 'approach'); await expect(player).toHaveAttribute('data-mounted', 'true');
+  const mounted = player.locator('svg[data-mounted-avatar]');
+  await expect(mounted.locator('image[href$="safari-wildebeest-ridden-v1.webp"]')).toHaveCount(1);
+  await expect(animal).toHaveAttribute('data-mount-target', 'true');
+  await expect(mounted).toHaveAttribute('data-mount-gait', 'walk');
+  const legs = mounted.locator('[data-stride-pair]');
+  await expect(legs).toHaveCount(4);
+  expect(await legs.evaluateAll(segments => segments.map(leg => leg.getAnimations()[0]?.playState))).toEqual(Array(4).fill('paused'));
   const pair = floor(page).locator('[data-person-id="safari-wildebeest"], [data-person-id="player"]');
   const pose = async () => pair.evaluateAll(nodes => nodes.map(node => {
     const animation = node.getAnimations().find(animation => (animation.effect as KeyframeEffect).getKeyframes().some(frame => frame.left !== undefined && frame.top !== undefined));
@@ -220,6 +332,7 @@ test('a real ride plays both actors together, honours pause and speed, and reloa
   expect((await pose()).map(actor => actor.time)).toEqual(frozen.map(actor => actor.time));
   await assertRiderCaption();
   await page.screenshot({ path: info.outputPath('coupled-ride-paused.png'), animations: 'allow' });
+  await floor(page).screenshot({ path: info.outputPath('safari-mounted.jpg'), type: 'jpeg', quality: 88, animations: 'allow' });
   const committed = await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY), after = await current(page);
   expect(after.turn).toBe(before.turn + 1); expect(after.discovery?.riding).toBe(true);
   const endpoints = roomLayout(after); expect(endpoints.pointFor('player')).toEqual(endpoints.pointFor('safari-wildebeest'));
@@ -230,6 +343,7 @@ test('a real ride plays both actors together, honours pause and speed, and reloa
   await controls.getByRole('button', { name: 'Done', exact: true }).click();
   expect(await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY)).toBe(committed);
   await page.reload(); await expect(scene(page)).toBeVisible(); await expect(player).toHaveAttribute('data-mounted', 'true');
+  await expect(mounted).toHaveAttribute('data-mount-gait', 'rest');
   await assertRiderCaption();
   expect(await page.evaluate(key => localStorage.getItem(key), CAMPAIGN_SAVE_KEY)).toBe(committed);
   expect(roomLayout(await current(page)).pointFor('player')).toEqual(endpoints.pointFor('player'));

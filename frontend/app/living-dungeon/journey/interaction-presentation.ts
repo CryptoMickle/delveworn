@@ -23,6 +23,7 @@ export function interactionTarget(feet: Point, thing?: Thing, world?: World): Po
   return { left: feet.left, top: feet.top - height / 6.67 * .45 };
 }
 export function characterInteraction(beat: RoomBeat | null, actor: string): CharacterActing | undefined {
+  if (beat?.source === actor && (beat.kind === 'strike' || beat.kind === 'damage' && beat.cause === 'melee' && actor !== 'player')) return 'swinging';
   const action = beat?.interaction;
   if (!action) return undefined;
   if (action.kind === 'conversation') {

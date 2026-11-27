@@ -1,6 +1,6 @@
 import {writeFile} from "node:fs/promises";
 import {test,expect,type Page} from "@playwright/test";
-import {newLivingSave,GUIDE_SAVE_KEY,SAVE_KEY,restoreSave,resolve,type Save,type Proposal} from "../../app/living-dungeon/journey/engine";
+import {newLivingSave,GUIDE_SAVE_KEY,SAVE_KEY,restoreSave,resolve,type Proposal} from "../../app/living-dungeon/journey/engine";
 import {companyProposal} from "../../app/living-dungeon/journey/milo-company";
 import {stageRoomTurn} from "../../app/living-dungeon/journey/interaction-staging";
 import {roomLayout} from "../../app/living-dungeon/journey/scene-layout";
@@ -24,10 +24,21 @@ async function startFollow(page:Page){await person(page,"milo").click();await pa
 test("Milo follows real paths, redirects from his visible feet, and waits there when interrupted",async({page},info)=>{
  await setup(page);await startFollow(page);const start=await world(page),turn=start.turn;
  await tap(page,12,85);await expect(person(page,"milo")).toHaveAttribute("data-walking","true");await pause(page,"player");const first=await pause(page,"milo");
+ const gait=person(page,"milo").locator("[data-milo-gait]");
+ const stride=await gait.evaluate(art => {
+   const near=art.querySelector('[data-milo-part="near-leg"]')!, far=art.querySelector('[data-milo-part="far-leg"]')!;
+   const feet=[near,far].map(leg=>leg.getAnimations()[0]);
+   const period=Number(feet[0].effect!.getTiming().duration);
+   const sample=(t:number)=>{for(const step of feet){step.pause();step.currentTime=t;}return [getComputedStyle(near).transform,getComputedStyle(far).transform];};
+   return {plant:sample(0),next:sample(period/2)};
+ });
+ expect(stride.plant[0]).not.toBe(stride.plant[1]);
+ expect(stride.next).toEqual([stride.plant[1],stride.plant[0]]);
  await tap(page,50,22);await expect(person(page,"milo")).toHaveAttribute("data-walking","true");
  const frames=await person(page,"milo").evaluate(el=>(el.getAnimations()[0].effect as KeyframeEffect).getKeyframes());expect(parseFloat(String(frames[0].left))).toBeCloseTo(first.left,1);expect(parseFloat(String(frames[0].top))).toBeCloseTo(first.top,1);
  const footPlayer=await pause(page,"player"),footMilo=await pause(page,"milo");
  await page.getByLabel("Milo's company",{exact:true}).getByRole("button",{name:"Milo, wait here",exact:true}).click();await finishAction(page);
+ await expect(gait).toHaveCount(0);
  const stopped=await world(page);expect(stopped.company!.status).toBe("waiting");expect(stopped.turn).toBe(turn+1);expect(floorDistance(roomLayout(stopped).pointFor("milo"),footMilo)).toBeLessThan(.2);expect(floorDistance(roomLayout(stopped).pointFor("player"),footPlayer)).toBeLessThan(.2);
  await tap(page,12,84);await expect(person(page,"player")).not.toHaveAttribute("data-walking","true");expect(roomLayout(await world(page)).pointFor("milo")).toEqual(roomLayout(stopped).pointFor("milo"));
  const saved=await raw(page);await page.reload();await expect(floor(page)).toBeVisible();expect(await raw(page)).toBe(saved);expect((await world(page)).company!.status).toBe("waiting");

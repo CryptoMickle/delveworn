@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkProposal, departureProposal, travelProposal, resolve, restoreSave, type Proposal, type Save } from '../app/living-dungeon/journey/engine';
-import { discoveryActionProposal, discoveryReturnProposal } from '../app/living-dungeon/journey/discovery-rules';
+import { canLayRiverSupport, discoveryActionProposal, discoveryReturnProposal, riverSupports } from '../app/living-dungeon/journey/discovery-rules';
 import { stageRoomTurn } from '../app/living-dungeon/journey/interaction-staging';
 import { roomLayout } from '../app/living-dungeon/journey/scene-layout';
 import { combatProposal, opponents, vitality } from '../app/living-dungeon/journey/combat';
@@ -218,6 +218,58 @@ test('the explicit risky climb-and-return request stops before travel on failure
 });
 
 const groundRiverCraft = (name: string) => p([e({ kind: 'craft', target: '', name, text: 'Actual driftwood boards secured with the real ledge safety line.', materials: ['safari-boards', 'safari-rope'], traits: ['wooden', 'flexible', 'portable', 'barrier'], place: 'table' })], { risk: 'uncertain' });
+
+test('build and lay a real bridge from the ledge without moving the party across; reload and use it', () => {
+  const run = discoveryJourney(discoverySceneSave('safari-ledge'));
+  const build = groundRiverCraft('Ledge bridge');
+  const lay = discoveryActionProposal(run.world(), 'safari-river', 'lay', '', ['$craft:1']);
+  const start = run.world().turn;
+  run.step({ ...build, effects: [...build.effects, ...lay.effects] });
+  const secured = riverSupports(run.world());
+  assert.deepEqual(secured.map(t => t.name), ['Ledge bridge']);
+  assert.equal(run.world().turn, start + 2);
+  assert.equal(run.world().discovery?.riverSide, 'ledge');
+  assert.equal(object(run, 'safari-bank').tags.includes('open'), false);
+  assert.equal(canLayRiverSupport(run.world(), secured[0].id), false);
+  const restored = discoveryJourney(run.save());
+  assert.deepEqual(riverSupports(restored.world()), secured);
+  restored.act('safari-river', 'cross');
+  restored.act('safari-river', 'return');
+  restored.step(p([e({ kind: 'detach', target: secured[0].id })]));
+  assert.deepEqual(riverSupports(restored.world()), []);
+});
+
+test('a player can lay reachable boards beside an existing line from the far bank', () => {
+  const run = discoveryJourney(discoverySceneSave('safari-ledge'));
+  run.take('safari-boards');
+  run.act('safari-river', 'cross', '', ['safari-rope']);
+  const world = run.world(), lay = discoveryActionProposal(world, 'safari-river', 'lay', '', ['safari-boards']);
+  assert.ok(canLayRiverSupport(world, 'safari-boards'));
+  assert.equal(checkProposal(world, { ...lay, risk: 'safe' }).ok, false);
+  const failed = failedAttempt(run.save(), lay);
+  assert.deepEqual(riverSupports(failed.world()).map(t => t.id), ['safari-rope']);
+  assert.equal(object(failed, 'safari-boards').place, 'player');
+  const beforeLay = failed.world(), installed = failed.step(lay);
+  const receipt = stageRoomTurn(beforeLay, lay, installed).beats.find(beat => beat.target === 'safari-river' && beat.text.includes('spans the river'));
+  assert.ok(receipt?.frame);
+  assert.deepEqual(riverSupports(receipt.frame).map(t => t.id), ['safari-rope', 'safari-boards']);
+  assert.deepEqual(riverSupports(failed.world()).map(t => t.id), ['safari-rope', 'safari-boards']);
+  assert.equal(failed.world().discovery?.riverSide, 'bank');
+  assert.ok(roomLayout(failed.world()).pointFor('player').left >= 69);
+  assert.deepEqual(restoreSave(failed.save()), failed.world());
+});
+
+test('laying a crossing needs a reachable structural material', () => {
+  const run = discoveryJourney(discoverySceneSave('safari-ledge'));
+  assert.equal(canLayRiverSupport(run.world(), 'safari-rope'), false);
+  assert.equal(canLayRiverSupport(run.world(), 'safari-bait'), false);
+  const plan = (materials: string[]) => discoveryActionProposal(run.world(), 'safari-river', 'lay', '', materials);
+  assert.equal(checkProposal(run.world(), plan([])).ok, false);
+  assert.equal(checkProposal(run.world(), plan(['safari-boards', 'safari-rope'])).ok, false);
+  run.act('safari-river', 'cross', '', ['safari-rope']);
+  assert.equal(canLayRiverSupport(run.world(), 'safari-boards'), false);
+  assert.match(checkProposal(run.world(), plan(['safari-boards'])).reason, /reach/i);
+});
 
 test('a formerly reachable ledge ground construction keeps its exact historical point and can support a real crossing after reload', () => {
   const run = discoveryJourney(discoverySceneSave('safari-ledge'));

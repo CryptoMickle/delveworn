@@ -49,7 +49,11 @@ export function RoomMoment({ beat, world, speed = 1, paused = false, preparing =
         {!beat.interaction && !(["approach", "interrupted"].includes(beat.kind)) && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
         <div className={styles.momentLabel} data-moving={beat.kind === "approach" || undefined} data-interrupted={beat.kind === "interrupted" || undefined} style={beat.kind === "interrupted" ? {left:"50%",top:"34%"} : textPoint}>{beat.kind === "interrupted" && <b>Plan stopped</b>}{preparing && <b>Preparing materials · </b>}<span>{beat.text}</span></div>
         {!beat.interaction && beat.kind === "wet" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m50 60-25-20m25 20 28-28m-28 28 7-41m-7 41-30 2m30-2 29 9" fill="none" stroke="#bbdce3" strokeWidth="4" strokeLinecap="round" /></svg>}
-        {beat.kind === "damage" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m20 75 60-60M35 88 58 32" fill="none" stroke="#f0b392" strokeWidth="5" /></svg>}
+        {beat.kind === "damage" && <svg className={styles.momentSplash} data-impact={beat.cause ?? "other"} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true">
+          {beat.cause === "fire" ? <path d="M51 87C19 86 24 64 38 46Q38 59 45 60Q61 37 55 16C83 40 86 75 64 85Z" fill="#ec862d" stroke="#ffd480" strokeWidth="3" />
+            : beat.cause === "melee" && beat.weapon === "equipped-sword" ? <path d="M19 78Q50 56 81 17M35 85Q62 63 76 42" fill="none" stroke="#f0b392" strokeWidth="5" />
+            : <path d="M22 46L37 50M35 23L43 38M66 23L59 39M79 46L65 51M67 77L59 64M35 78L42 64" fill="none" stroke="#f4cd96" strokeWidth="5" strokeLinecap="round" />}
+        </svg>}
       </>}
   </div>;
 }

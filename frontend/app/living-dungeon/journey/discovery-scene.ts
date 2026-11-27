@@ -1,5 +1,10 @@
 import type { Thing, World } from "./engine";
 import type { Point } from "./scene-layout";
+import { SAFARI_ROOM } from "./discovery-rooms";
+
+export const RIVER_BRIDGE_ASSET = "/living-dungeon/discovery/safari-plank-bridge-v1.webp";
+export const RIVER_BRIDGE_IMAGE = { width: 960, height: 263, viewBox: "0 0 960 263" };
+const bridgeName = /\b(?:bridge|footbridge|gangway|(?:gang|tre|planke)?bro(?:a|en)?|(?:gang|tre|planke)?bru(?:a|en)?)\b/i;
 
 /** New exploration is gated by its saved marker. Historical room footprints
  * and paintings never acquire routes from a later game version. */
@@ -71,6 +76,10 @@ export function discoveryPersonPosition(world: World, thing: Thing): Point | nul
 
 export function discoveryProp(thing: Thing, world?: World): { asset: string; height: number; aspect: number; label?: string } | null {
   if (!world?.discovery) return null;
+  if (world.room === SAFARI_ROOM && thing.id.startsWith("made-") &&
+      thing.tags.some(tag => tag === "wooden" || tag === "barrier") && bridgeName.test(thing.name)) {
+    return { asset: RIVER_BRIDGE_ASSET, height: 38, aspect: RIVER_BRIDGE_IMAGE.width / RIVER_BRIDGE_IMAGE.height };
+  }
   const shared = "/living-dungeon/discovery/";
   const open = thing.tags.includes("open");
   switch (thing.id) {
@@ -122,6 +131,7 @@ export function discoveryTorchPosition(world: World): Point | null {
 export function discoveryImageGeometry(asset: string) {
   const name = asset.split("/").at(-1)?.replace("-scene-v1.webp", "-v1.webp");
   const geometry: Record<string,{width:number;height:number;viewBox:string}>= {
+    "safari-plank-bridge-v1.webp": RIVER_BRIDGE_IMAGE,
     "password-chest-closed-v1.webp": {width:1374,height:1145,viewBox:"0 19 1348 1126"},
     "password-chest-open-v1.webp": {width:1283,height:1226,viewBox:"0 0 1263 1226"},
     "weak-wall-intact-v1.webp": {width:1122,height:1402,viewBox:"0 4 1102 1398"},

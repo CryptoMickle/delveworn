@@ -3,6 +3,7 @@
 import { memo, useId } from "react";
 import Image from "next/image";
 import { AvatarSprite } from "../../dungeon/avatar-art";
+import { MiloWalk } from "./milo-walk";
 import "../../dungeon/avatar-art.css";
 import { EnemySprite, getEnemyArt } from "../../dungeon/scene";
 import { MerchantSprite } from "../../dungeon/merchant-art";
@@ -37,14 +38,9 @@ export function CastSprite({ character, orientation = "north", walking = false, 
   if (character === "thud") return <EnemySprite type={2} room={1} />;
   if (character === "kevin") return <MerchantSprite />;
   if (character === "player") return <svg viewBox={orientation === "north" ? "140 90 1060 1080" : "175 65 1030 1110"} style={{ transform: facing === "left" ? "scaleX(-1)" : undefined, transformOrigin: "50% 50%" }} data-avatar-facing={facing} aria-hidden="true"><svg width="1230" height="1278" style={{ width: 1230, height: 1278 }}><AvatarSprite orientation={orientation} walking={walking} /></svg></svg>;
+  if (character === "milo" && walking) return <MiloWalk source={spriteSrc ?? MILO_SPRITE} />;
   const source = { milo: [MILO_SPRITE, "190 20 850 1210"], nell: [NELL_SPRITE, "275 0 700 1245"], "last-witness": [LAST_WITNESS_SPRITE, "355 0 550 1240"] }[character];
   return <svg viewBox={source[1]} aria-hidden="true"><image href={spriteSrc ?? source[0]} width="1254" height="1254" data-character={character} /></svg>;
-}
-
-/** A mounted rider uses the same adventurer painting; lower legs sit behind
- * the animal instead of a second standing adventurer on the floor. */
-export function MountedAvatar({facing="right"}:{facing?: "left" | "right"}) {
-  return <svg viewBox="140 90 1060 650" style={{transform:facing==="left"?"scaleX(-1)":undefined,overflow:"hidden"}} aria-hidden="true" data-mounted-avatar><svg width="1230" height="1278" style={{width:1230,height:1278}}><AvatarSprite orientation="north" /></svg></svg>;
 }
 
 // Face-and-shoulder windows into the original paintings preserve each character's identity.

@@ -1,0 +1,26 @@
+@media (prefers-reduced-motion: no-preference) {
+  .nearLeg, .farLeg, .upper {
+    animation-duration: var(--character-gait-duration, .56s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .nearLeg { animation-name: stride; }
+  .farLeg {
+    animation-name: stride;
+    animation-delay: calc(var(--character-gait-duration, .56s) * -.5);
+  }
+  .upper { animation-name: carryWeight; }
+}
+
+/* Plant the leading foot, roll the weight past it, then lift it for recovery. */
+@keyframes stride {
+  0%, 100% { transform: translate(4px, 0) rotate(-10deg); }
+  25% { transform: translateY(2px) rotate(0deg); }
+  50% { transform: translate(-3px, -2px) rotate(10deg); }
+  75% { transform: translate(0, -14px) rotate(2deg); }
+}
+@keyframes carryWeight {
+  0%, 50%, 100% { transform: translateY(2px); }
+  25% { transform: translate(-3px, -6px); }
+  75% { transform: translate(3px, -6px); }
+}
