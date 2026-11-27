@@ -154,7 +154,10 @@ for (const checkpoint of ['undercroft', 'safari-ledge', 'safari-bank', 'safari-r
     const localIds = world.room === 12 ? ['password-chest', 'password-plaque', 'rune-keeper'] : world.room === 13 ? ['safari-river', 'safari-crocodile', 'safari-wildebeest'] : world.room === 14 ? ['face-inscription', 'hidden-court-door', 'face-return'] : ['court-king', 'court-queen', 'court-charter'];
     const targets = world.things.filter(thing => localIds.includes(thing.id));
     expect(targets.length).toBeGreaterThan(1);
-    for (const target of targets) await expect(page.getByRole('button', { name: `Inspect ${characterName(target)}`, exact: true })).toBeVisible();
+    for (const target of targets) {
+      const name = target.id === 'safari-river' ? /^Inspect River crossing(?: |$)/ : `Inspect ${characterName(target)}`;
+      await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     if (checkpoint === 'safari-riding') {
       const rider = floor(page).locator('[data-person-id="player"][data-mounted="true"]');

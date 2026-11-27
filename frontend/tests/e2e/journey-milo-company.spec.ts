@@ -18,7 +18,7 @@ async function setup(page:Page,plans:Proposal[]|null=[]){
  await page.goto("/living-dungeon/learn");await expect(floor(page)).toBeVisible();
 }
 async function tap(page:Page,left:number,top:number){await floor(page).scrollIntoViewIfNeeded();const b=(await floor(page).boundingBox())!;const [x,y]=[b.x+b.width*left/100,b.y+b.height*top/100];if(onPhone(page))await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);}
-async function pause(page:Page,id:string){return person(page,id).evaluate(el=>{const a=el.getAnimations().find(a=>a.playState!=="finished")!;a.pause();a.currentTime=Number(a.effect!.getTiming().duration)*.35;const b=el.parentElement!.getBoundingClientRect(),s=getComputedStyle(el);return {left:parseFloat(s.left)/b.width*100,top:parseFloat(s.top)/b.height*100};});}
+async function pause(page:Page,id:string){return person(page,id).evaluate(el=>{const a=el.getAnimations().find(a=>a.playState!=="finished")!;a.pause();a.currentTime=Number(a.effect!.getTiming().duration)*.35;const parent=el.parentElement!,s=getComputedStyle(el);return {left:parseFloat(s.left)/parent.clientWidth*100,top:parseFloat(s.top)/parent.clientHeight*100};});}
 async function startFollow(page:Page){await person(page,"milo").click();await page.getByRole("button",{name:"Milo, follow me",exact:true}).click();await finishAction(page);await closePanel(page);expect((await world(page)).company!.status).toBe("following");}
 
 test("Milo follows real paths, redirects from his visible feet, and waits there when interrupted",async({page},info)=>{
