@@ -3,6 +3,7 @@ import { restoreSave, type Save } from "../../app/living-dungeon/journey/engine"
 import { garyQuickProposal } from "../../app/living-dungeon/journey/quick-actions";
 import { CAMPAIGN_SAVE_KEY, HEART_SAVE_KEY } from "../../app/living-dungeon/journey/save-keys";
 import { newHeartSave } from "../../app/living-dungeon/journey/side-trip";
+import { discoverySceneSave } from "../fixtures/discovery";
 import { closePanel, openPanel } from "./journey-navigation";
 
 async function savedJourney(page: Page): Promise<Save | null> {
@@ -53,6 +54,18 @@ async function inspect(page: Page, id: string) {
   // Activate what the player chose, even when two small objects share the same
   // rendered footprint. Keyboard activation also exercises discoverable controls.
   await target.press("Enter");
+}
+
+async function touchPassage(page: Page, hasTouch: boolean, id: string, choiceName: RegExp) {
+  const target = room(page).locator(`button[data-scene-target="${id}"]`);
+  if (hasTouch) await target.tap();
+  else await target.click();
+  const choices = room(page).getByRole("group", { name: "Choose what to inspect" });
+  if (await choices.isVisible()) {
+    const choice = choices.getByRole("button", { name: choiceName });
+    if (hasTouch) await choice.tap();
+    else await choice.click();
+  }
 }
 
 async function chooseMove(page: Page, id: string) {
@@ -204,6 +217,77 @@ test("selecting Gary opens a close portrait conversation and keeps his reply in 
   await closeConversation(page);
   await expect(gary).toBeFocused();
   expect(networkActions).toEqual([]);
+});
+
+test("touching the Watch Room gate shows its blocker and travels directly once open", async ({ page, hasTouch }) => {
+  const calls: string[] = [];
+  await page.route("**/api/living-dungeon/**", route => {
+    calls.push(new URL(route.request().url()).pathname);
+    return route.abort();
+  });
+  await page.goto("/living-dungeon");
+  await expect(room(page)).toBeVisible();
+  const before = await savedJourney(page);
+  const destinations = page.getByRole("region", { name: "Passage destinations" });
+  const onward = destinations.getByRole("button", { name: "Go to Kevin’s Stores", exact: true });
+  const gate = /^Inspect .*?(door|gate)$/i;
+  await expect(destinations).toBeHidden();
+  await touchPassage(page, hasTouch, "door", gate);
+  await expect(onward).toHaveAccessibleDescription(/Opening a watched gate.*win the watcher’s help/i);
+  await expect(onward).toBeDisabled();
+  expect(await savedJourney(page)).toEqual(before);
+
+  await inspect(page, "gary");
+  await chooseMove(page, "gary-release");
+  await inspect(page, "gary");
+  await chooseMove(page, "open-door");
+  await touchPassage(page, hasTouch, "door", gate);
+  await expect(onward).toBeEnabled();
+  if (hasTouch) await onward.tap();
+  else await onward.click();
+  await expect.poll(async () => {
+    const save = await savedJourney(page);
+    return save && restoreSave(save)?.room;
+  }).toBe(1);
+  await expect.poll(() => committedTurns(page)).toBe(3);
+  expect(calls).toEqual([]);
+});
+
+test("the optional stairs and their return passage work directly in room view", async ({ page, hasTouch }) => {
+  const initial = discoverySceneSave("opening");
+  await page.addInitScript(({ key, initial }) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(initial));
+  }, { key: CAMPAIGN_SAVE_KEY, initial });
+  const calls: string[] = [];
+  await page.route("**/api/living-dungeon/**", route => {
+    calls.push(new URL(route.request().url()).pathname);
+    return route.abort();
+  });
+  await page.goto("/living-dungeon?view=room");
+  const immersive = page.locator('[data-room-mode="immersive"]');
+  await expect(immersive).toBeVisible();
+  const destinations = immersive.getByRole("region", { name: "Passage destinations" });
+  await touchPassage(page, hasTouch, "discovery-stairs", /^Inspect .*stairs/i);
+  const down = destinations.getByRole("button", { name: /^Go to (the )?undercroft$/i });
+  await expect(down).toBeEnabled();
+  if (hasTouch) await down.tap();
+  else await down.click();
+  const current = async () => {
+    const save = await savedJourney(page);
+    return save && restoreSave(save);
+  };
+  await expect.poll(async () => (await current())?.room).toBe(12);
+  expect((await current())?.miloWaiting?.room).toBe(0);
+
+  await touchPassage(page, hasTouch, "undercroft-return", /^Inspect .*?(stairs|return)/i);
+  const up = destinations.getByRole("button", { name: /^Go to (the )?watch room$/i });
+  await expect(up).toBeEnabled();
+  if (hasTouch) await up.tap();
+  else await up.click();
+  await expect.poll(async () => (await current())?.room).toBe(0);
+  expect((await current())?.things.find(thing => thing.id === "milo")?.tags).toContain("bound");
+  expect(await committedTurns(page)).toBe(initial.entries.length + 2);
+  expect(calls).toEqual([]);
 });
 
 test("portrait chat exchanges turns with the selected NPC and keeps their conversations separate", async ({ page }) => {

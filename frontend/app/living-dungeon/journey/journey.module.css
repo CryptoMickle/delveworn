@@ -388,6 +388,10 @@
 }
 
 .travelRoute + .travelRoute{margin-top:14px;padding-top:10px;border-top:1px solid #66765055}
+.passageTravel{clear:both;margin:12px 0 16px}
+.page .passageTravel button{min-height:44px;overflow-wrap:anywhere}
+.page .passageTravel .primary{margin:0}
+.passageTravel p{margin:6px 0}
 .travelConsequence{border-left:3px solid #c7ac71;padding:8px 12px;background:#ac894415;color:#e9d8a4;font-size:.86rem;line-height:1.55}
 .travelConsequence ul{margin:6px 0 0;padding-left:18px}
 
