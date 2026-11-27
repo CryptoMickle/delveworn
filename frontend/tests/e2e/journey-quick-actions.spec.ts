@@ -280,6 +280,60 @@ test("portrait chat exchanges turns with the selected NPC and keeps their conver
   }
 });
 
+test("each NPC keeps the 12 most recent exchanges after its portrait closes", async ({ page }) => {
+  const exchanges = Array.from({ length: 14 }, (_, index) => ({
+    player: `Watch question ${index + 1}`,
+    reply: `Watch answer ${index + 1}`,
+  }));
+  const calls: DialogueRequest[] = [];
+  const miloLine = "What did you find here?";
+  const miloReply = "I found my way to the Watch Room.";
+  await page.route(`**${dialogueEndpoint}`, async route => {
+    const prompt: DialogueRequest = route.request().postDataJSON();
+    calls.push(prompt);
+    const reply = prompt.npcId === "gary" ? exchanges.find(pair => pair.player === prompt.text)?.reply : miloReply;
+    if (!reply) throw new Error("Unexpected portrait chat prompt.");
+    await replyAsNpc(route, prompt, reply);
+  });
+
+  await page.goto("/living-dungeon");
+  await expect(room(page)).toBeVisible();
+  const before = await savedJourney(page);
+  await inspect(page, "gary");
+  const gary = conversation(page, "Gary");
+  const editor = gary.getByRole("textbox", { name: "Talk to Gary", exact: true });
+  const send = gary.getByRole("button", { name: "Send", exact: true });
+  const log = gary.getByRole("log", { name: "Conversation transcript" });
+  const messages = log.locator("p > span");
+  for (const [index, pair] of exchanges.slice(0, 13).entries()) {
+    await editor.fill(pair.player);
+    await send.click();
+    await expect(messages.last()).toHaveText(pair.reply);
+    expect(calls[index]).toMatchObject({ npcId: "gary", text: pair.player, history: exchanges.slice(0, index) });
+  }
+  const retained = exchanges.slice(1, 13);
+  const retainedMessages = retained.flatMap(pair => [pair.player, pair.reply]);
+  await expect(messages).toHaveText(retainedMessages);
+
+  await inspect(page, "milo");
+  const milo = conversation(page, "Milo Wrongturn");
+  const miloMessages = milo.getByRole("log", { name: "Conversation transcript" }).locator("p > span");
+  await expect(miloMessages).toHaveCount(0);
+  await milo.getByRole("textbox", { name: "Talk to Milo Wrongturn", exact: true }).fill(miloLine);
+  await milo.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(miloMessages).toHaveText([miloLine, miloReply]);
+  expect(calls.at(-1)).toMatchObject({ npcId: "milo", text: miloLine, history: [] });
+  await inspect(page, "gary");
+  await expect(messages).toHaveText(retainedMessages);
+  const next = exchanges[13];
+  await editor.fill(next.player);
+  await send.click();
+  await expect(messages.last()).toHaveText(next.reply);
+  expect(calls.at(-1)).toMatchObject({ npcId: "gary", text: next.player, history: retained });
+  expect(calls).toHaveLength(15);
+  expect(await savedJourney(page)).toEqual(before);
+});
+
 test("closing an NPC chat cancels its late reply and restores its own draft on reopen", async ({ page }) => {
   const line = "Is anyone expecting you on the next watch?";
   const lateReply = "The captain should be along in a minute.";

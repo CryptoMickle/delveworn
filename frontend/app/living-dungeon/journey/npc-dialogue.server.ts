@@ -5,6 +5,7 @@ import { selectAiFunding, type AiFunding } from "./ai-funding.server";
 import { campaignArrival } from "./campaign-arrival";
 import { journeyLost, opponents, subdued } from "./combat";
 import { here, restoreSave, roomConditions, type World } from "./engine";
+import { NPC_DIALOGUE_HISTORY_LIMIT, type NpcExchange } from "./npc-dialogue";
 import { npcMotive } from "./npc-motives";
 import { openingInspection } from "./opening-story";
 import { actionsForThing } from "./quick-actions";
@@ -14,8 +15,7 @@ import { roomDefinition } from "./rooms";
 import { characterCapabilities } from "./world-rules";
 
 type Options = { env?: Record<string, string | undefined>; funding?: AiFunding; fetchImpl?: typeof fetch; authorize?: AiProviderCheck; timeoutMs?: number };
-type Exchange = { player: string; reply: string };
-type DialogueRequest = { text: string; npcId: string; requestId: string; history: Exchange[]; world: World };
+type DialogueRequest = { text: string; npcId: string; requestId: string; history: NpcExchange[]; world: World };
 const exact = (value: unknown, fields: string[]): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === fields.length && fields.every(key => Object.hasOwn(value, key));
 const words = (value: unknown, max: number): value is string =>
@@ -25,7 +25,7 @@ function parse(value: unknown): DialogueRequest {
   if (!exact(value, ["npcId", "text", "save", "history", "requestId"]) ||
     !words(value.text, 1000) || typeof value.npcId !== "string" || !/^[a-z][a-z0-9-]{0,63}$/.test(value.npcId) ||
     typeof value.requestId !== "string" || !/^[\w-]{8,80}$/.test(value.requestId) ||
-    !Array.isArray(value.history) || value.history.length > 6) throw new Error("Invalid dialogue");
+    !Array.isArray(value.history) || value.history.length > NPC_DIALOGUE_HISTORY_LIMIT) throw new Error("Invalid dialogue");
   const history = value.history.map((item: unknown) => {
     if (!exact(item, ["player", "reply"]) || !words(item.player, 1000) || !words(item.reply, 1200)) throw new Error("Invalid exchange");
     return {player: item.player, reply: item.reply};

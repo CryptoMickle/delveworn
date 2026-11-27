@@ -3,11 +3,11 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { characterName } from "../character-identity";
 import type { Save, Thing } from "./engine";
+import { NPC_DIALOGUE_HISTORY_LIMIT, type NpcExchange } from "./npc-dialogue";
 import styles from "./npc-chat.module.css";
 
 const MAX_TEXT = 1000;
 const MAX_REPLY = 1200;
-const MAX_EXCHANGES = 6;
 const MAX_SESSIONS = 24;
 const CLIENT_TIMEOUT_MS = 16_000;
 const shortcuts = {
@@ -15,7 +15,7 @@ const shortcuts = {
   kevin: { label: "Ask about supplies", question: "Kevin, do you have any spare supplies or advice for the next room?" },
 };
 
-type Exchange = { id: string; player: string; reply: string };
+type Exchange = NpcExchange & { id: string };
 type ChatSession = { draft: string; history: Exchange[] };
 type ChatRequest = { controller: AbortController; save: Save; turn: number };
 type DialogueReply = {
@@ -112,7 +112,7 @@ function ChatSessionPanel({ person, save, turn, disabled, sessionKey }: Props & 
         setError("This reply did not match the conversation. Your message is still here.");
         return;
       }
-      update({ draft: "", history: [...session.history, { id: requestId, player: text, reply: result.reply }].slice(-MAX_EXCHANGES) });
+      update({ draft: "", history: [...session.history, { id: requestId, player: text, reply: result.reply }].slice(-NPC_DIALOGUE_HISTORY_LIMIT) });
     } catch {
       if (request.current === active) {
         setError(`${name} couldn’t reply. Your message is still here.`);

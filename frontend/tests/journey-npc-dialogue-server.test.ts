@@ -14,7 +14,8 @@ const options = {env: {LIVING_DUNGEON_AI_ENABLED: "true", OPENAI_API_KEY: "test-
 const upstream = (json: unknown) => Response.json({status:"completed", output:[{type:"message",content:[{type:"output_text",text:JSON.stringify(json)}]}]});
 
 test("fresh provider response for every chat; only checked local requests and this speaker's conversation are sent", async () => {
-  const body = {...fresh(), history: [{player:"Who are you?", reply:"I keep watch."}]};
+  const history = Array.from({length: 12}, (_, index) => ({player: `Question ${index + 1}`, reply: `Answer ${index + 1}`}));
+  const body = {...fresh(), history};
   const world = restoreSave(body.save)!;
   const contexts: {history: {player: string; reply: string}[]; facts: {description: string; roomObjects: string[]; openingWords?: string; availableRequests: {label: string}[]}}[] = [];
   const fetchImpl: typeof fetch = async (endpoint,init) => {
@@ -54,7 +55,7 @@ test("ineligible speakers, fabricated client data, other origins and excess hist
   for (const [body,status] of [
     [{...b,npcId:"kevin"},409],[{...b,npcId:"player"},409],[{...b,npcId:"safari-crocodile"},409],
     [{...b,save:newOpeningSave()},409],[{...b,world:{}},400],[{...b,save:{}},400],
-    [{...b,history:Array(7).fill({player:"x",reply:"y"})},400],[{...b,history:[{player:"?",reply:"!",effects:[]}]},400],
+    [{...b,history:Array(13).fill({player:"x",reply:"y"})},400],[{...b,history:[{player:"?",reply:"!",effects:[]}]},400],
     [{...b,text:"x".repeat(1001)},400],
   ] as const) assert.equal((await handleNpcDialogue(request(body),ops)).status,status);
   assert.equal((await handleNpcDialogue(request(b,"https://other.example"),ops)).status,403);
