@@ -1,6 +1,7 @@
 import { actionStarted } from "./journey-navigation";
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { GUIDE_SAVE_KEY, SAVE_KEY, newSave, restoreSave, type Save } from "../../app/living-dungeon/journey/engine";
+import { characterName } from "../../app/living-dungeon/character-identity";
 import { combatProposal } from "../../app/living-dungeon/journey/combat";
 import { fixture, loan, rescue } from "../fixtures/journey";
 import { closePanel, compose } from "./journey-navigation";
@@ -25,12 +26,13 @@ async function pose(figure: Locator, time: number) {
     return getComputedStyle(el).transform;
   }, time);
 }
-for (const [index, name] of ["Gary", "Quartermaster Kevin", "The Witness", "Echo"].entries()) {
+for (const [index, id] of ["gary", "kevin", "witness", "echo"].entries()) {
   test(`room ${index+1}: figures act without moving targets, spending turns or changing saves`, async ({page}, info) => {
     const save = index ? fixture(index) : newSave(), serialized = JSON.stringify(save);
     await seed(page, save);
-    for (const name of ["You", "Milo Wrongturn", ["Gary", "Quartermaster Kevin", "The Witness", "Echo"][index]]) {
-      const figure = actor(page, name), before = await figure.boundingBox();
+    const name = characterName(restoreSave(save)!.things.find(person => person.id === id)!);
+    for (const label of ["You", "Milo Wrongturn", name]) {
+      const figure = actor(page, label), before = await figure.boundingBox();
       await expect.poll(() => body(figure).evaluate(el => el.getAnimations().some(a => a.playState === "running"))).toBe(true);
       const start = await pose(figure, 0), later = await pose(figure, 1800);
       expect(later).not.toBe(start);
@@ -45,7 +47,7 @@ for (const [index, name] of ["Gary", "Quartermaster Kevin", "The Witness", "Echo
     await expect(page.getByRole("heading", {name, exact:true, level:3})).toBeVisible();
     if (index === 2) {
       await expect(target.locator('image[href="/monsters/zombie-2-miss-morgue.webp"]')).toHaveCount(1);
-      await expect(page.getByRole("img", {name:"Portrait of The Witness"}).locator("image")).toHaveAttribute("href", "/monsters/zombie-2-miss-morgue.webp");
+      await expect(page.getByRole("img", {name:`Portrait of ${name}`}).locator("image")).toHaveAttribute("href", "/monsters/zombie-2-miss-morgue.webp");
       await page.screenshot({path:info.outputPath("witness-portrait.png")});
     }
     await closePanel(page);
