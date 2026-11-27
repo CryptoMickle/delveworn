@@ -63,7 +63,12 @@ async function chooseMove(page: Page, id: string) {
   await expect.poll(() => committedTurns(page)).toBe(turns + 1);
   await closeConversation(page);
   const done = page.getByLabel("Room playback").getByRole("button", { name: "Done", exact: true });
-  if (await done.isVisible()) await done.click();
+  if (await done.isVisible()) {
+    await done.click({ timeout: 1_500 }).catch(async error => {
+      // Playback can finish naturally while Playwright waits for this button.
+      if (await done.isVisible()) throw error;
+    });
+  }
   await expect(page.locator("[data-quick-action]:visible")).toHaveCount(0);
 }
 
