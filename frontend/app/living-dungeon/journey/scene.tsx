@@ -22,7 +22,7 @@ import {heartJourney} from "./heart-rooms";
 import {forgeReady,foundryCooled,escapeRoutesOpen,heartStopped,sealAuthority} from "./heart-rules";
 import { deeperJourney } from "./side-trip";
 import { liftReady, worksCrossing, worksPassable, worksPowered } from "./deep-rules";
-import { CHARACTER_SCALE, CHARACTER_ART_SCALE, MOUNTED_ART_SCALE, visibleActorHeight, PROP_SCALE, sceneSize, type SceneCharacter } from "../scene-scale";
+import { CHARACTER_SCALE, CHARACTER_ART_SCALE, MOUNTED_ART_SCALE, visibleActorHeight, sceneSize, type SceneCharacter } from "../scene-scale";
 import { WaterJugArtwork, WallTorchArtwork, WorkbenchArtwork, WORKBENCH_WIDTH, WORKBENCH_ASPECT } from "../item-art";
 import {GateArtwork} from "./painted-props";
 import {loadingRampState} from "./repair-description";
@@ -36,9 +36,8 @@ import { floorScale, walkDuration, type Point } from "./navigation";
 import { CharacterMotion } from "./character-motion";
 import { LoosePropArt, ConditionArt } from "./prop-art";
 import { machineArtState } from "./machine-art-state";
-import { displayPropSize } from "./prop-shape";
 import { beatDuration, type RoomTurn } from "./room-events";
-import { characterInteraction, interactionReaction } from "./interaction-presentation";
+import { characterInteraction, interactionReaction, paintedPropSize } from "./interaction-presentation";
 import { activeHelper, activeHold, holdingGate, helperStatus } from "./milo-help";
 import { MiloHoldArt } from "./milo-hold-art";
 import { CarriedReport, ReportCourierArt } from "./report-courier-art";
@@ -193,7 +192,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
     const riverSpans = installedSupports.length > 0;
     const spot = riverSpans ? { left: 54, top: 78 } : wallMount ?? (bench ? { left: [26, 60, 86][benchIndex], top: 24 + benchIndex * 5 } : t.id === "equipped-sword" && t.position ? t.position : layout.pointFor(t.id));
     const machine = machineArtState(t,world), discovery = discoveryProp(t, world), discoveryLabel = discoveryPropLabel(t, world), terrain = discoveryTerrain(world, t.id);
-    const size = terrain ? { height: 130, aspect: t.id === "safari-river" ? 1.7 : 1.1 } : discovery ?? (t.water !== undefined ? PROP_SCALE.jug : torch ? PROP_SCALE.wallTorch : door ? PROP_SCALE.exit : t.id === "conduit" ? PROP_SCALE.relay : t.id === "bell" ? PROP_SCALE.bell : displayPropSize(t,world.living?.functions[t.id]));
+    const size = paintedPropSize(t, world);
     const footprint = riverSpans ? { width: "40%", aspectRatio: `${RIVER_BRIDGE_IMAGE.width} / ${RIVER_BRIDGE_IMAGE.height}` } : sceneSize(size, bench ? WORKBENCH_WIDTH : 1000);
     const propName = characterName(t);
     const captionId = `${descriptionPrefix}-caption-${t.id}`;
@@ -283,7 +282,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
         const walking = mounted ? acting.moving === "safari-wildebeest" : t.id === "player" && !!destination || acting.moving === t.id || companionMotion.moving === t.id;
         const pose = characterInteraction(playback.beat, t.id);
         const reaction = interactionReaction(playback.beat, t.id);
-        const usesHands = pose && ["offering", "receiving", "reaching", "working", "pouring", "reading"].includes(pose);
+        const usesHands = pose && ["offering", "receiving", "reaching", "working", "pouring", "reading", "throwing"].includes(pose);
         const action = playback.beat?.interaction;
         const swordShownInAction = action?.materials?.some(material => material.id === "equipped-sword");
         let direction = t.id === "gary" && arrival && !playback.beat ? { facing: layout.pointFor("player").left < spot.left ? "left" as const : "right" as const, orientation: "north" as const }
@@ -300,7 +299,7 @@ export function JourneyScene({ arrivalHint, arrival, sound, sceneControlRef, wor
           data-back-wall={spot.top < 35 || undefined} data-interaction-role={pose} className={styles.figure}
           style={{ ...sceneSize({ ...size, height: visibleActorHeight(size.height * floorScale(spot), spot.top) }), margin: 0, left: `${spot.left}%`, top: `${spot.top}%`, zIndex: Math.round(spot.top * 10) + (mountTarget ? 1 : 0) }}
           onClick={() => onSelect(t.id)} aria-label={`Inspect ${characterName(t)}`} aria-describedby={`${descriptionPrefix}-${t.id}`} aria-pressed={selected === t.id} data-reaction={reaction}>
-          {!mountTarget && <CharacterMotion key={`${playback.beat ? playback.key : "idle"}:${t.id}`} thing={t} world={world} walking={walking} facing={direction.facing}
+          {!mountTarget && <CharacterMotion key={pose || reaction ? playback.key : t.id} thing={t} world={world} walking={walking} facing={direction.facing}
             reaction={reaction} acting={pose} paused={playback.paused} speed={playback.speed} duration={playback.beat ? beatDuration(playback.beat) : undefined}>
             {mounted ? <MountedAvatar facing={direction.facing} moving={walking} /> : t.id === "player" && (world.swordSheathed || !playerHasSword || usesHands) ? <SheathedAvatar unarmed={!playerHasSword || swordShownInAction} orientation={direction.orientation} facing={direction.facing} walking={walking} />
               : <CastSprite character={t.id as SceneCharacter} spriteSrc={t.id === "milo" ? "/characters/milo-wrongturn-scene-v1.webp" : undefined} orientation={t.id === "player" ? direction.orientation : "north"} facing={t.id === "player" ? direction.facing : "right"} walking={walking} />}

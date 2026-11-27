@@ -7,7 +7,7 @@ import { activeHold } from "./milo-help";
 import styles from "./character-motion.module.css";
 import { useAnimationPhase } from "./use-animation-phase";
 
-export type CharacterActing = "swinging" | "speaking" | "listening" | "offering" | "receiving" | "reaching" | "working" | "pouring" | "contact" | "reading";
+export type CharacterActing = "swinging" | "throwing" | "speaking" | "listening" | "offering" | "receiving" | "reaching" | "working" | "pouring" | "contact" | "reading";
 
 /** Acting stays inside the fixed, selectable world position. The scene owns
  * movement and playback timing; these poses never advance turns or saves. */

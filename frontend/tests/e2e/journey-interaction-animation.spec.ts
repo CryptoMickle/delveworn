@@ -183,6 +183,7 @@ test('Milo steadies the actual ramp part while the player repairs using the kept
   const seed = expandedStep(stores(), gift), before = restoreSave(seed)!;
   const repair = proposal([effect({ kind: 'assist-repair', target: 'stores-door', materials: ['stores-boards', 'hammer'] })], { understanding: 'Milo steadies the boards while I repair the ramp with my hammer.' });
   const calls = await setup(page, seed, [repair]); await attempt(page, 'Milo, hold the boards while I repair the loading ramp with the hammer.');
+  const spectator = await actor(page, 'kevin').locator('[data-character]').elementHandle();
   const helper = motion(page, 'tool', 'milo', 'stores-door'); await findBeat(page, helper);
   await expect(helper.locator('[data-interaction-material="stores-boards"]')).toHaveCount(1);
   await expect(actor(page, 'milo')).toHaveAttribute('data-interaction-role', 'reaching'); await frame(page, info.outputPath('milo-steadying-boards.png'), helper);
@@ -192,6 +193,15 @@ test('Milo steadies the actual ramp part while the player repairs using the kept
   await expect(actor(page, 'player')).toHaveAttribute('data-interaction-role', 'working');
   await expect(actor(page, 'milo')).toHaveAttribute('data-interaction-role', 'working'); await frozen(work);
   await frame(page, info.outputPath('player-repairs-ramp.png'), work);
+  expect(await actor(page, 'kevin').locator('[data-character]').evaluate((current, prior) => current === prior, spectator!)).toBe(true);
+  const proximity = await work.evaluate(node => {
+    const dust = node.querySelector('circle')!.parentElement!.getBoundingClientRect();
+    const part = node.querySelector('[data-interaction-material="stores-boards"]')!.getBoundingClientRect();
+    const room = node.getBoundingClientRect();
+    return Math.hypot((dust.x + dust.width / 2 - part.x - part.width / 2) / room.width,
+      (dust.y + dust.height / 2 - part.y - part.height / 2) / room.height);
+  });
+  expect(proximity).toBeLessThan(.08);
   const saved = (await raw(page))!, after = await current(page);
   expect(after.turn).toBe(before.turn + 1); expect(after.attachments).toContainEqual({ material: 'stores-boards', target: 'stores-door', mode: 'brace' });
   expect(after.things.find(t => t.id === 'hammer')!.place).toBe('player'); expect(after.things.find(t => t.id === 'stores-door')!.tags).not.toContain('broken');

@@ -1,4 +1,5 @@
 "use client";
+import machineStyles from "./machine-motion.module.css";
 import { AtlasSprite } from "../mind/art";
 import { WaterJugArtwork, HandTorchArtwork } from "../item-art";
 import type { Thing, World } from "./engine";
@@ -9,6 +10,20 @@ import { isWallTorch } from "./rooms";
 import { burningPerson } from "./projectiles";
 import { hasLockedChain } from "./restraint-description";
 import { discoveryProp, discoveryImageGeometry } from "./discovery-scene";
+
+// Keep the shaft and the lower gearing fixed while the two weighted arms rotate.
+function GovernorArt({ src }: { src: string }) {
+  const slice = (x: number, y: number, width: number, height: number) =>
+    <svg x={x} y={y} width={width} height={height} viewBox={`${x} ${y} ${width} ${height}`} overflow="hidden">
+      <image href={src} width="427" height="640" />
+    </svg>;
+  return <svg width="120" height="100" viewBox="0 0 427 640" preserveAspectRatio="xMidYMax meet">
+    {slice(0, 272, 427, 368)}{slice(188, 0, 52, 272)}
+    <g className={machineStyles.flyweights} data-machine-motion="governor">
+      {slice(0, 0, 188, 272)}{slice(240, 0, 187, 272)}
+    </g>
+  </svg>;
+}
 
 /** Painted material families preserve arbitrary player names and checked abilities. */
 export function LoosePropArt({thing:t,world}:{thing:Thing;world?:World}) {
@@ -22,8 +37,12 @@ export function LoosePropArt({thing:t,world}:{thing:Thing;world?:World}) {
   const functions=world?.living?.functions[t.id]??[], machine=machineArtState(t,world);
   const asset=machine?.asset??paintedMaterial(t,functions), original=['cord-coil','folded-fabric'].includes(asset);
   const shape=machine||['foundry-patch','foundry-metal','foundry-tongs','control-seal','pens-harness','pens-bar','lift-salvage'].includes(t.id)?t.id:functions.includes('heat-guard')?'heat-guard':functions.includes('heavy-pry')?'pens-bar':displayPropShape(t,functions);
+  const src = `/living-dungeon/items/${asset}-v1.webp`;
   return <svg viewBox={original?"100 110 1336 780":"0 0 120 100"} aria-hidden="true" data-prop-shape={shape} data-item-art={asset} data-machine-state={machine?.state} data-machine-active={machine?.active||undefined} data-prop-condition={t.tags.includes('broken')?'broken':t.tags.includes('open')?'open':'intact'}>
-    <image href={`/living-dungeon/items/${asset}-v1.webp`} width={original?1536:120} height={original?1024:100} preserveAspectRatio="xMidYMax meet"/>
+    {asset === "heart-governor" && machine?.active ? <GovernorArt src={src} /> :
+      <image href={src} width={original?1536:120} height={original?1024:100} preserveAspectRatio="xMidYMax meet"/>}
+    {asset === "works-pump-powered" && machine?.active && <path data-machine-motion="outflow" className={machineStyles.outflow}
+      d="M17.4 71 Q10.8 79 9.6 88 T7.4 98 M15.2 73 Q9.3 83 8.4 93" fill="none" stroke="#b1eddf" strokeWidth="1.1" strokeLinecap="round" strokeDasharray="1.8 4.5" />}
     <svg x={original?100:0} y={original?110:0} width={original?1336:120} height={original?780:100} viewBox="0 0 100 100">
       <ConditionArt thing={machine?{...t,tags:t.tags.filter(tag=>(tag!=='broken'||!asset.endsWith('-broken'))&&tag!=='wet')}:t} covered={world?.attachments.some(a=>a.target===t.id&&a.mode==='smother')}/>
     </svg>

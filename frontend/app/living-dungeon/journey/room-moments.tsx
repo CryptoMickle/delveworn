@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { beatDuration, preparationGroup, type RoomBeat, type RoomTurn } from "./room-events";
 import type { World } from "./engine";
 import { LoosePropArt } from "./prop-art";
+import { interactionHand, interactionLandingSize } from "./interaction-presentation";
 import { InteractionArt } from "./interaction-art";
 import { useAnimationPhase } from "./use-animation-phase";
 import styles from "./journey.module.css";
@@ -40,12 +41,22 @@ export function RoomMoment({ beat, world, speed = 1, paused = false, preparing =
   const { point } = beat;
   const textPoint = { left: `${clamp(point.left, 43, 57)}%`, top: `${beat.kind === "speech" ? clamp(point.top - 55, 4, 22) : clamp(point.top + 7, 10, 70)}%` };
   const motion = { left: `${point.left}%`, top: `${point.top - 5}%`, "--from-left": `${beat.from?.left ?? point.left}%`, "--from-top": `${(beat.from?.top ?? point.top) - 5}%` } as CSSProperties;
+  if (beat.kind === "throw" && beat.item) {
+    const hand = interactionHand(beat.from ?? point, beat.source ?? "player", point);
+    const footprint = interactionLandingSize(beat.item, world);
+    Object.assign(motion, {
+      top: `${point.top}%`, width: `${footprint.width}%`, aspectRatio: footprint.aspect,
+      "--from-left": `${hand.left}%`, "--from-top": `${hand.top}%`,
+      "--arc-left": `${(hand.left + point.left) / 2}%`, "--arc-top": `${Math.min(hand.top, point.top) - 4}%`,
+      "--release-tilt": hand.left < point.left ? "-58deg" : "58deg",
+    });
+  }
   const animation = { "--item-duration": `${Math.min(1100, beatDuration(beat) - 50) / speed}ms`, "--item-play-state": paused ? "paused" : "running" } as CSSProperties;
   return <div ref={art} style={animation} className={styles.roomMoment} aria-label="Room action" role="status" aria-live="polite" data-room-event={beat.kind}>
     <InteractionArt beat={beat} world={world} />
     {beat.kind === "speech" ? <div className={styles.sceneSpeech} style={textPoint}><b>{characterName({id:beat.target,name:beat.name})}</b><q>{beat.text}</q></div>
       : <>
-        {!beat.interaction && beat.item && ["transfer", "craft", "throw"].includes(beat.kind) && <div className={styles.momentItem} data-projectile={beat.kind === "throw" || undefined} style={motion}><LoosePropArt thing={beat.kind === "throw" ? {...beat.item,position:undefined} : beat.item} world={world} /></div>}
+        {!beat.interaction && beat.item && ["transfer", "craft", "throw"].includes(beat.kind) && <div className={styles.momentItem} data-projectile={beat.kind === "throw" || undefined} style={motion}><LoosePropArt thing={beat.item} world={world} /></div>}
         {!beat.interaction && !(["approach", "interrupted"].includes(beat.kind)) && <div className={styles.momentRing} data-kind={beat.kind} style={{ left: `${point.left}%`, top: `${point.top - 5}%` }} aria-hidden="true" />}
         <div className={styles.momentLabel} data-moving={beat.kind === "approach" || undefined} data-interrupted={beat.kind === "interrupted" || undefined} style={beat.kind === "interrupted" ? {left:"50%",top:"34%"} : textPoint}>{beat.kind === "interrupted" && <b>Plan stopped</b>}{preparing && <b>Preparing materials · </b>}<span>{beat.text}</span></div>
         {!beat.interaction && beat.kind === "wet" && <svg className={styles.momentSplash} style={{ left: `${point.left}%`, top: `${point.top - 10}%` }} viewBox="0 0 100 100" aria-hidden="true"><path d="m50 60-25-20m25 20 28-28m-28 28 7-41m-7 41-30 2m30-2 29 9" fill="none" stroke="#bbdce3" strokeWidth="4" strokeLinecap="round" /></svg>}

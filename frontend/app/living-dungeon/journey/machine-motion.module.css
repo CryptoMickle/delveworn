@@ -1,0 +1,15 @@
+.outflow{opacity:.45}
+@media(prefers-reduced-motion:no-preference){
+  .flyweights{
+    transform-box:view-box;
+    transform-origin:50% 0;
+    animation:spinWeights calc(var(--room-reveal-duration,1s) * 2.6) linear infinite;
+    animation-play-state:var(--item-play-state,running);
+  }
+  .outflow{
+    animation:pumpFlow calc(var(--room-reveal-duration,1s) * .7) linear infinite;
+    animation-play-state:var(--item-play-state,running);
+  }
+}
+@keyframes spinWeights{to{transform:rotateY(360deg)}}
+@keyframes pumpFlow{to{stroke-dashoffset:-12.6}}

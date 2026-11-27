@@ -14,8 +14,16 @@ for(const hit of [true,false])test(`throwing the torch ${hit?'hits and can be qu
  const controls=page.getByLabel('Room playback');await expect(controls).toBeVisible();await controls.getByRole('button',{name:'Pause',exact:true}).click();await closePanel(page);
  for(let i=0;i<12&&await room.locator('[data-room-event="throw"]').count()===0;i++)await controls.getByRole('button',{name:'Next',exact:true}).click();
  await expect(room.locator('[data-room-event="throw"] [data-projectile]')).toBeVisible();await expect(room.locator('[data-scene-target="echo-torch"]')).toHaveCount(0);await expect(room.locator('[data-burning-person="echo"]')).toHaveCount(0);
+ await expect(room.locator('[data-character="player"]')).toHaveAttribute('data-acting','throwing');
+ const landing = await room.locator('[data-projectile]').evaluate(element => {
+   for (const animation of element.getAnimations()) animation.currentTime = Number(animation.effect!.getTiming().duration);
+   const { x, y, width, height } = element.getBoundingClientRect();
+   return { x, y, width, height };
+ });
  await room.screenshot({path:info.outputPath(`torch-flight-${hit}.png`)});
  await finishAction(page);await expect(room.locator('[data-scene-target="echo-torch"] [data-hand-torch="lit"]')).toHaveCount(1);await expect(room.locator('[data-burning-person="echo"]')).toHaveCount(hit?1:0);
+ const floor = await room.locator('[data-scene-target="echo-torch"]').boundingBox();
+ for (const axis of ['x','y','width','height'] as const) expect(Math.abs(landing[axis]-floor![axis])).toBeLessThan(2);
  const read=async()=>JSON.parse((await page.evaluate(key=>localStorage.getItem(key),EXPEDITION_SAVE_KEY))!) as Save;
  const after=restoreSave(await read())!;expect(vitality(after,'echo').health).toBe(hit?20:24);expect(after.things.find(t=>t.id==='echo-torch')!.position).toBeTruthy();expect(after.combat!.engaged).toContain('echo');
  await room.evaluate(async node=>{const images=Array.from(node.querySelectorAll<SVGImageElement>('image'),i=>i.href.baseVal);await Promise.all([...new Set(images)].map(async src=>{const image=new Image();image.src=src;await image.decode();}));});

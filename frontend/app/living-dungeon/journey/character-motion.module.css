@@ -28,6 +28,7 @@
   .actor[data-character-motion=walking]:not([data-character=player],[data-character=milo]) .body{animation:step var(--character-step-duration) ease-in-out infinite}
   .actor[data-character=player] .facing :global(.dungeon-avatar-leg){animation-duration:var(--character-gait-duration)}
 
+  .actor[data-action-motion=full][data-acting=throwing] .body{animation:throwItem var(--character-action-duration) ease-out both}
   .actor[data-action-motion=full][data-acting=swinging] .body{animation:swing var(--character-action-duration) ease-out both}
 
   /* A speaker and listener share attention without sharing the same gesture. */
@@ -46,6 +47,7 @@
   .actor[data-reaction=damage]:not([data-character-motion=defeated]) .facing>svg:first-child{animation:hit var(--character-hit-duration) ease-in-out 2}
 }
 
+@keyframes throwItem{0%,80%,100%{transform:var(--character-rest)}12%{transform:rotate(calc(-7deg * var(--character-direction)))}26%{transform:translateX(calc(4% * var(--character-direction))) rotate(calc(9deg * var(--character-direction)))}}
 @keyframes recoil{0%,100%{transform:var(--character-rest)}35%{transform:rotate(calc(-6deg * var(--character-direction))) scaleY(.96)}}
 @keyframes swing{
   0%,100%{transform:var(--character-rest)}

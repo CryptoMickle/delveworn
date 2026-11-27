@@ -35,6 +35,6 @@ export function InteractionArt({ beat, world }: { beat: RoomBeat; world: World }
     })}
     {action.kind === 'craft' && beat.item && <div className={`${styles.material} ${styles.finished}`} data-interaction-result={beat.item.id}
       style={{ left: `${to.left}%`, top: `${to.top}%`, width: `${interactionMaterialWidth(beat.item)}%` }}><LoosePropArt thing={beat.item} world={world}/></div>}
-    {action.kind === 'repair' && <svg className={styles.stream} viewBox="0 0 1000 667" preserveAspectRatio="none"><g className={styles.workDust} transform={`translate(${to.left * 10} ${to.top * 6.67})`} fill="#c5b39b" opacity=".7"><circle cx="-10" cy="5" r="2"/><circle cx="12" cy="7" r="3"/><circle cx="4" cy="-5" r="2"/></g></svg>}
+    {action.kind === 'repair' && <svg className={styles.stream} viewBox="0 0 1000 667" preserveAspectRatio="none"><g transform={`translate(${to.left * 10} ${to.top * 6.67})`}><g className={styles.workDust} fill="#c5b39b" opacity=".7"><circle cx="-10" cy="5" r="2"/><circle cx="12" cy="7" r="3"/><circle cx="4" cy="-5" r="2"/></g></g></svg>}
   </div>;
 }

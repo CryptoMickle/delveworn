@@ -422,12 +422,12 @@
 .queueStatus button{min-height:44px;padding:.35rem .6rem}
 
 /* Thrown props keep the same painted art while following a visible arc. */
-.roomMoment .momentItem[data-projectile]{width:6%;aspect-ratio:.3;transform:translate(-50%,-90%) rotate(65deg)}
+.roomMoment .momentItem[data-projectile]{transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px #0008)}
 @media(prefers-reduced-motion:no-preference){
  .roomMoment .momentItem[data-projectile]{animation:projectileFlight var(--item-duration,1.25s) ease-in-out both;animation-play-state:var(--item-play-state,running)}
  .figure :global(.person-flames){animation:burnFlicker .75s ease-in-out infinite alternate}
 }
-@keyframes projectileFlight{from{left:var(--from-left);top:var(--from-top);transform:translate(-50%,-90%) rotate(-55deg);opacity:1}50%{transform:translate(-50%,-190%) rotate(20deg)}to{transform:translate(-50%,-90%) rotate(65deg);opacity:1}}
+@keyframes projectileFlight{0%,14%{left:var(--from-left);top:var(--from-top);transform:translate(-50%,-50%) rotate(var(--release-tilt))}52%{left:var(--arc-left);top:var(--arc-top);transform:translate(-50%,-65%) rotate(calc(var(--release-tilt) * .35))}100%{transform:translate(-50%,-100%)}}
 @keyframes burnFlicker{from{opacity:.8;transform:translateY(1px)}to{opacity:1;transform:translateY(-1px)}}
 
 /* Fixed machinery is a route decision, not a loose-material caption to hide on phones. */

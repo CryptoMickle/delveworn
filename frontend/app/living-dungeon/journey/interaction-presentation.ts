@@ -3,9 +3,9 @@ import type { Thing, World } from './engine';
 import type { RoomBeat } from './room-events';
 import { CHARACTER_ART_SCALE, PROP_SCALE, visibleActorHeight, type SceneCharacter } from '../scene-scale';
 import { floorScale, type Point } from './navigation';
-import { isMountedTorch } from './rooms';
+import { isMountedTorch, roomDefinition } from './rooms';
 import { displayPropSize } from './prop-shape';
-import { discoveryProp, discoveryWallMount } from './discovery-scene';
+import { discoveryProp, discoveryWallMount, discoveryPortal, discoveryTerrain } from './discovery-scene';
 
 /** Presentation anchors use the same perspective as the painted actors. */
 export function interactionHand(feet: Point, actor: string, toward: Point): Point {
@@ -15,14 +15,25 @@ export function interactionHand(feet: Point, actor: string, toward: Point): Poin
   const direction = toward.left < feet.left ? -1 : 1;
   return { left: feet.left + direction * height * size.aspect * .16 * .667, top: feet.top - height * .43 };
 }
-export function interactionTarget(feet: Point, thing?: Thing, world?: World): Point {
+/** The room and its moving props share one painted footprint. */
+export function paintedPropSize(thing: Thing, world: World) {
+  if (discoveryTerrain(world, thing.id)) return { height: 130, aspect: thing.id === 'safari-river' ? 1.7 : 1.1 };
+  const discovery = discoveryProp(thing, world);
+  if (discovery) return discovery;
+  if (thing.water !== undefined) return PROP_SCALE.jug;
+  if (isMountedTorch(thing)) return PROP_SCALE.wallTorch;
+  if (thing.id === roomDefinition(world.room).door || thing.id === 'supply-hatch' || discoveryPortal(world, thing.id)) return PROP_SCALE.exit;
+  if (thing.id === 'conduit') return PROP_SCALE.relay;
+  if (thing.id === 'bell') return PROP_SCALE.bell;
+  return displayPropSize(thing, world.living?.functions[thing.id]);
+}
+export function interactionTarget(feet: Point, thing: Thing | undefined, world: World): Point {
   if (!thing || thing.kind === 'person') return feet;
-  const mount = world && discoveryWallMount(world, thing.id);
-  if (mount) return { left: mount.left, top: mount.top - discoveryProp(thing, world)!.height / 6.67 * .45 };
-  const height = isMountedTorch(thing) ? 94 : /(?:door|gate|hatch|return)/.test(thing.id) ? 130 : 42;
-  return { left: feet.left, top: feet.top - height / 6.67 * .45 };
+  const anchor = discoveryWallMount(world, thing.id) ?? feet;
+  return { left: anchor.left, top: anchor.top - paintedPropSize(thing, world).height / 6.67 * .45 };
 }
 export function characterInteraction(beat: RoomBeat | null, actor: string): CharacterActing | undefined {
+  if (beat?.kind === 'throw' && actor === (beat.source ?? 'player')) return 'throwing';
   if (beat?.source === actor && (beat.kind === 'strike' || beat.kind === 'damage' && beat.cause === 'melee' && actor !== 'player')) return 'swinging';
   const action = beat?.interaction;
   if (!action) return undefined;
@@ -66,7 +77,7 @@ export function interactionMaterialWidth(thing: Thing): number {
 }
 /** A floor landing replaces the static prop without a size or position jump. */
 export function interactionLandingSize(thing: Thing, world: World) {
-  const size = thing.water !== undefined ? PROP_SCALE.jug : thing.id === 'bell' ? PROP_SCALE.bell : displayPropSize(thing, world.living?.functions[thing.id]);
+  const size = paintedPropSize(thing, world);
   return { width: size.height * size.aspect / 10, aspect: size.aspect };
 }
 export function interactionAnchors(beat: RoomBeat, world: World) {
