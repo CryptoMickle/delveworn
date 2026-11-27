@@ -576,7 +576,8 @@
 }
 .roomNotes summary { min-height: 44px; padding-block: 9px; cursor: pointer; }
 .roomNotes p { font-size: .9rem; }
-.page .roomNotes [data-arrival-speaker] {
+.page .roomNotes [data-arrival-speaker],
+.page .sceneInfo > [data-arrival-speaker] {
   position: relative;
   inset: auto;
   width: 100%;
@@ -584,3 +585,8 @@
   transform: none;
   margin-block: 8px;
 }
+.page .sceneInfo > [data-arrival-speaker] {
+  width: auto;
+  margin-inline: 8px;
+}
+.page .sceneInfo > [data-arrival-speaker]::after { display: none; }
