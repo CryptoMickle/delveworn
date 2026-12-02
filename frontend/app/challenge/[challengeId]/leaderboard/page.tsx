@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { DesktopNavigation } from "../../../desktop-navigation";
 import { GameLogo } from "../../../game-logo";
 import { WeeklyLeaderboard } from "../../../leaderboard/weekly-leaderboard";
-import { weeklyShareImage } from "../../share-image";
+import { weeklyShareImage } from "../../../share-images";
 import {
   getWeeklyDescentDefinition,
   weeklyDescentIdForDate,

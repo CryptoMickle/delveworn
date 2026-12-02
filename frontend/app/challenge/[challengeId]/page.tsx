@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ChallengeClient from "../challenge-client";
-import { weeklyShareImage } from "../share-image";
+import { weeklyShareImage } from "../../share-images";
 import { getChallengeDefinition, verifyChallengeProof } from "../core";
 import { currentWeeklyChallengeHref, parseChallengeRoute, type ChallengeSearchParams } from "../routing";
 import WeeklyDescentClient from "../../descent/weekly-challenge";

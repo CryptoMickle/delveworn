@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { dungeonShareImage } from "../share-images";
 
 const description =
   "A browser-playable dungeon crawler for learning the rooms, testing builds and surviving questionable management decisions.";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     "roguelite",
   ],
   openGraph: {
+    images: [dungeonShareImage],
     title: "Delveworn · Local Practice Mode",
     description,
     type: "website",
@@ -25,6 +27,7 @@ export const metadata: Metadata = {
     url: "/practice",
   },
   twitter: {
+    images: [dungeonShareImage],
     card: "summary_large_image",
     title: "Delveworn · Local Practice Mode",
     description,
