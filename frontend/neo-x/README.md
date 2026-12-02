@@ -17,7 +17,7 @@ DELVEWORN_LEADERBOARD_ENABLED=false
 
 Redis REST credentials must be available as `NEO_X_REDIS_REST_URL` / `NEO_X_REDIS_REST_TOKEN`, `KV_REST_API_URL` / `KV_REST_API_TOKEN`, or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (in that priority). The URL must use HTTPS. Credentials remain server-side. Missing or unavailable Redis closes public access. The existing Preview KV can be reused; the `neo-x:t4:m1` prefix is separate from the existing leaderboard. The flags above disable unrelated AI, faucet, leaderboard and onchain-profile writes on this preview.
 
-The main Delveworn production alias is not a deployment target for this pilot. A custom domain is needed because project deployment protection otherwise requires Vercel login on its preview addresses. The API accepts only the configured exact HTTPS origin and validates forwarded host/protocol. Runtime environment values are sufficient; no public credential or private key belongs in the build.
+The main Delveworn production alias is not a deployment target for this pilot. The dedicated domain must also have an explicit Deployment Protection Exception to be publicly accessible: assigning a custom preview domain alone does not remove Vercel Authentication. The exception is limited to this demo hostname; other previews retain their protection. The API accepts only the configured exact HTTPS origin and validates forwarded host/protocol. Runtime environment values are sufficient; no public credential or private key belongs in the build.
 
 ## Bounded pilot capacity
 
