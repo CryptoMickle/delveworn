@@ -34,6 +34,34 @@ function request(route, payload, overrides = {}, base = origin) {
 }
 const read = { method: "eth_chainId", bundler: false, params: [] };
 
+test("unavailable upstream on sponsored setup returns 503 before any broadcast or send allowance", async t => {
+  const env = { NEO_X_PLAYER_T4:"1", NEO_X_PUBLIC_ORIGIN:origin, NEO_X_REDIS_REST_URL:storeUrl,
+    NEO_X_REDIS_REST_TOKEN:"local-test-value", NODE_ENV:"production" };
+  const previous = Object.fromEntries(Object.keys(env).map(k => [k, process.env[k]]));
+  Object.assign(process.env,env);
+  t.after(() => { for (const [k,v] of Object.entries(previous)) if (v === undefined) delete process.env[k]; else process.env[k] = v; });
+  const upstreamMethods = [];
+  let sendAllowanceAccesses = 0;
+  t.mock.method(globalThis,"fetch",async (url, init) => {
+    const args = JSON.parse(init.body);
+    if (String(url) === storeUrl) {
+      if (args.includes("neo-x:t4:m1:sends") || args.some(v => typeof v === "string" && v.includes("HINCRBY"))) sendAllowanceAccesses++;
+      return Response.json({result: args[0] === "EVAL" && args[1].includes("ZSCORE") ? 0 : 1});
+    }
+    upstreamMethods.push(args.method);
+    if (String(url) === T4.rpc && args.method === "eth_chainId") return Response.json({result:toHex(T4.chainId)});
+    throw new TypeError("fetch failed");
+  });
+  const initial = operation(executeBatch([{target:contracts.RoomVerifier,data:register},{target:contracts.SmartSession,data:grant()}]),
+    {initCode:accountInitialization(owner,contracts).initCode});
+  const response = await POST(request("rpc",{method:"eth_sendUserOperation",params:[initial,T4.entryPoint],bundler:true}));
+  assert.equal(response.status,503);
+  assert.deepEqual((await response.json()).error,{code:-32000,message:"T4 service is temporarily unavailable. Please try again later."});
+  assert.ok(upstreamMethods.length > 0);
+  assert.ok(!upstreamMethods.includes("eth_sendUserOperation"));
+  assert.equal(sendAllowanceAccesses,0);
+});
+
 test("public route opt-in, configured HTTPS host, body limits and closed storage errors", async t => {
   const env = { NEO_X_PLAYER_T4:"1", NEO_X_PUBLIC_ORIGIN:origin, NEO_X_REDIS_REST_URL:storeUrl,
     NEO_X_REDIS_REST_TOKEN:"local-test-value", NODE_ENV:"production" };

@@ -1,6 +1,7 @@
 import { decodeAbiParameters, decodeFunctionData, encodeFunctionData, parseAbi, parseAbiParameters } from 'viem';
 import manifestJson from '../config/manifest.json' with { type: 'json' };
 import { randomUUID } from 'node:crypto';
+import { RelayHttpError } from './public-store.mjs';
 import { validatePublicOperation, validatePublicRead, verifyPublicAccount } from './public-operation.mjs';
 import { NexusAbi, SmartSessionAbi } from '../core/abis.mjs';
 
@@ -131,15 +132,22 @@ async function upstream(method, params, bundler, fetcher, store, requestId, send
     nextCallAt = waitUntil + 800;
     await new Promise(resolve => setTimeout(resolve, Math.max(0, waitUntil - Date.now())));
   }
-  const response = await fetcher(bundler ? NETWORK.bundler : NETWORK.rpc, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
-    signal: AbortSignal.timeout(25000), cache: 'no-store', redirect: 'error',
-  });
-  assert(response.ok, `T4 service returned HTTP ${response.status}`);
-  const answer = await response.json();
-  if (answer.error) return { error: { code: answer.error.code, message: String(answer.error.message).slice(0, 2000), data: answer.error.data } };
-  assert(Object.hasOwn(answer, 'result'), 'T4 service response missing result');
+  const unavailable = () => new RelayHttpError(503, 'T4 service is temporarily unavailable. Please try again later.');
+  let response, answer;
+  try {
+    response = await fetcher(bundler ? NETWORK.bundler : NETWORK.rpc, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+      signal: AbortSignal.timeout(25000), cache: 'no-store', redirect: 'error',
+    });
+    if (!response.ok && response.status !== 400) throw unavailable();
+    answer = await response.json();
+  } catch { throw unavailable(); }
+  // Some providers return a well-formed JSON-RPC rejection with HTTP 400.
+  // Preserve its code and data so the player can reconcile a rejected action.
+  if (answer?.error && Number.isInteger(answer.error.code) && typeof answer.error.message === 'string')
+    return { error: { code: answer.error.code, message: answer.error.message.slice(0, 2000), data: answer.error.data } };
+  if (!response.ok || !answer || typeof answer !== 'object' || !Object.hasOwn(answer, 'result')) throw unavailable();
   return { result: answer.result };
 }
 

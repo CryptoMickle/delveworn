@@ -103,7 +103,8 @@ test('uncertain recovery forwarding consumes the reserved attempts and never ret
   const remote = upstream({ failSend: true });
   const body = request(operation(executeCall(NETWORK.entryPoint, cancel(0n))));
   for (let count = 0; count < 2; count++) {
-    await assert.rejects(relay(body, manifest, remote.fetcher), /Connection lost/);
+    await assert.rejects(relay(body, manifest, remote.fetcher),
+      error => error.status === 503 && error.message.includes('T4 service is temporarily unavailable'));
     assert.equal(remote.sends.length, count + 1);
   }
   await assert.rejects(relay(body, manifest, remote.fetcher), /Local recovery broadcast limit/);
