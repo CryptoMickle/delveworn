@@ -147,7 +147,15 @@ test("stored runs contain only the action trace and are rebuilt before use", () 
   assert.equal(loadChallengeRun(storage, "2026-W38"), null);
 });
 
-test("V1 and V2 analytics markers count starts, returns and completions independently", () => {
+test("V1 and V2 analytics markers count starts, returns and completions independently", (t) => {
+  const previousWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+  Object.defineProperty(globalThis, "window", { configurable: true, value: {
+    localStorage: { getItem: () => JSON.stringify({ version: 1, choice: "granted", savedAt: Date.now() }) },
+  } });
+  t.after(() => {
+    if (previousWindow) Object.defineProperty(globalThis, "window", previousWindow);
+    else Reflect.deleteProperty(globalThis, "window");
+  });
   const storage = memoryStorage();
   assert.deepEqual(registerChallengeStart(storage, "2026-W38"), {
     uniqueStart: true,

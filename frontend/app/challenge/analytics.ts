@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics/react";
+import { hasAnalyticsConsent } from "../analytics-consent";
 import { CHALLENGE_RULES_VERSION } from "./core";
 
 export type ChallengeAnalyticsEvent =
@@ -48,6 +49,7 @@ export function registerChallengeStart(
   challengeId: string,
   namespace: ChallengeAnalyticsNamespace = "v1"
 ): { uniqueStart: boolean; returnVisit: boolean } {
+  if (!hasAnalyticsConsent()) return { uniqueStart: false, returnVisit: false };
   try {
     const keys = MARKER_KEYS[namespace];
     const previous = storage.getItem(keys.lastChallenge);
@@ -70,6 +72,7 @@ export function registerChallengeCompletion(
   runId: string,
   namespace: ChallengeAnalyticsNamespace = "v1"
 ): boolean {
+  if (!hasAnalyticsConsent()) return false;
   try {
     const completionKey = `${MARKER_KEYS[namespace].completedPrefix}${challengeId}:${runId}`;
     if (storage.getItem(completionKey) === "1") return false;
@@ -85,6 +88,7 @@ export function trackChallenge(
   challengeId: string,
   properties: Record<string, string | number | boolean | null> = {}
 ): void {
+  if (!hasAnalyticsConsent()) return;
   try {
     track(event, {
       challenge_id: challengeId,

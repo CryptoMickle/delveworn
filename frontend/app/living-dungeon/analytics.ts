@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics/react";
+import { hasAnalyticsConsent } from "../analytics-consent";
 import type { InterpretFallbackReason } from "./ai-contract";
 import type { BossPreparationId } from "./beliefs";
 import type { LivingDungeonRoomId, LivingDungeonVariant } from "./model";
@@ -293,4 +294,6 @@ export function createLivingDungeonAnalytics(sender: LivingDungeonAnalyticsSende
   };
 }
 
-export const trackLivingDungeon = createLivingDungeonAnalytics(track);
+export const trackLivingDungeon = createLivingDungeonAnalytics((event, properties) => {
+  if (hasAnalyticsConsent()) track(event, properties);
+});
