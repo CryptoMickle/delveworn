@@ -107,6 +107,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/opengraph-image", destination: "/opengraph-image.jpg", permanent: true }];
+  },
   async rewrites() {
     return [
       {

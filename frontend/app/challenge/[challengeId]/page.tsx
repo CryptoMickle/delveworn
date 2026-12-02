@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ChallengeClient from "../challenge-client";
+import { weeklyShareImage } from "../share-image";
 import { getChallengeDefinition, verifyChallengeProof } from "../core";
 import { currentWeeklyChallengeHref, parseChallengeRoute, type ChallengeSearchParams } from "../routing";
 import WeeklyDescentClient from "../../descent/weekly-challenge";
@@ -42,8 +43,8 @@ export async function generateMetadata({ params, searchParams }: ChallengePagePr
       title,
       description,
       alternates: { canonical: url },
-      openGraph: { title: previewTitle, description, type: "website", url: score !== null && route.resultProof ? `${url}&r=${encodeURIComponent(route.resultProof)}` : url },
-      twitter: { card: "summary_large_image", title: previewTitle, description },
+      openGraph: { title: previewTitle, description, type: "website", url: score !== null && route.resultProof ? `${url}&r=${encodeURIComponent(route.resultProof)}` : url, images: [weeklyShareImage] },
+      twitter: { card: "summary_large_image", title: previewTitle, description, images: [weeklyShareImage] },
     };
   }
 

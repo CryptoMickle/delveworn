@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DesktopNavigation } from "../../../desktop-navigation";
 import { GameLogo } from "../../../game-logo";
 import { WeeklyLeaderboard } from "../../../leaderboard/weekly-leaderboard";
+import { weeklyShareImage } from "../../share-image";
 import {
   getWeeklyDescentDefinition,
   weeklyDescentIdForDate,
@@ -33,8 +34,8 @@ export async function generateMetadata({ params }: WeeklyLeaderboardPageProps): 
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, type: "website", url },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, type: "website", url, images: [weeklyShareImage] },
+    twitter: { card: "summary_large_image", title, description, images: [weeklyShareImage] },
   };
 }
 
