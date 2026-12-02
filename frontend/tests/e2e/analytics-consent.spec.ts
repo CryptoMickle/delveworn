@@ -67,7 +67,7 @@ async function markerKeys(page: import("@playwright/test").Page) {
 test("declining keeps analytics off and game progress survives a reload", async ({ page }, info) => {
   const network = await capture(page);
   await page.goto(game);
-  await expect(page.getByRole("heading", { name: "Storage & analytics" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Optional analytics" })).toBeVisible();
   await page.screenshot({ path: info.outputPath("consent-banner.png") });
   expect(network.scripts).toEqual([]);
   expect(network.events).toEqual([]);

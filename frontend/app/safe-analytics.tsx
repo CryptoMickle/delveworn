@@ -48,9 +48,8 @@ export function SafeAnalytics() {
         onClick={() => setOpened(true)}>Privacy settings</button>
     </div>
     {visible ? <section id="privacy-settings" className={styles.panel} aria-labelledby="privacy-heading">
-      <h2 id="privacy-heading" ref={heading} tabIndex={-1}>Storage & analytics</h2>
-      <p>Your progress and settings are saved on this device, even if you decline analytics.
-        Optional Vercel Analytics helps us understand visits and gameplay.</p>
+      <h2 id="privacy-heading" ref={heading} tabIndex={-1}>Optional analytics</h2>
+      <p>May we use Vercel Analytics to measure visits and gameplay to help improve Delveworn?</p>
       <div className={styles.actions}>
         <button type="button" onClick={() => choose("granted")}>Allow analytics</button>
         <button type="button" onClick={() => choose("denied")}>Decline analytics</button>
@@ -59,7 +58,7 @@ export function SafeAnalytics() {
       <details className={styles.details}>
         <summary>Details</summary>
         <p><strong>Game storage:</strong> local storage is needed to save and restore your progress and settings.
-          Saved progress and preferences stay in this browser until you reset them,
+          This works even if you decline analytics. Saved progress and preferences stay in this browser until you reset them,
           clear site data or the browser removes them. Clearing site data can erase saved games.
           This choice does not control game saves, wallet features or AI requests you initiate.</p>
         <p><strong>Optional analytics:</strong> Vercel receives page addresses without query strings or fragments,
