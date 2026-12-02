@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import DungeonHome from "./dungeon-home";
-import { weeklyShareImage } from "./challenge/share-image";
+import { weeklyShareImage } from "./share-images";
 import { isSomniaDeployment } from "./deployment";
 
 const onchainNetwork = isSomniaDeployment(process.env.NEXT_PUBLIC_DEPLOYMENT) ? "Somnia Shannon Testnet" : "RISE Testnet";
