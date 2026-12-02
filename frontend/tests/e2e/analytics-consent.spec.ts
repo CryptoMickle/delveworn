@@ -26,15 +26,36 @@ test.beforeEach(async ({ context, baseURL }) => {
 async function capture(page: import("@playwright/test").Page) {
   const events: Record<string, unknown>[] = [];
   const scripts: string[] = [];
-  await page.route("**/_vercel/insights/**", async route => {
+  const endpoints = new Set<string>();
+  await page.route("**/*", async route => {
     const request = route.request();
-    if (request.url().includes("script.js")) {
-      scripts.push(request.url());
-      await route.fulfill({ contentType: "application/javascript", body: realAnalyticsScript });
-    } else {
+    const url = new URL(request.url());
+    if (request.resourceType() === "script" && url.pathname.endsWith("/script.js")) {
+      // Production can rewrite Vercel's default path. Identify the SDK by its
+      // script metadata and use its declared intake URLs instead of a fixed path.
+      const metadata = await page.evaluate(src => {
+        const script = Array.from(document.scripts).find(s => s.src === src);
+        return script?.dataset.sdkn === "@vercel/analytics/next" ? { ...script.dataset } : null;
+      }, request.url());
+      if (metadata) {
+        scripts.push(request.url());
+        for (const kind of ["view", "event", "session"]) {
+          endpoints.add(new URL(metadata[`${kind}Endpoint`] ?? `/_vercel/insights/${kind}`, url.origin).href);
+        }
+        if (url.pathname === "/_vercel/insights/script.js") {
+          await route.fulfill({ contentType: "application/javascript", body: realAnalyticsScript });
+        } else {
+          await route.fulfill({ response: await route.fetch() });
+        }
+        return;
+      }
+    }
+    if (endpoints.has(request.url())) {
       if (request.method() === "POST") events.push(request.postDataJSON());
       await route.fulfill({ status: 200, body: "{}" });
+      return;
     }
+    await route.fallback();
   });
   return { events, scripts };
 }
@@ -120,6 +141,8 @@ test("withdrawal in another tab stops an already loaded analytics script", async
   const count = network.events.length;
   await page.evaluate(() => (window as unknown as { va: (...args: unknown[]) => void }).va("event", { name: "after-cross-tab-withdrawal" }));
   await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)!).choice, key)).toBe("denied");
+  // Give an erroneous asynchronous send time to reach the network.
+  await page.waitForTimeout(250);
   expect(network.events.length).toBe(count);
 });
 
@@ -134,5 +157,7 @@ test("a failed storage write still withdraws analytics in the current tab", asyn
   await expect(page.locator("#privacy-settings").getByRole("alert")).toContainText("Analytics is off in this tab");
   const count = network.events.length;
   await page.evaluate(() => (window as unknown as { va: (...args: unknown[]) => void }).va("event", { name: "after-failed-write" }));
+  // Give an erroneous asynchronous send time to reach the network.
+  await page.waitForTimeout(250);
   expect(network.events.length).toBe(count);
 });
