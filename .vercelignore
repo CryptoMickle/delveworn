@@ -11,3 +11,6 @@
 
 # Local test evidence is retained in Git, not deployed with the app.
 audit/
+
+# Local browser evidence is not part of the deployment.
+output/

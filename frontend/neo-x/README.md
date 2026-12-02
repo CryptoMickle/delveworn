@@ -4,7 +4,7 @@ One-room T4 demo at `/neo-x`, integrated from the existing local player-flow pro
 
 ## Deployment
 
-Use a Preview deployment of the existing `delveworn-app` project with the dedicated custom origin `https://neo-x.delveworn.app`; the playable URL is `/neo-x`. Set these values on that deployment:
+Run the Vercel CLI from the repository root (the project build root is `frontend`). Use a Preview deployment of the existing `delveworn-app` project with the dedicated custom origin `https://neo-x.delveworn.app`; the playable URL is `/neo-x`. Set these values on that deployment:
 
 ```text
 NEO_X_PLAYER_T4=1
@@ -45,7 +45,7 @@ Real Redis concurrency/expiry tests use a local Unix socket and require Redis bi
 REDIS_SERVER_BIN=/path/to/redis-server REDIS_CLI_BIN=/path/to/redis-cli node --test neo-x/tests/public-redis.integration.mjs
 ```
 
-Post-deployment checks: GET `/neo-x`, GET `/api/neo-x/config`, then an exact-origin POST to `/api/neo-x/rpc` with `{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}`. Check the returned chain against manifest chain 12227332. A cross-origin request and disallowed method must fail. These checks require no signatures or broadcasts.
+Post-deployment checks: GET `/neo-x`, GET `/api/neo-x/config`, then an exact-origin POST to `/api/neo-x/rpc` with `{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[],"bundler":false}`. Check the returned chain against manifest chain 12227332. A cross-origin request and disallowed method must fail. These checks require no signatures or broadcasts.
 
 Local Chromium and mobile-emulated Chromium/WebKit smoke checks verify entry states, wallet selection/rejection and navigation. Fixtures used for those UI checks are not evidence of an onchain settlement. Milestone acceptance still requires actual MetaMask desktop plus MetaMask on physical iPhone and Android, with observed session approval, room settlement, receipts and recovery behavior. Do not describe emulation as those device checks.
 
